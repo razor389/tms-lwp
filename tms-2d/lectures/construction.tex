@@ -1,0 +1,101 @@
+\lecture{Building the solution and passing to rough data}
+
+Take smooth Sobolev perturbation data $D=(F_0,F_1)$, $q[D]=(F_1,\partial_x F_0)$, initially small in slope $H^{4/3}$. First obtain some existence time, possibly depending on $H^3$ of the slope. In the normalized chart the solved system of Lecture 3 has matrices
+\[
+ A^i=\begin{pmatrix}
+ -2H^{0i}/H^{00}&-H^{ij}/H^{00}\\
+ \delta^i_k&0
+ \end{pmatrix},\qquad
+ \mathsf S=\operatorname{diag}(-H^{00},(H^{kj})_{k,j=1,2}).
+\]
+Near zero slope $\mathsf S$ is positive definite and $\mathsf S A^i$ is symmetric. For a smooth cutoff $J_L=\chi_0(D_x/L)$ solve
+\[
+ \partial_t v=J_L(A^i(v)\partial_i J_Lv),\qquad v(0)=J_L q[D].
+\]
+On the closed band-limited subspace of $L^2$ this is a locally Lipschitz ODE by Bernstein. While $\|v\|_{H^3}\le K$ and the slope stays in the chart, differentiate the symmetric energy $\sum_{|\alpha|\le m}\int f^T\mathsf S(v)f\,dx$ with $f=\partial_x^\alpha v$, $m\ge3$. Symmetry permits integration by parts on $J_L f$. The first kernel moment gives $\|[J_L,\mathsf S]f\|_2\lesssim K L^{-1}\|f\|_2$, cancelling the derivative cost $L$. In the remaining products move derivative powers above one onto the largest Fourier input and use $\||\xi|\widehat v\|_1\lesssim K$ on the smaller ones.
+
+For example, when the coefficient difference of two approximants multiplies the spatial gradient of the second approximant, its $L^2$ norm is at most $C\|v-\tilde v\|_2\|\partial_x\tilde v\|_\infty$. The gradient factor stays bounded by $CK$ on the local interval. The same estimate later at order $4/3$ would require precisely the gradient supremum we are trying to avoid.
+
+Gronwall gives a common short time for all large $L$ and bounds at every fixed order. The residual in the uncut system is $O_K(L^{-1})$ in $L^2$ by the $H^1$ tail estimate. Symmetric difference energy gives convergence in $C_tL^2$ and interpolation gives smooth convergence for the fixed data. Integrate the time component to recover $F$. The spatial rows now enforce $q=dF$. At finite cutoff those rows contain $J_L^2$.
+
+\where{Sections 13.1--2 give the local construction. Geometric estimates are applied only to the exact limit.}
+
+\leaf{Why every smooth truncation reaches the same time}
+
+We need a tame higher bound, meaning linear dependence on the high norm with a uniform constant. Write $N_3=\|q(t)\|_{H^3}$ and $V=\bD^2\Theta$. Commute two covariant derivatives through divergence and curl in the first slot of $\Theta$. The leading terms vanish by Codazzi. Each commutator gives curvature on a tensor slot, so the remaining terms have the forms $\bR\cdot\bD\Theta$ and $\bD\bR\cdot\Theta$. Gauss bounds them by $C|\Theta|^2|\bD\Theta|$ in positive component norms.
+
+Replace time derivatives by spatial derivatives via the solved equation. We need two product bounds for orders $r_i\ge1$, $m=\sum_i r_i$,
+\[
+ \left\|\prod_{i=1}^l\partial_x^{r_i}q\right\|_2
+ \lesssim
+ \begin{cases}
+ \varepsilon^{l-1}N_3 & m=3,\ l\ge2,\\
+ B^2\varepsilon^{l-3}N_3 & m=4,\ l\ge3 .
+ \end{cases}
+\]
+Put one largest block $k$ in $L^2$ with weight $\mu_k^3$. When $m=3$, each smaller block $j$ contributes $2^{-r_i(k-j)}d_j$. For $m=4$, replace two of these by $2^{-(r_i-1/2)(k-j)}\mu_j^{1/2}d_j$, supplying the missing $\mu_k$. Sum the geometric convolutions in $\ell^2$, pairing one with the largest sequence and putting the others in $\ell^\infty$.
+
+For spatial $i,j,k$ and every $\gamma$ including time, $V_{ijk\gamma}=a\partial_i\partial_j\partial_k q_\gamma$ up to the first kind of product, so $N_3\simeq\|q\|_2+\|V\|_2$ by absorption. Insert the frame on the three slots other than the divergence slot of $V$. Each derivative of a frame column costs $B^2$, and the curvature terms cost $CB^2N_3$ by the second product bound. Apply Lecture 5 to these forms and to $q$, which has $\mathcal Lq=0$. On either interval from zero of length at most one,
+\[
+ \sup N_3\le C N_3(0)+C\mathcal I(J)\sup N_3 .
+\]
+Lecture 4 makes the last coefficient small. Restart the local construction near any proposed last time. This proves existence on $[-1,1]$ and $\sup N_3\lesssim N_3(0)$.
+
+\where{Sections 13.3--5, Proposition 13.1.}
+
+\leaf{A linearized estimate becomes a difference estimate}
+
+For two smooth solutions set $z=\widetilde F-F$, $r=dz$, $q=dF$. The normalized current is $\mathcal C(q)=(\det C_p)^{-1}C_p\mathcal J(p+C_p^Tq)$. Taylor expansion inside divergence gives
+\[
+ P_V z=-\partial_\alpha R^\alpha,\qquad
+ R=\int_0^1(1-\theta)D^2\mathcal C(q+\theta r)[r,r]\,d\theta.
+\]
+Both slopes stay inside a small convex chart. Hence $|\partial R|\lesssim |r||\partial r|+|r|^2|\partial q|$.
+
+Let $K\ge1$ bound the sum of the two slope $H^3$ norms. Between zero and $t$ let $U(t)=\sup\|z[\tau]\|_{\cH^1}$. Splitting Fourier inversion at radius $L$ gives $\|r\|_\infty\lesssim L U(t)+L^{-2}K$. Optimize, use interpolation for $\partial_xr$, and subtract the solved time rows. This gives
+\[
+ \|r\|_\infty+\|\partial r\|_2\lesssim K^{1/3}U(t)^{2/3}.
+\]
+Lecture 14 therefore gives, with $D_0=\|z[0]\|_{\cH^1}$,
+\[
+ U(t)\le C D_0+C K^{2/3}U(t)^{4/3}.
+\]
+For $D_0=0$ continuity excludes all positive values by the gap near zero. If $CK^{2/3}(2CD_0)^{1/3}\le1/4$, at a first value $2CD_0$ the right side is at most $3CD_0/2$. Thus $U\le2CD_0$ in both directions.
+
+Fix the straight segment between the original two data in the small ball. The higher estimate gives one finite $K$ for all solutions along it. Subdivide the segment until each adjacent distance meets the smallness test. Sum the inequalities. The input distances add to exactly the original distance, so
+\[
+ \sup_{[-1,1]}\|F[t]-\widetilde F[t]\|_{\cH^1}
+ \lesssim\|D-\widetilde D\|_{\cH^1}
+\]
+with no dependence on $K$. This is subdivision of data, distinct from either time partition.
+
+\where{Section 14.1, (14.1)--(14.3).}
+
+\leaf{One input truncation for each output}
+
+Let $a_i=\mu_i^{4/3}\|P_iq[D]\|_2$. To estimate output $j$ compare the solution to the one with data $S_jD$. On the truncated solution use the higher bound. On the difference use the preceding page. Multiplying by the target weight gives
+\[
+ \begin{aligned}
+ \mu_j^{4/3}\sup_t\|P_jdF(t)\|_2
+ &\lesssim\mu_j^{-5/3}\|S_jq[D]\|_{H^3}
+       +\mu_j^{4/3}\|(1-S_j)D\|_{\cH^1}\\
+ &\lesssim\sum_{i\le j}2^{-5(j-i)/3}a_i+
+                   \sum_{i>j}2^{-4(i-j)/3}a_i .
+ \end{aligned}
+\]
+Every discarded height block is away from zero and is controlled in $H^1$ by its gradient. This also explains why the estimate holds for $j=0$.
+
+For a converging sequence of smooth data the input sequences converge in $\ell^2$. The displayed convolution has uniformly small square tails. The finitely many remaining blocks are Cauchy by the low-order difference estimate. Hence the slopes converge in $C_tH^{4/3}$ and the heights in $C_tH^{7/3}$, using also $C_tL^2$ for the height. The solved time row passes in $C_tH^{1/3}$ because $H^{4/3}$ multiplies $H^{1/3}$ and the coefficients are analytic near zero.
+
+For the multiplier claim use the Fourier convolution with the $H^{4/3}$ and $H^{1/3}$ weights absorbed into the factors. The square of the remaining kernel is bounded by
+\[
+ \frac{\langle\xi\rangle^{2/3}}{\langle\eta\rangle^{8/3}\langle\xi-\eta\rangle^{2/3}}
+ \lesssim\langle\eta\rangle^{-8/3}+\langle\xi-\eta\rangle^{-8/3},
+ \qquad \langle\eta\rangle=(1+|\eta|^2)^{1/2}.
+\]
+Split at $|\eta|=|\xi-\eta|$ and use Cauchy--Schwarz in $\eta$ followed by Fubini.
+
+Interlace approximants to see independence of the limit. Approximate each term of a converging rough sequence by a smooth one within $1/k$ in data and solution norms to get continuity. Uniform slope convergence passes the weak current to the limit and preserves strictness. Undo $C_p$ using the full derivative $n_p\partial_t+(D_p\beta_p)\cdot\partial_x$. This gives the plane flow $\mathcal P^p_t$ of physical perturbation pairs. It is continuous at the top and Lipschitz at order one. Smooth uniqueness and approximation give $\mathcal P^p_\tau\mathcal P^p_hD=\mathcal P^p_{h+\tau}D$ when the times lie in $[-1,1]$ and the data and restart lie in the open flow domain.
+
+\question{Show directly that the convolution above has uniformly small tails on a converging sequence. Why is boundedness of the input sequence in $\ell^2$ insufficient?}
+\where{Sections 14.2--4, especially (14.4)--(14.6). This gives Proposition 1.2.}

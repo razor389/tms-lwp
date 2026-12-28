@@ -1,0 +1,313 @@
+\section{Evolution near a plane}\label{sec:evolution}
+
+Let $r=5/3$, $I=[-1,1]$ in the chart at $p$, and take real
+compatible data $v=(F_1,\partial_x F_0)$, $e_{\rm in}=\|v\|_{H^r}$.
+Compatibility requires the last three rows to be a gradient.
+For smooth data we use local existence and two estimates on a
+given graph from \cite[\S\S13--14]{I}. We derive the common
+interval and the comparisons at equality.
+
+\subsection{Smooth continuation}
+
+Take $v\in H^\infty$. Write $\partial_t q=A^i(q)\partial_i q$, where
+\[
+ A^i(q)=
+ \begin{pmatrix}
+ -2H^{0i}/H^{00}&-H^{ij}/H^{00}\\
+ \delta_l^i&0
+ \end{pmatrix},
+ \qquad \mathsf M(q)=\operatorname{diag}(-H^{00},(H^{lj})).
+\]
+The spatial block of the spacetime inverse makes $\mathsf M A^i$
+symmetric. Choose $\eta>0$ as in \cite[\S13.3, Lemma~35]{I}.
+For $\|v\|_\infty\le\eta/2$ that lemma gives a unique smooth
+solution with $q\in C H^\infty$ for $|t|\le c/(1+\|v\|_{H^3})$.
+Its regularization uses $J_\Lambda=\chi(-\mathrm i\partial_x/\Lambda)$,
+$v_\Lambda(0)=J_\Lambda v$ and
+$\partial_t v_\Lambda=J_\Lambda(A^i(v_\Lambda)\partial_i J_\Lambda v_\Lambda)$.
+The spatial rows have $\partial_t(v_\Lambda)^{\rm sp}_i
+=J_\Lambda^2\partial_i(v_\Lambda)_{\rm t}$. We apply the graph estimates
+only after passage to the exact equation.
+
+On any existing closed interval $J$ from zero of length at most
+one in either direction, assume $E\le\varepsilon$ and $x_J\le1$.
+Choose $\varepsilon$ within the thresholds below and so small that
+$\|q\|_\infty\le\eta/4$ and $Q\ge3Q_p/4$ by Sobolev embedding.
+By Propositions~\ref{prop:input} and~\ref{prop:mass}, with unit
+weight and the same initial face throughout,
+\begin{equation}\label{ev:prefix}
+ E+\Big(\sum_l\mu_l^{4/3}b_l(J)^2\Big)^{1/2}
+ \le C_H e_{\rm in},\qquad
+ x_K\le C_A |K|^{1/3}e_{\rm in}^2\quad(K\subseteq J).
+\end{equation}
+Fix $c_G>0$ with $C_H c_G\le\varepsilon/2$, $C_A c_G^2\le1/4$,
+taking $C_H\ge1$. For $e_{\rm in}\le c_G$, both running bounds
+improve strictly. They are continuous by smoothness, so no first
+contact is possible.
+
+This is the smooth class of \cite[(2.10)]{I}.
+For $d=3,5$, \cite[\S\S13.1--13.2, Proposition~33 and Lemma~34]{I} give
+\[
+ \sup_J\|q(t)\|_{\dot H^d}\lesssim_d
+                 \exp(C_d x_J)\|v\|_{\dot H^d}.
+\]
+The estimate uses all components of $\bD e_a$ in the divergence
+and curl of the differentiated columns. Its slice comparison
+\cite[(13.8)--(13.13)]{I} uses only $H^{5/3}$ at low order.
+Together with \eqref{ev:prefix} this bounds the $H^3$ norm by
+$C_3\|v\|_{H^3}$. Restarting at an interior slice within
+$c/(2(1+C_3\|v\|_{H^3}))$ of a putative maximal end at distance
+at most one extends past it by smooth uniqueness. This proves
+existence through both faces of $I$. The restart length here
+may depend on the smooth datum.
+
+\subsection{A uniform comparison at fixed plane}
+
+For the flux in \eqref{eq:chartpde} we have $d_q\mathcal P=a_q H$
+and by \cite[(2.9)]{I}
+\[
+ \mathcal L_q w=\partial_\alpha(a_q H^{\alpha\beta}\partial_\beta w)
+       =(\wave+\Theta_{\alpha\beta}\Theta^{\alpha\beta})(a_q w).
+\]
+The contraction is signed and $\sqrt{Q/Q_p}\,a_q=Q_p^{-1/2}$.
+On either half $J$ we use \cite[\S\S14.1--14.2, Lemmas~37--38]{I}
+for smooth $w$ with finite right hand side,
+\begin{equation}\label{ev:linear}
+ \sup_J\|dw\|_2\lesssim\|dw(0)\|_2+
+                         \|\mathcal L_qw\|_{L^1_JL^2_x}.
+\end{equation}
+Indeed \eqref{ev:prefix} gives \cite[(12.3)]{I} at $r=5/3$.
+The finite time exponents in \cite[(12.8)--(12.10)]{I} suffice.
+For the smooth increments below $dw\in C L^2$. Choose $c_w$ so
+that $w(0)-c_w\in L^6$ by homogeneous Sobolev. The same constant
+works throughout since $w(t)-w(0)\in H^1$ by time integration.
+The conversion \cite[(14.9)]{I} uses
+$d(a_q^{\pm1})\in L^\infty_J L^3_x$, including the time row.
+For $Z=a_q(w-c_w)$ the three entries $\Theta,\Theta,Z$
+at frequencies $i,l,j$ use time reciprocals $(8,8,12)/28$ with
+$1/28$ moved from the largest index to the smallest, breaking
+ties by position. The frequency factor in \cite[(14.6)]{I} is
+$2^{-(\max(i,l,j)-\min(i,l,j))/12}\le2^{-(|i-j|+|l-j|)/24}$.
+Summing first in $i,l$ and then taking the squared $\ell^2$
+norm in $j$ gives
+\[
+ \||\Theta|^2 Z\|_{L^1_J L^2_x}\lesssim \|c(J)\|_{\ell^2}^2
+ \big(\sup_J\|dZ\|_2+\|\wave Z\|_{L^1_JL^2_x}\big).
+\]
+Here $\|c(J)\|_{\ell^2}\lesssim e_{\rm in}$. Since
+$\wave Z=\mathcal L_q w-\Theta_{\alpha\beta}\Theta^{\alpha\beta} Z$,
+this term is absorbed in the forced energy estimate for
+sufficiently small $c_G$.
+
+Join two smooth traces $v^0,v^1$ in this ball by their segment.
+Write $q=q_\theta$, $\zeta=q_{\theta+\delta}-q_\theta=dw$ for
+$0\le\theta<\theta+\delta\le1$, where $w$ is the height
+increment. As in \cite[\S14.3, (14.10)--(14.13)]{I},
+\[
+ \partial_t\zeta=A^i(q)\partial_i\zeta+
+ \left(\int_0^1 dA^i(q+\sigma\zeta)[\zeta]\,d\sigma\right)
+                                      \partial_i q_{\theta+\delta}.
+\]
+The $H^5$ bound above controls three spatial derivatives in
+$L^\infty$ uniformly along this fixed segment. After at most
+two spatial derivatives the commutator with $A^i(q)\partial_i$
+and the differentiated last term cost $C_{\rm pair}\|\zeta\|_{H^2}$
+in $L^2$. The energy with $\mathsf M(q)$, whose time derivative
+is bounded by the solved equation, gives by Gronwall and then
+the difference equation
+\[
+ \sup_I(\|\zeta\|_{H^2}+\|\partial_t\zeta\|_2)\le C_{\rm pair}\delta .
+\]
+In the exact vertical equation
+\[
+ \mathcal L_qw=-\partial_\alpha
+   \big(\mathcal P(q+\zeta)-\mathcal P(q)-a_q H\zeta\big)^\alpha
+\]
+the right side is bounded by $C(|\zeta||\partial_{t,x}\zeta|
++|\zeta|^2|\partial_{t,x}q|)$, including $\partial_t^2w$ in the first
+term. Its $L^1_I L^2_x$ norm is at most $C_{\rm pair}\delta^2$.
+Apply \eqref{ev:linear} on both halves with $\zeta(0)=\delta(v^1-v^0)$
+and sum over $M$ steps of size $1/M$. At fixed endpoints the error
+$C_{\rm pair}/M$ tends to zero. We obtain a uniform constant $C_L$ with
+\begin{equation}\label{ev:same}
+ \sup_I\|q^1-q^0\|_2\le C_L\|v^1-v^0\|_2 .
+\end{equation}
+
+\subsection{Completion and comparison on balls}
+
+We measure an array $U$ on $I$ by
+\begin{equation}\label{ev:norms}
+ \begin{aligned}
+ \|U\|_{X_a(I)}^2&=\sum_{j\ge0}\mu_j^{2a}\sup_{t\in I}\|P_jU(t)\|_2^2,\\
+ \mathcal N(U)^2&=\sum_{j\ge0}\sup_{K\subseteq I}|K|^{-1/3}X_j(U,K).
+ \end{aligned}
+\end{equation}
+The subscript in $X_a(I)$ denotes the Sobolev order. In
+$X_j(U,K)$ it denotes a single block as in \eqref{eq:blocks}.
+Each block has its own positive length closed subinterval.
+We use the same notation on physical slabs with physical time
+and spatial projections.
+
+\begin{proposition}\label{ev:plane}
+For $|p|\le A_1$, $Q_p\ge q_1>0$, the smooth construction
+extends continuously to all compatible $v$ with $e_{\rm in}\le c_G$.
+It gives a distributional solution with $(F,\partial_t F)(0)
+=(F_0,F_1)$, $Q\ge3Q_p/4$, and
+\[
+ \begin{gathered}
+ q=dF\in C(I,H^r)\cap C^1(I,H^{r-1}),\\
+ \|q\|_{X_r(I)}+\|\partial_{t,x}q\|_{X_{r-1}(I)}
+                  +\mathcal N(q)\lesssim e_{\rm in}.
+ \end{gathered}
+\]
+Continuity at fixed plane holds in all these norms and
+\eqref{ev:same} persists. For every $j\ge0$,
+\begin{equation}\label{ev:tail}
+ \mu_j^{4/3}b_j(I)^2+\sup_{K\subseteq I}|K|^{-1/3} X_j(q,K)
+ \lesssim\sum_{l\ge0}2^{-|l-j|/2}\mu_l^{2r}\|P_l v\|_2^2 .
+\end{equation}
+When $P_0F_0\in L^2$, adding this block to the data topology
+gives continuity also for $F$ in $X_{r+1}(I)$ with norm bounded
+by $C(\|P_0F_0\|_2+e_{\rm in})$.
+
+There is a physical trace bound $c_B>0$ with the following property.
+Take two such constructions $\phi^i=c_i+p^i\cdot X+f^i$ at
+independent planes in this family and independent launch times
+$\sigma_i$, with $\|d_X f^i(\sigma_i)\|_{H^r_z}\le c_B$,
+$i=0,1$. For any two times $\tau_*,\tau$ in the intersection
+of the intervals $n_{p^i}|\tau-\sigma_i|\le1$, any ball
+$B_R=B(z_*,R)$ and $d=|\tau-\tau_*|<R$, put $W=\phi^1-\phi^0$.
+Then
+\begin{equation}\label{ev:balls}
+ \begin{aligned}
+ \|d_XW(\tau)\|_{L^2(B_{R-d})}
+    &\le C_B\|d_XW(\tau_*)\|_{L^2(B_R)},\\
+ \|W(\tau)-W(\tau_*)\|_{L^2(B_{R-d})}
+    &\le C_B d\,\|d_XW(\tau_*)\|_{L^2(B_R)} .
+ \end{aligned}
+\end{equation}
+All thresholds and constants depend only on $A_1,q_1$ and
+the fixed profiles.
+\end{proposition}
+
+\begin{proof}
+On either smooth half $J$ apply Proposition~\ref{prop:input}
+with $\omega_l=2^{-|l-j|/4}$. Writing $a_l=\mu_l^{2/3}b_l(J)$
+gives
+\[
+ \sum_l\omega_l^2 a_l^2
+   \lesssim\sum_l\omega_l^2\mu_l^{2r}\|P_l v\|_2^2,\qquad
+ c_j(J)=\sum_l2^{-(j-l)_+/3-2(l-j)_+/3}a_l .
+\]
+Division of the kernel by $\omega_l$ leaves decay at least
+$2^{-|l-j|/12}$. Cauchy--Schwarz therefore controls both
+$a_j^2$ and $c_j(J)^2$ by the initial sum. For $K\subseteq J$,
+Proposition~\ref{prop:mass}, \eqref{ev:prefix} and
+$c_j(K)\le c_j(J)$ bound $|K|^{-1/3}X_j(q,K)$ by $C c_j(J)^2$
+for $j\ge1$. At the ball use $X_0(q,K)\lesssim |K|b_0(J)^2$.
+Splitting crossing intervals at zero proves \eqref{ev:tail}.
+
+For an $H^r$-Cauchy family the sums of the right sides over
+$j\ge M$ tend uniformly to zero, by splitting at $l=M/2$.
+For two members write brackets for differences. At fixed $j$,
+\[
+ |K|^{-1/3}X_j([q],K)
+       \lesssim |K|^{2/3}\mu_j^4\|[v]\|_2^2
+\]
+by Bernstein and \eqref{ev:same}. These estimates give convergence
+in $\mathcal N$ and $X_r$, hence also in $C H^r$ by finite overlap.
+The solved equation gives convergence of $\partial_t q$ in
+$C L^2$ by uniform convergence of $A^i(q)$ and strong convergence
+of $\partial_x q$. The same tails give convergence of all first
+derivatives in $X_{r-1}$ and $C H^{r-1}$.
+
+For density apply $\psi(-\mathrm i\partial_x/M)$ to all four
+initial rows with $\psi$ smooth, compactly supported, real and
+even, $0\le\psi\le1$, $\psi=1$ near zero. This preserves
+compatibility and the closed ball. Interleaving approximations
+gives independence of the sequence. Approximating each member
+of a convergent sequence with errors tending to zero in data
+and solution norms gives continuity. The mixed curls, the margin and the divergence
+equation pass to the limit, using $\mathcal P(q)-\mathcal P(0)$
+in $C L^2$. Put $F=F_0+\int_0^t q_{\rm t}(s)\,ds$. The mixed
+curls give $\partial_x F=q^{\rm sp}$. Integrate on the ball
+and invert the spatial gradient on the annuli for the height
+assertion.
+
+For the physical comparison take the preceding constants
+$c_G,C_L$ and the bound $C_E\ge1$ for propagation in $C H^r$
+on the enlarged family $Q_p\ge q_1/2$, $|p|\le A_1$.
+Use $(t,x)=C_p(\tau-\sigma,z)$ at each launch. Let $D\ge1$
+bound the changes of perturbation slope in both directions
+in $H^r,H^{r-1},L^2$ on each slice. Indeed
+\[
+ q=\big(n_p^{-1}(\partial_\tau f-\beta_p\cdot\partial_z f),
+                D_p^{-T}\partial_z f\big),\qquad
+ dx=(\det D_p)\,dz,\qquad \xi_z=D_p^T\xi_x .
+\]
+Translations preserve the slice norms. Physical differentiation
+in time uses $n_p\partial_t+(D_p\beta_p)\cdot\partial_x$.
+With $C_{\rm emb}\ge1$ the embedding constant into $L^\infty$,
+choose
+\begin{equation}\label{ev:reserve}
+ c_*=\frac{c_G}{D},\qquad C_0=C_{\rm emb}D^2C_E,\qquad
+ c_B=C_0^{-1}\min\{c_*/2,\sqrt{2q_1}/4\}.
+\end{equation}
+Physical data of size at most $c_*$ allow construction and
+same-plane comparison from a common launch with constant $D^2C_L$.
+On the original two solutions each of the $H^r,L^\infty$ norms of
+the perturbation slope is bounded by $C_0 c_B$ at every face.
+
+First take smooth data and $d\le1$. We use two local facts from
+\cite[\S15.1, (15.2)--(15.3)]{I}. For any two classical timelike
+graphs, equality of slopes on $B_R$ propagates to $B_{R-d}$
+in either time direction. Write $P^i=d_X\phi^i$,
+$H_i=(m+P^i\otimes P^i)^{-1}$. For the first physical metric
+$\bg=H_0^{-1}$ the source is $\wave W=(H_0-H_1)^{\alpha\beta}
+\partial_{X^\alpha}\partial_{X^\beta}\phi^1$.
+With $T=-nH_0d\tau$ and $S=d_XW\otimes d_XW-\bg H_0(d_XW,d_XW)/2$,
+the current $\mathfrak j^\alpha=-S^\alpha{}_\beta T^\beta$
+has face $S(T,T)d\mu_g$ and outgoing density
+$\sqrt{Q(P^0)}(d\tau+\epsilon\,d|z-z_*|)(\mathfrak j)$ against
+Euclidean area and elapsed time, $\epsilon=\pm1$.
+It is nonnegative since $\mathfrak j$ is future causal or zero
+also for $m$. The two Hessian suprema in Gronwall are used
+only for equality. Second, for every $\eta'>0$ the data
+$(W,\partial_\tau W)(\tau_*)$ on $B_R$ admit a smooth compact
+extension modulo a height constant with compatible slope $V$ and
+\[
+ \|V\|_2\le C\|d_XW(\tau_*)\|_{L^2(B_R)}+\eta'.
+\]
+The absolute constant follows by reflecting the mean-subtracted
+height in a radial collar, using Poincar\'e for the cutoff and
+joining to the original data in a thinner collar.
+
+If $\delta=|p^1-p^0|\ge\sqrt{2q_1}$, then
+$\delta/2\le |d_XW|\le3\delta/2$ and volume comparison suffices.
+Otherwise interpolate the full physical traces at $\tau_*$.
+The affine slopes $p_\theta=(1-\theta)p^0+\theta p^1$ satisfy
+$Q_{p_\theta}\ge q_1-\delta^2/4\ge q_1/2$. The perturbation
+slopes have norm at most $c_*/2$ by convexity. Launch the
+corresponding solutions $\phi_\theta$ at $\tau_*$.
+They reach $\tau$ since $n_{p_\theta}\le1$, and the endpoints
+agree with the original graphs by classical agreement on
+arbitrary balls.
+
+Fix the extension, then take $M$ so large that
+$\|V\|_{H^r}/M\le c_*/2$. At $\theta=l/M$, $0\le l<M$,
+add the extended data divided by $M$ on the same plane
+$p_\theta$. The new solution agrees in slope with
+$\phi_{\theta+1/M}$ on the cone. Comparison with $\phi_\theta$
+therefore costs at most $D^2 C_L\|V\|_2/M$ on the final ball.
+Sum before letting $\eta'$ tend to zero.
+
+For longer segments use at most $\lceil2/\inf n_p\rceil$
+pieces of length at most one, reducing the radius by elapsed
+time and using the original solutions at each new face.
+The infimum on the enlarged family is positive. Approximate
+each physical perturbation separately on its fixed plane at its
+own launch by contractive smoothing. Strong slope convergence
+passes the estimate on every finite ball after restoring the
+affine parts. Integration of the velocity difference on the
+fixed final ball gives the second line of \eqref{ev:balls}.
+\end{proof}

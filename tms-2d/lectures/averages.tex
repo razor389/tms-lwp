@@ -1,0 +1,168 @@
+\lecture{Averaging along chords of the immersion}
+
+How can scalar waves help with a one-form whose spatial curl is nonzero? At a given time that curl might be huge. We only control its time integral. Average over a short time before matching a trace. The average should also single out wavelength $r=\lambda^{-1}$ and commute approximately with frame derivatives.
+
+Take a closed interval $J$ with $|J|\ge8\eta r$, $0<\eta<1/16$. Here $\eta$ is a small width, no longer a frequency label. On the first closed half use $\iota=+1$ and on the second $\iota=-1$. Write $D$ for either half. Let $k,\varphi$ be smooth nonnegative functions of integral one, supported in $(1,2)$ and $|z|<1/8$ respectively, with $\varphi$ radial. Use
+\[
+ k_\iota(\tau)=\eta^{-1}k(\iota\tau/\eta),\qquad
+ K_\iota(\tau,z)=k_\iota(\tau)(-\Delta\varphi)(z).
+\]
+The spatial factor has zero mean. In flat space the average of $G(t+r\tau,x+rz)$ against $K_\iota$ is a time average followed by the spatial multiplier $b_0(rD_x)$, where
+\[
+ b_0(\zeta)=|\zeta|^2\int e^{iz\cdot\zeta}\varphi(z)\,dz,\qquad
+ |b_0(\zeta)|\lesssim\min(|\zeta|^2,|\zeta|^{-2}).
+\]
+The integral is at least $\cos(1/2)$ on $1/4\le|\zeta|\le4$. Cut the reciprocal $1/b_0$ off there, keeping it unchanged on $1/2\le|\zeta|\le2$. The associated rescaled inverse has uniformly bounded $L^1$ kernel on the output block $P_j$.
+
+This profile both suppresses low frequencies and permits recovery on the target annulus. The zero of order two will pay for division by $|\zeta|^2$ in the two-sign trace matrix. The time width $\eta r$ is shorter than a wavelength. Its sign is chosen to sample only inside the interval, independently of the temporal wave sign.
+
+\where{Sections 6.3--4, (6.7)--(6.10) and (6.14). Shorter intervals will use Bernstein.}
+
+\leaf{Which displacement should the kernel see?}
+
+Take events $P=(t,x)$, $R=(t',y)$, $h=R-P$. Let $e^{(j)}$ be the normalized frame of Lecture 5 stopped at $s_j=S_jq$ and $\bar e^{(j)}=E_{s_j}e^{(j)}$ its ambient columns. Similarly $\bar e=E_q e$. The map $\pi_P=m^{-1}\bar e^{(j)}(P)^T\bar m$ gives the coefficients of tangential projection in that frame. Define
+\[
+ \theta=\pi_P(X(R)-X(P))/r,\qquad
+ \mathcal T f(P)=\int_{J\times\mathbb R^2}r^{-3}K_\iota(\theta)f(R)\,dV_{\bg}(R).
+\]
+The measure is graph volume and $r^{-3}$ rescales one time and two space variables. The shape uses the stopped frame. To transport a form use the limiting frame and dual coframe $e^a(e_b)=\delta^a_b$,
+\[
+ G_*=\sum_a\mathcal T(G(e_a))e^a .
+\]
+Write $v=s_j(P)$ and $\mathfrak r=F(R)-F(P)-v(h)$. Then
+\[
+ r\theta=e^{(j)}(P)^{-1}(h+U_v\mathfrak r),\qquad
+ \mathfrak r=\int_0^1(q(P+lh)-v)(h)\,dl .
+\]
+Thus $|r\theta-h|\lesssim\varepsilon|h|$. For $\varepsilon$ sufficiently small relative to $\eta$, support forces $|h^{\rm sp}|\le r$ and $\eta r/2\le\iota h^0\le3\eta r$. All inputs lie strictly inside $J$, even when $P$ lies on a face.
+
+To see the point of the chord, multiply a fixed smooth $F$ by a small parameter and retain its linear terms. Lecture 5 gives $e^{(j)}=I-U_0\otimes s_j$ to first order. Hence $r\theta$ is $h+U_0(F(R)-F(P))$ to that order. Simultaneous differentiation at both endpoints produces a slope difference. The first variation of the two frame directions acting on $h$ cancels it. The next page makes this heuristic uniform.
+
+\where{Section 6.3. A constant ambient vertical $Z$ enters both the frame and chord calculations.}
+
+\leaf{The simultaneous derivative}
+
+Put $M_h^2=\int_0^1 B(t+lh^0)^2dl$. The crucial bound on the support is
+\[
+ |(e_b^P+e_b^R)\theta|\lesssim B(t)^2+B(t')^2+M_h^2 .
+\]
+There is no $r^{-1}$ left. Indeed $|\partial s_j|\lesssim r^{-1/2}B$ and $\sum_{l>j}d_l\lesssim\sqrt r B$ by Cauchy--Schwarz. On the segment the change of $s_j$ is $O(\sqrt r M_h)$, so $|\mathfrak r|\lesssim r^{3/2}M_h$. Expand $r(e_b^P+e_b^R)\theta$ as
+\[
+ (e_b^P\pi_P)(X(R)-X(P))+\pi_P(\bar e_b(R)-\bar e_b(P)).
+\]
+In the first term the tangential derivative of the stopped frame costs $O(B(t)^2)$ times $O(r)$. Its normal derivative costs $O(r^{-1/2}B(t))$ times $a_v|\mathfrak r|$. In the second term first integrate the stopped frame derivative along the segment. The normal part gains $|\pi_P\nu(s_j)|\lesssim|s_j-v|\lesssim\sqrt r M_h$, giving $O(r M_h^2)$ overall.
+
+For the remaining tails use $\bar e^{(l)}-\bar e^{(l-1)}=\nu(s_l)\otimes O(d_l)+O(d_l^2)$. The Gram correction is quadratic since projection changes the Gram matrix by minus the outer square of the removed row. At either endpoint $A$ the normal gains $|s_l(A)-v|\lesssim\sqrt r(M_h+B(A^0))$. Sum and divide by $r$.
+
+Integration by parts against graph volume gives the kernel of $[e_b,\mathcal T]$, for $k_r=r^{-3}K_\iota(\theta)$,
+\[
+ (e_b^P+e_b^R)k_r+k_r(\operatorname{div}_{\bg}e_b)(R).
+\]
+At fixed $h$, translating $t$ by $lh^0$ stays in $J$. Each squared weight therefore costs at most $\mathcal I(J)$ after time integration.
+
+\question{If a kernel $k(P,R)$ is integrated with density $\varrho(R)$, derive the divergence term including its sign. Which boundary term did the inward choice remove?}
+\where{Section 6.3, especially (6.12)--(6.13).}
+
+\lecture{From scalar waves to arbitrary one-forms}
+
+The goal is Proposition 4.2. On any closed $I$ of mass $|I|+\mathcal I(I)\le\delta\lambda^{-1/3}$ on our small smooth graph, for $j\ge1$,
+\[
+ \|P_jG\|_{L^2(I,L^\infty)}
+    \lesssim\lambda^{2/3}\mathcal E_I(G),\qquad
+ \mathcal E_I(G)=\sup_I\|G\|_2+\|\mathcal LG\|_{L^1(I,L^2)} .
+\]
+There is no input band condition. Let $J\subset I$, $E=\sup_J\|G\|_2$, $F_J=\|\mathcal LG\|_{L^1(J,L^2)}$ and $N_D(G)=\lambda^{-2/3}\|P_jG\|_{L^2(D,L^\infty)}$. First take $|J|\ge8\eta r$ and use each inward half $D$.
+
+Writing $w_a=G(e_a)$ and $\bD_{e_b}e_a=A_{ba}^ce_c$, the equations are the trace and antisymmetric part of $e_bw_a-A_{ba}^cw_c$. Commute the average through these expressions. Lecture 10 bounds the kernel commutator and Lecture 5 bounds both connection terms by $B^2$. Translation preserves spatial $L^2$. Thus
+\[
+ \sup_D\|G_*\|_2\lesssim_\eta E,\qquad
+ \|\mathcal LG_*\|_{L^1(D,L^2)}
+ \lesssim_\eta F_J+\mathcal I(J)E .
+\]
+For example, commuting $e_bw_a-A_{ba}^cw_c$ produces $[e_b,\mathcal T]w_a+\mathcal T(A_{ba}^cw_c)-A_{ba}^c\mathcal T w_c$. Even though the last two terms have no small difference of coefficients, each has a connection factor controlled by $B^2$ at one endpoint. This is enough at the unweighted energy level.
+
+Let $G^\flat$ denote the flat average. Relative to $h=r(\tau,z)$ the matrix on $G(P+h)$ is $C_h=K_\iota(\theta)\varrho(P+h)e(P)^{-T}e(P+h)^T$. It differs from $K_\iota(\tau,z)I$ by $O_\eta(\varepsilon)$ in spatial $C^{1/3}$ uniformly on the box. Indeed for $q,e$ the terms up to scale $d^{-1}$ cost $C\varepsilon d(d^{-1})^{2/3}$ in a difference of size $d$, and the tail costs $C\varepsilon d^{1/3}$. Apply the segment formula for the chord. In particular $\sup_D\|G_*-G^\flat\|_2\lesssim_\eta\varepsilon E$.
+
+\where{Sections 6.3--4. The estimate also applies to the locally smooth remainders with finite energy below.}
+
+\leaf{Recovering the form before matching a wave}
+
+The last $L^2$ estimate followed by Bernstein would cost $\lambda$ instead of $\lambda^{2/3}$. Commute the output projection first. Its kernel times $|x|^{1/3}$ has $L^2$ norm $C\lambda^{2/3}$, hence
+\[
+ \|[P_j,C]w\|_\infty\lesssim\lambda^{2/3}[C]_{C^{1/3}}\|w\|_2,\qquad
+ N_D(G_*-G^\flat)\lesssim_\eta\varepsilon(N_J(G)+E).
+\]
+The term with $C$ outside $P_j$ uses the small supremum of the coefficient error. This argument still allows arbitrary high inputs.
+
+To undo the short time average, put $U=P_jG$, $W^\alpha=P_j(\varrho H^{\alpha\beta}G_\beta)$, $V=(-W^0,U_1,U_2)$. For $\mathcal LG=(f,\Omega)$, use the conservative row
+\[
+ \partial_t V_0=\partial_i W^i-P_j(\varrho f),\qquad
+ \partial_t V_i=\partial_i U_0+P_j\Omega_{0i}.
+\]
+We avoid differentiating the coefficients in $W^0$ separately. The commutator gives $\|V-U\|_\infty\lesssim\varepsilon(\|U\|_\infty+\lambda^{2/3}E)$. Bernstein on projected fluxes gives
+\[
+ \|\partial_t V\|_\infty\lesssim\lambda\big(\|U\|_\infty+
+             \varepsilon\lambda^{2/3}E+\|\mathcal LG\|_2\big).
+\]
+To see the time integration explicitly, put $v(t)=\|U(t)\|_\infty$, $f_*(t)=\|\mathcal LG(t)\|_2$ and $a=2\eta r$. Extend these bounds by zero. The variable terms integrated along a shift are dominated by $\lambda{\bf1}_{[-a,a]}*(v+f_*)$. Young gives
+\[
+ \|\lambda{\bf1}_{[-a,a]}*(v+f_*)\|_2
+ \le 2a\lambda\|v\|_2+\sqrt{2a}\lambda\|f_*\|_1 .
+\]
+Here $2a\lambda=4\eta$ is small, independently of the wavelength. After division by $\lambda^{2/3}$ the source costs $C\sqrt\eta\,r^{1/6}F_J$. Invert $b_0$ on the annulus and combine the halves. Absorb $\sqrt2(C\eta+C_\eta\varepsilon)N_J(G)$ to get
+\[
+ N_J(G)\lesssim_\eta E+F_J+\sum_{D}N_D(G_*).
+\]
+\where{Section 6.4, (6.15)--(6.18). Choose the width first and then the graph threshold.}
+
+\leaf{Matching one time trace despite the curl}
+
+Use the comparison waves on $D$ and their chosen time $s\in D$. Let $H^\flat=G^\flat(s)$ and $\mathbb P=\operatorname{diag}(1,\xi\otimes\xi/|\xi|^2)$ in Fourier variables. With the band projection $\Pi$ of Lecture 6 we have
+\[
+ \|(1-\Pi)H^\flat\|_2\lesssim(c_-^2+c_+^{-2})E,\qquad
+ \|(1-\mathbb P)H^\flat\|_2\lesssim\eta^{-1}F_J .
+\]
+The first is the decay of $b_0$. For the second, at almost every input time $|\xi|$ times the length of the perpendicular spatial part equals $|\widehat\Omega_{12}|$. Division by $|\xi|$ after multiplying by $b_0(r\xi)$ costs at most $Cr$. The averaging density in actual time costs $C/(\eta r)$. The two factors cancel the wavelength. We never require a value of $\Omega_{12}$ at $s$.
+
+In coordinates the curl multiplier is $i(\xi_1\widehat G_2-\xi_2\widehat G_1)$. Dividing by $i|\xi|$ takes the scalar product with $\xi^\perp/|\xi|$. This gives precisely the missing component from Exercise 6. The zero set $\xi=0$ has no effect on the $L^2$ estimate.
+
+Set $w=(2r^2|D_x|^2)^{-1}\Pi H^\flat$ and $f=W_s^*w$. Quadratic vanishing of $b_0$ bounds $\|w\|_2$ by $CE$ uniformly in the lower edge. The trace matrix of Lecture 6 sends $w$ to $\Pi\mathbb P H^\flat$, so
+\[
+ \|f\|_2\lesssim_\chi E,\qquad
+ \|W_sf-\Pi\mathbb P H^\flat\|_2\lesssim_\chi(\varepsilon+\delta)E .
+\]
+The output norm includes frequencies outside the band. Propagate the remainder $R_D=G_*-d\psi_f$ by the energy current in both directions. Its source is $\mathcal LG_*-(\wave\psi_f,0)$. Using Lecture 9 gives
+\[
+ \begin{aligned}
+ N_D(d\psi_f)&\lesssim_\chi E,\\
+ \mathcal E_D(R_D)&\le C_\eta F_J+
+ [C_\eta(c_-^2+c_+^{-2})+C_{\eta,\chi}(\varepsilon+\delta)]E.
+ \end{aligned}
+\]
+The source term need not be small on $J$. A second subdivision will handle it.
+
+\where{Section 6.5, (6.19)--(6.20). The choice of $s$ can differ on the two halves.}
+
+\leaf{A finite supremum and an absorption}
+
+For fixed $I$, graph and $\lambda$, let $\mathfrak S$ be the supremum of $N_K(G)/\mathcal E_K(G)$ over nonzero locally $C^1$ forms of finite energy on all positive-length closed $K\subset I$. Include the remainders just constructed. Bernstein first gives $\mathfrak S\lesssim\lambda^{1/3}|I|^{1/2}<\infty$. This justifies subtracting a fraction of it from an inequality.
+
+For any test $K,G$, write $E_*=\mathcal E_K(G)$. Partition $K$ by masses $\kappa E_*$ of $\|\mathcal LG(t)\|_2dt$, retaining a last positive piece. Then
+\[
+ \#\{J\}\le n_*=1+\kappa^{-1},\qquad
+ \sum_J(F_J/E_*)^2\le\kappa\sum_J F_J/E_*\le\kappa .
+\]
+If $|J|<8\eta r$ use $N_J(G)\lesssim\lambda^{1/3}|J|^{1/2}E_*\lesssim E_*$. Otherwise use the preceding pages and $N_D(R_D)\le\mathfrak S\mathcal E_D(R_D)$. Adding squares over $J$ and taking the supremum gives
+\[
+ \begin{aligned}
+ \mathfrak S&\le C_{\eta,\chi}\sqrt{n_*}
+       +\mathfrak S(C_\eta\sqrt\kappa+\sqrt{n_*}\gamma),\\
+ \gamma&=C_\eta(c_-^2+c_+^{-2})+C_{\eta,\chi}(\varepsilon+\delta).
+ \end{aligned}
+\]
+Why does a large source become affordable? The coefficient of $\mathfrak S$ attached to that source has square sum at most $C_\eta^2\kappa$. By contrast, adding the source errors in absolute value would yield $C_\eta\sum F_J/E_*$, which need not shrink at all. This distinction is independent of the frequency arithmetic.
+
+Fix $\eta$ by recovery, then $\kappa$, then the band edges and cutoff, finally $\varepsilon,\delta$. Make each of the three error contributions less than $1/6$. This proves the uniform estimate. The source subdivision costs a fixed constant. The graph subdivision in Lecture 4 costs a power of frequency.
+
+\question{For $G=(0,\partial_2 g,-\partial_1g)$ stationary in flat space with $g$ at frequency $\lambda$, compute $F_J/E$ for $|J|=8\eta/\lambda$. Why is this a useful test for the transverse estimate?}
+\where{Section 6.6, completing Proposition 4.2. This proof did not use the first premise of Lecture 4.}

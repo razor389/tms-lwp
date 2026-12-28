@@ -1,0 +1,76 @@
+\extra{Solutions to Exercises 1--4}
+
+\ans{1}{Write $z=p_{\rm sp}$, $g=I+zz^T$ and $\beta=p_0g^{-1}z$. Then $g\beta=p_0z$ and $\beta^Tg\beta=p_0^2|z|^2/(1+|z|^2)$. The projected causal inequality becomes}
+\[
+ (v+\beta)^Tg(v+\beta)\le 1-p_0^2+\beta^Tg\beta
+           =\frac{Q(p)}{1+|z|^2}=n_p^2 .
+\]
+The center is $-\beta$. The original sum of two squares is at most one, so $|v|\le1$ regardless of the tilt. This also explains the sign in $D_p(y+\beta_p\sigma)$.
+
+\ans{2}{Write $c=\cosh x_1$ and $s=\sinh x_1$. The diagonal pairings are $-c^2+s^2=-1$ and $-s^2+c^2=1$, and the cross pairing vanishes. Since $\partial_1e_1=e_0$, $\partial_1e_0=e_1$, we have $[e_0,e_1]=s e_0-c e_1=-\partial_1$. Coordinate derivatives commute, so these cannot both arise from a coordinate chart. Even flatness does not make a chosen orthonormal frame a coordinate frame.}
+
+\ans{3}{Put $A=\tan t$. Then $A'=1+A^2$, $A''=2AA'$, $Q=(1+A^2)(1-x_2^2(1+A^2))>0$. Multiplying the nondivergence equation by $Q$ leaves $x_2[-(1+A^2)A''+2A(A')^2]=0$. At the origin $d\phi=0$ and only $\Theta_{02}=\Theta_{20}=1$ survive. Raising one time index changes sign, so $\mathcal V=-2$. Gauss gives $\bR_{0202}=-1$. A commuting orthonormal basis on a neighborhood would give coordinates by composing the commuting flows, making the metric constant and curvature zero.}
+
+\ans{4}{Put $a=\delta_0\lambda^{-1/3}$. The pulse touches at most two grid interiors of length $a$, one carrying at least $m/2$ of the extra mass. Inside the pulse each full mass piece has length $a/(1+m/\tau)$. The pulse meets $(m+\tau)/a+O(1)$ pieces of the mass partition, while the whole interval requires at most $1+(1+m)/a$. A large concentration changes the locations of cuts without changing the frequency exponent.}
+
+\extra{Solutions to Exercises 5--8}
+
+\ans{5}{The unbalanced sum is $(1+2^{-N/2})(1+2^{N/2})$, while the balanced sum is $1+2\cdot2^{-N/2}+1=2+2^{1-N/2}$. Here $B^2=2$. One can multiply the whole sequence by a small number without changing the ratio. Thus the elementary absolute estimate using an undivided derivative on the high block cannot be bounded by a universal multiple of $B^2$. This sequence calculation asserts no blowup for solutions.}
+
+\ans{6}{Write $\widehat\zeta=\zeta/|\zeta|$ and $\widehat\zeta^\perp=(-\zeta_2,\zeta_1)/|\zeta|$. The vector $(0,\widehat\zeta^\perp)$ is annihilated. For one sign the range is the single line spanned by $(-\sigma,\widehat\zeta)$. If its longitudinal coefficient is $a$, the time component must equal $-\sigma a$. With both signs, the sum and difference of these columns separately generate the longitudinal and time directions. Each eigenvalue there is $2|\zeta|^2$ for the sum of the original outer products.}
+
+\ans{7}{As $P_*=1+Md_I$ is constant, the integral is $Md_I/(1+Md_I)\le1$. In Gronwall this appears as a factor at most $\exp(C)$ multiplying a small quantity. In contrast, the equation $F'=M/P_*$, $F(s)=0$ can generate an order-one value on an interval with $Md_I\gg1$. Such intervals are possible even for small fixed $\delta$ at large frequency. This explains the use of $\mathcal B-I$ as the unknown.}
+
+\ans{8}{Write $\beta=a_{21}/a_{11}$ and $\mu(\theta)=\exp(-\int_0^\theta\beta(l)\,dl)$. Then $1/2\le\mu\le2$ for small errors and}
+\[
+ (\mu f)'=\mu\big((\det A_*/a_{11})p_\perp+g_1'-\beta g_1\big).
+\]
+Between any two strip points on one flank the derivative has fixed sign and magnitude at least $c\sqrt{d_0\nu}$. The endpoint values differ by at most $4\nu$, so the entire diameter is at most $(4/c)\sqrt{\nu/d_0}$. No connectedness is needed. An $O(\delta d_0)$ value error alone could widen a quadratic zero to width of order $\sqrt\delta$ in angle even as $\nu/d_0\to0$.
+
+\extra{Solutions to Exercises 9--12}
+
+\ans{9}{Set $\Phi=x\cdot\xi$ and $a=e^{-ix\cdot\xi}\chi(\xi)$ for a nonzero smooth cutoff $\chi$ on a fixed band. Input $\bar\chi$ produces the nonzero constant $(2\pi)^{-1}\int|\chi|^2$, outside $L^2(\mathbb R^2)$. The amplitude is pointwise bounded but its frequency derivatives grow with $x$. Multiplying it by a smooth spatial cutoff equal to one on a ball of radius $R$ gives finite output with norm growing at least like $R$. This tests the need for operator hypotheses.}
+
+\ans{10}{Differentiate the integral in $P$ and subtract $\int k\,e_b^\alpha(R)\partial_{R^\alpha} f(R)\varrho(R)\,dR$. Integration by parts on this second integral changes its sign. The derivative on $k$ gives $e_b^R k$ and the remaining term relative to graph volume is}
+\[
+ k\,\varrho^{-1}\partial_{R^\alpha}(\varrho e_b^\alpha)
+       =k\,\operatorname{div}_{\bg}e_b .
+\]
+There is no spatial boundary by support. The term on the two input time faces would involve the difference of the integrals of $k f\varrho e_b^0$. The inward support makes both zero separately.
+
+\ans{11}{For nonzero annular $g$, the divergence and mixed time-space curl vanish. The spatial curl is $-\Delta g$. Plancherel gives $E=\|\partial_xg\|_2$ and $F_J/E\simeq |J|\lambda=8\eta$. This form is entirely transverse. If the support is inside the target annulus, the flat time average leaves it stationary and the spatial profile keeps a fixed fraction of its norm. A bound by $C F_J$ with $C$ independent of $\eta$ would fail as $\eta\downarrow0$.}
+
+\ans{12}{For $L>j+k$ both minima defining the ratio equal one, so the ratio is one. The weighted entry is $2^{(j-L)/3}\min(1,2^{L-j-k})$. It grows up to $j=L-k$ and decreases thereafter. Its peak is $2^{-k/3}$. The two geometric tails have square sum comparable to $2^{-2k/3}$. The small factor emerges in the sum even though the pointwise ratio can be one.}
+
+\extra{Solutions to Exercises 13--16}
+
+\ans{13}{Take $V_j(t,x)=\sin(\lambda t)g_j(x)$ with a nonzero annular $g_j$. At $t$ approaching zero the denominator tends to zero while the numerator tends to $|\sin\tau|\|g_j\|_\infty$ for a fixed small $\tau\ne0$. In time square the fundamental theorem of calculus and Minkowski give a bound by $r|\tau|$ times the norm of $\partial_t V_j$ on a containing interval. The sinusoid tests only the translation inequality for a general function. It is not asserted to be a derivative array of an exact graph.}
+
+\ans{14}{Differentiate $r_j=-\langle W_j,W_j\rangle/2$ and take positive component norms. Then}
+\[
+ \|dr_j\|_{2,2}\lesssim\|W_j\|_{2,\infty}\|dW_j\|_{\infty,2}
+ \lesssim \lambda^{-1/2-1/3}c_j^2 .
+\]
+Two time suprema would give $\lambda^{-2/3}$ instead, leaving a factor $\lambda^{1/6}$ against $\|dy_j\|_{2,\infty}$. Square summability of $c_j$ does not control that weighted sum. For example $c_j=(1+j)^{-1}$ fails it.
+
+\ans{15}{Extend each sequence by zero at negative indices and write $K$ for the two-sided summable kernel of Lecture 15. If $a^{(n)}\to a$ in $\ell^2$, then $\|K*(a^{(n)}-a)\|_2\le\|K\|_1\|a^{(n)}-a\|_2$. First control this for all large $n$. Then take one tail cutoff controlling $K*a$ and the finitely many remaining sequences. Boundedness alone allows $a^{(n)}$ to be the unit mass at index $n$. Its convolution is a translate retaining a unit value at $n$.}
+
+\ans{16}{The compact set of slopes fixes finitely many plane radii and hence the constant $c$ before the data are cut off at infinity. Once $R$ is fixed the rescaled data have finite inhomogeneous norm, possibly very large. Smooth exterior cutoffs at radii $L\ge1$ are uniformly bounded Sobolev multipliers by weighted Fourier convolution. Approximate the data by a compactly supported smooth pair, take $L$ large enough to kill that pair and use the uniform bound on the difference. The required radius and number of interior patches can depend on the full data. Each patch still lives on the same rescaled time interval.}
+
+\extra{Reading the original arguments}
+
+\subhead{The companion draft}
+
+\emph{Local well-posedness for timelike minimal graphs in two space dimensions}, verification draft of 25 December 2026. Theorem 1.1, pp. 2--4, is the target. For the analytic core, read Proposition 5.1 before Sections 6--11. Check (9.2) on the tilted wave of Lecture 8 and (11.9) on both sides of the output frequency. For the flow read Sections 12--16 before returning to the localization of Section 2. The course is expository. It does not supply a separate expert verification or a claim of optimality.
+
+\subhead{Graph variables and balanced energies}
+
+Albert Ai, Mihaela Ifrim and Daniel Tataru, \emph{The time-like minimal surface equation in Minkowski space: low regularity solutions}, Inventiones Mathematicae 235 (2024), 745--891. Numbering follows \href{https://arxiv.org/pdf/2110.15296v2}{arXiv 2110.15296v2}. Compare Theorem 1.3 on p. 6, Lemma 7.4 on p. 56 and Section 11.1 on p. 111. In Sections 11.4--5 distinguish the input truncation $h$ from the output index $k$. Compare their (11.17), (11.23) and (11.25) with Lectures 2 and 4.
+
+\subhead{Immersions and balanced gauge}
+
+Georgios Moschidis and Igor Rodnianski, \emph{On well-posedness for the timelike minimal surface equation}, \href{https://arxiv.org/pdf/2504.01244v1}{arXiv 2504.01244v1} (2025). Read Definitions 2.2--3, Theorems 3.2--3 and Definition 4.2 together. Their $N$ is our lapse $n$, their $\hat n$ our $T$, their slice form $h$ corresponds to our $k$, and their normal-bundle-valued form $k$ plays the role of $\Theta$. Compare (2.23) with the first-order Codazzi system of Lecture 12.
+
+\subhead{Geometric notation}
+
+Sergiu Klainerman, Igor Rodnianski and J\'er\'emie Szeftel, \emph{The bounded $L^2$ curvature conjecture}, Inventiones Mathematicae 202 (2015), 91--216, \href{https://arxiv.org/pdf/1204.1767v3}{arXiv 1204.1767v3}. For the null hypersurface notation see Definition 5.3. The present proof uses its own graph identities and short-interval hypotheses. No Einstein vacuum theorem is used.

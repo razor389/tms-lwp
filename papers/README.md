@@ -1,6 +1,6 @@
 # Maintaining the reader PDFs
 
-The [main index](../README.md#papers) lists the three current drafts. The source of each
+The [main index](../README.md#papers) lists the four current drafts. The source of each
 date is the manuscript’s LaTeX date. Older review editions keep their original
 pagination, reports and archives.
 
@@ -9,6 +9,7 @@ pagination, reports and archives.
 | tms-2d.pdf | [Two space dimensions](../tms-2d/paper/tex/endpoint.tex) | [References](../tms-2d/paper/tex/references.tex) |
 | tms-3d.pdf | [Three dimensions at 11/4](../tex/endpoint.tex) | [BibTeX](../sources/refs.bib) |
 | tms-3d-lower.pdf | [Three dimensions above 8/3](../tms-3d-lower/publication/main.tex) | [References](../tms-3d-lower/publication/references.tex) |
+| tms-3d-endpoint.pdf | [Three dimensions at 8/3](../tms-3d-lower/endpoint/main.tex) | [References](../tms-3d-lower/endpoint/references.tex) |
 
 ## After a correction
 
@@ -25,7 +26,7 @@ pagination, reports and archives.
 
 Run `python -B tools/build_papers.py --check` to verify the edition without TeX.
 A stale input, modified PDF or mismatched table fails this check.
-Use `--force` to typeset all three again, for example after changing the TeX installation.
+Use `--force` to typeset all papers again, for example after changing the TeX installation.
 
 ## Native build
 
@@ -38,7 +39,8 @@ Set `TMS_TEX_BIN` to select a different directory of TeX executables.
 The builder copies only the manuscript inputs into a new directory under
 `.paper-build/`, prints that location and leaves the logs there. It reads the
 shared [KRS macros](../tex/krs.sty) and applies [print spacing](print.tex)
-without changing the master or its sections. BibTeX runs for the 11/4 paper.
+without changing the master or its sections. The [endpoint print settings](tms-3d-endpoint-print.tex)
+adjust the horizontal margins for the projection formulas in §2. BibTeX runs for the 11/4 paper.
 It compares auxiliary files until references settle and checks the TeX recorder.
 A build that encounters an unresolved reference, missing glyph or overfull box
 stops before replacing the public files. Shell escape is disabled. Warnings about

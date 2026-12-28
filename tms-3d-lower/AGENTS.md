@@ -51,6 +51,23 @@ in work/, update the [restrictions](notes/regularity.md) and dependency
 map, and link the next card in STATE.md. Run the [checks](README.md).
 Do not install software or publish material during a routine proof run.
 
+## Active publication priority from 28 December 2026
+
+The user has made a separate **unweighted endpoint paper** the
+primary task, starting at [L62](work/L62.md). This supersedes the
+earlier priority ordering below. Keep the strict paper, review
+editions and package frozen. Apply the same manuscript, source,
+review and audit workflow in [endpoint/](endpoint/README.md)
+with its own [register and provenance](notes/endpoint.md).
+Check every dependence on the strict paper against the exact
+companion version. Prove each changed hypothesis or conclusion.
+Continue the active endpoint publication card through substantive
+mathematics and independent review. Fold G-16 into this work.
+Keep supplementary experiments nonblocking. Before declaring
+readiness require independent joint review, a skeptical reading
+with only reader materials, editorial checks and the specialist
+package. No installation, external circulation or certification.
+
 ## Publication priority from 26 December 2026
 
 Finish the unified strict $s>8/3$ paper for external specialist
@@ -86,9 +103,11 @@ Track all uncertainties and prepare a specialist guide. Internal
 checks never constitute external certification. Report manuscript,
 objections and secondary research separately, including D2.
 
-## Standing workflow for continuations
+## Earlier standing workflow for continuations
 
-The primary goal is direct well-posedness for every $s>8/3$.
+The 28 December priority above governs. Preserve the research tracks
+below as supplementary work. The previous primary goal was direct
+well-posedness for every $s>8/3$.
 Keep the **active card** in [STATE.md](STATE.md) on the L-series.
 The persistent secondary goal is the unweighted $s=8/3$ endpoint.
 Continue [M0.B](work/M0.md) through [M0.B1](work/M0.B1.md)

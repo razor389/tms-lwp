@@ -1,0 +1,41 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{../../tex/krs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\hypersetup{hidelinks,pdftitle={Timelike minimal graphs in two space dimensions}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\setlength{\emergencystretch}{2em}
+\setcounter{tocdepth}{1}
+\newcommand{\lecture}[1]{\clearpage\section{#1}\hypertarget{lesson\thesection}{}}
+\newcommand{\leaf}[1]{\clearpage\subsection*{#1}}
+\newcommand{\extra}[1]{\clearpage\section*{#1}\addcontentsline{toc}{section}{#1}}
+\newcommand{\subhead}[1]{\par\smallskip\textbf{#1}\par\nobreak}
+\newcommand{\where}[1]{\par\smallskip{\footnotesize\textsc{Companion reading}\quad #1}\par}
+\newcommand{\note}[1]{\par\medskip\begingroup\leftskip=1em\rightskip=1em\emph{#1}\par\endgroup}
+\newcommand{\question}[1]{\par\medskip\hypertarget{ex\thesection}{}\hyperlink{sol\thesection}{\textbf{Exercise \thesection.}}\enspace #1\par}
+\newcommand{\ans}[2]{\par\medskip\hypertarget{sol#1}{}\hyperlink{ex#1}{\textbf{#1.}}\enspace #2\par}
+\newcommand{\diagram}[2]{\par\begin{center}\includegraphics[width=.95\linewidth]{figures/#1.pdf}\par\small #2\end{center}}
+\begin{document}
+\begin{center}
+{\LARGE Timelike minimal graphs in two space dimensions}\\[6pt]
+{\large A graduate course on the graph-coordinate argument}\\[5pt]
+16 lectures with worked problems
+\end{center}
+\tableofcontents
+\input{start}
+\input{primer}
+\input{foundations}
+\input{energy}
+\input{waves}
+\input{operator}
+\input{averages}
+\input{columns}
+\input{flow}
+\input{construction}
+\input{comparison}
+\input{problems}
+\end{document}

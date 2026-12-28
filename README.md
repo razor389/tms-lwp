@@ -1,6 +1,6 @@
 # Timelike minimal graphs in harmonic graph coordinates
 
-These three research drafts study local well-posedness for the scalar timelike minimal surface equation. The data are the initial graph height and its time derivative. All three proofs await independent expert verification.
+These four research drafts study local well-posedness for the scalar timelike minimal surface equation. The data are the initial graph height and its time derivative. All four proofs await independent expert verification.
 
 ## Papers
 
@@ -10,9 +10,12 @@ These three research drafts study local well-posedness for the scalar timelike m
 | Two dimensions | $H^{7/3}\times H^{4/3}$ | [PDF, 39 pp.](papers/tms-2d.pdf) | [LaTeX](tms-2d/paper/tex/endpoint.tex) | 25 December 2026 |
 | Three dimensions | $H^{11/4}\times H^{7/4}$ | [PDF, 49 pp.](papers/tms-3d.pdf) | [LaTeX](tex/endpoint.tex) | 22 December 2026 |
 | Three dimensions | $H^s\times H^{s-1}$ for $s>8/3$ | [PDF, 95 pp.](papers/tms-3d-lower.pdf) | [LaTeX](tms-3d-lower/publication/main.tex) | 27 December 2026 |
+| Three dimensions | $H^{8/3}\times H^{5/3}$ (unweighted endpoint) | [PDF, 35 pp.](papers/tms-3d-endpoint.pdf) | [LaTeX](tms-3d-lower/endpoint/main.tex) | 28 December 2026 |
 <!-- papers:end -->
 
-The two-dimensional paper treats the $7/3$ height exponent. In three dimensions the $11/4$ paper develops the geometric argument at that regularity, including a spacetime estimate for the second fundamental form. The $s>8/3$ paper extends the range of data and gives a separate uniqueness argument in a broader class. The **unweighted $s=8/3$ case remains open**.
+The two-dimensional paper treats the $7/3$ height exponent. In three dimensions the $11/4$ paper develops the geometric argument at that regularity, including a spacetime estimate for the second fundamental form. The $s>8/3$ paper extends the range of data and gives a separate uniqueness argument in a broader class.
+
+The [unweighted $s=8/3$ endpoint paper](papers/tms-3d-endpoint.pdf) is a sequel to the [$s>8/3$ paper](papers/tms-3d-lower.pdf). The [reading guide](tms-3d-lower/review/2026-12-28-endpoint-specialist-guide.md) identifies the estimates it uses from the earlier paper and the new argument at equality.
 
 After a reviewed correction, run `python -B tools/build_papers.py` to refresh the affected PDFs and this table. The root check flags stale editions. See [Maintaining the papers](papers/README.md) for the source map and verification steps. The older review PDFs below have their own pagination.
 

@@ -1,0 +1,124 @@
+\section{Observation and return to the graph}\label{sec:observation}
+
+\subsection{Summing the localized errors}\label{subsec:residual}
+
+\begin{proof}
+We prove Proposition~\ref{prop:observation}. It remains to treat
+$h\ge m^{-9/2}$ at high frequency. The heavy intervals were
+estimated in Section~\ref{sec:grid}. On the intervals removed by
+Proposition~\ref{prop:separated}, apply \eqref{eq:adaptive}
+directly to $W$. Their total squared cost is at most
+$C m^C\nu^{1/3}\lambda^2 A_0^2$ by \eqref{eq:children}.
+
+On the rest use \eqref{pr:return} for the entire half $S$.
+The difference there has spatial output frequency $\lambda$,
+so Bernstein bounds its squared observation by $C m^C\lambda^2 A_0^2$.
+Only now distribute the projected sum by cubes.
+At each time bound the spatial supremum squared by the sum of
+the squared suprema on $B_3$. The separated terms cost at most
+$C m^C \nu^{1/3}\lambda^2 A_0^2$ by \eqref{eq:sep} and Cauchy
+over labels. There are boundedly many retained terms per cube,
+including the possibility of two full signs.
+
+On each surviving $I$ use Proposition~\ref{op:comparison}.
+The principal waves cost in summed square at most
+$C\lambda^2m A_0^2$ per interval, since $P_j$ has bounded
+kernel mass. We give the details for the residual
+$Z_{C,\kappa}=V_\kappa-d\psi_{C,\kappa}$, which has both sources
+\[
+ \mathcal L Z_{C,\kappa}=\mathcal L V_\kappa-
+                               (\wave\psi_{C,\kappa},0).
+\]
+From the common time $s$ of that proposition use balls shrinking
+from $B_{12}$ at speed two in both time orders. The energy argument
+of \eqref{eq:localenergy} bounds the energy on $B_{10}$ by the
+initial norm on $B_{12}$ and the two source norms there. In
+reverse time use the opposite spatial current and divergence.
+Now multiply by a stationary cutoff $\eta_C$ equal to one on
+$B_7$, supported in $B_9$, with $|\partial_x\eta_C|\lesssim R^{-1}$.
+Both added sources cost at most a constant times the local
+energy since $d/R\le1$. Thus
+\begin{equation}\label{eq:residual}
+ \sum_{I,C,\kappa}\mathcal E_I(\eta_C Z_{C,\kappa})^2
+ \lesssim
+ \left((m^{-5}+m^C\nu^{-1/3})\frac{h}{R}+m^C\right)A_0^2 .
+\end{equation}
+Here and below the sum is over surviving intervals and retained
+pairs. The two terms multiplied by $h/R$ are the squared wave
+error and initial mismatch in \eqref{op:square}. To see why the
+last term has no such multiplier, fix any one of the global
+fields $V_\kappa$, including a possible full sign. Then
+\[
+ \sum_{I,C}
+ \|\mathbf1_{B_{12}}\mathcal L V_\kappa\|_{L^1_I L^2}^2
+ \lesssim
+ \sum_I\|\mathcal L V_\kappa\|_{L^1_I L^2}^2
+ \le\|\mathcal L V_\kappa\|_{L^1_S L^2}^2
+\]
+by Minkowski and bounded overlap. Sum over the polynomial list
+using \eqref{pr:bounds}.
+
+Apply \eqref{eq:adaptive} to each localized residual. By
+\eqref{eq:children} the multiplier on the right of
+\eqref{eq:residual} is at most $C\lambda^2m^4$.
+On $B_3$ the omitted part of $P_j Z_{C,\kappa}$ costs in
+summed square per $I$ at most
+$C_Nm^C\lambda^3 d(\lambda R)^{-N}A_0^2$.
+For each common $V_\kappa$ use the exterior kernel sum in
+\eqref{eq:localobserve}. For the individual waves use the
+exterior $L^2$ kernel norm and the summed energies in
+\eqref{op:square}. This proves the bound also for infinitely
+many cubes, by first taking finite sums.
+
+Since $h/R\ge\nu m^{-11/2}$, the residual and principal waves
+together cost at most $C\lambda^2 m(h/R)A_0^2$.
+Altogether, after division by $\lambda^2$, the squared
+observation is bounded by
+\[
+ C\big(\nu x_K+\nu h+m^C\nu^{1/3}\big)A_0^2
+ \lesssim\nu(x_K+h^{1/3})A_0^2.
+\]
+The polynomial losses are confined to terms with a strict power
+saving in frequency. This proves \eqref{eq:observation}.
+\end{proof}
+
+\subsection{An estimate on every subinterval}\label{subsec:mass}
+
+\begin{proposition}\label{prop:mass}
+Under \eqref{eq:bootstrap}, for sufficiently small $\varepsilon$,
+every closed subinterval $K\subseteq J$ of positive length and either initial
+face of $J$,
+\begin{equation}\label{eq:mass}
+ X_j(q,K)\lesssim c_j(K)^2(h^{1/3}+x_K)\quad(j\ge0),\qquad
+ x_K\lesssim e_{\rm in}^2h^{1/3}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For $j\ge1$ and $\lambda h\ge1$ use the column $G_j$ defined
+on each of the two halves of $K$. By \eqref{pr:unsigned},
+\eqref{eq:observation} and \eqref{eq:column},
+\[
+ X_j(q,K)\lesssim
+ \lambda^{-1}\sum_S\|P_j G_j\|_{L^2_S L^\infty_x}^2
+      +\lambda D_j^2 x_K
+ \lesssim\lambda\nu D_j^2(h^{1/3}+x_K).
+\]
+Here $\lambda\nu D_j^2=c_j(K)^2$. For $\lambda h\le1$,
+including the ball, Bernstein and the definition of $b_j$ give
+\[
+ X_j(q,K)\lesssim \lambda^2 h D_j^2
+          =(\lambda h)^{2/3}h^{1/3}c_j(K)^2 .
+\]
+Sum using \eqref{eq:input}. This gives
+$x_K\le C e_{\rm in}^2(h^{1/3}+x_K)$.
+Fixing all preceding thresholds first and then requiring
+$C\varepsilon^2\le1/2$ proves \eqref{eq:mass}.
+\end{proof}
+
+In this deduction only the observations of the actual high
+columns are needed. Allowing an arbitrary high one-form in
+Proposition~\ref{prop:observation} facilitates the comparison
+with a wave, whose gradient need not be a geometric column.
+The lower waves in \eqref{eq:witness} must still come from
+the graph defining the metric.

@@ -2254,6 +2254,681 @@ def d124_returns():
     print("PASS  D-125e strip, time integral and marked powers")
 
 
+def a08_paths():
+    # Common signed quadratic. Include zeros and a terminal partial block.
+    for d in (1, 2, 3):
+        size = 4*d + 1
+        blocks = [range(i, min(i+d, size)) for i in range(0, size, d)]
+        alpha = [((i+1) % 4) for i in range(size)]
+        masses = [sum(alpha[i] for i in block) for block in blocks]
+        def entry(i, k):
+            return (-1)**(i+k)*(1+abs(i-k))
+
+        total = sum(alpha[i]*alpha[k]*entry(i, k)
+                    for i, k in product(range(size), repeat=2) if abs(i//d-k//d)>1)
+        expectation = F(0)
+        for bits in product((0, 1), repeat=len(blocks)+1):
+            marked = [b for b, mass in enumerate(masses)
+                      if mass and bits[b:b+2] == (1, 0)]
+            for b, c in product(marked, repeat=2):
+                if b == c:
+                    continue
+                require(abs(b-c)>1, "A-09 neighboring marks")
+                sample = sum(F(alpha[i]*alpha[k], masses[b]*masses[c])*entry(i, k)
+                             for i in blocks[b] for k in blocks[c])
+                expectation += F(masses[b]*masses[c], d)*sample
+        require(16*d*expectation == total*2**(len(blocks)+1), "A-09 sparse signed sum")
+    print("PASS  A-09 common samples, signs and incomplete blocks")
+
+    # Weighted time intervals for a directed graph in increasing time.
+    edges = [(i, k) for i in range(5) for k in range(i+2, 5)]
+    for mask in product((0, 1), repeat=len(edges)):
+        arrows = [pair for pair, active in zip(edges, mask) if active]
+        weights = (2, 0, 4, 1, 3)
+        start = []
+        for k in range(len(weights)):
+            start.append(max((start[i]+weights[i] for i, j in arrows if j == k), default=0))
+        require(all(start[i]+weights[i]<=start[k] for i, k in arrows), "A-09 arrow-free layers")
+        longest = max(sum(weights[i] for i in seq) for seq in
+                      ([i for i in range(5) if select[i]] for select in product((0, 1), repeat=5))
+                      if all(pair in arrows for pair in zip(seq, seq[1:])))
+        require(max(a+w for a, w in zip(start, weights)) == longest, "A-09 chain length")
+    print("PASS  A-09 weighted reach and layers")
+
+    # Dyadic area bound at the crossing of h/d and X*(nu/b)^(3/2)*sqrt(d).
+    for u, v, w in product((1, 2, 7), repeat=3):
+        h, x, ratio = F(1, u**3), F(1, v**3), F(w**2)
+        split = F(v**2, u**2*w**2)
+        require((h/split)**2 == x**2*ratio**3*split and
+                h/split == ratio/(u*v**2), "A-09b pair area")
+    print("PASS  A-09b flat pair area balance")
+
+    # Unrounded scales with y'/m=a^2, h=b^6, n=nu*h^(1/3)/m.
+    for nu, a, b, m in product((2**12, 2**30), (F(1,2), F(1,17)), (F(1), F(1,3)), (13, 71)):
+        lam, h = nu**3, b**6
+        count, coarse = nu*a**2, nu**2*a/b**3
+        require(coarse**2*h == lam*count and count*coarse/lam == a**3/b**3,
+                "A-09d quantile mass")
+        radius = h*m/(nu*b**2)
+        fixed_sq = lam/radius
+        require((F(m*lam, nu)**2)/fixed_sq == m**3*b**4, "A-09d moving tube coefficient")
+    powers = [F(3, 2)]
+    for _ in range(3):
+        powers.append(F(3, 2)*(1+powers[-1]))
+    require(powers[1:] == [F(15, 4), F(57, 8), F(195, 16)], "A-09d depth powers")
+    print("PASS  A-09c and A-09d quantiles, tube coefficient and finite depth")
+
+
+def d128_currents():
+    # Orthonormal frame, signature (-+++), Y = (1,1,0,0).
+    for u, v, w, z in product(range(-2, 3), repeat=4):
+        trace = -u*u + v*v + w*w + z*z
+        s00 = u*u + F(trace, 2)
+        sy0 = s00 + u*v
+        sy1 = (u+v)*v - F(trace, 2)
+        norm = sy1**2 + (u+v)**2*(w*w+z*z)
+        require(2*sy0 == (u+v)**2+w*w+z*z and sy0**2 == norm,
+                "D-129d null current")
+        require(sy0+sy1 == (u+v)**2 and sy0 >= 0, "D-129d generator contraction")
+    print("PASS  D-129d signed stress and two positive currents")
+
+    # Each first failing parent pays one count. Test the two geometric crossovers
+    # in radius powers and the incoming sums on nonuniform dyadic charge trees.
+    first, second = F(1,3), F(3,5)
+    require(first == (1-first)/2 and (1-second)/2 == second*first == F(1,5),
+            "D-129d leaf balance")
+    for charges in product((0, 1, 3), repeat=8):
+        total = sum(charges)
+        if total == 0:
+            continue
+        for r in (F(1, 2), F(1, 16), F(1, 256)):
+            stack = [(0, 8)]
+            counts = {}
+            while stack:
+                i, span = stack.pop()
+                t = F(span, 8)
+                mass = F(sum(charges[i:i+span]), total)
+                if t*mass*mass > r and span>1:
+                    stack.extend([(i, span//2), (i+span//2, span//2)])
+                elif span < 8:
+                    counts[t] = counts.get(t, 0)+1
+            for t, num in counts.items():
+                require(num*t <= 1 and num*num*r <= 8*t, "D-129d disjoint split parents")
+    print("PASS  D-129d stopped intervals, incoming masses and radius powers")
+
+    # Powers of nu in L^(2/3) R^(4/5), and m in the two D-128 thresholds.
+    for radius, gain in ((2, F(1,10)), (F(31,16), F(1,20))):
+        require(F(2,3)*F(9,4)-F(4,5)*radius == -gain, "D-129d tube margin")
+    for eta, nested in ((-F(3,8), 0), (-F(1,8), -F(1,4))):
+        require(1-F(1,8)+nested+eta == F(1,2), "D-128 event thresholds")
+        require(-1-eta < eta-F(1,8), "D-129d unmarked event")
+    print("PASS  D-128 direct and nested costs, D-129d contraction gain")
+
+    # A common shifted profile, angular and projected screen exponents.
+    sig = -F(1, 4)
+    for e in (sig, sig/2, F(0)):
+        a = (sig+e)/2
+        require(sig-a+e/2 == sig/2 and 2*a-e == sig,
+                "D-129b mismatch shell")
+    require(1+sig-F(1, 2) == F(1,4) and 1+2*sig == F(1,2),
+            "D-129b direct and nested ratios")
+    require(F(15,7)*F(7,3) == 5 and 10*F(7,3) > 13+6,
+            "D-129 transverse high threshold")
+    require(1+F(1,4)+F(3,8)+1 == F(21,8), "D-129 remaining signed band")
+    print("PASS  D-129 high cutoffs and D-129b angular margins")
+
+    # The integrated velocity error is charged once per leaf and reappears
+    # with R/t per length, starting at the smallest non-root length t > R/8.
+    for n in range(30):
+        r = F(1, 2**n)
+        require(sum(r*2**k for k in range(n+3)) < 16, "D-129e velocity error")
+    require(F(3,2)-2 < -F(1,10) and -F(1,10)/2 == -F(1,20),
+            "D-129e mixed charge")
+    # m exponents. The marking at kappa separates the two frequency prices.
+    kappa = -F(1,4)
+    require(1-kappa == F(5,4) and 0 < -2*kappa < 1 and 1+2*kappa > 0,
+            "D-129c marked price and separation")
+    require(F(3,2)-F(3,4) == F(3,4) and F(3,2)*F(2,3) == 1,
+            "D-129c two-label subdivision and short spans")
+    print("PASS  D-129c marked observations and D-129e causal averaging")
+
+
+def g12_physical():
+    # Scaled samples, compatible height and translated field, including the ball.
+    r = F(5, 3)
+    delta = r - F(3, 2)
+    for d, l in product(range(17), repeat=2):
+        field = (2 - r) * max(0, d - l) + r * max(0, l - d)
+        primitive = (2 - r) * d + delta * l
+        require(min(field, primitive) >= delta * abs(d - l),
+                "G-13d lattice return")
+    for b, t, x, outside in ((r, 0, F(1, 2), 0), (r - 1, 0, F(1, 2), -1),
+                             (F(1, 2), F(1, 2), 0, -delta)):
+        require(t + 3 * x - b + outside == -delta, "G-13b physical dilation")
+        require(min(4 - b, b) >= F(1, 2) and 4 - b >= 2,
+                "G-13b separate interval suprema")
+        require(min(2 - b, b, delta, F(1, 4)) > F(1, 8), "G-13d envelope slack")
+        require(min(2 - b, b, F(1, 4)) - delta == F(1, 12),
+                "G-14d residual decay with the exact data exponent")
+    # Remaining powers of m for the main grid at length m/nu.
+    d, M, x, log_cost = 1, -10, 4, 1
+    children = F(d + 2 * x, 3)
+    require((M + d + x, x - M, children) == (-5, 14, 3),
+            "G-05 deformation, uncorrected forcing and adaptive count")
+    require(children + log_cost + M + d + x == -1 and log_cost == d,
+            "G-05 residual and principal prices")
+    require(F(d - x, 3) + log_cost == 0,
+            "G-05 heavy length and Holder count")
+    require(1 + F(1, 3) == 2 * (r - 1) and 1 - F(1, 3) == 2 - 2 * (r - 1),
+            "G-05 return on long and short intervals")
+    for n, a, l in product(range(9), repeat=3):
+        require(4 * max(0, n - l) + max(0, l - a) >= max(0, n - a),
+                "G-13b tail contraction")
+    # Tilting affects the spatial/time Jacobians independently of the dilation.
+    for n, det, R in product((F(1, 9), F(1, 2), F(1)), (1, 2, 7),
+                             (F(1, 2), F(1, 128))):
+        require((R**3 / (n * det)) * n * det / R**3 == 1,
+                "G-13b physical time face")
+        require((R / n)**3 * R**7 * (n / R) * (det / R**3)**3 == det**3 / n**2,
+                "G-13c cubed price after projection")
+    for t, s in product((F(i, 8) for i in range(-4, 5)), repeat=2):
+        require(2 <= 3 - abs(t - s) and 3 < 4 - max(abs(t), abs(s)),
+                "G-13e common base and output")
+    print("PASS  G-12 sampled traces, tails, time faces and physical observation powers")
+
+
+def g08_localization():
+    # Side normal along x1, arbitrary spatial tilt in the x1,x2 plane.
+    for v, w1, w2, eps in product((0, F(-3, 5), F(4, 3)), (-1, 0, 2),
+                                    (0, F(1, 2), 2), (-1, 1)):
+        g = F(1 + w1**2 + w2**2)
+        q = g - v**2
+        if q <= 0:
+            continue
+        n2 = q / g
+        beta = v * w1 / g
+        require(0 < n2 <= 1 and 1 - eps * beta > 0, "G-09 face orientation")
+        a2, d2 = (1 - eps * beta)**2 / n2, 1 - w1**2 / g
+        require(a2 - d2 == (v - eps * w1)**2 / q, "G-09 signed moving flux")
+    # A shifted comparison can cross the older launch in either time direction.
+    for sign, a, b in product((-1, 1), range(8), range(8)):
+        start, target = F(2, 3), F(2, 3) + sign * F(7, 8)
+        old, new = start + sign * F(a, 8), start + sign * F(b, 8)
+        base = 1 - abs(new - start)
+        require(max(abs(old - new), abs(target - old)) < 1 and
+                base - abs(target - new) == 1 - abs(target - start), "G-09e fixed ball")
+    r = F(5, 3)
+    rho = r - F(3, 2)
+    for i, l in product(range(12), range(-11, 12)):
+        centered = (1 - rho) * max(-l, 0) + rho * max(l, 0) + (2 - r) * i
+        require(centered >= rho * abs(l - i), "G-09b centering and cutoff")
+        if l >= 0:
+            field = (2 - r) * max(i - l, 0) + r * max(l - i, 0)
+            require(field >= rho * abs(l - i), "G-09b rescaled field")
+    # G-09d (4) before inversion of the annular derivative.
+    for a in (F(11, 28), F(12, 28), F(13, 28)):
+        connection = 3 * (F(1, 2) - F(2, 7) + F(1, 6) - (F(1, 2) - a))
+        require(max(2 * a, connection) <= 7 * a / 3, "G-09d mixed exponents")
+    # Central phases in units of pi in the compact velocity example.
+    for k in (3, 7, 101, 1009):
+        speed = 1 - F(1, 2 * k)
+        require(speed**2 >= F(1, 2) and 2 * k * speed == 2 * k - 1,
+                "G-09f time phase separation")
+    print("PASS  G-08 cone orientation, shifted launches, extension, Hessian and phase powers")
+
+
+def g04_endpoint():
+    # Apply the exponential weights before taking the separate suprema.
+    slopes = F(1, 3), F(2, 3)
+    require(min(s - F(1, 4) for s in slopes) == F(1, 12), "G-05d reciprocal weight")
+    for b in range(1, 19):
+        for j, l in product(range(b, b + 7), range(b)):
+            if 2 * l < b:
+                require(2 * (j - l) * slopes[0] >= F(b, 3), "G-05c squared low input")
+            require(F(j - l, 2) == F(b - l, 2) + F(j - b, 2), "G-05d trace tail")
+    # Jacobi normal product. Any tie can use the original order of slots.
+    base = [F(2, 7), F(2, 7), F(3, 7)]
+    for indices in product((0, 1, 4, 13), repeat=3):
+        lo, _, hi = sorted(range(3), key=indices.__getitem__)
+        a = base.copy()
+        a[lo] += F(1, 28)
+        a[hi] -= F(1, 28)
+        require(sum(a) == 1 and min(a) >= F(1, 4) and max(a) < F(1, 2),
+                "G-05b Jacobi time exponents")
+        powers = [7 * x / 3 - y for x, y in zip(a, (F(2, 3), F(2, 3), F(1)))]
+        require(sum(i * p for i, p in zip(indices, powers)) == -F(max(indices) - min(indices), 12),
+                "G-05b Jacobi frequency gain")
+    # Count the radius for terminal variation, smoothing and fixed target separately.
+    for propagation, cutoff in product((1, 2, 19), (F(1, 2), F(1), F(3))):
+        smooth = F(1)
+        negative = target = smooth / (2 * propagation)
+        tails = negative / max(1, cutoff)
+        radius = min(tails, target / (2 * propagation))
+        require(cutoff * radius <= negative and propagation * negative <= smooth / 2 and
+                propagation * radius <= target / 2 and propagation * target <= smooth / 2,
+                "G-05e restart radii")
+    # G-06 (R1)–(R3). Keep m for the logarithm and P=m^a for the time grid.
+    for a in (1, 3):
+        length, mass, cutoff = a, 4 * a, -10 * a
+        children = F(length + 2 * mass, 3)
+        deformation = cutoff + length + mass
+        heavy = 1 + F(length - mass, 3)
+        waves = 1 - length
+        require(children == 3 * a and deformation == -5 * a and
+                children + deformation == -2 * a, "G-06 residual subdivision power")
+        require(heavy == waves and mass - cutoff == 14 * a, "G-06 grid and forcing")
+        charge = F(3, 2) + waves
+        require(charge == (F(-1, 2) if a == 3 else F(3, 2)), "G-06 whole-mark excess")
+    print("PASS  G-04 endpoint envelope powers, Jacobi triples, restart radii and D2 grid")
+
+
+def a20_grid():
+    # Frozen signed lines, including a nontrivial lapse and shift.
+    for n, beta in [(F(1), F(0)), (F(9, 8), F(1, 20))]:
+        for sign in (-1, 1):
+            rho = F(5)
+            tau = beta*rho-sign*n*rho
+            other = beta*rho+sign*n*rho
+            for t, b in [(1, 0), (0, 1), (-1, 2), (tau, 1)]:
+                line = (t-b*other)/(tau-other)
+                require(line*tau+(b-line)*other == t, "A-21e signed trace")
+            for v in [F(1), F(3, 5), F(-3, 5), F(-1)]:
+                # Y = T + v e1 + sqrt(1-v^2) e2, direction of root = sign e1.
+                require((tau-beta*rho)/n+rho*v == -sign*rho*(1-sign*v),
+                        "A-21f frozen contraction")
+    print("PASS  A-21e signed root and A-21f frozen null factor")
+
+    # Ordered powers of nu and m on the nonheavy grid, up to fixed constants.
+    def powers(*items):
+        return tuple(sum(c*t[i] for c, t in items) for i in (0, 1))
+    lam, coarse, length, mass, angle = (3, 0), (2, -10), (-1, 1), (-1, 4), (0, -40)
+    high_count = powers((F(1, 3), lam), (F(1, 3), length), (F(2, 3), mass))
+    low_count = powers((F(1, 3), coarse), (F(1, 3), length), (F(2, 3), mass))
+    require(high_count == (0, 3) and low_count[0] == -F(1, 3)
+            and powers((1, length), (1, mass), (1, coarse)) == (0, -5)
+            and powers((2, coarse), (1, length), (-1, lam)) == (0, -19),
+            "A-21d counts and A-21f deformation")
+    forcing = powers((1, lam), (1, mass), (-1, coarse))
+    require(forcing == (0, 14) and powers((1, forcing), (1, angle)) == (0, -26)
+            and powers((1, forcing), (-F(1, 3), coarse))[0] < 0
+            and powers((1, lam), (-2, coarse), (-F(2, 3), length))[0] < 0,
+            "A-21f signed error, corrected observation and A-21d collar")
+    require(80-500 <= -40 and high_count[1]+1-2*2 == 0
+            and powers((-F(1, 3), lam), (1, (0, 1)), (-1, length)) == (0, 0),
+            "A-21e residual, main trace and grid length")
+    # mu_l D_l^2 / c_l^2 versus nu^-1, then charge high data per parent.
+    exceptions = 1-F(2, 3)
+    require(exceptions == F(1, 3) and exceptions-1 == -F(2, 3)
+            and 1+F(1-4, 3) == 0 and 1-F(9, 2)*F(2, 9) == 0,
+            "A-21d exceptional times, heavy and short spans")
+    print("PASS  A-21d grid, A-21e summation and A-21f optical exponents")
+
+
+def d136_angles():
+    # Flat stress sign and the two relative-energy expansions of D-137.
+    dot = lambda a, b: sum(x*y for x, y in zip(a, b))
+    rows = [(p, v) for p in (-2, 0, 1, 3) for v in
+            [(0, 0, 0), (1, 0, 0), (0, 2, 1), (2, 2, -1)]]
+    for (p, u), (q, v) in product(rows, repeat=2):
+        a, b, c = dot(u, u), dot(v, v), dot(u, v)
+        x = tuple(q*i-p*l for i, l in zip(u, v))
+        deficit4 = (p*p+a)*(q*q+b)-4*p*q*c
+        require(deficit4 == dot(x, x)+a*b-c*c+(p*q-c)**2
+                == 2*dot(x, x)+(a-p*p)*(b-q*q) and deficit4 >= 0,
+                "D-137 relative stress")
+        # Twice the trace of the spatial interaction matrix at unit radius.
+        pressure2 = ((a-3*F(a-p*p, 2))*(b+q*q)
+                     + (b-3*F(b-q*q, 2))*(a+p*p)-4*p*q*c)
+        if p == q == 0 and u == v and a == 1:
+            require(pressure2 == -1, "D-137 negative coincidence pressure")
+    require(2*(F(2, 3)-F(23, 30)) == -F(1, 5), "D-137 conditional trace price")
+    print("PASS  D-137 relative energy, pressure and conditional exponent")
+
+    # Powers of nu for phase averaging. Test an exact longitudinal match.
+    shift = F(1, 128)
+    require(12*shift-F(1, 8) == -F(1, 32) and -shift/2 == -F(1, 256)
+            and 2*shift-F(1, 8) < -F(1, 32), "D-137b phase and kernel loss")
+    for sign in (-1, 1):
+        p, r = (30, 2, 0), (30, 9, 0)
+        k = p[1]-r[1]
+        def mismatch(y):
+            a = (0, k/2-y, k/2)
+            b = (0, -k/2-y, k/2)
+            return sign*(sqrt(dot(p, p))-sqrt(dot(r, r))-sqrt(dot(a, a))+sqrt(dot(b, b)))
+        require(mismatch(0)*mismatch(-2) < 0 and p[0] == r[0] and k != 0,
+                "D-137b time resonance with nonzero transfer")
+    print("PASS  D-137b modulation width and two time signs")
+
+    # One projected slot is transverse. Square it before paying the other by B.
+    for v, w in product([(1, 0), (F(3, 5), F(4, 5)), (-1, 0), (0, -1)], repeat=2):
+        for u in [(0, 0), (F(5, 13), F(12, 13)), (1, 0), (0, 1), v, w]:
+            require(min(dot(u, v), dot(u, w)) <= sqrt((1+dot(v, w))/2),
+                    "D-137c direction selection")
+        diff = tuple(i-l for i, l in zip(v, w))
+        require(dot(diff, v)-dot(diff, w) == dot(diff, diff), "D-137c strip sign")
+    h0 = F(5, 6)
+    require(F(7, 3)*(h0-1) == -F(7, 18) and F(2, 3)-h0 == -F(1, 6)
+            and 2*(F(2, 3)-h0)/2 < -F(1, 10), "D-137c ordered observation powers")
+    print("PASS  D-137c direction, strip and spatial frequency prices")
+
+    for a in (F(11, 28), F(12, 28), F(13, 28)):
+        b = 7*a/3-F(2, 3)
+        require(0 < b < 1 and b+F(1, 2) == 7*a/3-F(1, 6)
+                and 2*a <= 7*a/3 and 2*a < 1, "D-137d high coefficient and high returns")
+    require(F(7, 3)*F(1, 28) == F(1, 12) and 3*3-2*8 == -7,
+            "D-137d redistribution and spatial tail")
+    print("PASS  D-137d mixed norms and two-row tail")
+
+    # D-137e (9) and D-137f (3) in a slice-orthonormal frame. Both orders
+    # and both input signs, including equal longitudinal components.
+    directions = ((1, 0, 0), (0, -1, 0), (0, 0, 1),
+                  (F(1, 3), F(2, 3), F(-2, 3)), (0, F(3, 5), F(4, 5)))
+    for n, u, v in product(directions, repeat=3):
+        for sign, a, b in product((-1, 1), (1, 3, 4), (1, 3, 4)):
+            spatial = tuple(sign*(a*i-b*l) for i, l in zip(u, v))
+            t, z = sign*(b-a), dot(n, spatial)
+            screen2 = dot(spatial, spatial)-z*z
+            omega_over_lapse = t+z
+            require(screen2 >= 0 and
+                    screen2+omega_over_lapse*(z-t) == 2*a*b*(1-dot(u, v)),
+                    "D-137e signed screen and lapse")
+            if n == directions[0] and u == directions[1] and v == directions[2] and a == b:
+                require(omega_over_lapse == 0 and screen2 == 2*a*b,
+                        "D-137f transverse exact resonance")
+    for shift, tail in ((5, 1), (8, 4)):
+        width = tail-shift
+        require(width == -4 and width+F(5, 4)+1 == -F(7, 4)
+                and 2*(width+F(5, 4)) < -F(7, 4) and F(-6, 6) < -F(1, 2),
+                "D-137e/f profile width, relative error and velocity comparison")
+    print("PASS  D-137e/f screen relation, resonance and separation powers")
+
+    # In D-138e (R), measure h and the two kernel radii relative to mu.
+    for ratio in (F(1, 4), F(1, 2), F(1), F(2), F(4)):
+        overlap = min(1, ratio**3)
+        recovery = F(overlap)/min(1, ratio)
+        projection = F(min(1, ratio**3))/ratio
+        require(recovery <= 1 and projection == min(1/ratio, ratio**2) <= 1
+                and (recovery == 1) == (ratio >= 1), "D-138i overlap and projection")
+    # Powers of mu from the normalized slot, then of nu for mu >= c nu^2.
+    slot = 2-2*F(2, 3)-1
+    low = F(7, 3)*(h0-1)
+    error = max(low, F(2, 3)-1)
+    require(slot == -F(1, 3) and low < error == slot
+            and 2*error == -F(2, 3) and slot/2 == -F(1, 6), "D-139 improved exponent")
+    print("PASS  D-138i convolution price and D-139 observed mass gain")
+
+
+def a16_visits():
+    # Exponents in (m, p_m) at the ordinary mark, and at the two cost thresholds.
+    for p in (2, 3):
+        kappa = (F(-1, 4), -p)
+        require((1+2*kappa[0], 2*kappa[1]) == (F(1, 2), -2*p)
+                and (-2*kappa[0], -2*kappa[1]) == (F(1, 2), 2*p)
+                and -2*3*kappa[0]/3 == F(1, 2), "A-17 marker and crossover")
+        require(3-kappa[0]-3*F(17, 12) == -1 and -kappa[1]-p == 0,
+                "A-17 cubed envelope and multiplicity")
+    require(1-F(2, 3)-F(7, 24) == F(1, 24) and F(7, 12)-F(1, 2) == F(1, 12),
+            "A-17 propagated weight margins")
+    print("PASS  A-17 marker, price and exponential margins")
+
+    # Finite model of (5). Fix one background octave, so length grows as
+    # 2^j and the price falls as 2^-j. The offset changes with the octave.
+    for seed in range(9):
+        accepted, pending = [], {}
+        for j in range(7):
+            length = 2**j
+            for i in range((seed+j*j) % length, 256-length+1, length):
+                if (i//length+2*j+seed) % 5 == 0:
+                    continue
+                cell = (i, i+length, j)
+                hit = next((d for d in accepted if d[0] < i+length and i < d[1]), None)
+                if hit is None:
+                    accepted.append(cell)
+                    pending[cell] = F(1, length)
+                else:
+                    pending[hit] += F(1, length)
+        require(all(cost <= F(3, 2**j) for (_, _, j), cost in pending.items()),
+                "A-17 disjoint packing and geometric rejections")
+    print("PASS  A-17 packing across frequencies")
+
+    # Entries have two signs of the real observation. Compute full optima
+    # by using each signed part separately, then check the short deletion.
+    gap = (2, -1, 0, 0, -1, 0, 2, 0)
+    vis = (0, 0, 3, -2, 0, 1, 0, -3)
+    both = tuple(x+y for x, y in zip(gap, vis))
+    for v in (gap, vis, both):
+        for sign in (-1, 1):
+            z = [max(sign*x, 0)**2 for x in v]
+            for n in (1, 2, 3):
+                kept = sum(x*y for i, x in enumerate(z) for l, y in enumerate(z)
+                           if abs(i-l) > n)
+                block = max(sum(z[i:i+n+1]) for i in range(0, len(z), n+1))
+                require(0 <= sum(z)**2-kept <= 3*block*sum(z),
+                        "A-17d original greedy mask")
+    for sign in (-1, 1):
+        gap_y, vis_y, all_y = (sum(max(sign*x, 0)**2 for x in v)
+                               for v in (gap, vis, both))
+        require(gap_y+vis_y == all_y and 4*gap_y*vis_y <= all_y**2,
+                "A-17d disjoint supports and mixed square")
+    require(F(1, 2)-F(1, 3) == F(1, 6) and 1+1+F(1, 2) == F(5, 2),
+            "A-17d spatial tail and grouped packing price")
+    print("PASS  A-17d signed squares, short pairs and grouped visits")
+
+    # Transport the levels of Jacobian times density, including interior
+    # drops and zeros between entering faces. A surviving level may die once.
+    for d in product(range(4), repeat=5):
+        active = {}
+        total = 0
+        history = []
+        for k in (0, 2, 4):
+            lower = min(d[k-2:k+1]) if k else 0
+            active = {level: born for level, born in active.items() if level <= lower}
+            for level in range(lower+1, d[k]+1):
+                active[level] = k
+                total += 1
+            history.append(set(active.items()))
+            require(len(active) == d[k], "A-17c entering measure")
+        require(total <= d[0]+sum(max(0, v-u) for u, v in zip(d, d[1:])),
+                "A-17c source charge")
+        for i in range(3):
+            for l in range(i, 3):
+                require(len(history[i] & history[l]) == min(d[2*i:2*l+1]),
+                        "A-17c intervening minimum")
+    # Reciprocal weights reconstruct the observed energy on the whole square.
+    tags = [(F(1, 8), (0, 1)), (F(1, 3), (1, 2)), (F(1, 4), (0, 2))]
+    y = (1, 5, 2)
+    z = [sum(w for w, ids in tags if k in ids) for k in range(3)]
+    require(sum(w*sum(y[i]/z[i] for i in ids) for w, ids in tags) == sum(y),
+            "A-17c reciprocal incidence")
+    print("PASS  A-17c transport, survival and reciprocal incidence")
+
+    # D-131 screen cutoff, signed band, and balance between low and high counts.
+    s, tau, d1 = F(-1, 4), F(-1, 4), F(5, 4)
+    require(d1+F(3, 8)+1 == F(21, 8) and 1+tau == F(3, 4)
+            and d1-tau == F(3, 2) and d1-s/2-tau == F(13, 8),
+            "A-17b input bandwidth powers")
+    split = 1+2*tau/3
+    require(split == F(5, 6) and split-tau == F(3, 2)-split/2 == F(13, 12)
+            and 2*F(-2-1, 3) == -2, "A-17b count balance")
+    # Finite row and column sums of the ratio kernel with the signed upper gain.
+    for l in range(-8, 12):
+        weights = []
+        for b in range(-20, 24):
+            hi, lo = 2.0**max(l, b), 2.0**min(l, b)
+            if hi > 1/4:
+                weights.append(lo/hi*min(1, 4/sqrt(hi*lo)))
+        require(sum(weights) <= 16*min(1, 2.0**l, 4*2.0**(-l)),
+                "A-17b ratio kernel at both ends")
+    print("PASS  A-17b screen and input powers, ratio kernel and visit balance")
+
+
+def d132_local():
+    # The Y-current exit charge and its two geometric length sums.
+    chi = (11-sqrt(13))/9
+    b = 2/(8/3-chi)
+    q = 1-2*b/3
+    r = 2*chi-1
+    require(4/5 < chi < 5/6 and 1 < b and 0 < b*r < 1 and q > 0,
+            "D-133d intermediate radius")
+    require(max(abs(x) for x in (9*chi**2-22*chi+12, 1+b*(chi-2)+q,
+                                 r*(1+2*q)-1, 1-r*q-chi)) < 1e-12
+            and min(1-r, 1+r*(1-2*b)) > 0, "D-133d visit powers")
+    # Check the two alternatives on sample inverse powers of R.
+    for n in range(1, 91):
+        length_powers = range(n+4)
+        small = sum(2**((k-n)/-2) for k in length_powers if k > n*r)
+        large = sum(2**(q*k) for k in length_powers if k <= n*r)
+        require(small+large <= 12*2**((1-chi)*n), "D-133d crossover")
+    print("PASS  D-133d generator flux recursion and integrated velocity cost")
+
+    gain = 2*chi - 4/3
+    sep = F(7, 40)
+    errors = [F(5, 2)-2, F(5, 6)-2*sep, 1-2*sep, F(2, 3)-2*sep]
+    require(errors == [F(1, 2), F(29, 60), F(13, 20), F(19, 60)]
+            and 0.30 < gain < min(errors) and gain/2 < sep,
+            "D-133d force and mixed terms")
+    require(2*chi-3/2 > 1/10 and F(9, 4)*F(5, 6) < 2, "D-133d full range")
+    print("PASS  D-133d scale-dependent radii and separated angular sum")
+
+    # Clipped longitudinal potential and the large-ball residual.
+    a = F(15, 19)
+    radius = 1-a + a*(F(4, 5)+F(2, 3))/2
+    middle = 1-a + a*F(1, 3)
+    require(radius == a and middle == F(9, 19)
+            and 2*middle-a == F(3, 19) < 1-a, "D-133c cutoff balance")
+    require(2*(a-F(2, 3)) == F(14, 57)
+            and F(9, 4)*(F(2, 3)-F(3, 19)) == F(87, 76)
+            and 2*(F(2, 3)-F(3, 19)) == F(58, 57), "D-133c cut")
+    print("PASS  D-133c clipped potential and localized deficit powers")
+
+    # Screen transport and corrected initial position in the full frequency range.
+    ell, screen, delta = F(9, 4), F(5, 4), F(-1)
+    amplitude = [ell-3+F(1, 3), max(screen, 2*ell/3)-(3+delta),
+                 (-1+delta+max(screen, ell+delta))/2, F(-1)]
+    require(amplitude == [F(-5, 12), F(-1, 2), F(-3, 8), F(-1)]
+            and max(amplitude)+ell-3-delta < 0, "D-133 transported mask")
+    require(ell-F(1, 3)-3-delta == -F(1, 12) and max(amplitude)/2 < 0,
+            "D-134 position repair")
+    print("PASS  D-133 longitudinal enlargement and D-134 initial moment")
+
+    # Conformal face and trace term from a real scalar test in the flat frame.
+    for u, v, w, z, h, x, y in product(range(-1, 2), repeat=7):
+        trace = -u*u + v*v + w*w + z*z
+        uy = u+v
+        m0 = h*(u-v)+x*w+y*z
+        n1, n2 = h*w+x*uy, h*z+y*uy
+        k0 = h*h+x*x+y*y
+        k1 = -h*h+x*x+y*y
+        uk = u*k0+v*k1+2*h*(x*w+y*z)
+        require(-k0*k0+k1*k1+4*h*h*(x*x+y*y) == 0
+                and 2*u*uk+k0*trace == m0*m0+n1*n1+n2*n2+(x*z-y*w)**2,
+                "D-133b null conformal face")
+        require(w*n1+z*n2-uy*m0 == h*trace, "D-133b conformal trace")
+    print("PASS  D-133b null conformal multiplier and trace")
+
+    # Exponents in m, log(2+m), before restoring the terminal normalization.
+    direct, early, late = (F(-1, 4), 0), (F(-1, 2), 0), (F(-1, 2), F(1, 2))
+    levels = [(F(-1, 4), -2), (0, -2), (0, -F(5, 2))]
+    for obs, level in zip((direct, early, late), levels):
+        require(tuple(x+y for x, y in zip(obs, level)) == (F(-1, 2), -2),
+                "D-134b enlarged level")
+    require(1-levels[0][0] == F(5, 4), "D-133b mass count")
+    # epsilon=m^-x, a=m^-y. Test both endpoints and the sole change of slope.
+    for x in (F(0), F(1, 6), F(1, 4)):
+        y = max(x, F(1, 8)+x/4)
+        require(y <= F(1, 8)+x/2 and -x-1+2*y <= -F(3, 4)
+                and 10*y-6*(3-x) <= -14, "D-133b incoming strip")
+    print("PASS  D-133b overlap, positive levels and marked count")
+
+    # Model at the matched direct event. Powers in m at a fixed graph strength.
+    window, angle, beta = F(3, 4), F(5, 4), F(1, 2)
+    require(window+2*angle == F(13, 4) and window+angle == 2
+            and window-2*(beta-1)-angle == F(1, 2),
+            "D-133e travel, angular resolution and mass edge")
+    require(1-2*sep == F(13, 20), "D-134d summed deficit comparison")
+    print("PASS  D-133e transverse test and D-134d translated angle costs")
+
+
+def a12_propagation():
+    # Alternating gaps/marks, including uneven numbers of gaps and empty padding.
+    for count in range(1, 28):
+        size = 2*count+1
+        visits = {}
+        for depth in range((size-1).bit_length()):
+            span = 1 << depth
+            for k in range(0, size, 2*span):
+                for i in range(k, min(size, k+span)):
+                    for j in range(k+span, min(size, k+2*span)):
+                        visits[i, j] = visits.get((i, j), 0)+1
+        require(visits == {(i, j): 1 for i in range(size) for j in range(i+1, size)},
+                "A-13 ordered cover")
+        # One-cut model with inputs in the gaps, outputs immediately after.
+        for i in range(count):
+            row = [F(1, i-l) if i != l else F(0) for l in range(count)]
+            require(sum(row[:i+1]) == sum(F(1, l) for l in range(1, i+1)),
+                    "A-13d lower triangle")
+    print("PASS  A-13 separated time pairs and A-13d triangular example")
+
+    # Signed path cost and density variation on every discrete subinterval.
+    for costs in product((-2, 0, 1, 3), repeat=4):
+        peak = max(sum(costs[i:j]) for i in range(5) for j in range(i, 5))
+        for masses in product((0, 1, 4), repeat=4):
+            loss = sum(max(0, x-y) for x, y in zip(masses, masses[1:]))
+            value = sum(x*y for x, y in zip(costs, masses))
+            require(value <= peak*(masses[-1]+loss), "A-13 signed source primitive")
+    print("PASS  A-13d source sign and stopped path charge")
+
+    # A scalar face model. The step factors are isometries between varying
+    # face norms. Keep substitutions ending exactly at the next initial face.
+    for n in range(1, 6):
+        face = [F(i+1) for i in range(n+1)]
+        u = [F(i+3, i+2) for i in range(n)]
+        for signs in product((-1, 1), repeat=n):
+            v = [signs[i]*face[i]/face[i+1] for i in range(n)]
+
+            def advance(seq, start, end):
+                state = F(1)
+                for p in range(start, end):
+                    state *= seq[p]
+                return state
+
+            for end in range(1, n+1):
+                actual = advance(u, 0, end)
+                replaced = advance(v, 0, end)
+                require((replaced*face[end])**2 == face[0]**2, "A-13c isometry")
+                for first, last in ((v, u), (u, v)):
+                    change = sum(advance(last, k+1, end)*(u[k]-v[k])*advance(first, 0, k)
+                                 for k in range(end))
+                    require(change == actual-replaced, "A-13c intervening products")
+    print("PASS  A-13c both telescope orders and touching faces")
+
+    # The last incomplete mass costs even if no block is complete.
+    for mass in (F(1, 8), F(1, 2), F(1), F(9, 8), F(4), F(63, 8)):
+        complete = int(mass)
+        for rounding in (1, 2, 4):
+            one = 1+rounding*mass
+            stopped = complete*(1+rounding)
+            if mass != complete:
+                stopped += 1+rounding*(mass-complete)
+            require(1+complete <= one <= stopped <= 5*(1+complete),
+                    "A-13b additive model with remainder")
+            if not complete:
+                require(one > 1+5*complete, "A-13b incomplete obstruction")
+    for s in (F(0), F(1, 4), F(1)):
+        # a/m = m^{-s}. M_a/nu^2 = m^{-s/2}.
+        require(F(3, 2)*s == s+s/2, "A-13b retained octave width")
+        require(1+s/2 == F(3, 2)-(1-s)/2, "A-13b price at each level")
+    print("PASS  A-13b last incomplete cost and repeated visit powers")
+
+    a, r = F(1, 5), F(5, 2)
+    require((F(9, 4)-r, 2*a-r/3, 2*a+2*r-6) ==
+            (-F(1, 4), -F(13, 30), -F(3, 5)), "A-13e slice errors")
+    require(2*a+F(3, 2)-2 == -F(1, 10) and F(3, 2)-F(8, 5) == -F(1, 10),
+            "A-13e angular charge and A-13d single-cut threshold")
+    require(2*(a-F(1, 20)) == F(3, 10), "A-13e packing")
+    print("PASS  A-13e spatial separation and mixed-term exponents")
+
+
 def publication_review():
     from specialist import verify
 
@@ -2281,6 +2956,71 @@ def publication_review():
         "M0.D-125d-count": 14, "M0.D-126d-count": 15,
         "M0.D-125e-strip": 5, "M0.D-126e-strip": 12,
         "M0.D-127-result": 22,
+        "M0.A-09-gram": 23, "M0.A-10-gram": 24,
+        "M0.A-09b-flat": 13, "M0.A-10b-flat": 14,
+        "M0.A-09c-quantiles": 21, "M0.A-10c-quantiles": 30,
+        "M0.A-09d-curve": 15, "M0.A-10d-curve": 17,
+        "M0.A-10e-exceptions": 4, "M0.A-10f-refinements": 10,
+        "M0.A-11-result": 26,
+        "M0.D-129-concentration": 24, "M0.D-130-concentration": 24,
+        "M0.D-129b-strip": 13, "M0.D-130b-strip": 14,
+        "M0.D-129c-aggregate": 19, "M0.D-130c-aggregate": 23,
+        "M0.D-129d-currents": 15, "M0.D-130d-currents": 18,
+        "M0.D-129e-evolution": 9, "M0.D-130e-evolution": 19,
+        "M0.D-130f-local": 6, "M0.D-131-result": 28,
+        "M0.A-13-tails": 17, "M0.A-14-tails": 18,
+        "M0.A-13b-prices": 14, "M0.A-14b-prices": 15,
+        "M0.A-13c-maps": 13, "M0.A-14c-maps": 14,
+        "M0.A-13d-cut": 17, "M0.A-14d-cut": 18,
+        "M0.A-13e-directions": 12, "M0.A-14e-directions": 14,
+        "M0.A-14f-far": 10, "M0.A-15-result": 29,
+        "M0.D-133-current": 14, "M0.D-134-current": 15,
+        "M0.D-133b-positive": 17, "M0.D-134b-positive": 20,
+        "M0.D-133c-path": 21, "M0.D-134c-path": 21,
+        "M0.D-133d-visits": 17, "M0.D-134d-visits": 23,
+        "M0.D-133e-transverse": 9, "M0.D-134e-transverse": 29,
+        "M0.D-134f-angular": 8, "M0.D-134g-launch": 23,
+        "M0.D-135-result": 28,
+        "M0.A-17-prices": 18, "M0.A-18-prices": 19,
+        "M0.A-17b-band": 17, "M0.A-18b-band": 18,
+        "M0.A-17c-path": 21, "M0.A-18c-path": 24,
+        "M0.A-17d-split": 14, "M0.A-18d-split": 18,
+        "M0.A-19-result": 27,
+        "M0.D-137-relative": 13, "M0.D-138-relative": 14,
+        "M0.D-137b-signed": 15, "M0.D-138b-signed": 18,
+        "M0.D-137c-patches": 20, "M0.D-138c-patches": 21,
+        "M0.D-137d-derivative": 11, "M0.D-138d-derivative": 20,
+        "M0.D-137e-sum": 16, "M0.D-138e-sum": 22,
+        "M0.D-137f-alternate": 18, "M0.D-138f-alternate": 19,
+        "M0.D-138g-ordered": 12, "M0.D-138h-ordered": 7,
+        "M0.D-138i-gain": 4, "M0.D-139-result": 32,
+        "M0.A-21-lower": 19, "M0.A-21b-pairs": 12, "M0.A-21c-strip": 21,
+        "M0.A-21d-grid": 15, "M0.A-21e-lift": 14, "M0.A-21f-optics": 9,
+        "M0.A-21h-independent": 20, "M0.A-21j-synthesis": 30,
+        "M0.A-22-lower": 21, "M0.A-22bc-audit": 23, "M0.A-22d-grid": 17,
+        "M0.A-22e-lift": 16, "M0.A-22f-optics": 12, "M0.A-22g-composition": 25,
+        "M0.A-22h-independent": 26, "M0.A-22i-geometry": 22,
+        "M0.A-22j-synthesis": 36, "M0.A-23-result": 39,
+        "M0.G-05-optics": 32, "M0.G-05b-comparison": 15,
+        "M0.G-05c-tails": 17, "M0.G-05d-target": 7,
+        "M0.G-05e-flow": 12, "M0.G-06-optics": 34,
+        "M0.G-06b-comparison": 17, "M0.G-06c-tails": 18,
+        "M0.G-06d-target": 10, "M0.G-06e-flow": 26,
+        "M0.G-06f-ordered": 14, "M0.G-06g-grid": 30,
+        "M0.G-07-result": 34,
+        "M0.G-09-planes": 11, "M0.G-09b-local": 11,
+        "M0.G-09c-rough": 14, "M0.G-09d-forms": 13,
+        "M0.G-09e-cones": 10, "M0.G-09f-operators": 7,
+        "M0.G-10-planes": 13, "M0.G-10b-local": 16,
+        "M0.G-10c-rough": 17, "M0.G-10df-forms": 19,
+        "M0.G-10e-cones": 12, "M0.G-11-result": 25,
+        "M0.G-13-cells": 10, "M0.G-13b-assembly": 8,
+        "M0.G-13c-forms": 12, "M0.G-13d-continuity": 7,
+        "M0.G-13e-physical": 11, "M0.G-14-cells": 11,
+        "M0.G-14b-assembly": 12, "M0.G-14c-forms": 14,
+        "M0.G-14d-continuity": 9, "M0.G-14e-physical": 12,
+        "M0.G-14f-chain": 36, "M0.G-14g-lower": 16,
+        "M0.G-14h-high": 16, "M0.G-15-result": 32,
     }
     sub = ROOT / "review/2026-12-27-publication-18-submitted"
     final = ROOT / "review/2026-12-27-publication-18-final"
@@ -2319,7 +3059,73 @@ def publication_review():
                           ("M0.D-125b-longitudinal", ("M0.D-126b-longitudinal",)),
                           ("M0.D-125c-transfer", ("M0.D-126c-transfer",)),
                           ("M0.D-125d-count", ("M0.D-126d-count",)),
-                          ("M0.D-125e-strip", ("M0.D-126e-strip",))]:
+                          ("M0.D-125e-strip", ("M0.D-126e-strip",)),
+                          ("M0.A-09-gram", ("M0.A-10-gram",)),
+                          ("M0.A-09b-flat", ("M0.A-10b-flat",)),
+                          ("M0.A-09c-quantiles", ("M0.A-10c-quantiles",)),
+                          ("M0.A-09d-curve", ("M0.A-10d-curve",)),
+                          ("M0.A-10-gram", ("M0.A-10e-exceptions",)),
+                          ("M0.A-10d-curve", ("M0.A-10f-refinements",)),
+                          ("M0.A-10e-exceptions", ("M0.A-10f-refinements",)),
+                          ("M0.D-129-concentration", ("M0.D-130-concentration",)),
+                          ("M0.D-129b-strip", ("M0.D-130b-strip",)),
+                          ("M0.D-129c-aggregate", ("M0.D-130c-aggregate",)),
+                          ("M0.D-129d-currents", ("M0.D-130d-currents",)),
+                          ("M0.D-129e-evolution", ("M0.D-130e-evolution",)),
+                          ("M0.D-130b-strip", ("M0.D-130f-local",)),
+                          ("M0.A-13-tails", ("M0.A-14-tails",)),
+                          ("M0.A-13b-prices", ("M0.A-14b-prices",)),
+                          ("M0.A-13c-maps", ("M0.A-14c-maps",)),
+                          ("M0.A-13d-cut", ("M0.A-14d-cut",)),
+                          ("M0.A-13e-directions", ("M0.A-14e-directions",)),
+                          ("M0.A-14d-cut", ("M0.A-14f-far",)),
+                          ("M0.D-133-current", ("M0.D-134-current", "M0.D-134e-transverse")),
+                          ("M0.D-133b-positive", ("M0.D-134b-positive", "M0.D-134e-transverse")),
+                          ("M0.D-133c-path", ("M0.D-134c-path",)),
+                          ("M0.D-133d-visits", ("M0.D-134d-visits",)),
+                          ("M0.D-133e-transverse", ("M0.D-134e-transverse",)),
+                          ("M0.D-134-current", ("M0.D-134e-transverse",)),
+                          ("M0.D-134d-visits", ("M0.D-134f-angular",)),
+                          ("M0.D-134e-transverse", ("M0.D-134g-launch",)),
+                          ("M0.A-17-prices", ("M0.A-18-prices",)),
+                          ("M0.A-17b-band", ("M0.A-18b-band",)),
+                          ("M0.A-17c-path", ("M0.A-18c-path",)),
+                          ("M0.A-17d-split", ("M0.A-18d-split",)),
+                          ("M0.D-137-relative", ("M0.D-138-relative",)),
+                          ("M0.D-137b-signed", ("M0.D-138b-signed",)),
+                          ("M0.D-137c-patches", ("M0.D-138c-patches",)),
+                          ("M0.D-137d-derivative", ("M0.D-138d-derivative",)),
+                          ("M0.D-137e-sum", ("M0.D-138e-sum", "M0.D-138g-ordered",)),
+                          ("M0.D-137f-alternate", ("M0.D-138f-alternate",)),
+                          ("M0.D-138g-ordered", ("M0.D-138h-ordered",)),
+                          ("M0.D-138e-sum", ("M0.D-138i-gain",)),
+                          ("M0.A-21-lower", ("M0.A-22-lower",)),
+                          ("M0.A-21b-pairs", ("M0.A-22bc-audit",)),
+                          ("M0.A-21c-strip", ("M0.A-22bc-audit",)),
+                          ("M0.A-21d-grid", ("M0.A-22d-grid", "M0.A-22g-composition",
+                                            "M0.A-22i-geometry")),
+                          ("M0.A-21e-lift", ("M0.A-22e-lift", "M0.A-22g-composition")),
+                          ("M0.A-21f-optics", ("M0.A-22f-optics", "M0.A-22g-composition")),
+                          ("M0.A-21h-independent", ("M0.A-22h-independent",)),
+                          ("M0.A-21j-synthesis", ("M0.A-22j-synthesis",)),
+                          ("M0.G-05-optics", ("M0.G-06-optics", "M0.G-06f-ordered",
+                                              "M0.G-14g-lower", "M0.G-14h-high")),
+                          ("M0.G-05b-comparison", ("M0.G-06b-comparison",)),
+                          ("M0.G-05c-tails", ("M0.G-06c-tails",)),
+                          ("M0.G-05d-target", ("M0.G-06d-target",)),
+                          ("M0.G-05e-flow", ("M0.G-06e-flow",)),
+                          ("M0.G-06-optics", ("M0.G-06g-grid",)),
+                          ("M0.G-09-planes", ("M0.G-10-planes",)),
+                          ("M0.G-09b-local", ("M0.G-10b-local",)),
+                          ("M0.G-09c-rough", ("M0.G-10c-rough",)),
+                          ("M0.G-09d-forms", ("M0.G-10df-forms",)),
+                          ("M0.G-09e-cones", ("M0.G-10e-cones",)),
+                          ("M0.G-09f-operators", ("M0.G-10df-forms",)),
+                          ("M0.G-13-cells", ("M0.G-14-cells",)),
+                          ("M0.G-13b-assembly", ("M0.G-14b-assembly",)),
+                          ("M0.G-13c-forms", ("M0.G-14c-forms",)),
+                          ("M0.G-13d-continuity", ("M0.G-14d-continuity",)),
+                          ("M0.G-13e-physical", ("M0.G-14e-physical", "M0.G-14f-chain"))]:
         digest = sha256((ROOT / "work" / (stem + ".md")).read_bytes()).hexdigest()
         for review in reviews:
             require(digest in read(ROOT / "work" / (review + ".md")).lower(), review + " target")
@@ -2392,6 +3198,16 @@ def publication_review():
     print("PASS  D-118 powers and corrected mixed energy")
     d121_curvature()
     d124_returns()
+    a08_paths()
+    d128_currents()
+    a16_visits()
+    g12_physical()
+    g08_localization()
+    g04_endpoint()
+    a20_grid()
+    d136_angles()
+    d132_local()
+    a12_propagation()
     for nu, u, v in product((8, 64, 512), (1, 2, 2**16), (1, 4, 2**19)):
         # d=u^(-3), x=v^(-3), so the unrounded optimizer is nu^2*u/v.
         d, x, lam = F(1, u**3), F(1, v**3), nu**3

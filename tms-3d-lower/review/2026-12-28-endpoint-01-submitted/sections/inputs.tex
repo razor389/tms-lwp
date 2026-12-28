@@ -1,0 +1,190 @@
+\section{The smooth graph and the energy inputs}\label{sec:inputs}
+
+\subsection{A plane chart}\label{subsec:chart}
+
+Fix $|p|\le A_1$, $Q_p=Q(p)\ge q_1>0$. For
+$\phi=c+p\cdot X+f$ set
+\begin{equation}\label{eq:chart}
+ \begin{gathered}
+ p=(p_0,p'),\quad D_p=(I_3+p'p'{}^T)^{1/2},\quad
+ n_p=\sqrt{Q_p}/\det D_p,\quad\beta_p=p_0D_p^{-2}p',\\
+ y=(t,x)=C_p X=(n_p\tau,D_p(z+\beta_p\tau)),\qquad
+ F=f\circ C_p^{-1},\quad q=dF .
+ \end{gathered}
+\end{equation}
+We have $C_p^Tm C_p=m+p\otimes p$, $\det C_p=\sqrt{Q_p}$,
+$P=p+C_p^T q$. Thus both matrices $C_p^{\pm1}$ are uniformly
+bounded and $0<c_1\le n_p\le1$. Put $\ell=C_p^{-T}p$.
+For small covectors $v$ use
+\[
+ \begin{aligned}
+ \bg_v&=m+\ell\otimes v+v\otimes\ell+v\otimes v,&
+ H_v&=\bg_v^{-1},\\
+ U_v&=H_v(\ell+v),&
+ a_v&=Q(p+C_p^Tv)^{-1/2}.
+ \end{aligned}
+\]
+Write $\bg=\bg_q$, $H=H_q$. The equations in the chart are
+\begin{equation}\label{eq:chartpde}
+ dq=0,\qquad \partial_\alpha\mathcal P^\alpha(q)=0,\qquad
+ \mathcal P(q)=C_p a_q m^{-1}(p+C_p^T q).
+\end{equation}
+Indeed $d\mathcal P_q=a_q H$. With the upward normal,
+$\Theta=a_q\partial q$, $\mathbf\Gamma^\alpha_{\beta\gamma}
+=U_q^\alpha\partial_\beta q_\gamma$ and
+$\wave=H^{\alpha\beta}\partial_{\alpha\beta}$ on scalars.
+For the spatial metric $g$, time lapse $n$ and future normal $T$,
+\[
+ \begin{gathered}
+ n=(-H^{00})^{-1/2},\qquad T=-nHdt,\qquad
+ \partial_t=nT+\beta_{\rm sh},\qquad \beta_{\rm sh}^i=n^2H^{0i},\\
+ dV_{\bg}=\varrho\,dt\,dx=n\,dt\,d\mu_g,\qquad
+ \varrho=\sqrt{Q(P)/Q_p}.
+ \end{gathered}
+\]
+We use positive component norms in $dt,dx$, or $d\tau,dz$
+in physical coordinates. All constants in the chart estimates
+may depend on $A_1,q_1$ and the fixed smooth profiles.
+
+\subsection{The bootstrap assumptions}\label{subsec:bootstrap}
+
+Take a smooth exact solution of \eqref{eq:chartpde} with
+$q\in C(J,H^\infty)$ on a closed interval $0<|J|\le1$.
+Here $H^\infty$ requires every finite spatial Sobolev order.
+Use the unitary spatial Fourier transform. Fix a smooth real even
+$\chi$ equal to one on the unit ball and zero outside radius two.
+For $l\ge0$ write
+\[
+ \mu_l=2^l,\quad \mathsf S_l=\chi(-i\partial_x/\mu_l),\quad
+ \mathsf S_{-1}=0,\quad P_l=\mathsf S_l-\mathsf S_{l-1},\quad
+ s_l=\mathsf S_l q,\quad q_l=P_lq,\quad d_l(t)=\|q_l(t)\|_\infty .
+\]
+For closed $K\subseteq J$ of length $h>0$ put
+\begin{equation}\label{eq:blocks}
+ \begin{aligned}
+ B^2&=\sum_l\mu_l d_l^2,&
+ X_l(q,K)&=\mu_l\|P_l q\|_{L^2_KL^\infty_x}^2,\\
+ x_K=x_K(q)&=\int_K B^2\,dt=\sum_l X_l(q,K),&
+ \Lambda_l&=\sum_i\min(\mu_i,\mu_l)d_i .
+ \end{aligned}
+\end{equation}
+Take $x_K=0$ for a singleton. Until the construction in
+Section~\ref{sec:evolution} our assumptions are
+\begin{equation}\label{eq:bootstrap}
+ Q(P)\ge Q_p/2,\qquad E=\sup_J\|q(t)\|_{H^{5/3}}\le\varepsilon,
+ \qquad x_J\le1.
+\end{equation}
+Here and below $\varepsilon$ is sufficiently small independently
+of the frequencies, the interval and the higher norms of $q$.
+For either face $t_0$ of $J$ put $e_{\rm in}=\|q(t_0)\|_{H^{5/3}}$.
+Write
+\[
+ \begin{aligned}
+ b_l(K)&=\mu_l\sup_K\|q_l\|_2+
+                   \sum_{\beta=0}^3\sup_K\|\partial_\beta q_l\|_2,\\
+ D_l=D_l(K)&=\sum_i\min(1,\mu_i/\mu_l)b_i(K),\qquad
+ c_l(K)=\mu_l^{2/3}D_l(K).
+ \end{aligned}
+\]
+These are scalar sizes. In particular $D_l$ has a frequency
+index, in contrast to the plane matrix $D_p$.
+
+\subsection{Propagation and the averaged columns}\label{subsec:average}
+
+For a one-form or array of one-forms let
+\[
+ \mathcal L W=(\bD^\beta W_\beta,dW),\qquad
+ \mathcal E_I(W)=\sup_I\|W(t)\|_2+\|\mathcal L W\|_{L^1_I L^2}.
+\]
+All six curl components are included. The frame of
+\cite[Proposition 2]{I} is obtained from $Y_{-1}=I_4$ by
+\[
+ Y_l=(I_4-U_{s_l}\otimes q_l)Y_{l-1},\qquad
+ e^{(l)}=Y_l(m^{-1}Y_l^T\bg_{s_l}Y_l)^{-1/2},\qquad e=\lim_l e^{(l)} .
+\]
+The series for the inverse square root is taken at the identity.
+The columns $e_a$ are orthonormal with $e_0$ future. With
+$w_{ab}=\Theta(e_a,e_b)$ we average the scalar entries, then
+return the first index to the coordinate coframe.
+
+For $a=\mu_l\ge2$, $ah\ge1$, and $y=(t,x)$ in the earlier or
+later half $S$ of $K$ take $\iota=+1$ or $-1$, respectively.
+Use both choices at the common face. Put $v=s_l(y)$ and
+\begin{equation}\label{eq:chord}
+ \theta_l(y,y')=a(e^{(l)}(y))^{-1}
+ \big(y'-y+U_v[F(y')-F(y)-v(y'-y)]\big).
+\end{equation}
+Choose smooth unit integral nonnegative profiles $\zeta,g_*$
+compactly supported in $(1/32,1/16)$ and $|z|<1/4$ respectively,
+with $g_*$ even. For $g_0=g_*$ and $g_1=-\Delta g_*$ let
+$Z_i=a^4\zeta(\iota\theta_l^0)g_i(\theta_{l,\rm sp})$. With
+integrals over $K\times\mathbb R^3$ in the primed event, set
+\[
+ \mathcal T_l^\iota f=\int
+ \left(Z_1-\frac{\int Z_1\,dV_{\bg}}{\int Z_0\,dV_{\bg}}Z_0\right)
+ f(y')\,dV_{\bg}(y'),\qquad G_l=e^{-T}\mathcal T_l^\iota w .
+\]
+Here $e^{-T}$ means the inverse transpose.
+
+\begin{proposition}\label{prop:input}
+Under \eqref{eq:bootstrap}, for $\omega_l=1$ or
+$\omega_l=2^{-|l-j|/4}$ at any center $j\ge0$,
+\begin{equation}\label{eq:input}
+ \sum_l\omega_l^2\mu_l^{4/3} b_l(J)^2
+ \lesssim\sum_l\omega_l^2\mu_l^{10/3}\|q_l(t_0)\|_2^2 .
+\end{equation}
+In particular $\sum_l c_l(K)^2\lesssim e_{\rm in}^2$. Also
+\begin{equation}\label{eq:column}
+ \|\bD e\|_\infty\lesssim B(t)^2,\qquad
+ \|\partial_{t,x}s_l\|_\infty\lesssim\Lambda_l,\qquad
+ \mathcal E_S(G_l)\lesssim D_l(K)
+\end{equation}
+where the last assertion uses $a\ge2$, $ah\ge1$.
+\end{proposition}
+
+\begin{proof}
+Use \cite[Proposition 13]{I} with $\gamma=2/3$. The two gaps
+in (4.14) there are at least $1/12$ for the indicated weights,
+and the exponential is bounded by \eqref{eq:bootstrap}. This
+gives \eqref{eq:input}. The convolution taking $\mu_i^{2/3}b_i$
+to $c_l$ has kernel
+$2^{-(l-i)_+/3-2(i-l)_+/3}$, summable after taking the individual
+suprema. The first two inequalities of \eqref{eq:column} are
+\cite[(2.13)]{I}, including the skew entries of the connection.
+For the last use \cite[Lemmas 14--16]{I} on the whole of $K$.
+The corrected kernel has zero integral and samples times between
+$t$ and $t+\iota/(8a)$, hence inside $K$.
+The density correction keeps the derivative of the mean
+equal to zero. Thus the commutator with a frame column can be
+applied to $w(y')-w(y)$. Its integrated cost uses
+\[
+ \int_S a\,x_{[t,t+\iota/(8a)]_*}\,dt\le x_K/8 ,
+\]
+where $[s,t]_*$ has unordered ends. Formula (6.17) of \cite{I}
+gives the energy bound $C D_l(K)$ and the source bound
+$C x_K D_l(K)$, including differentiation of both slots of $w$.
+\end{proof}
+
+We shall use the spatial and spacetime moduli
+\begin{equation}\label{eq:modulus}
+ \begin{aligned}
+ |Z(t,x)-Z(t,z)|&\lesssim B(t)|x-z|^{1/2},\\
+ |Z(y)-Z(y')|&\lesssim E|y-y'|^{1/6},\qquad Z=(q,e,H).
+ \end{aligned}
+\end{equation}
+For $q$ split at inverse distance, using
+$\Lambda_l\lesssim\min(\sqrt{\mu_l} B,E\mu_l^{5/6})$
+and the corresponding tail bounds
+$\sum_{i>l}d_i\lesssim\min(\mu_l^{-1/2}B,E\mu_l^{-1/6})$.
+At distances above one use the absolute sum. The same split
+works for $e$. In fact \cite[(2.12)--(2.13)]{I} give
+$|e-e^{(l)}|\lesssim\sum_{i>l}d_i$ and
+\[
+ \|\partial_{t,x}e^{(l)}\|_\infty\lesssim
+ \Lambda_l+\sum_{i\le l}d_i\Lambda_i\lesssim\Lambda_l
+\]
+by subtracting the coordinate connection of $\bg_{s_l}$
+from the full derivative. For $H$ use smooth dependence.
+The metric and frame are
+$O(E)$ from their flat values. In particular the coordinate
+speed of graph causal vectors in this chart is at most two.

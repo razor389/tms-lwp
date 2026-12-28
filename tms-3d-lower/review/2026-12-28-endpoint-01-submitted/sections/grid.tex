@@ -1,0 +1,121 @@
+\section{Two lengths of observation}\label{sec:grid}
+
+Throughout Sections~\ref{sec:grid}--\ref{sec:observation} keep
+\eqref{eq:bootstrap} and fix $K\subseteq J$, $h=|K|>0$.
+In frequency formulas write
+$\lambda=2^j=\nu^3$, $m=1+j$. The same letter $m$ with tensor
+indices or in a metric contraction denotes the flat metric.
+We will prove the following estimate before using any improved
+bound on $x_K$.
+
+\begin{proposition}\label{prop:observation}
+For $j\ge1$, either closed half $S$ of $K$ and a smooth
+one-form $W$ through both faces of $S$ with
+$A_0=\mathcal E_S(W)<\infty$,
+\begin{equation}\label{eq:observation}
+ \|P_j W\|_{L^2_S L^\infty_x}^2
+ \lesssim \lambda^2\nu (h^{1/3}+x_K)A_0^2 .
+\end{equation}
+\end{proposition}
+
+The localization in this statement is on the output.
+Complex data are allowed by taking real and imaginary parts.
+No constraint is imposed on the sign of propagation. To put
+the cost in perspective, spatial Bernstein alone gives
+$C\lambda^3h A_0^2$, sufficient for $h\le\lambda^{-1}$.
+
+\subsection{A count used for short pieces}\label{subsec:short}
+
+For any $a=2^l\ge2$ and closed time interval $D\subseteq J$
+of positive length, one has
+\begin{equation}\label{eq:adaptive}
+ \begin{aligned}
+ \|P_l U\|_{L^2_D L^\infty_x}^2
+ &\lesssim a^2\log(1+a|D|)N_a(D)\mathcal E_D(U)^2,\\
+ N_a(D)&=1+a^{1/3}|D|^{1/3} x_D^{2/3}.
+ \end{aligned}
+\end{equation}
+Here $U$ is as in Proposition~\ref{prop:observation} on $D$.
+Fix $1\le L=2^k\le a$ and subdivide at fixed small increments
+of the additive quantity
+\[
+ \frac{L^2 |D|}{a}+\frac{a}{L}\int_D\Lambda_k^2/L\,dt+x_D .
+\]
+On each piece $D'$ one has $L(1+L|D'|)\le 2a$.
+The product of the first two charges is
+$|D'|\int_{D'}\Lambda_k^2$, the squared deformation parameter.
+Thus the hypotheses of \cite[Proposition 26]{I} hold on each
+piece, with the threshold for $E$ decreased once. Taking time
+exponent two there gives the first line of \eqref{eq:adaptive}
+with the number of pieces in place of $N_a(D)$. Indeed the
+single-piece squared cost is bounded by
+$C a^2\log(1+a|D'|)$, using Bernstein for $a|D'|\le1$.
+The source subdivision and the inversion of the two Cauchy rows
+are internal to that proposition. The estimate controls all
+returns from the complementary frequencies.
+
+Since $\Lambda_k^2\le3L B^2$ by Cauchy--Schwarz, choose $L$
+within a factor of two of $(a^2 x_D/|D|)^{1/3}$ clipped to $[1,a]$.
+The sum of the first two charges is then bounded by
+$C a^{1/3}|D|^{1/3}x_D^{2/3}$ in the interior. At the two
+clipped ends it is $O(|D|/a)$ and $O(x_D)$, respectively.
+Counting the last piece, this proves \eqref{eq:adaptive}.
+
+Taking $D=S$ and dividing the squared estimate by
+$\lambda^2\nu$ costs at most
+\[
+ C\big(h^{1/3}+m h^{1/3}x_K^{2/3}\big)A_0^2
+ \lesssim (1+m h^{2/9})(h^{1/3}+x_K)A_0^2 .
+\]
+Here $\log(1+z)\lesssim z^{1/3}$ pays for the last piece.
+This proves \eqref{eq:observation} for $h<m^{-9/2}$.
+Any fixed range of $j$ follows by Bernstein. Henceforth take
+$h\ge m^{-9/2}$ and $j$ sufficiently large. Powers denoted by
+$m^C$ have fixed exponents. Any such power can be absorbed by
+any fixed positive power of $\nu$ after increasing the initial
+frequency threshold.
+
+\subsection{The longer grid}\label{subsec:grid}
+
+Put
+\begin{equation}\label{eq:grid}
+ \begin{gathered}
+ R=m/\nu,\qquad X_0=m^4/\nu,\qquad
+ M=2^{\lfloor\log_2(\nu^2m^{-10})\rfloor},\\
+ \mathcal B=\{l: M m^{-80}\le\mu_l\le M m^{80}\},\qquad
+ \alpha=m^{-40}.
+ \end{gathered}
+\end{equation}
+Partition $S$ into $\lceil |S|/R\rceil$ equal closed intervals
+$I$ with disjoint interiors, of length $R/2\le d\le R$.
+Call $I$ heavy if $x_I>X_0$. There are at most $\nu x_K/m^4$
+heavy intervals and their total length is at most $x_K/m^3$.
+By \eqref{eq:adaptive} and H\"older, their summed squared cost
+in units of $\lambda^2 A_0^2$ is at most
+\[
+ C m\big(\nu x_K/m^4+\nu (x_K/m^3)^{1/3}x_K^{2/3}\big)
+ \lesssim \nu x_K .
+\]
+
+On each nonheavy interval
+\begin{equation}\label{eq:children}
+ N_\lambda(I)\lesssim m^3,\qquad N_{\mu_l}(I)\lesssim1
+ \quad(l\in\mathcal B).
+\end{equation}
+For the second inequality the excess is at most
+$C m^3(\mu_l/\lambda)^{1/3}$.
+The choice of $M$ ensures, for $k=\log_2 M$,
+\[
+ d\int_I\Lambda_k^2\,dt\lesssim m^{-5},\qquad
+ \frac{\lambda}{M^2}\int_I\Lambda_k^2\,dt\lesssim m^{14}.
+\]
+The first bound will control the null rays. The second is too
+large to invoke the short observation theorem at this cutoff on
+all of $I$. We shall use \eqref{eq:children} on a small residual.
+
+Tile space by cubes $C$ of side $R$, center $x_C$, and write
+$B_b=B(x_C,bR)$. The starred frame and metric on $I,C$ denote
+their values at $(\inf I,x_C)$. We seek a squared estimate
+summable over observations on $I\times B_3$. For each fixed $b$
+the balls $B_b$ have bounded multiplicity. This property will
+be used before applying any nonlocal spatial projection.

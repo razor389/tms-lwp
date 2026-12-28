@@ -1,0 +1,155 @@
+\lecture{An energy current and a moving frame}
+
+For a symmetric variable-coefficient wave equation, multiplying by the time derivative and integrating by parts produces terms like $\int(\partial_t H^{ij})\partial_i y\,\partial_j y\,dx$. Bounding the coefficient by its supremum asks for $\int\|\partial H\|_\infty dt$. On a tilted plane $\partial H$ contains a term linear in $\partial q$. Lecture 4 allows $\|\partial q_j\|_{2,\infty}$ as large as $\mu_j^{1/2}b_j$. Even summing its time integral by Cauchy--Schwarz fails.
+
+\subhead{Use a one-form as the unknown}
+
+Write $G=G_\alpha dx^\alpha$ and $\mathcal L G=(f,\Omega)$ where $f=\bD^\alpha G_\alpha$ and $\Omega_{\alpha\beta}=\partial_\alpha G_\beta-\partial_\beta G_\alpha$. For $G=dy$ these are $\wave y$ and zero. For a general real form set
+\[
+ S_{\alpha\beta}=G_\alpha G_\beta-\tfrac12\bg_{\alpha\beta}H(G,G),
+ \qquad \mathfrak j^\alpha=-S^\alpha{}_\beta e_0^\beta .
+\]
+Here $e_0$ is future timelike and close to $\partial_t$ in our normalized chart. Expanding the product using $\bD\bg=0$ gives
+\[
+ \begin{aligned}
+ \bD^\alpha S_{\alpha\beta}&=fG_\beta+G^\alpha\Omega_{\alpha\beta},\\
+ \partial_\alpha(\varrho\mathfrak j^\alpha)
+ &=-\varrho\big((fG_\beta+G^\alpha\Omega_{\alpha\beta})e_0^\beta
+                        +S^{\alpha\beta}\bD_\alpha(e_0)_\beta\big).
+ \end{aligned}
+\]
+To check the first line, differentiating the first product leaves $fG_\beta+G^\alpha\bD_\alpha G_\beta$. The derivative of the trace term is $-G^\alpha\bD_\beta G_\alpha$. The two Christoffel terms cancel in the difference by symmetry, leaving the curl. Thus an $L^1_tL^2_x$ curl enters on the same footing as a divergence source.
+
+At the plane the density is $(G_0^2+G_1^2+G_2^2)/2$ for $e_0=\partial_t$. It stays comparable to this positive sum by continuity. Symmetry of $S$ detects only the symmetric derivative of the multiplier. Later $G=\Theta(\cdot,e_b)$ will involve every entry of $\bD e_b$. To see why this is a stronger requirement, consider the rotation $X=-x_2\partial_1+x_1\partial_2$ on flat space. Its derivative is a nonzero skew matrix with zero symmetric part. A deformation bound by itself discards this information. We therefore construct the entire frame.
+
+\where{Sections 4.3--4 and 10.1. For complex waves apply the real argument to each part.}
+
+\leaf{Successive projections remove a large derivative}
+
+At a fixed time set $s_l=S_lq$, $s_{-1}=0$, $d_l=\|q_l(t)\|_\infty$. Since $d_l\lesssim\varepsilon\mu_l^{-1/3}$ we have $\sum_l d_l\lesssim\varepsilon$. Let $\Pi_v W=W-\nu(v)\langle\nu(v),W\rangle_{\bar m}$ project onto the tangent plane of slope $v$. Start with $V_{-1}=E$ and apply the projections to the three columns, in increasing order of frequency,
+\[
+ V_l=\Pi_{s_l}V_{l-1}=E_{s_l}Y_l,\qquad Y_{-1}=I.
+\]
+Write $v=s_l$, $w=q_l$, and use a minus subscript for the previous step. Substitute $E_{v-w}=E_v-Z\otimes w$ and the vertical decomposition of Lecture 3 to get
+\[
+ Y_l=(I-U_v\otimes w)Y_-,\qquad
+ V_l-V_-=a_v\nu(v)\otimes(wY_-).
+\]
+For clarity, $\Pi_v Z=E_v U_v$, while $Z-\Pi_v Z=a_v\nu(v)$. Thus projecting $V_-=E_vY_--Z\otimes(wY_-)$ adds back the normal part of the second term. This explains the opposite signs in the last display.
+
+The matrix products are bounded by $\exp(C\sum d_l)$. More importantly, the increment is normal to the new tangent plane. In $\Pi_v\partial_\alpha(V_l-V_-)$ the derivative on the whole row $a_v wY_-$ vanishes. Only $\partial_\alpha\nu(v)$ multiplied by the small increment remains.
+
+Define $E_v R_l=\Pi_v\partial_\alpha V_l$, for any coordinate direction including time. The tangential part of $\partial_\alpha V_-$ projects with matrix $I-U_v\otimes w$. Its normal part gains $|\Pi_v\nu(v-w)|\lesssim|w|$. Hence, with $\Lambda_l=\sum_k\min(\mu_l,\mu_k)d_k$ and $|\partial s_l|\lesssim\Lambda_l$ as proved next,
+\[
+ \|R_l\|_\infty\le(1+C d_l)\|R_-\|_\infty+C d_l\Lambda_l .
+\]
+In coordinates $R_l=\partial_\alpha Y_l+(U_v\otimes\partial_\alpha s_l)Y_l$. The second term is the connection term. The calculation estimates the sum even though neither summand has the required quadratic bound separately.
+
+Because $\min(\mu_l,\mu_k)=(\mu_l\mu_k)^{1/2}2^{-|l-k|/2}$, Young and Cauchy--Schwarz give $\sum_l d_l\Lambda_l\lesssim B^2$. This is where the two half derivatives appear.
+
+\where{Lemma 4.3. Compare the exact increment in draft (10.7).}
+
+\leaf{The time derivative and energy from either face}
+
+For space, $|\partial_xs_l|\lesssim\Lambda_l$ follows by Bernstein. In time use $\partial_t q=A^i(q)\partial_i q$ before applying $S_l$. For $k\le l$ the contribution costs $C\mu_kd_k$. For $k>l$ write
+\[
+ S_l(A^i\partial_i q_k)=\partial_i S_l(A^i q_k)
+                   -S_l((\partial_i A^i)q_k).
+\]
+The derivative kernel has $L^1$ norm $O(\mu_l)$. The undifferentiated kernel has $L^2$ norm $O(\mu_l)$ and $\|\partial_x A^i\|_2\lesssim\varepsilon$. Both terms therefore cost $C\mu_l d_k$. The argument keeps interactions that return to low frequencies.
+
+On a fixed smooth graph all differentiated tails converge by rapid decay. The limit of $R_l$ is the covariant derivative of the limiting coordinate columns $Y$. Normalize by Lorentzian Gram--Schmidt starting with the time column. This multiplies $Y$ by a smooth matrix function of $Y^T\bg Y$. By metricity the derivative of any Gram entry uses just one covariant derivative. Hence the orthonormal frame satisfies
+\[
+ \|e-I\|_\infty\lesssim\varepsilon,\qquad
+ \|\bD e(t)\|_\infty\lesssim B(t)^2 .
+\]
+Use $e_0$ in the current on the first page. Integrate in either direction from $s$ over $|x|\le R-c|t-s|$, taking $c$ large enough that $|\mathfrak j^{\rm sp}|\le c\mathfrak j^0$. Writing $E_R(\tau)$ for the integral of $\varrho\mathfrak j^0$ on the ball at $s\pm\tau$, the side integrand $\varrho(\mp\mathfrak j^{\rm sp}\cdot\omega-c\mathfrak j^0)$ is nonpositive. The volume terms give
+\[
+ E_R'(\tau)\lesssim \|\mathcal LG(s\pm\tau)\|_2\sqrt{E_R(\tau)}
+                       + B(s\pm\tau)^2 E_R(\tau).
+\]
+Divide by the regularized square root of the energy, apply Gronwall with $\mathcal I(J)\le1$ and let $R\to\infty$. For a locally $C^1$ form with the right side finite one obtains
+\[
+ \mathcal E_J(G):=\sup_J\|G(t)\|_2+\|\mathcal LG\|_{1,2}
+ \lesssim\|G(s)\|_2+\|\mathcal LG\|_{1,2}.
+\]
+\question{Compare $\sum_{k,l}d_kd_l\mu_l$ with $\sum_{k,l}d_kd_l\min(\mu_l,\mu_k)$ when $d_0=1$, $d_N=2^{-N/2}$ and all other entries vanish. What does the example say about the ordinary energy argument?}
+\where{Lemma 4.3 and (4.6). The large speed used for exhaustion here is unrelated to physical speed one.}
+
+\lecture{Flat waves, packets and two signs}
+
+We first prove the dispersive bound in the easiest geometry. Write $r=\lambda^{-1}$, fix a real radial smooth cutoff $\chi$ supported on a compact annulus away from zero and let $f=(f_+,f_-)$ with norm squared $\sum_\sigma\|f_\sigma\|_2^2$. Set
+\[
+ \psi_f(t,x)=\frac{1}{2\pi\lambda}\sum_{\sigma=\pm1}
+ \int e^{i(x\cdot\xi-\sigma t|\xi|)}\chi(r\xi)f_\sigma(\xi)\,d\xi,
+ \qquad W_t f=d\psi_f(t).
+\]
+These are the two roots of the flat wave symbol. The factor $\lambda^{-1}$ cancels the size of the gradient. In polar coordinates $d\xi=\rho\,d\rho\,d\omega$ on $\mathbb R^2$.
+
+\subhead{A packet that travels with the observation point}
+
+Take $\chi=1$ near the unit circle. On $0\le t\le d_I$ use one sign and the sector
+\[
+ A=\{\lambda\le|\xi|\le(1+c)\lambda,\quad
+        |\angle(\xi,e_1)|\le\alpha\},\qquad
+ \alpha=c\min(1,(\lambda d_I)^{-1/2})
+\]
+for a small fixed $c$. Put $f_\sigma=i\sigma|A|^{-1/2}{\bf1}_A$. At $x=\sigma te_1$ the phase is $\sigma t\rho(\cos\theta-1)$, bounded in magnitude by $(1+c)c^2/2$. The time derivative taken before evaluation contributes a positive factor $\rho/\lambda$. Thus
+\[
+ \operatorname{Re}\partial_t\psi_f(t,\sigma te_1)\gtrsim |A|^{1/2}
+ \simeq\lambda\sqrt\alpha,\qquad
+ \|W_t f\|_{2,\infty}\gtrsim\min(\lambda\sqrt{d_I},\lambda^{3/4}d_I^{1/4}).
+\]
+\diagram{sector}{At the inner radius the phase size is $\lambda d_I(1-\cos\theta)$. The unit phase threshold illustrates the aperture scale. The proof uses a smaller fixed multiple.}
+
+At $d_I=\delta\lambda^{-1/3}$ with fixed $\delta$ the second expression grows like $\lambda^{2/3}$. The transverse frequency width is of order $\lambda^{2/3}$ too. This tests one linear estimate. It says nothing about simultaneous saturation of all nonlinear estimates.
+
+\where{Compare Section 6.2. Here $e_1$ in the sector is the first Euclidean unit direction.}
+
+\leaf{A time-square estimate by pairing evaluations}
+
+Choose any measurable path $x(t)$ and one component of $W_t$. Call evaluation on that path $\mathcal T$. The identity $\|\mathcal T\|^2=\|\mathcal T\mathcal T^*\|$ converts the desired estimate into an integral estimate in two times. On a finite interval boundedness at fixed $\lambda$ follows first by Cauchy--Schwarz.
+
+Write $\xi=\sigma\lambda a\omega$, $a>0$. The kernel for each sign has a factor $\lambda^2$, radial amplitude a bounded angular factor times $a^3\chi(a\omega)^2$, and phase $\sigma\lambda a F(\omega)$ with
+\[
+ F(\omega)=(x(t)-x(t'))\cdot\omega-(t-t').
+\]
+For example the paired time row is exactly
+\[
+ (2\pi)^{-2}\lambda^2\sum_{\sigma=\pm1}\int_{\mathbb S^1}\int_0^\infty
+ e^{i\sigma\lambda a F(\omega)}a^3\chi(a\omega)^2\,da\,d\omega .
+\]
+Two factors $a$ come from differentiating the waves and the third from polar measure. The two signs are added after pairing because the input Hilbert space is a direct sum.
+
+Two radial integrations by parts give the bound $C(1+\lambda|F|)^{-2}$ after removing $\lambda^2$. If $\Delta=|t-t'|>0$, then
+\[
+ |\{\omega:|F(\omega)|\le h\}|\lesssim\min(1,\sqrt{h/\Delta}).
+\]
+Indeed for $h<\Delta/2$ a nonempty strip forces $|x(t)-x(t')|\ge\Delta/2$. Divide by this distance. The inverse image under cosine of an interval of length $d$ has length $O(\sqrt d)$, by integrating $(1-z^2)^{-1/2}$, worst near an endpoint.
+
+Use strips $h=2^k r$, $k\ge0$, with weights $C2^{-2k}$. The kernel is bounded by $C\lambda^2(1+\lambda\Delta)^{-1/2}$, also at equal times by volume. Its time integral in either variable is at most $C\min(\lambda^2d_I,\lambda^{3/2}d_I^{1/2})$. Schur's test and the square root give the upper bound matching the packet.
+
+For each $t$, maximize the absolute value on the first $n$ points of a fixed countable dense set. Break ties by index to obtain a measurable path. Continuity in $x$ and monotone convergence give $L^2_t L^\infty_x$. The maximizing points can move. Taking the supremum after the time integral would miss the packet.
+
+\where{Section 6.2, proof of (6.6). This argument uses only widths $h\ge r$.}
+
+\leaf{What a comparison wave has to accomplish}
+
+Fix a wider band $c_-\le r|\xi|\le c_+$ with projection $\Pi$ and take $\chi=1$ there. At a fixed time the two flat gradient columns, without the factor $i$, are $p_\sigma=(-\sigma|\zeta|,\zeta)$ for $\zeta=r\xi$. Thus
+\[
+ \sum_\sigma p_\sigma\otimes p_\sigma
+ =\mathcal M(\zeta)=2\begin{pmatrix}|\zeta|^2&0\\0&\zeta\otimes\zeta\end{pmatrix}.
+\]
+The signs are separate input coordinates. The mixed entries cancel. The spatial line perpendicular to $\zeta$ is missing, exactly the obstruction to being a gradient.
+
+For a curved phase we need two different kinds of control. At one time we must reproduce these two rows up to a small $L^2$ error. For the entire interval we must make the residual small enough to propagate that match by energy. The first step is a change of frequency variables. The second will require an operator estimate.
+
+On a smooth exact graph with $\varepsilon,\delta$ small depending on $\chi$ and $|I|+\mathcal I(I)\le\delta r^{1/3}$ replace the flat phase by $\sigma|\xi|\widetilde u(t,x,\sigma\xi/|\xi|)$. Lectures 7--9 will give the strip estimate at widths $h\ge r$ with $F=\Delta\widetilde u$, bounded $d\widetilde u$, one time $s\in I$ with $d\widetilde u(s)$ close to $(-1,\omega)$ in $C^4_\omega$, and small $\|\wave\psi_f\|_{1,2}$. The same radial proof gives $\|W_t f\|_{2,\infty}\lesssim_\chi\lambda^{2/3}\|f\|_2$.
+
+At $s$, in $W_sW_s^*$ the exponent is $i\lambda(x-y)\cdot Z_\sigma(\zeta)$ where $Z_\sigma$ is the segment mean of the scaled spatial gradient of the phase. It is $C^4$-close to $\zeta$. Changing variables by $Z_\sigma$ leaves a compact amplitude differing from the flat one by $O_\chi(\varepsilon+\delta)$ in $C^3$. For this change, extend $Z_\sigma-\zeta$ using a slightly larger cutoff, making its derivative smaller than $1/2$. Solve for the inverse by contraction. The Jacobian costs one of the four derivatives. Three integrations by parts give a difference kernel bounded by $C_\chi(\varepsilon+\delta)\lambda^2(1+\lambda|x-y|)^{-3}$. Schur gives
+\[
+ \|W_s\|_{2\to2}\lesssim_\chi1,\quad
+ \|(W_sW_s^*-\mathcal M(rD_x))\Pi\|_{2\to2}\lesssim_\chi\varepsilon+\delta .
+\]
+\question{For $\zeta\ne0$, exhibit the missing spatial direction. How would using a single temporal sign also restrict the time component?}
+\where{Proposition 6.1 and (6.6). The adjoint uses positive Hilbert norms.}

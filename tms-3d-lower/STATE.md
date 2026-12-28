@@ -1,6 +1,17 @@
-# Research state · 27 December 2026
+# Research state · 28 December 2026
 
-**Active card** · [L61 · Specialist-review package](work/L61.md)
+**Active card** · [L63 · Endpoint review and native layout](work/L63.md)
+
+The [unweighted endpoint paper](endpoint/main.tex) is the primary
+manuscript. Read the [edited article](review/2026-12-28-endpoint-03.html),
+[proof and section register](notes/endpoint.md), [L62 review record](work/L62-12-result.md),
+[reader guide](review/2026-12-28-endpoint-specialist-guide.md) and [private paired
+draft](review/2026-12-28-endpoint-specialist.zip). Internal mathematical review
+does not replace human scrutiny. Native typesetting remains outstanding.
+No external distribution. The dated research history below records
+priorities and open questions at the time of each calculation.
+
+**Strict paper · frozen companion.**
 
 Use the [unified article](publication/main.tex), [offline edition 18](review/2026-12-27-publication-18.html),
 [scope and completion table](notes/publication.md) and [provenance map](notes/publication-provenance.md).
@@ -11,11 +22,12 @@ bytes. The [offline package](review/2026-12-27-specialist-final.zip)
 and [review guide](review/2026-12-27-specialist-guide.md) have passed
 [rechecking](work/L61-03-result.md). Native layout remains unverified.
 
-The next bounded calculation is [A-08 · Repeated observations](work/M0.A-08-returns.md)
-after the [relative motion, transfer and count reviews](work/M0.D-127-result.md).
-This work is separate from the strict paper. See the handoff at the end.
+[G-16](work/M0.G-16-audit.md) became the technical task of
+[L62](work/L62.md), including the estimates supplied to the
+[earlier chain reader](work/M0.G-14f-chain.md). The [G-15 result](work/M0.G-15-result.md)
+and the strict article have separate review histories. See the handoff below.
 
-**Standing priority · 26 December 2026.** Complete one unified paper
+**Previous priority · 26 December 2026.** Complete one unified paper
 on direct local well-posedness for general data at $s>8/3$ for
 specialist review. Use the publication workflow in [AGENTS.md](AGENTS.md).
 The proposed [higher extension](work/L41.md) is deferred. L40 is closed.
@@ -65,14 +77,17 @@ For $s>11/4$, [L40](work/L40-04-result.md) gives the higher
 slope comparison at $s-2$ with a sharp second input and
 linear dependence on the higher data. Further work on this
 supplement is deferred during integration.
-At $8/3$ the construction uses a separate weighted trace.
-The unrestricted endpoint remains open. Both earlier manuscripts
-remain subject to expert verification.
+At $8/3$ the frozen article uses a separate weighted trace. The
+[unweighted physical proof](work/M0.G-13e-physical.md) now has
+[separate and composed reviews](work/M0.G-15-result.md) and a
+[first chain audit](work/M0.G-14f-chain.md) under the earlier
+technical estimates. [G-16](work/M0.G-16-audit.md) targets their
+most delicate uses. Independent human verification is outstanding.
 
 **Pending, nonblocking** · [M0](work/M0.md) was revisited at
 dispersion, interval counting and the Jacobi forcing estimate.
-The unweighted positive sum at $8/3$, the potential alone in
-(M0.1) and the angular trace on a general graph remain open.
+The potential alone in (M0.1) and the angular trace on a general
+graph remain open.
 The [pairing (M0.3)](work/M0-09-result.md) holds under the mass
 bootstrap. Further work on localized or rough Jacobi comparison
 should revisit the applicable tests with independent derivation
@@ -109,9 +124,8 @@ uniformly in location and separation, with strict improvement
 for sufficiently small data. A fixed shift alone fails a
 numerical test. Unbounded ratios require arbitrarily long
 chains near $j\mapsto2j/3$ with explicit logarithmic windows
-and individual amplitude thresholds. Whether unrestricted
-$\sum_j X_j(J)\lesssim H_{2/3}(J)^2$ holds on exact graphs
-remains open.
+and individual amplitude thresholds. [A-23 (1)](work/M0.A-23-result.md)
+subsequently covers unrestricted chains on the stated smooth graphs.
 
 **24 December 2026 · [M0.B2](work/M0.B2.md) first experiment reviewed.**
 [Flat derivation](work/M0.B2-01-flat.md) · [Time-dependent model](work/M0.B2-02-model.md)
@@ -1523,29 +1537,185 @@ Every remaining pair has $\mathcal I([r,t])\gtrsim m^{-3/2}$ and
 $t-r\gtrsim m^{-9/2}$. Short observations can be omitted in this test.
 The propagation between observations remains unchanged.
 
+**Common-launch test.** [A-11 (1)–(2)](work/M0.A-11-result.md)
+reduces this last scalar cost to a signed sum on separated children
+of one evolution. The ordered kernel may use frozen compressed inverse
+energy at the earlier event with causal reach between small open balls.
+An exceptional set of $O(n_j)$ whole children fits even the square
+test. Keep the same rows in every entry and the positive part outside
+the signed sum. The [flat estimate](work/M0.A-10b-flat.md) needs a
+kernel bound in addition to the area calculation. The variable graph
+estimate is open. A large scalar observation forces many successive
+links with small jumps, without producing a continuous maximizing path.
+
 **Actual graph.** Use the prescribed translation of
 [G-03](work/M0.G-03-result.md), $\Psi=\sqrt{Q_p/Q}\,\partial_t F$.
 The actual version of D-127 (3) with the same count threshold on all
 $j\ge1$ is equivalent up to absorption to the quadratic smooth rate.
-The scalar version has no known necessity. Both remain open.
-At a near-maximizing high index with a large normalized observation
-ratio $F^*$, [D-127 (5)](work/M0.D-127-result.md) forces a common
-first successor near $2j/3$ on repeated high-output quantiles and a
-nearby initial amplitude $\gtrsim(F^*)^{1/4} h^{-1/6}m^{-3/4}$.
-Later bounds deteriorate with depth. No spatial coincidence or nesting
-is proved. The [one-annulus tests](work/M0.G-01b-tests.md) miss
-selection. No unrestricted endpoint counterexample follows.
+[A-11 (3)–(5)](work/M0.A-11-result.md) uses a localized one-form
+estimate and the stress of the same averaged columns. At large
+near-maximal ratio $F^*$ the high slope and the actual translation
+share signed observations. At every fixed depth repeated lower blocks
+near $j_{i+1}=2j_i/3+O_i(\log(2+m))$ must occur within moving balls
+about one graph causal curve. The first successor has a nearby initial
+amplitude $\gtrsim(F^*)^{1/4}h^{-1/6}m^{-3/4}$. Later bounds
+deteriorate. A quantitative high mass at the first step uses a wider
+tube. No trace on the center, simultaneous peaks or nested quantiles
+follow. The [one-annulus tests](work/M0.G-01b-tests.md) miss selection.
 
-**Next secondary experiments.** [A-08](work/M0.A-08-returns.md)
-tests the same scalar launch across many separated children and the
-repeated lower block on actual high-output quantiles. Start with one
-dyadic range of gaps. Compare absolute square sums with the signed sum.
-Then test D2 concentration from [D-126c §6](work/M0.D-126c-transfer.md)
-inside the longitudinal strip with the original mass cut on
-$R_{\rm opp}$. Account for the exterior angular masks and test what
-can be summed through intervening propagation. Keep the distinctions
-between arbitrary gradients, graph translation, general variations
-and one-forms with curl.
+**D2 · 28 December.** [D-131 (1)–(9)](work/M0.D-131-result.md)
+improves the overlap cost to $\sigma p_m$ and the signed primitive
+allowance to $m^{-1/4}p_m\mathcal Y_j+o(\beta_0)$ on the original cut.
+A smooth observation weight is admissible. The momentum error still
+charges the full propagated norms. The signed estimate removes the
+screens $M\ge\lambda\delta m^{3/8}p_m^4$. The positive comparison
+has a separate upper cutoff and needs half thresholds on the remainder.
+The local signed bound (15) remains open.
+
+Two currents give $R^{4/5}$ for the squared generator contraction.
+At $R=m^{12}\nu^{-2}$ the projection step gives $m^C\nu^{-1/10}$
+for encounters with one compatible curve. The cover of independently
+chosen witnesses remains unproved. The independent evolution estimate
+(7) has an angular deficit cost. General inputs need a summation
+including mixed terms or another way to charge the deficit.
+
+**Aggregate and actual graph.** [D-131 (10)–(14)](work/M0.D-131-result.md)
+allows deleting observations on a fixed union at the price of one
+evolution there plus baseline. Keep the intervening maps. The optimized
+subdivision (11) uses one causal curve at a larger radius. A-11 (6a)
+also suffices for the common scalar comparison. The marked excess
+and retained signed work in (13) are open. The alternative A-11 (7)
+uses all positive indices on the prescribed translation. It is equivalent
+up to absorption to the smooth rate. Neither the scalar criterion nor
+the uniform local signed estimate has established necessity.
+
+**Aggregate and actual graph · 28 December.** [A-15 (1)–(3)](work/M0.A-15-result.md)
+control the two ordered observations on the exact flow by a squared
+logarithm and one common weight. One separated time cut suffices with
+the stated loss. The adjoint has a signed source. For other maps (5)–(6)
+require the factorization and quantitative conditions of §4. The polar
+comparison controls the energy change and leaves the rotation.
+[A-14b](work/M0.A-14b-prices.md) corrects the incomplete stopping piece
+in (7) at baseline cost. A price of order $m$ needs order $m$ disjoint
+windows carrying mass near $\nu^2$. The higher population can be
+separate. [A-15 (9)–(10)](work/M0.A-15-result.md) restrict the actual
+signed test to gaps and quantified visits. The test is equivalent up
+to absorption to the quadratic smooth rate and remains open.
+
+**D2 · 28 December.** [D-135 (4), (6)–(7)](work/M0.D-135-result.md)
+improve the direct and nested observations by a null conformal moment
+and tilted terminal strips. The whole-product signed estimate saves
+$p_m=\log(2+m)$ in its leading cost. A sufficient mass threshold is now
+$X_I m^{-1/4}p_m^{-2}$. The signed local test (1) and the weaker
+positive requirements (5) remain open. The signed comparison of
+transported weights needs the [initial face repair](work/M0.D-134-current.md)
+and still lacks (3) for the actual force cutoff.
+
+**Two currents.** [D-135 (9)](work/M0.D-135-result.md) restricts the
+angular charge to the background columns and the causal segments
+between observations. It tends to zero on the distant translated
+pulses at fixed graph and frequency. The alternative generator estimate
+(11) improves the tube exponent to $(11-\sqrt{13})/9$ with a full
+velocity cost. The projected force then has a radius contribution
+$m^C\nu^{-g}$, $g=2(11-\sqrt{13})/9-4/3$, on a single path. The actual
+angular charge (10) and direct weighted observation remain open.
+
+**A and G · 28 December.** [A-19 (1)–(4)](work/M0.A-19-result.md)
+separates the optimized gap and visit observations. They suffice
+together and are equivalent up to absorption to the smooth rate.
+A mixed estimate is unnecessary for this reduction. Completed
+windows with disjoint interiors per index obey
+$\sum_{j,S}M(S)/2^j\lesssim X$, removing the level factor in the
+small-weight discard. Keep the last incomplete piece. The new
+ordinary mass threshold gives the crossover $\sqrt m\,p_m^4$.
+
+**D2 and visits.** [A-19 (5)–(9)](work/M0.A-19-result.md) gives
+a narrower necessary mass band for large signed work and a
+separate price for one evolution. Neither result locates actual
+high observations. On the prescribed translation the reciprocal
+incidence comparison uses one portion of the column current
+through both visited parents. Keep the correction to the
+commutator window in §4. At full observed count the same
+lower label can occur at both ends. The numerical loss for an
+ordinary single tube is separate from graph examples.
+
+**D2 · 28 December.** [D-139 (1)–(5a)](work/M0.D-139-result.md)
+gives $m^C(\nu^{-2/3}+\nu^{-1/3}\sqrt{x_O})$ in units of
+$T_*\|a\|_{L^2(P)}^2$ for the two exact ordered rows across a cut.
+Use the original force at fixed relative angle, or the new weight
+$W^\circ$ over all angles. The change to $R^\circ$ is small **only
+in the signed event integral**. The screen identity forces a gap
+$\gtrsim m^{-1/2}$ for the resulting multiplier. Keep the moving
+frame, the full intervening times and integer screen levels across
+windows. The close part of the unrestricted original positive
+weight is still open.
+
+**D2 and propagation.** [D-139 (6)–(9)](work/M0.D-139-result.md)
+pays for the auxiliary skew and half-deformation changes in
+[A-13c (10)](work/M0.A-13c-maps.md) at fixed polynomial cost in
+$m$. Ordered work is comparable in both directions up to baseline.
+The summed observation (8) is open. The separate signed target
+(9) has different launches and a smaller price. Neither test is
+known necessary.
+
+**Aggregate, D2 and actual evolution · 28 December.**
+[A-23 (1)](work/M0.A-23-result.md) gives $x_K\lesssim
+e_{\rm in}^2 |K|^{1/3}$ for smooth small exact graphs under the
+mass bootstrap, with no data weight. It covers both the visits
+and the gaps in [A-19 (1)](work/M0.A-19-result.md) directly.
+The [composition audit](work/M0.A-22g-composition.md) checks the
+grid, projected currents and one common angular launch on the
+remaining directions. The exact test in [A-22f §4](work/M0.A-22f-optics.md)
+shows why the directional assumption cannot be used indiscriminately.
+
+**D2.** [G-05 (1)](work/M0.G-05-optics.md) and the
+[optical review](work/M0.G-06-optics.md) extend the smooth
+calculation to arbitrary high one-forms with both sources on
+the same smooth graph. [G-06f](work/M0.G-06f-ordered.md) checks
+the ordered observation. [G-06g](work/M0.G-06g-grid.md) checks
+the additional grid $m^3/\nu$ for the curve price on all of a
+selected $K$. Together they pay both sums in [D-139 (8)](work/M0.D-139-result.md)
+with zero skew and half-deformation. The distinct signed (9)
+on one window remains open.
+
+**Actual graph · 28 December.** [G-07](work/M0.G-07-result.md)
+gives the unweighted small-data flow on a fixed plane. The
+[comparison audit](work/M0.G-06b-comparison.md) checks both
+difference estimates. [G-06d](work/M0.G-06d-target.md) checks
+the direct and smoothed fixed target. Use the smaller radius
+of [the integrated proof](work/M0.G-05e-flow.md) for uniqueness
+against arbitrary continuous competitors.
+
+**Physical comparison · 28 December.** [G-11 (1)](work/M0.G-11-result.md)
+and [the joined review](work/M0.G-10e-cones.md) give unweighted
+comparison on small physical cones for local essentially bounded
+$H^{5/3}$ slopes with positive margins. No trace weight or
+smallness of the competitor on a global plane is assumed.
+
+**D2.** [G-09c](work/M0.G-09c-rough.md) and
+[G-09d](work/M0.G-09d-forms.md) extend the projected estimate
+to rough constructed backgrounds with both sources. The
+[exact graph test](work/M0.G-09f-operators.md) excludes full
+energy operator norm convergence for varying scalar inputs.
+
+**Physical endpoint · 28 December.** [G-15](work/M0.G-15-result.md)
+records the [integrated calculation](work/M0.G-13e-physical.md)
+and [composition audit](work/M0.G-14e-physical.md). The common
+interval, strong solution, local uniqueness, $L^2$ comparison and
+continuity follow for general unweighted data from G-07 and G-11.
+The [physical D2 estimate](work/M0.G-13c-forms.md) and
+[review](work/M0.G-14c-forms.md) include all returns at fixed
+output, both sources and arbitrary common faces. This is a
+separate consequence.
+
+**Secondary experiments after integration.** [G-16](work/M0.G-16-audit.md)
+is addressed by [L62](work/L62-12-result.md), including the geometric
+projection and angular error estimates. Its (1) is sufficient. Even a
+summed absorption bound could suffice for smooth mass, with a
+separate tail check for continuity. For D2 the next test is the
+signed individual window in [D-139 (9)](work/M0.D-139-result.md),
+with both time faces at a common real weight. Its resolution
+is independent of the endpoint paper. Keep the strict scope frozen.
 
 The next **B1/B2 and D1** test is [B2-98 (4)](work/M0.B2-98-result.md)
 with opposite caps of aperture $2^{-L/2}$ about one axis.
@@ -3273,20 +3443,381 @@ The latter is equivalent up to absorption to the smooth rate.
 new calculations and both scale references passed. These are checks
 of consistency and arithmetic. Human verification remains separate.
 
+## 27 December 2026 · Common launch and concentration on a causal curve
+
+**Publication.** The 27-file [specialist package](work/L61-03-result.md)
+and frozen article passed reverification. No new proof objection or
+native engine was available. The article, provenance map, completion
+table and archive are unchanged. Native compilation, page inspection
+and human specialist verification remain outstanding.
+
+**Aggregate and referee findings.** [A-11](work/M0.A-11-result.md)
+closes the derivation and review of [A-08](work/M0.A-08-returns.md).
+The [Gram review](work/M0.A-10-gram.md) supports the signed reduction
+and causal restriction on the ordered kernel. The [exception](work/M0.A-10e-exceptions.md)
+and [refinement](work/M0.A-10f-refinements.md) audits give additive
+baseline cost for deleting all pairs touching $O(n_j)$ fixed children
+in either optimized test. The [flat review](work/M0.A-10b-flat.md)
+limits the use of the area estimate. The first step in A-09b (5)
+also needs kernel control. A-11 (2) is open.
+
+**Actual graph and B1.** The [local optics](work/M0.A-10c-quantiles.md)
+and [curve](work/M0.A-10d-curve.md) audits give (3)–(5) of A-11.
+A failure of the smooth rate forces repeated lower observations in
+tubes about one causal curve through every fixed depth. The high
+mass lower bound at the first step uses a wider tube. Use all visited
+labels for the retained-pair bound. The moving tube excess (6a)
+and signed translation work (7) remain open.
+
+**D2.** [D-128](work/M0.D-128-concentration.md) returns to opposite
+background signs on the original moving cut. Compare with the new
+sufficient tests before refining angular ranges. No endpoint theorem
+or counterexample is claimed.
+
+**Checks.** All 206 local checks, input versions, formula parsing on
+the new work and both scale references passed. These test consistency
+and arithmetic. Human verification remains separate.
+
+## 28 December 2026 · Directional concentration and marked observations
+
+**Primary.** The [L61 offline package](work/L61-03-result.md)
+passed rechecking with its 27 files. No new native engine or proof
+objection surfaced. The unified article, scope, completion table
+and source versions remain frozen. Native layout and independent
+human mathematical review remain outstanding.
+
+**D2.** [D-131 §§2–5](work/M0.D-131-result.md) records the
+[strip calculation](work/M0.D-129b-strip.md) and [review](work/M0.D-130b-strip.md),
+the [additional localization review](work/M0.D-130f-local.md),
+[transfer](work/M0.D-129-concentration.md) and [review](work/M0.D-130-concentration.md),
+[two currents](work/M0.D-129d-currents.md) and [review](work/M0.D-130d-currents.md),
+[one evolution](work/M0.D-129e-evolution.md) and [review](work/M0.D-130e-evolution.md).
+The second current supplies the stronger contraction needed for the
+frozen signs. The compatible curve estimate (6) and conditional
+independent wave gain (7) do not establish the cover or the angular
+summation. The direct primitive price at full mass still exceeds
+$\beta_0$ by $m^{1/4}p_m^3$ and the nested price by $p_m^3$.
+
+**Aggregate and actual graph.** The [calculation](work/M0.D-129c-aggregate.md)
+and [audit](work/M0.D-130c-aggregate.md) give the additive deletion
+bound and optimized tube charge. Apply this saving to one evolution
+or the actual graph. Independently optimized observations need a
+separate estimate. Removing the maps across the deleted observations
+fails in an orthogonal model. The causal transport model in D-130 §6
+tests the first current only. Neither is a graph counterexample.
+[D-131 (13), (15)](work/M0.D-131-result.md) remain open.
+
+**Checks.** All 211 local checks passed, including the new current,
+scale and raw version checks. Formula parsing and both scale references
+also passed. These checks do not certify the mathematics.
+
+## 28 December 2026 · Ordered observations and repeated visits
+
+**Primary publication.** [L61](work/L61.md) remains active. No new
+proof objection or available native TeX engine. The 27-file offline
+package passed rechecking. The article, scope, provenance and section
+register are unchanged. Native pagination and independent human
+verification remain outstanding.
+
+**Aggregate and graph.** [A-15](work/M0.A-15-result.md) records five
+derivations, six independent reports and their dispositions.
+[A-12 (1)](work/M0.A-12-propagation.md) holds with a squared logarithm
+on the exact flow including the adjoint source. A single separated cut
+also controls the work. Intervening maps require (5)–(6) and affordable
+retained observations. [A-14b (R1)–(R2)](work/M0.A-14b-prices.md)
+repair the incomplete piece and reverse comparison at baseline cost.
+The signed translation test A-15 (10) on gaps and quantified visits is
+equivalent to the quadratic smooth rate up to absorption. It is open.
+
+**D2.** With a common regular weight, spatial potentials and separation
+$\nu^{-1/5}$, [A-15 (4)](work/M0.A-15-result.md) controls mixed terms.
+The power $\nu^{-1/10}$ needs a summed deficit bound and direction
+control unavailable for general rows. [A-14f](work/M0.A-14f-far.md)
+supports the translated pulse obstruction to the stronger full-side
+test at a large selected index with a nonempty mark and positive gap.
+Existence at arbitrarily large indices is unknown. Neither this nor the
+abstract triangular model gives a counterexample to the endpoint.
+
+**Checks.** All 216 local checks passed, including ordered pairs, signed sources,
+shared faces, incomplete prices, powers and version checks. No such
+check certifies the analysis.
+
+## 28 December 2026 · Localized momentum and two current estimates
+
+**Publication.** The [L61](work/L61.md) specialist package still
+matches the reviewed article. No new substantive objection or native
+engine was available. Preserve edition 18, its section register and
+provenance. Human mathematical verification and native page review
+remain outstanding.
+
+**D2.** [D-135](work/M0.D-135-result.md) records five calculations,
+seven reports and the additional diagnostics. The conformal moment and
+tilted strips remove a factor $p_m=\log(2+m)$ from the direct and earlier
+upper costs and $\sqrt{p_m}$ from the later cost. For the transported
+comparison use the [initial position face](work/M0.D-134-current.md)
+at the terminal launch. The signed comparison for the actual force
+mask is open. The positive tests (5) and signed local test (1) remain
+open at full mass.
+
+**Aggregate and actual graph.** The localized charge (9) sees the
+background between force observations and excludes the far translated
+pulse as an obstruction at fixed configuration. The generator exponent
+in (11) is now $(11-\sqrt{13})/9$ with the full velocity cost. The
+separated mixed estimate is conditional. [D-134f](work/M0.D-134f-angular.md)
+obstructs the indicated decomposition of every full-side test given
+a mark and positive gap at a large selected index. Existence at
+unbounded indices is unproved. The weighted cut and the actual
+restricted translation test remain open.
+
+**Diagnostics.** [D-134g](work/M0.D-134g-launch.md) verifies the
+launch on [exact events](work/M0.D-100-result.md) for families
+admitting $p=0$. General real transported weights with unrestricted
+gradient tests can fail at individual faces. At zero modulation the
+corrected difference vanishes. No endpoint counterexample follows.
+
+**Checks.** The local checker now includes the conformal trace,
+strip and threshold powers, visited mass recursion, angular and
+transport costs and the raw input versions. These checks cannot
+certify the mathematics.
+
+## 28 December 2026 · Completed windows and paired observations
+
+**Publication.** The [L61](work/L61.md) package check again matches
+the reviewed 27 files. No new native engine or paper objection.
+Preserve edition 18, the register and provenance. Native layout
+and independent human mathematical review remain outstanding.
+
+**Aggregate.** [A-19](work/M0.A-19-result.md) records four
+independent calculations and four fresh reports. The first open
+inequality is (1) for the sum of the optimized gap and visit
+tests. The mixed term is accounted for by (2). Packing over
+all indices in (3) removes the loss from splitting visit levels.
+The ordinary mass crossover is now $\sqrt m\,p_m^4$.
+
+**D2.** The signed cutoff on the larger input and the combination
+of three face energies give (5)–(6). With one common threshold,
+(7) gives another discard for one evolution. No converse from a
+mass mark or high graph observation is known. The uniform signed
+force estimate is still open.
+
+**Actual graph.** Keep (8) with the reciprocal weights and the
+source costs through the intervening times. Adopt the full-window
+correction in [A-18c §2](work/M0.A-18c-path.md). The full observed
+count gives a common lower frequency at both ends. An ordinary
+single tube can lose a factor of order $\sqrt m$ on numerical
+densities. No graph counterexample or endpoint theorem follows.
+
+**Checks.** The checker includes the two signs and short pairs,
+the joint count, marker and band powers, transport through zeros,
+incidence and the frozen versions. These are consistency checks.
+
+## 28 December 2026 · Two currents and a signed change of coefficient
+
+**Publication.** The [L61](work/L61.md) specialist check still
+matches all 27 files. No native engine or new manuscript objection
+was found. Preserve edition 18, the register and provenance.
+Native layout and independent human review remain outstanding.
+
+**D2.** [D-139](work/M0.D-139-result.md) records the calculations,
+independent reports and dispositions. A one-sided signed average
+and the annular screen force a gap $\gtrsim m^{-1/2}$ on the new
+coefficient. The moving-frame strip estimate gives a power saving
+for both actual ordered rows. Keeping both convolution bounds
+gives the stronger (5a) in [the additional audit](work/M0.D-138i-gain.md).
+This holds for fixed separated angles on the original weight
+and for all angles on the replacement. The graph trace approach
+and the positive square on the unrestricted original force
+remain open. The moving signed comparison retains all jumps.
+
+**Aggregate and graph.** With the new weight, (6)–(7) justify
+the auxiliary maps and compare their work to the original work
+both ways up to baseline. No saving in that work follows yet.
+The first open tests are (8), the separate (9), and the
+alternative [A-19 (1)](work/M0.A-19-result.md) on the prescribed
+translation. Frozen resonances are symbol tests. There is no
+new exact graph obstruction or unrestricted endpoint theorem.
+
+**Checks.** The local checker now tests the stress signs, phase
+width, screen identity, convolution, frequency prices and raw
+versions. The additional local formula, source and scale checks
+are diagnostics. They give no mathematical certification.
+
+## 28 December 2026 · The unweighted smooth estimate
+
+**Publication.** The [L61](work/L61.md) offline edition still
+matches the 27-file manifest. No new substantive objection or
+native engine appeared. Keep the article, completion table and
+provenance unchanged. Native layout and human review are pending.
+
+**Aggregate and actual graph.** [A-23 (1)](work/M0.A-23-result.md)
+records the new result and dispositions. For a given smooth exact
+graph on $0<|J|\le1$ with the stated plane bounds, $Q\ge Q_p/2$,
+small $E=\sup_J\|q\|_{H^{5/3}}$ and $x_J\le1$, take either face
+$t_0$. Uniformly on positive closed subintervals $K$ one has
+$$
+ x_K=\int_K\sum_{j\ge0}2^j\|P_j q\|_\infty^2\,dt
+           \lesssim |K|^{1/3}\|q(t_0)\|_{H^{5/3}}^2 .
+$$
+The [composition audit](work/M0.A-22g-composition.md) checks the
+joins. This answers the smooth mass question of L35 within the
+bootstrap, including unrestricted chains. The older single-interval
+logarithm and numerical loss for a common trajectory pair persist.
+
+**D2.** The two-current estimate works on the original halves.
+At a lower witness, any separated high direction has a small
+aggregate cost. Every remaining high direction meets the hypothesis
+of [A-21f](work/M0.A-21f-optics.md) for the two leading signed terms.
+Use the [one-sign traces](work/M0.A-21e-lift.md) at one common time.
+The exact test in [A-22f §4](work/M0.A-22f-optics.md) can violate
+that hypothesis in every direction. Such a cube leaves no high
+index for this step. [D-139 (8)–(9)](work/M0.D-139-result.md) are
+separate open comparisons. The actual gap observation is covered.
+
+**Boundary.** The weighted construction remains in force. The
+unweighted common solution map, its comparisons and the physical
+theorem have not passed an endpoint audit. The local checks test
+the versions, conventions and powers only.
+
+## 28 December 2026 · Unweighted endpoint on a fixed plane
+
+**Publication.** [L61](work/L61.md) stays active. The 27-file offline
+manifest matches. No new substantive objection or native engine
+appeared. Preserve the article, completion table and provenance.
+Native layout and independent human verification remain pending.
+
+**Actual graph and aggregate.** [G-07 (1)–(2)](work/M0.G-07-result.md)
+records the [integrated proof](work/M0.G-05e-flow.md) and
+[composition audit](work/M0.G-06e-flow.md). For small compatible
+$H^{5/3}$ perturbation slopes on the same admissible plane there is
+a common flow on $[-1,1]$ with $Q\ge3Q_p/4$. It is continuous in
+$X_{5/3}$, $X_{2/3}$ for all first derivatives and the norm
+$\sup_K |K|^{-1/6}x_K^{1/2}$. Comparison holds in $L^2$ and, with
+the extra condition on the initial difference, in $\dot H^{-1}$.
+The height ball is separate. The separate observation suprema have
+uniform tails along converging traces. The concentrated velocity
+test excludes uniformity on the full ball.
+
+**Uniqueness.** [G-06d](work/M0.G-06d-target.md) verifies both a
+smooth cutoff proof and the direct fixed target after completion.
+On segments of length at most one a small essential $H^{5/3}$
+bound suffices. The smaller initial radius gives uniqueness
+against timelike $C H^{5/3}$ competitors of the same trace on the
+whole interval. A merely local large essential bound needs a new
+argument. Unweighted localization, physical assembly and continuity
+for general data are outstanding.
+
+**D2.** [G-05 (1)](work/M0.G-05-optics.md) and the
+[optical review](work/M0.G-06-optics.md) extend the smooth
+calculation to arbitrary high one-forms with both sources on
+the same smooth graph. [G-06f](work/M0.G-06f-ordered.md) checks
+the ordered observation. [G-06g](work/M0.G-06g-grid.md) checks
+the additional grid $m^3/\nu$ for the curve price on all of a
+selected $K$. Together they pay both sums in [D-139 (8)](work/M0.D-139-result.md)
+with zero skew and half-deformation. The distinct signed (9)
+on one window remains open.
+
+## 28 December 2026 · Unweighted comparison on physical cones
+
+**Publication.** [L61](work/L61.md) remains active. The 27-file
+offline review package still matches the frozen paper. No new
+substantive objection or native engine appeared. Preserve the
+article, completion table and provenance. Human verification and
+native PDF layout remain outstanding.
+
+**Actual graph.** [G-11 (1)–(2)](work/M0.G-11-result.md) records
+the [integrated proof](work/M0.G-09e-cones.md) and its
+[composition audit](work/M0.G-10e-cones.md). Two physical graphs with
+locally essentially bounded $H^{5/3}$ slopes and positive timelike
+margins have strong local representatives and a uniform $L^2$
+comparison on sufficiently small shrinking balls. The full slopes
+can be based on different planes. Agreement propagates on any
+common compact physical unit-speed cone in both directions. The
+height difference is then constant. No extra trace weight is used.
+
+**D2.** [G-11 (3)](work/M0.G-11-result.md) passes the projected
+estimate to finite-energy one-forms with divergence and all curls
+in $L^1 L^2$ on a constructed rough graph. The independent
+[chord](work/M0.G-10c-rough.md) and [Hessian](work/M0.G-10df-forms.md)
+reviews check distinct proofs. The scalar gradient evolution
+converges strongly for each datum, also in operator norm after
+each fixed projection. [G-09f](work/M0.G-09f-operators.md) shows
+that full energy operator norm convergence can fail even on
+smooth exact graphs tending to the horizontal plane.
+
+**Boundary.** The next global step is the spatial square sum
+in [G-12 (2)](work/M0.G-12-assembly.md). Physical assembly, mass
+transfer and continuous dependence for arbitrary data require
+separate checks. The unrestricted physical theorem stays open.
+
+## 28 December 2026 · Unweighted physical endpoint and first chain review
+
+**Publication.** [L61](work/L61.md) remains active. The package
+verification again matches all 27 files. No native TeX engine or
+new substantive objection appeared. The strict article, offline
+edition, completion table and provenance are unchanged. Native
+layout and human review remain outstanding.
+
+**Actual graph.** [G-15 (1)](work/M0.G-15-result.md) records
+the [integrated proof](work/M0.G-13e-physical.md) and
+[composition review](work/M0.G-14e-physical.md). From the chart
+and cone theorems one obtains the physical solution on a common
+slab for general real unweighted $H^{8/3}\times H^{5/3}$ data.
+The radius depends only on the slope bound, timelike margin and
+profiles. Uniqueness allows locally essentially bounded $H^{5/3}$
+slopes with positive margins on compact subcylinders through
+included faces. Compare full physical slopes from either face.
+Use convergent data at fixed radius for the uniform tails and
+strong continuity, including separate interval suprema.
+The stronger two-sided envelope G-15 (2) uses G-05e (3).
+
+**Review boundary.** [G-14f](work/M0.G-14f-chain.md) follows
+the smooth bootstrap through construction, comparison, cones
+and global spatial assembly. [G-14g](work/M0.G-14g-lower.md)
+checks the signed lower recovery and two currents.
+[G-14h](work/M0.G-14h-high.md) checks the longer grid, retained
+waves and residual. No missing implication was found under the
+cited technical estimates. Several earlier lemmas were taken as
+inputs in that chain review. The next audit targets those proofs.
+This is internal evidence. There is no external certification.
+
+**D2.** [G-13c](work/M0.G-13c-forms.md) and
+[G-14c](work/M0.G-14c-forms.md) give the projected physical
+estimate for arbitrary one-forms with both sources. The squared
+price divided by $\lambda^2$ per squared energy including sources
+is $O(\min\{\lambda h,(\lambda h)^{1/3}\})$ uniformly in the
+cell radius. Prescribed curls require G-13c (7). This independent
+consequence leaves the single-interval logarithm, varying-input
+obstruction and separate signed window intact.
+
+## 28 December 2026 · L62 and the endpoint manuscript
+
+**Primary.** The [separate manuscript](endpoint/README.md) integrates
+G-16 in ten sections. The central estimate is (3.1) on a given
+smooth graph, proved in §7 with the lower wave tied to the metric.
+Applied to the actual columns it yields (7.2) and the smooth
+improvement (8.1). The rest of the paper compares solutions
+from distinct planes and faces, identifies local competitors and
+constructs the physical flow. It uses I, edition 18, at verified
+hypotheses. The [original strict article](publication/main.tex)
+and L61 package remain unchanged.
+
+**Review.** See the [first reading](work/L62-08-reader.md),
+[amendments](work/L62-10-repairs.md), [audits and limits](work/L62-12-result.md)
+and [register](notes/endpoint.md). In particular the normalization
+requires closed time intervals, and (6.11) requires a spatial region
+and enlarged cap before the global cutoff extension. The current
+paired draft is private. No claim of external certification.
+
+**Secondary.** The D2 product current and angular estimates now
+serve the aggregate argument. Neither [D-139 (9)](work/M0.D-139-result.md)
+nor [B2-98 (4)](work/M0.B2-98-result.md) is used. Retain the latter
+for B1, B2 and D1 and the separate D3 count. Single-interval
+logarithmic obstructions are unaffected.
+
 ## Next primary calculation
 
-Retain [L61](work/L61.md) as the primary card for native compilation,
-layout and substantive review issues. When available, build the frozen
-article using [the documented path](publication/README.md), retain
-the log and inspect [the display list](work/L61-01-inputs.md) and
-all pages. In the absence of a native engine or a new objection,
-preserve the completed offline package. No installation, author
-inference or external distribution. Do not reopen the theorem scope.
-
-For the next available secondary cycle derive and audit
-[A-08](work/M0.A-08-returns.md). Test the common-launch Gram
-matrix on separated children in [D-127 (3)](work/M0.D-127-result.md)
-and examine the actual repeated concentrations in (5). Return to D2
-with [D-126c §6](work/M0.D-126c-transfer.md) and the longitudinal
-strip as specified there. Preserve [B2-98 (4)](work/M0.B2-98-result.md)
-with B1 and D1 in rotation. Require independent derivation and fresh review.
+Use [L63](work/L63.md). Resolve any substantive objection first.
+The native build and page checks in the [build notes](endpoint/README.md)
+await a TeX engine. Keep both source versions and private archives
+intact. Run both local checks. If no primary calculation is available,
+take the signed D2 window with a common weight as specified on L63.

@@ -1,0 +1,272 @@
+\section{Two currents and separated directions}\label{sec:currents}
+
+On each nonheavy $I$ and each cube $C$ call $(l,\gamma)$ a
+witness if $l\in\mathcal B$, $a=\mu_l$, and
+\begin{equation}\label{eq:witness}
+ a\int_I\|\Pi_\gamma^*q_l(t)\|_{L^\infty(B_{50})}^2\,dt
+       >\frac{m^{-1000}}{\nu}.
+\end{equation}
+A high label $\kappa$ is separated on $I,C$ if
+$|\omega_\kappa-\omega_\gamma|>10\alpha$ for at least one witness.
+The remaining labels are retained. With no witnesses we combine
+all labels of each sign into one field.
+
+\begin{proposition}\label{prop:separated}
+One can remove a set of at most $m^C\nu^{1/3}$ nonheavy intervals
+such that on the other nonheavy intervals
+\begin{equation}\label{eq:sep}
+ \sum_{I,C}\ \sum_{\kappa\ {\rm separated}}
+ \|P_j V_\kappa\|_{L^2_I L^\infty(B_3)}^2
+ \lesssim m^C \lambda^2\nu^{1/3} A_0^2 .
+\end{equation}
+\end{proposition}
+
+\subsection{Energy which persists on an interval}\label{subsec:persistent}
+
+Use any one of the fields $V=V_\gamma$ or $V_\kappa$ from
+Lemma~\ref{pr:moving}, with $A_U=D_l$ or $A_0$ respectively.
+For real rows define
+\[
+ \mathbb S[V]=V\otimes V-\tfrac12\bg H(V,V),\qquad
+ (d_V,J_V)=-2\varrho\,\mathbb S[V]^\sharp e_0 .
+\]
+Sum these currents over real and imaginary parts and columns.
+Here the sharp raises the first index. If
+$\mathcal L V=(f,\Omega)$, the divergence for each real row is
+\[
+ F_V=\partial_t d_V+\operatorname{div}_x J_V
+ =-2\varrho\big(fV(e_0)+V^\beta\Omega_{\beta\delta}e_0^\delta
+             +\mathbb S[V]^\beta{}_\delta\bD_\beta e_0^\delta\big)
+\]
+by the product rule. The face density is
+$d_V\,dx=2\mathbb S[V](T,e_0)d\mu_g\simeq |V|^2dx$.
+In the frame $e$ the current divided by $\varrho$ has components
+$(\sum_a|V(e_a)|^2,-2V(e_0)V(e_i))$ on a real row. It is future
+causal or zero, so $|J_V|\le2d_V$. In particular
+\[
+ \|F_V\|_{L^1(S\times\mathbb R^3)}
+ \lesssim (1+x_S)\mathcal E_S(V)^2\lesssim m^C A_U^2 .
+\]
+On $I,C$ set
+\[
+ L_V=\int_{B_{70}}d_V(\inf I),\qquad
+ L_V^s=\left(L_V-\int_{I\times B_{72}}|F_V|\right)_+,\qquad
+ H_V=\|\mathbf1_{B_{70}}\mathcal L V\|_{L^1_I L^2}.
+\]
+By integration on a ball expanding with speed two,
+$\int_{B_{72}}d_V(t)\ge L_V^s$ for every $t\in I$.
+On a ball shrinking at that speed the lateral term has the
+opposite sign. Apply Gronwall to the square root of the energy,
+first adding a positive constant under the radical, to obtain
+\begin{equation}\label{eq:localenergy}
+ \sup_I\|V\|_{L^2(B_{68})}\lesssim L_V^{1/2}+H_V,\qquad
+ \sum_{I,C}(L_V-L_V^s+H_V^2)\lesssim m^C A_U^2.
+\end{equation}
+The Gronwall exponent is $O(x_I)$. The second estimate uses
+bounded overlap, Minkowski in the form
+$\ell_C^2 L_t^1\le L_t^1\ell_C^2$ in norm, and disjoint time
+interiors. Only the loss $L_V-L_V^s$ has been summed.
+
+Localize with a spatial cutoff equal to one on $B_{54}$,
+supported in $B_{60}$ and with gradient $O(1/R)$.
+The two new sources $H(d\chi_C,V)$ and $d\chi_C\wedge V$
+cost at most $C(d/R)(\sqrt{L_V}+H_V)$. By \eqref{eq:adaptive}
+the local projection at frequency $a$ thus has squared
+$L^2_I L^\infty(B_{51})$ norm at most
+\begin{equation}\label{eq:localobserve}
+ C m a^2 N_a(I)(L_V+H_V^2)+\mathcal R_{I,C},\qquad
+ \sum_C\mathcal R_{I,C}\lesssim_N
+ m^C a^3d(aR)^{-N} A_U^2 .
+\end{equation}
+This holds also at $a=\lambda$ for the high fields.
+Indeed for the exterior contribution at $x\in B_{51}$,
+weighted Cauchy--Schwarz with the absolute projection kernel
+bounds the square by its $L^1$ norm times the convolution of
+that kernel with $\mathbf1_{B_{54}^c}|V|^2$. For each input
+point the sum over centers of the exterior kernel suprema is
+$O_N(a^3(aR)^{-N})$ by annular decay and lattice summation,
+since $aR\gtrsim\nu m^{-89}$. This also works with smaller
+concentric balls and any fixed positive gap in units of $R$.
+
+\subsection{The lower energy forced by a witness}\label{subsec:floor}
+
+Insert \eqref{eq:localobserve} in \eqref{pr:signed} and use
+\eqref{eq:children}. The left side of \eqref{eq:witness}
+is bounded by $m^C a L^s_{V_\gamma}$ plus errors. The contribution
+from the change of freezing point is bounded on every nonheavy
+interval by
+\[
+ m^C R^{1/3}x_{\rm cut}=o(\nu^{-1}m^{-1000}).
+\]
+For the remaining errors take the supremum over cubes before
+summing over intervals. By \eqref{pr:errors},
+\eqref{eq:localenergy} and rapid decay in \eqref{eq:localobserve}
+the result is at most $m^C aD_l^2$ per label. Summing also over
+labels and $l\in\mathcal B$ costs
+\[
+ m^C\sum_{l\in\mathcal B}\mu_l^{-1/3}c_l(K)^2
+ \lesssim m^C\nu^{-2/3}
+\]
+by Proposition~\ref{prop:input}. Remove all nonheavy intervals
+on which the summed remaining errors exceed half the threshold
+in \eqref{eq:witness}. This removes at most $m^C\nu^{1/3}$
+intervals, independently of the high field. On the others
+every witness satisfies
+\begin{equation}\label{eq:floor}
+ L_{V_\gamma}^s\gtrsim m^{-C}/(a\nu).
+\end{equation}
+
+\subsection{Velocity of a directional field}\label{subsec:velocity}
+
+For $\omega\in\mathbb S^2$ put
+\[
+ Y_\omega=e(1,\omega),\qquad
+ v_\omega=Y_\omega^{\rm sp}/Y_\omega^0,\qquad
+ r_\omega=(\bg Y_\omega)_{\rm sp}/(\bg Y_\omega)_0 .
+\]
+The denominators are bounded away from zero.
+A form with spatial part $r_\omega V_0$ has stress current
+parallel to $Y_\omega$. Subtracting this form in the quadratic
+expression gives
+\[
+ |J_V-v_\omega d_V|\lesssim |V|\,|V_{\rm sp}-r_\omega V_0|.
+\]
+Use two labels with centers $\omega_1,\omega_2$ separated by
+$\theta=|\omega_1-\omega_2|>10\alpha$. Put
+$\vartheta_*=(\omega_1-\omega_2)/\theta$, $\ell_2=m^{-250}$,
+$R'=720R$. On $|x-z|\le2\ell_2$,
+\begin{equation}\label{eq:relative}
+ \vartheta_*\cdot(v_{\omega_1}(t,x)-v_{\omega_2}(t,z))
+ \ge(1-CE)\theta-CE(2\ell_2)^{1/6}\gtrsim\theta .
+\end{equation}
+Indeed at a common event the map $\omega\mapsto v_\omega-\omega$
+has first derivatives $O(E)$. Only the difference between events
+uses \eqref{eq:modulus}. An absolute $O(E)$ error for each
+velocity would not suffice.
+
+Let $\chi_*$ be smooth, one on the unit ball and zero outside
+the double ball, $0\le\chi_*\le1$. Use the weight
+\[
+ w_*(x,z)=\chi_*^2((x-z)/\ell_2)
+             \langle \vartheta_*\cdot(x-z)/R'\rangle^{-4},\qquad
+ \langle u\rangle=(1+u^2)^{1/2}.
+\]
+For a field $V$ at frequency $a'$ equal to $\lambda$ or $a$,
+with the corresponding center $\omega$, we claim in its own
+spatial variable, uniformly in the other point,
+\begin{equation}\label{eq:velocity}
+ \begin{aligned}
+ \|\sqrt{w_*}(V_{\rm sp}-r_\omega V_0)\|_2
+ &\le C \delta_{\rm cap}\alpha\|\sqrt{w_*} V\|_2+b_V(t),\\
+ \int_S b_V(t)^2\,dt&\lesssim m^C (a')^{-1}A_U^2 .
+ \end{aligned}
+\end{equation}
+Here the constant multiplying $\delta_{\rm cap}\alpha$ is independent of the
+small cap constant $\delta_{\rm cap}$ in Section~\ref{sec:projections}.
+
+To prove this, use a smooth moving cutoff $\chi_1$ equal to one
+on the symbol support and supported on a fixed enlargement
+of the patch in angle and radius, bounded by one. With the
+same sign $\epsilon$ take the left symbol
+\[
+ B_\omega(t,x,\xi)=(\xi/\zeta_{\epsilon,0}-r_\omega)\chi_1 .
+\]
+By \eqref{pr:roots} it has supremum $\le C \delta_{\rm cap}\alpha$.
+We first prove this bound up to a fixed factor for its operator
+on $L^2$. Use a quadratic partition of unity
+$\sum_Q\psi_Q^2=1$ at length $\ell_1=m^{-C_1}$, obtained by
+normalizing translates of a fixed scaled smooth bump.
+Freeze the parameters on the support of each output cutoff
+at the center and commute that cutoff to the input. In
+$\ell^2_Q L^2$ the errors in operator norm are bounded by
+\[
+ C m^C\big(\ell_1^{1/6}+(a'\ell_1)^{-1}\big).
+\]
+For the first use \eqref{eq:modulus} and a common kernel majorant
+$C_N m^C(a')^3\langle a'(x-y)\rangle^{-N}$ for the parameter
+derivatives. For the second insert
+$\|(\psi_Q(x)-\psi_Q(y))_Q\|_2\lesssim
+\min(1,|x-y|/\ell_1)$ in the kernel bound.
+Plancherel on the localized inputs proves the assertion by
+choosing $C_1$ after the seminorm exponents and then taking $j$
+large. The threshold for $E$ is unchanged.
+
+By \eqref{pr:bounds} and \eqref{pr:compose},
+$V_{\rm sp}-r_\omega V_0=\operatorname{Op}(B_\omega)V_0$
+up to an error of squared spacetime $L^2$ norm
+$O(m^C A_U^2/a')$. Indeed the equality holds on the range of
+the symbol and the composition error integrates using $x_S\le1$.
+Conjugating the operator by
+$b(x)=\langle \vartheta_*\cdot(x-z)/R'\rangle^{-2}$ changes its norm
+by at most $C m^C/(a'R')$. To see this insert
+\[
+ |b(x)/b(y)-1|\lesssim |x-y|/R'+|x-y|^2/(R')^2
+\]
+and take moments of the kernel. This cost is $o(\delta_{\rm cap}\alpha)$.
+Commuting the compact cutoff through the conjugated operator costs
+$C m^C/(a'\ell_2)$ times the full energy, with the same kernel
+argument. Its square fits the stated error. This proves
+\eqref{eq:velocity} with an error majorant independent of the
+other point, including when the two variables are interchanged.
+
+\subsection{The product current}\label{subsec:pair}
+
+Take $V=V_\kappa$, $V'=V_\gamma$ with these centers, high
+frequency first. Use the product of the two continuity equations
+on the entire $S$ with multiplier
+\[
+ \Psi(x,z)=\chi_*^2((x-z)/\ell_2)R'
+ \int_0^{\vartheta_*\cdot(x-z)/R'}\langle u\rangle^{-4}\,du .
+\]
+Since $\nabla_z\Psi=-\nabla_x\Psi$, integration by parts gives
+\[
+ \begin{aligned}
+ &\int_S\iint\nabla_x\Psi\cdot(J_V d_{V'}-d_V J_{V'})\\
+ &\quad=\left[\iint\Psi d_Vd_{V'}\right]_{\inf S}^{\sup S}
+ -\int_S\iint\Psi(F_V d_{V'}+d_V F_{V'}).
+ \end{aligned}
+\]
+The spatial integrals are in $dx\,dz$ with $V$ at $x$ and $V'$
+at $z$. One can first insert expanding compact cutoffs, since
+the current and divergence have the integrability above.
+Both faces and both sources together cost
+$C m^C R A_0^2 D_l^2$. Differentiation of the cutoff in $\Psi$
+costs the same with a factor $1/\ell_2$. The remaining derivative
+is $\vartheta_* w_*$. Put $Z(t)=\iint w_*d_Vd_{V'}$. By
+\eqref{eq:relative} the velocity contribution is at least
+$c\theta Z(t)$. At fixed $z$ use Cauchy--Schwarz and
+\eqref{eq:velocity}, then integrate against $d_{V'}$. The error
+from $J_V$ is at most
+\[
+ C \delta_{\rm cap}\alpha Z(t)+C b_V(t)\sqrt{Z(t)}\|V'(t)\|_2 .
+\]
+The other error is symmetric. Choose $\delta_{\rm cap}$ small and use Young's
+inequality with $c\theta/4$ for each mixed term. As
+$1/a,1/\lambda\le R$ and $1/\theta\lesssim m^{40}$, this gives
+\begin{equation}\label{eq:pair}
+ \int_S Z(t)\,dt\lesssim m^C R A_0^2 D_l^2 .
+\end{equation}
+
+\begin{proof}
+We finish the proof of Proposition~\ref{prop:separated}.
+On $B_{72}\times B_{72}$ one has $w_*\gtrsim1$ uniformly
+since $R/\ell_2\to0$. The products of balls have bounded
+multiplicity. For each fixed pair use the persistent energy
+at all times in $I$, sum and divide \eqref{eq:pair} by $R/2$.
+Thus
+\[
+ \sum_{I,C} L_V^s L_{V'}^s\lesssim m^C A_0^2 D_l^2 .
+\]
+Restrict to surviving intervals and cubes where $(l,\gamma)$
+is a witness. Dividing by \eqref{eq:floor} and using
+\eqref{eq:localenergy} yields on that set
+\[
+ \sum_{I,C}(L_V+H_V^2)\lesssim
+ m^C(1+\nu aD_l^2) A_0^2\lesssim m^C\nu^{1/3} A_0^2 .
+\]
+Apply \eqref{eq:localobserve} at $\lambda$ and
+\eqref{eq:children}. There are only polynomially many choices
+of frequencies and labels, and all exterior errors are summable.
+Every separated label is included for at least one witness.
+This proves \eqref{eq:sep}.
+\end{proof}

@@ -77,5 +77,28 @@
       "tms-3d-lower/publication/sections/transfer.tex": "81fd964bef0f4f257f35f391071784fd12b2a9898e575e35ba410796bbaf6235",
       "tms-3d-lower/publication/sections/waves.tex": "5a7ba2934920b33768384b244d898c97ba36753da349bcd5705078c645662c81"
     }
+  },
+  "tms-3d-endpoint": {
+    "date": "28 December 2026",
+    "pages": 35,
+    "sha256": "f50acce11a093a8800a80552292327cf7c72fa5d9cfc549ae97c5d6bf18aa2cf",
+    "engine": "This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.27)",
+    "inputs": {
+      "papers/print.tex": "87e226d46185947a8f941857483873d1a7609de33a2af1917c2c132537193684",
+      "papers/tms-3d-endpoint-print.tex": "387d612b30d7abed443e2a59335049211d5b4c6875ee936d6626632e556c39c9",
+      "tex/krs.sty": "96d39b73944df059ca36d66e46d170d6d7564a3b3a6dcbe2f4e1a8b660b305f0",
+      "tms-3d-lower/endpoint/main.tex": "41ef62aa03852e9579a919a48ec4a345f23893442451c38bf865475d2ab720ec",
+      "tms-3d-lower/endpoint/references.tex": "27645618b067ab8b6f1c941444bc337a42c1bb1ae755cfcb4f559839d7203a2b",
+      "tms-3d-lower/endpoint/sections/assembly.tex": "f497b2f212805593acf27b61252efa041ccef5545f8e49aaa11cdf06005ef58d",
+      "tms-3d-lower/endpoint/sections/currents.tex": "717619c4bc43dfc1c38add87f4180cb98b663cf97a8175a0524dda414ee0a3ab",
+      "tms-3d-lower/endpoint/sections/evolution.tex": "3634de7b6657decc7d2f72360a16c6d4c45d5589a1573ad4f13a69eae09ff10c",
+      "tms-3d-lower/endpoint/sections/grid.tex": "c396c1fa378cf886d08d30a25c9cddc8e96c7d52be663a2e50d190504b6d2ae3",
+      "tms-3d-lower/endpoint/sections/inputs.tex": "30c246fc7b665852bbe3669dca1e8fd58c944a36c3aa8f78b927da5d47476a9d",
+      "tms-3d-lower/endpoint/sections/introduction.tex": "5daf4fab1e7ed3e9e6fe79ba99dd1de2e180b9052bb1ef79954a8f5695fc1882",
+      "tms-3d-lower/endpoint/sections/observation.tex": "7cd10bd683fd3b71fbd3949a64d024aaa451f300be376fa217cecf7dd4acc9f6",
+      "tms-3d-lower/endpoint/sections/optics.tex": "34679b5201a1352bb4256af4867c05a20f621baaca5986f4ff6e44fcbfb533ee",
+      "tms-3d-lower/endpoint/sections/projections.tex": "3ba3d75c42d7728d5e73d03ceaf7fdc810d02900aa967fa546c4eff50839c27c",
+      "tms-3d-lower/endpoint/sections/uniqueness.tex": "fa21e9741c0a920bfef2c015a6a9719a09aac9a77884b0b93d6347456648ecea"
+    }
   }
 }

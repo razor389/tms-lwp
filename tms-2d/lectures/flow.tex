@@ -1,0 +1,114 @@
+\lecture{Linearizing the height without losing energy}
+
+So far the graph was given. Our next task is to control the distance between two solutions, uniformly in their higher norms. Take a smooth exact background as in Lecture 4 with small initial slope norm $E$ at either face. For every smooth Sobolev test $v$ and $s\in J$ we seek
+\[
+ \sup_J\|v[t]\|_{\cH^1}\lesssim\|v[s]\|_{\cH^1}+\|P_V v\|_{1,2}.
+\]
+This is an energy-order assertion. It does not give a Lipschitz map at the top order $7/3$.
+
+First, the scalar wave estimate of Lecture 11 applied to $dy$, together with the energy current and the partition count of Lecture 4, gives
+\[
+ \begin{aligned}
+ \mathcal Y(y)&=\sup_J\|y[t]\|_{\cH^1}
+ +\sup_j\big(\mu_j^{1/6}\|y_j\|_{2,\infty}
+                +\mu_j^{-5/6}\|dy_j\|_{2,\infty}\big)\\
+ &\lesssim\|y[s]\|_{\cH^1}+\|Py\|_{1,2}.
+ \end{aligned}
+\]
+Indeed $\mathcal L(dy)=(\varrho^{-1}Py,0)$, the derivative costs $\lambda^{5/6}$, and spatial inversion gains $\lambda^{-1}$. The height at the ball follows from integrating $y_t$.
+
+Recall that $(\wave+\mathcal V)\nu=0$ and $(\wave+\mathcal V)a=0$. Expanding a product gives the exact conjugation
+\[
+ \varrho a(\wave+\mathcal V)(av)
+   =\varrho(a^2\wave v+2aH(da,dv))=P_Vv .
+\]
+The dangerous term is a low-frequency test multiplied by two high derivatives of the slope in $\mathcal V$. We will change the scalar test at each input frequency so that the product with two differentiated high tails cancels before estimating its absolute value.
+
+\where{Lemma 4.4, (3.7)--(3.8) and Proposition 12.1. The scalar forcing is a density relative to $dt\,dx$.}
+
+\leaf{Pair the exact normal with a truncated normal}
+
+Write $\nu^j=\nu(S_j q)$, $W_j=\nu-\nu^j$ and denote the pairing by $m_j$ to avoid conflict with the energy sequence $h_j$ of Lecture 4. Both normals have signed squared length one. Hence
+\[
+ m_j=\langle\nu,\nu^j\rangle=1+r_j,\quad
+ r_j=-\tfrac12\langle W_j,W_j\rangle .
+\]
+The pairing is ambient Lorentzian. Contract derivative indices using the exact $H$. Differentiate $\langle\nu^j,\nu^j\rangle=1$ twice to get $\langle\nu^j,\wave\nu^j\rangle=-H\langle d\nu^j,d\nu^j\rangle$. Consequently
+\[
+ \begin{aligned}
+ R_j=(\wave+\mathcal V)m_j
+ &=2H\langle d\nu,d\nu^j\rangle+\langle\nu,\wave\nu^j\rangle\\
+ &=H\langle d\nu^j,d\nu^j\rangle+2H\langle dW_j,d\nu^j\rangle
+          +\langle W_j,\wave\nu^j\rangle .
+ \end{aligned}
+\]
+There is no $(dW_j)^2$ term. The normal at a truncated slope need not solve a wave equation.
+
+With $b_l$ from Lecture 4, put $c_j=2^{-j/6}E+\sum_l 2^{-|j-l|/6}b_l$. Then $\sum c_j^2\lesssim E^2$. At $\lambda=\mu_j$, including one, the needed bounds are
+\[
+ \begin{aligned}
+ \|W_j\|_{\infty,\infty}+\|dW_j\|_{\infty,2}&\lesssim\lambda^{-1/3}c_j,\\
+ \|W_j\|_{2,\infty}+\lambda^{-1}\|d\nu^j\|_{2,\infty}&\lesssim\lambda^{-1/2}c_j,\\
+ \|\wave\nu^j\|_{\infty,2}&\lesssim\lambda^{2/3}c_j .
+ \end{aligned}
+\]
+For the first two, sum the two estimates of Lecture 4 over $l>j$ on the tails and $l\le j$ on the truncated derivative. The chain rule adds at most a bounded derivative of the normal map times the slope tail and $\|\partial S_j q\|_{\infty,2}$. For example, $\|q-S_jq\|_{2,\infty}\lesssim\sum_{l>j}\mu_l^{-1/2}b_l$. Extract $\lambda^{-1/2}$ and dominate the residual kernel $2^{-(l-j)/2}$ by the slower decay $2^{-(l-j)/6}$ in $c_j$. The last bound requires one more calculation.
+
+\where{Sections 12.1--2. The draft uses $h_j$ also for the normal pairing.}
+
+\leaf{The second time derivative and the inverse}
+
+For a spatial derivative on $\partial S_jq$ use $\sum_{l\le j}\mu_l^{2/3}b_l$. For the remaining entry differentiate the solved equation before projecting,
+\[
+ \partial_t^2 S_jq=\partial_i S_j(A^i\partial_t q)
+ +S_j\big((\partial_t A^i)\partial_i q-(\partial_i A^i)\partial_t q\big).
+\]
+In the first term a block $\partial_t q_l$ costs $C\min(\lambda,\mu_l)\|\partial_t q_l\|_2$ in $L^2$. Either differentiate the kernel or differentiate the product and put $\partial_i A^i$ in $L^2$ and the block in $L^\infty$. For the remaining products, Bernstein gives $\|\partial q\|_{\infty,8/3}\lesssim\sum_l\mu_l^{1/4-1/3}b_l\lesssim E$. Projection from $L^{4/3}$ to $L^2$ costs $\lambda^{1/2}$. The chain rule for $\nu^j$ costs the same since $\|\partial S_jq\|_{\infty,4}\lesssim\lambda^{1/4}E$. Use $\lambda^{1/2}E^2\le\lambda^{2/3}c_j$.
+
+Now solve for $y$ by
+\[
+ av=\mathcal A y=\sum_j m_jP_jy=y+\sum_j r_jP_jy .
+\]
+The coefficients multiply after projection. From $r_j=-\langle W_j,W_j\rangle/2$ we have
+\[
+ \begin{aligned}
+ \|r_j\|_{\infty,\infty}+\|dr_j\|_{\infty,2}&\lesssim\lambda^{-2/3}c_j^2,\\
+ \|r_j\|_{1,\infty}&\lesssim\lambda^{-1}c_j^2,\qquad
+ \|dr_j\|_{2,2}\lesssim\lambda^{-5/6}c_j^2 .
+ \end{aligned}
+\]
+Thus the map of pairs $(y,y_t)\mapsto(\mathcal A y,\mathcal A y_t+(\partial_t\mathcal A)y)$ is $O(E^2)$ from the identity in $\cH^1$, using $\|y_j\|_\infty\lesssim\lambda\|y_j\|_2$. Invert by a geometric series. Multiplication by $a$ is an isomorphism of pairs by $H^1\subset L^8$ and $da\in L^{8/3}$ on slices. On a fixed smooth graph rapid decay of $r_j$ and its derivatives makes the correction smoothing, so the inverse preserves smooth tests.
+
+\where{Sections 12.2--3. In particular $a_t v$ is part of the change of traces.}
+
+\leaf{Four exponents equal zero}
+
+Set $f=Py$, $G=a^{-1}P_Vv$ and $Y=\mathcal Y(y)$. Product expansion gives
+\[
+ G-f=\varrho\sum_j\big(r_j\wave y_j+2H(dr_j,dy_j)+R_jy_j\big).
+\]
+Pair two time squares by Cauchy--Schwarz. For example,
+\[
+ \||dW_j|\,|d\nu^j|\,|y_j|\|_{1,2}
+ \le\|dW_j\|_{\infty,2}\|d\nu^j\|_{2,\infty}\|y_j\|_{2,\infty}
+ \lesssim\lambda^{-1/3+1/2-1/6}c_j^2 Y .
+\]
+The complete list of powers after removing $c_j^2Y$ is
+\[
+ \begin{aligned}
+ |d\nu^j|^2|y_j|&\quad 1/2+1/2-1=0,\\
+ |dW_j|\,|d\nu^j|\,|y_j|&\quad -1/3+1/2-1/6=0,\\
+ |W_j|\,|\wave\nu^j|\,|y_j|&\quad -1/2+2/3-1/6=0,\\
+ |dr_j|\,|dy_j|&\quad -5/6+5/6=0 .
+ \end{aligned}
+\]
+In the first line use $\|y_j\|_{\infty,2}\lesssim\lambda^{-1}Y$. The sum is finite because $\sum c_j^2$ is small.
+
+For the remaining term solve for $y_{tt}$ in the full equation before projecting. Write $M\partial_i U=\partial_i(MU)-(\partial_i M)U$ for each smooth coefficient $M$ and $U$ a component of $dy$. Projecting costs $C\lambda\|U\|_2$ in $L^2$ because $\|\partial_i M\|_2\lesssim E$. Thus $\|\wave y_j(t)\|_2\lesssim\|f(t)\|_2+\lambda\|dy(t)\|_2$. Use the supremum of $r_j$ for the first term and its $L^1_tL^\infty_x$ bound for the second. We get
+\[
+ \|f\|_{1,2}\le\|G\|_{1,2}+CE^2(\|f\|_{1,2}+Y).
+\]
+Insert the scalar estimate, absorb and convert traces back to $v$. This proves the claimed linearized bound.
+
+\question{Derive the $-5/6$ exponent for $dr_j$. Why would the estimate from only the two time suprema be insufficient in the last line?}
+\where{Section 12.4. The linearized bound is uniform on smooth graphs obeying the small initial slope hypothesis.}

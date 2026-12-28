@@ -1,0 +1,62 @@
+\lecture{From a phase calculation to an operator bound}
+
+An oscillatory integral replaces the flat exponent $x\cdot\xi$ in Fourier inversion by $\Phi(x,\xi)$. Plancherel no longer applies directly. In fact $\|h\|_\infty\lesssim\varepsilon M^{-4/3}$ allows $\lambda\|h\|_\infty$ as large as $C\varepsilon\lambda^{1/9}$. Expanding the exponential in powers of the height would lose uniformity.
+
+At fixed time take $1\le M\le\lambda$, $h$ real $C^1$ and set $\Phi=U+hC$ with $U,C$ real, smooth away from zero and homogeneous of degree one in $\xi$. On a fixed annulus for $\xi/\lambda$ let $[a]_{k,l}$ be the supremum over up to $k$ derivatives $M^{-1}\partial_x$ and $l$ derivatives $M\partial_\xi$, including their products. The estimate in Lemma 7.1 of the draft is
+\[
+ \left\|(2\pi)^{-1}\int e^{i\Phi(x,\xi)}a(x,\xi)f(\xi)\,d\xi\right\|_2
+ \lesssim [a]_{3,3}\|f\|_2
+\]
+for amplitudes smoothly supported on that annulus, assuming $[\partial_\xi C]_{4,3}\le C_0$ and
+\[
+ [\partial_x\partial_\xi U-I]_{3,3}
+       +M\|h\|_\infty+\|\widehat{\partial_x h}\|_1\le\tau
+\]
+for sufficiently small $\tau$ depending on the band and $C_0$. All spatial outputs are included.
+
+\subhead{The elementary tool behind the proof}
+
+On a pair of spatial cubes of side $M^{-1}$, say a coefficient has size $H$ if it can be written as a sum or integral of $f_k(x)g_k(y)m_k(\xi)$ with sum or integral of products of sup norms at most $H$. Sizes multiply on products. A smooth coefficient evaluated at $y+l(x-y)$ has such an expansion. For fixed $l\in[0,1]$ that point lies in one cube centered at the interpolated center. Rescale to unit size, cut off on a larger box and expand periodically. Three integrations by parts give summable $(1+|k|)^{-3}$ in two dimensions. Each exponential splits into an $x$ and a $y$ modulation.
+
+\where{Sections 7.1--2. The size estimate is independent of the distance between the cubes.}
+
+\leaf{Why a positive weight solves the diagonal problem}
+
+For a cube $Q$ let $S_Q$ be the same operator with amplitude $\mathbf1_Q(x)W(\xi)^{1/2}$, $W=(1+|\xi|^2/\lambda^2)^{-2}$. It has finite Hilbert--Schmidt norm because $Q$ has finite area and $W$ is integrable. In $S_Q S_{Q'}^*$ an extra coefficient of size $H$ costs at most $H\|S_Q\|\|S_{Q'}\|$ in operator norm. Indeed each term factors through $S_Q m_k S_{Q'}^*$ with bounded multipliers outside.
+
+On $Q\times Q$ write angle brackets for the mean on the segment between $y$ and $x$. The fundamental theorem of calculus gives $\Phi(x,\xi)-\Phi(y,\xi)=(x-y)\cdot(\xi+\mathfrak p)$ with
+\[
+ \mathfrak p=\langle\partial_x U-\xi\rangle+
+       h(y)\langle\partial_x C\rangle+\langle\partial_xh\rangle C(x,\xi).
+\]
+The preceding expansion controls $\partial_\xi\mathfrak p$ by $O(\tau)$ in size. For the last term expand $\partial_x h$ by its integrable Fourier transform. Degree zero homogeneity extends the bound to all nonzero frequencies. Euler's identity bounds $\mathfrak p/|\xi|$ as well.
+
+For fixed $x,y$, $\xi\mapsto\xi+\mathfrak p$ is invertible by contraction. Use this change in the kernel of the flat operator $\mathbf1_Q W(D_x)\mathbf1_Q$. Subtracting it from $S_QS_Q^*$ leaves the extra coefficient
+\[
+ 1-\det(I+\partial_\xi\mathfrak p)(1+d)^{-2},\qquad
+ d=\frac{2\xi\cdot\mathfrak p+|\mathfrak p|^2}{\lambda^2+|\xi|^2}.
+\]
+For example, $W(\xi+\mathfrak p)/W(\xi)=(1+d)^{-2}$. This is an identity at fixed $x,y$. The frequency substitution need not be the same for different pairs of spatial points. It is the separated representation that lets us convert the resulting error into an operator estimate.
+
+The ratio of weights is well defined even at the old band edges. The series for $(1+d)^{-2}$ converges in size, since $d$ has size $O(\tau)$. Specifically, $\sum_{n\ge1}(n+1)(C\tau)^n\lesssim\tau$ controls the nonconstant part. After the constant cancels the error has size below $1/2$. Plancherel on the flat term gives the finite inequality $\|S_Q\|^2\le1+\tfrac12\|S_Q\|^2$. Hence $\|S_Q\|\le\sqrt2$ uniformly.
+
+\where{Section 7.3. Inverting the sharp annular cutoff in this calculation would divide by zero.}
+
+\leaf{Off-diagonal decay and the actual wave error}
+
+Let $T_Q$ restrict the original operator to $Q$. For centers at scaled distance $R=M|x_0-y_0|$, the paired norm is bounded by
+\[
+ \|T_Q T_{Q'}^*\|\lesssim(1+R)^{-3}[a]_{3,3}^2 .
+\]
+For bounded $R$, divide the amplitude product by $W$ on the band and use the previous page. For large $R$, let $D=M\omega\cdot\partial_\xi$ along the direction of $x_0-y_0$. Set $v=D(\Phi(x,\xi)-\Phi(y,\xi))/R$. The segment expansion for $U$ and endpoint bounds on $Mh$ give size $O(\tau+R^{-1})$ for $v-1$ through three $D$ derivatives. Expand $1/v$ geometrically. Three integrations by parts, each replacing $b$ by $-D(b/(iRv))$, give the displayed decay. Schur summation on the lattice of cubes proves the estimate, first for finite unions and then by exhaustion.
+
+Apply this result with $(U,C)=\sigma\lambda(\mathcal U,\mathcal C)(t,x,\sigma\xi/\lambda)$. One $\xi$ derivative cancels $\sigma\lambda$. Further scaled derivatives cost $MP_*/\lambda\lesssim1$ by Lecture 7. The first derivatives use $\mathcal B$ and $\partial_\eta\mathcal C=\mathcal B(U_v^{\rm sp}-U_v^0 w)$. The bounds through orders six and seven respectively give the required seminorms.
+
+Acting on the exponential in $\psi_f$ produces amplitude $\chi(i\sigma\mathcal W-\lambda\mathcal P)$. Keep $h,dh,H_q,a_q^2$ as multipliers on the unrestricted output. In the remaining smooth factors $S,d\mathcal C,\partial^2\mathcal C$ cost $K,E_1,ME_1$. As $\|dh\|_\infty+M\|h\|_\infty\lesssim A/M$, the two defects of Lecture 8 give, after summing signs,
+\[
+ \|\wave\psi_f\|_{1,2}
+ \lesssim_\chi\int_I(K+\lambda E_1^2/M^2)dt\,\|f\|_2
+ \lesssim_\chi(d_I K+\lambda X_I/M)\|f\|_2\lesssim_\chi\delta\|f\|_2.
+\]
+\question{A bounded amplitude alone cannot yield the asserted $L^2$ estimate. Find a smooth amplitude on a fixed frequency band cancelling the entire flat phase. What fails?}
+\where{Sections 7.4 and 9.1--2. At $s$ the initial formulas $Y_{\rm sp}=\eta$, $S_{ij}=-\mathcal C J_{ij}$ and $S_{0\beta}=-w^i S_{i\beta}$ give $\|d\mathcal C(s)\|_{C^4_\omega}\lesssim A(s)$ by (8.6). Together with the tail bounds this yields the unscaled angular trace in Lecture 6.}

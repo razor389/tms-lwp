@@ -17,12 +17,12 @@ each new application.
 | L2 propagation | $2/3\le\gamma\le3/4$, all frequencies | [Audited](../work/L2-03-audit.md) on a given smooth graph. The cost is $C e^{C\mathcal I(J)}$. |
 | L3 coarse graph and phase | $2/3\le\gamma\le3/4$, including the ball | [Audited](../work/L3-03-audit.md) on one interval. The integrated defects allow $\Lambda_k/\sqrt M$. |
 | L4 fixed-time comparison | $2/3\le\gamma\le3/4$, $M(1+M d_I)\le C_0\lambda$ | [Audited](../work/L4-03-audit.md) on the variable L3 scales, with smooth input. |
-| M0.B, one-interval observation | $\lambda^{-1/6}\sqrt{1+j}$ at $8/3$ | [Exact test](../work/M0-01-slope.md) and [review](../work/M0-02-audit.md). The summed mass remains open. |
+| M0.B, one-interval observation | $\lambda^{-1/6}\sqrt{1+j}$ at $8/3$ | [Exact test](../work/M0-01-slope.md) and [review](../work/M0-02-audit.md). For the smooth sum see [A-23](../work/M0.A-23-result.md). |
 | L5 scalar dispersion | $2/3\le\gamma\le3/4$, including both endpoints | [Audited](../work/L5-03-audit.md) with smooth radial input for the full corrected phase on one interval. |
 | M0.A and C, signed product | At $8/3$ and $d=\lambda^{-1/3}$, (M0.2) fails | [Flat test](../work/M0-04-flat.md), [graph examples](../work/M0-06-result.md) and [audit](../work/M0-05-audit.md). Whole-graph bounds remain open. |
 | L6 one-forms and Codazzi columns | $2/3\le\gamma\le3/4$ under additional small $\mathcal I(I)$ | [Audited](../work/L6-03-audit.md) on one interval, with $D_j(K)$ for the actual fields. |
 | L7 interval count | $\gamma>\sigma+\alpha/2$, hence all $\gamma>2/3$ in range at $\sigma=1/2$ | [Audited](../work/L7-03-audit.md) on given smooth graphs from either face. |
-| M0.B, weighted equality | $\gamma=\sigma+\alpha/2$, $r_\sigma=2/(1-\beta)$ | [Weighted estimate](../work/L7-04-result.md) and [adaptive count](../work/L7-02-endpoint.md). The unweighted estimate remains open. |
+| M0.B, weighted equality | $\gamma=\sigma+\alpha/2$, $r_\sigma=2/(1-\beta)$ | [Weighted estimate](../work/L7-04-result.md) and [adaptive count](../work/L7-02-endpoint.md). For the further unweighted smooth estimate see [A-23](../work/M0.A-23-result.md). |
 | M0.3, Jacobi source and pairing | $h^{2\gamma-1}$, $2/3\le\gamma\le3/4$, small $E$ and $\mathcal I(K)\le1$ | [Audited](../work/M0-08-audit.md) on the same smooth graph. The time power is attained. |
 | L8 higher energy | $2/3\le\gamma\le3/4$, one smallness threshold for all integer orders | [Audited](../work/L8-03-audit.md). Exact mixed cubic needed at $m=4$. |
 | L9 smooth construction | Local $c_* /(1+\|q^{\rm in}\|_{H^3})$, then $[-1,1]$ by L7–L8 | [Audited](../work/L9-03-audit.md) near an admissible plane. |
@@ -80,10 +80,11 @@ each new application.
 | L59 joined proof | [Edition 17](../review/2026-12-27-publication-17.html) from Theorem 1 alone with the stated standard inputs. | [Internal pass](../work/L59-06-result.md). One-trace estimate (12.2), improvement and all joins through §19. |
 | L60 skeptical review | Preset reciprocal list, $0<a\le3\gamma/7\le9/28$ and $11/6-\theta=1/30$ at $\theta=9/5$. | [Disposition](../work/L60-10-result.md). Interpolate before block summation. Choose the comparison duration after the amplification constant. |
 | L61 reader copy | Reviewed strict theorem, edition 18. | [Offline checks](../work/L61-03-result.md) complete. Native typesetting untested. |
-| M0.A aggregate | Selected fragments at $\gamma=2/3$, $H^2\lesssim 1+\nu d^{1/3}x^{2/3}$. | [A-03](../work/M0.A-03-result.md). One full loss in $m$ allowed at bounded remaining cost. [A-07 (4)](../work/M0.A-07-result.md) open for the weighted excess of one ordered path over separated rectangles. [D-127 (3)](../work/M0.D-127-result.md) gives the whole-interval alternative. |
+| M0.A aggregate | Selected fragments at $\gamma=2/3$, $H^2\lesssim 1+\nu d^{1/3}x^{2/3}$. | [A-03](../work/M0.A-03-result.md). One full loss in $m$ allowed at bounded remaining cost. [A-07 (4)](../work/M0.A-07-result.md) open for the weighted excess of one ordered path over separated rectangles. [D-127 (3)](../work/M0.D-127-result.md) gives the whole-interval alternative. [A-11 (2)](../work/M0.A-11-result.md) allows deleting all pairs incident to a fixed set of $O(n_j)$ children at baseline cost. [D-131 (10)–(13)](../work/M0.D-131-result.md) allow a fixed union at common-launch cost and retain the maps through its gaps. [A-15 (1)–(2), (5)–(6)](../work/M0.A-15-result.md) reduce exact ordered tails to one separated cut and isolate the conditions on intervening maps. [D-135 (7)](../work/M0.D-135-result.md) gives the improved marked price. |
 | M0.D2 momentum | $X\asymp d$, $h\asymp m^{-1/4}d$, $\delta\asymp m^{1/4}X$. | [D-120](../work/M0.D-120-result.md). Residual error $O(Xm^{-5/8})$ plus signed high force. |
-| M0.D2 curvature | $D=\lambda X$, $\max(2^k,2^b)>D/4$, $\lvert k-b\rvert\le\lceil\log_2m\rceil$ on this window. | [D-123](../work/M0.D-123-result.md) reduces the work to a signed Gauss term. [D-127 (2)](../work/M0.D-127-result.md) improves its positive bound to $C m^{-3/16}p_m^{1/8}\mathcal Y_j+o(\beta_0)$. The opposite-sign estimate (1) is open. |
-| M0.G | Same-source observation at equality. | [G-03 (3)](../work/M0.G-03-result.md) is equivalent up to strict absorption to the smooth mass rate. It retains $(t-r)\mathcal I([r,t])^2>hX^2/m^3$ on the actual translation. [D-127 (3), (5)](../work/M0.D-127-result.md) add a count restriction in a separate test and force repeated lower observations for large ratios. Open. |
+| M0.D2 curvature | $D=\lambda X$, $\max(2^k,2^b)>D/4$, $\lvert k-b\rvert\le\lceil\log_2m\rceil$ on this window. | [D-123](../work/M0.D-123-result.md) reduces the work to a signed Gauss term. [D-127 (2)](../work/M0.D-127-result.md) improves its positive bound to $C m^{-3/16}p_m^{1/8}\mathcal Y_j+o(\beta_0)$. [D-131 (2)](../work/M0.D-131-result.md) improves this to $C m^{-1/4}p_m\mathcal Y_j+o(\beta_0)$. [D-135 (6)](../work/M0.D-135-result.md) removes the leading logarithm on the full signed product. The remaining signed test (1) is open. |
+| M0.D2 current | $R=m^{12}\nu^{-2}$, $\int_K(B^2+\lvert\dot\omega\rvert)\le2$. | [D-131 (4)–(7)](../work/M0.D-131-result.md) give $R^{4/5}$ in the generator square and $m^C\nu^{-1/10}$ per compatible curve. [A-15 (3)–(4)](../work/M0.A-15-result.md) include both sources and a separated sum with weak potentials. [D-135 (9), (11)](../work/M0.D-135-result.md) localize the charge or improve the radius exponent to $(11-\sqrt{13})/9$. The general weighted cut and cover are open. |
+| M0.G | Same-source observation at equality. | [G-03 (3)](../work/M0.G-03-result.md) is equivalent up to strict absorption to the smooth mass rate. It retains $(t-r)\mathcal I([r,t])^2>hX^2/m^3$ on the actual translation. [D-127 (3), (5)](../work/M0.D-127-result.md) add a count restriction in a separate test and force repeated lower observations for large ratios. [A-11 (5)](../work/M0.A-11-result.md) puts them in tubes about one causal curve at each fixed depth. Both (6a) and (7) are open. [D-131 §7](../work/M0.D-131-result.md) gives a sufficient marked version of (7). [A-15 (9)–(10)](../work/M0.A-15-result.md) give a restricted equivalent test up to absorption on the gaps and quantified visits. [A-16](../work/M0.A-16-visits.md) tests the mixed terms. |
 | M0.B1 length | Large $F_j$ requires $h\gtrsim_P F_j^{3/2}e^{-6}(1+j)^{-9/2}$. | [Reviewed](../work/M0.B1-06-result.md). Adaptive groups at selected crossings remain open. |
 | M0.B1 fragments | $O(1+\nu(h^{1/3}+X)/m)$ overall on selected indices. A uniform sibling bound (3) would suffice. | [Reviewed](../work/M0.B1-09-result.md). No per-group mass gain assumed. |
 | M0.B1 stability | For arbitrary variation bands, $T_j\lesssim C_*$ under chain exclusion or $T_j\lesssim1+(A^\#)^4$ on unit halves with $e(1+(A^\#)^2)\le c$. | [B1-12](../work/M0.B1-12-result.md). Each trace may pass either test. No general unweighted graph result. |
@@ -3326,3 +3327,289 @@ $X_{j_i}(K)\gtrsim_i m^{-p_i}$. No spatial coincidence, nested
 quantiles or top trace lower bound is required. [A-08](../work/M0.A-08-returns.md)
 asks whether repeated observations can be controlled without individual
 curvature estimates. This does not change the strict proof.
+
+## 27 December 2026 · Signed observation and spatial concentration
+
+Keep the smooth chart hypotheses of [A-11 §1](../work/M0.A-11-result.md).
+At $j\ge1$, $m=1+j$, $\nu=2^{j/3}$ and $D_K=h^{1/3}+X$,
+use $d=n_j=N_*+\lfloor\nu D_K/m\rfloor$ on the greedy children.
+The signed test (2) is sufficient. A fixed exceptional set of $O(d)$
+children changes either optimized test multiplied by $m$ by at most
+$C\nu D_K$ on selected indices. This is a cost for whole rows with
+the same evolution, even for the square sum. The conditional ordered
+estimate needs propagation on the remaining long pairs. The flat
+kernel supplies an extra bound beyond the intervening mass count.
+
+For the actual graph the new spatial budget on $|D|\le R$ is
+$$
+ x_D+\lambda M^{-2}\int_D(\Lambda_{k,C^+}+E R^{-5/6})^2,\qquad
+ MR\ge1,\quad M(1+MR)\le C_0\lambda .
+$$
+The charge can be subdivided at fixed $R,M$. Keep both global energy
+and full sources in [A-11 (3)](../work/M0.A-11-result.md). The stress
+estimate (4) on subfamilies uses $\lambda R\ge\lambda^{1/8}$.
+At large normalized ratio (5) gives the preceding lower bounds
+inside moving balls around a single causal curve at every fixed depth.
+Quantitative high mass at the first step uses radius $O(M^{-1/3})$
+at the quantile scales. Peaks may occur at distinct times. The
+retained-pair lower bound uses all visited labels.
+
+At the fixed scales for [A-11 (6a)](../work/M0.A-11-result.md),
+$M\asymp\nu^2 h^{-1/3}m^{-1/2}$. It suffices to estimate the
+moving tube excess above $A m^{-3/2}$ when
+$h^{1/3}m^{3/2}c_j^2>\delta_0$ and
+$|l-k|\le2\log_2(2+m)$ inside the background sum. Small weights
+cost $O(\delta_0 X)$ and the omitted squares and baseline cost
+$O_A(e^2h^{1/3})$. The resulting bound and the signed actual
+alternative (7) are open. Keep the different $D\asymp\nu^2m$
+of the [next geometric test](../work/M0.D-128-concentration.md)
+distinct. These restrictions affect only the endpoint investigation.
+
+## 28 December 2026 · Generator contraction and aggregate charges
+
+On the original D-128 cut let $X_I\asymp d\asymp m/\nu$,
+$\sigma=m^{-1/4}$, $p_m=\log(2+m)$ and $\beta_0=\sqrt m/(\nu p_m^2)$.
+Keep $1+B(t)+B(t')\le m^3$ and both auxiliary jumps.
+[D-131 (1)–(3)](../work/M0.D-131-result.md) give a sufficient local
+mass threshold $\mathcal Y_j(I;D)\lesssim m^{-1/4}p_m^{-3}X_I$
+for the signed term. Over disjoint whole fragments the resulting
+singleton price is at most $C m^{5/4}p_m^3 c_j^2\mathcal Y_j(K;\nu^2m)$.
+This price is unpaid in general. The signed upper cutoff
+$M_+=\lambda\delta m^{3/8}p_m^4$ leaves input frequencies between
+$D/(8m)$ and $C\nu^2m^{21/8}p_m^4$. The positive tests instead remove
+pairs with minimum frequency at least $\nu^{15/7}m^{10}$ with half
+thresholds on the remainder. The [reviewed localization](../work/M0.D-130f-local.md)
+admits spatial derivatives of the test weight up to $m^{C_*}L$
+for fixed $C_*$, while the propagated errors still use global norms.
+
+The full-frame currents give $R^{2/3}$ for all good entries squared
+and $R^{4/5}$ for the generator square on the specified moving tubes.
+The second bound uses the first on incoming balls.
+On a causal center with velocity deficit $a_\gamma$ it becomes
+$R^{4/5}+a_\gamma$. At $R=m^{12}\nu^{-2}$ the projected transfer
+costs $L^{2/3}R^{4/5}\lesssim m^C\nu^{-1/10}$. A cover by
+$P_j^*\le\nu^{1/20}$ compatible curves pays the marked singletons
+for the separate local force mark of [D-131 §3](../work/M0.D-131-result.md).
+Such a cover is open. For a single independent high wave (7)
+charges $m^C\nu^{3/2}\mathcal D_\omega$ and the weighted angular
+mismatch. The mean momentum does not ensure alignment.
+
+For one scalar evolution or the prescribed translation on a fixed union
+use the optimized price [D-131 (11)–(12)](../work/M0.D-131-result.md).
+The joint large-price restriction [D-129c (8)](../work/M0.D-129c-aggregate.md)
+applies to the mass mark above at $a\gg m^{1/2}p_m^6$. A large price
+needs a lower observation in the tube and a separate higher global
+population. The time and place of the latter may differ. The first
+unpaid aggregate (13) requires the surviving work through the union
+and the excess for $m^{3/2}c_j^2>\delta_0$. The next
+[ordered tail test](../work/M0.A-12-propagation.md) concerns that
+propagation. The unrestricted equality case remains open.
+
+## 28 December 2026 · Ordered tails, angular deficits and visits
+
+Use the smooth graph, selected windows, weights, physical slices and smallness order of [A-15 §§1–3](../work/M0.A-15-result.md). The common weight is fixed for both exact rows. The squared observation costs at most $C\log^2(2+n_*)\mathcal L T_*$ or the one-cut bound in (2). The actual angular deficit carries $m^C\nu^{3/2}$. The first-order sources are charged to the small path cost. For separated directions at distance $\nu^{-1/5}$, the additional mixed cost is at most
+$$
+ m^C(\nu^{-1/4}\mathfrak E+\nu^{19/10}\mathfrak D).
+$$
+The power gain uses the spatially Lipschitz weight, the $L^2$ potentials with their $\lambda$ factor, the common direction allowance and $\mathfrak D\lesssim m^C\nu^{-2}\mathfrak E$. None of these last data conditions follows from an initial band throughout the evolution. [A-14f](../work/M0.A-14f-far.md) rules out a uniform full-side deficit of order $m^C\nu^{-8/5}T_*$ whenever the large selected configuration has a mark and a positive gap. The example gives no weighted lower bound or existence at unbounded indices. [D-132](../work/M0.D-132-local.md) tests a localized version.
+
+For a replacement, keep [A-15 (5)–(6)](../work/M0.A-15-result.md) and the unpaid sum [A-13c (12)](../work/M0.A-13c-maps.md). For the original scalar price each incomplete piece contributes at most five, even for zero complete pieces. The [repaired comparison](../work/M0.A-14b-prices.md) costs an additional $O(c_j^2|A_j|)$ at baseline. At count level $a$, the lower center is $\nu^2\sqrt{a/m}$ with width $C+\tfrac32\log_2^+(m/a)$ octaves to either side. At $a\asymp m$ the lower mass must recur on $\gtrsim m$ disjoint windows, each of length and mass $\asymp1/\nu$. The higher global mass may be separate.
+
+On the prescribed graph translation retain the gaps and the visits of [A-15 (9)–(10)](../work/M0.A-15-result.md), with the original count on the intervening interval. The high point, lower mass and quantitative high integral use $C,C^+,3B'$ respectively. The test is equivalent up to strict absorption to the quadratic smooth rate. Neither that estimate nor the unrestricted equality theorem has been established.
+
+## 28 December 2026 · Transport, overlap and two flux bounds
+
+Use the physical graph and event restrictions of [D-135 §1](../work/M0.D-135-result.md), $\lambda=\nu^3=2^j$, $m=1+j$, $p_m=\log(2+m)$, $\sigma=m^{-1/4}$, $X=x_I\asymp d\asymp m/\nu$, $\delta\asymp X/\sigma$. Keep the original moving cut, both signed inner terms, both propagation signs, the common real weight, two auxiliary waves and all frequency returns. The corrected momentum identity (2) works for the stated screen derivative bound or a longitudinal enlargement, with [both position faces](../work/M0.D-134-current.md). Arbitrary transported masks and the actual large-force mask are different tests. The actual comparison (3) remains open.
+
+The direct, earlier and later overlap coefficients against a common time majorant are now $O(\sigma)$, $O(\sigma X/\delta)$ and $O(\sigma\sqrt{p_m} X/\delta)$ by [D-133b](../work/M0.D-133b-positive.md) and [D-134b](../work/M0.D-134b-positive.md). The positive tests can use levels $\sigma p_m^{-2}$, $p_m^{-2}$ and $p_m^{-5/2}$ respectively, each with high-set allowance $X\sigma^2 p_m^{-3}$. Use half levels after removing high inputs. Only the signed comparison permits removal at $M_+=\lambda\delta m^{3/8}p_m^4$. For the full signed product a sufficient mass threshold is now $X\sigma p_m^{-2}$. The individual marked cost over disjoint selected windows in (7) still carries $m^{5/4}p_m^2$.
+
+The two alternatives keep different angular costs. In [D-135 (9)](../work/M0.D-135-result.md) the power $14/57$ accompanies a localized charge between observations. The translated pulse has vanishing charge in this form at each fixed configuration. For $\chi=(11-\sqrt{13})/9$, (11) gives the generator contraction with tube exponent $\chi$ and the full velocity deficit. The path estimate gains $2\chi-4/3$ in powers of $\nu^{-1}$ using radii $m^{12}/\mu_k$ inside the kernels. On the remaining screens the separation $\nu^{-7/40}$ yields a conditional gain with the stated potentials, common directions and summed deficit. The incoming local cost at $\mu_k\asymp\nu^2$ can still be estimated only at $\nu^{-2/3}$ by the radius argument, compared to $X$ of order $m/\nu$. These bounds leave the signed work, localized deficit, intervening propagator comparison and unrestricted endpoint open.
+
+[D-134g](../work/M0.D-134g-launch.md) verifies the transverse mismatch on [exact graph events](../work/M0.D-100-result.md) in plane families admitting $p=0$, with graph depending on $j$ and annulus depending on the event and row. This rules out a uniform estimate at individual faces for freely chosen transported weights and admissible gradient tests. The corrected difference at zero modulation is zero, so the example does not transfer to the prescribed observation.
+
+## 28 December 2026 · Joint packing, signed mass and the prescribed translation
+
+Use [A-19 §§1–2](../work/M0.A-19-result.md) on smooth exact graphs with the original count on each physical interval. Write $\kappa=m^{-1/4}p_m^{-2}$, $p_m=\log(2+m)$, $m=1+j$. Choose disjoint completions at each frequency. Their joint cost $\sum_{j,S}M(S)/2^j\lesssim X$ pays for all levels with $m^{3/2}c_j^2/\sqrt a\le\delta_0$ without a loss in the number of levels. Use one maximizing cube per visited parent. Preserve the incomplete pieces, actual filters and strict slack before decreasing the slope size. Compare marks with common filters.
+
+In [A-19 §3](../work/M0.A-19-result.md) take the full signed event average on one window. The narrower band $[c\nu^2m^{3/4}p_m^{-2},C\nu^2m^{3/2}p_m^2]$ requires signed work at least $\beta_0$ and the no-jump terminal comparison for its upper end. The estimate for a single evolution in (7) uses a fixed threshold and already follows from the larger band after the ratio gain. These implications do not bound an unsigned high set or force a large graph observation.
+
+In [A-19 (8)](../work/M0.A-19-result.md) integrate reciprocal incidences over portions of the actual averaged-column current. One portion must survive between the two entrances and through the second parent for a contribution. The comparison is for optimized observations up to baseline and the summable translation difference. Use the full inward commutator window of [L18](../tex/chords.tex) for the averaged kernel. Require a full observed count for the common lower label, preserving both radii and possibly different high and lower times within each piece. The ordinary tube test (9) pays separately for spatial packing. The gap and visit sum (1), scalar comparison, signed local force estimate and unrestricted endpoint remain open.
+
+## 28 December 2026 · Angular separation in a signed force
+
+In [D-139 (1)–(5a)](../work/M0.D-139-result.md), take the small
+smooth exact graph with $E=\sup_J\|q\|_{H^{5/3}}$, $x_J\le1$,
+whole marked windows and two actual ordered rows. The threshold
+is independent of $j$. The new multiplier has
+$|\Omega|\le2D_1m^{-4}$. The signed screen identity excludes
+$|N_1-N_2|\ll m^{-1/2}$ before convolution. The relative error
+in squared screen size is $O(m^{-7/4})$. Keep integer screen
+levels, both signs, all intermediate times and the original
+averages on the halves. With $x_O=\int_O B^2$,
+$$
+ \int_O\!\!\int W |Z_P^\pm|^2
+ \lesssim m^C(\nu^{-2/3}+\nu^{-1/3}\sqrt{x_O})
+                 T_*\|a\|_{L^2(P)}^2 .
+$$
+This allows the original force at fixed relative separation or
+the common $W^\circ$ over all angles. The latter uses a signed
+replacement specific to the event integral. The power relies on
+both spatial convolution estimates, control of the adjoint with
+one derivative and the exact compressed inverse. The spatial
+tail estimate is unavailable for arbitrary unit data.
+
+For a polynomial skew norm in $m$ the ordered cost suffices for
+the auxiliary comparison in D-139 (6)–(7). The two observation
+costs are comparable up to baseline. Neither the remaining
+summed work (8), the separate signed comparison (9) nor the
+actual [gap and visit bound](../work/M0.A-19-result.md) follows.
+There is no change to the strict threshold or the weighted result.
+[Next test](../work/M0.A-20-lower.md) concerns the propagation of
+the common lower frequency at two observed visits.
+
+## 28 December 2026 · Unweighted mass on a given smooth graph
+
+[A-23 (1)](../work/M0.A-23-result.md) and the
+[composition audit](../work/M0.A-22g-composition.md) apply on the
+original physical slices for $0<|J|\le1$, $E=\sup_J\|q\|_{H^{5/3}}$
+sufficiently small, $Q\ge Q_p/2$ and $x_J=\int_J B^2\le1$.
+Use either face $t_0$, $e_{\rm in}=\|q(t_0)\|_{H^{5/3}}$ and
+$c_j=\lambda^{2/3}D_j(K)$ with the separate suprema, on each
+closed subinterval of length $h>0$. Then
+$$
+ X_j(K)\lesssim c_j^2(h^{1/3}+x_K)\quad(j\text{ large}),\qquad
+                      x_K\lesssim e_{\rm in}^2 h^{1/3}.
+$$
+This uses no initial weight or restriction on frequency cascades.
+At $\lambda=\nu^3$, $m=1+j$, a grid at $R=m/\nu$ handles the long
+ranges $h\ge m^{-9/2}$. Charge $x_I>m^4/\nu$ by total length.
+On the rest $M\asymp\nu^2m^{-10}$ gives squared deformation
+$O(m^{-5})$ and allows $O(m^{14})$ in the usual forcing budget.
+On the actual columns the two-current strip pays the separated
+directions. Within the remaining bounded family of caps the local
+operator error is $O(m^{-5/2})$, sufficient even with up to $O(m^3)$
+children for the residual. Use a common trace at one time per $I$.
+The flat logarithm in one observation persists. So do the previous
+exact graph failures of stronger comparisons. The smooth estimate
+is separate from the [unweighted construction and comparison
+questions](../work/M0.G-04-common.md) and from the weighted theorem.
+
+## 28 December 2026 · Unweighted flow on a fixed plane
+
+[G-07 (1)](../work/M0.G-07-result.md) and the
+[composition review](../work/M0.G-06e-flow.md) use $r=5/3$, the same
+admissible plane, small compatible $v=(F_1,\partial_x F_0)$ in $H^r$
+and $I=[-1,1]$. They give the full $X_r$ bound, $X_{r-1}$ for all
+first derivatives, $x_K\lesssim |K|^{1/3}\|v\|_{H^r}^2$, continuity
+in these norms and comparison in $L^2$ and in $\dot H^{-1}$ when
+the corresponding initial difference norm is finite. Recovering
+$F$ in $X_{8/3}$ also requires its initial height ball.
+The completion uses the block bound of A-23. With $d_l=2^{5l/3}\|P_l v\|_2$,
+$$
+ \sum_{j\ge N}\sup_K |K|^{-1/3} X_j(q,K)
+   \lesssim\sum_{l\ge N}d_l^2+\sum_{l<N}2^{-(N-l)/2}d_l^2 .
+$$
+Uniform tails on compact trace families suffice. A concentrated
+exact velocity precludes uniform tails on the entire small ball.
+The fixed target applies to small essentially bounded $H^r$ paths
+on segments of length at most one and gives uniqueness against
+arbitrary timelike $C H^r$ competitors of the same trace by restarting.
+See [G-05e §§4–5](../work/M0.G-05e-flow.md) for the different radii.
+General local essential bounds, different planes and assembly
+require [the physical comparison](../work/M0.G-08-cones.md) and
+further work. No unweighted theorem for general data is recorded.
+
+On the smooth graphs of A-23 the additional [D2 calculation](../work/M0.G-06-optics.md)
+and [grid audit](../work/M0.G-06g-grid.md) give
+$X_j(K)\lesssim m^{-2}c_j(K)^2(|K|^{1/3}+x_K)$ for large $j$ and
+$|K|\ge c_* m^{-9/2}$, fixed $c_*>0$. Keep the true observation
+logarithm $m=1+j$ while taking the internal grid length comparable
+to $m^3/\nu$, $\nu^3=2^j$. The gain pays the subdivision charge in
+[D-139 (8)](../work/M0.D-139-result.md) on selected indices. Use the
+whole $K$ at lower frequencies, retaining the original marks. There
+is no such gain on arbitrary short spans, and (9) is separate.
+
+## 28 December 2026 · Physical cones and rough one-forms
+
+[G-11 (1)](../work/M0.G-11-result.md) assumes locally essentially
+bounded $H^{5/3}$ slopes and positive timelike margins through
+the included faces. On $B_{4R}$ use a common cutoff bound $M$
+and [G-09e (2)](../work/M0.G-09e-cones.md) for the smallness
+of $(M+1)R^{1/6}$. The comparison constant is uniform in $R$
+and the two launches. The representatives are locally
+$C H^{5/3}\cap C^1 H^{2/3}$. On arbitrary common compact cones
+one propagates **equality** by subdivision. No global estimate for
+an infinite family of cells follows from the uniform single-cell
+bound. See [G-12 (2)](../work/M0.G-12-assembly.md).
+
+On the constructed G-07 background [G-11 (3)](../work/M0.G-11-result.md)
+allows arbitrary distributional $L^\infty L^2$ one-forms with
+divergence and exterior derivative in $L^1L^2$. For existence with
+prescribed sources keep the spatial curl compatibility in
+[G-09d (6)](../work/M0.G-09d-forms.md). For the same scalar input
+[G-09c (8)](../work/M0.G-09c-rough.md) gives projected operator
+convergence, using a fixed interval, two graph densities and the
+initial momentum term. The exact [velocity plateau](../work/M0.G-09f-operators.md)
+excludes a uniform energy comparison over the scalar input ball
+as the background varies. The nonlinear comparison in (1) uses
+neither of these scalar limits.
+
+## 28 December 2026 · Physical endpoint estimates
+
+[G-15](../work/M0.G-15-result.md) records the implication from
+the unweighted fixed-plane evolution and local cone comparison.
+Take real $H^{8/3}\times H^{5/3}$ data, $G=(\phi_1,\partial_z\phi_0)$,
+$\|G\|_{H^{5/3}}\le M$, $Q(G)\ge q_0>0$. Use the physical radius
+$R=2^{-k}\le1/2$ with $C_{\rm lat}(M+1)R^{1/6}\le c_B/2$
+for [G-09 (3)](../work/M0.G-09-planes.md). The sampled constants
+cost $R^{-3/2}\|G\|_2$ in the scaled square sum. In physical
+variables the price is $\|G\|_{\dot H^{5/3}}+R^{-5/3}\|G\|_2$,
+plus the height ball for the height. Uniformity is in this order.
+The margin recovered is $3q_0/4$. Keep locally essentially bounded
+$H^{5/3}$ slopes and uniformly positive margins on compact
+subcylinders through included faces for uniqueness.
+
+For continuity use a fixed common $R$ on converging data. Compare
+full physical slopes on $B_3$ down to $B_2$ in the scaled variables,
+then use [G-13e (6)](../work/M0.G-13e-physical.md) for the tails,
+including the observation with **separate interval suprema**.
+These tails do not vanish uniformly over the whole bounded
+ball. The optional symmetric envelope [G-15 (2)](../work/M0.G-15-result.md)
+requires [G-05e (3)](../work/M0.G-05e-flow.md). Uniform Lipschitz
+control is claimed only for the physical slope in $L^2$ and for
+height increments with the elapsed time factor.
+
+For [G-15 (3)](../work/M0.G-15-result.md) on the constructed
+physical graph retain the full spatial curl, both mixed and
+divergence sources, a common face and compatibility
+[G-13c (7)](../work/M0.G-13c-forms.md) when prescribing data.
+The per-output squared cost after division by $\lambda^2$ is
+$C\min(\lambda h,(\lambda h)^{1/3})$ per squared energy including
+the sources. The bound is independent of the chosen admissible
+radius. Neither summation over outputs for arbitrary one-forms
+nor uniform energy convergence over varying scalar inputs is
+asserted. For [G-16](../work/M0.G-16-audit.md) the actual
+columns suffice.
+
+## 28 December 2026 · Separate paper at equality
+
+See [L62](../work/L62-12-result.md) and the [publication register](endpoint.md).
+The new calculation has no extra data weight. On the smooth bootstrap,
+the centered propagation weight $2^{-|j-l|/4}$ retains gaps $1/12,5/12$.
+Equation (3.1) gives a squared observation bound
+$C\lambda^2\nu(h^{1/3}+x_K)\mathcal E_S(W)^2$ for an independent
+upper one-form on an inward half of a closed time interval. The
+lower directional test uses the slope of the metric. The heavy
+charge is $O(\nu x_K)$ and separated and discarded terms cost
+$O(m^C\nu^{1/3})$ when $h\ge m^{-9/2}$. Dispersion requires
+the amended pole argument with $G^2\mathcal V=o(1)$ even though
+$\mathcal V$ may grow. In the residual, $m^4m^{-5}=m^{-1}$.
+
+On returning to the graph, $\lambda\nu D_j^2=c_j^2$ gives (7.2).
+The input for continuous dependence is convergent data at the
+exact Sobolev order. Boundedness alone does not give uniform tails.
+The three synthesis powers are $3/2-r$, $3/2-(r-1)-1$ and
+$1/2-1/2-1/6$, all $-1/6$. The proof changes neither the
+single-interval logarithm nor the status of the stronger individual
+comparison questions. Earlier statements of open status in this
+chronological record apply to their own versions.

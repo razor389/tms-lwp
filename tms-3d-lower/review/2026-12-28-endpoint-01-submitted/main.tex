@@ -1,0 +1,51 @@
+\documentclass[11pt,letterpaper]{article}
+\makeatletter
+\def\input@path{{../../tex/}}
+\makeatother
+\usepackage{krs}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.12in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Timelike minimal graphs in three space dimensions at the Sobolev exponent 8/3}}
+\theoremstyle{plain}
+\newtheorem{theorem}[lemma]{Theorem}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\setcounter{tocdepth}{1}
+\title{Timelike minimal graphs in three space dimensions at the Sobolev exponent 8/3}
+\author{}
+\date{Research draft, 28 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the Cauchy problem for scalar timelike minimal graphs with
+uniformly timelike data in $H^{8/3}\times H^{5/3}$ on $\mathbb R^3$.
+We give a direct local well-posedness argument on the original
+time slices. The main estimate controls the sum of the squared
+$L^2_tL^\infty_x$ norms of the frequency components of the slope,
+weighted by frequency. At the stated index a logarithm in the
+observation of a single wave prevents a direct sum over the usual
+optical intervals. We use longer intervals and test for the presence
+of a lower frequency wave in each spatial region. If its direction
+is separated from that of the observed wave, a product of two energy
+currents controls the number of costly observations. In the remaining
+directions the two leading terms in the error of the corrected phase
+are small. This argument uses the geometry of the evolving graph
+and requires no logarithmic weight on the initial data.
+\end{abstract}
+\tableofcontents
+
+\input{sections/introduction}
+\input{sections/inputs}
+\input{sections/grid}
+\input{sections/projections}
+\input{sections/currents}
+\input{sections/optics}
+\input{sections/observation}
+\input{sections/evolution}
+\input{sections/uniqueness}
+\input{sections/assembly}
+
+\input{references}
+\end{document}

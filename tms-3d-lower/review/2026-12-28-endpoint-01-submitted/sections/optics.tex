@@ -1,0 +1,647 @@
+\section{Comparison waves on the longer intervals}\label{sec:optics}
+
+Under \eqref{eq:bootstrap} fix a nonheavy interval $I\subset S$
+of length $R/2\le d\le R$,
+so $x_I\le X_0$. We work at sufficiently large $j$. Recall that
+$R=m/\nu$, $X_0=m^4/\nu$, $\lambda=\nu^3$, $M$ is the dyadic
+floor of $\nu^2m^{-10}$ and $\alpha=m^{-40}$. At each cube $C$
+with witnesses in \eqref{eq:witness} retain the high labels
+within $10\alpha$ of every witness. There are boundedly many by
+packing about the first witness, possibly none. In the absence of
+witnesses retain the two full signs, summing the fields of a
+given sign before constructing the comparison. Thus
+$V_\kappa,p_\kappa$ below can also be a field and symbol summed
+over one sign. Their estimates in Lemma~\ref{pr:moving} allow
+polynomial losses in $m$, whereas the symbol values are uniformly
+bounded by the angular partition of unity.
+
+\begin{proposition}\label{op:comparison}
+Let $W$ be a smooth one-form through the faces of $S$ with
+$A_0=\mathcal E_S(W)<\infty$. There is a single $s\in I^\circ$
+for all cubes and signs. Take $g_C=\chi_C W(s)$, where
+$0\le\chi_C\le1$ is smooth, one on $B_{14}$ and supported in
+$B_{16}$. For every retained pair $(C,\kappa)$ there is a scalar
+wave $\psi_{C,\kappa}$ of the form \eqref{op:wave} below with
+input $f_{C,\kappa}$. Write $Z_{C,\kappa}=V_\kappa-d\psi_{C,\kappa}$.
+Summing over these pairs on $I$, suppressing the indices on
+$f,\psi$ inside the sums, we have
+\begin{equation}\label{op:square}
+ \begin{aligned}
+ \sum_{C,\kappa}\left(\|g_C\|_2^2+\|f\|_2^2+
+      \sup_I\|d\psi\|_2^2\right)&\lesssim A_0^2,\\
+ \sum_{C,\kappa}\|d\psi\|_{L^2_I L^\infty_x}^2
+      &\lesssim \lambda^2m A_0^2,\\
+ \sum_{C,\kappa}\|\wave\psi\|_{L^1_I L^2(B_{20})}^2
+      &\lesssim m^{-5}A_0^2,\\
+ \sum_{C,\kappa}\|\mathbf1_{B_{12}} Z_{C,\kappa}(s)\|_2^2
+      &\lesssim m^C\nu^{-1/3}A_0^2 .
+ \end{aligned}
+\end{equation}
+The constants are uniform in the interval, the choices of
+retained pairs and the higher norms of the smooth graph.
+\end{proposition}
+
+There are two difficulties on this length of interval. The
+usual integrated bound for the principal error can grow like
+$m^{14}$. We estimate two contractions in the retained directions
+using the lower frequency tests. Also the angular estimate of
+\cite[\S10.1]{I} assumes a bounded principal error budget.
+We give a proof under a weaker condition by moving the pole
+of the angular coordinates.
+
+\subsection{One family of phases}\label{op:family}
+
+Put $k=\log_2 M$, $A=\mathsf S_k F$, $v=dA$, $h'=F-A$ and
+\[
+ \Lambda=\sum_l\min(M,\mu_l)d_l,\qquad
+ \mathcal J=M^{-1}\int_I\Lambda^2\,dt,\qquad
+ D^2=Md\mathcal J,\qquad \mathcal P_M=1+Md .
+\]
+Choose $s$ so that
+\begin{equation}\label{op:anchor}
+ \begin{aligned}
+ d\Lambda(s)^2&\le 2M\mathcal J,\\
+ \sum_\kappa\|V_\kappa(s)-\operatorname{Op}(p_\kappa(s))W(s)\|_2^2
+    &\lesssim m^C(\lambda R)^{-1}A_0^2 .
+ \end{aligned}
+\end{equation}
+Here the sum includes the entire high list and both full signs.
+Use twice the average of the first squared quantity and four
+times that of the second on $I$. At least $d/4$ of the interval
+remains, and Lemma~\ref{pr:moving} on $S$ bounds the second
+integral. A vanishing average removes no positive measure.
+
+Write $G=EM^{-1/6}$, $K_0=\Lambda(s)+M\mathcal J$ and
+$R_1(t)=\Lambda(t)+K_0$. Since $\Lambda^2\le3MB^2$, we have
+$\mathcal J\le3X_0$. Thus
+\begin{equation}\label{op:budget}
+ \begin{aligned}
+ D^2&\lesssim m^{-5},&
+ M\mathcal P_M/\lambda&\lesssim m^{-19},\\
+ \mathcal V=(\lambda/M)\mathcal J&\lesssim m^{14},&
+ G^2\mathcal V&\lesssim E^2\nu^{-2/3}m^{52/3}=o(1).
+ \end{aligned}
+\end{equation}
+The aperture $(\lambda d)^{-1/2}\asymp\nu^{-1}m^{-1/2}$
+corresponds to radius $\sqrt{d/\lambda}\ll M^{-1}$. The caps of
+size $\alpha$ are much larger. By \cite[\S7.1, (7.2), (7.6)]{I}
+at $\gamma=2/3$, with $s$ in place of $t_*$,
+\begin{equation}\label{op:coarse}
+ \begin{gathered}
+ M^2\|h'\|_\infty+M\|dh'\|_\infty+\|\partial^2 A\|_\infty
+       \lesssim\Lambda,\\
+ \|\partial_t^3 A\|_\infty\lesssim M(\Lambda+E^6),\qquad
+ \int_I R_1^2\,dt\lesssim M\mathcal J,\\
+ dK_0+\int_I\Lambda\,dt\lesssim D,\quad
+ \sup_I R_1/M\lesssim G,\quad \mathcal P_M K_0/M\lesssim G+D .
+ \end{gathered}
+\end{equation}
+Indeed $\Lambda/M\lesssim G$ by Bernstein and
+$\mathcal J\le(\sup_I\Lambda/M)D$. The estimates on derivatives
+of $A$ allow further scaled spatial derivatives $M^{-1}\partial_x$.
+
+Use the future optical function $u$ of $\bg_v$ with
+$u(s,x,\omega)=x\cdot\omega$. Set
+\[
+ V=L'_v=H_vdu,\quad b_v^{-1}=-T_vu,\quad b_v V=T_v+N_v,\quad
+ V/V^0=n_v(T_v+N_v)=(1,\mathsf w).
+\]
+This $V$ without a subscript is the affine generator. The
+hypotheses of \cite[\S7.2, Proposition 19]{I} hold by
+\eqref{op:anchor}--\eqref{op:budget}. In particular
+$S_v=(\bD^v)^2u$ satisfies
+\[
+ S_v(V,\cdot)=0,\qquad
+ \bD^v_V S_v=-S_v H_v S_v-\bR_v(\cdot,V,\cdot,V).
+\]
+Gauss bounds the curvature by $O(\Lambda^2)$, retaining
+$(\tr_{\bg_v}\Theta_v)\Theta_v(V,V)-
+H_v(\Theta_v(V,\cdot),\Theta_v(V,\cdot))$ in the Ricci trace.
+The initial spatial Hessian entries are $-c\partial_{ij}A$,
+where $c=(\ell+v)(V)$, and the constraint gives the time entries.
+The resulting bound $|S_v|\lesssim K_0$ on both sides of $s$
+uses $dK_0+\int_I\Lambda\lesssim D$. The position Jacobian
+is $I_3+O(D)$ with global inverse, and $b_v=1+O(E+D)$.
+
+Write $\mathcal U,\mathcal C$ for the degree one extensions
+of $u,c$ in the label $\eta$, and put
+$\mathcal Z=\partial_x\partial_\eta\mathcal U$, with columns
+indexed by spatial derivatives. By \cite[(7.11), (7.17),
+(7.20), (7.23)]{I}, on the unit sphere,
+\begin{equation}\label{op:jets}
+ \begin{aligned}
+ |\mathcal Z-I_3|+M^{-1}|\partial_x\mathcal Z|
+       &\lesssim D,\qquad \|\mathsf w-\omega\|_{C^1_\omega}
+                     \lesssim E+D,\\
+ |S_v|&\lesssim K_0,\qquad
+ |\partial V|+|\partial\mathsf w|+|dc|\lesssim R_1,\\
+ |\partial_\eta(H_vd\mathcal U)|+|\partial_\eta\mathcal C|
+       &\lesssim1,\qquad
+ |\partial_\eta d\mathcal C|\lesssim\mathcal P_M K_0+\Lambda .
+ \end{aligned}
+\end{equation}
+The estimates for the fields extend to further derivatives
+$M^{-1}\partial_x,\mathcal P_M^{-1}\partial_\eta$ on an annulus,
+using the degree zero extension for $\mathsf w$. In particular
+$\|d(h'c)\|_{C^1_\omega}\lesssim\Lambda/M$.
+
+Set $\widetilde u=u+h'c$. For $\rho=|\xi|$, $\epsilon=\pm1$, take
+\begin{equation}\label{op:wave}
+ \begin{aligned}
+ \Phi_\epsilon(t,x,\xi)&=\epsilon\rho\,
+       \widetilde u(t,x,\epsilon\xi/\rho),\\
+ \psi_f(t,x)&=\frac{1}{(2\pi)^{3/2}\lambda}
+       \int e^{\mathrm i\Phi_\epsilon(t,x,\xi)}
+                   \vartheta(\xi/\lambda)f(\xi)\,d\xi .
+ \end{aligned}
+\end{equation}
+Here $d\xi=\rho^2\,d\rho\,d\omega_{\rm sp}$ for
+$\omega_{\rm sp}=\xi/\rho$. Choose one real, smooth radial
+annular profile $\vartheta$ equal to one on an enlargement of
+all the frozen high symbol supports in $\xi/\lambda$.
+The two signs start with the same coarse spatial phase
+$x\cdot\xi$. Both already include the height correction at $s$.
+
+\subsection{Dispersion with the weaker budget}\label{op:dispersion}
+
+We first prove for either sign and unrestricted $f\in L^2_\xi$ that
+\begin{equation}\label{op:observe}
+ \|d\psi_f\|_{L^2_I L^\infty_x}\lesssim\lambda\sqrt m\,\|f\|_2 .
+\end{equation}
+Let $\Delta$ denote the difference from $(t',y)$ to $(t,x)$
+at fixed label, $t'\le t$. Write $\tau=t-t'$, $r=|x-y|$,
+$S_0=r+\tau>0$ and $\sigma=E+D$. For $\zeta\ge\lambda^{-1}$
+we claim the surface area bound
+\begin{equation}\label{op:strip}
+ \big|\{\omega:|\Delta\widetilde u|\le\zeta\}\big|
+       \lesssim \min(1,\zeta/S_0).
+\end{equation}
+Let $e'=\min(G,\sqrt{\mathcal J/(M\tau)})$, taking $e'=G$
+for $\tau=0$. On the straight segment between the events,
+\[
+ |\Delta h'|+\|\Delta(h'c)\|_{C^1_\omega}\lesssim S_0 e'
+\]
+by \eqref{op:coarse}, \eqref{op:jets} and Cauchy--Schwarz in time.
+
+Let $X_l$ solve $\dot X_l=\mathsf w(l,X_l,\omega)$ with $X_t=x$.
+Then
+\[
+ X_{t'}=x-\tau\omega+r_1(\omega),\qquad
+ \|r_1\|_{C^1_\omega}\lesssim\sigma\tau .
+\]
+Indeed the angular variation has zero terminal value, coefficient
+$\partial_x\mathsf w$ of integrated size $O(D)$ and forcing
+$\partial_\omega\mathsf w=\partial_\omega\omega+O(\sigma)$.
+Gronwall gives variation $O(\tau)$ and substitution yields the
+stated error. At $\eta=\omega$ write
+\[
+ Z_0=\partial_\eta\mathcal U,\quad C_1=\partial_\eta\mathcal C,\quad
+ Z_c=Z_0+h'C_1,\quad
+ B_v=U_v^{\rm sp}-U_v^0\mathsf w .
+\]
+With $\mathcal D=\partial_t+\mathsf w\cdot\partial_x$,
+differentiation of the coarse eikonal gives $\mathcal D Z_0=0$.
+Since $\mathcal C=U_v^\beta\partial_\beta\mathcal U$,
+\[
+ C_1=\mathcal Z B_v,\qquad
+ \mathcal D\mathcal Z=-\mathcal Z\,\partial_x\mathsf w .
+\]
+Thus $\|B_v\|_{C^1_\omega}\lesssim1$,
+$|\mathcal D C_1|\lesssim R_1$ and
+$|\partial_x C_1|\lesssim MD+R_1$.
+
+Use subscripts $+,-$ for the two events in decreasing time order.
+Put $Q_0=X_{t'}-y$ and let $\overline{\mathcal Z}$ be the
+average along the segment from $y$ to $X_{t'}$ at $t'$.
+Transport gives $\Delta Z_0=\overline{\mathcal Z}Q_0$.
+Displace $Q_0$ by the endpoint height difference, setting
+$Q_c=Q_0+(\Delta h') B_{v,-}$. Exactly,
+\begin{equation}\label{op:move}
+ \Delta Z_c=\overline{\mathcal Z}Q_c+
+   (\Delta h')(\mathcal Z_{-}-\overline{\mathcal Z})B_{v,-}
+   +h'_+\,\Delta C_1 .
+\end{equation}
+Along the ray and then the segment,
+\[
+ \begin{aligned}
+ |\Delta C_1|&\lesssim\tau(Me'+K_0)+(MD+R_1(t'))|Q_0|,\\
+ |\mathcal Z_{-}-\overline{\mathcal Z}|&\lesssim MD|Q_0| .
+ \end{aligned}
+\]
+Now $M(|h'_+|+|\Delta h'|)\lesssim G$ and
+$|Q_0|\lesssim|Q_c|+S_0 e'$. Consequently, for
+$P=Q_c+\tau\omega$ and $a'=G(e'+K_0/M)$,
+\begin{equation}\label{op:model}
+ \|P-(x-y)\|_{C^1_\omega}\lesssim\sigma S_0,\qquad
+ |\Delta Z_c-Q_c|\lesssim\sigma |Q_c|+S_0 a' .
+\end{equation}
+It is the factor $G$ in $a'$ that permits the larger
+$\mathcal V$ in \eqref{op:budget}.
+
+Suppose $\zeta/S_0$ is small. By homogeneity
+$F_0=\Delta\widetilde u=\omega\cdot\Delta Z_c$ and along a
+unit speed meridian $F_0'=\omega'\cdot\Delta Z_c$.
+In particular $F_0=(x-y)\cdot\omega-\tau+O(\sigma S_0)$,
+excluding $r<\tau/2$ on the strip. Otherwise $r\ge S_0/3$.
+By \eqref{op:model} the map $\omega\mapsto P/|P|$ is a
+contraction in chord distance. At its fixed pole $\omega_0$
+write $P(\omega_0)=r_0\omega_0$, $r_0\asymp S_0$. At polar
+angle $\theta$,
+\[
+ Q_c=r_0\omega_0-\tau\omega+O(\sigma S_0\theta).
+\]
+The strip excludes $\theta\ge2\pi/3$, and if $r\ge2\tau$
+also $\theta\le\pi/6$. In that case
+$-F_0'\gtrsim S_0\sin\theta$ on the strip, including equal times.
+
+For $\tau/2\le r<2\tau$, the component of $Q_c$ perpendicular
+to $\omega$ has size $O(S_0\theta)$. Its parallel component on
+the strip has size at most $\zeta+O(\sigma|Q_c|+S_0a')$.
+Absorption and \eqref{op:model} give
+\[
+ |Q_c|\lesssim S_0\theta+\zeta+S_0a',\qquad
+ |F_0'+r_0\sin\theta|\lesssim\sigma S_0\theta+\zeta+S_0a'.
+\]
+Remove the cap $\theta<C_*(\zeta/S_0+a')$ for a sufficiently
+large constant $C_*$. Its area is $O(\zeta/S_0)$ since
+$dK_0^2\lesssim M\mathcal J$ and
+\[
+ (a')^2\lesssim G^2\mathcal J/(M\tau)
+       \lesssim G^2\mathcal V/(\lambda S_0)
+       \lesssim \zeta/S_0 .
+\]
+On the remaining strip $-F_0'\gtrsim S_0\sin\theta$. On each
+remaining meridian interval clip $F_0$ to $[-\zeta,\zeta]$.
+The clipped function has zero derivative off the strip and the
+boundary levels have zero length by the strict derivative bound.
+Thus the integral of $\sin\theta$ on the retained strip is at
+most $C\zeta/S_0$ on each meridian. Integrating in azimuth
+proves \eqref{op:strip}. Reversing the events gives the other
+time order.
+
+For one row of $d\psi_f$ form the product with its adjoint
+at a second event, keeping the same sign. In
+$\xi=\epsilon\lambda z\omega$ the gradient amplitude is
+$\mathrm i\epsilon z\vartheta(z)d\widetilde u$, using radial
+notation for the profile. The product with its conjugate at
+the other event, times $z^2$, has two bounded radial derivatives
+on a fixed compact subinterval of $(0,\infty)$. Two integrations
+in $z$ against $\exp(\mathrm i\epsilon\lambda z F_0)$ and
+\eqref{op:strip} give the kernel bound
+\[
+ C\lambda^3\sum_{l\ge0}2^{-2l}
+   \min\big(1,2^l/(\lambda S_0)\big)
+ \lesssim \lambda^3/(1+\lambda S_0).
+\]
+Use volume at coincidence. Along any measurable spatial sample
+$x(t)$, Schur's inequality in time bounds the squared norm by
+$C\lambda^2\log(1+\lambda d)$. Maximize over finite lists of
+points with measurable tie breaking, then exhaust a countable
+dense set using continuity in space. This proves
+\eqref{op:observe} for each sign separately. The antipodal
+substitution preserves area. No estimate pairing opposite signs
+is required.
+
+\subsection{Two contractions at a retained direction}\label{op:contractions}
+
+Freeze the coefficients at $(\inf I,x_C)$, denoted by a star.
+For a retained cap assume that the input in \eqref{op:wave}
+has $|\omega_{\epsilon,*}(\xi)-\omega_\kappa|\le10\alpha$,
+using the frozen labels of \eqref{pr:roots}. Let
+$V_*=r_*e_*(1,\omega_\kappa)$, where $r_*>0$ normalizes the
+spatial part of the lowered covector to Euclidean length one.
+For a full sign impose no angular restriction.
+
+On $I\times B_{40}$, by \eqref{eq:modulus} and the slope tail,
+\[
+ |q-q_*|+|v-q_*|\lesssim
+       \delta_0,\qquad \delta_0=E(R^{1/6}+M^{-1/6}) .
+\]
+For a retained cap we need to compare $V$ with $V_*$ to
+accuracy $O(\alpha)$, finer than the $O(D)$ bound from
+integrating the connection. Every ray through $B_{30}$ stays
+in $B_{40}$ since its speed is less than two. Along the ray,
+with dot denoting differentiation in coordinate time,
+$\dot V=-U_v\dot v(V)$ by the graph connection. Hence
+\[
+ V(t)-V(s)=-[U_v(v-q_*)(V)]_s^t+
+ \int_s^t\big(\dot U_v(v-q_*)(V)+U_v(v-q_*)(\dot V)\big)\,dt' .
+\]
+Both differentiated factors in the integral cost $O(\Lambda)$.
+This gives $O(\delta_0)$ variation. At launch the root for
+$v$ gives $V=\epsilon H_*\zeta_{\epsilon,*}(\xi)/\rho+
+O(\delta_0)$. This proves $|V-V_*|\lesssim\alpha$ on any
+fixed enlargement of the cap.
+
+On the supporting annulus use $[\,\cdot\,]_9$ for the sum of
+suprema through total order nine in $M^{-1}\partial_x,M\partial_\xi$.
+On the same local region,
+\begin{equation}\label{op:direction}
+ [V-V_*]_9\lesssim\alpha .
+\end{equation}
+Indeed any positive order derivative costs $O(G+M/\lambda)$
+by \eqref{op:jets}, using one unscaled label derivative and
+$M\mathcal P_M/\lambda\lesssim1$ for subsequent derivatives.
+Here $G+M/\lambda=o(\alpha)$. After differentiating the wave
+we can insert smooth cutoffs equal to one on $B_{20}$ and the
+input cap, supported in $B_{30}$ and the enlarged cap. Multiplying
+the difference by these cutoffs preserves \eqref{op:direction}
+globally since $MR\gg1$ and $M/(\lambda\alpha)\ll1$.
+
+With all spatial suprema below on $B_{30}$, put
+\[
+ Z(t)=
+ \begin{cases}
+ M\|V_*h'\|_\infty+\|\partial^2A(V_*,V_*)\|_\infty+\alpha\Lambda
+      &\text{for a retained cap},\\
+ M\|dh'\|_\infty+\|\partial^2A\|_\infty
+      &\text{for a full sign}.
+ \end{cases}
+\]
+We claim
+\begin{equation}\label{op:frozen}
+ \|Z\|_{L^2_I}\lesssim m^{-40}\sqrt{MX_0}.
+\end{equation}
+
+First define $\mathcal D_* w$ from the entries $\partial_i w_j$
+and $\partial_i w_{\rm t}$ in the spatial and mixed slots,
+completing the time entry by
+\[
+ (\mathcal D_* w)_{00}=
+ -\big(2H_*^{0i}\partial_i w_{\rm t}
+           +H_*^{ij}\partial_i w_j\big)/H_*^{00}.
+\]
+On $B_{30}$,
+$|\partial^2A-\mathcal D_*v|\lesssim(G+\delta_0)\Lambda$.
+To see this, compare
+$\mathsf S_k(A^i(q)\partial_i q)$ with $A^i(v)\partial_i v$
+for the solved equation $\partial_t q=A^i(q)\partial_i q$.
+At an output $x$ the difference $A^i(q(y))-A^i(v(x))$ costs
+$O((1+M|x-y|)\Lambda/M)$ by the tail bound and the Lipschitz
+bound for $v$. The part with input $\partial_i v$ costs
+$O(\Lambda^2/M)$. For $\partial_i(q-v)$ integrate by parts.
+A derivative on the kernel or on the low part of $q$ in
+the coefficient costs at most $C\Lambda\sum_{l>k}d_l$.
+For the other part use the $L^2$ kernel and
+$\|\partial_x(q-v)\|_2\lesssim EM^{-2/3}$, giving
+\[
+ CM^{3/2} E M^{-2/3}\sum_{l>k}d_l\lesssim G\Lambda .
+\]
+This accounts for high inputs returning to the ball. Freezing
+the coefficients at $q_*$ adds $O(\delta_0\Lambda)$.
+
+It remains to estimate $M(1-\mathsf S_k)q$ and
+$\mathcal D_*\mathsf S_k q$, contracted where indicated.
+On the $l$th block the two maps have kernels of $L^1$ norm
+$O(w_l)$ with $w_l=\min(M,\mu_l)$, using smooth reproducers
+and the ball profile at zero. Off $\mathcal B$,
+\[
+ \left(\sum_{l\notin\mathcal B} w_l^2/(M\mu_l)\right)^{1/2}
+      \lesssim m^{-40}.
+\]
+This part therefore costs $O(m^{-40}\sqrt{M}B)$ pointwise in
+time. Inside $\mathcal B$ use the exact signed decomposition
+of the spatially closed $q_l$ by $\Pi_\gamma^*$.
+
+For a retained cap every lower center farther than $20\alpha$
+from $\omega_\kappa$ fails \eqref{eq:witness}. For a full sign
+every lower center fails. On each such projected row the ordinary
+reproduced kernels give a bound on $B_{30}$ of
+\[
+ C_N w_l\left(\|\Pi_\gamma^* q_l\|_{L^\infty(B_{50})}
+                    +(1+\mu_l R)^{-N}d_l\right).
+\]
+Here the global bound $\|\Pi_\gamma^*q_l\|_\infty\lesssim d_l$
+follows from the rescaling below. There are $O(m^{80})$ labels
+per scale, $\mu_l R\gtrsim\nu m^{-89}$ and
+$\sum_l w_l/\sqrt{\mu_l}\lesssim\sqrt M$. Thus failure of
+\eqref{eq:witness} bounds the first parts in $L^2_I$ by
+$Cm^{-420}\sqrt{M/\nu}$. The tails are $o(m^{-40})\sqrt{MX_0}$
+by Cauchy--Schwarz with $B$.
+
+For the bounded number of nearby centers at a retained cap,
+write $\epsilon H_*\zeta_{\epsilon,*}
+=r_\epsilon e_*(1,\omega_{\epsilon,*})$ for the lower sign.
+Then
+\[
+ \zeta_{\epsilon,*}(V_*)=
+ -\epsilon r_\epsilon r_*|\omega_{\epsilon,*}-\omega_\kappa|^2/2 .
+\]
+The symbol of $\mathcal D_*$ sends $b'\zeta_{\epsilon,*}$ to
+$\mathrm i b'\zeta_{\epsilon,*}^{\otimes2}$ by the null equation,
+including the $00$ entry. Thus the contracted kernels gain
+$\alpha^2$ and $\alpha^4$ respectively relative to $w_l$.
+Indeed rescale the frequency along the central spatial direction
+by $\mu_l$ and both transverse coordinates by $\mu_l\alpha$.
+The supports lie in fixed boxes away from zero. The direction
+map and its inverse are uniformly smooth by lowering the frame
+null vector and normalizing the signed spatial part. Hence
+$(\omega_{\epsilon,*}-\omega_\kappa)/\alpha$ has bounded
+derivatives on these boxes by homogeneity. The rescaled cutoffs
+and $\mu_l b'$ as a row functional also have bounded derivatives.
+Four integrations by parts suffice for the $L^1$ kernel estimates,
+including the uncontracted cap estimate above, since linear
+rescaling preserves the kernel norm. The near terms cost
+$O(\alpha^2\sqrt M B)$ in total. This proves \eqref{op:frozen}
+using $\|\Lambda\|_{L^2_I}\lesssim\sqrt{MX_0}$.
+
+\subsection{The wave error as an operator}\label{op:error}
+
+Write $p_{\bg}=H_q(d\widetilde u,d\widetilde u)$ and
+$w=\wave\widetilde u$. The identities of \cite[\S7.4, (7.24)]{I}
+are
+\begin{equation}\label{op:defects}
+ \begin{aligned}
+ p_{\bg}&=-a_q^2(Vh')^2+2h'a_v^2\partial^2A(V,V)\\
+     &\quad-2h'(Vh')dc(U_q)+(h')^2 H_q(dc,dc),\\
+ w&=H_q^{\beta\delta}\big(S_{v,\beta\delta}
+           +2\partial_\beta h'\partial_\delta c
+           +h'\partial_{\beta\delta}c\big).
+ \end{aligned}
+\end{equation}
+Indeed the coarse ambient null tangent over $V$ pairs with
+the exact normal to give $-a_q Vh'$. Its tangential projection
+has covector $du+c\,dh'$ and coordinates $V-(Vh')U_q$.
+Adding $h'dc$ gives the identity for $p_{\bg}$ since
+$dc=S_v(\cdot,U_v)+a_v^2\partial^2 A(\cdot,V)$ and $S_v(V,\cdot)=0$.
+In the second identity use $\partial^2u=S_v+c\partial^2A$
+and the vanishing $H_q$ trace of $c\partial^2F$. The smoothed
+graph need not be minimal. With the same exponential the amplitude
+of $\wave\psi_f$ is
+\[
+ \vartheta(\xi/\lambda)
+    \big(-\rho^2 p_{\bg}/\lambda+\mathrm i\epsilon\rho w/\lambda\big).
+\]
+
+We use the full spatial output estimate \cite[\S8, (8.6)]{I}.
+For smooth amplitudes $\sigma_1$ on the fixed annulus it gives
+\begin{equation}\label{op:fixed}
+ \left\|(2\pi)^{-3/2}\int e^{\mathrm i\Phi_\epsilon}
+              \sigma_1(x,\xi) f(\xi)\,d\xi\right\|_2
+       \lesssim [\sigma_1]_9\|f\|_2 .
+\end{equation}
+Its conditions are small $E,D$ and $M\mathcal P_M\lesssim\lambda$,
+all verified in \eqref{op:budget}. Indeed the Fourier tail in
+\cite[(8.3)]{I} satisfies
+$\int(M+|\xi|)|\widehat{h'}(\xi)|\,d\xi\lesssim G$
+by spatial differentiation and Cauchy--Schwarz above $M$.
+Thus the local absorption in \cite[(8.16)]{I} uses $O(D+G)$.
+The separated cube estimate there uses four frequency derivatives
+and five derivatives in the spatial and independent height variables.
+The amplitude norm is taken before inserting the actual height
+tail. In particular \eqref{op:fixed} and
+$d\widetilde u=du+c\,dh'+h'dc$ give
+\[
+ \sup_I\|d\psi_f\|_2\lesssim\|f\|_2
+\]
+by \eqref{op:coarse}--\eqref{op:jets}, as in
+\cite[\S9.1, (9.2)]{I}. Compact frequency support gives local
+smoothness through the faces.
+
+In \eqref{op:defects} take $H_q,a_q,U_q,h',dh'$ outside the
+integral as output multipliers. For a retained cap expand
+$V=V_*+(V-V_*)$ in the first two terms. The frozen contractions
+are also output multipliers. By \eqref{op:direction} and
+\eqref{op:coarse}, each $Vh'$ now costs $O(Z/M)$ and
+$\partial^2 A(V,V)$ costs $O(Z)$. For a full sign the same
+bounds follow by taking out all local components of $dh'$
+and $\partial^2 A$. Apply \eqref{op:fixed} to the product of
+the smooth factors in each integral, using Leibniz through order
+nine. The four principal terms together cost at most
+\[
+ C\frac{\lambda}{M^2}
+  \left(Z^2+\Lambda Z+\Lambda^2 R_1/M+\Lambda^2 R_1^2/M^2\right)
+\]
+in operator norm from $L^2_\xi$ to $L^2(B_{20})$. By
+\eqref{op:frozen} the integral is
+$O((\lambda/M)X_0(m^{-40}+G))=O(m^{-26})$.
+
+For the remaining row \cite[(7.23), (9.6)]{I} give
+\[
+ [S_v]_9\lesssim K_0,\quad [dc]_9\lesssim R_1,\quad
+ [\partial_{\beta\delta}c-
+     \delta_{\beta0}\delta_{\delta0}a_v^2 V^0\partial_t^3 A]_9
+         \lesssim M R_1 .
+\]
+Here $\partial_t S_v$ costs $O(MK_0+R_1^2)$ by the Hessian
+transport equation. In differentiating $dc$, every third
+derivative of $A$ with a spatial index costs $O(M\Lambda)$.
+Take the exceptional $\partial_t^3 A$ outside and apply
+\eqref{op:coarse}, retaining the $E^6$ term. The global
+operator norm for this row is therefore
+$O(K_0+\Lambda R_1/M+E^6\Lambda/M)$, with integral
+$O(D+\mathcal J+E^6D/M)$. We have proved
+\begin{equation}\label{op:forcing}
+ \|\wave\psi_f\|_{L^1_I L^2(B_{20})}
+       \lesssim m^{-5/2}\|f\|_2 .
+\end{equation}
+All spatial outputs enter this estimate.
+
+\subsection{Reproduction of the signed trace}\label{op:trace}
+
+\begin{proof}
+To finish the proof of Proposition~\ref{op:comparison}, use
+the common time \eqref{op:anchor}. Bounded overlap of the
+$B_{16}$ and bounded multiplicity of the retained labels at each
+cube give $\sum_{C,\kappa}\|g_C\|_2^2\lesssim A_0^2$ with no
+power of $m$. Moreover
+\begin{equation}\label{op:freeze}
+ \begin{aligned}
+ &\sum_{C,\kappa}
+ \|\mathbf1_{B_{12}}(V_\kappa(s)-p_\kappa^*(D_x)g_C)\|_2^2\\
+ &\qquad\lesssim
+ m^C\big((\lambda R)^{-1}+R^{1/3}+(\lambda R)^{-20}\big) A_0^2 .
+ \end{aligned}
+\end{equation}
+Indeed for each label sum the first replacement in
+\eqref{op:anchor} by overlap. On $B_{12}$ the change of the
+output parameters to their starred values costs $O(ER^{1/6})$
+by \eqref{eq:modulus}. The symbol difference through any
+fixed number of derivatives in $\xi/\lambda$ costs at most
+$m^C$ times this quantity. Replacing $W(s)$ by $g_C$ after
+freezing requires kernel displacements of at least $2R$, gaining
+$(\lambda R)^{-10}$. For both errors the remaining bound is
+$m^C$ times the convolution of $|W(s)|$ with the same positive
+kernel $C\lambda^3(1+\lambda|x|)^{-6}$. Thus the estimates
+sum in square over all cubes.
+
+By \eqref{pr:roots} and the mixed curl equations the range of
+the frozen symbol on arbitrary inputs lies in the line of
+$\zeta_{\epsilon,*}(\xi)$. On its supporting annulus factor
+\[
+ p_\kappa^*(\xi)=\frac{\mathrm i\zeta_{\epsilon,*}(\xi)}{\lambda}
+                    \beta_\kappa(\xi/\lambda)
+\]
+using the Euclidean left inverse of the column. The row
+$\beta_\kappa$ has uniformly bounded values, smooth
+seminorms at most $m^C$ at each fixed order, and the same
+support restriction. Set
+\begin{equation}\label{op:data}
+ f_{C,\kappa}(\xi)=
+ \frac{\beta_\kappa(\xi/\lambda)}{(2\pi)^{3/2}}
+       \int e^{-\mathrm i\Phi_\epsilon(s,y,\xi)}g_C(y)\,dy .
+\end{equation}
+Apply the adjoint of \eqref{op:fixed} with a fixed plateau
+equal to one on the row support, then the bounded multiplier.
+This gives $\|f_{C,\kappa}\|_2\lesssim\|g_C\|_2$. Its support
+satisfies the hypothesis of \eqref{op:forcing} for the retained
+cap or full sign. Taking $\psi_{C,\kappa}=\psi_{f_{C,\kappa}}$,
+the first three bounds in \eqref{op:square} now follow from
+the energy bound, \eqref{op:observe} and \eqref{op:forcing}.
+
+For the last bound put $\eta=\xi/\lambda$ and
+$r_s(x,\eta)=\lambda^{-1}\Phi_\epsilon(s,x,\lambda\eta)-x\cdot\eta$.
+On the fixed annulus,
+\begin{equation}\label{op:launch}
+ \begin{aligned}
+ \sup_x\|\partial_x r_s\|_{C^{10}_\eta}&\lesssim G,\\
+ \sup_{B_{12}}\|\lambda^{-1}
+    (d\Phi_\epsilon(s,x,\lambda\eta)-\zeta_{\epsilon,*}(\lambda\eta))
+                                      \|_{C^{10}_\eta}
+    &\lesssim\delta_0 .
+ \end{aligned}
+\end{equation}
+These are unscaled derivatives in $\eta$ at launch.
+The coarse spatial phase is exact there. Its time row is the
+signed root for $v(s,x)$, including the shift, and hence differs
+from the frozen one after division by $\lambda$ by $O(\delta_0)$
+with these derivatives. At $s$ the formula for $V$ is algebraic.
+The entries $S_{v,ij}=-c\partial_{ij}A$ and $S_v(V,\cdot)=0$
+with $V^0\simeq1$ give all Hessian entries with the same label
+derivatives at cost $O(\Lambda(s))$. Thus $dc$, including its
+time row, has that bound as well. The correction follows from
+\eqref{op:coarse}.
+
+The kernel taking $g_C$ to $d\psi_{C,\kappa}(s)$ has phase
+\[
+ \lambda\big((x-y)\cdot\eta+r_s(x,\eta)-r_s(y,\eta)\big)
+\]
+and amplitude $\mathrm i(d\Phi_\epsilon/\lambda)\beta_\kappa$
+with measure $(\lambda/(2\pi))^3\,d\eta$. The radial profile
+equals one on the support. Replace the amplitude by
+$p_\kappa^*(\lambda\eta)$ at cost $m^C\delta_0$ through ten
+derivatives on $B_{12}$. Interpolate the phase by multiplying
+the difference of the two $r_s$ by a parameter from zero to one.
+Differentiation in this parameter costs $CG\lambda|x-y|$
+through ten derivatives by \eqref{op:launch}. When
+$\lambda|x-y|\ge1$, the phase derivative along
+$(x-y)/|x-y|$ in $\eta$, divided by $\lambda|x-y|$, is
+$1+O(G)$ throughout the interpolation, with bounded derivatives
+through order nine. Seven integrations by parts in this
+direction for both errors, and the volume bound at shorter
+distances, give the difference kernel estimate
+\[
+ C m^C\delta_0\lambda^3(1+\lambda|x-y|)^{-6}
+       \qquad(x\in B_{12}).
+\]
+In particular the two occurrences of the correction in the
+trace and adjoint must be kept together. This argument needs
+no smallness of $\lambda\|h'\|_\infty$.
+
+By Schur's inequality the squared errors sum to at most
+$m^C\delta_0^2 A_0^2$. Combining with \eqref{op:freeze} gives
+the last bound in \eqref{op:square}, since $R=m/\nu$ and
+$\delta_0^2\lesssim R^{1/3}+M^{-1/3}$. This matches the time
+and spatial rows of one signed line simultaneously. The same
+waves and launch time are kept on every restriction of $I$.
+\end{proof}

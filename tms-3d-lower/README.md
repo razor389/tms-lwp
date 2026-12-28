@@ -1,5 +1,16 @@
 # Timelike minimal graphs below $11/4$ in three space dimensions
 
+The active paper concerns **unweighted $s=8/3$**. See the
+[endpoint article](endpoint/README.md), [offline text](review/2026-12-28-endpoint-03.html),
+[guide](review/2026-12-28-endpoint-specialist-guide.md), [paired draft](review/2026-12-28-endpoint-specialist.zip),
+[proof and version map](notes/endpoint.md) and [review record](work/L62-12-result.md).
+It cites technical results in the unchanged strict paper. The two
+articles are included together for private mathematical review. Run
+`python -B tools/check.py` and `python -B tools/endpoint.py`.
+Native PDF layout and independent human review remain outstanding.
+
+## Strict theorem and earlier modules
+
 We study the scalar height of a timelike minimal graph on
 $\mathbb R^{1+3}$ in harmonic graph coordinates. The
 [physical Cauchy theorem](work/L11-04-result.md) gives a direct
@@ -42,8 +53,8 @@ on [one plane](work/L38-04-result.md) and on
 [L40](work/L40-04-result.md) gives the higher comparison at
 $s-2$ for $s>11/4$ on the lower interval, with a sharp
 $B^{1/2}_{2,1}$ input multiplying the higher data size.
-[L41](work/L41.md) is deferred. The priority is the unified
-[strict paper](publication/README.md). Read the [current offline text](review/2026-12-27-publication-18.html),
+[L41](work/L41.md) is deferred. For the frozen
+[strict paper](publication/README.md) read the [current offline text](review/2026-12-27-publication-18.html),
 [section register](notes/publication.md), [provenance](notes/publication-provenance.md)
 and reviews for [§§1–3](work/L42-04-result.md), [§4](work/L43-04-result.md),
 [§5](work/L44-03-result.md), [§6](work/L45-04-result.md), [§7](work/L46-04-result.md),
@@ -55,8 +66,8 @@ The [skeptical reading and editorial review](work/L60-10-result.md)
 cover the revised paper. See the [specialist guide](review/2026-12-27-specialist-guide.md),
 [local package](review/2026-12-27-specialist-final.zip) and
 [L61](work/L61.md) for verification and outstanding native layout checks.
-At equality a weighted result holds and the unrestricted
-problem remains open.
+The weighted statement at equality and the unweighted proof in
+the new paper have separate hypotheses and review records.
 
 [Current state](STATE.md) · [Original L0 card](work/L0.md) ·
 [L0 result](work/L0-04-result.md) · [L0 audit](work/L0-03-audit.md) ·

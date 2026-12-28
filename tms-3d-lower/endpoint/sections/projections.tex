@@ -1,0 +1,553 @@
+\section{Directional projections on a half interval}\label{sec:projections}
+
+We decompose a one-form into directions while controlling its
+divergence and curl on the whole half interval. The decomposition
+uses a spacetime convolution on projected chords. A frozen
+evolution compares each piece in $L^2_{t,x}$ with a spatial
+projection onto one null line. We then recover the slope through
+the same directional decomposition.
+
+\subsection{The two signs}\label{pr:signs}
+
+Assume \eqref{eq:bootstrap} and take either original half $S$ of $K$.
+Write $y=(t,x)$, $a=2^l$ with $l\ge1$, and use $r=1/a$ for
+a length in this section. The applications are
+$(a,U,A_U)=(\lambda,W,A_0)$ and
+$(\mu_l,G_l,D_l)$ for $l\in\mathcal B$. The estimates for moving
+projections apply to any smooth one-form or fixed finite array on
+$S$ with $\mathcal E_S(U)\lesssim A_U$. Use positive component
+norms in $dt\,dx$. The frame $e$ has future time column and
+$\det e=\varrho^{-1}$, with $dV_{\bg}=\varrho\,dt\,dx$.
+
+For $\xi\ne0$ set
+\begin{equation}\label{pr:roots}
+ \begin{aligned}
+ \zeta_\epsilon&=(\beta_{\rm sh}\cdot\xi-\epsilon n|\xi|_{g^{-1}},\xi),
+      &\epsilon&=\pm1,\\
+ \omega_\epsilon&=-\zeta_\epsilon(e_{\rm sp})/\zeta_\epsilon(e_0),
+      &\epsilon H\zeta_\epsilon&=|\zeta_\epsilon(e_0)|e(1,\omega_\epsilon).
+ \end{aligned}
+\end{equation}
+Both frame directions are future labels. Indeed
+$\epsilon H\zeta_\epsilon=|\xi|_{g^{-1}}T+\epsilon g^{-1}\xi$.
+For $q=0$ the labels are $\epsilon\widehat\xi$, in agreement
+with $u=x\cdot\omega-t$ and $L'=L=\partial_t+\omega\cdot\partial_x$.
+For the coordinate divergence and mixed curls take
+\[
+ D^0 U=(-\varrho H^{0\beta}U_\beta,U_i),\qquad
+ D^k U=(-\varrho H^{k\beta}U_\beta,-\delta_i^k U_0).
+\]
+Write $\Pi_\epsilon$ for the spectral projection of
+$(D^0)^{-1}D^k\xi_k$ onto the line $\mathbb C\zeta_\epsilon$.
+Its eigenvalue is $-\zeta_{\epsilon,0}$ by the null equation.
+The double zero eigenspace is $U_0=0$, $H^{ki}\xi_k U_i=0$.
+These spaces are uniformly complementary by smallness of $E$
+and the flat decomposition on $|\xi|=1$. On spatially closed
+rows one has
+\begin{equation}\label{pr:closed}
+ \Pi_\epsilon(h_0,\xi v)=
+ \zeta_\epsilon\frac{h_0-v\zeta_{-\epsilon,0}}
+                        {\zeta_{\epsilon,0}-\zeta_{-\epsilon,0}} .
+\end{equation}
+
+Partition the frame sphere smoothly into nonnegative bumps of
+radius $\delta_{\rm cap}\alpha$, with centers separated by $c \delta_{\rm cap}\alpha$
+and bounded overlap after fixed enlargement. Here $\delta_{\rm cap}$ denotes
+a small fixed angular constant. Take a separated net at a sufficiently
+small fixed fraction of the radius, rescale a fixed bump positive
+on the inner half of each cap and divide by the sum of the bumps.
+The resulting partition of unity satisfies
+$\|\partial_\omega^k\chi_\gamma\|_\infty\le C_k(\delta_{\rm cap}\alpha)^{-k}$.
+A label $\gamma$ specifies a sign $\epsilon$ and a
+bump $\chi_\gamma$ centered at $\omega_\gamma$. Use a common
+smooth radial profile $\rho$ supported in a compact subinterval
+of $(0,\infty)$, equal to one on $[1/4,3]$. Define
+\[
+ \begin{aligned}
+ \widehat k_{\gamma,+}(\eta)
+ &=\int e^{\mathrm i\eta\cdot z} k_\gamma(z)\,dz
+   =\rho(-\epsilon\eta_0)\rho(|\eta_{\rm sp}|)
+           \chi_\gamma(\epsilon\widehat\eta_{\rm sp}),\\
+ p_\gamma(y,\xi)&=\widehat k_{\gamma,+}(e(y)^T\zeta_\epsilon/a)
+                     \Pi_\epsilon(y,\xi).
+ \end{aligned}
+\]
+Extend the symbols by zero near the excluded axes. The two
+radial factors are one on a fixed enlargement of
+$a/2\le|\xi|\le2a$ for small $E$. The cutoff in $\eta_0$
+excludes the other sign and both stationary modes. Indeed for
+$(0,\xi)$ the spatial cutoff forces $|\xi|\simeq a$, and
+$|(0,\xi)(e_0)|\lesssim E|\xi|$. This choice of $E$ is independent
+of $\alpha$. Each fixed Schwartz seminorm of $k_\gamma$ costs
+$m^C$, by rescaled bumps and integration by parts. We include
+also the sum over bumps for each sign separately, with
+$\chi_\gamma=1$. Its symbol and each individual symbol are
+bounded independently of $m$.
+
+For $y'=y+z$, $v=s_l(y)$ use the chord $\vartheta=\theta_l(y,y')$
+of \eqref{eq:chord} and set
+\begin{equation}\label{pr:chord}
+ V_\gamma(y)=e(y)^{-T}\int_{S\times\mathbb R^3}
+        r^{-4}k_\gamma(\vartheta)e(y')^T U(y')\,dV_{\bg}(y').
+\end{equation}
+We use spatial left quantization, with parameters at the output,
+\[
+ \operatorname{Op}(p)U(t,x)=(2\pi)^{-3/2}
+   \int e^{\mathrm i x\cdot\xi}p(t,x,\xi)\widehat U(t,\xi)\,d\xi .
+\]
+The moving fields always use $S$, even
+when subsequently restricted to a grid interval.
+
+\begin{lemma}\label{pr:moving}
+For individual labels and the two sums by sign,
+\begin{equation}\label{pr:bounds}
+ \mathcal E_S(V_\gamma)\lesssim m^C A_U,\qquad
+ \int_S\|V_\gamma-\operatorname{Op}(p_\gamma)U\|_2^2\,dt
+      \lesssim m^C r A_U^2 .
+\end{equation}
+Summing the individual labels over both signs gives
+\begin{equation}\label{pr:return}
+ \int_S\Big\|P_l\Big(U-\sum_\gamma V_\gamma\Big)\Big\|_2^2\,dt
+     \lesssim m^C r A_U^2 .
+\end{equation}
+With spatial supremum in place of $L^2_x$ the last right hand
+side becomes $m^C a^2 A_U^2$.
+\end{lemma}
+
+\begin{proof}
+\textbf{Chord variation.}
+Put $z=(t'-t,x'-x)$, $D=1+|z|/r$ and
+\[
+ b_r(t,t')=\sqrt r\,(B(t)+B(t'))+\sqrt{x_{[t,t']_*}},
+\]
+where the interval is unoriented. We give the dependence on
+$D$ in the projected variation of \cite[\S6.1, (6.6)--(6.9)]{I},
+since the new profiles have unbounded support. On the path first spatial
+at $t$ and then vertical in time at $x'$ we have
+\[
+ \int|\partial s_l|\,ds\lesssim D b_r,\qquad
+ \int B^2\,ds\lesssim D b_r^2,\qquad
+ |F(y')-F(y)-v(z)|\lesssim rD^2 b_r .
+\]
+Here $ds$ denotes coordinate length. Use
+$|\partial s_l|\lesssim r^{-1/2}B$, $|q-s_l|\lesssim\sqrt r B$
+and Cauchy--Schwarz in time, integrating $q-v$ for the last bound.
+The same first derivative and tail bounds hold for $e^{(l)}$
+and $e-e^{(l)}$ by the frame product in \cite[\S2.3, (2.12)--(2.16)]{I}.
+In fact the ordinary derivative is bounded by
+$C(\Lambda_l+\sum_{i\le l}d_i\Lambda_i)\lesssim\Lambda_l$.
+In particular the variation of $(q,e)$ between the two points
+is $O(D b_r)$.
+
+For the immersion $\mathcal X$ write
+$J_v z=(C_p^{-1}z,(\ell+v)(z))$ for the tangent map and $\nu_v$
+for the upward normal. In the chord calculation only, use the
+lifted frames $M_i=J_{s_i}e^{(i)}$, $M=J_q e$ and
+$\mathcal P_y=m^{-1}M_l(y)^T\bar m$ with $\bar m=m+dw^2$ the
+ambient Minkowski metric. Since $J_v^T\bar m (0,1)=\ell+v$,
+$r\vartheta=\mathcal P_y(\mathcal X(y')-\mathcal X(y))$. Thus
+\[
+ r(e_c^y+e_c^{y'})\vartheta
+ =(e_c\mathcal P_y)(\mathcal X(y')-\mathcal X(y))
+     +\mathcal P_y(M(y')-M(y))_c .
+\]
+The tangential part of $\partial M_l$ costs $CB^2$ and
+the normal part is $\nu_{s_l} a_{s_l}
+(\partial s_l)^T e^{(l)}$ by the immersion formula.
+In the first term the normal pairs only with the height
+remainder. In the second, along the path
+$|\mathcal P_y\nu_{s_l}|\lesssim D b_r$ since
+$\mathcal P_y\nu_v=0$. Thus the contribution through level $l$
+is $O(D^2 b_r^2)$. At either endpoint the increment of $M_i$
+above $l$ is normal to the new tangent plane up to $O(d_i^2)$,
+since dropping the spacelike normal changes the Gram matrix
+quadratically. There $|\mathcal P_y\nu_{s_i}|\lesssim D b_r$.
+Summing $D b_r d_i+d_i^2$ gives the same bound. This cancellation
+uses the height term in \eqref{eq:chord} also on tilted planes.
+Since $|r\vartheta-z|\lesssim E|z|$, the kernel
+$A=r^{-4}k_\gamma(\vartheta)$ satisfies, for every fixed $N$,
+\begin{equation}\label{pr:variation}
+ |A|\lesssim_N m^C r^{-4}D^{-N},\qquad
+ |(e_c^y+e_c^{y'})A|\lesssim_N m^C r^{-5}D^{-N} b_r^2 .
+\end{equation}
+
+\textbf{The source and the time faces.}
+For $h_b=U(e_b)$, take primed integrals in graph volume.
+In the next identity use spatial exhaustion, taking limits of
+the differentiated input only in the combinations below.
+\[
+ \begin{aligned}
+ e_c^y\int A h_b
+ &=\int A e_c^{y'}h_b+
+   \int\big((e_c^y+e_c^{y'})A+A\operatorname{div}_{\bg} e_c(y')\big)h_b\\
+ &\quad-\left[\int A h_b\varrho e_c^0\,dx'\right]_{\inf S}^{\sup S}.
+ \end{aligned}
+\]
+Take the trace and antisymmetrize using
+\[
+ m^{cb}e_c h_b=\bD^\beta U_\beta+m^{cb}U(\bD_{e_c}e_b),\qquad
+ e_c h_b-e_b h_c=dU(e_c,e_b)+U([e_c,e_b]).
+\]
+On the output subtract the corresponding connection terms.
+The calculation can first be made with spatial cutoffs and
+then passed to the limit in these combinations by rapid decay
+and finite energy. Thus besides
+$\mathcal L U$ we pay $CB^2$ times the corresponding field at
+each end. This uses the full connection. At a face $t_f$
+the spatial kernel mass is at most
+$C_Nm^C r^{-1}(1+|t-t_f|/r)^{-N}$. For fixed time displacement
+$\tau$, integrating over $t,t+\tau\in S$ gives
+\begin{equation}\label{pr:mass}
+ \int b_r(t,t+\tau)^2\,dt\lesssim(r+|\tau|)x_S ,
+\end{equation}
+by Fubini on the intervening intervals. Spatial Young's inequality
+at fixed displacement and \eqref{pr:variation} now give the
+$L^1_S L^2_x$ source bound, since $x_S\le1$. The first kernel
+bound alone gives the energy supremum.
+
+\textbf{Freezing the evolution.}
+In coordinate volume replace the matrix kernel in
+\eqref{pr:chord} by
+\[
+        r^{-4}\varrho(y) k_\gamma(e(y)^{-1}z/r) I_4 .
+\]
+The error is bounded by $C_N m^C r^{-4}D^{-N} b_r$ by the
+path estimates, the cutoff tails at $y$ and the mean value
+theorem. Both arguments differ from $z/r$ by $O(E|z|/r)$.
+By \eqref{pr:mass} and Minkowski this costs
+$O(m^C\sqrt r A_U)$ in $L^2_{t,x}$.
+
+We record the time identity also for later use. If
+$\partial_\delta(\mathcal M^\delta Z)=\mathcal H$, freeze
+$M^\delta=\mathcal M^\delta(y)$ and put
+$R^\delta=(\mathcal M^\delta-M^\delta)Z$. With $y$ held fixed
+the equation at the variable input is
+\begin{equation}\label{pr:time}
+ M^\delta\partial_\delta Z'=\mathcal H+
+ \partial_k\big(M^k(Z'-Z)-R^k\big),\qquad
+ Z'=Z+(M^0)^{-1}R^0 .
+\end{equation}
+Here take $\mathcal M^\delta=D^\delta$, $Z=U$ and
+$\mathcal H=(-\varrho\bD^\beta U_\beta,(dU)_{0i})$.
+We have $U\in C(S,L^2)$ by \cite[\S3.1, (3.2) and its proof]{I}.
+Evolve from $t$ to $t+\tau$ in either order, adding
+$(M^0)^{-1}R^0(t)$ to the initial value and subtracting
+$(M^0)^{-1}R^0(t+\tau)$ at the end. The frozen group has symbol
+$\exp(-\mathrm i\sigma (M^0)^{-1}M^k\xi_k)$. For $|\sigma|\le|\tau|$,
+after spatial convolution with the frozen kernel at time shift
+$\tau$, the resulting kernel is bounded by
+\[
+ C_N m^C r^{-4}(1+|\tau|/r)^{-N}(1+|x-x'|/r)^{-N},
+\]
+also after $r\partial_{x'}$. Indeed the group is uniformly
+bounded by the spectral decomposition. Differentiating the
+exponential by its integral formula costs a polynomial in
+$|\tau|/r$ per derivative in $r\xi$, including at zero.
+The spatial transform of the frozen kernel is Schwartz jointly
+in $\tau/r,r\xi$ after removal of $r^{-1}$. These estimates also
+justify the evolution against spatial Schwartz tests by exhaustion.
+
+At each intermediate time $s$ the coefficient difference in
+$R^\delta$ is bounded by
+$C(1+|\tau|/r+|x-x'|/r)b_r(t,s)$. By \eqref{pr:mass} the two
+endpoint terms and the divergence term cost $O(m^C\sqrt r A_U)$
+in $L^2_{t,x}$ after integration in $\tau$. The latter has
+the extra integrable factor $|\tau|/r$ from the derivative and
+time integral. For the source use
+\[
+ \left\|\int_{[t,t+\tau]_*}\|\mathcal H(s)\|_2\,ds\right\|_{L^2_t}
+ \le\sqrt{|\tau|}\|\mathcal H\|_{L^1_S L^2_x}
+\]
+on the allowed times. Extend only the homogeneous evolution
+of $U(t)$ to all $\tau$. The omitted tails cost at most
+$C_Nm^C A_U(1+\operatorname{dist}(t,\partial S)/r)^{-N}$ in
+$L^2_x$ by the kernel estimate. The full integral on a wave
+line has exponential $e^{\mathrm i z\cdot\zeta_\epsilon}$.
+Changing variables $z=r e(y)\eta$ cancels $\varrho(y)\det e(y)$
+to one. Thus it gives precisely $p_\gamma$ with the indicated
+positive transform, proving \eqref{pr:bounds}.
+
+\textbf{Composition and transverse rows.}
+For annular symbols used here the kernels and their first
+parameter derivatives are bounded by
+$C_Nm^C r^{-3}(1+|x-x'|/r)^{-N}$. For two such symbols $f,g$,
+\begin{equation}\label{pr:compose}
+ \|\operatorname{Op}(f)\operatorname{Op}(g)
+    -\operatorname{Op}(fg)\|_{2\to2}
+       \lesssim m^C\sqrt r B(t).
+\end{equation}
+Indeed moving the inner parameters to the output costs
+$CB(t)|x-x'|^{1/2}$ across the first kernel by \eqref{eq:modulus}.
+For a smooth annular enlargement let $Q^\perp$ be its multiplier
+times orthogonal projection of the spatial row onto $\xi^\perp$,
+with zero time row. Plancherel gives
+\begin{equation}\label{pr:curl}
+ \|Q^\perp U\|_2^2\lesssim
+     A_U r\|(dU)_{\rm sp,sp}\|_2
+\end{equation}
+by multiplying the energy and curl bounds. Compose with the
+outer $P_l$ using \eqref{pr:compose}. On its support the signed
+sum is the identity on closed rows by \eqref{pr:closed}.
+Any discrepancy acts only on $Q^\perp U$ with the enlargement
+equal to one there. Integrate \eqref{pr:curl}, use
+\eqref{pr:bounds} and sum the $O_{\delta_{\rm cap}}(\alpha^{-2})$ labels.
+This proves \eqref{pr:return}. The outer annulus permits Bernstein
+on the entire difference.
+\end{proof}
+
+\subsection{Recovery through the signed lines}\label{pr:recovery}
+
+For a grid interval $I$ and a cube $C$ put
+$\Pi_\gamma^*=p_\gamma^*(D_x)$, freezing at $(\inf I,x_C)$. Thus
+$\sum_\gamma\Pi_\gamma^*q_l=q_l$ exactly for each cube and time,
+by spatial closedness.
+
+\begin{lemma}\label{pr:lower}
+For every $l\ge1$, $a=2^l$ and every $K$ with $ah\ge1$, without
+the grid restrictions, we have on either original half
+\begin{equation}\label{pr:unsigned}
+ a\|q_l\|_{L^2_S L^\infty_x}^2
+ \lesssim a^{-1}\|P_lG_l\|_{L^2_S L^\infty_x}^2+a D_l^2 x_K .
+\end{equation}
+For $l\in\mathcal B$, each individual label, each nonheavy $I$
+and every cube, the moving field of $G_l$ satisfies on $I$
+\begin{equation}\label{pr:signed}
+ \sqrt a\|\Pi_\gamma^*q_l(t)\|_{L^\infty(B_{50})}
+ \lesssim m^C a^{-1/2}\|P_l V_\gamma(t)\|_{L^\infty(B_{51})}
+          + z_{I,C}(t)+z^*_{I,C}(t).
+\end{equation}
+The nonnegative errors may be taken to satisfy
+\begin{equation}\label{pr:errors}
+ \sum_{I\ {\rm nonheavy}}\int_I\sup_C z_{I,C}^2\,dt
+       \lesssim m^C a D_l^2,\qquad
+ \int_I\sup_C(z^*_{I,C})^2\,dt\lesssim m^C R^{1/3}x_I .
+\end{equation}
+The second error is due solely to the change of freezing point.
+\end{lemma}
+
+\begin{proof}
+\textbf{A comparison in spatial energy.}
+Write $w=(\Theta(e_c,e_b))_{cb}$, so that
+$G_l=e^{-T}\mathcal T_l^\iota w$. We refine the recovery in
+\cite[(11.7)--(11.11), (11.19)--(11.22)]{I} by retaining a matrix symbol on
+the first slot. No optical hypothesis will be needed. At each
+$t\in S$ freeze at $y=(t,x)$ itself. Put
+\[
+ W_t=[t-r,t+r]\cap K,\qquad
+ \delta_r(t)=\sqrt r B(t)+\sqrt{x_{W_t}},\qquad
+ \int_S\delta_r^2\,dt\lesssim r x_K .
+\]
+The last assertion is Fubini. In particular
+$r^{-1}\int_{W_t} b_r(t,s)\,ds\lesssim\delta_r(t)$.
+
+For this fixed observation time subtract $w^0=\mathsf S_{l-4}w(t)$
+if $l\ge4$, zero otherwise, and keep it constant in time. Write
+$Z(s)=w(s)-w^0$. Let $\mathcal S'$ denote the negative frame trace
+and the $0i$ frame curls of the scalar columns of $w$. Explicitly
+the two entries per column are $-m^{cd}M_{cd,b}$ and
+$M_{0i,b}-M_{i0,b}$, with
+\[
+ M_{cd,b}=\Theta(\bD_{e_c}e_d,e_b)+\Theta(e_d,\bD_{e_c}e_b).
+\]
+For $s\in W_t$,
+\begin{equation}\label{pr:subtract}
+ \|Z(s)\|_2+r\|\partial_xw^0\|_2\lesssim D_l,\qquad
+ \|P_l(\varrho\mathcal S')(s)\|_2\lesssim B(s)^2 D_l .
+\end{equation}
+Indeed the increments of $w$ and $\varrho\mathcal S'$ in
+\cite[\S4.2, (4.4)--(4.7)]{I} are bounded in $L^2$
+by $C b_i$ and $C B^2 b_i$ at step $i$, also after one
+$\mu_i^{-1}\partial$. Thus time differences of $w$, the high
+pass and the scaled derivative of its low pass cost
+$C\min(1,r\mu_i)b_i$ each. For the source use one spatial
+derivative for $i\le l$ and no derivative above $l$, allowing
+all returns. For $l<4$ the minimum is at least $1/8$.
+
+For the inward profile $K^\iota(\theta)=
+\zeta(\iota\theta^0)g_1(\theta_{\rm sp})$ of $\mathcal T_l^\iota$
+in Section~\ref{sec:inputs}, freeze the kernel in coordinate volume to
+\[
+ L_y(z)=r^{-4}\varrho(y) K^\iota(e(y)^{-1}z/r).
+\]
+Both kernels have integral zero, with $|z|\le r/3$ and
+$r/64\le\iota z^0\le r/8$ by \cite[(6.10)--(6.13)]{I}
+and $e=I_4+O(E)$. At an intermediate spatial output
+$x'$ of the averaging operator, the actual kernel in coordinate
+volume differs from $L_y(z)$ by at most
+\begin{equation}\label{pr:local-kernel}
+ C r^{-4}(1+|x-x'|/r)
+       \big(b_r(t,t+z^0)+\delta_r(t)\big)
+\end{equation}
+on this region. In fact the path estimate at $(t,x')$ bounds
+the change in the chord and the density by $C b_r(t,t+z^0)$
+in scaled variables. Moving the frozen parameters from $x'$ to
+$x$ costs $CB(t)|x-x'|^{1/2}$. For the quotient correction,
+integrate the uncorrected difference with $x=x'$ and use
+$r^{-1}\int_{W_t} b_r(t,s)\,ds\lesssim\delta_r(t)$ and the
+lower bound $1/2$ on the normalizing mass.
+
+Apply $P_l$ outside the average. Its spatial kernel absorbs
+the factor $1+|x-x'|/r$. In the difference of kernels acting
+on $w^0$ subtract $w^0(x')$ by the two zero means. The resulting
+spatial difference has norm at most $Cr\|\partial_x w^0\|_2$.
+The frozen convolution on $w^0$ vanishes after $P_l$.
+Thus by \eqref{pr:subtract}, spatial Young and integration in $z$,
+\begin{equation}\label{pr:reduce}
+ P_l\mathcal T_l^\iota w(t,x)=
+ \int L_y(\tau,z')\, (P_l Z)(t+\tau,x+z')\,d\tau\,dz'
+       +O_{L^2_x}(D_l\delta_r(t)).
+\end{equation}
+
+\textbf{The matrix to invert.}
+For a column $Z$ define
+\[
+ C^\delta Z=\varrho(-m^{cb}e_c^\delta Z_b,\
+                     e_0^\delta Z_i-e_i^\delta Z_0).
+\]
+Columnwise we have exactly
+\[
+ \partial_\delta(C^\delta Z)=
+ \varrho\mathcal S'+(\partial_\delta C^\delta)Z-C^k\partial_k w^0 .
+\]
+The divergence of the coefficient costs $CB^2$ since
+$\partial_\delta(\varrho e_c^\delta)=
+\varrho\operatorname{div}_{\bg}e_c$. Use \eqref{pr:time} with
+$M^\delta=C^\delta(y)$, $M^0=I_4+O(E)$, and apply $P_l$ to that identity.
+For the last source term subtract $M^k$ since
+$P_l M^k\partial_k w^0=0$.
+
+We detail the cost of replacing $P_l Z(t+\tau)$ in
+\eqref{pr:reduce} by the frozen evolution of $P_l w(t)$.
+For $|\sigma|\le r$ the group with matrices $M^\delta$
+followed by $P_l$ has a uniform Schwartz kernel at scale $r$,
+also after $r\partial_x$, by smoothness in $r\xi$ on the
+annulus. At every intermediate time $s$ the coefficient
+difference at $x'$ costs
+$C(1+|x-x'|/r)b_r(t,s)$. This spatial factor is absorbed by
+the kernel even with the translation $z'$. Both density
+endpoints of \eqref{pr:time} therefore cost at most
+$C D_l(b_r(t,t)+b_r(t,t+\tau))$ in $L^2_x$.
+The spatial divergence and the variable part of $C^k\partial_k w^0$
+together cost at most
+$C D_l r^{-1}\int_{W_t} b_r(t,s)\,ds$ by \eqref{pr:subtract}.
+For the other two sources keep $P_l$ on the product and use the
+group with an enlarged smooth annulus. Their cost is
+$C D_l x_{W_t}$. These are convolution majorants independent
+of the frozen point. After integrating against $L_y$ the total
+is $O_{L^2_x}(D_l\delta_r(t))$, since $x_K\le1$.
+
+With $\eta=r\xi$ this gives
+\[
+ \begin{aligned}
+ P_l\mathcal T_l^\iota w(t)&=\operatorname{Op}(\mathcal A)P_l w(t)
+          +O_{L^2_x}(D_l\delta_r(t)),\\
+ \mathcal A(y,\xi)&=\int \varrho(y) K^\iota(e(y)^{-1}(\sigma,z'))
+ e^{\mathrm i z'\cdot\eta}
+ e^{-\mathrm i\sigma(M^0)^{-1}M^k\eta_k}\,d\sigma\,dz'.
+ \end{aligned}
+\]
+At $q=0,e=I_4$ the spatial profile is the negative Laplacian
+of an even probability bump on $|z'|<1/4$. The flat group is
+unitary with frequencies $0,\pm|\eta|$ and the time profile
+is a probability bump on $|\sigma|<1/16$. Hence on
+$1/4\le|\eta|\le3$ the smallest singular value is at least
+$|\eta|^2\cos(3/4)\cos(3/16)$ for either orientation.
+Take a smooth annular cutoff of the inverse equal to the inverse
+on the $P_l$ support, denoting it by $\mathcal R$. This exists
+for small $E$ by smooth dependence, with all fixed symbol and
+parameter bounds uniform. We may cut off $\mathcal A$ too,
+keeping its values on that support.
+
+Apply $\operatorname{Op}(\mathcal R)$ using \eqref{pr:compose}
+without any $m^C$ loss, since these symbols have fixed profiles.
+Here $\|P_l w(t)\|_2\lesssim D_l$ by \eqref{pr:subtract}.
+In $P_l(e^T G_l)$ move $e^T$ to the output, then past the
+inverse, at cost $C\sqrt r B(t) D_l$ by the half modulus.
+For the coefficient $A'$ in $\partial q=A'w=a_q^{-1}e^{-T}we^{-1}$
+we likewise move $A'$ out of $P_l(A'Z(t))$. For $P_l(A'w^0)$,
+the product with $\mathsf S_{l-4} A'$ misses the annulus if
+$l\ge4$, and
+\[
+ \|(1-\mathsf S_{l-4})A'\|_2
+ \lesssim\sum_i\min(1,(r\mu_i)^2)\|q_i(t)\|_2\lesssim rD_l
+\]
+by zero or two spatial derivatives on the coefficient increments
+of \cite[\S5.1, (5.3)--(5.6)]{I}. Also $\|w^0\|_\infty\lesssim r^{-1/2}B(t)$.
+Indeed in $w=\mathsf F(q,e)\partial_x q$ integrate by parts in
+the low pass at $x$ after subtracting $q(t,x)$ from the slope.
+Use $|q(t,x')-q(t,x)|\lesssim B(t)|x-x'|^{1/2}$ and
+$\|\partial_x\mathsf F\|_3\lesssim1$. The differentiated kernel
+in $L^1$ and the kernel in $L^{3/2}$ with this half moment
+both cost $O(r^{-1/2})$. Consequently
+\begin{equation}\label{pr:matrix}
+ \begin{aligned}
+ \partial q_l(t)&=\operatorname{Op}(\mathcal D)P_l G_l(t)
+                       +O_{L^2_x}(D_l\delta_r(t)),\\
+ \mathcal D(y,\xi)Z&=a_q^{-1}e^{-T}\mathcal R(y,\xi)e^T Z e^{-1}.
+ \end{aligned}
+\end{equation}
+All external coefficients in the second line are evaluated at $y$.
+
+\textbf{Inverting the derivative and selecting a line.}
+Let $\mathcal J(\xi)$ contract the second coordinate index with
+$-\mathrm i\xi_i/|\xi|^2$ in its spatial entries, with a smooth
+enlargement of the annulus. By
+$\partial_\beta q_{l,i}=\partial_i q_{l,\beta}$,
+$\mathcal J(D_x)\partial q_l=q_l$. The kernel of
+$\sqrt a\,\mathcal J(D_x)$ has $L^1$ norm $O(a^{-1/2})$ and
+$L^2$ norm $O(a)$. Apply it to \eqref{pr:matrix} and integrate,
+using the uniform $L^\infty_x$ bound for $\operatorname{Op}(\mathcal D)$.
+This gives \eqref{pr:unsigned}.
+
+For a signed observation, first replace $\Pi_\gamma^*$ on $q_l$
+by $\operatorname{Op}(p_\gamma)$. On $B_{50}$ this costs at
+most $m^C E R^{1/6}d_l$ by the spacetime modulus of $(q,e)$
+and the kernel parameter bounds. Multiplying by $\sqrt a$
+gives the stated error $z^*_{I,C}$ since $a d_l^2\le B^2$.
+
+For either root $\zeta$ we have
+$M^\delta\zeta_\delta(e^T\zeta)=0$ by the null trace and mixed
+curls. The frozen group, and hence $\mathcal A$ and $\mathcal R$,
+preserve $\mathbb C e^T\zeta$. Thus on the $P_l$ support
+\[
+ p_\gamma\mathcal D Z=\mathcal D(p_\gamma Z)
+\]
+when each column of $Z$ is spatially closed, by \eqref{pr:closed}.
+The same bump occurs once on either side. On a general input
+the difference factors through the transverse part on the
+annulus. The integrated squared $L^2_x$ cost for $G_l$ is
+$O(m^C r D_l^2)$ by \eqref{pr:curl}. Use \eqref{pr:compose}
+to move from compositions to symbol products and back, with
+the same cost since $x_S\le1$. In particular we move the
+projection inside $P_l$ and then use \eqref{pr:bounds} there.
+We obtain
+\[
+ \operatorname{Op}(p_\gamma)\partial q_l
+   =\operatorname{Op}(\mathcal D) P_l V_\gamma+E_\gamma,\qquad
+ \int_S\|E_\gamma(t)\|_2^2\,dt\lesssim m^C r D_l^2 .
+\]
+The contraction $\mathcal J$ commutes with the first-index
+projection at the symbol level. Moving the parameters through
+its kernel gives
+\[
+ \sqrt a\|\mathcal J(D_x)\operatorname{Op}(p_\gamma)\partial q_l
+      -\operatorname{Op}(p_\gamma)q_l\|_\infty
+      \lesssim m^C a\sqrt r B(t)D_l .
+\]
+Indeed use the $L^2$ half moment of the first kernel after
+normalization, the common $L^1$ majorant for the parameter
+derivative of the second, and $\|\partial q_l\|_2\lesssim D_l$.
+Together with $a\|E_\gamma(t)\|_2$ this has squared time
+integral $O(m^C aD_l^2)$.
+
+Finally the kernel of
+$\sqrt a\,\mathcal J(D_x)\operatorname{Op}(\mathcal D)$
+has mass $O(a^{-1/2})$ and $L^2$ norm beyond distance $R$
+at most $C_N a(aR)^{-N}$ by spatial convolution majorization.
+The latter acts on global energy $O(m^C D_l)$ and its square
+integrates within the same allowance since $aR\gtrsim\nu m^{-89}$
+and $a\lesssim \nu^2m^{70}$. All these majorants are uniform
+in the cube, before time integration. Restrict the main term
+to $B_{51}$ and sum on intervals with disjoint interiors to
+obtain \eqref{pr:signed}--\eqref{pr:errors}.
+\end{proof}

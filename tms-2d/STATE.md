@@ -70,6 +70,15 @@ the state of the proof and its internal checks.
   and the one-form argument using only the portable manuscript.
   It records the last clarifications in §§6.5 and 9.2.
 
+## Graduate lectures · 28 December 2026
+
+The [separate course](lectures/README.md) follows the proposed
+endpoint proof in sixteen lectures with worked exercises.
+[Lecture 2](lectures/course.pdf#page=9) compares the plane
+reduction, the AIT energy argument and the balanced gauge of
+Moschidis and Rodnianski. The teaching material leaves the
+manuscript and its review status unchanged.
+
 ## Next review
 
 Continue from [P13](paper/verification/P13.md) within the

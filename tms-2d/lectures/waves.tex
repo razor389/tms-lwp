@@ -1,0 +1,187 @@
+\lecture{The optical function on a smoothed graph}
+
+Fix the interval $I$ of Lecture 6, $d_I=|I|$, and let $M$ be the largest dyadic number at most $\lambda^{2/3}$. This $M$ is a smoothing frequency, distinct from $M_{\rm data}$. Write $F_c=S_{\log_2 M}F$, $v=dF_c$, $h=F-F_c$, $J_{\alpha\beta}=\partial_\alpha v_\beta$. We trace rays for $\bg_v$. The final wave will be tested on $\bg_q$.
+
+\subhead{Why the scale is forced by this argument}
+
+Put $X_I=\int_I(B+\varepsilon)^2dt\lesssim\delta\lambda^{-1/3}$. Low frequencies give $\|J\|_\infty\lesssim\sqrt M(B+\varepsilon)$ by Lecture 5. The high slope tail costs $M^{-1/2}B$ by Cauchy--Schwarz. The corresponding two costs are
+\[
+ \int_I\|J\|_\infty dt\lesssim(Md_I X_I)^{1/2},\qquad
+ \lambda\int_I\|dh\|_\infty^2dt\lesssim(\lambda/M)X_I .
+\]
+For $M\simeq\lambda^\theta$ the powers are $\theta/2-1/3$ and $2/3-\theta$. Both are nonpositive precisely at $\theta=2/3$. The second estimate would be useless if the defect were linear in $dh$. Lecture 8 proves the cancellation.
+
+\diagram{scales}{Vertical coordinates give exponents of $\lambda$. Only the intersection keeps both exponents nonpositive at the longest interval length.}
+
+We will also use the following differentiated bounds. With $A=\min(\sqrt M(B+\varepsilon),\varepsilon M^{2/3})$,
+\[
+ \begin{aligned}
+ \|J\|_\infty+M^{-1}\|\partial J\|_\infty&\lesssim A,\\
+ \|dh\|_\infty+M\|h\|_\infty&\lesssim A/M,\qquad
+ \|\widehat{\partial_x h}\|_1\lesssim\varepsilon M^{-1/3}.
+ \end{aligned}
+\]
+The alternative bound in $A$ uses $d_l\lesssim\varepsilon\mu_l^{-1/3}$. The height gains a further inverse frequency. The Fourier tail follows by integrating $|\xi|^{-8/3}$ above $M$ and taking a square root.
+
+\where{Section 8.1, (8.1)--(8.3). The hat is the spatial Fourier transform.}
+
+\leaf{Time derivatives and the choice of a ray}
+
+The delicate entry above is $\partial_t J_{00}$. Differentiating $\partial_t q=A^i(q)\partial_i q$ gives
+\[
+ q_{tt}=\partial_i(A^i A^j\partial_j q)
+        +DA^i[q_t]\partial_i q-DA^i[\partial_i q]q_t .
+\]
+After smoothing the divergence costs $CMA$ by the kernel argument in Lecture 5. The other products cost at most a constant times the smoothed absolute square of $\partial_x q$. Split at $M$. Use $L^\infty$ on the low part and the absolute kernel maximum $CM^2$ against the high part squared in $L^1$. The result is bounded by
+\[
+ C\big(\|\partial_x v\|_\infty^2+M^2\|\partial_x(q-v)\|_2^2\big)
+ \lesssim\varepsilon^2 M^{4/3}\lesssim MA .
+\]
+Thus even two time derivatives of the slope use no extra data norm.
+
+Choose $s\in I$ with $d_I(B(s)+\varepsilon)^2\le X_I$. Seek a degree-one function $\mathcal U(t,x,\eta)$ of the nonzero spatial label $\eta$ such that $H_v(d\mathcal U,d\mathcal U)=0$, $\mathcal U(s,x,\eta)=x\cdot\eta$. Write $\partial_t=n_vT_v+\beta_v^i\partial_i$, $\zeta=\partial_x\mathcal U$, $\rho=|\zeta|_{g_v^{-1}}$. The choice $T_v\mathcal U=-\rho$ gives
+\[
+ -\partial_t\mathcal U=\mathfrak h=n_v\rho-\beta_v\cdot\zeta,\qquad
+ w=\partial_\zeta\mathfrak h=-\beta_v+n_v g_v^{-1}\zeta/\rho .
+\]
+The affine field is $L'_v=V=H_v d\mathcal U$, with $V^0=\rho/n_v$. The null lapse $b_v=1/\rho$ gives $L_v=b_v V=T_v+N_v$, $N_v=(0,g_v^{-1}\zeta/\rho)$. Since $V^0=\rho/n_v$, division by $V^0$ turns the affine tangent into the tangent with time component one. The ray derivative in graph time is $\mathcal T=\partial_t+w\cdot\partial_x=n_vL_v$.
+
+Why is $V$ affine? Since $V$ is the metric gradient of a scalar, $\bD^v_\alpha V_\beta=\bD^v_\beta V_\alpha$. Contract with $V^\alpha$ to obtain $\bD^v_V V_\beta=\tfrac12\partial_\beta\bg_v(V,V)=0$. Multiplying $V$ by the variable factor $b_v$ to normalize it generally destroys affine parametrization.
+
+\where{Sections 8.1--2. In the flat limit $\mathcal U=x\cdot\eta-(t-s)|\eta|$.}
+
+\leaf{A Riccati equation before rays can cross}
+
+Solve $\dot{\mathcal X}=\mathfrak h_\zeta$, $\dot\zeta=-\mathfrak h_x$ from $(z,\eta)$ at $s$. Since $|\dot\zeta|\lesssim A|\zeta|$ and $\int A\lesssim\delta$, momentum stays close to its initial value. While $\|\partial_z\mathcal X-I\|<3/4$, solve $\mathcal X(t,z,\eta)=x$ by contraction and set $\mathcal U=z\cdot\eta$. Vary the initial point $z$ with $\eta$ fixed. Euler homogeneity of the Hamiltonian implies
+\[
+ \frac{d}{dt}(\zeta\cdot\delta\mathcal X)
+ =-\mathfrak h_x\cdot\delta\mathcal X+\zeta\cdot\delta(\mathfrak h_\zeta)=0,
+\]
+since varying $\mathfrak h=\zeta\cdot\mathfrak h_\zeta$ gives $\mathfrak h_x\cdot\delta\mathcal X=\zeta\cdot\delta(\mathfrak h_\zeta)$. The conserved value $\eta\cdot\delta z$ is the variation of the initial phase. Invertibility thus gives $\partial_x\mathcal U=\zeta$, while constancy along the ray gives $\mathcal T\mathcal U=0$.
+
+Put $Y=d\mathcal U$, $\mathcal C=(\ell+v)(V)$, $S=\partial Y-\mathcal C J=(\bD^v)^2\mathcal U$. The eikonal equation gives $S(V,\cdot)=0$. Differentiating $V$ and $\mathcal C$ yields
+\[
+ \partial_\alpha V=H_v S_{\alpha\cdot}-U_v J_{\alpha V},\qquad
+ \partial_\alpha\mathcal C=S_{\alpha U_v}+a_v^2 J_{\alpha V}.
+\]
+Subtract $\partial_\alpha S_{\gamma\beta}$ from $\partial_\gamma S_{\alpha\beta}$. The third derivatives cancel, leaving
+\[
+ \partial_\gamma S_{\alpha\beta}-\partial_\alpha S_{\gamma\beta}
+ =-(\partial_\gamma\mathcal C)J_{\alpha\beta}
+        +(\partial_\alpha\mathcal C)J_{\gamma\beta}.
+\]
+Contract with $V^\gamma$ and use $V^\gamma\partial_\alpha S_{\gamma\beta}=-(\partial_\alpha V^\gamma)S_{\gamma\beta}$. This gives
+\[
+ \begin{aligned}
+ V^0\mathcal T S_{\alpha\beta}
+ & =-(SH_v S)_{\alpha\beta}+J_{\alpha V}S_{\beta U_v}+J_{\beta V}S_{\alpha U_v}\\
+ &\quad -a_v^2(J_{VV}J_{\alpha\beta}-J_{\alpha V}J_{\beta V}).
+ \end{aligned}
+\]
+The last line is curvature. In our convention $\bR_{\alpha\beta\mu\nu}=\Theta_{\alpha\mu}\Theta_{\beta\nu}-\Theta_{\alpha\nu}\Theta_{\beta\mu}$. Even for an exact minimal graph $\bRic_{LL}=-H(\Theta(L,\cdot),\Theta(L,\cdot))$ need not vanish. Here the smoothed graph need not even be minimal. The full Hessian gives control in directions beyond the one-dimensional sections.
+
+\where{Section 8.3, (8.6)--(8.7). No vacuum curvature estimate enters.}
+
+\leaf{Preventing crossings and differentiating labels}
+
+Work on a fixed compact label annulus. Set $K=A(s)+MX_I$, $E_1=A+K$ and $P_*=1+Md_I$. The choice of $s$ gives $d_I A(s)^2\le MX_I$. Together with $\int A^2\le MX_I$ this gives
+\[
+ d_I K+\int_I E_1\lesssim\delta,\qquad
+ \int_I E_1^2\lesssim MX_I,\qquad MP_*/\lambda\lesssim1 .
+\]
+Initially $S_{ij}=-\mathcal C J_{ij}$ and $S_{0\beta}=-w^i S_{i\beta}$. The Riccati equation implies $|S|\le C K+C\int(A|S|+|S|^2)$ between $s$ and the current time. Under $|S|\le2CK$ the added term is $O(\delta K)$, a strict improvement for small $\delta$. Then $|\partial w|\lesssim E_1$ and $\|\partial_z\mathcal X-I\|\le\exp(C\int E_1)-1<1/2$. This extends the inverse through both faces.
+
+Write $\mathcal Z=\partial_\eta\mathcal U$, $\mathcal B_{ij}=\partial_{x^j}\mathcal Z_i$. Differentiation gives $\mathcal T\mathcal Z=0$ and $\mathcal T\mathcal B=-\mathcal B\partial_x w$, $\mathcal B(s)=I$. With $|\,\cdot\,|_k$ denoting up to $k$ derivatives from $M^{-1}\partial_x,P_*^{-1}\partial_\eta$, Section 8.4 proves
+\[
+ |S|_k\lesssim_k K,\quad |\mathcal B-I|_k\lesssim_k\delta,\quad
+ |\partial w|_k+|d\mathcal C|_k+M^{-1}|\partial^2\mathcal C|_k\lesssim_k E_1.
+\]
+Here is the induction mechanism. A label derivative on $Y_{\rm sp}$ gives $\mathcal B$ up to transpose. In the transport commutator it may replace a label derivative of the unknown by a spatial one at cost $M/P_*$. Group all words of the same order and use Gronwall with coefficient $C_k(E_1+M/P_*)$. Only the term multiplying the unknown pays this extra cost.
+
+To see the induction explicitly, put $\Lambda=E_1+M/P_*$. A positive-order scaled derivative on $w$ costs $O_k(E_1/M)$ for spatial words by $\partial Y=S+\mathcal C J$, and $O_k(P_*^{-1})$ for label words by the lower order $\mathcal B$ estimate. Commuting through $\mathcal T$ multiplies either cost by $M$ from one spatial derivative. The differentiated Riccati equation has top term bounded by $C_k\Lambda |S|_k$ and forcing $C_k E_1^2$. Integrate to bound $S$, then $\partial w$ algebraically. Now the equation for $\mathcal B-I$ has coefficient $C_k\Lambda$ and forcing $C_k E_1$. Its initial data vanish. This order avoids a circular estimate.
+
+\question{Show that $\int_I M/P_*\,dt\le1$. Why would an additive forcing of this size fail to give the stated small bound for $\mathcal B-I$?}
+\where{Section 8.4, (8.8)--(8.11) gives the full induction. Lecture 9 needs $k$ through seven.}
+
+\lecture{Correcting the phase on the exact graph}
+
+The smoothed graph gives a good ray map. But the wave operator in our energy argument has coefficients $H_q$. Let $\mathcal F=\mathcal U+h\mathcal C$, with $h=F-F_c$ and $\mathcal C=(\ell+v)(V)$. On the unit circle write $\widetilde u=\mathcal F|_{|\eta|=1}$. The reason for this seemingly special correction is a projection in the ambient space.
+
+\subhead{A calculation with a single null vector}
+
+The vector $E_vV$ has length squared zero and vertical component $\mathcal C$. Its scalar products with the columns $E_q=E_v+Z\otimes dh$ give $Y+\mathcal C\,dh$. Its normal component at $q$ is $-a_q Vh$, because $E_q V$ is tangent there. Pythagoras with a spacelike normal therefore gives
+\[
+ H_q(Y+\mathcal C\,dh,Y+\mathcal C\,dh)=-a_q^2(Vh)^2 .
+\]
+After differentiating the complete correction,
+\[
+ \begin{aligned}
+ \mathcal P=H_q(d\mathcal F,d\mathcal F)
+ &=-a_q^2(Vh)^2+2hH_q(Y+\mathcal C\,dh,d\mathcal C)\\
+ &\quad+h^2H_q(d\mathcal C,d\mathcal C).
+ \end{aligned}
+\]
+There is no standalone term linear in $dh$. A second cancellation uses the harmonic coordinates on the exact graph. In $\partial^2\mathcal F$, combine $\mathcal C J+\mathcal C\partial^2h=\mathcal C\partial^2 F$. Its $H_q$-trace vanishes. We obtain
+\[
+ \mathcal W=\wave\mathcal F
+ =H_q^{\alpha\beta}\big(S_{\alpha\beta}
+       +2\partial_\alpha\mathcal C\,\partial_\beta h
+       +h\partial_{\alpha\beta}\mathcal C\big).
+\]
+One can predict why there are two quantities to estimate by differentiating a trial wave with constant amplitude. For the signed phase, at any fixed label,
+\[
+ \lambda^{-1}\wave(e^{i\sigma\lambda\mathcal F})
+ =e^{i\sigma\lambda\mathcal F}(i\sigma\mathcal W-\lambda\mathcal P).
+\]
+The factor $\lambda$ multiplying $\mathcal P$ is the reason for the stronger accuracy needed in the null condition.
+
+A crude estimate for $\partial^2h$ would cost a derivative that we do not have. The two identities have different origins. The first holds by immersion geometry, the second uses the equation.
+
+\where{Sections 8.3 and 9.1, in particular (9.2). The corrected phase need not be optical.}
+
+\leaf{A tilt test with an exact travelling wave}
+
+Take $p=(0,P,0)$, $a_0=(1+P^2)^{-1/2}$ and $\alpha=Pa_0$. In normalized coordinates consider the immersion
+\[
+ X=(t,a_0 x_1,x_2,\alpha x_1+F),\qquad F=A(x_1-t).
+\]
+Write $w=A'(x_1-t)$ and $D=1+\alpha w>0$. For this example only, $A$ is a profile. The $t,1$ block of $\bg_q$ has entries $-1+w^2,-w(\alpha+w),1+2\alpha w+w^2$. Its determinant is $-D^2$, and the inverse block is
+\[
+ D^{-2}\begin{pmatrix}
+ -1-2\alpha w-w^2 & -w(\alpha+w)\\
+ -w(\alpha+w)&1-w^2
+ \end{pmatrix}.
+\]
+With $u_+=x_1-t$ the covector $du_+$ is still null. Since $\partial^2 F=A''du_+\otimes du_+$ this is an exact solution. Its nonzero second form can have zero signed contraction.
+
+For an oppositely travelling test take $u_-=-x_1-t$. These two subscripts distinguish spatial directions. Both time derivatives are negative. Use the reference plane as the coarse graph in the projection calculation. Direct multiplication gives
+\[
+ H_q(du_-,du_-)=-4w(\alpha+w)/D^2 .
+\]
+At the plane $V=(1,-1,0)$, so $\mathcal C=-\alpha$ and $V F=-2w$. The corrected expression is
+\[
+ H_q(d(u_--\alpha F),d(u_--\alpha F))=-4a_0^2w^2/D^2 .
+\]
+Thus the sign of the correction matters, the linear tilt term disappears, and a quadratic defect survives. If one tested only $P=0$, the linear term would be invisible. This local example illustrates the algebra without claiming finite energy on the full plane or identifying an actual low pass of $F$.
+
+\where{Worked model for (3.1), (3.6) and (9.2).}
+
+\leaf{Measuring an angular strip without two angular derivatives}
+
+Let $T_0=t-t'>0$, $R=|x-y|$, $d_0=T_0+R$, and $f(\omega)=\Delta\widetilde u$ denote the difference at these fixed events. We want $|\{|f|\le\nu\}|\lesssim\sqrt{\nu/T_0}$ for $\nu\ge\lambda^{-1}$. Write a prime for arc length differentiation. Following the coarse ray back from $x$ to $t'$ gives its displacement from $y$,
+\[
+ d=x-y-T_0\omega+e,\qquad \|e\|_{C^1_\omega}\lesssim(\varepsilon+\delta)T_0 .
+\]
+Indeed $\partial_\omega Y_{\rm sp}$ comes from $\mathcal B$ and $\int|\partial_x w|\lesssim\delta$. Differentiate the ray ODE with final value fixed and apply Gronwall. Since $\mathcal Z$ is transported, $\Delta\mathcal Z=\overline{\mathcal B}d$ by integrating on the segment at $t'$. Euler's identity and the chain rule give $\Delta\mathcal U=\omega\cdot\Delta\mathcal Z$, $(\Delta\mathcal U)'=\omega'\cdot\Delta\mathcal Z$. We never differentiate $\overline{\mathcal B}$.
+
+In the basis $(\omega,\omega')$, write $d=(p_\parallel,p_\perp)$ and the mean matrix as $A_*=(a_{ij})=I+O(\delta)$. Then $(f,f')^T=A_* (p_\parallel,p_\perp)^T+(g_1,g_1')^T$, where $g_1=\Delta(h\mathcal C)$. By the endpoint and segment bounds of (9.3),
+\[
+ \|g_1\|_{C^1}\lesssim\varepsilon\min(M^{-4/3},d_0 M^{-1/3})
+          \lesssim\varepsilon\sqrt{d_0\nu}.
+\]
+For the last inequality take the geometric mean of the two bounds. The resulting $M^{-5/6}\simeq\lambda^{-5/9}$ is at most a constant times $\lambda^{-1/2}\le\sqrt\nu$. This is where the restriction on widths is useful.
+
+For $\nu/d_0$ small a nonempty strip forces $R\gtrsim d_0$ and $\cos\theta\ge-1/4$ measuring from $x-y$. Here $p_\perp=-R\sin\theta+e\cdot\omega'$ is small, $|p_\perp|\le\sqrt{d_0\nu}$, only on a central interval of length $O(\sqrt{\nu/d_0})$ by monotonicity near zero. Indeed $p_\perp'\le-R/2+O((\varepsilon+\delta)d_0)$ on $|\theta|\le\pi/3$, and outside this arc within the allowed region $|\sin\theta|$ is bounded below. On each flank $f'-(a_{21}/a_{11})f$ has fixed sign and magnitude $\gtrsim\sqrt{d_0\nu}$ by elimination. An integrating factor gives the same length bound there.
+
+\question{Justify the last implication even if the strip has several components on a flank. Why does estimating only $|f-\Delta u_{\rm flat}|$ by $O(\delta d_0)$ fail?}
+\where{Sections 9.3--4 give the displacement bounds and the constants on the three arcs.}

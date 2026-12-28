@@ -1,0 +1,311 @@
+\lecture{What is a timelike minimal graph?}
+
+Stretch a sheet over the $(x^1,x^2)$-plane and let its height be $\phi(t,x)$. A point of its history is $X(t,x)=(t,x,\phi(t,x))$. The ambient scalar product is $\bar m=m+dz^2$, with $m=\operatorname{diag}(-1,1,1)$. Thus $X_\alpha=\partial_\alpha X$ have Gram matrix
+\[
+ \bg_{\alpha\beta}=m_{\alpha\beta}+p_\alpha p_\beta,\qquad
+ p=d\phi,\qquad Q(p)=1-p_0^2+|p_{\rm sp}|^2 .
+\]
+Greek indices run from 0 to 2, Latin spatial indices from 1 to 2. Repeated upper and lower indices are summed. Put $p^\sharp=m^{-1}p$. The determinant lemma and one matrix multiplication give
+\[
+ \det\bg=-Q,\qquad H=\bg^{-1}=m^{-1}-Q^{-1}p^\sharp\otimes p^\sharp .
+\]
+The spatial block $g=I+p_{\rm sp}p_{\rm sp}^T$ is positive definite. Its Schur complement is $-Q/\det g$, so $Q>0$ means exactly one negative direction. This is the timelike condition. It allows $|\phi_t|>1$ on a steep sheet. The normal velocity of the spatial surface is $\phi_t/(1+|\partial_x\phi|^2)^{1/2}$.
+
+\subhead{A divergence equation from the volume}
+
+Vary $\phi$ by $\tau\psi$ with $\psi$ compactly supported. Differentiating $\int\sqrt{Q}\,dt\,dx$ on a bounded region containing the variation gives
+\[
+ 0=\int \mathcal J^\alpha(p)\partial_\alpha\psi\,dt\,dx,\qquad
+ \mathcal J(p)=Q(p)^{-1/2}p^\sharp .
+\]
+This identity defines a weak solution whenever the current is locally integrable. For smooth timelike graphs differentiate the current itself. Writing $a=Q^{-1/2}$ gives
+\[
+ D\mathcal J(p)=a m^{-1}-a^3 p^\sharp\otimes p^\sharp=aH,
+ \qquad H^{\alpha\beta}\partial_{\alpha\beta}\phi=0 .
+\]
+At $p=0$ this is the ordinary wave equation. Around a variable graph even the linearization has variable coefficients.
+
+\where{Sections 1 and 3.2, especially (1.1) and (3.4).}
+
+\leaf{The target and the meaning of uniqueness}
+
+Use spatial Sobolev spaces on $\mathbb R^2$. Write $\cH^s=H^s\times H^{s-1}$ for the height and its ordinary time derivative, $\phi[t]=(\phi(t),\phi_t(t))$. The letter $s$ measures height regularity. For initial data $D=(\phi_0,\phi_1)\in\cH^{7/3}$ put $P=(\phi_1,\partial_x\phi_0)$. Suppose
+\[
+  \|P\|_\infty\le A,\qquad Q(P)\ge q_*>0,\qquad
+  \|P\|_{\dot H^{4/3}}\le M_{\rm data}.
+\]
+A slope in $H^{4/3}$ is a continuous function vanishing at infinity. Indeed its Fourier transform belongs to $L^1$ by Cauchy--Schwarz since $\int_{\mathbb R^2}(1+|\xi|^2)^{-4/3}\,d\xi<\infty$. Thus the margin is meaningful pointwise and persists under small perturbations of the data.
+
+\subhead{The proposed theorem}
+
+There is $0<c=c(A,q_*)\le1$ such that on $I_R=[-R,R]$ with $R=c(1+M_{\rm data})^{-3}$ there is a solution with $Q(d\phi)\ge q_*/2$, and the data map is defined and continuous on a neighborhood of $D$ into
+\[
+ \mathcal X(I_R)=C(I_R,H^{7/3})\cap C^1(I_R,H^{4/3})
+                   \cap C^2(I_R,H^{1/3}).
+\]
+Uniqueness compares distributional solutions with ordinary pairs locally in $L^\infty_t\cH^{7/3}_x$ up to the time faces, $Q>0$ almost everywhere and $\mathcal J$ locally integrable in the interior. Spatial cutoffs define the local norms. The statement uses canonical weak top traces and strong traces below the top order, derived in Lecture 16.
+
+In particular, if data agree on $B(x_0,r)$ at $t_0$, equality propagates into $B(x_0,r-|t-t_0|)$ as long as the first solution is strictly timelike there. More precisely one needs both solutions on a neighborhood of each smaller closed cone through the time of comparison, including its faces, and strictness of the first on that cone.
+
+\where{Theorem 1.1 and Propositions 1.2--1.3. We use only this single Sobolev order.}
+
+\leaf{What scaling buys and what it cannot buy}
+
+The equation sees only slopes. Zoom into the origin by writing
+\[
+ U(\sigma,y)=R^{-1}\phi(R\sigma,Ry),\qquad
+ dU=(d\phi)(R\sigma,Ry).
+\]
+The divergence acquires a common factor $R$. For a spatial function $f$ in two dimensions, $\widehat{f(R\,\cdot)}(\xi)=R^{-2}\widehat f(\xi/R)$, whence
+\[
+ \|f(R\,\cdot)\|_{\dot H^\alpha}=R^{\alpha-1}\|f\|_{\dot H^\alpha}.
+\]
+The homogeneous data norm for height order $s$ scales by $R^{s-2}$. The scaling order is $s_c=2$. At $s=7/3$ the slope gains $R^{1/3}$. Solving $R^{1/3}M_{\rm data}\lesssim\epsilon$ explains the cube in the lifespan. The size of a constant tilt is unchanged. Even $\|U(0)\|_2=R^{-2}\|\phi_0\|_2$ can be enormous.
+
+\subhead{A first diagnostic}
+
+At a fixed time choose a nonzero Schwartz velocity profile $f$ with Fourier support in an annulus. The slopes $f_\lambda=\lambda^{-1/3}f(\lambda x)$ have bounded $\dot H^{4/3}$ norm. But $\|\partial_x f_\lambda\|_\infty=\lambda^{2/3}\|\partial_x f\|_\infty$. There is no hope of bounding this last quantity by the slope energy on a slice. The argument will use time integration and a different geometric quantity.
+
+There are three distinct operations to remember. Scaling makes a homogeneous norm small. Subtracting a tangent plane also makes the localized low frequencies small. A frame will enable us to differentiate some components cheaply on the resulting graph. The third operation still matters even if the initial slope is tiny.
+
+\question{A projected causal velocity $v$ satisfies $-1+|v|^2+(p_0+p_{\rm sp}\cdot v)^2\le0$. At a fixed slope, complete the square to find the center of this ellipse and its squared radius in the metric $g$. Explain the physical speed bound.}
+\where{Sections 2.1 and 16.1.}
+
+\lecture{Three approaches to rough coefficients}
+
+\subhead{Where the plane enters}
+
+In both this proof and Ai--Ifrim--Tataru (AIT), large data are localized near an affine solution. AIT Section 11.1 explicitly cuts off deviations from the initial tangent plane and uses a linear transformation preserving time slices. Here we will keep track of that plane's shift and of the height cutoff. The approximation concerns the data on a small ball. We still solve the nonlinear equation there.
+
+\subhead{AIT in graph coordinates}
+
+AIT Theorem 1.3 takes arbitrary-size timelike scalar graph data. In height notation its strict thresholds are $s>19/8$ in two space dimensions and $s>11/4$ in three. Its uniqueness clause concerns limits of smooth solutions. Their height is denoted by $u$. We use $\phi$ and save $u$ for an optical function.
+
+A model paraproduct is $T_a f=\sum_{j\ge4}(S_{j-4}a)P_j f$, low frequencies of the coefficient acting on high frequencies of the unknown. Commuting a derivative through the equation leaves a costly term with the derivative on a coefficient. AIT organize those terms using paradifferential equations, normal forms and modified energies. Their para-Killing multiplier controls the combination in the deformation term of the energy identity. A useful schematic picture of the change of cost is
+\[
+ \|\partial\phi\|_\infty\|\partial^2\phi\|_\infty
+ \quad\longrightarrow\quad
+ \sum_j2^j\|P_j\partial\phi\|_\infty^2 .
+\]
+For instance, in the model paraproduct $[\partial_i,T_a]f=\sum_{j\ge4}(S_{j-4}\partial_i a)P_j f$. The modified energy is designed to cancel the leading contribution of this term in the energy identity.
+
+The right side assigns half a derivative to each slope factor. This arrow describes an energy construction. There is no general inequality in this direction for arbitrary functions. Compare Lecture 5, where we need individual connection entries for both tensor slots.
+
+\where{Ai, Ifrim and Tataru, arXiv 2110.15296v2, Theorem 1.3, (1.19)--(1.20), (1.27), Sections 6--9, Lemma 7.4 (7.28) and Section 11.1 (11.1)--(11.2).}
+
+\leaf{Where the two-dimensional losses differ}
+
+Here is a numerical way to see the distinction. On a unit time interval the two-dimensional flat wave at frequency $\lambda$ costs $\lambda^{3/4}$ from $L^2_x$ to $L^4_tL^\infty_x$. We use this exponent only for comparison. A direct calculation of the time-square estimate needed here comes in Lecture 6.
+
+In AIT Sections 10--11, a regularized background at scale $\lambda=2^h$ has a higher norm of order $\lambda^{s_1-s}$. The rescaled Smith--Tataru estimates are used on intervals of length $\lambda^{-\alpha}$, where in height orders
+\[
+ \alpha=\frac{s_1-s}{s_1-2}.
+\]
+In the limiting arithmetic $s_1\downarrow 2+3/4$ and $s\downarrow 2+3/8$ give $\alpha\to1/2$. Adding fourth powers over $O(\lambda^\alpha)$ intervals costs $\lambda^{\alpha/4}$ in norm. The limiting price $3/4+1/8=7/8$ on a slope block explains the number $1+7/8+1/2=19/8$ for height. For the actual high output $k=h$, (11.17) gives the weighted slope in (11.25) at cost $T_h^{-1/4}2^{-h/2}T_h^{-3/4}=2^{h(\alpha-1/2)}$ when $\delta_1\le\delta_0$, $T_h=2^{-\alpha h}$. Here $\delta_0$ is their small derivative gain in (11.17), and $\delta_1$ the extra regularity over a half derivative in (11.25). Smaller outputs use the differences in (11.23). The strict inequality $\alpha<1/2$ leaves room for the small losses.
+
+To check the arithmetic, write $s=2+\gamma$ and take $s_1=2+\theta$. Then $\alpha=1-\gamma/\theta$. The simultaneous requirements $\theta>3/4$ and $\alpha<1/2$ ask for $3/4<\theta<2\gamma$. This window closes at $\gamma=3/8$.
+
+Here we build waves on the given graph. The relevant local time-square price is $\lambda^{3/4}|I|^{1/4}$. Taking $|I|\lesssim\lambda^{-1/3}$ and adding squares over $O(\lambda^{1/3})$ pieces gives
+\[
+ \lambda^{3/4-1/12+1/6}=\lambda^{5/6},\qquad
+ 1+5/6+1/2=7/3.
+\]
+Lecture 4 explains the precise version with the slope derivative as input. The difference of the stated orders is $1/24$. It arises in the spacetime argument. Merely changing the way we cut off an affine function would leave the dispersive calculation untouched.
+
+\where{AIT v2, Sections 1.3, 10, 11.4--5, especially the interval after (11.15) and (11.17), (11.23)--(11.25). Compare draft Sections 5, 8.1 and 9.}
+
+\leaf{Moschidis and Rodnianski in three space dimensions}
+
+For a parametrized immersion $Y$, the same surface has representatives $Y\circ\Psi$ for diffeomorphisms of the parameter domain. Moschidis and Rodnianski (MR) exploit this freedom. Theorem 3.2 treats small $H^s\times H^{s-1}$ perturbations of flat data on $\mathbb T^3$ in arbitrary codimension at $s>8/3$. The data are an initial spacelike immersion and a future timelike unit vector field tangent to the development and normal to the initial slice. The theorem gives a development on $[0,1]$. Theorem 3.3 compares developments up to a local $C^1$ reparametrization under matching initial normal frames and the additional small bounds (3.7)--(3.10) on both.
+
+Their immersion second form, denoted by $k$ there, corresponds to our $\Theta$ in codimension one. We reserve $k$ for the time slices. The geometric route uses a wave equation for the second form and the antisymmetry in the Gauss and normal curvature equations. For instance, for a scalar Hessian the model cancellation is
+\[
+ \phi_{ac}\phi_{bd}-\phi_{bc}\phi_{ad}
+ =\partial_a(\phi_c\phi_{bd})-\partial_b(\phi_c\phi_{ad}).
+\]
+Expanding the right side cancels two third derivatives. For spatial $a,b$, the derivative on a product costs the output frequency, a saving when two high frequencies nearly cancel. The geometric proof has connection errors too.
+
+The balanced gauge couples a lapse condition to a modified spatial harmonic condition and, in higher codimension, a normal frame condition. Its parabolic and elliptic equations recover metric and connection bounds, including integrable spatial suprema of metric derivatives. Gauge source terms cancel difficult curvature contributions. For example their (4.8), written with $g$ the slice metric and $\beta$ the shift, imposes
+\[
+ \Delta_g x^i=(\Delta_g |D|^{-1}\beta)^i,\qquad
+ \int_{\mathbb T^3}\beta^i\,dx=0 .
+\]
+Here $|D|^{-1}$ inverts spatial frequency off the zero mode. The right side uses the tensorial Laplacian. Together with the lapse equation (4.7) this constrains the coordinates themselves. For comparison our spacetime coordinates satisfy $\wave x^\alpha=0$ directly by minimality.
+
+\where{Moschidis and Rodnianski, arXiv 2504.01244v1, Sections 1.1--2, 2.3 (2.22)--(2.24), Theorems 3.2--3.3, Definition 4.2 (4.7)--(4.9), Lemma 4.3, Sections 4.4 and 7.1--5.}
+
+\leaf{A change of frame versus a change of slices}
+
+Take $|x_1|<1$ and a fixed $0<c<1$. In a flat spacetime define the thin slab $f_\epsilon(t,x)={\bf1}_{|t-cx_1|<\epsilon}$. The new time $\tau=t-cx_1$ has timelike differential since $m^{-1}(d\tau,d\tau)=-1+c^2<0$. Even this linear change of foliation changes the mixed norm. With all other spatial variables in a fixed unit box,
+\[
+ \|f_\epsilon\|_{L^2_tL^\infty_x}=\sqrt{2c+2\epsilon},\qquad
+ \|f_\epsilon(\tau+cx_1,x)\|_{L^2_\tau L^\infty_x}
+       =\sqrt{2\epsilon}.
+\]
+\diagram{slices}{The same slab meets many horizontal slices in the left chart and only a short interval of slices in the right chart. The vertical bars show the ranges detected by the supremum.}
+
+The Jacobian is one. The order of the supremum and integration accounts for the discrepancy. It also occurs with smooth bumps. This is why an estimate in the MR foliation cannot simply be read in harmonic graph time.
+
+The draft keeps physical time slices. A constant linear map normalizes a reference plane. Then a moving orthonormal tangent frame expresses tensors in a different basis at each point. That basis need not commute. Bounds on $\bD e$ can hold even when the coordinate Christoffel symbols contain a large term linear in $\partial q$. The draft uses first-order divergence and curl, averages along the immersion and a corrected comparison phase. MR recover regularity of metric components in a gauge. AIT balance an energy multiplier in graph variables.
+
+\note{For AIT and the draft the common plane reduction answers a large-data question. The frame, the multiplier and the balanced gauge answer a derivative question. These two questions should be asked separately.}
+
+\question{In flat coordinates let $e_0=\cosh x_1\,\partial_t+\sinh x_1\,\partial_1$ and $e_1=\sinh x_1\,\partial_t+\cosh x_1\,\partial_1$. Check orthonormality and compute the bracket. Can these be coordinate vectors?}
+\where{MR v1, Section 2.4 Remark 2. Compare draft Sections 3.1 and 4.3.}
+
+\lecture{Working near a tilted plane}
+
+Write $(\sigma,y)$ for physical coordinates for the moment. Fix $p$ with $Q_p=Q(p)>0$ and write $\phi=c_0+p_0\sigma+p_{\rm sp}\cdot y+f$. On its reference plane put
+\[
+ D_p=(I+p_{\rm sp}p_{\rm sp}^T)^{1/2},\quad
+ n_p=\frac{\sqrt{Q_p}}{\det D_p},\quad
+ \beta_p=p_0D_p^{-2}p_{\rm sp}.
+\]
+Expand the spatial square in $-n_p^2d\sigma^2+|D_p(dy+\beta_p d\sigma)|^2$. The cross term is $2p_0p_{\rm sp}\cdot dy\,d\sigma$ and the time coefficient is $p_0^2-1$. Thus the map
+\[
+ (t,x)=C_p(\sigma,y)=(n_p\sigma,D_p(y+\beta_p\sigma))
+\]
+has $C_p^TmC_p=m+p\otimes p$ and $\det C_p=\sqrt{Q_p}$. This is completion of the square in Exercise 1. Since $0<n_p\le1$, a normalized time interval of radius one covers a physical one of radius one. Put
+\[
+ F=f\circ C_p^{-1},\qquad q=dF,\qquad
+ d\phi=p+C_p^Tq,\qquad F_t=n_p^{-1}(f_\sigma-\beta_p\cdot\partial_y f)
+\]
+at corresponding points. Dropping the shift changes the velocity datum.
+
+Let $\ell=C_p^{-T}p$, $Z$ be the unit vertical and $E$ the differential of the reference immersion in these coordinates. Then $X=E(t,x)+ZF$ up to translation, $E^T\bar m E=m$, $E^T\bar m Z=\ell$. The tangent matrix at slope $v$ is $E_v=E+Z\otimes v$. Hence
+\[
+ \bg_v=m+\ell\otimes v+v\otimes\ell+v\otimes v,\qquad H_v=\bg_v^{-1}.
+\]
+In particular, the metric perturbation generally has a linear term. The horizontal case $\ell=0$ hides this difficulty.
+
+\where{Section 3.1, (3.1)--(3.3). From now through Lecture 15 use the normalized coordinates unless stated otherwise.}
+
+\leaf{Two wave operators and one solved time row}
+
+For a perturbation slope $v$ set $a_v=Q(p+C_p^Tv)^{-1/2}$. The upward unit normal is $\nu(v)=a_v(-m^{-1}(p+C_p^Tv),1)$. Resolve the unit vertical into tangent and normal parts by taking inner products against $E_v$ and $\nu(v)$,
+\[
+ Z=E_v U_v+a_v\nu(v),\qquad U_v=H_v(\ell+v),\qquad
+ 1-(\ell+v)(U_v)=a_v^2.
+\]
+Suppress the subscript at $v=q$. Since $\partial_\alpha X_\beta=Z\partial_\alpha q_\beta$, its two components are
+\[
+ \Theta_{\alpha\beta}=a\partial_\alpha q_\beta,\qquad
+ \mathbf\Gamma^\gamma_{\alpha\beta}=U_q^\gamma\partial_\alpha q_\beta.
+\]
+These equations define the second fundamental form and the coordinate connection. The Levi-Civita derivative $\bD$ differentiates tangent fields by differentiating in the ambient space and projecting back to the tangent plane.
+
+On an exact solution $H^{\alpha\beta}\partial_\alpha q_\beta=0$. Thus $\tr_{\bg}\Theta=0$ and $H^{\alpha\beta}\mathbf\Gamma^\gamma_{\alpha\beta}=0$. Equivalently each coordinate is harmonic for the Lorentzian wave operator. With $n^{-2}=-H^{00}$, $T=-nH\,dt$ and $\varrho=(\sqrt{Q_p}a)^{-1}$, the volume is $\varrho\,dt\,dx=n\,dt\,d\mu_g$. In particular the physical determinant $-Q(p+C_p^Tq)$ acquires the factor $(\det C_p)^{-2}$ in the normalized chart, which explains $\varrho$. Two density operators arise,
+\[
+ \begin{aligned}
+ Py&=\partial_\alpha(\varrho H^{\alpha\beta}\partial_\beta y)
+       =\varrho\wave y=\varrho H^{\alpha\beta}\partial_{\alpha\beta}y,\\
+ P_V v&=\partial_\alpha(\varrho a^2 H^{\alpha\beta}\partial_\beta v).
+ \end{aligned}
+\]
+For the second line the transformed current is $(\det C_p)^{-1}C_p\mathcal J(p+C_p^Tq)$. Its derivative is $(\det C_p)^{-1}aH=\varrho a^2H$ by Lecture 1. Thus the vertical linearization generally differs from the scalar wave operator even at first derivative order after dividing out the principal scalar factor. Finally $\partial_t q_{{\rm sp},i}=\partial_i q_{\rm t}$ gives
+\[
+ \partial_t q_{\rm t}=-\frac{2H^{0i}\partial_i q_{\rm t}+H^{ij}\partial_i q_{{\rm sp},j}}{H^{00}},
+ \qquad \partial_t q=A^i(q)\partial_i q .
+\]
+We use the last formula before frequency truncation. Smoothing need not preserve minimality.
+
+\where{Section 3.2, (3.4)--(3.6). The symbol $P$ now denotes an operator.}
+
+\leaf{Why evolve the second fundamental form?}
+
+Differentiate $\langle\nu,X_\beta\rangle_{\bar m}=0$ and $\langle\nu,\nu\rangle_{\bar m}=1$. The derivative of the normal is tangent and satisfies $\partial_\alpha\nu=-\Theta_\alpha{}^\beta X_\beta$. Equating the normal parts of $\partial_\gamma\partial_\alpha X_\beta$ and $\partial_\alpha\partial_\gamma X_\beta$ yields
+\[
+ \partial_\gamma\Theta_{\alpha\beta}+\mathbf\Gamma^\delta_{\alpha\beta}\Theta_{\gamma\delta}
+ =\partial_\alpha\Theta_{\gamma\beta}+\mathbf\Gamma^\delta_{\gamma\beta}\Theta_{\alpha\delta}.
+\]
+Move the connection terms to the opposite sides. The two missing connection terms on the first slot are equal by symmetry. This is Codazzi. Contracting and using the zero trace gives
+\[
+ \bD_\gamma\Theta_{\alpha\beta}=\bD_\alpha\Theta_{\gamma\beta},
+ \qquad \bD^\alpha\Theta_{\alpha\beta}=0 .
+\]
+Think of a column of a Hessian in flat space. Its curl vanishes and its divergence is a derivative of the wave equation. These identities give the curved version, with one connection for each tensor slot.
+
+For example, contraction of $\bD_\gamma\Theta_{\alpha\beta}=\bD_\alpha\Theta_{\gamma\beta}$ against $H^{\gamma\beta}$ gives $\bD^\beta\Theta_{\alpha\beta}=\partial_\alpha\tr_{\bg}\Theta$. There is no derivative of the inverse metric because the derivative is covariant.
+
+Taking a covariant divergence of the normal derivative, component by component in ambient coordinates, now yields
+\[
+ (\wave+\mathcal V)\nu=0,\qquad
+ \mathcal V=\Theta_{\alpha\beta}\Theta^{\alpha\beta}.
+\]
+Indeed the term differentiating $\Theta$ vanishes and $\bD_\alpha X_\beta=\Theta_{\alpha\beta}\nu$. The potential is signed. The same equation holds for $a=\langle Z,\nu\rangle_{\bar m}$. This small fact will remove a bad product in Lecture 14.
+
+\question{Check that the local graph $\phi=x_2\tan t$ is minimal for $|t|<\pi/2$, $|x_2|<\cos t$. At the origin compute $\mathcal V$ and $\bR_{0202}$ using $\bR_{\alpha\beta\mu\nu}=\Theta_{\alpha\mu}\Theta_{\beta\nu}-\Theta_{\alpha\nu}\Theta_{\beta\mu}$. Can a commuting orthonormal frame exist nearby?}
+\where{Section 3.3, (3.7)--(3.8). The example is local and makes no global integrability claim.}
+
+\lecture{A calculation that predicts the endpoint}
+
+Work on a smooth exact graph near a fixed timelike plane on a closed interval $J$ of length at most one. Assume $q$ and all its time derivatives are continuous into every spatial $H^m$ up to the faces. Write $\|f\|_{p,r}=\|\|f(t)\|_{L^r_x}\|_{L^p_t(J)}$ with Lebesgue measures and positive component norms. Constants may depend on the plane and fixed cutoffs. Bounds must be uniform in the interval, frequencies and higher smooth norms.
+
+Choose a smooth real even cutoff $0\le\chi_0\le1$ equal to one on the unit ball and zero outside radius two. Let $\mu_j=2^j$, $S_j=\chi_0(D_x/\mu_j)$ for $j\ge0$, $S_{-1}=0$, $D_x=-i\partial_x$ and $P_j=S_j-S_{j-1}$. We write $q_j=P_jq$. Only $P_0$ sees zero. With the unitary Fourier convention in two dimensions the inverse transform has factor $(2\pi)^{-1}$.
+
+\subhead{Three tools from Fourier analysis}
+
+Finite overlap and Plancherel give $\|f\|_{H^a}^2\simeq\sum_j\mu_j^{2a}\|P_jf\|_2^2$. A smooth cutoff at $\lambda$ has kernel $\lambda^2 K(\lambda x)$, so Young gives $\|P_j f\|_\infty\lesssim\lambda\|P_j f\|_2$ by inserting a slightly larger cutoff. On an annulus a cutoff times $-i\xi/|\xi|^2$ inverts the spatial gradient at $L^1$ kernel cost $C/\lambda$. This inverse fails on the ball.
+
+Define the quantities to be improved,
+\[
+ \varepsilon=\sup_J\|q(t)\|_{H^{4/3}},\qquad
+ B(t)^2=\sum_j\mu_j\|q_j(t)\|_\infty^2,\qquad
+ \mathcal I(J)=\int_J B^2\,dt .
+\]
+A useful way to read the target is to let $a_j=\mu_j^{4/3}\|q_j(t)\|_2$. The energy gives $\|(a_j)\|_{\ell^2}\lesssim\varepsilon$ at that time. Spatial Bernstein would pay $\mu_j^{1+1/2-4/3}=\mu_j^{1/6}$ on each $a_j$ in $B(t)$. Thus a saving of precisely one sixth of a derivative over spatial Bernstein is needed in time square.
+
+Bernstein alone gives $\|q_j(t)\|_\infty\lesssim\varepsilon\mu_j^{-1/3}$. The resulting majorant for $B^2$ diverges. Dispersion must supply the missing summability.
+
+\where{Section 4.1 and (4.1). In particular the order of the norms in $\mathcal I$ is fixed.}
+
+\leaf{Two estimates to be proved}
+
+Put $E_*=\|q(t_*)\|_{H^{4/3}}$ at either time face and let $\partial$ include time. Define on the entire interval
+\[
+ \begin{aligned}
+ h_l&=\mu_l^{1/3}\big(\mu_l\|q_l\|_{\infty,2}+\|\partial q_l\|_{\infty,2}\big),\\
+ \beta_l&=\mu_l^{-1/3}h_l,\qquad
+ D_j=\sum_{l\ge0}\min(1,\mu_l/\mu_j)\beta_l .
+ \end{aligned}
+\]
+The number $h_l$ measures the energy of a block of the second form in coordinates. The factor in $D_j$ comes from translating a function at frequency $\mu_l$ by distance $\mu_j^{-1}$. It is the smaller of the derivative estimate and the cost of two endpoint values.
+
+Under temporary small bounds $\varepsilon\le e_*$ and $\mathcal I(J)\le m_*\le1$, the two premises of this lecture are
+\[
+ \|h\|_{\ell^2}\lesssim E_*,\qquad
+ \|P_j\partial q\|_{L^2(K,L^\infty)}\lesssim \lambda^{2/3}D_j .
+\]
+The second holds for every $j\ge1$, $\lambda=\mu_j$, and every positive-length closed $K\subset J$ with $\int_K(1+B^2)\,dt\le\delta_0\lambda^{-1/3}$. Lecture 13 will supply both premises. In the first one the time supremum is inside the frequency sum. A bound with the supremum outside would allow different blocks to peak at different times.
+
+To sum the second estimate, calculate
+\[
+ \lambda^{1/3}D_j=\sum_{l\le j}2^{-2(j-l)/3}h_l+
+                       \sum_{l>j}2^{-(l-j)/3}h_l .
+\]
+For a low input $l\le j$, the coefficient is $2^{(j-l)/3}2^{l-j}$. For a high input $l>j$, we no longer gain a derivative from translating, but the energy weight alone gives $2^{(j-l)/3}$. Both kernels are summable. Thus $\|(\mu_j^{1/3}D_j)_j\|_{\ell^2}\lesssim\|h\|_{\ell^2}$ by discrete Young. The second sum includes every higher input. Two large, nearly opposite input frequencies may contribute to a much lower output.
+
+\where{Proposition 5.1, (5.1)--(5.3).}
+
+\leaf{Add the intervals and improve the assumptions}
+
+Cut $J$ at successive masses $\delta_0\lambda^{-1/3}$ of $(1+B^2)dt$. Keep any last positive remainder. Since the total mass is at most two, the number of pieces is at most $1+2\delta_0^{-1}\lambda^{1/3}$. They depend on $j$. The number $D_j$ stays the same on every one of them.
+
+\diagram{pulse}{For $B^2=10$ on $[0.4,0.45]$ and zero elsewhere, the pulse lies inside one equal-time cell. The mass partition places several cuts inside it.}
+
+Adding squares over disjoint interiors costs the square root of the count. Invert the spatial gradient on the annulus to obtain
+\[
+ \lambda\|q_j\|_{2,\infty}+\|\partial q_j\|_{2,\infty}
+ \lesssim\lambda^{2/3+1/6}D_j
+ =\lambda^{1/2}(\lambda^{1/3}D_j).
+\]
+On the ball use Bernstein and $|J|\le1$ to bound the left side by $Ch_0$. Consequently a single sequence $b_j=C(h_j+\mu_j^{1/3}D_j)$ with $\|b\|_2\lesssim E_*$ controls the preceding left side by $\mu_j^{1/2}b_j$ and the energy expression in parentheses defining $h_j$ by $\mu_j^{-1/3}b_j$. By Tonelli,
+\[
+ \mathcal I(J)=\sum_j\mu_j\|q_j\|_{2,\infty}^2\lesssim E_*^2,
+ \qquad \sup_J\|q\|_{H^{4/3}}\lesssim E_* .
+\]
+
+Grow the interval from $t_*$. Choose $E_*$ so that the bound for $\varepsilon+\sqrt{\mathcal I}$ is below $\tfrac12\min(e_*,\sqrt{m_*})$. Both quantities are continuous in the growing face. For instance the tail of $B^2$ above $j=k$ is bounded by $C2^{-k}\sup_J\|q\|_{H^2}^2$ on this smooth graph. First equality in either temporary bound contradicts the improved estimate. Higher norms enter only to justify continuity.
+
+\question{Put $B^2=m/\tau$ on a subinterval of length $\tau$ and zero elsewhere on $[0,1]$. Compare a fixed length grid and the mass partition when $\tau\ll\delta_0\lambda^{-1/3}\ll m<1$. How many intervals meet the pulse?}
+\where{Section 5.2 gives Proposition 4.1 on an already existing smooth graph.}

@@ -1,0 +1,179 @@
+\lecture{The Codazzi columns and their increments}
+
+Return to a smooth exact graph on the full interval $J$ with the temporary bounds of Lecture 4. Set $w_{ab}=\Theta(e_a,e_b)$ for frame indices from 0 to 2 and $G_b=\Theta(\cdot,e_b)$. By Codazzi and zero mean curvature,
+\[
+ \begin{aligned}
+ \bD^\alpha(G_b)_\alpha&=\Theta_{\alpha\gamma}\bD^\alpha e_b^\gamma,\\
+ (d_{\rm ext}G_b)_{\alpha\beta}
+ &=\Theta_{\beta\gamma}\bD_\alpha e_b^\gamma-
+   \Theta_{\alpha\gamma}\bD_\beta e_b^\gamma.
+ \end{aligned}
+\]
+Here $d_{\rm ext}$ is the antisymmetric derivative. Lecture 5 gives $\sum_b|\mathcal LG_b|\lesssim B^2|w|$. Sum the energy currents and use Gronwall to obtain $\sup_J\|w\|_2\lesssim E_*$. The trace at $t_*$ uses $\Theta=a\partial q$ and the solved time row. Integrating $\partial_t q$ gives $\sup_J\|q\|_2\lesssim E_*$.
+
+\subhead{Reconstruction costs no fractional derivative}
+
+Let $\|f\|_X^2=\sum_j\mu_j^{2/3}\sup_J\|P_j f\|_2^2$, $W=\|w\|_X$, $H_*=\|h\|_{\ell^2}$ with the $h_l$ of Lecture 4. For smooth coefficients $C$ of the frame and slope we use
+\[
+ \|C-C_{\rm plane}\|_{\infty,\infty}+\|\partial_xC\|_{\infty,2}
+      \lesssim\varepsilon .
+\]
+Indeed differentiating the products for $Y_l$ in Lecture 5 costs a summable $C(\varepsilon d_l+\mu_l\|q_l\|_2)$ at each step. The commutator $[P_j,C]f_l$ costs
+\[
+ C'\varepsilon\min(1,\mu_l/\mu_j)\|f_l\|_{\infty,2}
+\]
+in $L^\infty_tL^2_x$. Use either the coefficient supremum or its $L^2$ difference at displacement $y$ bounded by $C'\varepsilon|y|$, with Bernstein on $f_l$. In detail the two estimates for the same commutator are
+\[
+ \begin{aligned}
+ \|[P_j,C]f_l\|_2 &\lesssim \|C-C_{\rm plane}\|_\infty\|f_l\|_2,\\
+ \|[P_j,C]f_l\|_2 &\lesssim\mu_j^{-1}\|\partial_x C\|_2\|f_l\|_\infty .
+ \end{aligned}
+\]
+The two kernels of Lecture 4 show $\|Cf\|_X\lesssim\|f\|_X$.
+
+\where{Section 10.1, (10.1)--(10.2). $X$ here is a norm label, distinct from the immersion.}
+
+\leaf{Why a bound on the connection is insufficient}
+
+Apply the multiplier bound to $\partial q=a^{-1}e^{-T}we^{-1}$, invert the annular gradient and use the separate ball estimate. At the initial face apply the same argument on a single slice in the other direction. This proves
+\[
+ H_*\le C_*(E_*+W),\qquad \|w(t_*)\|_{H^{1/3}}\lesssim E_* .
+\]
+It remains to propagate $W$. Applying Lecture 11 directly to the unaveraged columns would give $\lambda^{2/3}E_*$ on each short interval. We need the smaller $\lambda^{2/3}D_j$. This calls for differences of both the field and its source.
+
+Use both frame slots and take the trace and difference in $c,a$ of $e_cw_{ab}$. Call this pair $\mathcal S_b$. The derivatives of $\Theta$ drop out. What remains is the same trace and difference of
+\[
+ \Theta(\bD_{e_c}e_a,e_b)+\Theta(e_a,\bD_{e_c}e_b).
+\]
+A bounded connection controls this product but gives no rate for its translations. To get one, return to the unnormalized projections. For each coordinate derivative $\partial_\alpha$, set $v=s_l$ and use the preceding-step subscript minus. The exact increment is
+\[
+ \begin{aligned}
+ R_l-R_-={}&-(U_v\otimes q_l)R_-\\
+ &+\big(a_-^2 H_v q_l\otimes\partial_\alpha s_{l-1}
+       -a_v^2 H_v(\partial_\alpha s_l)\otimes q_l\big)Y_- .
+ \end{aligned}
+\]
+To check the signs pair $E_v$ against $\nu(s_{l-1})$ and $\partial_\alpha\nu(v)$. These give $a_-q_l$ and $-a_v\partial_\alpha s_l$, respectively. The positive term projects the old normal part. The negative term differentiates the new normal in the increment of $V_l$.
+
+\note{Every term still contains an undifferentiated $q_l$. This gives one inverse frequency in the $L^2$ estimate on the connection increment.}
+
+\where{Section 10.2, (10.3)--(10.8).}
+
+\leaf{The time row in the source estimate}
+
+At scale $\mu=\mu_l$ put $[f]_{l,p}=\|f(t)\|_p+\mu^{-1}\|\partial f(t)\|_p$ and $L_l=\min(\sqrt\mu(B+\varepsilon),\varepsilon\mu^{2/3})$. Lecture 7 applies at each cutoff without the ray argument. It gives $[\partial s_l]_{l,\infty}+\mu d_l\lesssim L_l$, while $[q_l]_{l,2}\le\beta_l/\mu$. Differentiating the preceding recurrence costs
+\[
+ \|\partial R_l\|_\infty\le(1+C d_l)\|\partial R_-\|_\infty+C L_l^2 .
+\]
+A second derivative of $s_l$ costs $\mu L_l$ and is paired with $d_l$. Since $\sum_{k\le l} L_k^2\lesssim L_l^2$, iteration and the original increment give
+\[
+ [R_l]_{l,\infty}\lesssim\min((B+\varepsilon)^2,\varepsilon L_l),
+ \qquad [R_l-R_-]_{l,2}\lesssim L_l\beta_l/\mu .
+\]
+
+For the normalized frame no new derivative is needed. If $G_l=Y_l^T\bg_{s_l}Y_l$ is the Gram matrix, metricity expresses $\partial_\alpha G_l$ as $R_l^T\bg_{s_l}Y_l$ plus its transpose. Differentiating the Gram normalization therefore gives a smooth linear combination of entries of $R_l$.
+
+Approximate $w$ by $w^{[l]}=C_l\partial_xs_l$ using the solved time row $A^i(s_l)\partial_i s_l$ in the second form. Approximate $\mathcal S$ by $C'_l[R_l,\partial_xs_l]$ with smooth coefficient arrays in $s_l,Y_l$. In $R_l$ keep the actual derivatives $\partial_t s_k$ of all the stopped frames. These two time rows differ. We only telescope the approximants and impose no equation on them.
+
+Write $\Delta_l$ for successive increments from zero. The coefficient increments cost $C\beta_l/\mu$ in $[\,\cdot\,]_{l,2}$ by the product formula for $Y_l$. Changing the coefficient, the connection and the last factor in turn yields
+\[
+ [\Delta_l\mathcal S^{[\cdot]}]_{l,2}
+ \lesssim\beta_l\big((B+\varepsilon)^2 L_l/\mu+L_l^2/\mu+(B+\varepsilon)^2\big)
+ \lesssim\beta_l(B+\varepsilon)^2.
+\]
+Likewise $[\Delta_l w^{[\cdot]}]_{l,2}\lesssim\beta_l$. The middle term is the payoff for keeping the undifferentiated slope increment.
+
+\where{Section 10.2 supplies the full product estimates in (10.8)--(10.9).}
+
+\leaf{Turning increments into frequency decay}
+
+For $h=(\tau,z)$ let $\delta_h f(P)=f(P+h)-f(P)$, $J_\tau=J\cap(J-\tau)$ and
+\[
+ \mathfrak d(d)=\sum_l\min(1,d\mu_l)\beta_l,\qquad
+ X_J=\int_J(B+\varepsilon)^2dt .
+\]
+If $|h|\le d$ then, for nonempty overlap,
+\[
+ \sup_{J_\tau}\|\delta_h w\|_2\lesssim\mathfrak d(d),\qquad
+ \int_{J_\tau}\|\delta_h\mathcal S\|_2dt\lesssim X_J\mathfrak d(d).
+\]
+For $d\mu_l\le1$, integrate the derivative of the increment on the segment using the scaled estimates. Every translated time interval stays in $J$. For $d\mu_l>1$, bound the two values separately. Sum the telescoping series. This justifies using time translations despite having only an integrated bound on the source.
+
+At $d=r$ we get $D_j$ of Lecture 4. At $d=\theta/\mu_j$, $0<\theta\le1$, a stronger square sum is available,
+\[
+ \left(\sum_j\mu_j^{2/3}\mathfrak d(\theta/\mu_j)^2\right)^{1/2}
+       \lesssim\theta^{1/3}H_* .
+\]
+Indeed the kernel multiplying $h_l$ is $\min(\theta 2^{2n/3},2^{-n/3})$, $n=l-j$. It increases up to $n=\log_2(1/\theta)$ and decreases thereafter. Each side has geometric sum controlled by its peak $\theta^{1/3}$. Apply Young.
+
+The small power is obtained after summation. It would be wrong to require $\mathfrak d(\theta r)\lesssim\theta^{1/3}D_j$ for each $j$ uniformly in $\theta$. A single sufficiently high input defeats that assertion.
+
+\question{Take $h_L=1$ and all other $h_l=0$. For fixed $j$ and $\theta=2^{-k}$ with $L>j+k$, evaluate $\mathfrak d(\theta 2^{-j})/D_j$. Which output indices contribute most to the square sum?}
+\where{Section 10.2, (10.4)--(10.6). These inequalities do not use the conclusion $H_*\lesssim E_*$.}
+
+\lecture{Recovering a derivative of the slope}
+
+Use the chord average again, now for the entries of $w$. The profile width in this lecture can be chosen afresh, after fixing the constants of Lecture 11. On each inward half of a long enough $K\subset J$ define
+\[
+ \mathcal A f=\mathcal T f-(\mathcal T1)f,\qquad
+ U_{ab}=\mathcal A w_{ab},\qquad G_b=\sum_a U_{ab}e^a .
+\]
+Although the flat spatial profile integrates to zero, the actual graph integral $\mathcal T1$ can depend on the observation point. The subtraction ensures that $\mathcal A$ integrates $f(R)-f(P)$. It has a second effect,
+\[
+ [e_c,\mathcal A]f=[e_c,\mathcal T]f-([e_c,\mathcal T]1)f .
+\]
+So the commutator kernel of Lecture 10 acts on exactly the same difference. No derivative lands on that difference.
+
+The frame entries of $\mathcal LG_b$ are $\mathcal A\mathcal S_b$ plus the trace and difference of $[e_c,\mathcal A]w_{ab}-A_{ca}^d U_{db}$, with $A_{ca}^d$ the connection entries of Lecture 11. Insert the translation estimates of Lecture 12 at fixed displacement, then integrate over displacements. As $|h|\le2r$, $\mathfrak d(2r)\le2D_j$. The simultaneous derivative and connection weights integrate to $O(\mathcal I(J))$. Hence
+\[
+ \sup_D\|G\|_2\lesssim_\eta D_j,\qquad
+ \|\mathcal LG\|_{L^1(D,L^2)}\lesssim_\eta X_J D_j .
+\]
+For this step one only needs $|K|\ge8\eta r$ and the temporary bounds. The upper mass restriction on $K$ will enter when we ask for dispersion.
+
+\note{The one-form in Lecture 11 was an arbitrary input. The forms here are newly built, one family for each output scale. Only their small energy supplies the decay that was missing at the start of Lecture 12.}
+
+\where{Section 11.1, (11.1)--(11.3).}
+
+\leaf{Propagating energy through the midpoint}
+
+First use the entire $J$ for $K$. Write $\mathcal P_j=b_0(rD_x)$. Replacing the graph kernel by its flat version against the difference costs $C_\eta\varepsilon D_j$ in $L^2_x$ by the coefficient estimate of Lecture 11. The flat mass is zero. Replacing $w(t+r\tau)$ by $w(t)$ costs at most $C\mathfrak d(2\eta r)$ by the unit time mass. Thus
+\[
+ \sup_D\|U(t)-\mathcal P_jw(t)\|_2
+ \le C_\eta\varepsilon D_j+C\mathfrak d(2\eta r).
+\]
+Apply the energy estimate on each half to $G$ and compare at both ends. At the midpoint the two averages can differ. The same $\mathcal P_j w$ is available from both sides, so at most two applications suffice. The trace constant is independent of $\eta$. Invert on the annulus. If $|J|<8\eta r$ use translation directly from $t_*$. In either case
+\[
+ \sup_J\|P_j w\|_2\le C\|\mathcal P_j w(t_*)\|_2+
+ C\mathfrak d(8\eta r)+C_\eta(\varepsilon+X_J)D_j .
+\]
+For the initial square sum, put $R=|\xi|$. If $\lambda>R$ then $\lambda^{2/3}|b_0(\xi/\lambda)|^2\lesssim R^4\lambda^{-10/3}$. For $\lambda\le R$ use $R^{-4}\lambda^{14/3}$. Both geometric tails are bounded by $C R^{2/3}$ after summation. At $R=0$ every term vanishes.
+
+Plancherel, the separate ball estimate and Lecture 12 now give
+\[
+ W\le CE_*+[C\eta^{1/3}+C_\eta(\varepsilon+X_J)]H_*,
+ \qquad H_*\le C_*(E_*+W).
+\]
+Choose $\eta$ so the first error coefficient is at most $1/(4C_*)$ and the width restriction on the next page holds. Then take $e_*,m_*$ so small that the second is at most $1/(4C_*)$, using $X_J\le2(\mathcal I(J)+\varepsilon^2)$. Absorb to get $H_*\lesssim E_*$. This is the first premise of Lecture 4.
+
+\where{Section 11.2, especially (11.6). The factor $\eta^{1/3}$ comes from the whole square sum.}
+
+\leaf{Recovery is an integrated estimate}
+
+Now require $|K|+\mathcal I(K)\le\delta\lambda^{-1/3}$. For $|K|<8\eta r$, Bernstein costs $C\lambda |K|^{1/2}\beta_j\lesssim\lambda^{1/2}D_j$. Otherwise set $Z_j=\lambda^{2/3}D_j$. Lecture 11 gives $\|P_jG\|_{L^2(D,L^\infty)}\lesssim_\eta Z_j$. Write $V=\partial_xq$, $V_j=P_jV$ and $Y=\|V_j\|_{L^2(K,L^\infty)}$.
+
+Express $w$ by adjoining the solved time row to $V$ and multiplying by $a,e^T,e$. Convert $U$ back by $e^{-T}$ and keep the spatial rows. At the plane the composite on $V$ is $a_0 I$. The shifted coefficient differs from $a_0 K_\iota I$ by $O_\eta(\varepsilon)$ in $C_x^{1/3}$, as does the local subtraction coefficient from zero. Project before integrating. Since $\|S_jV\|_\infty\lesssim\lambda D_j$ and $\|(1-S_j)V\|_2\le D_j$, the weighted kernel in $L^1$ and $L^2$ gives
+\[
+ \|[P_j,C]V\|_\infty\lesssim[C]_{C^{1/3}}
+ (\lambda^{-1/3}\lambda D_j+\lambda^{2/3}D_j).
+\]
+Here the low contribution uses the first absolute weighted kernel norm, and the high contribution uses the square norm. In particular a high input can combine with a high coefficient to return to $P_j$. An estimate keeping only inputs near $j$ would miss this interaction.
+
+This holds for translated inputs too. Consequently $P_jG_{\rm sp}$ differs from $a_0\mathcal P_j\int k_\iota(\tau)V_j(t+r\tau)d\tau$ by at most $C_\eta\varepsilon(Y+Z_j)$ in time square on $D$. The solved row likewise gives $\|P_j\partial_t q\|_{L^2(K,L^\infty)}\lesssim Y+\varepsilon Z_j$. Integrating $\partial_t V_j=\partial_x P_j\partial_t q$ in the same norm costs $C\lambda\eta r(Y+\varepsilon Z_j)$. Invert on the annulus and combine halves,
+\[
+ Y\le C_\eta Z_j+\sqrt2(C\eta+C_\eta\varepsilon)Y .
+\]
+Make each error at most $Y/4$ in the order just specified. Restore the time row. This proves the second premise, hence the smooth estimate of Lecture 4.
+
+\question{Why would a uniform small bound on $\|V_j(t+r\tau)-V_j(t)\|_\infty/\|V_j(t)\|_\infty$ be false even for a single sinusoidal oscillation?}
+\where{Section 11.3, (11.7)--(11.9). No pointwise relative estimate is used.}

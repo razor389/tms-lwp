@@ -1,0 +1,129 @@
+\section{The endpoint Cauchy problem}\label{sec:introduction}
+
+Write $X=(\tau,z)\in\mathbb R^{1+3}$ and
+$m=\operatorname{diag}(-1,1,1,1)$. For a real height $\phi$ set
+$P=d_X\phi$ and $Q(P)=1+m^{-1}(P,P)$. The graph is timelike
+when $Q(P)>0$. Stationarity of its volume gives the equation
+\begin{equation}\label{eq:physical}
+ \partial_\alpha\big(Q(P)^{-1/2}m^{\alpha\beta}P_\beta\big)=0 .
+\end{equation}
+The metric is $\bg=m+P\otimes P$. Its volume form is
+$\sqrt Q\,d\tau\,dz$. Since
+\[
+ \sqrt Q\,\bg^{-1}
+   =\sqrt Q\,m^{-1}-Q^{-1/2}(m^{-1}P)\otimes(m^{-1}P),
+\]
+the columns on the right have zero divergence by
+\eqref{eq:physical} and symmetry of $\partial P$. Thus the graph
+coordinates are harmonic. We retain the time slices $\tau=\mathrm{const}$
+throughout.
+
+\begin{theorem}\label{thm:main}
+Put $r=5/3$. Given $M_0<\infty$ and $q_0>0$, there is a time
+$T_0>0$ depending only on these bounds with the following property.
+Let $(\phi_0,\phi_1)\in H^{r+1}(\mathbb R^3)\times H^r(\mathbb R^3)$
+be real and satisfy
+\[
+ G=(\phi_1,\partial_z\phi_0),\qquad \|G\|_{H^r}\le M_0,\qquad Q(G)\ge q_0 .
+\]
+On $J_0=[-T_0,T_0]$ there is a distributional solution of
+\eqref{eq:physical} with $(\phi,\partial_\tau\phi)(0)=(\phi_0,\phi_1)$,
+$Q(P)\ge3q_0/4$ and
+\[
+ \phi\in C(J_0,H^{r+1})\cap C^1(J_0,H^r),\qquad
+ P\in C(J_0,H^r)\cap C^1(J_0,H^{r-1}).
+\]
+The solution is unique even among distributional graphs with
+the same traces for which $d_X\phi$ belongs locally to
+$L^\infty_\tau H^r_z$ and $Q(d_X\phi)$ has positive essential
+infimum on each compact subcylinder, up to the included faces.
+The data to solution map is continuous in the displayed spaces
+on a common interval about each datum.
+
+For two solutions so constructed with the same bounds and
+$\tau_*,\tau\in J_0$, differences satisfy
+\begin{equation}\label{eq:bothfaces}
+ \begin{aligned}
+ \|\delta P(\tau)\|_2&\le C\|\delta P(\tau_*)\|_2,\\
+ \|\delta\phi(\tau)-\delta\phi(\tau_*)\|_2
+    &\le C|\tau-\tau_*|\|\delta P(\tau_*)\|_2 .
+ \end{aligned}
+\end{equation}
+Here $C$ depends only on $M_0,q_0$.
+\end{theorem}
+
+The invariant scaling $\phi(X)\mapsto R^{-1}\phi(RX)$ fixes
+the homogeneous height norm at order $5/2$. The exponent in
+Theorem~\ref{thm:main} is the endpoint of a spacetime estimate,
+one sixth of a derivative above scaling. We make no assertion
+of sharpness for the Cauchy problem. Ai, Ifrim and Tataru
+\cite[Theorem 1.3]{ait} proved local well-posedness for graphs
+at $s>11/4$ in three space dimensions. In a formulation allowing
+higher codimension, Moschidis and Rodnianski
+\cite[Theorems 3.2 and 3.3, Section 4]{mr} obtained existence
+for $s>8/3$ in a balanced gauge and a geometric uniqueness
+result with its own hypotheses. Their small-data theorem is
+formulated on a torus. We do not transfer spacetime bounds
+between those time slices and the ones used here.
+
+This paper is a sequel to \cite{I}, which treats the strict
+inequality $s>8/3$ in graph coordinates. We use its frame and
+energy estimates, its construction of comparison waves, and the
+short interval estimate for one-forms. We specify the inputs where
+they enter. The strict Cauchy theorem itself gives no uniform time
+by taking $s$ down to $8/3$. Our data carry no additional frequency
+weight.
+
+\subsection{How the logarithm is paid}\label{subsec:idea}
+
+On an interval $K$ near a plane the energy argument requires
+\[
+ x_K=\sum_{j\ge0}2^j\|P_j q\|_{L^2_K L^\infty_x}^2 ,
+\]
+where $q$ is the slope relative to the plane and $P_j$ is the
+spatial projection at frequency $2^j$. Write $\lambda=2^j=\nu^3$.
+At this order the energy bound allows a total observation cost
+of order $\nu$ in squared units after one derivative is removed.
+A single comparison wave on a time interval of length $d$ costs
+$O(\log(1+\lambda d))$. A count of order $\nu$ intervals can
+therefore lose a full logarithm in $x_K$.
+
+We choose intervals longer by a factor of order $1+j$.
+The usual forcing estimate can be large there. To see when
+this matters, look for a component of the graph wave at the
+lower frequencies responsible for the forcing. Its presence
+in a ball at any time in the interval either costs energy
+through the equations or forces a definite amount of energy to
+remain in a larger ball throughout the interval. A similar
+alternative holds for the observed wave. If their velocities
+are separated, a product of two stress currents bounds the
+total contribution of such encounters. In particular the two
+spatial suprema need never occur at the same time.
+
+This use of products of waves is motivated by the geometric
+bilinear estimates of Klainerman, Rodnianski and Szeftel
+\cite[Section 11, especially Remark 11.1]{krs}. Here we integrate
+a current on two copies of a time slice. The positivity comes
+from the relative velocity in the two spatial variables.
+The currents are those of one-forms with divergence and curl
+sources. There is no vacuum curvature identity in the argument.
+
+Where the relative velocity argument leaves a significant
+interaction, the observed direction is nearly parallel to
+every significant lower wave. This is precisely where the
+two leading errors in the phase have small null contractions.
+Where no lower wave is detected one can retain the two entire
+propagation signs. In either case one launch suffices on the
+longer interval. The residual is small enough to be observed
+on the shorter pieces.
+
+Sections~\ref{sec:inputs} and~\ref{sec:grid} isolate the analytic
+inputs and the choice of scales. Sections~\ref{sec:projections}
+and~\ref{sec:currents} give the directional decomposition and
+the relative velocity estimate. Section~\ref{sec:optics} treats
+the remaining directions. In Section~\ref{sec:observation} we
+return to the graph and sum over frequencies. The final three
+sections construct the flow. We compare solutions launched at
+different planes and different times. This lets us identify a
+rough local solution by differentiating its value transported to
+one fixed time, using only comparison in $L^2$.

@@ -1,0 +1,138 @@
+\section{Identification of local solutions}\label{sec:uniqueness}
+
+We have so far compared only solutions obtained by construction.
+For a competing solution we know neither its spacetime norm nor
+the strong continuity of its highest derivatives. We use local
+data at every time as new initial values and make the comparison
+at a single fixed target.
+
+\subsection{Traces and compatible extensions}\label{subsec:traces}
+
+Work on a compact cylinder in the domain of a distributional
+graph with the local bounds of Theorem~\ref{thm:main}. Write
+$P=(v,w)$, $w=\partial_z\phi$, and $\pi=-v/\sqrt Q$.
+By \eqref{eq:physical} and the mixed curl,
+\[
+ \partial_\tau(\pi,w)=
+ (-\operatorname{div}_z(w/\sqrt Q),\partial_z v),\qquad
+ v=-\pi\sqrt{(1+|w|^2)/(1+\pi^2)} .
+\]
+The right side of the differential equation is locally in
+$L^\infty_\tau L^2_z$ by the spatial chain rule and the positive
+margin. The inverse is smooth on bounded sets. We therefore
+recover $P$ locally Lipschitz in time into $L^2$ up to both
+faces. By weak compactness the local $H^r$ bounds pass to all
+slices. Interpolation gives local continuity into $H^b$ for
+each $b<r$, hence into both $H^1$ and continuous functions.
+This recovers the pointwise margin and makes the right side
+continuous in local $L^2$. The time difference quotient of
+the inverse has a Taylor remainder bounded in $L^2$ by the
+supremum of the increment times its $L^2$ Lipschitz constant.
+Thus $P$ is locally $C^1$ into $L^2$, with one-sided derivatives
+at included faces. The continuous derivatives give a $C^1$
+representative of $\phi$ by taking local primitives. In particular
+the full slope trace is meaningful. Solving the time row gives
+\begin{equation}\label{eq:solved}
+ \partial_\tau w_i=\partial_i v,\qquad
+ (1+|w|^2)\partial_\tau v=
+ 2vw_i\partial_i v+(Q\delta_{ij}-w_iw_j)\partial_i w_j .
+\end{equation}
+Indeed the differential of the physical flux is $Q^{-1/2}\bg^{-1}$
+and $Q\bg^{00}=-(1+|w|^2)$.
+
+Fix a center $z_*$, a slice $s$ and a radius $R\le1/2$.
+Write $y=(z-z_*)/R$ for the scaled spatial variable in what follows.
+Let $\eta$ be a fixed smooth cutoff equal to one on $|y|\le2$
+and supported in $|y|<3$. With $p=P(s,z_*)$ set
+\begin{equation}\label{eq:extension}
+ \begin{aligned}
+ H_*(y)&=R^{-1}(\phi(s,z_*+Ry)-\phi(s,z_*))-p'\cdot y,\\
+ E_*&=(\eta(v(s,z_*+Ry)-p_0),\partial_y(\eta H_*)).
+ \end{aligned}
+\end{equation}
+If $\zeta P(s)$ is a spatial cutoff equal to $P(s)$ on $B_{4R}(z_*)$
+with $H^r$ norm at most $M_1$, then
+\begin{equation}\label{eq:small}
+ \|E_*\|_{H^r}\le C R^{1/6} M_1 .
+\end{equation}
+To see this put $V(y)=(\zeta P)(s,z_*+Ry)$. Its homogeneous
+$\dot H^r$ norm is at most $R^{r-3/2}M_1$.
+On $B_3$ the centered low part $P_0 V(y)-P_0 V(0)$ and
+its first two derivatives are bounded by $C\|V\|_{\dot H^r}$.
+In Fourier inversion use the factor $O(|\xi|)$ at the origin
+and $\int_{|\xi|\le2}|\xi|^{2-2r}\,d\xi<\infty$.
+The high part has $H^r$ norm at most $C\|V\|_{\dot H^r}$,
+which controls its point value as well. This suffices for
+$\eta(V-p)$. For $H_*\partial_y\eta$ use the exact gradient
+$\partial_yH_*=V_{\rm sp}-p'$ on the ball. Its $H^1$ norm
+there and the bound on $H_*$ obtained by integration from
+zero control this product in $H^2$. This proves \eqref{eq:small}
+and works with any fixed larger pair of radii if $\zeta=1$
+on the support ball.
+
+\subsection{Comparison at a fixed target}\label{subsec:target}
+
+\begin{lemma}\label{lem:agree}
+Two graphs in the local uniqueness class of
+Theorem~\ref{thm:main} agreeing in slope at the base of a
+compact common cone of speed one agree in slope throughout it.
+Their height difference is constant there.
+\end{lemma}
+
+\begin{proof}
+First work on a segment from $\tau_*$ to $\tau$ with
+$d=|\tau-\tau_*|<R$ about a center $z_*$. Take a common
+local bound $M_1$ as in \eqref{eq:small} valid on the segment
+and a common positive margin $q_1$. Take
+$A_1=1+C_{\rm emb}M_1$ and $R$ small enough that the right
+side of \eqref{eq:small} is at most $c_B$ from \eqref{ev:reserve}.
+We can work with a single cutoff on a larger cylinder and then
+decrease $R$.
+
+For one such graph and each $s$ between the two faces construct
+the solution of Proposition~\ref{ev:plane} with slope $p+E_*$
+at $s$ in the common scaled physical coordinates
+$((\sigma-\tau_*)/R,(z-z_*)/R)$. Divide the height by $R$,
+so the slope is unchanged. Write $Y_s$ for its full slope back
+in physical variables. It is defined up to time distance $R$
+in either direction from $s$, and $Y_s(s)=P(s)$ on $B_{2R}(z_*)$.
+At that face \eqref{eq:solved} gives the same time derivative
+in $L^2(B_R)$ for $Y_s$ and $P$, since their spatial derivatives
+coincide there.
+
+Consider the function $s\mapsto Y_s(\tau)|_{B_{R-d}}$ into $L^2$,
+using balls centered at $z_*$. Compare the launches at $s$
+and $s+\delta$ from the common face $s+\delta$ on the base ball
+of radius $R'=R-|s+\delta-\tau_*|$. Both constructions exist on
+the comparison segment, even when it crosses $s$. Since
+$R'-|\tau-s-\delta|=R-d$, \eqref{ev:balls} gives
+\[
+ \begin{aligned}
+ \|Y_{s+\delta}(\tau)-Y_s(\tau)\|_{L^2(B_{R-d})}
+ &\le C_B\|P(s+\delta)-Y_s(s+\delta)\|_{L^2(B_{R'})}\\
+ &=o_s(|\delta|).
+ \end{aligned}
+\]
+The equal derivatives on $B_R$ suffice for the last step.
+The target map is therefore constant, by testing against fixed
+$L^2$ functions, with one-sided continuity at both ends.
+Consequently $P(\tau)=Y_{\tau_*}(\tau)$ on $B_{R-d}$.
+If two original graphs agree on $B_R$ at $\tau_*$, the two
+launches at $\tau_*$ agree at $\tau$ on $B_{R-d}$ by
+\eqref{ev:balls}. The construction outside the base ball can
+be different.
+
+Finally fix a point strictly inside the given cone. The cone of
+dependence of this point back to the base has a positive spatial
+buffer along its sides. On a compact neighborhood choose uniform
+cutoff bounds and one sufficiently small $R$, using a finite
+cover. Propagate equality in steps of length at most $R/2$.
+Indeed if the current ball has radius $b\ge R$, the balls of
+radius $R$ centered at distances at most $b-R$ lie in it,
+and after a step of length $a$ their interiors of radius $R-a$
+cover the open ball of radius $b-a$. Choose $R$ smaller than
+the buffer, so $b\ge R$ through the time in question, using
+a slightly enlarged cone of dependence still inside the original.
+Continuity gives the boundary and the tip. The height assertion
+follows from equality of all first derivatives.
+\end{proof}

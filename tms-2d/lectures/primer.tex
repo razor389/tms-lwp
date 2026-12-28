@@ -1,0 +1,69 @@
+\extra{A first pass through the notation}
+
+\subhead{Vectors, covectors and signs}
+
+At a point of the graph a tangent vector $V=V^\alpha\partial_\alpha$ is a possible velocity. A covector $p=p_\alpha dx^\alpha$ is a linear measurement of velocities, $p(V)=p_\alpha V^\alpha$. The gradient vector of $f$ for the spacetime metric $\bg$ is $Hdf$ with components $H^{\alpha\beta}\partial_\beta f$, where $H=\bg^{-1}$. For the flat metric $m$ the time entry changes sign when raised. For example $u=x\cdot\omega-t$ has $du=(-1,\omega)$ and $m^{-1}du=(1,\omega)$.
+
+Negative, zero and positive squared lengths distinguish timelike, null and spacelike nonzero vectors. Future causal vectors have positive time component in our charts. The slice $\Sigma_t$ carries a positive definite metric $g$, its connection $\nabla$ and its own second fundamental form $k$. The slice normal $T=-nHdt$ has $\bg(T,T)=-1$ by $n^{-2}=-H^{00}$. Normalization matters. For an optical function $u$ with $H(du,du)=0$ and $T(u)<0$, set
+\[
+ L'=Hdu,\quad b^{-1}=-T(u),\quad L=bL'=T+N .
+\]
+Indeed $\bg(L,T)=-1$ so $N$ is tangent to the slice and $g(N,N)=1$. It is normal there to a level curve of $u$. The time lapse $n$ and null lapse $b$ are generally different.
+
+\subhead{What the indices measure}
+
+The spacetime frame $e_a$ has $\bg(e_a,e_b)=m_{ab}$. Summing frame entries in a norm means a positive Euclidean sum. Taking a trace means contracting with $m^{ab}$. For instance the squared length of $G=dt+dx^1$ vanishes in the flat metric while its component norm squared is two. This distinction explains why Lecture 5 builds a positive energy current and Lecture 14 keeps a signed contraction.
+
+\note{The ambient normal $\nu$ of the graph is spacelike. Its second form $\Theta$ has three by three entries here. The slice normal $T$ lives within the graph, and the section normal $N$ lives within a slice.}
+
+\leaf{The connection in coordinate calculations}
+
+The coordinate tangent vectors of an immersion are $X_\beta=\partial_\beta X$. Decompose their derivatives into tangent and normal parts,
+\[
+ \partial_\alpha X_\beta=\mathbf\Gamma^\gamma_{\alpha\beta}X_\gamma+
+                         \Theta_{\alpha\beta}\nu .
+\]
+Differentiate $V^\beta X_\beta$ and keep its tangential coefficients. Requiring the ordinary product rule for $G(V)$ then determines the derivative on a covector,
+\[
+ \bD_\alpha V^\gamma=\partial_\alpha V^\gamma+
+      \mathbf\Gamma^\gamma_{\alpha\beta}V^\beta,\qquad
+ \bD_\alpha G_\beta=\partial_\alpha G_\beta-
+      \mathbf\Gamma^\gamma_{\alpha\beta}G_\gamma .
+\]
+Each additional lower index contributes its own minus term. The connection is symmetric in $\alpha,\beta$ since mixed derivatives commute. Differentiating the ambient Gram matrix gives $\bD\bg=0$. This is metricity and allows raising indices through $\bD$.
+
+For a scalar, the first covariant derivative is $df$ and the second is $\partial_{\alpha\beta}f-\mathbf\Gamma^\gamma_{\alpha\beta}\partial_\gamma f$. Taking the metric trace gives the wave operator $\wave$. One can equally compute it by divergence. Indeed for $\varrho=\sqrt{|\det\bg|}$,
+\[
+ \partial_\alpha\log\varrho
+  =\tfrac12 H^{\mu\nu}\partial_\alpha\bg_{\mu\nu}
+  =\mathbf\Gamma^\mu_{\alpha\mu},\qquad
+ \bD_\alpha V^\alpha=\varrho^{-1}\partial_\alpha(\varrho V^\alpha).
+\]
+The first equality follows by differentiating a determinant and the second by differentiating the Gram matrix. Insert $V=Hdf$ to recover the density formula of Lecture 3. It is also the reason for the divergence term when a frame derivative moves through an integral.
+
+Curvature measures the failure of covariant derivatives to commute. Our convention is $\bR(A,B,U,V)=\bg(A,([\bD_U,\bD_V]-\bD_{[U,V]})B)$. In ambient flat space only the tangential projections introduce this failure. Comparing the tangent parts of the two third derivatives of $X$ gives the Gauss identity of Exercise 3.
+
+\leaf{A guide to the estimates}
+
+\subhead{Time outside and frequency inside}
+
+Write $A\lesssim B$ for $A\le CB$ with $C$ independent of frequency and the particular higher smooth norms. A subscript names an additional dependence. For the mixed norm $\|f\|_{2,\infty}$ take the spatial supremum first and the time square integral second. In $\sum_j\sup_t\|f_j(t)\|_2^2$ each block may peak at its own time. For $N$ blocks of unit spatial norm supported in disjoint time intervals, this sum can be $N$ even when $\sup_t\sum_j\|f_j(t)\|_2^2=1$.
+
+\subhead{Two elementary kernel estimates}
+
+For $K_\lambda(x)=\lambda^2 K(\lambda x)$ with $K$ rapidly decreasing in two dimensions, substitution gives
+\[
+ \||x|^\alpha K_\lambda\|_p=\lambda^{2-2/p-\alpha}\||x|^\alpha K\|_p.
+\]
+If $P$ is convolution with $K_\lambda$ then $[P,C]f=P(Cf)-C(Pf)$ contains $C(x-y)-C(x)$ inside the integral. For $C$ spatially $1/3$-Hölder this buys $|y|^{1/3}$. Use the identity with $p=1,2$ to predict the two powers in Lecture 13.
+
+For an integral kernel $K(t,s)$ with both absolute integrals bounded by $A$, Cauchy--Schwarz against $|K(t,s)|ds$ gives
+\[
+ \left|\int K(t,s)f(s)\,ds\right|^2
+     \le A\int |K(t,s)|\,|f(s)|^2ds .
+\]
+Integrate in $t$ and swap the integrals to get operator norm at most $A$ on $L^2$. This is Schur's test. Replacing integrals by sums gives its matrix version. When it is applied to $TT^*$ one takes the square root to bound $T$.
+
+\subhead{A recurring logical step}
+
+An estimate $X\le A+\theta X$ with $\theta<1$ bounds a finite $X$. Prove finiteness before absorbing. A nonlinear bound $X\le A+C X^2$ also allows large values. Follow $X$ continuously from small initial data and exclude a first crossing. These two arguments occur separately in Lectures 11 and 4.

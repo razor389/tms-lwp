@@ -19,6 +19,7 @@ MASTERS = {
     "tms-2d": "tms-2d/paper/tex/endpoint.tex",
     "tms-3d": "tex/endpoint.tex",
     "tms-3d-lower": "tms-3d-lower/publication/main.tex",
+    "tms-3d-endpoint": "tms-3d-lower/endpoint/main.tex",
 }
 START, END = "<!-- papers:start -->", "<!-- papers:end -->"
 
@@ -32,6 +33,9 @@ def inputs(name):
     master = Path(MASTERS[name])
     sources = {}
     pending = [master, Path("tex/krs.sty"), Path("papers/print.tex")]
+    layout = Path(f"papers/{name}-print.tex")
+    if (ROOT / layout).is_file():
+        pending.append(layout)
     while pending:
         path = (ROOT / pending.pop()).resolve().relative_to(ROOT)
         if path.as_posix() in sources:
@@ -79,6 +83,7 @@ def table(records):
         ("tms-2d", "Two dimensions", r"$H^{7/3}\times H^{4/3}$"),
         ("tms-3d", "Three dimensions", r"$H^{11/4}\times H^{7/4}$"),
         ("tms-3d-lower", "Three dimensions", r"$H^s\times H^{s-1}$ for $s>8/3$"),
+        ("tms-3d-endpoint", "Three dimensions", r"$H^{8/3}\times H^{5/3}$ (unweighted endpoint)"),
     ]:
         rec = records[name]
         rows.append(f"| {space} | {data} | [PDF, {rec['pages']} pp.](papers/{name}.pdf) "
@@ -122,8 +127,14 @@ def compile_paper(name, sources, stage):
     master = Path(MASTERS[name])
     work = stage / master.parent
     paths = set()
+    layout = f"papers/{name}-print.tex"
+    driver = r"\input{_print.tex}"
+    if layout in sources:
+        driver += r"\input{_layout.tex}"
     for key, data in sources.items():
         target = work / "_print.tex" if key == "papers/print.tex" else stage / key
+        if key == layout:
+            target = work / "_layout.tex"
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(data)
         if target.suffix != ".bib":
@@ -145,7 +156,7 @@ def compile_paper(name, sources, stage):
     for step in range(6):
         run("pdflatex", "-no-shell-escape", "-interaction=nonstopmode", "-file-line-error",
             "-halt-on-error", "-recorder", "-jobname=" + base,
-            r"\input{_print.tex}\input{" + master.name + "}")
+            driver + r"\input{" + master.name + "}")
         if step == 0 and use_bibtex:
             run("bibtex", base)
             blg = (work / (base + ".blg")).read_text(errors="replace")
@@ -184,7 +195,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--check", action="store_true", help="verify the existing edition without writing")
-    mode.add_argument("--force", action="store_true", help="rebuild all three papers")
+    mode.add_argument("--force", action="store_true", help="rebuild all papers")
     args = parser.parse_args()
     original = INDEX.read_bytes()
     before = MANIFEST.read_bytes() if MANIFEST.exists() else b"{}"
@@ -200,7 +211,7 @@ def main():
             print(f"Stale {name}: {', '.join(issues)}")
         if stale or update_index(records, original) != original:
             raise SystemExit("Reader PDFs or index out of date. Run python -B tools/build_papers.py")
-        print("PASS  three reader PDFs, manuscript inputs, shared style, bibliography and index")
+        print(f"PASS  {len(MASTERS)} reader PDFs, manuscript inputs, shared style, bibliography and index")
         return
     if not stale and update_index(records, original) == original:
         print("Reader PDFs and index are current.")

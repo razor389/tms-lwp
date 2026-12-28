@@ -1,0 +1,170 @@
+\section{The Cauchy problem in physical coordinates}\label{sec:assembly}
+
+\subsection{The data on a lattice}\label{subsec:lattice}
+
+We prove Theorem~\ref{thm:main}. Set $A_1=1+C_{\rm emb} M_0$,
+$q_1=q_0$ and choose $R=2^{-k}\le1/2$ so small that
+$C(1+M_0)R^{1/6}\le c_B$ for the cutoff below.
+Take $T_0=R/2$, $z_i=Ri$, $i\in\mathbb Z^3$, and
+$V=G(R\,\cdot)$. In \eqref{eq:extension} take $s=0$, $z_*=z_i$
+and a cutoff $\eta$ equal to one on $B_4(0)$ and supported in
+$B_8(0)$. Write $p_i=V(i)$, $H_i=H_*$ and $E_i=E_*$.
+The proof of \eqref{eq:small} gives the smallness of each $E_i$
+needed for \eqref{ev:balls}. We also have
+\begin{equation}\label{eq:list}
+ \sum_i(|p_i|^2+\|E_i\|_{H^r}^2)
+ \lesssim \|V\|_{H^r}^2
+ \simeq R^{1/3}(\|G\|_{\dot H^r}^2+R^{-2r}\|G\|_2^2).
+\end{equation}
+
+Here is a proof including the samples. For a fixed smooth compact
+cutoff $\xi$, the map $V\mapsto(\xi V(i+\cdot))_i$ is bounded
+from $H^r$ to $\ell_i^2 H^r$ by bounded overlap and the product
+rule at orders zero and two, then Hilbert space interpolation.
+Take $\xi=1$ on $B_8(0)$. Embedding gives the sample bound and
+controls the centered fields in $\ell_i^2 L^\infty(B_8)$.
+The gradient of $H_i$ is the centered spatial field, so the
+same bound by integration gives $\ell_i^2 L^2(B_8)$ control of
+$H_i$. One more derivative of the field gives the remaining
+$H^2$ bound for $H_i\partial_y\eta$. This proves \eqref{eq:list}.
+The map to $(p_i,E_i)_i$ is linear, so at fixed $R$ both lists
+converge strongly in the indicated spaces for converging data.
+
+\subsection{Agreement and synthesis}\label{subsec:glue}
+
+With $(\sigma,y)=(\tau/R,z/R-i)$ take the solution of
+Proposition~\ref{ev:plane} for $p=p_i$ and
+$v_i=(C_p^{-T}E_i)\circ D_p^{-1}$, with initial height
+$(\eta H_i)\circ D_p^{-1}$. This height belongs to $H^{r+1}$
+by compact support and the gradient bound. Write $q^i=dF_i$
+and define
+\begin{equation}\label{eq:patch}
+ \begin{aligned}
+ \phi^i&=\phi_0(z_i)+R\big[p_i\cdot(\sigma,y)+F_i(C_p(\sigma,y))\big],\\
+ d_X\phi^i&=p_i+U_i(\sigma,y),\qquad U_i=C_p^T q^i\circ C_p .
+ \end{aligned}
+\end{equation}
+The normalized velocity subtracts $\beta_p\cdot\partial_y(\eta H_i)$
+before division by $n_p$. The pullback cancels that term and
+restores both original traces on $B_{4R}(z_i)$. The weak divergence
+pairing transforms by $R^3/\det C_p$ with the flux
+$\mathcal P$ of \eqref{eq:chartpde}. On time faces the factor
+including the time component and the spatial Jacobian is
+$(R^3/\det C_p)n_p\det D_p/R^3=1$.
+The patches solve \eqref{eq:physical} on all of $J_0$ with
+$Q\ge3Q_p/4$ since $n_p\le1$. They agree on overlaps of
+\[
+ \{(\tau,z):\tau\in J_0,\ |z-z_i|<4R-|\tau|\}.
+\]
+Indeed for a point common to two sets take a base ball centered
+at its spatial position with radius strictly between $|\tau|$
+and the smaller distance to the two initial ball boundaries.
+Lemma~\ref{lem:agree} identifies the slopes and the restored
+heights on the resulting cone. These sets cover the slab, so
+we obtain a solution by locality. The same lemma gives uniqueness
+at every point by a cone from the initial slice.
+
+Let $\zeta$ now be smooth and supported in $B_2(0)$ with
+$\sum_i\zeta(z/R-i)=1$, obtained by normalizing translates
+of a bump positive on the closed unit ball. Write
+$\mathcal T_R W=\sum_i\zeta(y)W_i(\sigma,y)$ with each summand
+in its own coordinates. Then
+\[
+ P=\mathcal T_R(p+U),\qquad
+ \partial_X P=R^{-1}\mathcal T_R(\partial_{\sigma,y}U) .
+\]
+The derivatives of the partition cancel by agreement.
+We estimate each of these two series separately.
+
+For $K\subseteq J_0$, $Y(K)=L^{p_t}_K L^{p_x}_z$ with
+$(p_t,p_x)=(\infty,2)$ or $(2,\infty)$, and $0<b<2$,
+\begin{equation}\label{eq:synth}
+ \begin{aligned}
+ &\mu_j^b\|P_j\mathcal T_R W\|_{Y(K)}\\
+ &\quad\lesssim R^{1/p_t+3/p_x-b}
+ \sum_{l\ge0} k_b(j-k-l)\mu_l^b
+ \left(\sum_i\|P_l W_i\|_{Y(K/R)}^2\right)^{1/2},\\
+ & k_b(a)=2^{-(2-b)a_+-b(-a)_+}.
+ \end{aligned}
+\end{equation}
+Use $d\sigma,dy$ in the cell norm. A separate list of constants
+$p_i$ enters at $l=0$ with norm $(|K|/R)^{1/p_t}|p_i|$ for each
+cell. To prove the estimate use finite sums at one input $l$.
+Bound the sum before projection by bounded overlap and take
+the square sum of cell norms outside the time norm since
+$p_t\ge2$. This gives the low output estimate, including zero,
+using the kernel mass of $P_j$. For $j>k+l$ apply the
+Laplacian to each product at cost $C(\mu_l/R)^2$ by Bernstein
+and invert on the output at cost $C\mu_j^{-2}$.
+
+The spatial changes of chart shift the block indices by at
+most a bounded amount, including at the ball. The time row of
+$\partial_{\sigma,y}U_i$ uses both $n_p\partial_t$ and
+$(D_p\beta_p)\cdot\partial_x$. The observation on $K/R$ uses
+time $n_p K/R$ in the chart. With $h_*=|K|/R$ the normalization
+is $n_p^{-1/2}h_*^{-1/6}=n_p^{-1/3}(n_ph_*)^{-1/6}$.
+Thus \eqref{ev:tail}, with finite index shifts at both input
+and output, controls the square sum of the three cell norms
+in Proposition~\ref{ev:plane} by $C\sum_i\|E_i\|_{H^r}^2$.
+The shifts are justified by inserting the intersecting annuli
+before projecting and using the uniform kernel masses on both
+spatial spaces.
+
+Apply \eqref{eq:synth} with $b=r,r-1$ for the energy and
+full derivative and $b=1/2$ for observation. Take the interval
+supremum in each block separately, bounding it on the right by
+the individual suprema after inserting
+$|K|^{-1/6}=R^{-1/6} h_*^{-1/6}$. The constants then have
+scaled time factor $h_*^{1/3}\le1$. The net power of $R$ is
+$-1/6$ in all three estimates, including the outside $R^{-1}$
+for the derivative. Young's inequality and \eqref{eq:list} give
+\begin{equation}\label{eq:physicalbound}
+ \|P\|_{X_r(J_0)}+\|\partial_XP\|_{X_{r-1}(J_0)}
+       +\mathcal N(P)
+ \lesssim \|G\|_{\dot H^r}+R^{-r}\|G\|_2 .
+\end{equation}
+Indeed the estimates for omitted cells tend to zero by
+\eqref{eq:list}, and frequency truncations converge by square
+summability. The limits agree locally with the two series by
+local finiteness. Since the finite cell sums are strongly
+continuous into $H^r$ and $H^{r-1}$ respectively, their limits
+are as well. Integration from $\phi_0$ gives $\phi\in C^1 H^r$.
+Estimate $P_0\phi$ by this integral, and invert the spatial
+gradient on each positive block to obtain $\phi\in C H^{r+1}$.
+
+\subsection{Continuity without comparing the charts}\label{subsec:continuity}
+
+In scaled physical coordinates any two times of $J_0$ are at
+distance at most one, and every patch coincides with the
+solution on $|y|<3$ through both faces. Apply \eqref{ev:balls}
+to two constructions in each cell with base radius three,
+leaving radius at least two. Include the constant $\phi_0(z_i)/R$
+in the scaled height. After restoring units, sum the squared
+comparisons using bounded overlap on the base and coverage at
+the target. This proves \eqref{eq:bothfaces}.
+
+Take convergent data and their limit. By embedding choose common
+bounds, decreasing $q_0$ if necessary, and one $R$ for the family
+after dropping finitely many terms. The sequences
+$(\mu_l^r(\sum_i\|P_lE_i\|_2^2)^{1/2})_l$ have uniformly small
+$\ell^2$ tails by \eqref{eq:list} on differences. Thus the
+squared block bounds in \eqref{ev:tail}, summed in $i$ with
+the bounded index shifts, also have uniformly small tails.
+Indeed split the input at half the tail index and use geometric
+decay below the split. The same reasoning with $k_b$ in
+\eqref{eq:synth} gives this property for each term of
+\eqref{eq:physicalbound} since $k$ is fixed. We have used
+convergence of the initial data here. Boundedness alone gives
+no uniform tail even at the initial face.
+
+By \eqref{eq:bothfaces} the physical slopes converge in $C L^2$.
+At each fixed $j$, Bernstein bounds the normalized observation
+of a slope difference by $C\mu_j^2 |J_0|^{1/3}\|\delta G\|_2$.
+The tails just proved give convergence in $X_r$ and $\mathcal N$.
+In \eqref{eq:solved} the coefficients converge uniformly and
+the spatial derivatives in $C L^2$. Thus the time derivatives
+converge in $C L^2$, and the tails upgrade this to $X_{r-1}$.
+The height ball and annuli are treated as for existence. This
+proves continuity in Theorem~\ref{thm:main}. Uniqueness
+identifies any two admissible choices of radius on the common
+interval, and time translation gives the local flow law.

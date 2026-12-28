@@ -1,0 +1,98 @@
+\lecture{Who is unique, and how do the planes fit together?}
+
+Return to physical graph time. Suppose only the comparison class of Lecture 1. Locally write $v=\phi_t$, $z=\partial_x\phi$, $h=(1+|z|^2)^{1/2}$, $w=v/h$, $Y=z/h$. We know $|w|<1$ almost everywhere. A limiting slope might attain equality, which we call contact. We cannot begin by differentiating a reciprocal of $\sqrt Q$ there.
+
+First $z_t=\partial_xv$ is locally bounded in $H^{1/3}$. After spatial cutoff the time primitive is Lipschitz into this space. Interpolate with the uniform $H^{4/3}$ bound. This gives continuity into every $H^b$ below $4/3$, in particular into $C_x^0$ by choosing $b>1$. For the remaining component use
+\[
+ M=\frac{w}{\sqrt{1-w^2}},\qquad j=\frac{Y}{\sqrt{1-w^2}},
+ \qquad \partial_t M=\partial_i j^i.
+\]
+For a smooth nonnegative unit mass test $\eta$ in a compact interior ball, $t\mapsto\int M\eta\,dx$ has distributional derivative $-\int j^i\partial_i\eta\,dx$ locally in $L^1_t$, so has a continuous representative in the interior.
+
+Choose one such test on every rational ball and take a common full-measure set of times on which all these integrals agree with their representatives and the slope bounds hold. Approaching an interior time along this set, the slope has locally uniform subsequential limits. Fourier tails after cutoff are $O(L^{-1/3})$ and the low parts are equicontinuous.
+
+If two limits of $w$ differed, the two sequences would eventually be separated in order by a fixed positive amount on some rational ball. The momentum function has derivative $(1-w^2)^{-3/2}\ge1$ on the open interval. The tested momenta would also stay separated, contradicting continuity. This argument evaluates momentum only at good times. It selects a unique continuous interior representative by approximation, even if a limit reaches contact.
+
+\where{Section 15.1. No integrability of the current at the terminal faces was assumed.}
+
+\leaf{Ruling out a singular acceleration at contact}
+
+On a strictly timelike subcylinder, the spatial chain rule gives $\partial_i j^i\in L^\infty_tL^2_x$ locally. Invert the momentum by $w=M/\sqrt{1+M^2}$ and apply the time chain rule on almost every time line. Expanding the divergence gives
+\[
+ \partial_t w=wY^i\partial_iw+(1-w^2)\partial_iY^i=:G .
+\]
+Here $|G|\lesssim|\partial_x(v,z)|$ with bounded slope. A formula away from a null set does not by itself exclude a singular distribution supported on that set.
+
+Choose smooth $\rho_\epsilon$ with $\rho_\epsilon(0)=0$, derivative between zero and one, equal to one for $|w|\le1-2\epsilon$ and zero for $|w|\ge1-\epsilon$. Then
+\[
+ \partial_t\rho_\epsilon(w)=\rho_\epsilon'(w)G
+\]
+throughout the interior. Near contact the truncated function is constant by continuity. Elsewhere use the strict equation. Pass to the limit using uniform convergence of the functions on $[-1,1]$ and dominated convergence of the right sides, since $|w|<1$ almost everywhere. Thus there is no extra distribution.
+
+Since $h_t=Y^i\partial_i v$, expand $v_t=hG+wh_t$. Writing $Q=1+|z|^2-v^2$ gives
+\[
+ v_t=\frac{2vz_i\partial_i v+(Q\delta^{ij}-z_i z_j)\partial_i z_j}
+              {1+|z|^2}.
+\]
+This denominator stays positive. The right side is locally in $L^\infty_t L^2_x$ up to the faces. Time integration gives strong pair traces at order one. Weak compactness with the top bound determines weakly continuous top traces and interpolation gives strong continuity at every lower order. Choose an order above two. Slopes are now continuous into local uniform norms and their spatial derivatives into $L^2_{\rm loc}$. The right side is consequently continuous into $L^2_{\rm loc}$.
+
+\note{The ordinary pair is locally $C^1$ in time into $\cH^1$, with one-sided derivatives at the faces. This is the differentiability used in the restart argument.}
+
+\where{Sections 15.2--3, (15.2)--(15.3).}
+
+\leaf{Physical speed one and the tangent-plane cutoff}
+
+For two smooth strict solutions let $f=\phi-\widetilde\phi$. Their equations give $|\wave f|\le C|df|$ on a compact cone since $\widetilde H-H=H(\bg-\widetilde{\bg})\widetilde H$. Here $C$ may depend on both smooth graphs. With $T$ the physical slice normal and $\nabla$ the spatial metric gradient, the current of Lecture 5 for $df$ and multiplier $T$ is
+\[
+ J=eT-(Tf)\nabla f,\qquad e=\tfrac12((Tf)^2+|\nabla f|_g^2).
+\]
+It is future causal or zero since $|Tf|\,|\nabla f|_g\le e$. Thus $|J^{\rm sp}|\le J^0=e/n$ by $\bg=m+d\phi\otimes d\phi$. On a ball shrinking at speed one the outward side term in either direction is $\sqrt Q(J^0\pm\omega_i J^i)\ge0$ per Euclidean boundary length. The energy is $\int\sqrt Q J^0\,dx=\int e\,d\mu_g$. Gronwall propagates zero derivative and integration gives zero height. For two constructed flows at the same plane, mollify with the same compact kernel. Equality on each smaller initial ball survives eventually. Top continuity passes speed one to the limit.
+
+\subhead{An independent cutoff estimate}
+
+For rescaled data $(f,v)$ set $W=(v,\partial_x f)$, $E=\|W\|_{\dot H^{4/3}}$. Let $\chi$ be one on $B_3$ and supported in $B_4$ about zero. At center $a$ put $\ell_{a,p}=f(a)+p_0t+p_{\rm sp}\cdot(x-a)$. Then
+\[
+ \|\chi(\cdot-a)((f,v)-\ell_{a,p}[0])\|_{\cH^{7/3}}
+ \le C_\chi(E+|W(a)-p|).
+\]
+For $p=W(a)$ split at frequency one. The high data and their affine traces are bounded by $CE$. For low frequencies Cauchy--Schwarz bounds $\|\partial_x^j W_{\rm lo}\|_\infty$ by $CE(\int_0^1 r^{2j-8/3+1}dr)^{1/2}$ for $j=1,2$. Integrate on segments from $a$ to control the affine remainder in $H^3\times H^2$ after cutoff. Changing $p$ costs just a fixed cutoff affine pair.
+
+\where{Sections 16.1 and 2.1. Cutting off the height keeps its spatial gradient exact.}
+
+\leaf{An arbitrary competitor follows the constructed flow}
+
+At a strict point $(a,x_*)$ of a competitor set $p=d\phi(a,x_*)$. Subtract the plane after rescaling,
+\[
+ f(s,y)=R^{-1}\big(\phi(a+Rs,x_*+Ry)-\phi(a,x_*)\big)-p\cdot(s,y),
+ \qquad D_s=\chi f[s].
+\]
+On an available one-sided unit segment the cutoff estimate bounds $\|D_s\|_{\cH^{7/3}}$ by a constant times
+\[
+ R^{1/3}M_{\rm loc}+|d\phi(a+Rs,x_*)-p|+|f(s,0)| .
+\]
+Here $M_{\rm loc}$ is a fixed local top bound. The last term is controlled by integrating the velocity deviation. All terms tend to zero uniformly in $s$ as $R\downarrow0$. Choose $R$ so the pairs and their constructed flows stay in a sufficiently small ball. The path $D_s$ is differentiable into $\cH^1$.
+
+Fix terminal time $b$ on this segment. Compare starts $s$ between zero and $b$ at that same time using
+\[
+ W(s)=(\mathcal P^p_{b-s}D_s)|_{B_1}.
+\]
+For $h$ small with $s+h$ still in that segment, set $D'=\mathcal P^p_hD_s$ and $D''=D'+\zeta(D_{s+h}-D')$, where $\zeta=1$ on $B_2$ and is supported in $B_3$. Smallness ensures admissibility. On $B_3$ the two paths in parentheses have identical values and derivatives at $h=0$. Their height derivatives are the velocities and their velocity derivatives are fixed by the physical acceleration formula after restoring the plane. Thus $\|D''-D'\|_{\cH^1}=o_s(|h|)$.
+
+By speed one from $B_2$, evolving $D''$ to the terminal time agrees on $B_1$ with evolving $D_{s+h}$. Restart identifies the evolution of $D'$ with $W(s)$. The order-one Lipschitz estimate gives $\|W(s+h)-W(s)\|_{\cH^1(B_1)}=o_s(|h|)$. Test by any continuous linear functional. The scalar function has derivative zero and is continuous through the endpoints, hence is constant. Therefore $f[b]|_{B_1}=(\mathcal P_b^p D_0)|_{B_1}$.
+
+\where{Sections 16.2--3. The small error can depend on $s$. No differentiability of the solution map is assumed.}
+
+\leaf{Closing the physical Cauchy problem}
+
+Suppose two competitors agree on a ball and the first is strict on the smaller closed comparison cones of Lecture 1. On any such cone, the times through which equality holds on shrinking closed balls form a closed initial interval. At its last slice both slopes agree and are strict, including on the boundary. Use the preceding construction for both graphs at each point with the same scale and plane. Take a finite cover by half-radius balls. For a sufficiently small advance $h$ every interior point of the new ball has an old data ball of radius greater than $h$ inside both the previous section and a common cutoff region. Speed one for the constructed flows gives equality there. Continuity gives the boundary. This extends equality unless the terminal time was already reached. Exhaust the smaller cones in either direction.
+
+\subhead{Choose the scale before the covering region}
+
+For the general data of Lecture 1, the allowed slopes lie in the compact set $|p|\le A$, $Q(p)\ge q_*$. At each plane, continuity at zero supplies a data radius $\epsilon_p$ for which the physical slope correction has supremum at most $\delta$, where $2A\delta+\delta^2\le q_*/2$. Cover the compact set by finitely many slope balls of radii $\epsilon_p/(4C_\chi)$. Include zero, which belongs since the initial slopes vanish at infinity and $q_*\le1$. Choose $c$ so that $C_\chi c^{1/3}<\min_p\epsilon_p/4$ over this finite selection.
+
+For $R=c(1+M_{\rm data})^{-3}$ the rescaled slope has homogeneous norm at most $c^{1/3}$. Every center now admits one of these planes with cutoff norm below $\epsilon_p/2$. At this fixed scale cut the rescaled data off to the far exterior. Their inhomogeneous norm there tends to zero by density. Use one zero-plane flow outside a large ball and finitely many unit balls inside. Arrange the overlap so each data pair equals the original on a ball of radius $3/2$ around each point of use. Comparison gives equality through unit time.
+
+A finite partition of unity now assembles the common solution. Keep the scale, all planes including their constants, and the cutoffs fixed for nearby data. The strict slack in each domain gives top continuity on the same interval. Undo scaling to obtain the stated lifespan, margin and comparison. This completes the argument of the draft.
+
+\question{Explain why the exterior cutoff can depend on the full data without introducing any dependence of the lifespan on $\|\phi_0\|_2$.}
+\where{Sections 16.4 and 2.2--4. The proposed endpoint remains subject to expert review.}
