@@ -1,8 +1,22 @@
-# Timelike minimal graphs in harmonic gauge
+# Timelike minimal graphs in harmonic graph coordinates
 
-**Research target** · Local well-posedness on $\mathbb R^{1+3}$ for scalar graph data in $H^{11/4}\times H^{7/4}$ by a direct graph-coordinate argument. The project uses KRS notation. Its proof proposals are open to challenge.
+These three research drafts study local well-posedness for the scalar timelike minimal surface equation. The data are the initial graph height and its time derivative. All three proofs await independent expert verification.
 
-## Endpoint manuscript under review
+## Papers
+
+<!-- papers:start -->
+| Space | Initial data | Paper | Source | Draft date |
+|---|---|---|---|---|
+| Two dimensions | $H^{7/3}\times H^{4/3}$ | [PDF, 39 pp.](papers/tms-2d.pdf) | [LaTeX](tms-2d/paper/tex/endpoint.tex) | 25 December 2026 |
+| Three dimensions | $H^{11/4}\times H^{7/4}$ | [PDF, 49 pp.](papers/tms-3d.pdf) | [LaTeX](tex/endpoint.tex) | 22 December 2026 |
+| Three dimensions | $H^s\times H^{s-1}$ for $s>8/3$ | [PDF, 95 pp.](papers/tms-3d-lower.pdf) | [LaTeX](tms-3d-lower/publication/main.tex) | 27 December 2026 |
+<!-- papers:end -->
+
+The two-dimensional paper treats the $7/3$ height exponent. In three dimensions the $11/4$ paper develops the geometric argument at that regularity, including a spacetime estimate for the second fundamental form. The $s>8/3$ paper extends the range of data and gives a separate uniqueness argument in a broader class. The **unweighted $s=8/3$ case remains open**.
+
+After a reviewed correction, run `python -B tools/build_papers.py` to refresh the affected PDFs and this table. The root check flags stale editions. See [Maintaining the papers](papers/README.md) for the source map and verification steps. The older review PDFs below have their own pagination.
+
+## Review materials for the three-dimensional $11/4$ paper
 
 Start with [Theorem 1.1 on pages 2–3](tex/endpoint-review.pdf#page=2), the [review guide](tex/REVIEW.md) and the [dependency audit](work/M1-01.md). The [offline HTML](tex/endpoint.html) includes linked formulas. The [LaTeX master](tex/endpoint.tex) uses six section files, krs.sty and the existing bibliography. This draft covers the argument through A13. The subsequent results on higher variations are separate. Expert verification remains pending.
 
@@ -18,7 +32,7 @@ cd tex
 latexmk -pdf -interaction=nonstopmode -halt-on-error endpoint.tex
 ~~~
 
-The included review PDF was printed from the HTML because latexmk was unavailable. To reproduce this rendering with existing local Node, KaTeX, Playwright and Chromium installations, use the following from the project root. The KaTeX package root must contain its dist directory and license. The two arguments to the print script are optional when Playwright resolves locally with its configured browser.
+The original review PDF was printed from the HTML. To reproduce this rendering with existing local Node, KaTeX, Playwright and Chromium installations, use the following from the project root. The KaTeX package root must contain its dist directory and license. The two arguments to the print script are optional when Playwright resolves locally with its configured browser.
 
 ~~~sh
 python3 tools/check_manuscript.py --katex PATH_TO_KATEX
@@ -84,7 +98,7 @@ The calculations use rational arithmetic. In the scale script, $M=\lambda^\beta$
 
 ## Sources and writing
 
-The project includes links and source annotations. The papers themselves are not redistributed. Paper downloads are optional and only occur on an explicit fetch command. From a network-enabled environment with access to arXiv, use
+The project includes links and annotations for the external literature. Copies of those papers stay in a local cache. Downloads are optional and only occur on an explicit fetch command. From a network-enabled environment with access to arXiv, use
 
 ```sh
 python3 tools/papers.py list

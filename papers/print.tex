@@ -1,0 +1,16 @@
+% Print settings applied before the master. No change to the reviewed TeX files.
+\AddToHook{begindocument/before}{\RequirePackage[stretch=30,shrink=30]{microtype}}
+\AddToHook{begindocument/end}{%
+  \emergencystretch=3em\relax
+  % Initialize expansion for the AMS bibliography's math font before first use.
+  \ifdefined\bibliofont{\bibliofont\fontencoding{OT1}\selectfont}\fi
+}
+% Keep the dimensional qualifier on one line in the two long titles.
+\ExplSyntaxOn
+\AddToHook{begindocument/end}{
+  \tl_replace_once:cnn { @title } { graphs~in~two~space~dimensions }
+                                 { graphs\\in~two~space~dimensions }
+  \tl_replace_once:cnn { @title } { graphs~in~three~space~dimensions }
+                                 { graphs\\in~three~space~dimensions }
+}
+\ExplSyntaxOff

@@ -19,10 +19,19 @@ def require(ok, msg):
 
 
 def run(name, *args):
-    r = subprocess.run([sys.executable, "-B", str(root / "tools" / name), *args],
-                       cwd=root, text=True, capture_output=True)
+    r = subprocess.run([sys.executable, "-B", "-X", "utf8", str(root / "tools" / name), *args],
+                       cwd=root, encoding="utf-8", capture_output=True)
     require(r.returncode == 0, r.stderr + r.stdout)
     return r.stdout
+
+
+def markdown_targets(source):
+    # A stress tensor S[G](T,e_0) inside math is not a local file.
+    for left, right in ((r"\$\$", r"\$\$"), (r"\\\[", r"\\\]")):
+        source = re.sub(rf"(?ms)^[ \t]*{left}[ \t]*\n.*?^[ \t]*{right}[ \t]*$", "", source)
+    source = re.sub(r"(?<![\\$])\$(?![\s$])(?:\\[^\n]|[^\\$\n])+(?<!\s)\$(?![\w$])",
+                    "", source)
+    return re.findall(r"\]\(([^)\s]+)\)", source)
 
 
 def main():
@@ -49,10 +58,12 @@ def main():
         roles.add(p.stem)
     require(required_roles <= roles and len(available) >= 9, "incomplete role or skill set")
     print(f"PASS  {len(roles)} TOML roles and {len(available)} skill bindings")
+    sample = "[a](a.md) $S[G](T,e_0)$\n$$\nW[b](x)\n$$\n[the $x$ test](b.pdf)"
+    require(markdown_targets(sample) == ["a.md", "b.pdf"], "links beside TeX expressions")
     for p in root.rglob("*.md"):
-        if "cache" in p.parts or ".git" in p.parts:
+        if "cache" in p.parts or ".git" in p.parts or ".paper-build" in p.parts:
             continue
-        for m in re.findall(r"\]\(([^)\s]+)\)", p.read_text(encoding="utf-8")):
+        for m in markdown_targets(p.read_text(encoding="utf-8")):
             item = m.split("#")[0]
             if item and not item.startswith(("https://", "http://", "mailto:")):
                 require((p.parent/item).is_file(), f"{p.name} -> {m}")
@@ -84,8 +95,11 @@ def main():
         require(f"α={alpha}, β={beta}" in output and f"{exponent}  A12 Θ" in output,
                 f"S1 scale check at σ={sigma}")
     print("PASS  S1 slab counts and L³_t L⁶_x powers for σ=4/7 and σ=11/18")
+    print(run("build_papers.py", "--check").strip())
     print("Scope: local consistency, finite identities and arithmetic. No proof certification.")
 
 
 if __name__ == "__main__":
+    if not sys.stdout.isatty():
+        sys.stdout.reconfigure(encoding="utf-8")
     main()

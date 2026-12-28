@@ -130,9 +130,11 @@ No open secondary implication is an input to the strict proof.
 
 | Card and status · 27 December 2026 | Reviewed inputs | First unresolved test and next experiment |
 |---|---|---|
-| [M0.A · Aggregate bootstrap](../work/M0.A.md) | [Derivation](../work/M0.A-01-hierarchy.md), [independent reconstruction](../work/M0.A-02-audit.md), [cross-check](../work/M0.A-02b-cross.md), [single evolution](../work/M0.A-02c-spans.md), [optimization tests](../work/M0.A-02d-tests.md) | [A-03 (4)](../work/M0.A-03-result.md) is sufficient. [A-07](../work/M0.A-07-result.md) verifies [A-04 (1)–(2)](../work/M0.A-04-covariance.md) and the ordered test after [covariance](../work/M0.A-06-audit.md) and [path](../work/M0.A-06b-path.md) reviews. Weighted excess (4) open. Necessity unknown. |
-| [M0.D2 · Curvature](../work/M0.D2.md) | [D-120](../work/M0.D-120-result.md), [connection](../work/M0.D-121-connection.md), [one-sided trace](../work/M0.D-121b-transport.md), [flat tests](../work/M0.D-121c-resonance.md), [frequency restriction](../work/M0.D-121d-flux.md) | [D-123 (2)–(4)](../work/M0.D-123-result.md) after [connection](../work/M0.D-122-audit.md), [current](../work/M0.D-122b-current.md), [flat](../work/M0.D-122c-resonance.md), [flux](../work/M0.D-122d-flux.md) and [composition](../work/M0.D-122e-composition.md) reviews. Signed work remains open on the restricted pairs. Next [D-124](../work/M0.D-124-overlap.md). |
+| [M0.A · Aggregate bootstrap](../work/M0.A.md) | [Derivation](../work/M0.A-01-hierarchy.md), [independent reconstruction](../work/M0.A-02-audit.md), [cross-check](../work/M0.A-02b-cross.md), [single evolution](../work/M0.A-02c-spans.md), [optimization tests](../work/M0.A-02d-tests.md) | [A-03 (4)](../work/M0.A-03-result.md) is sufficient. [A-07](../work/M0.A-07-result.md) verifies [A-04 (1)–(2)](../work/M0.A-04-covariance.md) and the ordered test after [covariance](../work/M0.A-06-audit.md) and [path](../work/M0.A-06b-path.md) reviews. Weighted excess (4) open. Necessity unknown. See [A-08](../work/M0.A-08-returns.md) for the next common-launch test. |
+| [M0.D2 · Curvature](../work/M0.D2.md) | [D-120](../work/M0.D-120-result.md), [connection](../work/M0.D-121-connection.md), [one-sided trace](../work/M0.D-121b-transport.md), [flat tests](../work/M0.D-121c-resonance.md), [frequency restriction](../work/M0.D-121d-flux.md) | [D-123 (2)–(4)](../work/M0.D-123-result.md) after [connection](../work/M0.D-122-audit.md), [current](../work/M0.D-122b-current.md), [flat](../work/M0.D-122c-resonance.md), [flux](../work/M0.D-122d-flux.md) and [composition](../work/M0.D-122e-composition.md) reviews. Signed work remains open on the restricted pairs. [D-124](../work/M0.D-124-overlap.md) led to the reductions below. |
 | [M0.G · Actual graph](../work/M0.G.md) | [Graph excess](../work/M0.A-02d-tests.md) and [averaged columns](../work/M0.A-02-audit.md) | [G-03](../work/M0.G-03-result.md) after [columns](../work/M0.G-02-columns.md), [examples](../work/M0.G-02b-tests.md), [time component](../work/M0.G-02c-time.md), [separation](../work/M0.G-02d-separated.md) and [reverse](../work/M0.G-02e-reverse.md) reviews. [A-04 (3)](../work/M0.A-04-covariance.md) and the separated actual translation rate are equivalent up to paid costs to the quadratic smooth rate. All remain open on general graphs. |
+| [M0.D2 · Relative motion](../work/M0.D-124-overlap.md) | [Positions](../work/M0.D-125-relative.md), [longitudinal localization](../work/M0.D-125b-longitudinal.md), [frequency reduction](../work/M0.D-125c-transfer.md), [squared cutoff](../work/M0.D-125e-strip.md) | [D-127 (1)–(2)](../work/M0.D-127-result.md) after [positions](../work/M0.D-126-relative.md), [tails](../work/M0.D-126b-longitudinal.md), [transfer](../work/M0.D-126c-transfer.md) and [strip](../work/M0.D-126e-strip.md) reviews. Signed work (1) open. |
+| [M0.A, B1, G · Repeated observations](../work/M0.A-08-returns.md) | [Greedy count and quantiles](../work/M0.D-125d-count.md), [audit](../work/M0.D-126d-count.md) | [D-127 (3)–(5)](../work/M0.D-127-result.md) allow deleting low-count pairs and give a necessary pattern for large actual output. Both long range estimates (3) open. |
 | [M0.B1 · Frequency cascade and restricted endpoint estimates](../work/M0.B1.md) · Restricted bound [reviewed](../work/M0.B1-03-audit.md) | [L7 count (2)–(6)](../work/L7-04-result.md), [L2 envelopes (9)–(10)](../work/L2-04-result.md), [shifted](../work/M0.B1-01-cascade.md) and [optimized](../work/M0.B1-02-descent.md) estimates | [Verdict (1)–(4)](../work/M0.B1-04-result.md) gives (B1.1), (B1.2) and the necessary chains. The unweighted sum for unrestricted chains is open. Use B2-04 (5) to test concentration on individual groups. |
 | [M0.B2 · Cross-interval coherence and joint $TT^*$ estimates](../work/M0.B2.md) · [First review](../work/M0.B2-03-audit.md) | [Flat comparison](../work/M0.B2-01-flat.md), [spatially constant model](../work/M0.B2-02-model.md), [L4 initialization](../work/L4-04-result.md), [one-form transfer](../work/L6-04-result.md), [L7 grids](../work/L7-04-result.md) | [B2-04 (3)–(5)](../work/M0.B2-04-result.md) isolates the joint operator, error and product bounds. |
 | [M0.B2 spatial transition](../work/M0.B2-08-result.md) · [Fresh audit](../work/M0.B2-07-audit.md) and [refinement check](../work/M0.B2-07b-check.md) | [Common-face Grams and packets](../work/M0.B2-05-transition.md), [polynomial phase and smooth comparison](../work/M0.B2-06-edge.md) | (3) defeats sharp restarts up to the data edge on exact graphs. With a fixed gap (4)–(6) pay for products and jumps using the accumulated errors. The uniform product (7) is tested below. |
@@ -255,65 +257,70 @@ whether it is necessary or only sufficient, and what weaker bound would
 suffice. Connect narrower tests to this hierarchy before pursuing them.
 
 **D2 result.** The [two momenta](../work/M0.D-120-result.md)
-at $X\asymp d$, $h\asymp\sigma d$, $\sigma=m^{-1/4}$ and
-$\delta\asymp X/\sigma$ leave three integrals. In the
-[curvature reduction](../work/M0.D-123-result.md) (1)–(3), transport,
-both inner face corrections, connection products and commutators
-cost $o(\beta_0)$ in total. The original mass edge is covered by a
-one-sided graph trace. Retain both independent gradients, every
-frequency return and the signed Gauss term on background pairs
-with $\max(2^k,2^b)>D/4$, $|k-b|\le\lceil\log_2 m\rceil$,
-$D=\lambda X$. The first open bound is D-123 (4). It is a sufficient
-local test of unknown necessity. No single window proves the scalar
-or unweighted graph estimate. The weighted mass condition in (3)
-is sufficient on this window. Its exceptional count needs disjoint
-whole fragments in this regime. Their contribution to the singleton
-excess is bounded by the weighted sum in D-123 §3. Absorption is open.
+and [connection reduction](../work/M0.D-123-result.md) leave three
+signed integrals on the $X\asymp d\asymp m/\nu$ window. Keep
+$\sigma=m^{-1/4}$, $h\asymp\sigma d$, $\delta\asymp X/\sigma$,
+$D=\lambda X$, $\beta_0=\sqrt m/(\nu p_m^2)$ and $p_m=\log(2+m)$.
+[Relative motion and transfer](../work/M0.D-127-result.md) reduce the
+work to opposite frozen background time signs with
+$cM^2\le 2^{k+b}<m M^2$ at screen scale $M$. Both independent
+gradients, both nested terms and all frequency returns are retained.
+Only the direct clock is enlarged for the finer modulation restriction.
+A common center cannot remove the drift difference.
+
+The [strip calculation](../work/M0.D-125e-strip.md) improves the bound
+on the signed work after the primitive replacement to
+$C m^{-3/16}p_m^{1/8}\mathcal Y_j(I;D)+o(\beta_0)$.
+Use the [individual cap tail repair](../work/M0.D-126b-longitudinal.md)
+and [strip audit](../work/M0.D-126e-strip.md). At full mass the direct
+and nested allowances divided by $\beta_0$ still grow as
+$m^{5/16}p_m^{17/8}$ and $m^{1/16}p_m^{17/8}$.
+[D-127 (1)](../work/M0.D-127-result.md) is open. It suffices for this
+local contribution. Necessity is unknown. Marking disjoint whole
+fragments leaves the weighted sum in D-127 §4 unpaid.
 
 **Aggregate handoff.** [A-03](../work/M0.A-03-result.md) verifies the
 single-launch transfer with the sharp band at launch, both curls and
-all frequency returns. A full logarithmic loss on $O(1+n_j/m)$
-fragments is harmless at bounded remaining cost. [A-07](../work/M0.A-07-result.md)
-settles [A-04 (1)–(2)](../work/M0.A-04-covariance.md). The signed covariance
-difference costs $C\mathcal I(S)T_j(S)$ with no pair count. The full
-signed operator, one real quadratic test and one ordered time-component
-path test compare after paying the logarithm. [A-07 (4)](../work/M0.A-07-result.md)
-remains open. It suffices to estimate the weighted positive excess
-on spans using ordered rectangles separated by a whole adaptive
-cell. No necessity on selected graphs follows. Arbitrary masks can
-lose the square root of the number of blocks in the abstract model.
+all frequency returns. One full loss in $m$ on one fragment in $m$
+is affordable at bounded remaining cost. [A-07](../work/M0.A-07-result.md)
+gives the covariance and signed ordered path comparisons. Its weighted
+excess (4) remains open. Arbitrary masks can lose the square root of the
+block count in the abstract model.
 
-**Actual graph.** [G-03](../work/M0.G-03-result.md) verifies the
-averaged-column reduction with specified source cuts. The same
-quadratic smooth mass rate is equivalent up to absorption to
-[G-03 (3)](../work/M0.G-03-result.md) on the actual translation
-$\Psi=\sqrt{Q_p/Q}\,\partial_t F$. On $K$ of length $h$ with
-$X=\mathcal I(K)$, the test only retains pairs $r<t$ satisfying
-$(t-r)\mathcal I([r,t])^2>hX^2/m^3$. It needs no optimization over
-Cauchy data. The estimate remains open. The train and horizontal
-tests, even with one added compatible small annulus, fail selection.
-[G-01b (6)](../work/M0.G-01b-tests.md) gives a simultaneous response
-below the single-log scale as a lower bound only. No unrestricted
-endpoint counterexample follows.
+On $K$ with $h=|K|$, $X=\mathcal I(K)$ the [variable cutoff count](../work/M0.D-125d-count.md)
+and [audit](../work/M0.D-126d-count.md) give another sufficient route,
+[D-127 (3)](../work/M0.D-127-result.md). Write $N_j$ for the minimum
+L24 child count and $n_j=N_*+\lfloor\nu(h^{1/3}+X)/m\rfloor$.
+One can pay for deleting pairs with $N_j([r,t])\le n_j$ after
+integration on all of $K$. Use a fixed boundary parameter for the
+sharp mask. Keep whole rectangles for the version minimizing over spans.
+Every remaining pair has $\mathcal I([r,t])\gtrsim m^{-3/2}$ and
+$t-r\gtrsim m^{-9/2}$. Short observations can be omitted in this test.
+The propagation between observations remains unchanged.
 
-**Next secondary experiments.** Return to [D2](../work/M0.D2.md) with
-[D-124](../work/M0.D-124-overlap.md) at fixed background angles.
-For [D-123 (4)](../work/M0.D-123-result.md) retain the signed projected
-primitive and both independent gradients at transverse transfer
-$\asymp\lambda\delta$. Test relative motion when the $dX$ discrepancy
-is comparable to the transverse separation, and check the later
-longitudinal estimate. This suffices only for one contribution.
-Keep the weaker aggregate alternative. Local effects can accumulate
-between distant observations.
+**Actual graph.** Use the prescribed translation of
+[G-03](../work/M0.G-03-result.md), $\Psi=\sqrt{Q_p/Q}\,\partial_t F$.
+The actual version of D-127 (3) with the same count threshold on all
+$j\ge1$ is equivalent up to absorption to the quadratic smooth rate.
+The scalar version has no known necessity. Both remain open.
+At a near-maximizing high index with a large normalized observation
+ratio $F^*$, [D-127 (5)](../work/M0.D-127-result.md) forces a common
+first successor near $2j/3$ on repeated high-output quantiles and a
+nearby initial amplitude $\gtrsim(F^*)^{1/4} h^{-1/6}m^{-3/4}$.
+Later bounds deteriorate with depth. No spatial coincidence or nesting
+is proved. The [one-annulus tests](../work/M0.G-01b-tests.md) miss
+selection. No unrestricted endpoint counterexample follows.
 
-On the next aggregate rotation test the ordered rectangles of
-[A-07 §3](../work/M0.A-07-result.md) at fixed relative mass and time
-separation. Can restriction of a common scalar input on the two
-cells improve the sum of the separate cell costs? In parallel
-test [G-03 (1)](../work/M0.G-03-result.md) against significant
-background blocks from B1, with both translation traces prescribed.
-Keep the distinctions between arbitrary gradients, the graph
-translation, general variations and one-forms with curl.
+**Next secondary experiments.** [A-08](../work/M0.A-08-returns.md)
+tests the same scalar launch across many separated children and the
+repeated lower block on actual high-output quantiles. Start with one
+dyadic range of gaps. Compare absolute square sums with the signed sum.
+Then test D2 concentration from [D-126c §6](../work/M0.D-126c-transfer.md)
+inside the longitudinal strip with the original mass cut on
+$R_{\rm opp}$. Account for the exterior angular masks and test what
+can be summed through intervening propagation. Keep the distinctions
+between arbitrary gradients, graph translation, general variations
+and one-forms with curl.
 
 The next **B1/B2 and D1** test is [B2-98 (4)](../work/M0.B2-98-result.md)
 with opposite caps of aperture $2^{-L/2}$ about one axis.

@@ -1,0 +1,81 @@
+{
+  "tms-2d": {
+    "date": "25 December 2026",
+    "pages": 39,
+    "sha256": "aeec67c3636d57f01aaede72549c6d6fb23b870a401a24fe360232e9d8f07e69",
+    "engine": "This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.27)",
+    "inputs": {
+      "papers/print.tex": "87e226d46185947a8f941857483873d1a7609de33a2af1917c2c132537193684",
+      "tex/krs.sty": "96d39b73944df059ca36d66e46d170d6d7564a3b3a6dcbe2f4e1a8b660b305f0",
+      "tms-2d/paper/tex/closing.tex": "689237553dc86ba4def5b64d1edde794a7508e105013a2c949c693be925aa896",
+      "tms-2d/paper/tex/codazzi.tex": "3077cdea8bf0665386d8727e373c7ec498e028a8cc405b29aa265102bbf58725",
+      "tms-2d/paper/tex/comparison.tex": "43bae935f700b73b03763dcf7b42411651bf2a6802a315a65453d76806b9bde3",
+      "tms-2d/paper/tex/endpoint.tex": "f4f6fc3f2db405e9a5062ea4ba57fa1c33b89b7f71b98b7ed34a46eb9bc1d77d",
+      "tms-2d/paper/tex/flow.tex": "cf0450dab64b6278262a0333f397586bb5024247a252297b7668780cec7269d2",
+      "tms-2d/paper/tex/inputs.tex": "df433a3d39946f2856b0ebe91ac9658ac551eac19adf0d3c03126daa449c50cb",
+      "tms-2d/paper/tex/jacobi.tex": "ca8185dcb0da4586c8146b3710a72f563b14bddd70e54b53dee556506287a743",
+      "tms-2d/paper/tex/localization.tex": "5d34aea74e01090dc33fd0ae4ec2b45b34bd06e167dee03c626325a007419384",
+      "tms-2d/paper/tex/observation.tex": "5bb0063571a00a8f585dd0f475e775c57e6a61ecaecadb061b0d536eb01c7978",
+      "tms-2d/paper/tex/operator.tex": "26a257710e0f3d07b8997625d2546152499e6c82616c9d197eb965c9f427e25a",
+      "tms-2d/paper/tex/optics.tex": "d64890e287ffebbce0c792960111ad1cb686f6f11908800050679ade69c02d26",
+      "tms-2d/paper/tex/plane.tex": "d6bde28ff80f600678bf8433e460a916b3e80113abf49df71245ceaa9514e687",
+      "tms-2d/paper/tex/problem.tex": "b1d69edf583457f3df02d989aef04308cd130bf38c540bddabb94c90ed7f0a15",
+      "tms-2d/paper/tex/propagation.tex": "c09f7cda2c994ee077f5aae08ca9fbf14e658390f09527d0107bb80dd382887c",
+      "tms-2d/paper/tex/references.tex": "2f93a3bc5540f1cc0975402ec6326c6a72fe11ef6451eb02ff5829d24afc25fe",
+      "tms-2d/paper/tex/smooth.tex": "b4c21c2291664a3405084342c9c68d57642a460e040e5c3f24199cc4432e5c9f",
+      "tms-2d/paper/tex/traces.tex": "652021cbb7bec4486ee071d6d421c791bafa9f3951cc45f1bae8b8779920c697",
+      "tms-2d/paper/tex/waves.tex": "a7245ff8f4d810204dff301a69502d37963bcc9fdc52b505288a7e107c5ebc65"
+    }
+  },
+  "tms-3d": {
+    "date": "22 December 2026",
+    "pages": 49,
+    "sha256": "874179660119a0c0332c859b64435ec3cef993f0fa6b9318e4b4d28d83aed053",
+    "engine": "This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.27)",
+    "inputs": {
+      "papers/print.tex": "87e226d46185947a8f941857483873d1a7609de33a2af1917c2c132537193684",
+      "sources/refs.bib": "4327ee7ce0d39cc2b3fcb66781dbaefbd96788eb9590b38be1f0ca03ab0df91b",
+      "tex/endpoint.tex": "fc628cee7c02d1c84a736c2d7b260e80c80f6ce1d4be3caaf0fd691b8bff6428",
+      "tex/evolution.tex": "8e3d0c10b86b201e893a2c9a63a4777f5433122a1152859a554ab1b82a1f4fe7",
+      "tex/forms.tex": "fa6a895c4233903e2d783345b8445439c359f9c81e9ee4b083833a84e59b2f86",
+      "tex/geometry.tex": "bb11602ddc7bbd5e94c2d7e2c3a4b9050cd3a7bdb517a5c971ffcbe47df82e1c",
+      "tex/krs.sty": "96d39b73944df059ca36d66e46d170d6d7564a3b3a6dcbe2f4e1a8b660b305f0",
+      "tex/limit.tex": "c022c89e645502d3f67678537613b222dda5a7ab677dc38027c46d7a40e01070",
+      "tex/optics.tex": "e42c6ec3a7f58a0159e62b875a1e2b4f23d77bc40cd29c3e3aeb4236083a3a54",
+      "tex/patching.tex": "fdc328cd04de0a97e09440390e39a48a4a3229aef1b930202a59b560046df459"
+    }
+  },
+  "tms-3d-lower": {
+    "date": "27 December 2026",
+    "pages": 95,
+    "sha256": "c84acde5d562b211e66e3d5b043f1c173aacbc926ec368f9843469b26acf3771",
+    "engine": "This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.12.27)",
+    "inputs": {
+      "papers/print.tex": "87e226d46185947a8f941857483873d1a7609de33a2af1917c2c132537193684",
+      "tex/krs.sty": "96d39b73944df059ca36d66e46d170d6d7564a3b3a6dcbe2f4e1a8b660b305f0",
+      "tms-3d-lower/publication/main.tex": "49aaf1492e3af871aa86726c1517b20adfb71d7aaa1a8043c14a6eb8346740e4",
+      "tms-3d-lower/publication/references.tex": "8a60e3f5ec123c01beb0ac3c776070a633a9c88b291ad20fd6949343d80584e0",
+      "tms-3d-lower/publication/sections/assembly.tex": "93d1647589aa722b6b587aa895ba0c0510a25fa0f692e1db8da77aa3484bdc31",
+      "tms-3d-lower/publication/sections/comparison.tex": "19407752acb024358ff52361c7bc60eda18277a39fbfa432448e99e763d5a90d",
+      "tms-3d-lower/publication/sections/completion.tex": "61c5d58601873a634003940e82d807cfd863ce0d5a2a02eb99b240bc70f832b6",
+      "tms-3d-lower/publication/sections/cones.tex": "853f372ce3e7c39340a42a9ccfaa0329ae3c0dbf8f5cd0e3e26fd304a038b752",
+      "tms-3d-lower/publication/sections/counting.tex": "e258bf827390a7d5fcba7b8e021b63a27afbdf2e94682aff7c9179041908db24",
+      "tms-3d-lower/publication/sections/dispersion.tex": "6ec186b244487a32a000a658f0e44891e7530229e7bbf1b348c6c87b1e97f23e",
+      "tms-3d-lower/publication/sections/energy.tex": "64824fcc7b0689e2a6d83305e36bb3a06b30ea88ab387385fd60ec0198e9a15a",
+      "tms-3d-lower/publication/sections/flow.tex": "a80940747c9a6acaa356db9e026936a6b7c5cb3eaef0e87dcd0bbfd141e4e563",
+      "tms-3d-lower/publication/sections/geometry.tex": "13622645d6242a7455ba0a327ca405a9aaa0d4b455ebdf43a0b345541a9a6596",
+      "tms-3d-lower/publication/sections/introduction.tex": "881a23000b04287d0aea1ddafdb1d6ac6e95e6b2fa34adedaa307d94ddba5b43",
+      "tms-3d-lower/publication/sections/operators.tex": "dfd0b9c1b80e8e85c7e06057bac948ed16d6e314624ee36386e3c16e5f93188d",
+      "tms-3d-lower/publication/sections/propagation.tex": "45392886b5482e7221304b1301b251859432b79a8c92c3499c1aa18deadac8f6",
+      "tms-3d-lower/publication/sections/rays.tex": "36363f623bd77b110374dfa92a37c99a286ca2c56774c472065e4198d3c34f38",
+      "tms-3d-lower/publication/sections/reconstruction.tex": "49dc7541bda3abcc341a08f514cea27f4c600031bebf4c3bf44216a98d775c29",
+      "tms-3d-lower/publication/sections/short.tex": "b8de50aa7f2c0aad14d45b4f61a91268ef947975aa1b3a1e9040d4b248984c5c",
+      "tms-3d-lower/publication/sections/smooth.tex": "98b7e6fd008c403c1df9058a04bf7f12148c609ed67a663691fd1ef3440e8f36",
+      "tms-3d-lower/publication/sections/sources.tex": "f56409f9d2c002f9a96a6d311ff1bb7f76259c1ea343e0382b8fd8d294e517e8",
+      "tms-3d-lower/publication/sections/theorem.tex": "a8dba564d826d111233223da38478140b4e1151d965c41236b7ef956a362684c",
+      "tms-3d-lower/publication/sections/traces.tex": "651a0d6ca84714419324aa1beb1823f8b0da3c630dc177e7600c29d88f2f89b6",
+      "tms-3d-lower/publication/sections/transfer.tex": "81fd964bef0f4f257f35f391071784fd12b2a9898e575e35ba410796bbaf6235",
+      "tms-3d-lower/publication/sections/waves.tex": "5a7ba2934920b33768384b244d898c97ba36753da349bcd5705078c645662c81"
+    }
+  }
+}

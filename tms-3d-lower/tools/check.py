@@ -2180,6 +2180,80 @@ def d121_curvature():
     print("PASS  D-122c sum-branch multiplier on opposite spatial directions")
 
 
+def d124_returns():
+    # Two possible admissible charges on each time step. Verify a greedy
+    # subdivision against the minimum over all allowed cut points.
+    for word in product(((1, 3), (3, 1), (2, 2)), repeat=6):
+        end = len(word)
+
+        def fits(left, right):
+            return min(sum(x[k] for x in word[left:right]) for k in (0, 1)) <= 4
+
+        cuts = [0]
+        while cuts[-1] < end:
+            right = cuts[-1] + 1
+            while right < end and fits(cuts[-1], right + 1):
+                right += 1
+            cuts.append(right)
+        idx = [sum(c <= t for c in cuts) for t in range(end)]
+        for left in range(end):
+            cost = [0]
+            for right in range(left + 1, end + 1):
+                cost.append(1 + min(cost[v-left] for v in range(left, right) if fits(v, right)))
+                gap = idx[right-1] - idx[left]
+                require(gap-1 <= cost[-1] <= gap+1, "D-125d restricted interval count")
+            if left == 0:
+                require(cost[-1] == len(cuts)-1, "D-125d minimal subdivision")
+    print("PASS  D-125d variable cutoff and boundary cells")
+
+    # Z = P M / lambda, M^2 = lambda P / d. Ignore dyadic rounding.
+    for nu in (64, 128):
+        for d in (F(1), F(1, 4), F(1, 16)):
+            for P in (1, 3, 8):
+                lam = nu**3
+                screen2 = lam * P / d
+                require(P**2*screen2/lam**2 == F(P, nu)**3/d, "D-125d recurring mass")
+    # Track powers in F*, m, h at a near-maximizer.
+    powers = (F(1), F(0), F(1, 3))
+    mass = tuple(F(3, 2)*(v-int(i == 1))-F(int(i == 2), 2) for i, v in enumerate(powers))
+    trace = tuple((u-v)/2 for u, v in zip(mass, powers))
+    require(trace == (F(1, 4), -F(3, 4), -F(1, 6)), "D-125d first successor")
+    print("PASS  D-125d quantile charge and first successor powers")
+
+    # Closed plane rows (time derivative, three spatial derivatives).
+    # The exterior derivative identity has a sign in the exchanged order.
+    for xi, eta in (((3, 4, 0), (3, -4, 0)), ((1, 2, 2), (0, 0, 5))):
+        x, y = isqrt(sum(i*i for i in xi)), isqrt(sum(i*i for i in eta))
+        for eps, eps2 in product((-1, 1), repeat=2):
+            A = (-eps*x, *xi)
+            B = (-eps2*y, *eta)
+            K = tuple(v+w for v, w in zip(A, B))
+            for i, k, u in product(range(4), repeat=3):
+                require((A[i]*B[k]-A[k]*B[i])*B[u] == (K[k]*A[i]-K[i]*A[k])*B[u],
+                        "D-125c closed row ordering")
+            screen = sum(t*t for t in K[2:])
+            angle = sum((F(eps*v, x)-F(eps2*w, y))**2 for v, w in zip(xi, eta))
+            require(screen - (K[0]+K[1])*(K[0]-K[1]) == -eps*eps2*x*y*angle,
+                    "D-125c null signs")
+    print("PASS  D-125c closedness sign and both temporal branches")
+
+    # Polynomial exponents of m and p_m. Cubic angular mesh and squared strip.
+    sig = -F(1, 4)
+    for sigma, log_factor in ((sig, 0), (0, 1)):
+        gain = sigma/4 + F(log_factor, 8)
+        mesh = 3*gain
+        require(sigma + F(log_factor, 2) - mesh == gain, "D-125e exterior error")
+        for y in (0, sigma):
+            band = F(2, 3)*(mesh-y)
+            require(2*(mesh-y-band) == band, "D-125e squared energy balance")
+    gain = sig/4
+    require(F(13, 4) + 2*gain + sig/3 > 3, "D-125e longitudinal width")
+    direct = F(1, 2) + sig/2 + gain
+    require((direct, direct+sig, direct+1) == (F(5, 16), F(1, 16), F(21, 16)),
+            "D-125e direct, nested and marked powers")
+    print("PASS  D-125e strip, time integral and marked powers")
+
+
 def publication_review():
     from specialist import verify
 
@@ -2201,6 +2275,12 @@ def publication_review():
         "M0.G-01d-separated": 8, "M0.G-02-columns": 18, "M0.G-02b-tests": 31,
         "M0.G-02c-time": 13, "M0.G-02d-separated": 11, "M0.G-02e-reverse": 8,
         "M0.G-03-result": 14,
+        "M0.D-125-relative": 17, "M0.D-126-relative": 18,
+        "M0.D-125b-longitudinal": 21, "M0.D-126b-longitudinal": 22,
+        "M0.D-125c-transfer": 14, "M0.D-126c-transfer": 15,
+        "M0.D-125d-count": 14, "M0.D-126d-count": 15,
+        "M0.D-125e-strip": 5, "M0.D-126e-strip": 12,
+        "M0.D-127-result": 22,
     }
     sub = ROOT / "review/2026-12-27-publication-18-submitted"
     final = ROOT / "review/2026-12-27-publication-18-final"
@@ -2234,7 +2314,12 @@ def publication_review():
                           ("M0.G-01b-tests", ("M0.G-02b-tests",)),
                           ("M0.G-01c-time", ("M0.G-02c-time",)),
                           ("M0.G-01d-separated", ("M0.G-02d-separated",)),
-                          ("M0.G-02c-time", ("M0.G-02e-reverse",))]:
+                          ("M0.G-02c-time", ("M0.G-02e-reverse",)),
+                          ("M0.D-125-relative", ("M0.D-126-relative",)),
+                          ("M0.D-125b-longitudinal", ("M0.D-126b-longitudinal",)),
+                          ("M0.D-125c-transfer", ("M0.D-126c-transfer",)),
+                          ("M0.D-125d-count", ("M0.D-126d-count",)),
+                          ("M0.D-125e-strip", ("M0.D-126e-strip",))]:
         digest = sha256((ROOT / "work" / (stem + ".md")).read_bytes()).hexdigest()
         for review in reviews:
             require(digest in read(ROOT / "work" / (review + ".md")).lower(), review + " target")
@@ -2306,6 +2391,7 @@ def publication_review():
                 "D-118 mixed jet trace")
     print("PASS  D-118 powers and corrected mixed energy")
     d121_curvature()
+    d124_returns()
     for nu, u, v in product((8, 64, 512), (1, 2, 2**16), (1, 4, 2**19)):
         # d=u^(-3), x=v^(-3), so the unrounded optimizer is nu^2*u/v.
         d, x, lam = F(1, u**3), F(1, v**3), nu**3

@@ -80,10 +80,10 @@ each new application.
 | L59 joined proof | [Edition 17](../review/2026-12-27-publication-17.html) from Theorem 1 alone with the stated standard inputs. | [Internal pass](../work/L59-06-result.md). One-trace estimate (12.2), improvement and all joins through §19. |
 | L60 skeptical review | Preset reciprocal list, $0<a\le3\gamma/7\le9/28$ and $11/6-\theta=1/30$ at $\theta=9/5$. | [Disposition](../work/L60-10-result.md). Interpolate before block summation. Choose the comparison duration after the amplification constant. |
 | L61 reader copy | Reviewed strict theorem, edition 18. | [Offline checks](../work/L61-03-result.md) complete. Native typesetting untested. |
-| M0.A aggregate | Selected fragments at $\gamma=2/3$, $H^2\lesssim 1+\nu d^{1/3}x^{2/3}$. | [A-03](../work/M0.A-03-result.md). One full loss in $m$ allowed at bounded remaining cost. [A-07 (4)](../work/M0.A-07-result.md) open for the weighted excess of one ordered path over separated rectangles. |
+| M0.A aggregate | Selected fragments at $\gamma=2/3$, $H^2\lesssim 1+\nu d^{1/3}x^{2/3}$. | [A-03](../work/M0.A-03-result.md). One full loss in $m$ allowed at bounded remaining cost. [A-07 (4)](../work/M0.A-07-result.md) open for the weighted excess of one ordered path over separated rectangles. [D-127 (3)](../work/M0.D-127-result.md) gives the whole-interval alternative. |
 | M0.D2 momentum | $X\asymp d$, $h\asymp m^{-1/4}d$, $\delta\asymp m^{1/4}X$. | [D-120](../work/M0.D-120-result.md). Residual error $O(Xm^{-5/8})$ plus signed high force. |
-| M0.D2 curvature | $D=\lambda X$, $\max(2^k,2^b)>D/4$, $\lvert k-b\rvert\le\lceil\log_2m\rceil$ on this window. | [D-123](../work/M0.D-123-result.md) reduces the work to a signed Gauss term. The estimate (3) holds. The required smallness of its right side and the general bound (4) remain open. |
-| M0.G | Same-source observation at equality. | [G-03 (3)](../work/M0.G-03-result.md) is equivalent up to strict absorption to the smooth mass rate. It retains $(t-r)\mathcal I([r,t])^2>hX^2/m^3$ on the actual translation. Open. |
+| M0.D2 curvature | $D=\lambda X$, $\max(2^k,2^b)>D/4$, $\lvert k-b\rvert\le\lceil\log_2m\rceil$ on this window. | [D-123](../work/M0.D-123-result.md) reduces the work to a signed Gauss term. [D-127 (2)](../work/M0.D-127-result.md) improves its positive bound to $C m^{-3/16}p_m^{1/8}\mathcal Y_j+o(\beta_0)$. The opposite-sign estimate (1) is open. |
+| M0.G | Same-source observation at equality. | [G-03 (3)](../work/M0.G-03-result.md) is equivalent up to strict absorption to the smooth mass rate. It retains $(t-r)\mathcal I([r,t])^2>hX^2/m^3$ on the actual translation. [D-127 (3), (5)](../work/M0.D-127-result.md) add a count restriction in a separate test and force repeated lower observations for large ratios. Open. |
 | M0.B1 length | Large $F_j$ requires $h\gtrsim_P F_j^{3/2}e^{-6}(1+j)^{-9/2}$. | [Reviewed](../work/M0.B1-06-result.md). Adaptive groups at selected crossings remain open. |
 | M0.B1 fragments | $O(1+\nu(h^{1/3}+X)/m)$ overall on selected indices. A uniform sibling bound (3) would suffice. | [Reviewed](../work/M0.B1-09-result.md). No per-group mass gain assumed. |
 | M0.B1 stability | For arbitrary variation bands, $T_j\lesssim C_*$ under chain exclusion or $T_j\lesssim1+(A^\#)^4$ on unit halves with $e(1+(A^\#)^2)\le c$. | [B1-12](../work/M0.B1-12-result.md). Each trace may pass either test. No general unweighted graph result. |
@@ -3267,3 +3267,62 @@ $C_3\theta+C_4\delta_p^2<1$ for the translation. All these bounds are
 conditional on the respective remaining excess or graph estimate.
 [D-124](../work/M0.D-124-overlap.md) targets one signed contribution.
 Neither its uniform necessity nor a full endpoint theorem follows.
+
+## 27 December 2026 · Longitudinal localization and necessary repetition
+
+In [D-127 §§1–4](../work/M0.D-127-result.md) keep the original
+$d\asymp X\asymp m/\nu$ and $\delta\asymp X/\sigma$,
+$\sigma=m^{-1/4}$, $p_m=\log(2+m)$. The direct and two nested
+integrals use different time domains with the same real localization.
+A common shift leaves the relative drift. After signed primitive
+transfer and the frequency reduction the unresolved estimate is
+$\mathfrak N_0(R_{\rm opp})\lesssim\beta_0$ at opposite background
+time signs with $cM^2\le2^{k+b}<mM^2$ on the original cut.
+With the direct clock enlarged the remaining background multiplier
+has $|\Omega|\le2m^{-4}\max(2^k,2^b)$. Its uncut pointwise size
+is not used for the moving edge.
+
+For a separate positive estimate on the projected primitive the
+[squared strip current](../work/M0.D-125e-strip.md) uses relative
+aperture $a=g_m^3$, $g_m=m^{-1/16}p_m^{1/8}$. Include the
+[cap moments](../work/M0.D-126b-longitudinal.md) outside the
+localization radius. The squared overlap on the ordinary endpoint set
+costs $O(g_m^2\max(1,y^{-2/3}))$ at $y=|s-t'|/(\sigma d)$ with
+$y\ge\sigma$. This singularity is integrable. On this window
+$\mathcal Y_j(I;D)\lesssim X m^{-5/16}p_m^{-17/8}$ would suffice.
+For disjoint whole fragments in this regime the marked singleton
+allowance becomes
+$$
+ C\sum_{j\ {\rm selected}} c_j(K)^2 m^{21/16}p_m^{17/8}
+                          \mathcal Y_j(K;\nu^2m).
+$$
+There is no proof of absorption. No estimate on arbitrary overlapping
+windows or individual absolute curvature terms follows.
+
+In [D-127 §§5–6](../work/M0.D-127-result.md) reset $h=|K|$,
+$X=\mathcal I(K)$ and $D_K=h^{1/3}+X$. Take the minimal count
+$N_j$ with individual cutoffs on each L24 child. On the whole span
+the sharply deleted test with $N_j([r,t])\le N_*+\lfloor\nu D_K/m\rfloor$
+costs $O(\nu D_K)$ per scalar index in normalized units.
+This includes the boundary price $O(\log^2(1+\lambda h))$.
+For the minimum over partitions delete whole rectangles as in
+[D-125d §2](../work/M0.D-125d-count.md). Scalar and actual graph
+estimates in D-127 (3) remain open. For the latter use all positive
+indices and the prescribed Jacobi translation. On the single span
+every retained pair requires $\mathcal I([r,t])\gtrsim m^{-3/2}$
+and $t-r\gtrsim D_K/m^3$. These restrictions apply to observations.
+Intervening propagation is unchanged.
+
+For large $F^*=\sup_j X_j(K)/(h^{1/3} c_j(K)^2)$ at positive indices,
+choose $j$ attaining at least half this value. A common lower block
+$j_1=2j/3+O(\log(2+m))$ contributes on at least a constant times
+$P_j/p_m$ high-output quantiles, $P_j\asymp\nu F^*h^{1/3}/m$.
+It has $X_{j_1}(K)\gtrsim(F^*/m)^{3/2}$ and an initial block within
+$O(\log(2+m))$ of that same index with amplitude at least a constant
+times $(F^*)^{1/4}h^{-1/6}m^{-3/4}$. Use the
+[reviewed exponents](../work/M0.D-126d-count.md) at every fixed
+later depth, $p_1=3/2$, $p_{i+1}=3(p_i+1)/2$ in the lower bounds
+$X_{j_i}(K)\gtrsim_i m^{-p_i}$. No spatial coincidence, nested
+quantiles or top trace lower bound is required. [A-08](../work/M0.A-08-returns.md)
+asks whether repeated observations can be controlled without individual
+curvature estimates. This does not change the strict proof.
