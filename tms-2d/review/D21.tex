@@ -1,0 +1,552 @@
+
+\documentclass[11pt,letterpaper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{../../tex/krs}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\newsavebox{\mathbox}
+\newcommand{\fitmath}[2]{\sbox{\mathbox}{$\displaystyle #1$}%
+  \par\medskip\noindent\makebox[\linewidth][c]{%
+  \ifdim\wd\mathbox>.91\linewidth\resizebox{.91\linewidth}{!}{\usebox{\mathbox}}%
+  \else\usebox{\mathbox}\fi}\llap{#2}\par\medskip}
+\emergencystretch=2em
+\begin{document}
+
+\title[The domain of dependence]{The domain of dependence of a timelike minimal graph}
+\date{23 December 2026. Research note D21.}
+\begin{abstract}We compare two distributional graphs in two space dimensions along the causal curves of the first graph. The second graph may lose strict timelikeness. An explicit example reaches the null condition at bounded Sobolev norm. Equation numbers are local to each part.\end{abstract}
+\maketitle
+\section*{D21a $\cdot$ Physical cones and the energy flux}
+\subsection*{1. The domain of dependence}
+Use physical graph coordinates $(t,x)\in\mathbb R^{1+2}$. Write $P=d\phi=(v,z)$, $A=1+|z|^2$, $Q=A-v^2$, $\phi[t]=(\phi,\partial_t\phi)(t)$ and $\mathcal H^s=H^s_x\times H^{s-1}_x$. The graph equation is
+
+\fitmath{\partial_\alpha\mathcal J^\alpha(P)=0,\qquad
+ \mathcal J(P)=Q^{-1/2}(-v,z).}{(1)}
+\textbf{Proposition.} Assume the smooth construction of D14 and the continuous flow and stability of D19 with their dependencies. Let $\phi,\widetilde\phi$ solve (1) in distributions with ordinary pairs locally bounded in $L^\infty_t\mathcal H^{7/3}_x$, including up to the time faces. Suppose $Q>0$ almost everywhere and the currents are locally integrable in the interior. There are canonical continuous slopes. Assume that the \textbf{first} graph is strictly timelike everywhere on the region of comparison, including the faces.
+
+For $B_r=B(x_*,r)$, $\iota=\pm1$ and $0\le d<b_0$,
+
+\fitmath{\phi[a]=\widetilde\phi[a]\ \text{on }B_{b_0}
+ \ \Longrightarrow\
+ \phi[a+\iota d]=\widetilde\phi[a+\iota d]\ \text{on }B_{b_0-d}.}{(2)}
+The graphs need only be defined on common relative neighborhoods of the closed cones $0\le l\le d$, $t=a+\iota l$, $|x-x_*|\le r-l$, for every $d<r<b_0$. All local Sobolev assumptions use smooth interior spatial cutoffs on cylinders.
+
+D21b--e prove (2). D21e gives a smaller domain using the causal curves of the first graph alone. In particular (2) holds for two pointwise timelike solutions with continuous local $\mathcal H^{7/3}$ traces. The common speed one is optimal. D21f exhibits a loss of strict timelikeness at bounded Sobolev norm. Comparison across simultaneous degeneracy remains open.
+
+\subsection*{2. The difference on a smooth reference graph}
+For now take two smooth strictly timelike solutions. Put $\mathbf g=m+P\otimes P$, $H(P)=\mathbf g^{-1}$ and $w=\phi-\widetilde\phi$. Direct differentiation gives
+
+\fitmath{H(P)=m^{-1}-Q^{-1}P^\sharp\otimes P^\sharp,\qquad
+ D\mathcal J(P)=Q^{-1/2}H(P),\qquad P^\sharp=m^{-1}P .}{}
+Thus $H(P)^{\alpha\beta}\partial_{\alpha\beta}\phi=0$. Since $\mathbf\Gamma^\alpha_{\mu\nu} =Q^{-1}(P^\sharp)^\alpha\partial_{\mu\nu}\phi$, the coordinates are harmonic. With tildes for the other graph,
+
+\fitmath{\begin{aligned}
+ \square_{\mathbf g}w
+  &=\big(H(\widetilde P)-H(P)\big)^{\alpha\beta}
+                      \partial_{\alpha\beta}\widetilde\phi,\\
+ H(\widetilde P)-H(P)&=H(P)(\mathbf g-\widetilde{\mathbf g})H(\widetilde P).
+\end{aligned}}{(3)}
+On compact subsets the source is bounded by $C|dw|\,|\partial^2\widetilde\phi|$, with the two slope bounds and positive margins in $C$. This argument allows $P=(2,2,0)$ and $\widetilde P=(2,-2,0)$, both with $Q=1$, although their midpoint has $Q=-3$.
+
+The slice metric, lapse and shift are
+
+\fitmath{g=I_2+z\otimes z,\quad g^{-1}=I_2-z\otimes z/A,\quad
+ n=\sqrt{Q/A},\quad\beta=vz/A,\quad
+ T=n^{-1}(\partial_t-\beta^i\partial_i).}{}
+Use $S=dw\otimes dw-\mathbf g\,H(P)(dw,dw)/2$ and $J^\alpha=-S^\alpha{}_\beta T^\beta$. Then
+
+\fitmath{\begin{aligned}
+ e&=S(T,T)=\tfrac12((Tw)^2+|\nabla w|_g^2),\\
+ J&=eT-(Tw)\nabla w,\\
+ \mathbf D_\alpha J^\alpha
+     &=-(\square_{\mathbf g}w)Tw-S^{\alpha\beta}\mathbf D_\alpha T_\beta .
+\end{aligned}}{(4)}
+In coordinates $\mathbf D_\alpha T_\beta =-\partial_\alpha n\,\delta_\beta^0+n\mathbf\Gamma^0_{\alpha\beta}$. Thus $e\simeq|dw|^2$ and the absolute divergence is bounded by $C(|\partial^2\phi|+|\partial^2\widetilde\phi|)e$.
+
+\subsection*{3. Both orientations of the side}
+Let $\Omega_l$ be a smoothly moving spatial region. Write $\omega$ for its outward Euclidean unit normal, $c$ for the signed inward normal speed per unit $l$ and $\zeta=c\,dt+\iota\omega_i dx^i$. Use $dV_{\mathbf g}=\sqrt Q\,dt\,dx$ and $d\mu_g=\sqrt A\,dx$. Since $\sqrt Q J^0=\sqrt A e$, the energy $\mathcal E(l)=\int_{\Omega_l}e\,d\mu_g$ at $t=a+\iota l$ satisfies
+
+\fitmath{\mathcal E'(l)+\int_{\partial\Omega_l}\sqrt Q\,\zeta(J)\,dS_x
+     =\iota\int_{\Omega_l}\sqrt Q\,\mathbf D_\alpha J^\alpha\,dx .}{(5)}
+Here $dS_x$ is Euclidean length. For $c=1$ positivity follows already from $J^0=e/n\ge0$ and
+
+\fitmath{m(J,J)=\mathbf g(J,J)-P(J)^2
+    =-\tfrac14((Tw)^2-|\nabla w|_g^2)^2-P(J)^2\le0.}{}
+For the precise components let $B=\sqrt{g^{-1}(\omega,\omega)}$, $N=-\iota g^{-1}\omega/B$, $L=T+N$, $\underline L=T-N$, and let $e_2$ be a unit section tangent. Set $A_c=(c-\iota\beta\cdot\omega)/n$. Since $-\mathbf g^{-1}\zeta=A_c T+B N$, completing squares gives
+
+\fitmath{\zeta(J)=\tfrac14(A_c+B)(Lw)^2+
+      \tfrac14(A_c-B)(\underline Lw)^2+\tfrac12 A_c(e_2w)^2 .}{(6)}
+Coarea gives $d\mu_\gamma=\sqrt A B\,dS_x$, hence $\sqrt Q\,\zeta(J)dS_x=n(S(L,T)+(A_c/B-1)e)d\mu_\gamma$. At $c=1$, $A_1>0$ since $|\beta|<1$, and
+
+\fitmath{A_1^2-B^2=(v-\iota z\cdot\omega)^2/Q .}{}
+On equality the transversal square drops out. At a null point of the round side the signed conormal $-\zeta$ raises to $B L$. This gives $b=1/B$ for an optical differential agreeing there. The whole side need not be null. In flat space $u=x^1-t$ gives $L'=L=\partial_t+\partial_1$.
+
+\subsection*{4. The exact directional speed}
+A velocity in elapsed time is causal on the graph precisely when
+
+\fitmath{\begin{aligned}
+ V&\in\mathcal V_\iota(P)
+ =\{V:|V|^2+(\iota v+z\cdot V)^2\le1\}\\
+ &=-\iota\beta+n g^{-1/2}\overline B(0,1).
+\end{aligned}}{(7)}
+Complete the square using $g$. Thus (6) is nonnegative for all first derivatives exactly for
+
+\fitmath{c\ge c_\iota(P,\omega)=\iota\beta\cdot\omega+nB
+                      =\max_{V\in\mathcal V_\iota(P)}(-\omega\cdot V).}{(8)}
+Under (8), (4)--(5) and Gronwall propagate zero difference energy on a compact smooth region of comparison. The height difference is constant on each connected region touching the initial slice, hence zero there. For round cones use strictly smaller initial radii and pass to the union. The constants in this smooth argument may grow under smoothing. A direct rough use of (4) would ask for integrable spatial suprema of the Hessians.
+
+For a constant slope $p=(v,z)$ the maximum of (8) over $\omega$ is one if $|v|\le|z|$, and otherwise $(|v||z|+\sqrt Q)/A$. Indeed maximize $(|v|y+\sqrt{Q(A-y^2)})/A$ on $0\le y\le|z|$. The unconstrained maximizer is $|v|$. A directional speed can be negative. At $p=(2,2,0)$, $\iota=1$ and $\omega=(-1,0)$, (8) gives $-3/5$.
+
+For sharpness write $c_*=c_\iota(p,\omega)$ and $\sigma=\omega\cdot(x-x_*)+\iota c_*(t-a)-r$. Perturb the affine height by $f(\sigma)$ with $f$ smooth, zero on $(-\infty,0]$, positive just to the right and $\|f'\|_\infty$ small. For $\kappa=d\sigma$,
+
+\fitmath{Q(p+s\kappa)H(p+s\kappa)(\kappa,\kappa)
+                  =Q(p)H(p)(\kappa,\kappa)=0 .}{}
+The first equality follows by expansion, the second by (8). Thus both graphs are exact and agree initially on $B_r$. For any $c<c_*$ and small $l>0$ their heights differ at $x_*+(r-(c+c_*)l/2)\omega$ inside $B_{r-cl}$. In particular $p=0$ rules out any common speed below one.
+
+\clearpage
+\section*{D21b $\cdot$ Physical traces of the constructed solutions}
+\subsection*{1. Passage through the normalized chart}
+Fix $|p|\le A_1$, $Q_p\ge q_1>0$, and subtract a constant and the affine height of slope $p$. For the remainder $f$ write $r=df$. Use the chart from the conventions,
+
+\fitmath{y=C(t,x)=(n_pt,D_p(x+\beta_p t)),\qquad
+ F=f\circ C^{-1},\qquad q=d_yF=C^{-T}r .}{}
+Here $D_p=g_p^{1/2}$ with $g_p$ the slice metric at $p$. The normalized inverse metric is $C H(p+r)C^T$. Since $\ell+q=C^{-T}(p+r)$ and $\det C=\sqrt{Q_p}$, we obtain
+
+\fitmath{\varrho_q U_q=(\det C)^{-1} C\mathcal J(p+r).}{(1)}
+Indeed $H(P)P=P^\sharp/Q(P)$ and $\varrho_q=\sqrt{Q(p+r)/Q_p}$. Testing against a function pulled back by $C$ proves equivalence of the two distributional equations. In (1) the right side is evaluated at the corresponding physical point.
+
+For ordinary perturbation traces the rule is
+
+\fitmath{F[n_pt](y_{\rm sp})=
+ \big(f,n_p^{-1}(f_t-\beta_p\cdot\partial_x f)\big)
+              (t,D_p^{-1}y_{\rm sp}-\beta_p t).}{(2)}
+In reverse $f_t=n_p F_{y^0}+(D_p\beta_p)\cdot\partial_{y_{\rm sp}}F$ at $C(t,x)$. Both trace maps are uniformly bounded on $\mathcal H^\alpha$ for each fixed real $\alpha$. Indeed the linear spatial maps have singular values bounded above and away from zero, translations are isometric and strongly continuous, and differentiation maps $H^\alpha$ into $H^{\alpha-1}$. This includes negative orders of the velocity. The full slopes are related by constant matrices on corresponding slices.
+
+\subsection*{2. A common physical flow}
+Write $\mathcal P_t^p X=f[t]$ for the solution obtained by (2) and D19a from perturbation data $X=(X_0,X_1)$ at zero. For $s\ge7/3$ let
+
+\fitmath{\mathfrak b_\alpha(X)=\|(X_1,\partial_x X_0)\|_{H^\alpha},
+ \qquad
+ \mathcal U_s^p=\{X\in\mathcal H^s:\mathfrak b_{4/3}(X)<c_0\}.}{}
+Take $c_0$ so small that its product with the slope conversion bound is strictly inside all D14, D18 and D19 data thresholds. Then for $|t|\le1$ we have $|n_pt|\le1$. D19a (1), (3) and D19f (1)--(2) give continuity into $C_t\mathcal H^s$, $Q(p+df)\ge Q_p/2$ and, for $X,Y\in\mathcal U_s^p$,
+
+\fitmath{\begin{aligned}
+ \sup_t\mathfrak b_{s-1}(\mathcal P_t^p X)
+      &\le K_s\mathfrak b_{s-1}(X),\\
+ \sup_t\|\mathcal P_t^p X\|_{\mathcal H^s}
+      &\le K_s\|X\|_{\mathcal H^s},\\
+ \sup_t\|\mathcal P_t^p X-\mathcal P_t^p Y\|_{\mathcal H^b}
+      &\le K_b\|X-Y\|_{\mathcal H^b},\qquad 1/6<b<5/6 .
+\end{aligned}}{(3)}
+Here and below the constants are uniform in the plane family. The last line at $b=1/2$ also bounds the height difference in $L^{20/3}_tL^5_x$ and $L^8_tL^{14/3}_x$ by the same right side up to constants. Split at zero and use the factor $n_p^{-1/u}(\det D_p)^{-1/v}$ in $L^u_tL^v_x$.
+
+Whenever $h,\tau,h+\tau\in[-1,1]$ and $X,\mathcal P^p_h X$ are admissible, we have
+
+\fitmath{\mathcal P^p_\tau(\mathcal P^p_h X)=\mathcal P^p_{h+\tau}X .}{(4)}
+For smooth data recenter physical time at $h$. The two normalized charts differ by a constant translation, so D14 uniqueness applies on the overlap. Approximate $X$ strongly in $\mathcal H^{7/3}$ and pass to the limit at both starts by (3) and top continuity. The intermediate states are eventually admissible since the domain is open.
+
+\subsection*{3. Finite speed for constructed solutions}
+Take two admissible perturbations, allowing different fixed planes and affine constants. If their full data agree on $B_r$, their full traces agree on $B_{r-|t|}$ for $|t|<r$, $|t|\le1$. To see this, convolve the data with the same smooth nonnegative even unit mass kernel supported in $B(0,\epsilon)$. It preserves the affine terms and contracts the perturbation slope norm. Both smooth solutions exist with the indicated margins. Their data agree on $B_{r-\epsilon}$. Apply D21a (5)--(6) and pass to the limit using top continuity on each smaller ball. This uses only equality from the smooth estimate.
+
+We will also need a directional version. Fix a compact timelike family of reference slopes $p$ and $0<\delta\le1$. For elapsed time of sign $\iota$ put
+
+\fitmath{W_\delta(p)=-\iota\beta_p+
+       (1+\delta)n_pD_p^{-1}\overline B(0,1).}{}
+If the first constructed solution is based at $p$ with $\mathfrak b_{4/3}(X)$ sufficiently small depending on $\delta$, then for $0<h\le1$, agreement of the full data on
+
+\fitmath{x-h\,\operatorname{int} W_\delta(p)}{(5)}
+implies agreement of the heights and full slopes at $(\iota h,x)$.
+
+Indeed by (3) and embedding, all smoothed first slopes stay so close to $p$ that their velocity sets D21a (7) lie in $W_{\delta/2}(p)$. The support values change continuously in the slope, and the minor radii $n_p/\|D_p\|$ are bounded below. The compact ellipsoid $x-hW_{\delta/2}(p)$ lies strictly inside (5). Thus the smoothed data agree there for all sufficiently small $\epsilon$. Use the sections $x-(h-l)W_{\delta/2}(p)$ for $0\le l<h$. At outward normal $\omega$ the inward speed is $\max_{V\in W_{\delta/2}(p)}(-\omega\cdot V)$ by differentiating the supporting plane. This suffices by D21a (8). First take $l\uparrow h$ by continuity on the smooth graphs, approaching along the moving centers. Then send $\epsilon$ to zero. Point evaluation of both entries and the gradient is continuous at the top order.
+
+\subsection*{4. Stability in restriction norms}
+For a ball $B$ denote by $\mathcal H^b(B)$ the restriction space with the infimum norm over global extensions of the pair. Use the analogous norm for a scalar. In particular negative order is defined by restriction of distributions. For $X,Y\in\mathcal U_{7/3}^p$ and $1/6<b<5/6$,
+
+\fitmath{\|\mathcal P^p_tY-\mathcal P^p_tX\|_{\mathcal H^b(B_{r-|t|})}
+      \le K_b\|Y-X\|_{\mathcal H^b(B_r)},
+        \qquad |t|<r,\quad |t|\le1 .}{(6)}
+There is no dependence on $r$ or on the final radius.
+
+Write $D=Y-X$. We may approach the infimum on the right with extensions $E\in\mathcal H^{7/3}$ of $D|_{B_r}$. Indeed subtract $D$ from an arbitrary extension in $\mathcal H^b$. The resulting distribution vanishes on $B_r$. Dilate it about the center by $1+\rho$ to move its support outside $B_{(1+\rho)r}$, convolve at radius less than $\rho r/2$, then add back $D$. Dilation converges strongly as $\rho\downarrow0$ in both Sobolev orders by density and uniform bounds near the identity. Convolution also converges and gives all higher orders for each fixed smoothing radius.
+
+Fix such an $E$. The segment $X_j=X+jD/m$, $0\le j\le m$, stays strictly inside the slope threshold by convexity of the perturbation norm. For large $m$ all $X_j+E/m$ are admissible too. For $j<m$ these data agree with $X_{j+1}$ on $B_r$. By \S{}3 their evolutions agree on the final ball. Therefore the difference of successive outputs there costs at most $K_b\|E\|_{\mathcal H^b}/m$ by (3). Sum and take the infimum. The required subdivision may depend on the extension, but its size cancels. This proof avoids multiplication by a ball indicator at order $-1/2$.
+
+\clearpage
+\section*{D21c $\cdot$ Traces and the timelike margin}
+\subsection*{1. Recovering continuity before a lower bound on the margin}
+Consider one graph satisfying the bounded pair, almost everywhere timelikeness and interior current assumptions of D21a \S{}1. No uniform positive margin is assumed here. Work first on an interior cylinder, using smaller spatial balls. Put $P=(v,z)=d\phi$, $A=1+|z|^2$, and
+
+\fitmath{s_0=\frac v{\sqrt A},\qquad
+ M=\frac v{\sqrt Q}=\frac{s_0}{\sqrt{1-s_0^2}},\qquad
+ j=\frac z{\sqrt Q}.}{}
+In distributions we have
+
+\fitmath{\partial_t z=\partial_x v,\qquad
+                  \partial_t M=\operatorname{div} j .}{(1)}
+Thus $z$ is locally Lipschitz into $H^{1/3}$ by taking a time primitive. Its bounded $H^{4/3}$ norm extends to each time by weak compactness. Interpolation gives continuity in every lower order, in particular in $C^0_x$ by embedding at $7/6$.
+
+For each ball with rational center and radius compactly contained in the spatial domain, choose one nonnegative smooth bump inside it of integral one. For these countably many tests $\psi$, each $\int M\psi\,dx$ has a locally absolutely continuous representative by (1). Take a common full measure set of times on which the representatives are given by the integrals, $Q>0$ spatially almost everywhere and the trace bounds hold.
+
+At any interior time, along such times tending to it, $s_0$ has subsequential locally uniform limits by the $H^{4/3}$ bound and spatial compactness. Two different limits would have a fixed positive separation in one order on a rational ball. For large indices the two sequences would have the same separation there up to a factor two. But $s\mapsto s/\sqrt{1-s^2}$ has derivative at least one on $(-1,1)$. Thus the two momentum integrals against the chosen bump would stay separated, contradicting (1). This proves uniqueness of the limit even at saturation. By approximation from the full measure set it gives continuous $s_0$ and $v$, with $Q\ge0$ in the interior.
+
+\subsection*{2. The solved equation also at contact}
+On an open cylinder where $Q$ stays positive with a uniform margin, (1) and the spatial chain rule imply $\partial_t M\in L^\infty_t H^{1/3}_{\rm loc}$. Use $v=M\sqrt A/\sqrt{1+M^2}$ and the ordinary chain rule in time, first in $L^2_{\rm loc}$, as in D20a \S{}3. For example the local momentum primitive is absolutely continuous into $L^2$ and its values and $z$ are continuous in $C^0_x$, so the averaged derivatives in difference quotients converge uniformly. Solving the equation gives
+
+\fitmath{\partial_t v=\mathcal B(P),\qquad
+ \mathcal B(P)=
+ \frac{2v z\cdot\partial_x v+
+       (Q\delta^{ij}-z_i z_j)\partial_i z_j}{A}.}{(2)}
+Indeed $Q H^{00}=-A$, $QH^{0i}=v z_i$ and $QH^{ij}=Q\delta^{ij}-z_i z_j$.
+
+The expression on the right of (2) is defined throughout the cylinder. It lies locally in $L^\infty_t H^{1/3}_x$ with bounds independent of $\inf Q$. Each coefficient is smooth with bounded derivatives on bounded slope sets. It has bounded supremum and spatial gradient in $L^3$. Apply the multiplier bound D20a (4) after localization, subtracting constants for Sobolev norms on the plane. An $H^{4/3}$ slope has spatial gradient in $L^3$.
+
+To extend (2) in distributions, fix almost every spatial point. On its time line $z$ is absolutely continuous by (1), $\mathcal B(P)$ is integrable, and $v$ is locally absolutely continuous with derivative (2) on the strict set. Use a countable cover by interior strict cylinders and the continuous representatives above. The contact set $\{Q=0\}$ has time measure zero on this line by Fubini. Near a contact time $v$ has fixed sign $\sigma$. The continuous function $v-\sigma\sqrt A$ vanishes on the closed contact set. Its derivative off that set has an integrable majorant. Hence it is absolutely continuous. Indeed bound increments by the integral of the majorant, splitting at the first and last zeros if the interval meets the set. Thus (2) holds along almost every line and hence on the full interior cylinder.
+
+\subsection*{3. Time faces and a uniform modulus}
+On every smaller cylinder the right sides of (1) for $z$ and (2) for $v$ remain bounded in $H^{1/3}$ up to each included face by the hypotheses. A time primitive therefore gives canonical traces
+
+\fitmath{\begin{aligned}
+ P&\in {\rm Lip}_t H^{1/3}_{\rm loc}
+                 \cap C_{\rm weak} H^{4/3}_{\rm loc},\\
+ \phi[\,\cdot\,]&\in C_{\rm weak}\mathcal H^{7/3}_{\rm loc}
+                 \cap C_t\mathcal H^{7/3-\epsilon}_{\rm loc}
+                         \qquad(\epsilon>0).
+\end{aligned}}{(3)}
+Here weak continuity is in time. To obtain it at each order use uniqueness of every weak subsequential limit by the lower trace, and for $\phi$ use $\partial_t\phi=v$. The spatial derivative identity persists at every time. In particular $\phi$ has a $C^1$ representative up to one-sided time faces, and $Q\ge0$ everywhere. Estimates on cylinders meeting the faces used only the top bound there and current integrability in the interior.
+
+For a spatial cutoff of $P$, let $M_0$ bound its $H^{4/3}$ norm and $M_1$ its Lipschitz constant into $H^{1/3}$. For $|t-t'|=h\le1$, spatial Bernstein and Cauchy--Schwarz give the two bounds on the time difference,
+
+\fitmath{\begin{aligned}
+ \|S_j\Delta_t P\|_\infty&\lesssim 2^{2j/3}h M_1,\\
+ \|(1-S_j)\Delta_t P\|_\infty&\lesssim 2^{-j/3}M_0 .
+\end{aligned}}{}
+Here $P$ includes the cutoff. Choose $2^j\simeq h^{-1}$ for $h>0$. This gives a common modulus $C(M_0+M_1)h^{1/3}$. For spatial increments of length $h$, the low part costs $Ch2^{2j/3}M_0$ and the same high bound applies. Consequently the slopes are locally $1/3$-Hölder in spacetime. A point of strict timelikeness admits a neighborhood with a uniform margin.
+
+\subsection*{4. Integrability of the momentum at the faces}
+One can also bound the spatial mass of $M$ uniformly in time on compact subcylinders, including at their faces. Choose a smooth convex $\eta(s)\ge|s|$ agreeing with $|s|$ for $|s|\ge1$ and $|\eta'|\le1$, for instance by even compact mollification. Put
+
+\fitmath{E=1+\eta(M),\qquad F=\eta'(M)j .}{}
+In the interior,
+
+\fitmath{\partial_t E-\operatorname{div}F
+       =-\eta''(M)\partial_x M\cdot j=:\mathcal R,\qquad
+ |F|\le E,\qquad |\mathcal R|\le C|\partial_x P|.}{(4)}
+In a strict neighborhood the identity follows by the chain rules of \S{}2. On $|M|\le1$, $Q=A/(1+M^2)\ge1/2$, so the source bound uses only the slope bound and $\eta$. On each open patch $\pm s_0>1/\sqrt2$ the two functions are $1\pm M$ and $\pm j$ almost everywhere. There (4) is linear by (1), with zero source. These neighborhoods cover the cylinder. The inequality for $F$ follows from $|j|=|z|\sqrt{1+M^2}/\sqrt A$.
+
+On a ball with spatial clearance choose an interior $L^1_x$ Lebesgue time of $E$ as start sufficiently close to a time face. In either orientation, test (4) against a smooth decreasing cutoff of $|x-x_*|+l-r$, flat near the center. The boundary term $\chi'(E-\iota F\cdot\omega)$ is nonpositive since $\chi'\le0$ and $|F|\le E$. Thus the mass in a shrinking smaller ball at almost every later elapsed time is bounded by the initial mass on $B_r$ plus the integral of $|\mathcal R|$ on the cylinder. For fixed cutoff this follows by taking a time primitive of the tested equation. Choose the distance to the face smaller than the spatial clearance, then exhaust the interior times. A finite covering gives a local $L^\infty_t L^1_x$ bound. Fatou and continuity of $s_0$ give the same bound for the function $|M|$ on every slice, assigning infinity at $|s_0|=1$. In particular contact has spatial measure zero at every time. No identification of possible singular parts of weak measure limits is needed.
+
+\clearpage
+\section*{D21d $\cdot$ Direct comparison on a ball}
+\subsection*{1. An equation only on the interior}
+Fix the plane family of D21b. Let $G$ on $J\times\mathbb R^2$, $J\subset[-1,1]$ a closed interval containing zero, have ordinary pairs weakly continuous into $\mathcal H^{7/3}$ and strongly continuous into every lower space. Write $r=dG$ and assume only
+
+\fitmath{E=\sup_J\|r(t)\|_{H^{4/3}}\le d_0 .}{}
+Here $d_0$ will be chosen uniformly small. Suppose the affine height of slope $p$ plus $G$ satisfies D21a (1) only on $J\times B_4$. No bound for the time derivative of the slope outside this ball is needed. Then
+
+\fitmath{G[t]=\mathcal P_t^p(G[0])\quad\text{on }B_{2-|t|},
+                              \qquad t\in J .}{(1)}
+This is an identity for both entries, also for the small extensions of D21e.
+
+Use $\mathcal B$ from D21c (2) and set $V_p(r)=(r_0,\mathcal B(p+r))$. The spatial derivatives in $\mathcal B$ fall on $r$ alone. On a fixed small $H^{4/3}$ slope ball we have, for $0<b<1$,
+
+\fitmath{\begin{aligned}
+ \|V_p(r)\|_{\mathcal H^{4/3}}&\lesssim\|r\|_{H^{4/3}},\\
+ \|V_p(r)-V_p(w)\|_{\mathcal H^b}&\lesssim_b\|r-w\|_{H^b}.
+\end{aligned}}{(2)}
+Indeed D20a (4) applies to the coefficients on $H^{1/3}$ and $H^{b-1}$. For the undifferentiated difference pair $r-w$ in $L^{2/(1-b)}$, $\partial_x w$ in $L^2$ and a test in $H^{1-b}\subset L^{2/b}$. The same proof bounds the difference after multiplication by a fixed smooth cutoff $\eta$ by $C_\eta\|\psi(r-w)\|_{H^b}$ if $\psi$ equals one near its support. Expand each coefficient difference by its averaged derivative and replace the difference in the expansion by $\psi(r-w)$. All cutoff multipliers used here are smooth, bounded on the indicated spaces by Fourier convolution.
+
+\subsection*{2. The local error of one restart}
+Choose $\eta\in C^\infty_c(B_3)$ equal to one on $B_2$ and $\psi\in C^\infty_c(B_4)$ equal to one near its support. For a step from $t$ to $t+h$ in $J$, $|h|\le1$, let $w(s)$ denote the perturbation slope of $\mathcal P^p_s(G[t])$, from $s=0$ to $h$ in either direction. By D21b (3), $\sup_s\|w(s)\|_{H^{4/3}}\le K E$ with $K=K_{7/3}\ge1$. By D21c (1)--(2), inside $B_4$ the two states have derivatives given by $V_p$. They start together, so (2) and the spatial gradient of the velocity give
+
+\fitmath{\begin{aligned}
+ \|\psi(r(t+s)-w(s))\|_{H^{1/3}}&\lesssim E |s|,\\
+ \|\psi(r(t+s)-w(s))\|_{H^{4/3}}&\lesssim E.
+\end{aligned}}{}
+The identities in time follow by integration on the smaller ball, with the given lower traces at the faces. Interpolate to $H^{1/2}$ and integrate the localized version of (2) for the state difference. Thus for
+
+\fitmath{A_h=\mathcal P_h^p(G[t]),\qquad B_h=G[t+h],\qquad
+ D_*=A_h+\eta(B_h-A_h)}{}
+we have
+
+\fitmath{\|D_*-A_h\|_{\mathcal H^{1/2}}
+                        \lesssim E |h|^{11/6}.}{(3)}
+All three states are admissible. Indeed the difference of their two original heights satisfies $\|(B_h-A_h)_0\|_{H^{4/3}}\le (1+K)E|h|$ by integrating the velocities on the full plane. These are strongly measurable by separability and weak continuity. Thus the cost of the cutoff derivative in the slope of $D_*$ is also controlled. With $C_\eta$ bounding multiplication by $\eta$ and $\partial_x\eta$ on $H^{4/3}$ it suffices to require
+
+\fitmath{[K+2C_\eta(1+K)]d_0<c_0}{}
+and $K d_0$ inside the coefficient ball. No size bound on the initial $L^2$ height enters.
+
+\subsection*{3. Comparison on the terminal ball}
+Fix $t_*\in J$ and a monotone partition $0=t_0,\ldots,t_m=t_*$ of mesh $\delta$. Set
+
+\fitmath{Y_j=\mathcal P^p_{t_*-t_j}(G[t_j]).}{}
+For $t=t_j$, $h=t_{j+1}-t_j$ and $\tau=t_*-t_{j+1}$, D21b (4) and the definition of $Y_j$ give
+
+\fitmath{Y_j=\mathcal P_\tau^p A_h,\qquad
+         Y_{j+1}=\mathcal P_\tau^p B_h .}{}
+The second expression agrees with $\mathcal P_\tau^p D_*$ on $B_{2-|\tau|}$ since $B_h=D_*$ on $B_2$. This is finite speed for two constructed solutions only. On the common terminal ball $B_{2-|t_*|}$, the restriction norm of $Y_{j+1}-Y_j$ at order $1/2$ is therefore bounded by the global norm of $\mathcal P^p_\tau D_*-\mathcal P^p_\tau A_h$. Apply D21b (3) and then (3) above. Summing yields
+
+\fitmath{\|G[t_*]-\mathcal P^p_{t_*}(G[0])\|_{\mathcal H^{1/2}(B_{2-|t_*|})}
+                      \lesssim E|t_*|\delta^{5/6}.}{}
+Send $\delta$ to zero. This proves (1) for either sign, including weakly continuous top traces. Equality of the restricted distributions gives equality pointwise for the two continuous entries. The proof uses a single stability constant, and no smoothing of $G$.
+
+For two such extensions on the same plane, including the same affine constant, agreement of their initial data on $B_\rho$, $0<\rho\le2$, therefore gives agreement on $B_{\rho-|t|}$ for $|t|<\rho$. This also holds in the overlap of their time domains. One can instead apply D21b (6) to each step, taking the infimum over extensions of the local error. We use this version next.
+
+\subsection*{4. A source measured on the shrinking balls}
+Keep the trace and small slope assumptions of \S{}1. Allow $\partial_\alpha\mathcal J^\alpha(p+r)=\mathfrak f$ in $J\times B_4$, where $\mathfrak f\in L^1_J H^{b-1}(B_4)$, $1/6<b<5/6$. Take $Y\in\mathcal U_{7/3}^p$, $0<\rho\le2$, $t_*=\iota d\in J$, $0<d<\rho$. Then
+
+\fitmath{\begin{aligned}
+ &\|G[t_*]-\mathcal P^p_{t_*}Y\|_{\mathcal H^b(B_{\rho-d})}\\
+ &\quad\lesssim_b
+    \|G[0]-Y\|_{\mathcal H^b(B_\rho)}
+    +\int_0^d\|\mathfrak f(\iota l)\|_{H^{b-1}(B_{\rho-l})}\,dl .
+\end{aligned}}{(4)}
+The constant is independent of the radii. Values of the source outside the cone do not enter the bound.
+
+Indeed $P=p+r$ has uniform positive margin here. The local momentum primitive now has derivative $\operatorname{div} j-\mathfrak f$ in $L^1_t H^{b-1}$ on smaller balls. The inverse and current chain rules of D20d \S{}2 apply after localization. More explicitly, use inner cutoffs on the time primitive and the spatial gradient. The multipliers of their averaged inverse derivatives converge by continuity at $H^{7/6}$ and D20a (4) with $\delta=1/6$. The coefficient functions can be restricted to a compact neighborhood of the actual values. This gives the absolutely continuous local state equation in $\mathcal H^b$ with
+
+\fitmath{\partial_t(G[t])=V_p(r)+(0,R),\qquad
+                  R=-\frac{Q(P)^{3/2}}{1+|P_{\rm sp}|^2}\mathfrak f .}{}
+The sign follows from $Q^{-1/2}H^{00}=-A/Q^{3/2}$. The displayed multiplier extends using the actual full slope $p+r$ to a bounded multiplier on $H^{b-1}$. It preserves vanishing on every open ball by testing against compact interior tests and smoothing their products with the multiplier in $H^{1-b}$ there. Taking the infimum over extensions therefore gives the same bound on every restriction space.
+
+\subsection*{5. Summing the local residual}
+Use the partition of \S{}3 with $l_j=|t_j|$. During step $j$ the two slopes agree at its start. On the support of $\psi$ their difference in $H^b$ after cutoff is bounded by
+
+\fitmath{C_b\big(\omega_b(\delta)+E\delta^{\alpha_b}\big),\qquad
+ \alpha_b=\min(1,4/3-b),}{}
+where $\omega_b$ is the modulus of $r$ in $H^b$ on $J$. For the restart use (2), D21c and interpolation as in \S{}2. For $G$ the modulus tends to zero by hypothesis. Integrate the state difference with the source on $B_{\rho-l_{j+1}}$. For the $V_p$ term use (2) with $\eta$, which is one on this ball. For the source use restriction from the larger current ball and \S{}4. Thus
+
+\fitmath{\begin{aligned}
+ \|B_h-A_h\|_{\mathcal H^b(B_{\rho-l_{j+1}})}
+ &\lesssim_b |h|\big(\omega_b(\delta)+E\delta^{\alpha_b}\big)\\
+ &\quad+\int_{l_j}^{l_{j+1}}
+        \|\mathfrak f(\iota l)\|_{H^{b-1}(B_{\rho-l})}\,dl .
+\end{aligned}}{}
+The norm in the integral is measurable. For a fixed distribution on $B_4$ the restriction norm on an open ball is the supremum over smaller rational radii by weak compactness of bounded near-minimizing extensions. Each fixed restriction is continuous on the original restriction space.
+
+Apply D21b (6) from the ball of radius $\rho-l_{j+1}$ to the one of radius $\rho-d$. Both initial states are admissible independently of the source. Sum and let the mesh go to zero. This gives (4) first for $Y=G[0]$. Apply D21b (6) once more for arbitrary $Y$. This is a comparison against an unforced solution. No existence assertion for a forced local equation is used.
+
+\clearpage
+\section*{D21e $\cdot$ Localization and the causal domain of one graph}
+\subsection*{1. Subtracting the tangent plane on a ball}
+For data $(f,v)$ on $B_6=B(0,6)$ put $W=(v,\partial_x f)$, $p=W(0)$, $h_0=f(0)$ or $h_0=\int\psi f$ for a fixed smooth even unit mass bump in $B_1$. For $1/3\le\gamma\le3/8$ write
+
+\fitmath{K_\gamma(W)^2=\|\partial_x W\|_{L^2(B_6)}^2+
+ \iint_{B_6^2}\frac{|\partial_x W(x)-\partial_x W(y)|^2}
+                         {|x-y|^{2+2\gamma}}\,dx\,dy .}{}
+Fix $\chi\in C_c^\infty(B_5)$ equal to one on $B_4$. The following bound uses only spatial slope variation,
+
+\fitmath{\begin{aligned}
+ &\|(\chi(f-h_0-p_{\rm sp}\cdot x),\chi(v-p_0))\|_{\mathcal H^{2+\gamma}}
+        +\|W-p\|_{L^\infty(B_5)}\\
+ &\hspace{25mm}\lesssim K_\gamma(W). 
+\end{aligned}}{(1)}
+The extensions are by zero. For any interior cutoff the local fractional norm including $L^2$ bounds the global $H^\gamma$ norm of the product. Indeed expand the product difference using the cutoff increment $C\min(|x-y|,1)$, and use the support gap across the exterior. The global difference integral equals a constant times the squared $\dot H^\gamma$ norm by Plancherel and scaling in $x-y$. The integral of $|e^{ix^1}-1|^2/|x|^{2+2\gamma}$ is uniformly finite and positive on this range.
+
+Subtract the ball average of $W$. Poincaré and the preceding estimate on its gradient give an interior $H^{1+\gamma}$ bound by $C K_\gamma(W)$ after cutoff. The cutoff derivative times the difference from the mean is controlled even in $H^1$. Embedding gives the supremum bound and permits replacement of the average by $p$. The height remainder has this slope difference as gradient. Poincaré with the $\psi$ mean gives its local $L^2$ bound, and changing to the center value costs at most the gradient supremum on $B_1$. In differentiating the cutoff height the term with $\partial_x\chi$ is then controlled in $H^2$ by the local height and gradient bounds. This proves (1).
+
+\subsection*{2. A common physical scale}
+For $W(z)=P(y+Rz)$, $0<R\le1$, and a global Sobolev slope,
+
+\fitmath{K_\gamma(W)\lesssim R^\gamma\|P\|_{\dot H^{1+\gamma}} .}{(2)}
+The fractional part follows by global scaling. For $\partial_z W$ in local $L^2$, use Plancherel above frequency one and Fourier Cauchy--Schwarz below one with $|\xi|^{-\gamma}\in L^2(B_1)$. For local slopes apply (2) to a fixed cutoff equal to one on the physical balls under consideration.
+
+Work about a compact subset of the common domain, allowing one-sided time faces. Assume the first graph is strictly timelike there. Finitely many smaller cylinders inside larger ones give uniform spatial clearance, a bound $M$ for both cutoff slope norms in $H^{4/3}$ and a common time modulus $\omega$ of the slopes in supremum norm by D21c. The first slopes belong to a compact timelike family. At any point $(a',y)$ where the two heights and full slopes agree write their common values as $h_0,p$. For each graph use
+
+\fitmath{G(\tau,z)=\chi(z)\left(\frac{\phi(a'+R\tau,y+Rz)-h_0}{R}
+                         -p_0\tau-p_{\rm sp}\cdot z\right).}{(3)}
+For $|\tau|\le1$ in the available segment and all small enough $R$, the extension satisfies
+
+\fitmath{\sup_\tau\|G[\tau]\|_{\mathcal H^{7/3}}
+                    \lesssim R^{1/3}M+\omega(R).}{(4)}
+Indeed apply (1)--(2) with the current central height and slope. Replacing the latter by $p$ costs $C\omega(R)$. The remaining constant in the height is bounded by $R^{-1}|\int_{a'}^{a'+R\tau}(v(s,y)-p_0)\,ds|\le\omega(R)$. This uses the continuous velocity.
+
+On $B_4$ the full scaled slope is the physical slope at the corresponding point. Testing the divergence equation gives the common factor $R^3/R$. The traces have the continuity of D21d by (3) of D21c. Choose one $R$ so that (4) is sufficiently small for both extensions. This choice is independent of the radius of prior agreement. It needs strict timelikeness only for the common planes.
+
+\subsection*{3. Exact speed one and local recovery of the top traces}
+Take $d<r<b_0$ in D21a (2). Use \S{}2 on the compact cone through elapsed time $d$ with initial radius $r$ and a small relative neighborhood. Let $R$ suffice for D21d. Fix a step from $l$ to $l+h\le d$ with $0<h<R/2$. Suppose the traces agree on $B_{r-l}$ at time $a+\iota l$.
+
+For any $y\in B_{r-l-h}$ choose
+
+\fitmath{h<\rho R<\min(R,r-l-|y-x_*|).}{}
+The slopes at the center agree since equality of the height on an open ball gives equality of its spatial gradient. The extensions (3) at this time and center use identical affine data and agree initially on $B(0,\rho)$. By D21d (1) and \S{}3 there, their traces agree after scaled time $\iota h/R$ on the ball of radius $\rho-h/R$. In physical variables this contains a neighborhood of $y$. All $y$ are allowed with the same step. Induct over a finite partition of $[0,d]$, then let $r\uparrow b_0$. This proves D21a (2), without losing any extra radius at the steps.
+
+There is a further consequence for one solution. At each strict point apply \S{}2 to the graph paired with itself. D21d (1) identifies it on a relative neighborhood with a D19 solution plus a plane, in physical variables. Consequently its top traces are strongly continuous locally on the strict region. To see this for an arbitrary spatial cutoff supported there on a time slice, use a finite spatial partition of unity on that slice and the common, possibly one-sided, time neighborhood. By (2) of D21c its acceleration is continuous locally into $H^{1/3}$ there as well.
+
+In particular two competitors with only locally bounded top pairs agree on the cone if the first is pointwise timelike and both satisfy the remaining assumptions of D21a. No continuity in the top norm was used to choose the scale or to prove the local comparison.
+
+\subsection*{4. A directional comparison in one short step}
+Fix an endpoint $(a+\iota d,x_*)$. Assume the closed backward Euclidean cone
+
+\fitmath{\mathcal K=\{(a+\iota l,x):0\le l\le d,\ |x-x_*|\le d-l\}}{}
+has a common relative neighborhood as in D21a and the first graph is strictly timelike on $\mathcal K$. Take a small compact spatial thickening within which the first graph stays strict. Write $P=d\phi$ for its slope and say the graphs differ at a point if their heights or full slopes differ.
+
+For $0<\delta\le1$ let $W_\delta$ be D21b \S{}3. At a point $(t,x)$ in the smaller thickening let $p=P(t,x)$. For all sufficiently small steps $h>0$ going back to $t-\iota h$ within the time interval we claim
+
+\fitmath{\begin{aligned}
+ &\text{difference at }(t,x)\\
+ &\quad\Longrightarrow\quad
+ \text{difference at }(t-\iota h,y)
+       \text{ for some } y\in x-h\,\operatorname{int} W_\delta(p) .
+\end{aligned}}{(5)}
+The step bound may depend on $\delta$, uniformly over the smaller thickening.
+
+Suppose instead there is agreement on the whole open ellipsoid. Its center is $y_0=x+\iota h\beta_p$. At $(t-\iota h,y_0)$ there is a common slope $p'$. By uniform continuity of $P$ and the positive lower bound $m_*>0$ on the minor radii, the support function of $W_{\delta/2}(p')$ minus that of $W_\delta(p)$ on unit directions is at most $C|p'-p|-\delta m_*/2$. Thus for all small enough $h$,
+
+\fitmath{W_{\delta/2}(p')\subset\operatorname{int} W_\delta(p).}{}
+Use (3) at this center with scale $R$ small enough for D21d and the directional test of D21b for $\delta/2$. This can be fixed before choosing $h$. Require $h<R/4$. The prior ellipsoid is within the uncut region, and the terminal point lies inside the D21d comparison ball since $|x-y_0|\le h$. The two constructed solutions then agree there by D21b (5), in the scaled coordinates. Their gradients agree as well, since the smooth flux argument gives equality of gradients up to the endpoint and top convergence preserves point evaluation. D21d identifies these states locally with both graphs. This proves (5).
+
+\subsection*{5. A causal curve through the closed set of disagreement}
+If the graphs differ at the endpoint, there is a Lipschitz path $x(l)$ in $\mathcal K$, $x(d)=x_*$, through the closure in $\mathcal K$ of their disagreement, with
+
+\fitmath{\dot x(l)\in\mathcal V_\iota(P(a+\iota l,x(l)))
+                       \quad\text{for almost every }l.}{(6)}
+Its initial point belongs to the spatial closure of the disagreement on the initial slice. Thus agreement of the ordinary initial data on an open neighborhood of all such causal feet suffices for equality at the endpoint. Here it suffices to take the feet of all curves satisfying (6) ending there, without reference to the second graph.
+
+Indeed take $\delta\downarrow0$ and for each $\delta$ an equal partition of $[0,d]$ with mesh tending to zero and small enough for (5). Starting at the endpoint choose successive earlier points of disagreement by (5). Join the nodes by straight segments in elapsed time. Each segment has velocity in $W_\delta$ evaluated at its later node. By D21a (7), this set lies within distance $\delta$ of the closed unit ball, since $n_p\|D_p^{-1}\|\le1$. Thus the polygon stays within $\delta d$ of $\mathcal K$ on corresponding slices. Taking $\delta$ small keeps every step in the prescribed neighborhood.
+
+To ensure closure relative to $\mathcal K$ itself, for $d>0$ start the construction instead at $(a+\iota(d-\epsilon),x_*)$, still a disagreement for small $\epsilon>0$ by continuity. Choose $\epsilon\downarrow0$ with $\delta d<\epsilon$. Then all nodes lie in $\mathcal K$. Extend constantly on the last $\epsilon$ of elapsed time for compactness and use the velocity inequalities below on subintervals strictly short of $d$. The case $d=0$ is immediate.
+
+A subsequence converges uniformly to a path in $\mathcal K$ by compactness and the common Lipschitz bound. The nodes become dense along this limit, giving both closure assertions. For each unit covector $\xi$, the polygonal velocities satisfy almost everywhere
+
+\fitmath{\xi\cdot\dot x_\delta(l)
+ \le\max_{V\in\mathcal V_\iota(P(a+\iota l,x(l)))}\xi\cdot V+o(1)}{}
+with uniform error by continuity of the slopes and (7) of D21a. Integrate on each subinterval and pass to the limit. Differentiate for a countable dense set of $\xi$, then use continuity in $\xi$ and convexity of the closed ellipsoid to obtain (6). This requires neither uniqueness of null generators nor a differentiable optical function. On an affine graph the feet form exactly $x_*-d\mathcal V_\iota(p)$, in accord with D21a \S{}4.
+
+\clearpage
+\section*{D21f $\cdot$ Loss of the timelike margin at bounded Sobolev norm}
+\subsection*{1. A local graph with an isolated time of contact}
+For each $7/3\le s<5/2$ there are local solutions of D21a (1) with continuous $\mathcal H^s_{\rm loc}$ traces, smooth and strictly timelike for $t\ne0$, for which $Q=0$ along $t=x^1=0$. Here is a direct calculation. The construction uses an auxiliary parameter $\sigma$ to specify a single valued graph in physical coordinates. The second spatial variable is passive.
+
+Choose an even integer $m_0\ge6$ so large that
+
+\fitmath{\alpha=m_0-(m_0+1)(s-3/2)>0 .}{(1)}
+In particular $m_0=8$ works at $s=19/8$. Take primitives $F(0)=G(0)=0$ of $\sin(r^{m_0})$ and $\cos(r^{m_0})$, respectively. For small $|t|,|\sigma|$ put
+
+\fitmath{\begin{aligned}
+ X&=\tfrac12(F(\sigma+t)+F(\sigma-t)),\\
+ Z&=\tfrac12(G(\sigma+t)-G(\sigma-t)),\\
+ a&=\tfrac12((\sigma+t)^{m_0}+(\sigma-t)^{m_0}),\\
+ d&=\tfrac12((\sigma+t)^{m_0}-(\sigma-t)^{m_0}).
+\end{aligned}}{}
+Then
+
+\fitmath{\begin{aligned}
+ X_\sigma&=\sin a\cos d,& X_t&=\cos a\sin d,\\
+ Z_\sigma&=-\sin a\sin d,& Z_t&=\cos a\cos d .
+\end{aligned}}{(2)}
+Since $X_\sigma\simeq(|\sigma|+|t|)^{m_0}$, $X$ is strictly increasing in $\sigma$, with $X(t,0)=0$. Its inverse is continuous on a fixed smaller physical rectangle about zero by monotonicity and compactness. Define $\phi(t,X(t,\sigma),x^2)=Z(t,\sigma)$. Away from the exceptional line this graph is smooth with
+
+\fitmath{v=\frac{\cos a}{\cos d},\qquad z=(-\tan d,0),\qquad
+                  Q=\frac{\sin^2 a}{\cos^2 d}.}{(3)}
+The slopes extend continuously to $(1,0,0)$ there. They are the distributional derivatives since the height is continuous and the boundary term on a deleted tube of radius $\epsilon$ tends to zero with its area on compacts.
+
+\subsection*{2. The current through the degenerate set}
+For the almost everywhere defined momentum and first spatial current, (3) gives
+
+\fitmath{M=\frac v{\sqrt Q}=\cot a,\qquad
+ j_1=\frac{z_1}{\sqrt Q}=-\frac{\sin d}{\sin a}.}{}
+Both are locally integrable. Indeed $dx^1=X_\sigma d\sigma$ cancels the denominator, even on the exceptional time slice. At $t=0$, $X(0,\sigma)\simeq \sigma^{m_0+1}$ in absolute size, and $M$ has size $|x^1|^{-m_0/(m_0+1)}$.
+
+For any smooth compactly supported physical test $\psi$ in the rectangle times a transverse interval, put $\Psi(t,\sigma,x^2)=\psi(t,X(t,\sigma),x^2)$. The two coefficients after changing variables are exactly
+
+\fitmath{-M X_\sigma=-Z_t,\qquad M X_t+j_1=Z_\sigma .}{}
+The one-dimensional substitution is permitted for a strictly increasing smooth map even where its derivative vanishes at one point. Thus
+
+\fitmath{\begin{aligned}
+ \int(-M\psi_t+j_1\partial_1\psi)\,dt\,dx
+   &=\int(-Z_t\Psi_t+Z_\sigma\Psi_\sigma)\,dt\,d\sigma\,dx^2\\
+   &=0 .
+\end{aligned}}{(4)}
+The last equality uses $Z_{tt}=Z_{\sigma\sigma}$ and compact support. In particular there is no distributional source at contact. On the smooth region (4) is equivalent to minimality of the timelike graph.
+
+The speed of approach is visible at $x^1=0$, where $Q=\sin^2(t^{m_0})$. On each smaller physical cylinder about the line the minimum on nearby slices is comparable to $|t|^{2m_0}$, since $a\simeq(|\sigma|+|t|)^{m_0}$. The strict margin vanishes even though the first derivatives have a common limit there.
+
+\subsection*{3. Continuity in the ordinary trace norm}
+Localize $(v-1,z_1)$ by a smooth partition away from the origin in $(t,\sigma)$ into dyadic regions $|(t,\sigma)|\simeq\rho$, with $\rho\downarrow0$, and a regular exterior part. On each piece $X_\sigma\simeq\rho^{m_0}$. The two slope components have sizes at most $C\rho^{2m_0}$ and $C\rho^{m_0}$ by (3). Each $\sigma$ derivative costs at most $C\rho^{-1}$ in these bounds, including derivatives of the cutoff. In physical space each $\partial_1$ therefore costs $C\rho^{-m_0-1}$ by $\partial_1=X_\sigma^{-1}\partial_\sigma$, also when differentiating $X_\sigma^{-1}$. At fixed $t$ the support length in $x^1$ is at most $C\rho^{m_0+1}$.
+
+For either localized component $f_\rho$ this gives
+
+\fitmath{\|\partial_1^k f_\rho(t)\|_{L^2(\mathbb R)}
+   \lesssim \rho^{m_0+(m_0+1)(1/2-k)},\qquad 0\le k\le2 .}{}
+Use smooth cutoffs inside the coordinate neighborhood. Interpolation between zero and two derivatives gives
+
+\fitmath{\sup_t\|f_\rho(t)\|_{H^{s-1}(\mathbb R)}
+                    \lesssim \rho^\alpha .}{(5)}
+A fixed transverse cutoff preserves this bound in two dimensions by the product Fourier formula. Each piece is continuous into the indicated space, since its support avoids the singular parameter point. The series is uniformly summable by (1). Thus $P\in C_t H^{s-1}_{\rm loc}$. Integrating the velocity from $\phi(0)=0$ first gives the same assertion for the height. Localizing its spatial gradient then gives $\phi\in C_t H^s_{\rm loc}$. This proves the asserted boundedness and continuity across contact. The exact threshold is computed in \S{}\S{}5--6.
+
+\subsection*{4. What this implies for smooth Cauchy data}
+Take a closed physical cone in the rectangle starting at $t=-\tau$ on $B(0,r)$ and ending at $t=0$, with $0<\tau<r$. The initial data on the slightly larger ball are smooth and strictly timelike. They can be extended smoothly with compact support and positive margin to the whole plane. First multiply the velocity by a cutoff in $[0,1]$ equal to one on the ball. Keep the height unchanged on the support of this cutoff and cut the height off farther out, still in the available neighborhood. The first operation only increases $Q$. Where the height changes the velocity is zero and $Q\ge1$.
+
+No solution from those data in the class of D21a can remain everywhere strictly timelike on that entire cone through time zero. Indeed use it as the first graph in D21a (2) and the explicit local solution as the second. They agree on the interior up to contact, so their continuous slopes coincide at the origin, where $Q=0$. For a smooth candidate, smooth comparison just through times $t<0$ and continuity already give the contradiction.
+
+For clarity these compact data have a smooth strict solution for a short time under the same smooth inputs as D21b. At each point apply the affine subtraction and scaling of D21e \S{}1 on the initial slice. Smooth data make the scaled perturbation arbitrarily small at small radius. The D21b solutions are smooth for these data. Use a finite cover of the support and its neighborhood and the zero solution outside. The balls of agreement shrunken at speed one still cover the plane for a sufficiently short interval. At a point of overlap the closed backward ball lies inside both initial balls, so D21a \S{}\S{}3--4 give agreement on a neighborhood. This constructs a smooth germ by gluing.
+
+The example proves a local loss of strict timelikeness with bounded local Sobolev norms. It does not locate the first breakdown anywhere else for the extended data, establish nonuniqueness through contact or give a lower regularity barrier for the strictly timelike Cauchy problem.
+
+\subsection*{5. The exact threshold for this family}
+There is a distinction between bounded and continuous top traces even for unforced graphs at contact. In \S{}\S{}1--3 allow the angle profile $\theta(r)=|r|^{m_0}$ for any integer $m_0\ge5$. Use $\theta(\sigma\pm t)$ in $a,d$ and $\sin\theta,\cos\theta$ in the two primitives. At odd orders the profile is only $C^{m_0-1}$. The identities through (4) and the first two derivative estimates still hold. For fixed $m_0$ put
+
+\fitmath{s_c=\frac52-\frac1{m_0+1}.}{}
+For $7/3\le s\le5/2$, (1) has $\alpha=(m_0+1)(s_c-s)$. The same summation as in \S{}3 gives strong continuity for $s<s_c$.
+
+At $s=s_c$ the estimate (5) for the velocity remainder gains $\rho^{m_0}$ because $v-1$ vanishes to order $2m_0$. For the spatial slope we gain $|t|/\rho$. Indeed on the support of each piece, $|t|\lesssim\rho$ and
+
+\fitmath{|\partial_\sigma^k d|\lesssim |t|\rho^{m_0-1-k},
+                            \qquad k=0,1,2}{}
+by the mean value formula on the angle profile. This gain persists in $-\tan d$ and through the cutoff and chain rules of \S{}3. The sum of $|t|/\rho$ over the dyadic $\rho\gtrsim |t|$ is uniformly bounded for $t\ne0$, and $z=0$ at $t=0$. Thus the slopes are bounded at order $s_c-1$. The height itself is locally bounded at order $s_c$ by integrating the velocity from zero at order $s_c-1$ and using the spatial gradient. The top bound and continuity of the height and slopes on compact sets identify every subsequential weak limit, also for $m_0=5$. This gives weak continuity in the top spaces.
+
+\subsection*{6. Concentration at the exceptional slice}
+Let $t>0$, put $\sigma=t y$ and write
+
+\fitmath{a=t^{m_0}a_*(y),\qquad d=t^{m_0}d_*(y),\qquad
+ X(t,t y)=t^{m_0+1}X_*(t,y).}{}
+On fixed compact $y$ intervals, $(X_*)_y$ tends uniformly to $a_*(y)>0$ by (2). Furthermore
+
+\fitmath{t\,\partial_1 z_1(t,X(t,t y))
+        =-\frac{t^{m_0}d_*'(y)}
+                  {\sin(t^{m_0}a_*(y))\cos^3(t^{m_0}d_*(y))}
+        \longrightarrow -\frac{d_*'(y)}{a_*(y)} .}{(6)}
+The limit has values $-m_0$ and $-m_0/2$ at $y=0$ and $y=1$. Choose disjoint small intervals there. Their $x^1$ images have lengths and separation comparable to $L=t^{m_0+1}$. The derivative values on the two images are separated by at least $c/t$ for small $t$.
+
+Use the fractional difference integral at order $\gamma=s-2$ on a fixed smaller ball about the origin. Pair points in the two images with the first point's $x^2$ in a fixed interior interval and the two transverse coordinates at distance at most $L$. This gives
+
+\fitmath{[\partial_1 z_1(t)]_{\dot H^\gamma(B)}^2
+       \gtrsim t^{-2} L^3 L^{-2-2\gamma}
+       = t^{2\alpha} .}{(7)}
+Here the seminorm uses both points in $B$ as in D21e \S{}1. Thus at $s_c$ the spatial slope cannot converge strongly to its value zero. Above $s_c$ the local norms are unbounded. The same obstruction holds from negative times by reflection.
+
+In particular $m_0=5$ gives bounded weakly continuous $\mathcal H^{7/3}_{\rm loc}$ pairs which fail strong continuity at the null slice. At $m_0=7$ the corresponding order is $19/8$. These odd orders illustrate trace regularity only. The smooth-data examples of \S{}4 use even orders. The threshold here concerns this family and says nothing about optimal regularity for timelike local well-posedness.
+
+\clearpage
+\section*{Timelike graphs with two spatial variables}
+Work in harmonic graph coordinates. Write $m=\operatorname{diag}(-1,1,1)$, $\bar m=m+dz^2$, $X=(t,x,\phi)$, $Q(p)=1+m^{-1}(p,p)$ and $\mathbf g=m+d\phi\otimes d\phi$. The upward normal is $\nu=Q(d\phi)^{-1/2}(-m^{-1}d\phi,1)$. Use $\mathbf D,\mathbf R$ on spacetime, $g,\nabla,k$ on a slice, $T=-n\mathbf g^{-1}dt$, $n^{-2}=-\mathbf g^{00}$. The second form of the graph is $\Theta=Q(d\phi)^{-1/2}\partial^2\phi$. Greek indices run from $0$ to $2$, spatial indices from $1$ to $2$. The orthonormal frame $e_a$ has $a=0,1,2$ and $e_0$ future pointing. A component norm is positive. The contraction $\Theta_{\alpha\beta}\Theta^{\alpha\beta}$ is signed.
+
+Use $u=x\cdot\omega-t$ in the flat model, $\omega\in\mathbb S^1$. For a future optical function $L'=\mathbf g^{-1}du$, $b^{-1}=-T(u)$, $L=bL'=T+N$. A section has dimension one. Its outgoing second form has zero trace-free part, and the coefficient of $(\operatorname{tr}\chi)^2$ in Raychaudhuri is one. With $\mathbf R(X,Y,U,V)=\mathbf g(X,([\mathbf D_U,\mathbf D_V]-\mathbf D_{[U,V]})Y)$, Gauss gives $\mathbf R_{\alpha\beta\mu\nu}=\Theta_{\alpha\mu}\Theta_{\beta\nu}-\Theta_{\alpha\nu}\Theta_{\beta\mu}$. Keep $\mathbf{Ric}_{LL}=-\mathbf g^{-1}(\Theta(L,\cdot),\Theta(L,\cdot))$ on a minimal graph. The corrected phase $\widetilde u$ need not be optical.
+
+\subsection*{Coordinates near a plane}
+Allow $|p|\le A_1$, $Q_p=Q(p)\ge q_1>0$. Write $\phi=c_0+p\cdot(t,x)+f$. Define $D_p=(I_2+p_{\rm sp}p_{\rm sp}^T)^{1/2}$, $n_p=\sqrt{Q_p}/\det D_p$ and $\beta_p=p_0D_p^{-2}p_{\rm sp}$. Set
+
+\fitmath{y=C(t,x)=(n_pt,D_p(x+\beta_pt)),\quad
+ F=f\circ C^{-1},\quad q=d_yF,\qquad \ell=C^{-T}p .}{}
+Thus $C^TmC=m+p\otimes p$, $\det C=\sqrt{Q_p}$. This preserves the slices. Rename $y=(t,x)$. Here $q$ denotes the \textbf{perturbation slope}. For $p=0$ it is $d\phi$. The ambient unit vertical is $Z$. Suppressing a constant translation, set
+
+\fitmath{X(y)=Ey+ZF(y),\qquad Ey=(C^{-1}y,\ell(y)),\qquad E_v=E+Z\otimes v.}{}
+Taking ambient inner products and resolving $Z$ into its tangent and normal components gives
+
+\fitmath{\begin{aligned}
+ \mathbf g_v &=m+\ell\otimes v+v\otimes\ell+v\otimes v,\quad H_v=\mathbf g_v^{-1},\\
+ U_v &=H_v(\ell+v),\qquad a_v=Q(p+C^Tv)^{-1/2},\\
+ Z&=E_vU_v+a_v\nu_v,\qquad 1-(\ell+v)(U_v)=a_v^2 .
+\end{aligned}}{}
+Here $\nu_v$ is the upward normal at physical slope $p+C^Tv$. Use $\mathbf g=\mathbf g_q$, $\varrho=\sqrt{|\det\mathbf g|}=Q_p^{-1/2}/a_q$, $dV_{\mathbf g}=\varrho\,dt\,dx=n\,dt\,d\mu_g$. Resolving $\partial^2X$ gives $\Theta=a_q\partial q$, $\mathbf\Gamma^\alpha_{\mu\nu}=U_q^\alpha\partial_\mu q_\nu$. Minimality is $H_q^{\mu\nu}\partial_{\mu\nu}F=0$, hence $\square_{\mathbf g}w=H_q^{\mu\nu}\partial_{\mu\nu}w$ for a scalar. Solving for $\partial_t q_{\rm t}$ and using $\partial_t q_i=\partial_i q_{\rm t}$ gives $\partial_t q=J^i(q)\partial_iq$ with analytic coefficients on a uniform small ball. No minimality equation is imposed on a smoothed graph.
+
+\subsection*{Norms}
+Use $s=2+\gamma$ for \textbf{height} regularity. Slope order is $1+\gamma$. Use smooth inhomogeneous spatial blocks $P_j$, $j\ge0$, with the ball at zero and $\mu_j=2^j$, $S_j=\sum_{k\le j}P_k$, $q_j=P_jq$. Take $S_j$ from dilates of a smooth real even cutoff equal to one on the unit ball and zero outside the ball of radius two. Use $S_{-1}=0$. Spatial Fourier transform is unitary. Unless a geometric measure is specified use $dt\,dx$ with time norm outermost and the full spatial plane.
+
+\fitmath{B(t)^2=\sum_{j\ge0}\mu_j\|q_j(t)\|_\infty^2,\qquad
+ \mathcal I(J)=\int_J B(t)^2\,dt,\qquad
+ \varepsilon=\sup_J\|q(t)\|_{H^{1+\gamma}} .}{}
+An upper bound may replace $\varepsilon$. Dependence on the compact plane family, $\gamma$ and fixed smooth cutoffs is allowed. Bounds in D01 must be independent of higher smooth norms, dyadic frequencies, the length of the interval and the trace time.
+
+\end{document}

@@ -1,0 +1,366 @@
+\section{Recovery in a constant frame}\label{sec:frozen}
+
+We prove \eqref{eq:frozentestgoal} by testing the first order
+system against a solution of a scalar wave equation. We keep
+the time coordinate fixed, including for a frame with a time
+component in its spatial columns.
+
+Write $P=(t,x)$, $h=(\tau,y)$ and $(\sigma,z)=h/r$. Set
+\[
+ P_r^\psi v(P)=\int_{\mathbb R^2}\psi(z)v(t,x+rz)\,dz,\qquad
+ \Psi_{A,r}(h)=r^{-3}\Psi_A(h/r),\quad
+ \mathsf H_{A,r}(h)=r^{-2}\mathsf H_A(h/r).
+\]
+The sign $\iota$ is suppressed on both kernels.
+
+\begin{proposition}\label{prop:frozen}
+Fix an even $\psi\in C_c^\infty(\mathbb R^2)$ of integral
+zero. For constant real $A$ sufficiently close to $I_3$
+and either sign, there exist a smooth scalar kernel $\Psi_A$
+and a matrix kernel $\mathsf H_A$ smooth up to each side
+of $\sigma=0$, with supports in
+\begin{equation}\label{eq:frozensupport}
+\begin{aligned}
+ &1\le\iota\sigma\le2,\quad |(\sigma,z)|\le C_0
+                   &&\text{for }\Psi_A,\\
+ &0\le\iota\sigma\le2,\quad |(\sigma,z)|\le C_0
+                   &&\text{for }\mathsf H_A .
+\end{aligned}
+\end{equation}
+All derivatives of fixed order in the variables and in $A$
+are uniformly bounded on the respective smooth pieces.
+For $t$ in the corresponding closed half of $J$,
+$0<r\le c_*|J|$ and $C_0c_*\le1/4$,
+\begin{equation}\label{eq:diskrecovery}
+ P_r^\psi v(P)=\int \Psi_{A,r}(h)v(P+h)\,dh
+       +\int\mathsf H_{A,r}(h)\mathcal P_A v(P+h)\,dh .
+\end{equation}
+Here $v$ is any three-component column locally $C^1$ up to
+the testing slice from the chosen side. Both integrals are
+in coordinate measure on that side.
+\end{proposition}
+
+Choose $C_0$ after fixing the spatial test. The time available
+on the chosen side is at least $|J|/2$, so the support stays
+within the slab even at the two faces. At the midpoint we
+obtain two formulas, one from each side. There are no graph
+or frequency hypotheses in this proposition.
+
+\subsection{The wave operator and the disk}\label{sec:frozendisk}
+
+Use Greek indices for coordinates and $a,b,c$ for frame
+indices. Put $\eta^\mu=A^T dx^\mu$, so $(\eta^\mu)_a=A^\mu_a$.
+For frame covectors $\xi,v$, a scalar $f$ and an antisymmetric
+array $\Omega$ define
+\begin{equation}\label{eq:formsymbols}
+\begin{aligned}
+ \mathsf P(\xi)v
+  &=(m^{ca}\xi_c v_a,(\xi_c v_a-\xi_a v_c)_{c,a}),\\
+ \big(\mathsf J(\xi)(f,\Omega)\big)_a
+  &=\xi_a f+m^{cd}\xi_c\Omega_{da}.
+\end{aligned}
+\end{equation}
+Then $\mathcal P_A=\mathsf P(\eta^\mu)\partial_\mu$.
+The two terms along $\xi$ cancel in
+$\mathsf J(\xi)\mathsf P(\xi)v=m^{-1}(\xi,\xi)v$.
+By polarization and commutation of constant derivatives,
+\begin{equation}\label{eq:formfactor}
+ \mathsf J(\eta^\mu)\partial_\mu\mathcal P_A
+      =\square_A I_3,\qquad
+ \square_A=\Lambda^{\mu\nu}\partial_\mu\partial_\nu,\qquad
+ \Lambda=Am^{-1}A^T .
+\end{equation}
+The factorization uses all curl components.
+
+Work first at unit scale in $(\sigma,z)$. Set
+\[
+ a_*=\Lambda^{00},\qquad
+ \beta^i=\Lambda^{0i}/a_*,\qquad
+ C_*^2=\beta\beta^T-(\Lambda^{ij})_{i,j=1,2}/a_* .
+\]
+Here $a_*<0$ and $C_*$ is the positive symmetric square
+root, smooth in $A$ by the series about $I_2$. With
+$D_\sigma=\partial_\sigma+\beta\cdot\nabla_z$ we have
+\[
+ \square_A=a_*\left(D_\sigma^2-
+           (C_*^2)^{ij}\partial_{z^i}\partial_{z^j}\right).
+\]
+Take
+\begin{equation}\label{eq:diskwave}
+ V(\sigma,z)=\frac{\sigma}{2\pi a_*}
+       \int_{|Y|<1}\frac{\psi(z-\sigma\beta+\sigma C_*Y)}
+                         {\sqrt{1-|Y|^2}}\,dY .
+\end{equation}
+To check the formula, write $M(\sigma,z)$ for the mean on
+$\mathbb S^2$ of $\psi(z+\sigma C_*\omega_{\rm sp})$,
+where $\omega_{\rm sp}=(\omega_1,\omega_2)$.
+Projecting the two hemispheres gives the disk measure
+$dY/(2\pi\sqrt{1-|Y|^2})$ of mass one.
+For positive $\sigma$ the divergence theorem on the
+three-ball of radius $\sigma$ gives
+\[
+ \partial_\sigma(\sigma^2\partial_\sigma M)
+      =\sigma^2(C_*^2)^{ij}\partial_{z^i}\partial_{z^j}M .
+\]
+Indeed $4\pi\sigma^2\partial_\sigma M$ is the integral of
+the Laplacian of $X\mapsto\psi(z+C_*X_{\rm sp})$ on this
+ball. Differentiate in the radius. The identity extends
+to negative $\sigma$ by evenness. Hence $\sigma M$ solves
+the wave equation without drift. Since
+$V=(\sigma/a_*) M(\sigma,z-\sigma\beta)$,
+\begin{equation}\label{eq:disktraces}
+ \square_A V=0,\qquad V(0,z)=0,\qquad
+ \partial_\sigma V(0,z)=\psi(z)/a_* .
+\end{equation}
+
+\subsection{The jump at the testing slice}\label{sec:frozenjump}
+
+Fix an even smooth cutoff $\chi$ equal to one on $[-1,1]$
+and supported in $(-2,2)$. Define
+\begin{equation}\label{eq:frozenkernels}
+\begin{aligned}
+ W&=\iota\mathbf1_{\{\iota\sigma>0\}}\chi V,\\
+ \Psi_A&=-\iota\mathbf1_{\{\iota\sigma>0\}}a_*
+             (2\chi'D_\sigma V+\chi''V),\\
+ \mathsf H_A&=-\mathsf J(A^T dW).
+\end{aligned}
+\end{equation}
+The function $W$ is continuous, so $dW$ is given by the
+ordinary derivatives on the two open sides. Formula
+\eqref{eq:diskwave} gives \eqref{eq:frozensupport} for
+sufficiently large $C_0$. On $|\sigma|\le2$ we may
+differentiate under the finite disk measure to any fixed
+order, including in the nine entries of $A$. This gives
+the asserted uniform bounds.
+
+Write $[\,\cdot\,]_0$ for the right trace minus the left
+trace. For both signs, by \eqref{eq:disktraces},
+\[
+ [W]_0=[\partial_{z^i}W]_0=0,\qquad
+ [\partial_\sigma W]_0=\psi/a_* .
+\]
+Consequently only the pure time derivative gives a delta
+in $\square_A W$. The regular part follows from the product
+rule, including the mixed derivatives in $D_\sigma$. Thus
+as distributions
+\begin{equation}\label{eq:frozendelta}
+\begin{aligned}
+ \square_A W&=\delta_0(\sigma)\psi-\Psi_A,\\
+ \partial_\mu\big(\mathsf H_A\mathsf P(\eta^\mu)\big)
+     &=\big(\Psi_A-\delta_0(\sigma)\psi\big)I_3 .
+\end{aligned}
+\end{equation}
+The second line uses the polarized identity in
+\eqref{eq:formfactor} on the symmetric second derivatives
+of $W$. In particular
+\begin{equation}\label{eq:frozenjump}
+ [\mathsf H_A]_0=-\frac{\psi}{a_*}\mathsf J(\eta^0),
+ \qquad [\mathsf H_A\mathsf P(\eta^0)]_0=-\psi I_3 .
+\end{equation}
+Returning to $h=(\tau,y)$ gives
+\begin{equation}\label{eq:frozenscale}
+\begin{aligned}
+ \partial_{h^\mu}\mathsf H_{A,r}
+  ={}&r^{-3}(\partial_\mu^{\rm reg}\mathsf H_A)(h/r)\\
+    &-\mathbf1_{\{\mu=0\}}r^{-2}\delta_0(\tau)
+                     \frac{\psi(y/r)}{a_*}\mathsf J(\eta^0).
+\end{aligned}
+\end{equation}
+Here $\partial_\mu^{\rm reg}$ denotes the ordinary derivative
+on each side in unit variables. The power in the second line
+uses $\delta_0(\tau/r)=r\delta_0(\tau)$.
+
+We now integrate the second term of \eqref{eq:diskrecovery} by
+parts on the open side $\iota\tau>0$. Its interior term
+is the negative of the first integral by \eqref{eq:frozendelta}.
+At $\tau=0$ the outward conormal is $-\iota\,d\tau$ and
+the active trace of $\mathsf H_{A,r}\mathsf P(\eta^0)$ is
+$-\iota r^{-2}\psi(y/r)I_3$. Thus the boundary term is
+\[
+ \int r^{-2}\psi(y/r)v(t,x+y)\,dy=P_r^\psi v(P).
+\]
+One may integrate first over $\iota\tau>\epsilon$ and let
+$\epsilon$ decrease to zero by local continuity. Only the
+value of the column occurs at the testing slice. This proves
+Proposition~\ref{prop:frozen} without extending $v$ through
+the face.
+
+\subsection{The two wave signs}\label{sec:frozensigns}
+
+For a check of the tilt, the spatial Fourier transform
+of \eqref{eq:diskwave} is
+\[
+ \widehat V(\sigma,\xi)=e^{-i\sigma\beta\cdot\xi}
+       \frac{\sin(\sigma\omega)}{a_*\omega}\widehat\psi(\xi),
+ \qquad \omega=|C_*\xi| .
+\]
+Indeed the corresponding spherical mean of the exponential
+is $\tfrac12\int_{-1}^1 e^{i\sigma\omega s}\,ds$ after
+rotation. The quotient $\sin(\sigma\omega)/\omega$ has
+value $\sigma$ at zero. For the shear $A=I_3+\kappa E_{01}$
+with the entry in row zero, column one, set $d=1-\kappa^2$.
+Then
+\[
+ a_*=-d,\qquad \beta=(-\kappa/d,0),\qquad
+ \omega^2=\xi_1^2/d^2+\xi_2^2/d .
+\]
+The phases are $z\cdot\xi+\sigma(-\beta\cdot\xi\pm\omega)$.
+For nonzero $\xi$ the minus sign gives a future directed
+raised covector since its time component is $-a_*\omega$.
+
+Use the frame gradient of either such plane wave as a test
+column. Its divergence and curl vanish. In the spatial
+pairing the multiplier of $\Psi_A$ occurs at $-\xi$,
+cancelling the drift. The factor multiplying the spatial
+test is
+\begin{equation}\label{eq:frozensigns}
+\begin{aligned}
+ &-\iota\int_{\iota\sigma>0}e^{\pm i\sigma\omega}
+       \left(2\chi'\cos(\sigma\omega)
+           +\chi''\frac{\sin(\sigma\omega)}{\omega}\right)d\sigma\\
+ &\qquad=-\iota\int_{\iota\sigma>0}\chi'\,d\sigma=1 .
+\end{aligned}
+\end{equation}
+Integrate once on $\chi''$ for the first equality. The
+calculation extends continuously to zero frequency.
+
+For $A=I_3$ and a nonzero real test, the column
+$v=\rho(\sigma)(0,-\partial_2\partial_1\psi,\partial_1^2\psi)^T$
+has zero divergence. Take $\rho(0)=1$ with $\rho$ smooth
+supported in $(-1/2,1/2)$. Only the curl contributes since
+$v$ misses the support of $\Psi_A$. The last entry of
+$P_1^\psi v(0)$ is $-\|\partial_1\psi\|_2^2$.
+
+\subsection{Spatial moments and tilt}\label{sec:frozenmoments}
+
+The kernels in \eqref{eq:frozenkernels} have zero spatial
+integral and first moments at each $\sigma$, including both
+traces at zero.
+In fact for every affine polynomial $p$ on $\mathbb R^2$,
+\begin{equation}\label{eq:frozenslicemoments}
+ \int p(z)\Psi_A(\sigma,z)\,dz=0,\qquad
+ \int p(z)\mathsf H_A(\sigma,z)\,dz=0 .
+\end{equation}
+The same assertion for $V$ follows from \eqref{eq:diskwave}
+since every translate of $\psi$ has both cancellations.
+Time differentiation preserves them and spatial differentiation
+moves a derivative onto $p$. Apply \eqref{eq:frozenkernels}.
+
+Only the smooth scalar kernel is used for the chord profile.
+Put $\theta=(s,w)$ and
+\begin{equation}\label{eq:profileA}
+ K_A(\theta)=\Psi_A(A\theta),\qquad
+ A=\begin{pmatrix}\alpha&\ell^T\\ d&D\end{pmatrix}.
+\end{equation}
+By \eqref{eq:frozensupport} and continuity of $A^{-1}$,
+after decreasing the neighborhood of $I_3$ all profiles
+for each sign are supported in a common box
+$|\theta|\le H_*$, $\iota s\ge1/2$. Enlarge $C_0$ for this
+box before choosing $c_*$. All fixed derivatives, including
+in $A$, are uniformly bounded there. We have
+$\int K_A\,d\theta=|\det A|^{-1}\int\Psi_A=0$.
+There is no determinant in \eqref{eq:profileA}.
+
+The slice estimates change under this composition. Uniformly
+for $s\in\mathbb R$,
+\begin{equation}\label{eq:profiletilt}
+\begin{aligned}
+ \left|\int K_A(s,w)\,dw\right|&\lesssim|\ell|^2,\\
+ \left|\int w K_A(s,w)\,dw\right|
+      +\sup_w |K_A(s,w)-K_A(s,-w)|&\lesssim|\ell|.
+\end{aligned}
+\end{equation}
+These bounds persist after any fixed number of $s$ derivatives.
+Indeed at fixed $s$ set $z=sd+Dw$. The time argument of
+$\Psi_A$ becomes
+\[
+ \sigma=(\alpha-\ell^T D^{-1}d)s+\ell^T D^{-1}z .
+\]
+For the mass, Taylor expand in the last summand through
+order one. Both terms vanish after integration by
+\eqref{eq:frozenslicemoments}, also for $\partial_\sigma\Psi_A$.
+The remainder is $O(|\ell|^2)$ by uniform compact spatial
+support. For the first moment it suffices to expand to
+order zero. If $\ell=0$ then $\beta=d/\alpha$ and
+$z-\sigma\beta=Dw$. In \eqref{eq:diskwave} the disk is
+symmetric and $\psi$ even. The derivative $D_\sigma$
+keeps $z-\sigma\beta$ fixed. Hence $K_A(s,w)$ is even
+in $w$ when $\ell=0$, and smooth dependence on $\ell$
+gives the remaining estimate.
+
+Both orders in \eqref{eq:profiletilt} are attained. Indeed
+for any polynomial $p$ in three variables of degree at most
+three, \eqref{eq:frozendelta} gives
+\begin{equation}\label{eq:profilemoments}
+ \int p(\theta)K_A(\theta)\,d\theta
+   =|\det A|^{-1}\int p\big(A^{-1}(0,z)\big)\psi(z)\,dz .
+\end{equation}
+To see this, move $\square_A$ onto $p\circ A^{-1}$. The
+resulting affine polynomial pairs to zero with $W$ by
+the same argument as for \eqref{eq:frozenslicemoments}.
+For $A=I_3+\kappa E_{01}$ and $M=\int z_1^2\psi(z)\,dz$,
+\[
+ \int s^2 K_A\,d\theta=\kappa^2 M,\qquad
+ \int s w_1 K_A\,d\theta=-\kappa M .
+\]
+Taking $\psi=\partial_1^2\varphi$ for an even smooth compactly
+supported unit bump gives $M=2$. By fixed support, both
+moment bounds in \eqref{eq:profiletilt} are sharp in $L^\infty_s$.
+
+\subsection{A restriction from the null cone}\label{sec:frozenparity}
+
+The failure of spatial evenness is forced by the test
+identity. Suppose $\psi\ne0$ and $\ell\ne0$. For any scalar
+$\Psi_A$ and matrix $\mathsf H_A$ as in
+Proposition~\ref{prop:frozen}, the resulting $K_A$ cannot be
+even in $w$ on every slice.
+
+Indeed let $\xi=(|\zeta|,\zeta)$ with $0\ne\zeta\in\mathbb R^2$
+and $\eta=A^{-T}\xi$. In \eqref{eq:diskrecovery} take the column
+$v(P+h)=\xi e^{i\eta\cdot h/r}$, or its real and imaginary
+parts. Since $\mathsf P(\xi)\xi=0$, a change of variables
+$h=rA\theta$ gives
+\begin{equation}\label{eq:coneprofile}
+ |\det A|\int e^{i\xi\cdot\theta}K_A(\theta)\,d\theta
+     =\int e^{i\eta_{\rm sp}\cdot z}\psi(z)\,dz .
+\end{equation}
+Write $\eta_{\rm sp}=D_*(\zeta+w_*|\zeta|)$, where $D_*$
+is the spatial block of $A^{-T}$. Solving $A^T\eta=\xi$
+gives $w_*=-\ell/\alpha$, so $0<|w_*|<1$. Put
+$\Phi(x)=\int e^{i(D_*x)\cdot z}\psi(z)\,dz$.
+If $K_A$ were even in $w$, then comparing $\zeta$ with
+$-\zeta$ and using evenness of $\Phi$ would give
+\begin{equation}\label{eq:coneeven}
+ \Phi(\zeta+w_*|\zeta|)=\Phi(\zeta-w_*|\zeta|).
+\end{equation}
+Fix a nonzero transverse vector $y\perp w_*$ and put
+$\zeta=y+t w_*/|w_*|$. On this line the two arguments
+have longitudinal coordinates
+\[
+ t_\pm=t\pm |w_*|\sqrt{t^2+|y|^2}.
+\]
+The map $t\mapsto t_-$ is strictly increasing onto $\mathbb R$.
+Starting at any longitudinal coordinate, write it as $t_-$
+and replace it by $t_+$. Each step increases the coordinate
+by at least $2|w_*||y|$, leaving $\Phi$ unchanged by
+\eqref{eq:coneeven}. Since $\Phi$ decays at infinity, it vanishes
+on the line. Varying $y$ and using continuity gives $\Phi=0$,
+contrary to Fourier inversion.
+
+\subsection{Comparison to be made on the graph}\label{sec:frozennext}
+
+Under the hypotheses of Proposition~\ref{prop:formaverage}
+take $r=2^{-j}$, $j\ge1$. At $P$ evaluate $G_{K_A}$ with
+$A=e^{(j)}(P)$ fixed in the integral. For $P_r^\psi$ acting
+on coordinate components, the next goal is
+\begin{equation}\label{eq:graphrecoverygoal}
+\begin{aligned}
+ \|P_r^\psi G(t)-\varrho^{-1}G_{K_A}(t)\|_2
+  &\le C_\psi \varepsilon r^{1/3}E_G\\
+  &\quad +C_\psi\int_W
+       \big(\|\mathcal L G(l)\|_2+B(l)^2 E_G\big)\,dl ,
+\end{aligned}
+\end{equation}
+where $W=J\cap[t-C_0r,t+C_0r]$ and $t$ is in the chosen
+half. The change of frame must retain the boundary term
+in \eqref{eq:frozenscale}.

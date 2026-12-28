@@ -1,0 +1,457 @@
+\section{Differentiated sources and spacetime translations}\label{sec:sources}
+
+The energy of a column controls one derivative of the slope.
+To recover the fraction $\gamma$ of a derivative still missing,
+we will average differences of the scalar entries $w_{ab}$ over
+nearby events on the graph. The averaging region has thickness
+in time as well as in space. This requires control of time
+differences of the source, even though all frequency cutoffs
+are spatial.
+
+Throughout this section take a smooth exact graph satisfying
+\eqref{eq:smooth-class} on a closed interval $J$, $0<|J|\le1$,
+and use \eqref{eq:frame-sizes}. Write
+$E_t=\|q(t)\|_{H^r}$ and $\delta=r-3/2=\gamma-1/2$. Constants
+are uniform in the plane family, $5/3\le r\le7/4$, the interval,
+the cutoffs and the higher norms, with dependence on $A_1,q_1$
+and the fixed cutoff profile understood. All time derivatives
+at faces are taken from within the interval. We do not assume
+smallness of $\mathcal I(q,J)$.
+
+\subsection{The second time derivative after spatial truncation}\label{subsec:acceleration}
+
+In differentiating the connection we encounter two time
+derivatives of $s_j$. A spatial derivative of the same order
+can be estimated directly by Bernstein. To handle the time
+derivatives we first put the top order part in divergence form,
+so one spatial derivative falls on the output.
+
+\begin{lemma}\label{lem:acceleration}
+Put $M=\mu_j$ for any $j\ge0$. Use the matrices $A^i$ of
+\eqref{eq:solved}, evaluated at $q$. Then
+\begin{equation}\label{eq:acceleration}
+ \begin{aligned}
+ \partial_t^2 q&=\partial_i(A^i A^h\partial_h q)+\mathcal R,\\
+ \mathcal R&=dA^i[\partial_t q]\partial_iq
+                   -dA^i[\partial_i q]\partial_t q,\\
+ \|\mathsf S_j\mathcal R\|_\infty
+ &\lesssim M^{3/2-\delta} E_t B .
+ \end{aligned}
+\end{equation}
+In particular, on each slice,
+\begin{equation}\label{eq:acceleration-bounds}
+ \begin{aligned}
+ \|\partial_{t,x}^2s_j\|_\infty
+ &\lesssim M\Lambda_j+M^{3/2-\delta}E_t B\lesssim M^{3/2} B,\\
+ \|\partial_t^2s_j\|_\infty&\lesssim M(\Lambda_j+E_t^6).
+ \end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Differentiate $\partial_tq=A^i\partial_iq$, moving $\partial_i$
+to the outside in $A^i\partial_i\partial_t q$. Substituting for
+$\partial_t q$ in the divergence gives the two identities in \eqref{eq:acceleration}.
+The argument for $\partial_t s_j$ in
+Proposition~\ref{prop:frame} applies to any smooth matrix
+$G$ with bounded first derivatives and values on the slope ball,
+\[
+ \|\mathsf S_j(G(q)\partial_i q)\|_\infty\lesssim_G\Lambda_j .
+\]
+Indeed, above $M$ the derivative can be moved to the kernel
+or to $G$, with $\|\partial_x G(q)\|_3\lesssim_G E_t$.
+Use $G=A^iA^h$ and spatial Bernstein on the output. This gives
+$CM\Lambda_j$ for the divergence, also the bound for all
+second derivatives of $s_j$ with at least one spatial index
+by \eqref{eq:frame-control}.
+
+In the residual substitute the solved equation once more.
+Each term has two spatially differentiated slopes and a bounded
+coefficient which we leave intact. Let
+$f_k=\mu_k^{1+\gamma}\|q_k\|_2$, $c_k=\sqrt{\mu_k}d_k$.
+We have $\|f\|_{\ell^2}\lesssim E_t$, $\|c\|_{\ell^2}=B$ and
+\begin{equation}\label{eq:cutoff-sums}
+ \Lambda_j\lesssim\min(M^{1-\delta} E_t,\sqrt M B).
+\end{equation}
+For the first bound sum $d_k\lesssim\mu_k^{-\delta}f_k$
+on either side of $M$. For the second, use
+$\sum_k\min(M,\mu_k)^2/\mu_k\lesssim M$.
+
+Order the differentiated inputs by $n\le k$, including both
+placements. Up to $k=j$ the sum costs $C\Lambda_j^2$.
+For $k>j$ use the $L^2$ kernel norm $O(M^{3/2})$,
+$\|\partial_xq_k\|_2\lesssim\mu_k^{-\gamma} f_k$ and
+$\|\partial_x q_n\|_\infty\lesssim\sqrt{\mu_n}c_n$. This costs
+\[
+ C M^{3/2}\sum_{k>j}\mu_k^{-\delta} f_k
+               \sum_{n\le k}2^{-(k-n)/2}c_n
+ \lesssim M^{3/2-\delta} E_t B
+\]
+by Cauchy--Schwarz and summation of the geometric kernel.
+The same bound holds for $\Lambda_j^2$ by \eqref{eq:cutoff-sums}.
+This proves the residual bound and the first line of
+\eqref{eq:acceleration-bounds}, including arbitrarily high inputs
+returning to the ball.
+
+For the second estimate we want an error independent of the
+instantaneous value of $B$. This will be useful for the third
+time derivative of the truncated height in the optical construction.
+The zero case is immediate. For $0<E_t\le1$ use $\mu_*=M^{3/2}E_t^{-3}\ge M$.
+Since $\gamma\ge2/3$, we have
+$\|\partial_x q_k\|_2\lesssim\mu_k^{-2/3}f_k$.
+For $k>j$, the sum of $\|\partial_x q_n\|_\infty$ over
+$\mu_n\le\min(\mu_k,\mu_*)$ is bounded by
+$C\min(\mu_k,\mu_*)\Lambda_j/M$. Thus this part costs at most
+\[
+ C M^{1/2}\Lambda_j
+ \sum_{k>j}\mu_k^{-2/3} f_k\min(\mu_k,\mu_*)
+ \lesssim M^{1/2}\Lambda_j E_t \mu_*^{1/3}=M\Lambda_j ,
+\]
+by geometric summation about $\mu_*$. For both inputs above $\mu_*$
+put both derivatives in $L^2$ and the kernel in $L^\infty$.
+The sum is bounded by
+\[
+ C M^3\left(\sum_{\mu_k>\mu_*}\mu_k^{-2/3}f_k\right)^2
+ \lesssim M^3 E_t^2 \mu_*^{-4/3}=M E_t^6 .
+\]
+The contribution below $M$ satisfies
+$\Lambda_j^2\lesssim M\Lambda_j$ by \eqref{eq:cutoff-sums}.
+\end{proof}
+
+\subsection{An increment estimate for the scalar equations}\label{subsec:increments}
+
+Fix a column $b$ and put
+\[
+ M_{ca,b}=\Theta(\bD_{e_c}e_a,e_b)+\Theta(e_a,\bD_{e_c}e_b).
+\]
+By \eqref{eq:scalar-source} and the symmetry and vanishing trace
+of $\bD\Theta$, the scalar trace and curl satisfy
+\begin{equation}\label{eq:scalar-system}
+ \begin{aligned}
+ \mathcal S_b
+ &=\big(m^{ca}e_c w_{ab},\ e_c w_{ab}-e_a w_{cb}\big)\\
+ &=\big(m^{ca}M_{ca,b},\ M_{ca,b}-M_{ac,b}\big).
+ \end{aligned}
+\end{equation}
+Only the first entry sums over $c,a$. Both frame terms remain,
+including the bracket $\Theta([e_c,e_a],e_b)$ in the curl.
+Write $\mathcal S$ for the array of all columns. We estimate
+$\mathcal F=\rho_*(q)\mathcal S$ for both $\rho_*(v)=1$ and
+$\rho_*(v)=\varrho_v$. The two choices allow the graph density
+to be included in the integration measure or in the source.
+
+There are two different uses of the time row at a spatial
+cutoff. To reconstruct the second form from spatial derivatives,
+put $v=s_j$ and define
+\begin{equation}\label{eq:algebraic-row}
+ \begin{aligned}
+ V^{[j]}&=A^i(v)\partial_i v,&
+ w^{[j]}_{ab}&=\Theta^{[j]}(e^{(j)}_a,e^{(j)}_b),\\
+ \Theta^{[j]}_{i\beta}&=a_v\partial_i v_\beta,&
+ \Theta^{[j]}_{0\beta}&=a_v V^{[j]}_\beta .
+ \end{aligned}
+\end{equation}
+Define $\mathcal F^{[j]}$ by the last line of
+\eqref{eq:scalar-system} multiplied by $\rho_*(v)$, with
+$\Theta^{[j]},e^{(j)}$ in place of $\Theta,e$ and
+$(e_c^{(j)})^\alpha (K_j)_\alpha$ in place of $\bD_{e_c}e$.
+Here $K_j$ is the connection from Proposition~\ref{prop:frame}.
+It uses the actual derivative $\partial_t s_j=\mathsf S_j\partial_tq$.
+In general this differs from $V^{[j]}$. There is no assertion
+of minimality at a cutoff.
+
+Set the three approximants $V^{[-1]},w^{[-1]},\mathcal F^{[-1]}$
+equal to zero. Write $\Delta_j U=U^{[j]}-U^{[j-1]}$ for successive
+differences. At a fixed time, for $p'=2,\infty$, put
+\begin{equation}\label{eq:increment-norms}
+ \begin{aligned}
+ \alpha_j&=\mu_j\|q_j\|_2,\qquad
+ \beta_j=\alpha_j+\sum_{\alpha=0}^3\|\partial_\alpha q_j\|_2,\\
+ {}[U]_{j,p'}&=\|U\|_{p'}+\mu_j^{-1}
+                   \sum_{\alpha=0}^3\|\partial_\alpha U\|_{p'} .
+ \end{aligned}
+\end{equation}
+A superscript $x$ restricts the derivatives in the
+bracket to spatial indices.
+
+\begin{proposition}\label{prop:increments}
+Use either the spatial brackets with $\zeta_j=\alpha_j$ or the
+full brackets with $\zeta_j=\beta_j$. For every $j\ge0$,
+\begin{equation}\label{eq:increments}
+ \begin{aligned}
+ {}[\Delta_j w]_{j,2}+[\Delta_j V]_{j,2}&\lesssim \zeta_j,\\
+ {}[\Delta_j\mathcal F]_{j,2}&\lesssim B^2 \zeta_j .
+ \end{aligned}
+\end{equation}
+The increments sum to $w,\partial_t q,\mathcal F$, respectively,
+with absolute convergence through one spacetime derivative
+in $C(J,L^2_x)$ on each smooth graph.
+\end{proposition}
+
+\begin{proof}
+Write $D_j=(D_{\alpha,j})_{\alpha=0}^3$ for the array in
+\eqref{eq:transport}, so $D_{\alpha,j}=\partial_\alpha Y_j+
+(U_{s_j}\otimes\partial_\alpha s_j)Y_j$. The calculation of
+$\partial_\alpha G_j$ in the proof of Proposition~\ref{prop:frame}
+makes $(K_j)_\alpha$ linear in $D_{\alpha,j}$, with coefficients
+smooth in $(s_j,Y_j)$. Hence there are smooth families of
+linear and bilinear maps near $(0,I_4)$ such that
+\begin{equation}\label{eq:increment-maps}
+ \begin{aligned}
+ (w^{[j]},V^{[j]})&=\mathcal A(s_j,Y_j)[\partial_x s_j],\\
+ \mathcal F^{[j]}&=\mathcal C(s_j,Y_j)[D_j,\partial_x s_j].
+ \end{aligned}
+\end{equation}
+This also holds at $j=-1$. The density is part of $\mathcal C$.
+
+\paragraph{Differentiating the connection.}
+For any coordinate derivative $\partial$,
+\[
+ \|\partial s_k\|_\infty+\|\partial q_k\|_\infty+
+ \|\partial R_k\|_\infty+\|\partial Y_k\|_\infty
+ \lesssim\Lambda_k,\qquad k\ge0 .
+\]
+Indeed use \eqref{eq:frame-control} at two successive cutoffs,
+the formula for $R_k$ in \eqref{eq:frame} and
+$\|D_k\|_\infty\lesssim\min(B^2,E\Lambda_k)$ from the frame proof.
+Differentiate \eqref{eq:transport}. In both terms on the right
+a second derivative of a truncated slope is paired with $q_k$.
+When $\partial$ acts elsewhere, including on $R_k$ on the left,
+the cost is $O(\Lambda_k^2)$. Thus \eqref{eq:acceleration-bounds}
+and \eqref{eq:cutoff-sums} give
+\[
+ \|\partial D_k-R_k\partial D_{k-1}\|_\infty
+ \lesssim\Lambda_k^2+d_k\mu_k^{3/2}B\lesssim\mu_k B^2 .
+\]
+Iterate from $D_{-1}=0$ using bounded ordered products of $R_k$.
+Since $\sum_{k\le j}\mu_k\le2\mu_j$, we have
+\begin{equation}\label{eq:connection-bracket}
+ [D_k]_{j,\infty}\lesssim B^2,\qquad -1\le k\le j .
+\end{equation}
+
+\paragraph{Taking the last difference.}
+Fix $M=\mu_j$. In either bracket convention, for $k=j,j-1$,
+\begin{equation}\label{eq:bracket-pair}
+ \begin{aligned}
+ {}[s_k]_{j,\infty}+[Y_k]_{j,\infty}&\lesssim1,&
+ [\partial_{t,x}s_k]_{j,\infty}&\lesssim\sqrt M B,\\
+ {}[\partial_xs_k]_{j,\infty}&\lesssim\Lambda_j,&
+ M[q_j]_{j,2}+[\partial_xq_j]_{j,2}&\lesssim \zeta_j .
+ \end{aligned}
+\end{equation}
+The first line follows from the preceding bounds and
+\eqref{eq:acceleration-bounds}. In the second line a spatial
+derivative can always be taken last. Spatial Bernstein applies
+also to $\partial_t s_k$ and $\partial_t q_j$.
+
+The brackets satisfy the product rule bound with factors in
+$L^\infty$ and $L^2$. Write $\Delta_j$ also for the last
+difference of arrays with a subscript $j$. From
+$\Delta_j Y=-(U_{s_j}\otimes q_j)Y_{j-1}$ we obtain
+\[
+ [\Delta_j Y]_{j,2}+[\Delta_j\mathcal A]_{j,2}
+      +[\Delta_j\mathcal C]_{j,2}\lesssim \zeta_j/M .
+\]
+For the coefficients integrate the differential along the
+segment joining the two arguments. This stays in the smooth
+neighborhood, and the differential has bounded supremum
+bracket by \eqref{eq:bracket-pair}. Differencing the first
+line of \eqref{eq:increment-maps} therefore costs at most
+$C \zeta_j(1+\Lambda_j/M)$.
+
+For $\Delta_j D$ use \eqref{eq:transport} at the last step.
+Each term on the right and the additional term
+$(R_j-I_4)D_{j-1}$ contain an undifferentiated $q_j$.
+Place this factor in the $L^2$ bracket, obtaining
+\[
+ [\Delta_j D]_{j,2}
+ \lesssim (\zeta_j/M)(\sqrt M B+B^2).
+\]
+This is the point of the cancellation in \eqref{eq:transport}.
+Even in the time slot, the second time derivative is estimated
+on a truncated slope in supremum. The $L^2$ bracket on the
+individual block uses at most one time derivative.
+Differencing the three factors in the second line of
+\eqref{eq:increment-maps} in turn now gives
+\[
+ [\Delta_j\mathcal F]_{j,2}
+ \lesssim \zeta_j\left(\frac{B^2\Lambda_j}{M}
+ +\frac{(\sqrt M B+B^2)\Lambda_j}{M}+B^2\right)
+ \lesssim \zeta_j B^2 .
+\]
+Here $\Lambda_j/M\lesssim E_t$ and $\Lambda_j/\sqrt M\lesssim B$.
+This works for arbitrarily large $B$.
+
+On the fixed smooth graph, $B$ is bounded and $\beta_j$ decays
+faster than any power of $\mu_j$ uniformly on $J$ by
+\eqref{eq:solved}. This gives the asserted convergence.
+The limits follow from smooth frame convergence and the solved
+equation on the exact graph.
+\end{proof}
+
+\subsection{Differences inside the interval}\label{subsec:displacements}
+
+For a closed subinterval $I\subseteq J$ of positive length
+and nonnegative sequences $v$ set
+\begin{equation}\label{eq:displacement-sizes}
+ \begin{aligned}
+ b_l(I)&=\mu_l\sup_I\|q_l(t)\|_2+
+         \sum_{\alpha=0}^3\sup_I\|\partial_\alpha q_l(t)\|_2,\\
+ \mathfrak d_a(v)&=\sum_{l\ge0}\min(1,a\mu_l)v_l,\qquad 0<a\le1 .
+ \end{aligned}
+\end{equation}
+For a fixed displacement $h=(\tau,z)$ write $I_\tau=I\cap(I-\tau)$ and
+$\delta_h U(t,x)=U(t+\tau,x+z)-U(t,x)$. Take the cost to be
+zero on an empty intersection.
+
+\begin{lemma}\label{lem:displacements}
+For $C_0>0$, uniformly in the interval and in $0<a\le1$,
+\begin{equation}\label{eq:displacements}
+ \begin{aligned}
+ \sup_{|h|\le C_0a}\sup_{t\in I_\tau}\|\delta_h w(t)\|_2
+ &\lesssim_{C_0} \mathfrak d_a(b(I)),\\
+ \mathcal D_I(a)
+  &=\sup_{|h|\le C_0a}\int_{I_\tau}
+                     \|\delta_h\mathcal F(t)\|_2\,dt\\
+ &\lesssim_{C_0}\int_I B(t)^2 \mathfrak d_a(\beta(t))\,dt
+ \le\mathcal I(q,I)\mathfrak d_a(b(I)).
+ \end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For an increment $U$ at index $l$ with $a\mu_l\le1$ write
+\[
+ \delta_h U(t,x)=\int_0^1
+   (\tau\partial_t+z\cdot\partial_x)U(t+s\tau,x+sz)\,ds .
+\]
+Otherwise estimate the two values separately. Spatial translation
+preserves $L^2$, and $I_\tau+s\tau\subseteq I$ for $0\le s\le1$
+by convexity, including for negative $\tau$. For the field,
+\eqref{eq:increments} gives cost at most
+$C_{C_0}\min(1,a\mu_l)b_l(I)$ uniformly in $t\in I_\tau$.
+For the source, integrate first in $t$ at fixed $h$. Changing
+variables to $t+s\tau$ gives cost at most
+\[
+ C_{C_0}\min(1,a\mu_l)\int_I B(t)^2\beta_l(t)\,dt .
+\]
+This also covers the two values by taking $s=0,1$.
+Sum over $l$ before taking the supremum over $h$.
+\end{proof}
+
+In particular let a measurable kernel $K(t,x,h)$ be supported
+where $|h|\le C_0a$ and $t\in I_\tau$. If $|K|\le a^{-4}$, then
+\begin{equation}\label{eq:displacement-average}
+ \left\|\int K(t,x,h)\delta_h\mathcal F(t,x)\,dh
+      \right\|_{L^1_I L^2_x}\lesssim_{C_0}\mathcal D_I(a).
+\end{equation}
+For $\delta_h w$ in place of the source difference, allow the
+kernel bound $a^{-4}$ to be multiplied by
+\[
+ B(t)^2+B(t+\tau)^2+
+          a^{-1}\int_{I\cap[t-a,t+a]}B(t')^2\,dt' .
+\]
+Then the right side can be replaced by
+$C_{C_0}\mathcal I(q,I)\mathfrak d_a(b(I))$. Indeed this factor has
+integral at most $4\mathcal I(q,I)$ on $I_\tau$ by Fubini.
+In both cases take the mixed norm at fixed displacement and integrate
+over $h$ last by Minkowski, cancelling $a^{-4}$ by the volume. No supremum
+over displacements inside the time integral of the source
+has been used.
+
+\subsection{Weighted estimates and projections}\label{subsec:weighted-translations}
+
+We now pass from an index in the frame construction to a
+frequency of observation. A single increment in
+\eqref{eq:increments} can have output both far above and far
+below its index. To control both directions, take weights
+$0<\omega_j\le1$ such that
+\begin{equation}\label{eq:weight-gaps}
+ \begin{aligned}
+ \omega_j/\omega_l
+    &\le 2^{\nu_+(j-l)_++\nu_-(l-j)_+},\qquad \nu_\pm\ge0,\\
+ \eta_+&=1-\gamma-\nu_+,\qquad \eta_-=\gamma-\nu_-,
+ \qquad \kappa=\min(\eta_+,\eta_-)>0 .
+ \end{aligned}
+\end{equation}
+For example, at any center $j_*$ the choice
+$\omega_j=2^{-|j-j_*|/8}$ gives $\kappa\ge1/8$ with
+$\nu_\pm=1/8$. Write
+\[
+ \|v\|_{\gamma,\omega}=
+       \|(\omega_j\mu_j^\gamma v_j)_j\|_{\ell^2},
+ \qquad E_{\gamma,\omega}(t)=\|\alpha(t)\|_{\gamma,\omega}.
+\]
+
+\begin{proposition}\label{prop:weighted-translations}
+For $0<\theta\le1$ and $v_l\ge0$,
+\begin{equation}\label{eq:displacement-sum}
+ \|(\mathfrak d_{\theta/\mu_j}(v))_j\|_{\gamma,\omega}
+ \lesssim\left(\frac{\theta}{\eta_+}
+           +\frac{\theta^{\eta_-}}{\eta_-}\right)
+           \|v\|_{\gamma,\omega}.
+\end{equation}
+Uniformly under \eqref{eq:weight-gaps}, on each slice and
+each interval as above,
+\begin{equation}\label{eq:weighted-translations}
+ \begin{aligned}
+ \|\beta(t)\|_{\gamma,\omega}
+  +\|(\|P_j w(t)\|_2)_j\|_{\gamma,\omega}
+    &\lesssim_\kappa E_{\gamma,\omega}(t),\\
+ \|(\|P_j\mathcal F(t)\|_2)_j\|_{\gamma,\omega}
+    &\lesssim_\kappa B(t)^2 E_{\gamma,\omega}(t),\\
+ \|(\mathcal D_I(\theta/\mu_j))_j\|_{\gamma,\omega}
+    &\lesssim_{\kappa,C_0}\theta^{\eta_-}
+          \int_I B(t)^2 E_{\gamma,\omega}(t)\,dt .
+ \end{aligned}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+After moving the weights and powers to the input, the entry
+on the diagonal $n=l-j$ of the matrix in
+\eqref{eq:displacement-sum} is bounded by
+\[
+ \begin{cases}
+  \theta 2^{\eta_+n},& n\le0,\\
+  \min(1,\theta 2^n)2^{-\eta_-n},&n>0 .
+ \end{cases}
+\]
+The first sum costs $C\theta/\eta_+$. Split the second at
+$\log_2(1/\theta)$. The growing part costs $C\theta^{\eta_-}$
+since $1-\eta_-\ge1/4$, and the tail costs
+$C\theta^{\eta_-}/\eta_-$. Summing the norms of the shifts
+after zero extension proves \eqref{eq:displacement-sum}.
+
+For any increment $U_l$ we have
+\begin{equation}\label{eq:increment-output}
+ \|P_jU_l\|_2\lesssim\min(1,\mu_l/\mu_j)[U_l]^x_{l,2}.
+\end{equation}
+For $j\le l$ use the value, including at $j=0$.
+For $j>l$ use the annular support of the output and Plancherel
+to bound the left side by $C\mu_j^{-1}\|\partial_x U_l\|_2$.
+Summing \eqref{eq:increment-output} with the spatial estimates
+in \eqref{eq:increments} gives
+\[
+ \begin{aligned}
+ \beta_j(t)+\|P_jw(t)\|_2&\lesssim \mathfrak d_{1/\mu_j}(\alpha(t)),\\
+ \|P_j\mathcal F(t)\|_2&\lesssim B(t)^2\mathfrak d_{1/\mu_j}(\alpha(t)).
+ \end{aligned}
+\]
+Indeed $\partial_tq_j=P_j\sum_l\Delta_l V$ and the spatial
+derivatives of $q_j$ cost $C\alpha_j$. This step uses only
+$\alpha_l$ on the right. Apply \eqref{eq:displacement-sum} at
+$\theta=1$. For the last line of \eqref{eq:weighted-translations}
+apply Minkowski to \eqref{eq:displacements} and then
+\eqref{eq:displacement-sum} to $\beta(t)$ inside the integral.
+\end{proof}
+
+For field differences the corresponding application of
+\eqref{eq:displacement-sum} leaves $\|b(I)\|_{\gamma,\omega}$
+on the right. One cannot replace the separate time suprema
+by the supremum of a slice norm by interchanging operations.
+Indeed $N$ weighted entries of height one on disjoint time
+intervals have slice norm at most one and norm of the separate
+suprema $\sqrt N$. To propagate this quantity
+from a trace we first have to compare the field and slope
+norms with separate time suprema.

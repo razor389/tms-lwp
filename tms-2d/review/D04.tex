@@ -1,0 +1,413 @@
+
+\documentclass[11pt,letterpaper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{../../tex/krs}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\newsavebox{\mathbox}
+\newcommand{\fitmath}[2]{\sbox{\mathbox}{$\displaystyle #1$}%
+  \par\medskip\noindent\makebox[\linewidth][c]{%
+  \ifdim\wd\mathbox>.91\linewidth\resizebox{.91\linewidth}{!}{\usebox{\mathbox}}%
+  \else\usebox{\mathbox}\fi}\llap{#2}\par\medskip}
+\emergencystretch=2em
+\begin{document}
+
+\title[Local comparison and general data]{The Cauchy problem for timelike minimal graphs in two space dimensions}
+\date{22 December 2026. Research note D04.}
+\begin{abstract}We give the conditional general-data result first, in D04c. Its proof uses the small perturbation estimates of D01 through D03. The local comparison needed to join the graphs is proved in D04a and D04b. D04d gives stability at half a derivative for arbitrary pairs in a bounded family. The earlier estimates remain subject to verification. Equation numbers are local to each part.\end{abstract}
+\maketitle
+\section*{D04c $\cdot$ The Cauchy problem for general data}
+\subsection*{1. Conditional theorem}
+Assume D01a--b, D02 and D03. We use their consequences in D04a--b. In physical graph coordinates on $\mathbb R^{1+2}$ consider
+
+\fitmath{\partial_\alpha\!\left(\frac{m^{\alpha\beta}\partial_\beta\phi}
+      {\sqrt{Q(d\phi)}}\right)=0,\qquad
+ Q(P)=1+m^{-1}(P,P),\qquad \phi[0]=D=(\phi_0,\phi_1).}{(1)}
+Here $\phi[t]=(\phi(t),\partial_t\phi(t))$. Let $7/3\le s=2+\gamma\le19/8$, $D\in\mathcal H^s=H^s\times H^{s-1}$. For $P=(\phi_1,\partial_x\phi_0)$ suppose
+
+\fitmath{\|P\|_\infty\le A,\qquad \|P\|_{\dot H^{4/3}}\le M,\qquad Q(P)\ge q_*>0 .}{}
+There is $0<c=c(A,q_*)\le1$ such that for
+
+\fitmath{R=c(A,q_*)(1+M)^{-3},\qquad I_R=[-R,R],}{(2)}
+there is a solution of (1) with $\phi[\,\cdot\,]\in C_{I_R}\mathcal H^s$ and $Q(d\phi)\ge q_*/2$. It is unique among pointwise timelike distributional solutions with continuous local $\mathcal H^{7/3}$ traces and has the physical domain of dependence D04a (2). The flow is continuous at $D$ in the displayed top norm on this common interval, including for any sequence of smooth Sobolev data approaching $D$. Smooth Sobolev data have smooth solutions there.
+
+There is also a uniform estimate for differences at half a derivative. Define $\|f\|_{H_R^\alpha}=\|\langle R D_x\rangle^\alpha f\|_2$, where $D_x=-i\partial_x$, and
+
+\fitmath{W_R(f,v)=\|f\|_{H_R^{1/2}}+R\|v\|_{H_R^{-1/2}}.}{}
+For any two data in the stated family let $\Delta$ denote their difference and the corresponding difference of solutions. After decreasing $c$ if needed,
+
+\fitmath{\begin{aligned}
+ &\sup_{t\in I_R} W_R(\Delta\phi[t])
+       +R^{9/20}\|\Delta\phi\|_{L^{20/3}_{I_R} L^5_x}\\
+ &\hspace{25mm}{}+R^{25/56}\|\Delta\phi\|_{L^8_{I_R} L^{14/3}_x}
+       \lesssim_{A,q_*} W_R(\Delta D).
+\end{aligned}}{(3)}
+In particular the map is Lipschitz in the ordinary $\mathcal H^{1/2}$ norm at fixed bounds, since $R\|\cdot\|_{\mathcal H^{1/2}}\lesssim W_R \lesssim\|\cdot\|_{\mathcal H^{1/2}}$. The proof of (3) is in D04d. All spacetime norms use $dt,dx$ with time outermost.
+
+\subsection*{2. Scale and square sum of the data}
+Allow also the enlarged bounds $A+1$, $M+1$ and $Q(P)\ge3q_*/4$, so that every convergent data sequence is eventually covered. Fix the plane bounds $A_1=A+1$, $q_1=3q_*/4$ in D04a. Use unit variables $\tau=t/R$, $y=x/R$ and set
+
+\fitmath{f(y)=R^{-1}\phi_0(Ry),\qquad v(y)=\phi_1(Ry),\qquad
+ W=(v,\partial_y f)=P(Ry).}{}
+Take the cutoffs $\chi,\psi$ of D04b \S{}4. For $i\in\mathbb Z^2$ work in the translated coordinate $z=y-i$ and put
+
+\fitmath{\begin{aligned}
+ p_i&=W(i),\qquad h_i=\int\psi(z)f(i+z)\,dz,\\
+ D_i&=\left(\chi(z)\big(f(i+z)-h_i-p_{i,\rm sp}\cdot z\big),
+              \chi(z)\big(v(i+z)-p_{i,0}\big)\right).
+\end{aligned}}{(4)}
+These are physical perturbation data. The mixing of time and space derivatives in D04a (6) is applied to the entire cutoff height. D04b (7)--(8) give
+
+\fitmath{\sup_i\left(\|D_i\|_{\mathcal H^{7/3}}
+  +\sup_{|z|<5}|W(i+z)-p_i|\right)
+ \le C R^{1/3}(M+1)\le \epsilon .}{(5)}
+Here $\epsilon$ is a fixed small threshold depending only on $A,q_*$ and the cutoffs. Choose $c$ in (2) with $C c^{1/3}\le\epsilon$ after all requirements on $\epsilon$ have been imposed.
+
+For summation over cells it is important to use (7) of D04b before its majorization by (8). Both a point and a pair of points occur in at most a fixed number of balls $B(i,6)$ and their Cartesian squares. Thus
+
+\fitmath{\begin{aligned}
+ \sum_i\|D_i\|_{\mathcal H^s}^2
+ &\lesssim \|\partial_y W\|_2^2+\|\partial_y W\|_{\dot H^\gamma}^2\\
+ &=\|\partial_x P\|_2^2+R^{2\gamma}\|P\|_{\dot H^{1+\gamma}}^2
+   =:\mathcal K_\gamma^2 .
+\end{aligned}}{(6)}
+The derivative in the first summand has scale zero in two space dimensions. The mean subtraction keeps the $L^2$ height out of (5) and (6). To see why both summands matter, take $R=1$ for this scaling test and $\phi_0=0$, $\phi_1=a\eta(x/L)$ with $\eta$ smooth, compactly supported, equal to $x^1$ on the unit disk, and $a\|\eta\|_\infty<1/2$. For large $L$ there are at least $c_0L^2$ cells on which the velocity remainder is $az^1/L$ throughout $B_4$. Their contribution to the left side is at least $c_1 a^2$. The homogeneous squared term alone is $O(a^2 L^{-2\gamma})$.
+
+\subsection*{3. Construction on overlapping balls}
+Choose $\epsilon$ below the threshold in D04a (7) with room for the fixed norm of $\mathfrak b_{4/3}$. Set $f_i[\tau]=\mathcal P^{p_i}_\tau D_i$, $|\tau|\le1$, and define
+
+\fitmath{U_i(\tau,y)=h_i+p_{i,0}\tau+p_{i,\rm sp}\cdot(y-i)+f_i(\tau,y-i).}{}
+These graphs solve the equation on the entire plane and match $(f,v)$ at zero for $|y-i|<4$. By the lowest order estimate of D04a and embedding, $\sup_{i,\tau}\|df_i(\tau)\|_\infty\le C_1\epsilon$, with $d$ now the full differential on the unit scale. Choose $\epsilon$ so small that $(2A_1+C_1\epsilon)C_1\epsilon\le q_*/4$. Then $Q(dU_i)\ge q_*/2$.
+
+For $y\in B(i,2)\cap B(j,2)$ the initial traces agree on $B(y,2)$. D04a (2), proved in D04b, identifies $U_i$ and $U_j$ in a neighborhood of $y$ for all $|\tau|\le1$. The balls $B(i,2)$ cover the plane. Let $U$ be the common graph on these cylinders. The local equation holds by testing on a partition of unity. Setting $\phi(t,x)=R U(t/R,x/R)$ preserves the slope and gives (1) by changing variables in the tests as in D04b \S{}5. Comparison on arbitrarily large balls proves uniqueness in the local class. In particular the result is independent of the choices made in extending the data.
+
+\subsection*{4. Reconstruction in the top norm}
+We detail the spatial localization facts used here and in D04d. For any fixed smooth compactly supported cutoff $\lambda$ and its translates $\lambda_i(y)=\lambda(y-i)$ the two maps
+
+\fitmath{u\longmapsto\big(\lambda_i u\big)_i,\qquad
+ (u_i)_i\longmapsto\sum_i\lambda_i u_i}{}
+are bounded respectively from $H^\alpha$ to $\ell^2 H^\alpha$ and back for every real $\alpha$. For nonnegative integer orders this follows from the product rule and bounded overlap. For positive intermediate orders interpolate, or decompose input and output into spatial blocks. Indeed for either map the bounds at integers $m$ and $m+1$ give, at order $\alpha=m+\theta$, $0<\theta<1$, the block factors $2^{\theta(j-k)}$ and $2^{-(1-\theta)(j-k)}$ from input $k$ to output $j$. Use the smaller and sum by convolution, with Plancherel in the spatial and sequence Hilbert norms. The maps are adjoint to each other for real cutoffs, giving negative orders by duality. Translation of individual entries back to the origin does not change any norm.
+
+Take $\lambda_i$ to be a smooth partition of unity supported in $B(i,2)$. For example divide translates of a nonnegative bump positive on $B_1$ by their positive periodic sum. On each of these balls the affine slope cancels in the increment. Hence
+
+\fitmath{dU(\tau,y)-W(y)
+ =\sum_i\lambda_i(y)\big(df_i(\tau,y-i)-df_i(0,y-i)\big).}{}
+The sum of the squares of the individual $C_{[-1,1]}H^{1+\gamma}$ norms inside the cutoffs is bounded by $C\mathcal K_\gamma^2$ by D04a (7) and D04c (6). Synthesis therefore converges in this continuous trace space, with a uniform tail bound from the tail of (6). Scaling back gives
+
+\fitmath{\sup_{t\in I_R}\|d\phi(t)-P\|_{H^{1+\gamma}}
+ \lesssim_{A,q_*} R^{-\gamma}\mathcal K_\gamma .}{(7)}
+Indeed the $L^2$ factor is $R$ and each spatial derivative costs $R^{-1}$. The low height is recovered by $\phi(t)=\phi_0+\int_0^t\partial_t\phi(t')\,dt'$ in $L^2$. Together with the gradient trace this gives $\phi[\,\cdot\,]\in C_{I_R}\mathcal H^s$.
+
+\subsection*{5. Varying the data}
+Let $D^{(m)}\to D$ in $\mathcal H^s$ and use the same $R$. The sup norm of the slopes converges by embedding and the homogeneous $4/3$ norm converges by the assumed topology. Use the enlarged bounds of \S{}2 for all sufficiently large $m$. Freeze the planes $p_i$ at the limit datum and recompute the means $h_i^{(m)}$. Write $D_i^{(m)}$ for (4) with those means and the fixed planes. We have
+
+\fitmath{\sum_i\|D_i^{(m)}-D_i\|_{\mathcal H^s}^2
+ \lesssim\|(f^{(m)}-f,v^{(m)}-v)\|_{\mathcal H^s}^2\longrightarrow0 .}{(8)}
+Indeed the affine parts cancel. The means are bounded into $\ell^2$ by Cauchy--Schwarz and overlap, and the remaining cutoff terms by \S{}4. The fixed dilation is continuous in these norms. In particular the supremum over cells of the initial $\mathcal H^{7/3}$ norms is at most $2\epsilon$ eventually. Require the previous smallness and margin choices also with $2\epsilon$. The constructed graphs for these data coincide with the ones using their own planes by local comparison.
+
+For any finite set of cells use the continuity in D04a \S{}3 for each fixed plane. The tail of the square sum of the suprema of the slope norms is uniformly small by D04c (8), D04c (6) and D04a (7). Thus the slope increments converge by the same synthesis as in \S{}4. Convergence of the initial slope and integration of the velocity give convergence in $C_{I_R}\mathcal H^s$. No uniform continuity on a ball of the top space is used.
+
+\textbf{Smooth data.} If the given datum belongs to all positive integer $\mathcal H^l$, the input cells have finite $\ell^2\mathcal H^l$ norm at each $l\ge3$ by (4) and \S{}4. For the samples $p_i$ use point evaluation on a localized $H^2$ slope, then sum. Apply (6) of D04a in each cell. The normalized $H^{15/8}$ slope norms at zero are bounded uniformly in $i$ by this higher data bound. D02 (15) therefore bounds the time integrals of the spatial Lipschitz norms of the normalized slopes uniformly over the cells for this fixed smooth datum. At every integer order $l-1$, D02 (17) now propagates the square sum with a finite constant depending on the smooth datum. The trace transformation is bounded in both directions also at these fixed integer orders. Repeating \S{}4 gives all integer spatial orders, and (6) of D04b supplies the time derivatives successively by differentiation with the positive margin. These higher constants play no role in choosing (2) or proving continuous dependence.
+
+\clearpage
+\section*{D04a $\cdot$ Physical cones and the affine chart}
+\subsection*{1. The comparison to be proved}
+Write $\xi=(t,x)$ for physical graph coordinates in $1+2$ dimensions. For a physical covector $P$ put
+
+\fitmath{\begin{aligned}
+ Q(P)&=1+m^{-1}(P,P),\qquad P^\sharp=m^{-1}P,\\
+ H(P)&=m^{-1}-Q(P)^{-1}P^\sharp\otimes P^\sharp,\qquad
+ \mathcal J(P)=Q(P)^{-1/2}P^\sharp .
+\end{aligned}}{}
+Thus on a graph $P=d\phi$, $\mathbf g=m+P\otimes P$, $\mathbf g^{-1}=H(P)$ and $dV_{\mathbf g}=\sqrt Q\,dt\,dx$. We use ordinary traces $\phi[t]=(\phi(t),\partial_t\phi(t))$, $\mathcal H^s=H^s(\mathbb R^2)\times H^{s-1}(\mathbb R^2)$. A solution here is a pointwise timelike distributional solution of
+
+\fitmath{\partial_\alpha \mathcal J^\alpha(d\phi)=0 .}{(1)}
+At the orders in question $d\phi$ is continuous. Timelike means $Q>0$.
+
+\textbf{Local comparison.} Assume the small graph results D01--D03. Let $\phi,\widetilde\phi$ have traces in $C_t\mathcal H^{7/3}_{\rm loc}$. For $a$ an initial time, $\iota\in\{1,-1\}$, $0\le d<b_0$, and $B_{b_0}=B(x_*,b_0)$, the claim is
+
+\fitmath{\phi[a]=\widetilde\phi[a]\ \text{on } B_{b_0}
+ \quad\Longrightarrow\quad
+ \phi[a+\iota d]=\widetilde\phi[a+\iota d]\ \text{on } B_{b_0-d}.}{(2)}
+It suffices that closed smaller cones through elapsed time $d$ have a common neighborhood in the solution domains, relative to the time interval. This means in particular that on small closed cylinders there the traces localized by any interior spatial cutoff are continuous in the indicated spaces. The result applies at $7/3\le s\le19/8$ by inclusion. We prove the smooth case here and the full comparison in D04b.
+
+\subsection*{2. The side flux on a smooth graph}
+For smooth solutions take $w=\phi-\widetilde\phi$ and the metric of the first graph. Since $d\mathcal J(P)=Q(P)^{-1/2}H(P)$ and the graph coordinates are harmonic, writing $\widetilde P=d\widetilde\phi$ gives
+
+\fitmath{\square_{\mathbf g}w
+  =(H(\widetilde P)-H(P))^{\alpha\beta}\partial_{\alpha\beta}\widetilde\phi .}{}
+On each compact smaller cone its absolute value is bounded by $C|dw|$ by subtracting the two rational expressions for $H$ with positive denominators. For example $(2,2,0)$ and $(2,-2,0)$ both have $Q=1$, while $Q=-3$ at their midpoint. A timelike segment of slopes cannot be assumed. This constant may use the smooth norms on the cone.
+
+Put $T=-n\mathbf g^{-1}dt$ and let $\nabla$ be the slice gradient. Explicitly
+
+\fitmath{n^2=\frac{Q}{1+|P_{\rm sp}|^2},\qquad
+ \beta=\frac{P_0 P_{\rm sp}}{1+|P_{\rm sp}|^2},\qquad
+ T=n^{-1}(\partial_t-\beta^i\partial_i).}{}
+For $S=dw\otimes dw-\mathbf g\,\mathbf g^{-1}(dw,dw)/2$ use the current $J^\alpha=-S^\alpha{}_\beta T^\beta$. Then
+
+\fitmath{\begin{aligned}
+ e&=S(T,T)=\tfrac12((Tw)^2+|\nabla w|_g^2),\qquad
+ J=eT-(Tw)\nabla w,\\
+ \mathbf D_\alpha J^\alpha
+ &=-(\square_{\mathbf g}w)Tw-S^\alpha{}_\beta\mathbf D_\alpha T^\beta .
+\end{aligned}}{(3)}
+Here $\sqrt Q\,J^0dx=e\,d\mu_g$ and $e\simeq|dw|^2$ on the compact cone. In (3), $|\mathbf D T|\lesssim|\partial^2\phi|$ with constant depending on slope and margin, by the formulas for $T$ and $\mathbf\Gamma$. Thus $|\mathbf D_\alpha J^\alpha|\le C e$.
+
+We have $\mathbf g(J,J)=-((Tw)^2-|\nabla w|_g^2)^2/4\le0$ and $J^0=e/n\ge0$. Consequently $m(J,J)=\mathbf g(J,J)-(P(J))^2\le0$. In particular $J^0+\iota\omega_iJ^i\ge0$ for every physical Euclidean unit vector $\omega$. For $d<r<b_0$, $0\le l\le d$, let $\mathcal E(l)$ be the integral of $\sqrt Q\,J^0$ over $B_{r-l}$ at $a+\iota l$. Differentiating with the moving boundary gives
+
+\fitmath{\mathcal E'(l)
+ =\iota\int_{B_{r-l}}\sqrt Q\,\mathbf D_\alpha J^\alpha\,dx
+ -\int_{\partial B_{r-l}}\sqrt Q\,(J^0+\iota\omega_iJ^i)\,dS_x
+ \le C\mathcal E(l).}{(4)}
+Here $dS_x$ and $\omega$ are Euclidean surface measure and the outward spatial unit normal. No additional lapse appears in this parametrization. The initial energy is zero, so $dw=0$ throughout. Integrate $w_t$ on vertical segments to recover $w=0$, and let $r\uparrow b_0$.
+
+One can also see the sign in a null frame. On the side let $f=\iota(t-a)+|x-x_*|-r$, $A=\iota T(f)$ and $B=|\nabla f|_g$. Then $A=(1-\iota\beta\cdot\omega)/n>0$ since $|\beta|<1$, and
+
+\fitmath{B^2-A^2=H(P)(df,df)
+     =-\frac{(P_{\rm sp}\cdot\omega-\iota P_0)^2}{Q}.}{}
+Take $N=-\iota\nabla f/B$, $L=T+N$, $\underline L=T-N$, and $e_2$ unit tangent to the section. With this choice $L$ is tangent to the side where it is null. Completing squares gives
+
+\fitmath{J^0+\iota\omega_iJ^i=\iota J(f)
+ =\tfrac14(A+B)(Lw)^2+\tfrac14(A-B)(\underline Lw)^2
+       +\tfrac12 A(e_2w)^2 .}{}
+In slice notation $\sqrt Q\,dS_x=(n/B)\,d\mu_\gamma$ by coarea, where $d\mu_\gamma$ is length in the section metric. Thus at $A=B$ the transversal derivative drops out. This computation uses no optical foliation.
+
+For example, $P=(2,2,0)$ gives $Q=1$ and $\mathbf g_{00}=3$. The two null velocities parallel to the first spatial axis satisfy $-1+c^2+(2+2c)^2=0$ and are $-1,-3/5$. This checks both the shift and the possibility of a characteristic side at physical speed one.
+
+\subsection*{3. Small perturbations in physical coordinates}
+Fix $|p|\le A_1$, $Q_p\ge q_1>0$ and write $\phi=h+p\cdot\xi+f(\xi)$. Let $r=df$ and use the matrix of the conventions,
+
+\fitmath{y=C\xi=(n_p t,D_p(x+\beta_p t)),\qquad
+ F=f\circ C^{-1},\qquad q=d_y F=C^{-T}r .}{}
+The constants $n_p,\beta_p$ are those in \S{}2 at $P=p$, $D_p=(I+p_{\rm sp}p_{\rm sp}^T)^{1/2}$ and $\det C=\sqrt{Q_p}$. The normalized inverse metric $H_q$ equals $C H(p+r) C^T$. Since $\ell+q=C^{-T}(p+r)$ and $H(P)P=Q(P)^{-1}P^\sharp$,
+
+\fitmath{\varrho U_q=(\det C)^{-1} C\mathcal J(p+r).}{(5)}
+This is the change of divergence density, with the right side evaluated at $C^{-1}y$. Testing gives equivalence of (1) and D03c (1), including for distributional solutions. On each time slice,
+
+\fitmath{F[n_p t](y_{\rm sp})=
+ \big(f,n_p^{-1}(f_t-\beta_p\cdot\partial_x f)\big)
+      (t,D_p^{-1}y_{\rm sp}-\beta_p t).}{(6)}
+The inverse second component is $n_p F_{y^0}+(D_p\beta_p)\cdot\partial_{y_{\rm sp}}F$ at $C\xi$. These trace maps are uniformly bounded in both directions on $\mathcal H^\alpha$ for $\alpha=1/2$ and $7/3\le\alpha\le19/8$. Indeed the spatial linear change has singular values and determinant bounded above and below. Translation is isometric, and the first derivative maps $H^\alpha$ into $H^{\alpha-1}$. Translations also act strongly continuously by the Fourier formula. The full slopes are related by a constant invertible matrix on the corresponding slices.
+
+Denote the physical perturbation flow by $\mathcal P^p_t D=f[t]$, with $D=(f_0,f_1)$ at zero. Set $\mathfrak b_\alpha(D)=\|(f_1,\partial_x f_0)\|_{H^\alpha}$. There are $\delta_0>0$ and $K\ge1$ uniform over the plane family such that for $\mathfrak b_{4/3}(D)<\delta_0$, $D\in\mathcal H^s$, $7/3\le s\le19/8$, the flow exists on $[-1,1]$, continuously in these data, and
+
+\fitmath{\begin{aligned}
+ \sup_{|t|\le1}\mathfrak b_{s-1}(\mathcal P^p_t D)
+     &\le K\mathfrak b_{s-1}(D),\\
+ \sup_{|t|\le1}\|\mathcal P^p_t D\|_{\mathcal H^s}
+     &\le K\|D\|_{\mathcal H^s},\\
+ \sup_{|t|\le1}\|\mathcal P^p_t D-\mathcal P^p_t D'\|_{\mathcal H^{1/2}}
+     &\le K\|D-D'\|_{\mathcal H^{1/2}} .
+\end{aligned}}{(7)}
+Here $D'$ obeys the same hypotheses and the plane is identical. Higher data norms do not occur in $K$. Apply D03c \S{}\S{}1--3 and (6), using $0<n_p\le1$. The first inequality follows from D02 (1) at $\sigma=s-2$ on smooth solutions and the strong convergence in D03c \S{}3. Use also $\sigma=1/3$ independently of any larger norm. Integrating the velocity controls the low height. Smooth data give smooth solutions and the smooth flow restarts by uniqueness whenever the inputs are admissible. Adding any fixed constant to $f_0$ on a region affects the height alone there until a signal can enter, for smooth solutions by (4).
+
+The same statements hold with any reference time by translation. In \S{}2 no smooth energy constant is uniform in a smoothing parameter. Only its conclusion of exact equality on a smaller cone will enter D04b.
+
+For the difference of the two perturbation heights $f,\widetilde f$, the same right hand side as in the last line of (7) also bounds
+
+\fitmath{\|f-\widetilde f\|_{L^{20/3}_{[-1,1]}L^5}
+     +\|f-\widetilde f\|_{L^8_{[-1,1]}L^{14/3}} .}{}
+Indeed in $L^u_t L^v_x$ the change back from the normalized coordinates costs $n_p^{-1/u}(\det D_p)^{-1/v}$. Apply D03c (2) on each half.
+
+\clearpage
+\section*{D04b $\cdot$ Local comparison for distributional solutions}
+\subsection*{1. An extension that solves the equation only on a ball}
+We prove D04a (2) from the smooth cone identity and the short physical flow of D04a (7). In \S{}\S{}1--3 use physical variables on the unit scale, $B_r=B(0,r)$ and $p$ in the fixed compact plane family. Write $\mathcal P_t=\mathcal P^p_t$ and use the ordinary perturbation traces. Let $J$ be a closed interval containing zero in $[-1,1]$. Suppose $G$ is defined on all of $J\times\mathbb R^2$, with
+
+\fitmath{G[\,\cdot\,]\in C_J\mathcal H^{7/3},\qquad
+ G_{tt}\in C_J H^{1/3},\qquad
+ E=\sup_{t\in J}\|G[t]\|_{\mathcal H^{7/3}}\le\delta_1 .}{}
+Assume $h_0+p\cdot(t,x)+G$ solves D04a (1) only on $J\times B_4$. No bound by $E$ is imposed on $G_{tt}$ outside that ball. For sufficiently small $\delta_1$ we claim
+
+\fitmath{G[t]=\mathcal P_t(G[0])\quad\text{on }B_{2-|t|},
+ \qquad t\in J .}{(1)}
+The spatial cutoff creating such an extension will be chosen in \S{}5. Multiplication by each fixed smooth compactly supported spatial cutoff acts boundedly on every $H^\alpha$ used below. This follows by convolution against its rapidly decreasing Fourier transform with weight $C_\alpha\langle\xi\rangle^{|\alpha|}$, including for negative orders.
+
+\subsection*{2. Local equation and error after smoothing}
+Set $r=dG$. With $H=H(p+r)$ as in D04a define
+
+\fitmath{V_p(r)=\left(r_0,-\frac{2H^{0i}\partial_i r_0+H^{ij}\partial_i r_j}
+                                  {H^{00}}\right).}{}
+The denominator is $-(1+|p_{\rm sp}+r_{\rm sp}|^2)/Q(p+r)$. For two slopes in a fixed small $H^{4/3}$ ball,
+
+\fitmath{\|V_p(r)\|_{\mathcal H^{4/3}}\lesssim\|r\|_{H^{4/3}},\qquad
+ \|V_p(r)-V_p(r')\|_{\mathcal H^{1/2}}\lesssim\|r-r'\|_{H^{1/2}} .}{(2)}
+Indeed the coefficients of $\partial_i r$ have bounded $L^\infty$ norm and spatial gradient in $L^3$ since $H^{1/3}\subset L^3$. This gives the $H^1$ multiplier estimate by $H^1\subset L^6$. Interpolation with $L^2$ and duality give the $H^{1/3}$ and $H^{-1/2}$ bounds as in D03b \S{}7. For the difference of coefficients use its $L^4$ bound by $C\|r-r'\|_{H^{1/2}}$, multiply by $\partial_i r'$ in $L^2$ and use $L^{4/3}\subset H^{-1/2}$. The remaining term uses $\partial_i(r-r')$ in $H^{-1/2}$.
+
+Write $U(t)=\partial_t(G[t])-V_p(r(t))$. Its first component vanishes. On $B_4$ the second also vanishes by the flux chain rule, justified for local solutions in \S{}4. Thus $U$ vanishes there at every time by continuity.
+
+Let $M_\epsilon$ be spatial convolution with a smooth nonnegative unit mass bump dilated to radius $0<\epsilon<1$. Choose $\eta\in C_c^\infty(B_3)$ equal to one on $B_2$. The support separation gives $\eta M_\epsilon U=0$. For $X_\epsilon(t)=M_\epsilon G[t]$, the exact identity is
+
+\fitmath{\begin{aligned}
+ \eta\big(X_\epsilon'-V_p(M_\epsilon r)\big)
+ &=\eta(M_\epsilon-1)V_p(r)+\eta\big(V_p(r)-V_p(M_\epsilon r)\big),\\
+ \left\|\eta\big(X_\epsilon'-V_p(M_\epsilon r)\big)\right\|_{\mathcal H^{1/2}}
+ &\lesssim E\epsilon^{5/6}.
+\end{aligned}}{(3)}
+Indeed the symbol of $M_\epsilon-1$ costs $C\min(1,\epsilon|\xi|)$, so it maps $H^\alpha$ to $H^{\alpha-5/6}$ at cost $C\epsilon^{5/6}$, including the low block. Apply (2) to both terms. A global version of (3) with just the mollification error would retain $M_\epsilon U$, which need not tend to zero.
+
+\subsection*{3. One comparison on the terminal slice}
+Put $L_G=E+\sup_J\|\partial_t r\|_{H^{1/3}}<\infty$ for this extension. For a step from $t$ to $t+h$ in $J$, $|h|\le1$, let
+
+\fitmath{A=\mathcal P_h X_\epsilon(t),\qquad B=X_\epsilon(t+h),\qquad
+ D_*=A+\eta(B-A).}{}
+If $\delta_1$ is sufficiently small, (7) of D04a gives $\|A\|_{\mathcal H^{7/3}}\le K E$, $\|B\|_{\mathcal H^{7/3}}\le E$. Choose $\delta_1$ so that $[K+(K+1)\|\eta\|_{\mathcal H^{7/3}\to\mathcal H^{7/3}}]\delta_1$ is strictly within the D04a threshold and the slope ball for (2), allowing the fixed norm of the spatial gradient map. This covers all states $A+\alpha\eta(B-A)$ for $0\le\alpha\le1$, including the spatial derivative of the cutoff height. The slopes of the short smooth restarts from $X_\epsilon(t)$ stay in the same coefficient ball by (7) of D04a.
+
+The slope of that restart and $M_\epsilon r$ start together. Over a step of length $|h|$, each changes in $H^{1/2}$ by at most $C L_G |h|^{5/6}$. Indeed integrate their time derivatives in $H^{1/3}$, then interpolate with the $H^{4/3}$ bound. For the restart the acceleration is given by (2) and the other two derivatives are spatial derivatives of the velocity. Integrating (3) and using (2) for the difference of the two slopes gives
+
+\fitmath{\|D_*-A\|_{\mathcal H^{1/2}}
+   \lesssim |h|\big(E\epsilon^{5/6}+L_G |h|^{5/6}\big).}{(4)}
+Fix $t_*\in J$, $h=t_*/m$, $t_l=lh$ for $0\le l\le m$. Compare the smooth states $Y_l=\mathcal P_{t_*-t_l}X_\epsilon(t_l)$. For $l<m$ take $t=t_l$ in the preceding construction and write $\tau=t_*-t_{l+1}$. Smooth uniqueness gives $Y_l=\mathcal P_\tau A$, while $Y_{l+1}=\mathcal P_\tau B$. Since $B,D_*$ agree on $B_2$, the smooth comparison D04a (4) identifies $\mathcal P_\tau B$ and $\mathcal P_\tau D_*$ on $B_{2-|\tau|}$, which contains $B_{2-|t_*|}$. For any $\zeta\in C_c^\infty(B_{2-|t_*|})$ we may therefore write
+
+\fitmath{\|\zeta(Y_{l+1}-Y_l)\|_{\mathcal H^{1/2}}
+ =\|\zeta(\mathcal P_\tau D_*-\mathcal P_\tau A)\|_{\mathcal H^{1/2}}
+ \lesssim_\zeta \|D_*-A\|_{\mathcal H^{1/2}} .}{}
+The last step uses (7) of D04a on the whole plane. We have only multiplied negative order data by smooth cutoffs.
+
+Summing on the same terminal slice costs a single stability constant,
+
+\fitmath{\left\|\zeta\big(X_\epsilon(t_*)-\mathcal P_{t_*}X_\epsilon(0)\big)
+     \right\|_{\mathcal H^{1/2}}
+ \lesssim_\zeta |t_*|
+       \left(E\epsilon^{5/6}+L_G(|t_*|/m)^{5/6}\right).}{(5)}
+First send $m$ to infinity. Then let $\epsilon$ tend to zero, using strong convergence of the convolution on each fixed trace and D04a (7). The arbitrariness of $\zeta$ proves (1), with both signs of time.
+
+In particular, take two extensions as in \S{}1 for the same plane whose initial data agree on $B_\rho$, $0<\rho\le1$. Their mollified initial traces agree on $B_{\rho-\epsilon}$. Apply smooth comparison to their smooth evolutions, then let $\epsilon$ tend to zero on compact subsets. By (1) the two extensions agree on $B_{\rho-|t|}$ for $|t|<\rho$. This step does not require agreement in the annulus of extension.
+
+\subsection*{4. Two facts about local traces}
+\textbf{Time derivatives.} For a local solution put $P=d\phi$ and take any closed interior cylinder with a slightly larger spatial neighborhood. On it $P$ is continuous in time into both $H^{4/3}_{\rm loc}$ and $L^\infty$ by embedding with a cutoff. In distributions,
+
+\fitmath{\partial_t(-\mathcal J^0(P),P_1,P_2)
+    =(\partial_i\mathcal J^i(P),\partial_1 P_0,\partial_2 P_0).}{}
+The right side is continuous in $L^2$ locally by the spatial chain rule. The map on the left before differentiation has a smooth inverse on the timelike sheet since $-\partial_{P_0}\mathcal J^0=-Q^{-1/2}H^{00}>0$ and, for fixed spatial slope, $P_0/\sqrt Q$ increases from $-\infty$ to $+\infty$. Time difference quotients of this inverse are products of a quotient converging in $L^2$ and an averaged derivative converging in $L^\infty$ on the compact cylinder. This gives $P\in C^1_t L^2_{\rm loc}$. The chain rule and commuting mixed derivatives now give
+
+\fitmath{\partial_t P_0=-\frac{2H^{0i}(P)\partial_i P_0+
+                              H^{ij}(P)\partial_i P_j}{H^{00}(P)} .}{(6)}
+Cutoffs and the multiplier argument for (2) give $C_t H^{1/3}_{\rm loc}$ regularity of the right side. Indeed the coefficients vary continuously in $L^\infty$ with spatial gradient continuous in $L^3$ on the larger cylinder. This also justifies (6) up to a time face by continuity.
+
+\textbf{Data on a unit ball.} Let $(f,v)$ be height and velocity on $B_6$ of order $s=2+\gamma$, $1/3\le\gamma\le3/8$. Set $W=(v,\partial_x f)$, $p=W(0)$ and $h_0=f(0)$ or $h_0=\int\psi f$ with $\psi$ a fixed smooth even nonnegative unit mass bump in $B_1$. Fix $\chi\in C_c^\infty(B_5)$ equal to one on $B_4$. Define
+
+\fitmath{\begin{aligned}
+ \mathcal D(f,v)&=\big(\chi(f-h_0-p_{\rm sp}\cdot x),\chi(v-p_0)\big),\\
+ K_\gamma(W)^2&=\|\partial_x W\|_{L^2(B_6)}^2+
+       \iint_{B_6\times B_6}
+       \frac{|\partial_x W(x)-\partial_x W(y)|^2}{|x-y|^{2+2\gamma}}\,dx\,dy .
+\end{aligned}}{}
+The data extended by zero satisfy
+
+\fitmath{\|\mathcal D(f,v)\|_{\mathcal H^{2+\gamma}}
+       +\|W-W(0)\|_{L^\infty(B_5)}
+ \lesssim K_\gamma(W).}{(7)}
+Here and below the constants are uniform in the displayed compact range. On the whole plane the double integral for a function $u$ in place of $\partial_x W$ equals $c_\gamma\|u\|_{\dot H^\gamma}^2$ by Plancherel in $x$ at fixed $y-x$ and scaling the displacement. The constant is the integral of $|e^{iz^1}-1|^2/|z|^{2+2\gamma}$, finite and bounded away from zero. A smooth cutoff supported inside $B_6$ maps the corresponding local norm with the $L^2$ term to $H^\gamma$ on the plane. Expand the difference of the product, bound the cutoff difference by $C\min(|x-y|,1)$ and use the support gap for pairs with one point outside $B_6$.
+
+Subtract the ball mean $\overline W$. Poincaré gives $\|W-\overline W\|_{L^2(B_6)}\lesssim\|\partial_x W\|_{L^2(B_6)}$. For any such fixed interior cutoff $\chi_1$, apply the preceding bound to $\chi_1\partial_x W$. Estimate $(\partial_x\chi_1)(W-\overline W)$ even in $H^1$ by the product rule. This proves $\|\chi_1(W-\overline W)\|_{H^{1+\gamma}}\lesssim K_\gamma(W)$. Taking $\chi_1=1$ on $B_5$ and using $H^{1+\gamma}\subset C^0$ gives the second term of (7) and bounds the cost of replacing $\overline W$ by $W(0)$. For $w=f-h_0-p_{\rm sp}\cdot x$, the gradient is the spatial part of $W-W(0)$. It has $H^1(B_6)$ norm bounded by $C K_\gamma(W)$. The same bound for $\|w\|_{L^2(B_6)}$ follows by Poincaré with the $\psi$ mean, since $\int\psi x=0$. Changing to $h_0=f(0)$ costs at most $C K_\gamma(W)$ by integrating the gradient on $B_1$. In $\partial_x(\chi w)$ the term with $\partial_x\chi$ is therefore bounded in $H^2$, and the other in $H^{1+\gamma}$. This proves (7).
+
+For $W(z)=P(y+Rz)$ from $P\in H^{1+\gamma}(\mathbb R^2)$, $0<R\le1$, we also have
+
+\fitmath{K_\gamma(W)\lesssim R^\gamma\|P\|_{\dot H^{1+\gamma}} .}{(8)}
+Indeed $\|\partial_z W\|_{\dot H^\gamma}=R^\gamma\|P\|_{\dot H^{1+\gamma}}$. For its local $L^2$ norm split $\partial_z W$ at frequency one. Use Plancherel on the high part and Fourier Cauchy--Schwarz on the low part, since $|\xi|^{-\gamma}$ is square integrable on the unit disk. On an interior cylinder first cut off the physical slope leaving $B(y,6R)$ unchanged. Apply (8) to that extension.
+
+\subsection*{5. The full physical cone}
+Fix $d<b'<b_0$ in D04a (2) and work near the compact cone through elapsed time $d$ with initial radius $b'$. A finite cover by cylinders gives a common positive spatial clearance for small balls about points of the cone, a bound on the localized $C_t H^{4/3}$ norms of both slopes, a compact timelike slope family and a common modulus $\omega$ of time continuity of the slopes in the uniform norm. One may first shrink the covering cylinders so their closures stay in slightly larger cylinders. Use time intervals relative to the given domain at the faces.
+
+At any time $a'$ and center $y$ in this cone where the traces agree on a neighborhood of $y$, let $p=d\phi(a',y)$ and $h_0=\phi(a',y)$ be their common values. In physical unit variables $\tau=(t-a')/R$, $z=(x-y)/R$, set
+
+\fitmath{G(\tau,z)=\chi(z)\left(
+ \frac{\phi(a'+R\tau,y+Rz)-h_0}{R}-p_0\tau-p_{\rm sp}\cdot z\right)}{(9)}
+and do the same for the other graph with the same plane. For $|\tau|\le1$ in the time segment under consideration, take $R$ small enough to stay in the enlarged cylinders. On $B_4$ the scaled slope is unchanged, and testing (1) of D04a introduces the common factor $R^3 R^{-1}$. Thus the local equation is retained. The scaled velocity is the original velocity minus $p_0$ there, and \S{}4 gives $G_{\tau\tau}\in C H^{1/3}$ after cutoff.
+
+Let $M$ bound the localized slope norms. At the current time, (7)--(8) with $\gamma=1/3$ and the current center value and slope bound the cutoff remainder by $C R^{1/3}M$. Replacing that slope by $p$ costs $C\omega(R)$. The additional constant in the height costs at most
+
+\fitmath{R^{-1}\left|\int_{a'}^{a'+R\tau}
+      (\partial_t\phi(t,y)-p_0)\,dt\right|\le\omega(R).}{}
+The two extended traces therefore satisfy the assumptions in \S{}1 for a single $R>0$ over the entire compact cone. Here $R$ may depend on the two given solutions. It is independent of how close a target lies to the edge of a ball of agreement.
+
+Divide $d$ into steps of length $h<R/2$ in the chosen time direction. Suppose equality holds on $B(x_*,b'-l)$ at elapsed time $l$. For any $y\in B(x_*,b'-l-h)$ choose
+
+\fitmath{h<\rho R<\min\{R,b'-l-|y-x_*|\}.}{}
+The two extensions (9) at this center agree initially on $B_\rho$ in the unit variables. The conclusion of \S{}3 gives agreement at the next time on a ball about $y$ of positive physical radius $\rho R-h$. As $y$ was arbitrary this proves the induction step without any fixed loss of radius. Let $b'\uparrow b_0$. This proves D04a (2).
+
+\textbf{Speed test.} The bound one is optimal in the local trace class. At $a=0$, $x_*=0$, take $\phi=f(\iota t-x^1)$, $\widetilde\phi=0$. Here $Q=1$ and (1) of D04a holds since the phase has null differential. For $0\le c<1$ and $0<d<b_0$, choose $0<\eta_0<(1-c)d$ and a smooth bump supported in $(b_0,\infty)$ with $f(b_0+\eta_0)\ne0$. Both data vanish on $B_{b_0}$, but the height at time $\iota d$ and $x=(-(b_0-d+\eta_0),0)$ is nonzero inside $B_{b_0-cd}$. This is a statement about propagation speed alone.
+
+\clearpage
+\section*{D04d $\cdot$ Stability for arbitrary pairs}
+\subsection*{1. Measuring plane separation in the data}
+We prove D04c (3). Use the same unit scale, translated cells, cutoffs and notation as in D04c. Write $(f,v),(\widetilde f,\widetilde v)$ for the two rescaled ordinary data and $U,\widetilde U$ for their evolutions. Choose $\lambda_*\in C_c^\infty(B_6)$ equal to one on $B_5$ and put
+
+\fitmath{d_i=\|\lambda_*(z)(\Delta f,\Delta v)(i+z)\|_{\mathcal H^{1/2}_z},
+ \qquad
+ \sum_i d_i^2\lesssim\|(\Delta f,\Delta v)\|_{\mathcal H^{1/2}}^2 .}{(1)}
+The square sum uses D04c \S{}4, including duality for the negative order.
+
+Point evaluation of the slope is unavailable in this difference norm. Instead compare each sampled slope with its average against $\psi$. By (5) of D04c the error for either datum is at most $\epsilon$. Consequently
+
+\fitmath{|\Delta h_i|\lesssim d_i,\qquad
+ |\Delta p_i|\le C d_i+2\epsilon .}{(2)}
+For the first inequality test the height against $\psi$. For the second test the velocity against $\psi$ and the height against $-\partial_j\psi$ in each spatial component. All tests are supported where $\lambda_*=1$. In particular no spatial derivative of the difference data is needed in a positive norm.
+
+For example, take zero height and velocity $a\lambda^{-1/3}F(\lambda x)$ against zero data at the unit scale, with $F$ smooth, compactly supported and $F(0)=1$. For fixed small $a$ the homogeneous $4/3$ slope norm stays bounded. The sample at zero has size $a\lambda^{-1/3}$, whereas $d_0\lesssim a\lambda^{-11/6}$ by scaling the $\dot H^{-1/2}$ norm for large $\lambda$. The latter is finite since $|\xi|^{-1}$ is locally integrable in two dimensions. Dropping the additive term in (2) would therefore fail.
+
+\subsection*{2. Comparison on one cell}
+Let $\lambda_i$ be the partition of D04c \S{}4, supported in $B(i,2)$. We show for each $i$ that
+
+\fitmath{\begin{aligned}
+ &\sup_{|\tau|\le1}\|\lambda_i\Delta U[\tau]\|_{\mathcal H^{1/2}}+
+ \|\lambda_i\Delta U\|_{L^{20/3} L^5}+
+ \|\lambda_i\Delta U\|_{L^8 L^{14/3}}\lesssim d_i .
+\end{aligned}}{(3)}
+The mixed norms use the unit interval on each side of zero. Choose a small fixed $\delta>0$ depending on the D04a threshold and cutoffs, and choose $\epsilon$ smaller still. It suffices to use D04a at $s=7/3$ throughout.
+
+**If $|\Delta p_i|\le\delta$.** Keep $p_i$ for both graphs in this cell. For the second graph take (4) of D04c with its own mean $\widetilde h_i$ and with $p_i$ replacing $\widetilde p_i$. The cost of this change in $\mathcal H^{7/3}$ is at most $C_\chi\delta$ since it is the cutoff of affine data. Thus $\epsilon+C_\chi\delta$ can be taken strictly within the D04a threshold, including the constant from differentiating height. The two perturbation data now differ by
+
+\fitmath{\left(\chi(z)\big(\Delta f(i+z)-\Delta h_i\big),
+              \chi(z)\Delta v(i+z)\right),}{}
+of $\mathcal H^{1/2}$ norm at most $C d_i$ by (1)--(2). Apply (7) of D04a and its two mixed norm estimates in this single plane. After restoring the affine graphs only $\Delta h_i$ remains from the affine terms. The new second solution represents $\widetilde U$ in $B(i,2)$ for $|\tau|\le1$, since its initial data agree on $B(i,4)$ and D04a (2) holds by D04b. Multiplying by $\lambda_i$ proves (3).
+
+**If $|\Delta p_i|>\delta$.** Take $2\epsilon\le\delta/2$ in (2) to get $|\Delta p_i|+\epsilon\lesssim d_i$. Use the two original graphs in their respective planes. Their perturbations are each bounded by $K\epsilon$ in $C\mathcal H^{7/3}$ by D04a (7). This controls all three norms after multiplication by $\lambda_i$, by Sobolev embedding and finite time. The difference of the affine terms on this support costs at most $C(|\Delta h_i|+|\Delta p_i|)$, including the time derivative. This proves (3) also in this case. Thus no estimate assumes a timelike interpolation through distant planes.
+
+\subsection*{3. Assembly and scaling}
+For the trace norms use synthesis from D04c \S{}4 with a larger smooth cutoff identically one on the support of each $\lambda_i$. The sum of the squares of the suprema in (3) controls the squared supremum norm of the sum. For each mixed norm first use bounded overlap to bound the pointwise absolute value of the sum by a constant times the square function of the entries. Both exponents exceed two, so Minkowski puts the square sum outside both norms. By (1) the resulting right side is at most $C\|(\Delta f,\Delta v)\|_{\mathcal H^{1/2}}$.
+
+Return to physical variables. Since $\phi(t,x)=R U(t/R,x/R)$ in two space dimensions, using the sum norm on the pair gives
+
+\fitmath{\begin{aligned}
+ \|\Delta U[\tau]\|_{\mathcal H^{1/2}}
+     &= R^{-2} W_R(\Delta\phi[R\tau]),\\
+ \|\Delta\phi\|_{L^a_{I_R} L^b_x}
+     &=R^{1+1/a+2/b}\|\Delta U\|_{L^a_{[-1,1]} L^b_y}.
+\end{aligned}}{(4)}
+The first identity also holds at the initial slice. The two powers $1-1/a-2/b$ are $9/20$ and $25/56$. This proves D04c (3). The radius in D04c (2) meets all requirements by taking $\delta$ fixed, then $\epsilon$ small enough in \S{}\S{}1--2 and D04c, then fixing $c(A,q_*)$. The resulting half-order estimate is uniform in the upper Sobolev norms.
+
+\clearpage
+\section*{Timelike graphs with two spatial variables}
+Work in harmonic graph coordinates. Write $m=\operatorname{diag}(-1,1,1)$, $\bar m=m+dz^2$, $X=(t,x,\phi)$, $Q(p)=1+m^{-1}(p,p)$ and $\mathbf g=m+d\phi\otimes d\phi$. The upward normal is $\nu=Q(d\phi)^{-1/2}(-m^{-1}d\phi,1)$. Use $\mathbf D,\mathbf R$ on spacetime, $g,\nabla,k$ on a slice, $T=-n\mathbf g^{-1}dt$, $n^{-2}=-\mathbf g^{00}$. The second form of the graph is $\Theta=Q(d\phi)^{-1/2}\partial^2\phi$. Greek indices run from $0$ to $2$, spatial indices from $1$ to $2$. The orthonormal frame $e_a$ has $a=0,1,2$ and $e_0$ future pointing. A component norm is positive. The contraction $\Theta_{\alpha\beta}\Theta^{\alpha\beta}$ is signed.
+
+Use $u=x\cdot\omega-t$ in the flat model, $\omega\in\mathbb S^1$. For a future optical function $L'=\mathbf g^{-1}du$, $b^{-1}=-T(u)$, $L=bL'=T+N$. A section has dimension one. Its outgoing second form has zero trace-free part, and the coefficient of $(\operatorname{tr}\chi)^2$ in Raychaudhuri is one. With $\mathbf R(X,Y,U,V)=\mathbf g(X,([\mathbf D_U,\mathbf D_V]-\mathbf D_{[U,V]})Y)$, Gauss gives $\mathbf R_{\alpha\beta\mu\nu}=\Theta_{\alpha\mu}\Theta_{\beta\nu}-\Theta_{\alpha\nu}\Theta_{\beta\mu}$. Keep $\mathbf{Ric}_{LL}=-\mathbf g^{-1}(\Theta(L,\cdot),\Theta(L,\cdot))$ on a minimal graph. The corrected phase $\widetilde u$ need not be optical.
+
+\subsection*{Coordinates near a plane}
+Allow $|p|\le A_1$, $Q_p=Q(p)\ge q_1>0$. Write $\phi=c_0+p\cdot(t,x)+f$. Define $D_p=(I_2+p_{\rm sp}p_{\rm sp}^T)^{1/2}$, $n_p=\sqrt{Q_p}/\det D_p$ and $\beta_p=p_0D_p^{-2}p_{\rm sp}$. Set
+
+\fitmath{y=C(t,x)=(n_pt,D_p(x+\beta_pt)),\quad
+ F=f\circ C^{-1},\quad q=d_yF,\qquad \ell=C^{-T}p .}{}
+Thus $C^TmC=m+p\otimes p$, $\det C=\sqrt{Q_p}$. This preserves the slices. Rename $y=(t,x)$. Here $q$ denotes the \textbf{perturbation slope}. For $p=0$ it is $d\phi$. The ambient unit vertical is $Z$. Suppressing a constant translation, set
+
+\fitmath{X(y)=Ey+ZF(y),\qquad Ey=(C^{-1}y,\ell(y)),\qquad E_v=E+Z\otimes v.}{}
+Taking ambient inner products and resolving $Z$ into its tangent and normal components gives
+
+\fitmath{\begin{aligned}
+ \mathbf g_v &=m+\ell\otimes v+v\otimes\ell+v\otimes v,\quad H_v=\mathbf g_v^{-1},\\
+ U_v &=H_v(\ell+v),\qquad a_v=Q(p+C^Tv)^{-1/2},\\
+ Z&=E_vU_v+a_v\nu_v,\qquad 1-(\ell+v)(U_v)=a_v^2 .
+\end{aligned}}{}
+Here $\nu_v$ is the upward normal at physical slope $p+C^Tv$. Use $\mathbf g=\mathbf g_q$, $\varrho=\sqrt{|\det\mathbf g|}=Q_p^{-1/2}/a_q$, $dV_{\mathbf g}=\varrho\,dt\,dx=n\,dt\,d\mu_g$. Resolving $\partial^2X$ gives $\Theta=a_q\partial q$, $\mathbf\Gamma^\alpha_{\mu\nu}=U_q^\alpha\partial_\mu q_\nu$. Minimality is $H_q^{\mu\nu}\partial_{\mu\nu}F=0$, hence $\square_{\mathbf g}w=H_q^{\mu\nu}\partial_{\mu\nu}w$ for a scalar. Solving for $\partial_t q_{\rm t}$ and using $\partial_t q_i=\partial_i q_{\rm t}$ gives $\partial_t q=J^i(q)\partial_iq$ with analytic coefficients on a uniform small ball. No minimality equation is imposed on a smoothed graph.
+
+\subsection*{Norms}
+Use $s=2+\gamma$ for \textbf{height} regularity. Slope order is $1+\gamma$. Use smooth inhomogeneous spatial blocks $P_j$, $j\ge0$, with the ball at zero and $\mu_j=2^j$, $S_j=\sum_{k\le j}P_k$, $q_j=P_jq$. Take $S_j$ from dilates of a smooth real even cutoff equal to one on the unit ball and zero outside the ball of radius two. Use $S_{-1}=0$. Spatial Fourier transform is unitary. Unless a geometric measure is specified use $dt\,dx$ with time norm outermost and the full spatial plane.
+
+\fitmath{B(t)^2=\sum_{j\ge0}\mu_j\|q_j(t)\|_\infty^2,\qquad
+ \mathcal I(J)=\int_J B(t)^2\,dt,\qquad
+ \varepsilon=\sup_J\|q(t)\|_{H^{1+\gamma}} .}{}
+An upper bound may replace $\varepsilon$. Dependence on the compact plane family, $\gamma$ and fixed smooth cutoffs is allowed. Bounds in D01 must be independent of higher smooth norms, dyadic frequencies, the length of the interval and the trace time.
+
+\end{document}

@@ -1,0 +1,51 @@
+% Compile from this directory. The same TeX files feed the offline HTML reader.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1.05in]{geometry}
+\makeatletter
+\def\input@path{{../tex/}}
+\makeatother
+\usepackage{krs}
+\usepackage{graphicx,xcolor}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Timelike minimal graphs in 3+1 dimensions},
+  pdfsubject={Lecture notes on the Sobolev endpoint in graph coordinates}}
+\definecolor{spruce}{HTML}{126054}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\setcounter{tocdepth}{1}
+\newcommand{\lecture}[1]{\clearpage\section{#1}}
+\newcommand{\overview}[1]{\clearpage\section*{#1}\addcontentsline{toc}{section}{#1}}
+\newcommand{\paper}[1]{\textcolor{spruce}{#1}}
+\newcommand{\problem}[1]{\par\medskip\noindent\textbf{Exercise.\enspace #1}\par}
+\newcommand{\solution}{\par\noindent\textit{Solution.}\enspace}
+\newcommand{\diagram}[2]{\par\begin{center}\begin{minipage}{\linewidth}
+  \refstepcounter{figure}\includegraphics[width=\linewidth]{figures/#1.pdf}\par
+  \small\textbf{Figure \thefigure}\quad\emph{#2}\end{minipage}\end{center}\par}
+\begin{document}
+\begin{center}
+{\small\scshape Graduate lecture notes}\\[1.3em]
+{\LARGE Timelike minimal graphs in $3+1$ dimensions}\\[.5em]
+{\large The Sobolev endpoint in graph coordinates}
+\end{center}
+% preface
+How does a curved hypersurface carry waves? Start with the easier question of how a single travelling wave bends the surface. That example leads to a tensor whose columns almost satisfy the equations for scalar wave gradients. Most of the work in the paper goes into making the word “almost” quantitative.
+
+These notes accompany the 22 December 2026 review draft of \emph{The scalar timelike minimal graph equation at the Sobolev endpoint in three space dimensions}. Theorem 1.1 is a proposed result awaiting expert verification. We derive model calculations and explain how the draft uses its deeper estimates. All equation, lemma and proposition numbers refer to that draft. Lecture numbers belong to these notes.
+
+\tableofcontents
+
+\textbf{Preparation.} Familiarity with Fourier transforms, Sobolev spaces and the energy identity for the wave equation will suffice to begin. We introduce the geometric notation as it arises. Each lecture ends with a problem and a worked solution.
+
+\textbf{Reading route.} Start with Figure 1. Read the theorem on pages 2--3 of the draft, then mark Proposition 5.1 on page 20. Lectures 2 and 3 develop two independent ideas that meet in Lecture 4. Lecture 5 follows the estimates back to initial data. Lecture 6 explains why this still leaves a Cauchy problem to solve.
+% end preface
+\input{overview}
+\input{01-graph}
+\input{02-frame}
+\input{03-waves}
+\input{04-transfer}
+\input{05-intervals}
+\input{06-flow}
+\end{document}

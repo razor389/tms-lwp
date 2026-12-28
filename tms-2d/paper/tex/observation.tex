@@ -1,0 +1,553 @@
+\section{Observation of a one-form}\label{sec:observe}
+
+We prove Proposition~\ref{prop:forms} using the scalar
+waves constructed in Sections~\ref{sec:operator}
+through~\ref{sec:waveproof}. A general one-form need not be a gradient.
+Its spatial curl is controlled in an integrated norm. We therefore average over a short interval before
+matching a scalar trace. Two choices make this possible.
+We transport the components by the frame of
+Lemma~\ref{lem:frame}, and we take the time width small
+compared to a spatial wavelength.
+
+\subsection{The scalar waves needed}\label{sec:waves}
+Let $j\ge1$, $\lambda=\mu_j$, $r=\lambda^{-1}$.
+Use a closed interval $I$ of positive length on a smooth
+exact graph with $q$ smooth Sobolev and
+\begin{equation}\label{eq:slab}
+ \varepsilon=\sup_I\|q\|_{H^{4/3}}\le\varepsilon_0,
+ \qquad |I|+\mathcal I(I)\le\delta r^{1/3},
+ \qquad 0<\delta\le1 .
+\end{equation}
+Fix $0<c_-<1<c_+$ and let $\Pi$ be the spatial Fourier
+projection onto $c_-\le r|\xi|\le c_+$. For $\zeta=r\xi$ put
+\[
+ \mathcal M(\zeta)=2
+ \begin{pmatrix}|\zeta|^2&0\\0&\zeta\otimes\zeta\end{pmatrix}.
+\]
+All Hilbert adjoints below use positive norms and Lebesgue
+measure in the indicated coordinates.
+
+Take a real radial $\chi\in C^\infty_c(\mathbb R^2\setminus\{0\})$
+equal to one on $c_-\le|\zeta|\le c_+$. For a real phase
+function $\widetilde u(t,x,\omega)$ on $I\times\mathbb R^2\times\mathbb S^1$
+and $f=(f_+,f_-)\in L^2_\xi\oplus L^2_\xi$ define
+\begin{equation}\label{eq:signedwaves}
+\begin{aligned}
+ \Phi_\sigma(t,x,\xi)&=\sigma|\xi|\widetilde u(t,x,\sigma\xi/|\xi|),\\
+ \psi_f(t,x)&=\frac{1}{2\pi\lambda}\sum_{\sigma=\pm1}
+  \int e^{i\Phi_\sigma(t,x,\xi)}\chi(r\xi) f_\sigma(\xi)\,d\xi,
+ \qquad W_t f=d\psi_f(t).
+\end{aligned}
+\end{equation}
+The differential here and in $d\widetilde u$ acts in spacetime.
+For $\widetilde u=x\cdot\omega-t$ the phases are $x\cdot\xi-\sigma t|\xi|$.
+
+\begin{proposition}[Scalar comparison]\label{prop:waves}
+For each such cutoff and sufficiently small $\varepsilon_0,\delta$
+in \eqref{eq:slab}, there are a smooth real $\widetilde u$ up to the
+faces and a time $s\in I$ such that
+\begin{equation}\label{eq:startphase}
+ \|d\widetilde u\|_\infty\lesssim_\chi 1,\qquad
+ \sup_x\|d\widetilde u(s,x,\cdot)-(-1,\omega)\|_{C^4(\mathbb S^1)}
+                          \lesssim_\chi(\varepsilon+\delta) .
+\end{equation}
+For every input $f$,
+\begin{equation}\label{eq:waveerr}
+ \|\wave\psi_f\|_{L^1(I,L^2)}
+    \lesssim_\chi(\varepsilon+\delta)\|f\|_2.
+\end{equation}
+For events $(t,x),(t',y)$ in the slab with $t\ne t'$ and
+for $h\ge r$,
+\begin{equation}\label{eq:strip}
+ \big|\{\omega:|\widetilde u(t,x,\omega)-\widetilde u(t',y,\omega)|\le h\}\big|
+    \lesssim_\chi\min(1,\sqrt{h/|t-t'|}).
+\end{equation}
+Here $h$ denotes a strip width and the measure on the circle
+is arc length. The wave error
+includes all spatial outputs on the exact metric.
+\end{proposition}
+
+The proposition asks for control of angular derivatives of
+the gradient at a single time. The freedom to choose this
+time matters when the graph bounds are integrated in time.
+No smallness of the phase itself is assumed.
+
+\subsection{One trace and the time norm}\label{sec:wavetrace}
+\begin{lemma}\label{lem:wavetrace}
+Under Proposition~\ref{prop:waves},
+\begin{equation}\label{eq:waveest}
+\begin{aligned}
+ \|W_s\|_{2\to2}&\lesssim_\chi1,\qquad
+ \|(W_sW_s^*-\mathcal M(rD_x))\Pi\|_{2\to2}
+                      \lesssim_\chi(\varepsilon+\delta),\\
+ \|W_t f\|_{L^2(I,L^\infty)}&\lesssim_\chi\lambda^{2/3}\|f\|_2 .
+\end{aligned}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Because of the cutoff, $\psi_f$ is smooth locally up to
+the faces by differentiation under the integral. Write
+$p_\sigma(t,x,\zeta)=\lambda^{-1}d\Phi_\sigma(t,x,\lambda\zeta)$.
+Pairing the evaluation rows at $(s,x)$ and $(s,y)$ gives
+the matrix kernel
+\[
+ \frac{\lambda^2}{(2\pi)^2}\sum_{\sigma=\pm1}
+ \int e^{i\lambda(x-y)\cdot Z_\sigma(\zeta)}
+  (p_\sigma(s,x,\zeta)\otimes p_\sigma(s,y,\zeta))\chi^2(\zeta)\,d\zeta ,
+\]
+where $Z_\sigma$ is the mean of the spatial entries of
+$p_\sigma$ on the segment from $y$ to $x$. The signs are
+orthogonal at the input. In the flat case the columns
+$p_\sigma=(-\sigma|\zeta|,\zeta)$ have opposite time entries.
+The mixed rows cancel and the multiplier is $\chi^2\mathcal M$.
+
+On a slightly larger annulus both $p_\sigma$ and $Z_\sigma$
+differ from their flat values by $O_\chi(\varepsilon+\delta)$
+in $C^4_\zeta$, by \eqref{eq:startphase}. Extend
+$Z_\sigma-\zeta$ by a smooth cutoff supported there and equal
+to one on the support of $\chi$. The resulting change of
+variable $\zeta\mapsto Z_\sigma$ is globally invertible,
+since its perturbation of the identity has Lipschitz constant
+less than $1/2$. Differentiating the inverse identity
+successively shows that the inverse perturbation is small
+with the same bound through four derivatives.
+After this change the amplitude, including the absolute
+Jacobian, differs from the flat amplitude by
+$O_\chi(\varepsilon+\delta)$ in $C^3$ with common compact
+support. Integrating three times in the direction $x-y$
+when $\lambda|x-y|\ge1$ bounds the difference kernel by
+\[
+        C_\chi(\varepsilon+\delta)\lambda^2
+                    (1+\lambda|x-y|)^{-3}.
+\]
+Its integrals in either variable have size
+$O_\chi(\varepsilon+\delta)$. Testing first against compactly
+supported smooth columns gives the $L^2$ bound on $W_s^*$
+by squaring its norm. By duality and density this proves the
+first line of \eqref{eq:waveest}, with only the input of the
+difference restricted to the band.
+
+For the second line pair a fixed row at two general
+events. In polar coordinates $\xi=\sigma\lambda a\omega$,
+$a>0$, the measure is $\lambda^2a\,da\,d\omega$ and
+$p_\sigma=\sigma a\,d\widetilde u$. Write
+$\Delta \widetilde u=\widetilde u(t,x,\omega)-\widetilde u(t',y,\omega)$.
+Two radial integrations by parts, or absolute values for
+$\lambda|\Delta \widetilde u|\le1$, bound the radial integral after
+removing $\lambda^2$ by $C_\chi(1+\lambda|\Delta \widetilde u|)^{-2}$.
+Only the factors $a^3\chi^2(a\omega)$ are differentiated.
+Using \eqref{eq:strip} at widths $2^k r$ gives the kernel bound
+\[
+ C_\chi\lambda^2\sum_{k\ge0}2^{-2k}
+   \min\left(1,\sqrt{\frac{2^k}{\lambda|t-t'|}}\right)
+ \lesssim_\chi\lambda^2(1+\lambda|t-t'|)^{-1/2}.
+\]
+At equal times use the bound by volume. For any measurable
+choice of $x=x(t)$ the time integrals of this bound in
+either variable are at most
+$C_\chi\lambda^{3/2}|I|^{1/2}\lesssim_\chi\lambda^{4/3}$.
+By Cauchy--Schwarz against the absolute kernel this bounds
+the squared operator norm of evaluation along $x(t)$ into
+$L^2(I)$. Choose a maximizing point measurably among the
+first $n$ points of a countable dense set, breaking ties by
+index. Continuity in space and monotone convergence give
+the result for the spatial supremum of each row.
+\end{proof}
+
+\subsection{Averages along immersion chords}\label{sec:chord}
+On a closed subinterval $J\subset I$ of positive length take
+a locally $C^1$ one-form $G$ as in Section~\ref{sec:energy}.
+Write
+\[
+ (f_0,\Omega)=\mathcal L G,\qquad
+ E=\sup_J\|G(t)\|_2,\qquad F_J=\|\mathcal LG\|_{L^1(J,L^2)} .
+\]
+The letter $f_0$ here denotes the divergence.
+Use the notation of Lemma~\ref{lem:frame}. Normalize the
+partial frame at step $l$ by the same Gram--Schmidt rule,
+writing $e^{(l)}$ for its coordinate columns. Set
+\[
+       \bar e^{(l)}=E_{s_l}e^{(l)},\qquad \bar e=E_q e .
+\]
+The partial frame determines the shape of the average.
+The limiting frame determines which entries are averaged.
+
+Choose nonnegative smooth functions $k,\varphi$ of unit
+integral, compactly supported respectively in $(1,2)$ and
+$|z|<1/8$, with $\varphi$ radial. Put
+\begin{equation}\label{eq:profile}
+ K_\iota(\tau,z)=k_\iota(\tau)(-\Delta\varphi)(z),\qquad
+ k_\iota(\tau)=\eta^{-1}k(\iota\tau/\eta).
+\end{equation}
+Fix $0<\eta<1/16$ to be chosen in the recovery argument.
+Assume $|J|\ge8\eta r$, postponing shorter intervals.
+On the first and second closed halves $J^\iota$ use
+$\iota=+1,-1$, respectively. Denote either half by $D$.
+For $P=(t,x)$ in this half and $R=(t',y)$ on $J$ let
+\[
+ \pi_P=m^{-1}\bar e^{(j)}(P)^T\bar m,\qquad
+ \theta=\pi_P(X(R)-X(P))/r .
+\]
+With $e^a$ the coframe dual to $e_a$, define
+\begin{equation}\label{eq:chord}
+ \mathcal T w(P)=\int_{J\times\mathbb R^2}
+   r^{-3}K_\iota(\theta)w(R)\,dV_{\bg}(R),\qquad
+ G_*=\sum_{a=0}^2\mathcal T(G(e_a))e^a .
+\end{equation}
+There are two separate definitions at the midpoint.
+
+Write $h=R-P$, $v=s_j(P)$ and
+$\mathfrak r=F(R)-F(P)-v(h)$. Since
+$X(R)-X(P)=E_vh+Z\mathfrak r$, the formula for $Z$ in
+Lemma~\ref{lem:frame} gives
+\begin{equation}\label{eq:chordexact}
+ r\theta=e^{(j)}(P)^{-1}(h+U_v\mathfrak r),\qquad
+ \mathfrak r=\int_0^1(q(P+lh)-v)(h)\,dl .
+\end{equation}
+Thus $|r\theta-h|\lesssim\varepsilon|h|$ everywhere.
+For $\varepsilon_0$ small compared to $\eta$, the support
+of the kernel and its derivatives lies in
+\begin{equation}\label{eq:inward}
+      |h^{\rm sp}|\le r,\qquad \eta r/2\le\iota h^0\le3\eta r.
+\end{equation}
+Indeed the support first gives $|h|\le r/2$ by the sizes
+in \eqref{eq:profile} and then the asserted time bounds.
+The entire box stays off both input faces for $t\in D$.
+
+\begin{lemma}\label{lem:average}
+The one-form $G_*$ is locally $C^1$ up to the faces of $D$ and
+\begin{equation}\label{eq:average}
+ \sup_D\|G_*(t)\|_2\lesssim_\eta E,\qquad
+ \|\mathcal LG_*\|_{L^1(D,L^2)}
+                   \le C_\eta(F_J+\mathcal I(J)E) .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Local regularity follows by compact support in the variable
+of integration. The first estimate follows by translation
+at fixed $h$, since all the frame factors and the volume
+density are bounded. For the second we show on \eqref{eq:inward}
+that
+\begin{equation}\label{eq:simultaneous}
+\begin{aligned}
+ |(e_b^P+e_b^R)\theta|&\lesssim B(t)^2+B(t')^2+M^2,\\
+ M^2&=\int_0^1 B(t+lh^0)^2\,dl .
+\end{aligned}
+\end{equation}
+The two vector fields act on their respective events.
+
+For clarity we record the partial frame bounds used here.
+By \eqref{eq:rates} and Cauchy--Schwarz,
+\[
+ \|\partial s_j(t)\|_\infty\lesssim r^{-1/2}B(t),\qquad
+ \sum_{l>j}d_l(t)\lesssim\sqrt r B(t).
+\]
+In the decomposition of $\partial\bar e^{(j)}$ into tangent
+and normal parts at $s_j$, the tangent part is $O(B^2)$
+by the recurrence for $R_j$ and normalization in
+Lemma~\ref{lem:frame}. The normal part is
+$\nu(s_j)\otimes(a_{s_j}(\partial s_j)e^{(j)})$.
+Moreover
+\begin{equation}\label{eq:normalinc}
+       \bar e^{(l)}-\bar e^{(l-1)}
+        =\nu(s_l)\otimes O(d_l)+O(d_l^2).
+\end{equation}
+Indeed projection subtracts the normal component of
+$V_{l-1}$. Its Gram matrix changes by minus the outer
+square of the row $a_{s_l}q_lY_{l-1}$. The smooth
+normalization matrix therefore changes by $O(d_l^2)$,
+which proves \eqref{eq:normalinc} by the formula for
+$V_l-V_{l-1}$.
+
+Integrating the slope derivative along the segment gives
+$\sup_{0\le l\le1}|s_j(P+lh)-v|\lesssim\sqrt r M$.
+Using also the slope tail in \eqref{eq:chordexact} gives
+$|\mathfrak r|\lesssim r^{3/2}M$. Now
+$|\pi_P\nu(w)|\lesssim|w-v|$. Holding $\pi_P$ fixed
+while integrating $\partial\bar e^{(j)}$ along the segment
+gives
+\[
+ |\pi_P(\bar e^{(j)}(R)-\bar e^{(j)}(P))|
+ \lesssim r(M^2+\sqrt r M\,r^{-1/2}M).
+\]
+At either endpoint $A=P,R$ and every $l>j$ we have
+$|s_l(A)-v|\lesssim\sqrt r(M+B(A^0))$.
+Summing \eqref{eq:normalinc} after projecting gives
+\[
+       |\pi_P(\bar e-\bar e^{(j)})(A)|
+                    \lesssim r(M^2+B(A^0)^2).
+\]
+Finally the derivative of $\pi_P$ pairs a derivative of
+$\bar e^{(j)}(P)$ with the chord. Its normal term gains
+$|\langle\nu(v),X(R)-X(P)\rangle|=a_v|\mathfrak r|$.
+Thus
+\[
+ |(e_b^P\pi_P)(X(R)-X(P))|
+       \lesssim r B(t)^2+r^{-1/2}B(t) r^{3/2}M .
+\]
+Adding $\pi_P(\bar e_b(R)-\bar e_b(P))$, with the columns of the
+limiting frame, gives
+$r(e_b^P+e_b^R)\theta$ and proves \eqref{eq:simultaneous}.
+
+For $k_r(P,R)=r^{-3}K_\iota(\theta)$ the kernel of
+$[e_b,\mathcal T]$ relative to $dV_{\bg}(R)$ is
+\[
+ (e_b^P+e_b^R)k_r+
+                 k_r(\operatorname{div}_{\bg}e_b)(R).
+\]
+This follows by integration by parts without a face term.
+For $w_a=G(e_a)$ and $\bD_{e_b}e_a=A_{ba}^{c}e_c$,
+the frame entries of $\mathcal LG$ are the $m$-trace and
+antisymmetric difference of $e_bw_a-A_{ba}^cw_c$.
+Consequently the equations for $G_*$ contain the averages
+of these entries, the commutators just computed, and the
+same trace and difference applied to
+$\mathcal T(A_{ba}^cw_c)-A_{ba}^c\mathcal T w_c$.
+By \eqref{eq:frame} and \eqref{eq:simultaneous} the kernels
+acting on $w$ cost at most
+\[
+ C_\eta r^{-3}\big(B(t)^2+B(t+h^0)^2+M^2\big)
+\]
+on the box. For each fixed $h$ there, translation in space
+preserves $L^2$. Translation of $t$ by $lh^0$, $0\le l\le1$,
+takes $D$ into $J$, so the time integral of each weight
+is bounded by $\mathcal I(J)$. Integrating also in $h$
+and treating the averaged source by translation gives
+\eqref{eq:average}.
+\end{proof}
+
+\subsection{Recovering the projected one-form}\label{sec:recover}
+For a time interval $D$ set
+\[
+          N_D(G)=\lambda^{-2/3}\|P_jG\|_{L^2(D,L^\infty)} .
+\]
+We compare $G_*$ to the flat average
+\[
+ G^\flat(P)=\int K_\iota(\tau,z)G(P+r(\tau,z))\,d\tau\,dz .
+\]
+In this expression the spatial multiplier is $b_0(rD_x)$ with
+\begin{equation}\label{eq:profilebounds}
+ b_0(\zeta)=|\zeta|^2\int e^{iz\cdot\zeta}\varphi(z)\,dz,\qquad
+ |b_0(\zeta)|\lesssim\min(|\zeta|^2,|\zeta|^{-2}).
+\end{equation}
+For $1/4\le|\zeta|\le4$ the integral is at least
+$\cos(1/2)$ by symmetry and support. Cutting the reciprocal
+off smoothly in this annulus, equal to the reciprocal on
+$1/2\le|\zeta|\le2$, gives an inverse on $P_j$ with bounded
+$L^1$ kernel.
+
+\begin{lemma}\label{lem:recover}
+For $\eta$ sufficiently small and then $\varepsilon_0$
+sufficiently small depending on $\eta$, we have
+\begin{equation}\label{eq:recover}
+\begin{aligned}
+ \sup_D\|G_*(t)-G^\flat(t)\|_2&\lesssim_\eta\varepsilon E,\\
+ N_J(G)&\lesssim_\eta E+F_J+
+                         \sum_{\iota=\pm1}N_{J^\iota}(G_*) .
+\end{aligned}
+\end{equation}
+Here each average uses its own sign.
+\end{lemma}
+\begin{proof}
+Set $h=r(\tau,z)$ and $R=P+h$. Relative to $d\tau\,dz$,
+the matrix acting on $G(R)$ in \eqref{eq:chord} is
+\[
+ C_h(P)=K_\iota(\theta)\varrho(R)e(P)^{-T}e(R)^T .
+\]
+On \eqref{eq:inward}, uniformly in $h$,
+\begin{equation}\label{eq:holdercoefficient}
+ \|C_h-K_\iota(\tau,z)I_3\|_\infty+
+                      [C_h]_{C_x^{1/3}}\lesssim_\eta\varepsilon .
+\end{equation}
+To see this, $d_l\lesssim\varepsilon\mu_l^{-1/3}$ by
+Bernstein. Hence $\Lambda_l\lesssim\varepsilon\mu_l^{2/3}$.
+The coordinate derivatives of $s_l$ and $e^{(l)}$ cost
+$O(\Lambda_l)$ by \eqref{eq:rates} and the frame recurrence,
+since $\sum_{k\le l}d_k\Lambda_k\lesssim\varepsilon\Lambda_l$.
+Successive increments cost $O(d_l)$. For two points at
+distance $d\le1$ split at $\mu_l\simeq d^{-1}$ and use
+the derivative below and the tail above this scale. This
+bounds the spatial $C^{1/3}$ seminorms of $q,e$ and all
+partial fields by $C\varepsilon$. Larger distances use
+supremum bounds relative to the plane. The segment formula
+in \eqref{eq:chordexact} now gives the same estimate on
+$\mathfrak r/r$ at fixed $h$, proving
+\eqref{eq:holdercoefficient}. Translation gives the first
+line of \eqref{eq:recover}.
+
+Estimating the projected difference by this first line
+and Bernstein alone would lose a power of $\lambda$.
+Instead, for a spatial coefficient $C$, use
+\begin{equation}\label{eq:holdercomm}
+       \|[P_j,C]w\|_\infty
+          \lesssim\lambda^{2/3}[C]_{C^{1/3}}\|w\|_2 .
+\end{equation}
+Indeed the kernel of $P_j$ multiplied by $|x|^{1/3}$
+has $L^2$ norm $O(\lambda^{2/3})$. Apply
+\eqref{eq:holdercomm} to $C_h$ before integrating the
+shifted input. The term with $C_h$ outside $P_j$ uses
+the first bound in \eqref{eq:holdercoefficient}. This gives
+\begin{equation}\label{eq:projectionfirst}
+       N_D(G_*-G^\flat)
+           \lesssim_\eta\varepsilon(N_J(G)+|D|^{1/2}E)
+\end{equation}
+with no restriction on the input frequencies.
+
+We still have to return from the short time average to
+the observation time. Put $U=P_jG$ and write
+\[
+ W^\alpha=P_j(\varrho H^{\alpha\beta}G_\beta),\qquad
+ V=(-W^0,U_1,U_2).
+\]
+The conservative time row has the advantage that
+\[
+ \partial_t V_0=\partial_iW^i-P_j(\varrho f_0),\qquad
+ \partial_t V_i=\partial_i U_0+P_j\Omega_{0i}.
+\]
+These distributional identities can be integrated between
+any two times. Indeed each projected term before time
+differentiation is continuous by local continuity and the
+uniform $L^2$ bound paired with a Schwartz kernel. One
+can first truncate the spatial test functions and remove
+the cutoff by this bound and the $L^1L^2$ source bound.
+By \eqref{eq:holdercomm} with $\varrho H-m^{-1}$, which
+has $C_x^{1/3}$ norm $O(\varepsilon)$, and Bernstein on
+the projected fluxes, for $v(t)=\|U(t)\|_\infty$ we have
+\[
+\begin{aligned}
+ \|V-U\|_\infty&\lesssim\varepsilon(v+\lambda^{2/3}E),\\
+ \|\partial_t V\|_\infty&\lesssim
+          \lambda(v+\varepsilon\lambda^{2/3}E+\|\mathcal LG(t)\|_2).
+\end{aligned}
+\]
+For $\tau$ in the support of $k_\iota$, integrate from $t$
+to $t+r\tau$ and use the first estimate at both ends.
+Extending the scalar bounds by zero, Young's inequality
+with the indicator of $[-2\eta r,2\eta r]$ gives
+\[
+\begin{aligned}
+ \lambda^{-2/3}\|U(t+r\tau)-U(t)\|_{L^2(D,L^\infty)}
+  &\lesssim(\eta+\varepsilon)N_J(G)\\
+  &\quad+\varepsilon E+\sqrt\eta\,r^{1/6}F_J .
+\end{aligned}
+\]
+The indicator costs $4\eta r$ on $v$ and $2\sqrt{\eta r}$
+on the source. The implicit constant is independent of $\eta$.
+Since $k_\iota$ has unit mass, averaging, applying the spatial
+inverse and using \eqref{eq:projectionfirst} yields
+\[
+ N_D(G)\le C N_D(G_*)+(C\eta+C_\eta\varepsilon)N_J(G)
+                      +C_\eta(E+F_J).
+\]
+Take the Euclidean norm over the two halves and choose
+$\eta$, then $\varepsilon_0$, so that
+$\sqrt2(C\eta+C_\eta\varepsilon_0)<1/2$. Absorption on $J$
+proves \eqref{eq:recover}.
+\end{proof}
+
+\subsection{Matching the trace}\label{sec:matching}
+We use Proposition~\ref{prop:waves} on $D$ itself. Let $s$
+be the time provided there. The wave sign $\sigma$ is
+independent of the inward sign $\iota$ of the average.
+The argument allows $s$ at either face of $D$ since the
+average takes its inputs in $J$ and the energy estimate
+holds in both directions. The averaged trace to be matched
+is $G_*(s)$ and the data from which we construct the scalar
+wave will be $H^\flat=G^\flat(s)$. Let $\mathbb P_\parallel$
+be the spatial projection with symbol $\xi\otimes\xi/|\xi|^2$
+and write $\mathbb P=\operatorname{diag}(1,\mathbb P_\parallel)$.
+The value at zero is immaterial. We claim
+\begin{equation}\label{eq:traceloss}
+ \|(1-\Pi)H^\flat\|_2\lesssim(c_-^2+c_+^{-2})E,\qquad
+ \|(1-\mathbb P)H^\flat\|_2\lesssim_\eta F_J .
+\end{equation}
+The first estimate follows from \eqref{eq:profilebounds}.
+For the second, at almost every time the spatial curl identity
+gives
+\[
+ |\xi|\,|((1-\mathbb P_\parallel)G_{\rm sp})^\wedge(\xi)|
+                       =|\widehat\Omega_{12}(\xi)|.
+\]
+The factor $|b_0(r\xi)|/|\xi|$ is bounded by $Cr$. The
+time average at $s$ uses a density bounded by $C/(\eta r)$
+supported in $J$, giving the second estimate by Plancherel.
+In particular the cost of this source is independent of
+the two band edges.
+
+To match the remaining part, use the Fourier multiplier $|D_x|$ with symbol $|\xi|$
+and the data
+\[
+       w=(2r^2|D_x|^2)^{-1}\Pi H^\flat,\qquad f=W_s^*w .
+\]
+The quadratic vanishing of $b_0$ gives $\|w\|_2\lesssim E$.
+By \eqref{eq:waveest}, $\|f\|_2\lesssim_\chi E$ and
+\[
+       \|W_s f-\Pi\mathbb P H^\flat\|_2
+                          \lesssim_\chi(\varepsilon+\delta)E ,
+\]
+since $\mathcal M(rD_x)w=\Pi\mathbb P H^\flat$. This
+comparison is in the full output norm. Thus for
+$R_D=G_*-d\psi_f$ we obtain
+\begin{equation}\label{eq:residual}
+\begin{aligned}
+ N_D(d\psi_f)&\le C_\chi E,\\
+ \mathcal E_D(R_D)&\le C_\eta\big(F_J+(c_-^2+c_+^{-2})E\big)
+                  +C_{\eta,\chi}(\varepsilon+\delta)E .
+\end{aligned}
+\end{equation}
+Indeed the first line uses the $L^1$ kernel bound of $P_j$.
+For the second use \eqref{eq:recover} and \eqref{eq:traceloss}
+at $s$. The source is
+$\mathcal L G_*-(\wave\psi_f,0)$. By \eqref{eq:average} and
+\eqref{eq:waveerr} it costs at most
+$C_\eta F_J+C_{\eta,\chi}(\varepsilon+\delta)E$ in $L^1L^2$.
+The remainder is locally $C^1$, so \eqref{eq:formenergy}
+propagates this comparison to both faces. We have only used
+the wave construction on the half in question.
+
+\subsection{Subdivision by the source}\label{sec:absorb}
+Fix the graph, $I$ and $\lambda$ in \eqref{eq:slab}.
+Let $\mathfrak S$ be the supremum of $N_K(G)/\mathcal E_K(G)$
+over positive length closed $K\subset I$ and the nonzero
+forms of Section~\ref{sec:energy} on $K$. It is finite by
+Bernstein, which gives the bound $C\lambda^{1/3}|I|^{1/2}$.
+The preceding remainders belong to this same class.
+
+Given such $K,G$, put $E_*=\mathcal E_K(G)$. Cut $K$ at
+successive masses $\kappa E_*$ of $\|\mathcal LG(t)\|_2dt$
+for $0<\kappa<1$, keeping any last interval of positive length even if it
+carries zero mass.
+If $J$ runs over the resulting pieces, then
+\[
+ \#\{J\}\le n_*=1+\kappa^{-1},\qquad
+ \sum_J(F_J/E_*)^2\le\kappa\sum_J F_J/E_*\le\kappa .
+\]
+For $|J|<8\eta r$ we have
+$N_J(G)\lesssim\lambda^{1/3}|J|^{1/2}E_*\lesssim E_*$.
+Otherwise use \eqref{eq:recover} and \eqref{eq:residual}
+on the two halves, bounding $N_D(R_D)$ by
+$\mathfrak S\mathcal E_D(R_D)$. Since $E\le E_*$ on each
+piece, this gives
+\[
+\begin{aligned}
+ N_J(G)/E_* &\le C_{\eta,\chi}
+  +\mathfrak S\big(C_\eta F_J/E_*+\gamma\big),\\
+ \gamma&=C_\eta(c_-^2+c_+^{-2})+
+                         C_{\eta,\chi}(\varepsilon_0+\delta).
+\end{aligned}
+\]
+Take the Euclidean norm over all pieces, then the supremum.
+We obtain
+\[
+ \mathfrak S\le C_{\eta,\chi}\sqrt{n_*}
+      +\mathfrak S\big(C_\eta\sqrt\kappa+\sqrt{n_*}\gamma\big).
+\]
+With $\eta$ fixed by recovery, choose $\kappa$ so that the
+first term in parentheses is below $1/6$. Next choose $c_-$
+small and $c_+$ large so that the contribution of the tails
+is below $1/6$. Fix $\chi$, then decrease $\varepsilon_0$
+and $\delta$ so that Proposition~\ref{prop:waves} applies
+and the last contribution is below $1/6$. This proves the
+uniform bound on $\mathfrak S$. Taking $I$ to be the interval
+of evaluation in Proposition~\ref{prop:forms} proves that
+proposition once Proposition~\ref{prop:waves} is established.

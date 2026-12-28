@@ -1,0 +1,264 @@
+\section{Continuous dependence and the maximal flow}\label{sec:flow}
+
+We complete the proof of Theorem~\ref{thm:flow}. The
+construction in Section~\ref{sec:assembly} chooses each
+plane from the data. The continuity statement in
+Proposition~\ref{prop:completion} keeps the plane fixed.
+We reconcile the two by changing the extensions outside
+the initial balls of agreement.
+
+\subsection{A common family of planes}\label{subsec:physical-limit}
+
+Take data $(\phi_{0,n},\phi_{1,n})$ converging to
+$(\phi_0,\phi_1)$ in $H^s\times H^a$, all satisfying
+\eqref{eq:data} with the same bounds. Choose $R_*$ in
+Proposition~\ref{prop:assembly} with $c$ in \eqref{eq:cell-small}
+small enough that $2c\Delta^{3/4}$ is admissible for the
+$H^r$ smallness in Propositions~\ref{prop:real-orders}
+and~\ref{prop:completion}.
+This uses only the original lower order and plane family.
+Fix $R\le R_*$ dyadic and $J=[-R/2,R/2]$. Denote the
+solutions by $\phi_n,\phi$ and use brackets for the
+difference from the limit datum or its solution. We claim
+\begin{equation}\label{eq:physical-limit}
+ \begin{aligned}
+ &\|[P]\|_{X_a(J)}+\|\partial_X[P]\|_{X_{a-1}(J)}
+   +\mathcal I([P],J)^{1/2}\\
+ &\hspace{25mm}+\|[\phi]\|_{X_s(J)}
+   \longrightarrow 0 .
+ \end{aligned}
+\end{equation}
+
+Use the centers $z_i=Ri$ and the planes $p_i=G(z_i)$
+of the limit. Let $E_{i,n}$ denote \eqref{eq:lattice-data}
+formed with the new data and their own planes $G_n(z_i)$.
+Use instead the compatible traces
+\begin{equation}\label{eq:common-traces}
+ \begin{aligned}
+ \delta p_i&=G_n(z_i)-p_i,\\
+ \widetilde E_{i,n}&=E_{i,n}+
+    \big(\chi_*\,\delta p_{i,0},
+        \partial_y(\chi_*\,\delta p_i'\cdot y)\big).
+ \end{aligned}
+\end{equation}
+Indeed the new residual height is
+\[
+ \chi_*(y)\big(R^{-1}(\phi_{0,n}(z_i+Ry)-\phi_{0,n}(z_i))
+                         -p_i'\cdot y\big).
+\]
+With the constant $\phi_{0,n}(z_i)$ in \eqref{eq:cell-pullback}
+the height is correct on $B(z_i,2R)$, as is the velocity
+by the first row in \eqref{eq:common-traces}.
+
+By \eqref{eq:lattice} on differences,
+\[
+ \sum_i\|\widetilde E_{i,n}-E_i\|_{H^a}^2
+ \lesssim_a \sum_i\big(\|E_{i,n}-E_i\|_{H^a}^2+|\delta p_i|^2\big)
+ \longrightarrow0 .
+\]
+In \eqref{eq:cell-chart} use $p_i$ throughout. The normalized
+traces thus converge in $\ell_i^2 H^a$ and in particular
+uniformly in $i$ in $H^r$. For all sufficiently large $n$
+their $H^r$ norms are at most $2c\Delta^{3/4}$. We may
+therefore construct the corresponding local solutions with
+slopes $p_i+\widetilde U_{i,n}$ in the variables of
+\eqref{eq:cell-pullback}. By Proposition~\ref{prop:cones}
+these solutions agree with $\phi_n$ on the partition
+supports. In fact the cones from $B(z_i,15R/8)$ have
+radii at least $11R/8$ on the two halves of $J$.
+
+For $I_0=J/R$ put
+\[
+ \mathcal N(W)=\|W\|_{X_a(I_0)}
+   +\|\partial_{\sigma,y}W\|_{X_{a-1}(I_0)}
+   +\mathcal I(W,I_0)^{1/2}.
+\]
+For each $i$, Proposition~\ref{prop:completion} and the
+fixed linear change of variables in the proof of
+\eqref{eq:cell-bounds} give
+$\mathcal N(\widetilde U_{i,n}-U_i)\to0$. In particular
+the time derivative of the difference includes the same
+shift acting on the spatial derivative of the difference.
+Moreover, by \eqref{eq:strong} and \eqref{eq:cell-bounds},
+\[
+ \mathcal N(\widetilde U_{i,n})\lesssim_a
+             \|\widetilde E_{i,n}\|_{H^a},\qquad
+ \mathcal N(U_i)\lesssim_a\|E_i\|_{H^a}.
+\]
+Here the sixth power in the observation estimate is absorbed
+using $\Delta^{-3}(2c\Delta^{3/4})^4=(2c)^4$. The right
+sides have uniformly small square tails outside finite
+sets of cells by convergence in $\ell_i^2H^a$. Indeed one
+first compares the late terms to the limit and then enlarges
+the finite set for the remaining terms. Hence
+\begin{equation}\label{eq:cell-limit}
+ \sum_i\mathcal N(\widetilde U_{i,n}-U_i)^2\longrightarrow0 .
+\end{equation}
+
+In the two identities \eqref{eq:full-sums} for differences,
+the inputs to $\mathcal T_R$ are now the differences of
+the perturbations and of their derivatives, respectively.
+Apply Lemma~\ref{lem:synthesis} at orders $a,a-1,1/2$.
+Taking $\ell^2$ in the output index bounds the first
+three terms of \eqref{eq:physical-limit} by
+\[
+ C_a(1+R^{3/2-a})
+     \left(\sum_i\mathcal N(\widetilde U_{i,n}-U_i)^2\right)^{1/2}.
+\]
+For the last term use the ball and annulus estimates at
+the end of Section~\ref{sec:assembly} on differences, with
+$\|P_0[\phi_0]\|_2\to0$. This proves \eqref{eq:physical-limit}.
+The lower orders follow by decreasing the block weights.
+Since the $X$ norms control the uniform Sobolev norms and
+$\partial_\tau[\phi]=[P_{\rm t}]$, we also have convergence
+in all the asserted strong time norms.
+
+\subsection{Higher regularity on the same slab}\label{subsec:persistence}
+
+\begin{lemma}\label{lem:persistence}
+Let the data in \eqref{eq:data} belong also to
+$H^{b+1}\times H^b$ for some finite $b>a$. Then on the
+same $J$ the solution has
+\begin{equation}\label{eq:physical-persistence}
+ \begin{aligned}
+ \phi&\in C(J,H^{b+1})\cap C^1(J,H^b),\\
+ P&\in C(J,H^b)\cap C^1(J,H^{b-1}),\\
+ \|P\|_{X_b(J)}+\|\partial_XP\|_{X_{b-1}(J)}
+      &\lesssim_b D_b,\\
+ \|\phi\|_{X_{b+1}(J)}&\lesssim_b\|P_0\phi_0\|_2+D_b .
+ \end{aligned}
+\end{equation}
+The radius still uses $r=\min(a,7/4)$.
+\end{lemma}
+
+\begin{proof}
+When $a<7/4$, applying Proposition~\ref{prop:completion}
+with $b$ in place of $a$ would increase the order at which
+smallness is required. Instead fix a cell and approximate
+its normalized trace $v_i$ by the contractive smooth cutoffs
+in that proposition. These data converge in $H^b$ since the
+second estimate of \eqref{eq:lattice} and the chart bound
+hold at $b$ as well. Indeed the proof uses
+\eqref{eq:translate} at $b>3/2$ and at most $\lceil b\rceil-1$
+derivatives of the slope in the remaining cutoff term.
+The $H^r$ smallness is preserved.
+
+On $I=[-1,1]$ denote the smooth slopes by $q_N$.
+They converge to $q^{(i)}$ in $X_a$, with derivatives
+converging in $X_{a-1}$. By Proposition~\ref{prop:real-orders}
+at order $b$ with $k=\lfloor b\rfloor+1$, the sequences
+$d_j^b(q_N)=\mu_j^b\sup_I\|P_jq_N\|_2$ are bounded in
+$\ell^2$ by $C_b\|v_i\|_{H^b}$ and have uniformly vanishing
+tails by \eqref{eq:real-tail}. The proof of
+\eqref{eq:strong-time} applies at the same $b,k$ since
+the coefficient ball for the truncated slopes is determined
+by the $H^r$ smallness and the fixed plane family alone.
+The two decay exponents $k+1-b$ and $b-1$ are positive.
+Thus the time derivative has the same bound at order $b-1$
+and uniformly vanishing tails. Indeed for outputs $j\ge L$
+the inputs $l<L/2$ contribute at most
+$C_b2^{-(k+1-b)L/2}\|v_i\|_{H^b}$ in $\ell^2$, and the
+others are bounded by the input tail from $L/2$ onwards.
+The spatial derivatives use the block supports directly.
+
+Convergence in the lower norms controls every finite
+set of outputs in the higher norms. Together with the tails
+this proves convergence in $X_b$ and for the derivatives
+in $X_{b-1}$. We have proved, uniformly over the cells,
+\begin{equation}\label{eq:high-cell}
+ \|q^{(i)}\|_{X_b(I)}+
+ \|\partial_{t,x}q^{(i)}\|_{X_{b-1}(I)}
+       \lesssim_b\|v_i\|_{H^b}.
+\end{equation}
+This argument gives the corresponding time continuity
+by uniform convergence. Transfer \eqref{eq:high-cell}
+as in \eqref{eq:cell-bounds} and sum by
+Lemma~\ref{lem:synthesis} at orders $b$ and $b-1$.
+The right side of \eqref{eq:cell-energy} is now bounded
+by $C_b D_b$ and tends to zero for omitted cells as the
+finite sets exhaust the lattice. Thus both full sums have
+the asserted continuity. Integrating the velocity on the
+ball and using the gradient on the annuli as before proves
+the height assertions.
+\end{proof}
+
+\subsection{Restart and continuation}\label{subsec:restart-flow}
+
+Let $\mathcal U_s$ be the open set of real states
+$A=(\phi_0,\phi_1)\in H^s\times H^a$ with $\inf_z Q(G)>0$.
+Openness follows from $H^r\subset C_0$. On the constructed
+slab the state $\Phi_\tau A=(\phi(\tau),P_{\rm t}(\tau))$
+is a continuous path in $\mathcal U_s$ and supplies data
+at each time. The replacements $\tau\mapsto\tau-\tau_0$
+in the local construction preserve the equation, with
+the same sign for the velocity on either side of $\tau_0$.
+By Proposition~\ref{prop:cones} two solutions with equal states
+at a time agree on their common interval. Indeed use any
+larger base radius than the elapsed time at each spatial
+point. The initial heights again fix the constant.
+
+Restarting at either face gives an open overlap on the
+interior side. Thus one may glue on open sets, where the
+weak equation is local. Taking the union of the intervals
+of existence through zero gives a unique maximal solution
+with the stated regularity on compact subintervals of an
+open interval $I_s(A)$. Here we take solutions with states
+in $\mathcal U_s$. On any compact subinterval the margin
+is uniform, by continuity into $C_0$ of the slope and hence
+continuity of $\inf_z Q(P)$. The path estimates hold locally
+by the construction and uniqueness at every time.
+For $\tau\in I_s(A)$ uniqueness and maximality give
+\begin{equation}\label{eq:flow-law}
+ \begin{aligned}
+ I_s(\Phi_\tau A)&= I_s(A)-\tau,\\
+ \Phi_\sigma(\Phi_\tau A)&=\Phi_{\tau+\sigma} A
+                       \qquad(\tau+\sigma\in I_s(A)).
+ \end{aligned}
+\end{equation}
+Indeed translation gives one inclusion of intervals, and
+translating back gives the other.
+
+Fix a compact subinterval of $I_s(A)$ and enlarge it within
+$I_s(A)$ to contain zero and the original interval in its
+interior. On this larger compact interval choose $M$
+strictly above the maximum of $\|P(\tau)\|_{H^r}$ and
+$q_0>0$ strictly below the minimum margin. With these
+bounds take a finite mesh starting at zero in each direction
+with steps shorter than the common $T_*$. For states
+$A_n\to A$ the strict bounds hold at zero for all large $n$.
+Now \eqref{eq:physical-limit} gives convergence on the first
+step including its other face. At that face the strict bounds
+for the limiting path again ensure admissibility with the
+same $M,q_0$ for large $n$. Iterating finitely many times
+gives existence and convergence throughout the mesh.
+The squared $X$ norms of differences are bounded by the
+sum of their squares on the steps, by taking the supremum
+separately for each block. The observations $\mathcal I$
+add across the steps. This proves continuous dependence
+in the stated norms on compact subintervals.
+In particular the domain
+$\{(\tau,A): A\in\mathcal U_s,\ \tau\in I_s(A)\}$ is open.
+Uniform convergence of the states
+there on each fixed compact time interval, together with
+continuity in time, gives joint continuity of evaluation.
+
+For $A\in\mathcal U_{b+1}$, $b>a$, use
+Lemma~\ref{lem:persistence} successively along the mesh
+of the lower order solution. Each new state belongs to
+$\mathcal U_{b+1}$ and the step length still uses the
+lower order bounds. Hence the higher regularity holds on
+every compact subinterval of $I_s(A)$. The converse inclusion
+of maximal intervals follows by Sobolev inclusion and
+uniqueness. Thus $I_{b+1}(A)=I_s(A)$.
+
+Finally suppose \eqref{eq:continuation} fails at a finite
+endpoint. Along a sequence approaching that endpoint the
+$H^r$ norms of the slopes are bounded and the margins are
+bounded below by a positive constant. The full state lies
+in $\mathcal U_s$ at each of these times. Proposition~\ref{prop:assembly}
+applied at these times therefore gives a fixed
+positive time in both directions, independently of the
+height ball and all higher norms along the sequence.
+For a sufficiently late member this contradicts
+\eqref{eq:flow-law}. This completes the proof of
+Theorem~\ref{thm:flow}.

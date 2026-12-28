@@ -1,0 +1,595 @@
+
+\documentclass[11pt,letterpaper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{../../tex/krs}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\newsavebox{\mathbox}
+\newcommand{\fitmath}[2]{\sbox{\mathbox}{$\displaystyle #1$}%
+  \par\medskip\noindent\makebox[\linewidth][c]{%
+  \ifdim\wd\mathbox>.91\linewidth\resizebox{.91\linewidth}{!}{\usebox{\mathbox}}%
+  \else\usebox{\mathbox}\fi}\llap{#2}\par\medskip}
+\emergencystretch=2em
+\begin{document}
+
+\title[Thin averages and propagation]{Thin averages and propagation of the second fundamental form}
+\date{22 December 2026. Research note D12.}
+\begin{abstract}We propagate the square sum of the separate frequency energies from either time face of a given smooth timelike minimal graph in two space dimensions. We assume temporary control of the slope and an integrated norm. The first three parts give the proof. The remaining parts refine the dependence on the time thickness and test the estimates on smooth graphs. Equation numbers are local to each part.\end{abstract}
+\maketitle
+\section*{D12a $\cdot$ The projected chord on short time intervals}
+\subsection*{1. The conditional propagation estimate}
+Use the normalized harmonic graph coordinates of the conventions at the end. Let $|p|\le A_1$, $Q_p\ge q_1>0$. On a closed interval $0<|J|\le1$ take a smooth timelike minimal graph with perturbation slope $q=dF\in C_JH^\infty$. Write $q_l=P_lq$, $\mu_l=2^l$, $r_l=\mu_l^{-1}$, $s_l=S_lq$, with the spatial ball at $l=0$. The temporary bounds are
+
+\fitmath{E=\sup_J\|q(t)\|_{H^{4/3}}\le e_*,
+ \qquad \mathcal I(J)=\int_J B^2\,dt\le m_*,
+ \qquad B^2=\sum_{l\ge0}\mu_l\|q_l(t)\|_\infty^2 .}{(1)}
+Here $E$ denotes a norm and $E_v$ the ambient tangent map at slope $v$. Use positive component norms, $dt,dx$ and $1/3\le\sigma\le7/8$. Write $e_a$ for the orthonormal frame of D08a, $e_0$ future, and $w_{ab}=\Theta(e_a,e_b)$ for $\Theta=a_q\partial q$.
+
+\textbf{Proposition.} For $e_*,m_*$ sufficiently small and either time face $t_0$,
+
+\fitmath{\begin{aligned}
+ \|q\|_{X_{1+\sigma}}+\|(\partial q,\Theta,w)\|_{X_\sigma}
+   &\lesssim E_{\sigma,0}=\|q(t_0)\|_{H^{1+\sigma}},\\
+ \|V\|_{X_a}^2&=\sum_{l\ge0}\mu_l^{2a}\sup_J\|P_l V(t)\|_2^2 .
+\end{aligned}}{(2)}
+The derivative includes time. Constants may depend on the plane bounds and fixed cutoffs. They are uniform in the graph, higher norms, $\sigma$, $|J|$, both directions and the dyadic scales. There is no smallness condition on a higher initial norm.
+
+D12a--c give the proof, including D02 (8)--(11). We use $\mathcal I(J)$ in place of $\int_J(B+E)^2\,dt$. D12d--e improve the powers of the thickness parameter. D12f tests the short-interval geometry. Removing (1) from the hypotheses is a further question.
+
+\subsection*{2. A path between the endpoints}
+Fix $j\ge1$, $r=2^{-j}$. Take $P=(t,x)$ and $R=(t',y)=P+h$, $h=(\tau,z)$, with $t,t'\in J$, $|h|\le C_0r$. There is no lower bound on $|J|/r$. Write $B_P=B(t)$, $B_R=B(t')$ and denote by $[t,t']_*$ the interval between the times in either order. Set
+
+\fitmath{D_h=B_P+r^{-1}\int_{[t,t']_*} B,\qquad
+ W_h=B_P^2+r^{-1}\int_{[t,t']_*} B^2 .}{}
+Then $D_h^2\lesssim W_h$. At $P$ freeze $v=s_j(P)$, $\widehat e=e^{(j)}(P)$, $\pi=m^{-1}(\bar e^{(j)}(P))^T\bar m$, where $\bar e^{(j)}=E_{s_j}e^{(j)}$. The chord variable is
+
+\fitmath{\begin{aligned}
+ r\vartheta&=\pi\Delta X,\qquad \Delta X=X(R)-X(P),\\
+ \epsilon_F&=F(R)-F(P)-v(h),\\
+ \Delta X&=E_v(h+U_v\epsilon_F)+a_v\nu_v\epsilon_F,\qquad
+ r\widehat e\vartheta=h+U_v\epsilon_F .
+\end{aligned}}{(3)}
+Here $\pi E_v=\widehat e^{-1}$ and $\pi\nu_v=0$. The selection in D08b \S{}2 used a window of length comparable to $r$. Use instead
+
+\fitmath{P\longrightarrow R_0=(t,y)\longrightarrow R .}{}
+In coordinate length along this path the integrals of $B$ and $B^2$ are at most $Cr D_h$ and $Cr W_h$.
+
+By the slice bounds of D08a and D11a \S{}2 we have, at each time,
+
+\fitmath{\begin{aligned}
+ \|\partial s_j\|_\infty
+   &\lesssim\min(r^{-1/2}B,Er^{-2/3}),\\
+ \|A_j\|_\infty
+   &\lesssim\min(B^2,E^2r^{-1/3}),\\
+ \mathcal R_j&=\sum_{l>j}\|q_l\|_\infty
+       \lesssim\min(\sqrt r B, E r^{1/3}).
+\end{aligned}}{(4)}
+Here $A_j=(e^{(j)})^{-1}\mathbf D^{s_j}e^{(j)}$ is the partial connection in the frame. D08a (2) and (6)--(7) are pointwise in time. In particular $\partial_t s_j=S_j(J^i(q)\partial_i q)$, with high inputs estimated after moving the derivative onto $S_j$ or onto $J^i(q)$ as in D11a \S{}2. No equation for a truncated graph is used. Integrate the first line and then integrate $q-v$, using also the last line. This gives
+
+\fitmath{\sup_{\rm path}|s_j-v|+r^{-1}|\epsilon_F|
+  \lesssim\min(\sqrt r D_h,E r^{1/3}).}{(5)}
+\subsection*{3. Differentiation in the full frame}
+Write $\bar e=E_qe$ and $\Xi_c=(e_c^P+e_c^R)\vartheta$, differentiating the two independent endpoints. We claim
+
+\fitmath{|\Xi_c(P,R)|\lesssim
+ \min\left(E^2 r^{-1/3},\,B_P^2+B_R^2+
+                     r^{-1}\int_{[t,t']_*}B^2\right),
+ \qquad c=0,1,2.}{(6)}
+To see this, the immersion and the skewness of $m A_j$ give the identities of D08b \S{}4,
+
+\fitmath{\begin{aligned}
+ r\Xi_c&=(\partial_{e_c(P)}\pi)\Delta X+
+                         \pi(\bar e_c(R)-\bar e_c(P)),\\
+ (\partial_Y\pi)\Delta X&=-A_j(Y)r\vartheta+
+         a_v^2m^{-1}\widehat e^T(\partial_Y s_j)^T\epsilon_F,\\
+ \pi\nu_{v'}&=-a_{v'}m^{-1}\widehat e^T(v'-v)^T .
+\end{aligned}}{(7)}
+Indeed the differentiated ambient frame has tangential component $\bar e^{(j)} A_j(Y)$ and normal component $a_{s_j}\nu_{s_j}\otimes((\partial_Ys_j)e^{(j)})$. Also $\bar m(\nu_v,\Delta X)=a_v\epsilon_F$ and $E_v=E_{v'}-Z\otimes(v'-v)$. These formulas fix both signs in (7).
+
+For the projection derivative use (4)--(5) at $P$. Its cost is $Cr W_h$. With $\pi$ fixed at $P$, the partial frame derivative along the path at time $s$ satisfies
+
+\fitmath{|\pi\partial\bar e^{(j)}|
+ \lesssim B(s)^2+|s_j-v|r^{-1/2}B(s).}{}
+Its path integral is bounded by $Cr W_h$. To pass to the full frame, use D08a (8) at $A=P,R$. At each $l>j$ the normal term after projection costs $C|s_l(A)-v|\,|q_l(A)|$, and the Gram increment costs $C|q_l(A)|^2$. Thus
+
+\fitmath{|\pi(\bar e-\bar e^{(j)})(A)|
+ \lesssim |s_j(A)-v|\mathcal R_j(t_A)+\mathcal R_j(t_A)^2 .}{(8)}
+At $P$ only the square remains. At $R$ the expression is at most $Cr(D_h B_R+B_R^2)$. This proves the second bound in (6). The other follows by the $E$ bounds in (4)--(5) at every step, using path length $O(r)$. In particular (6) proves D12 (2) with no division by the length of $J$.
+
+\subsection*{4. Coverage of a thin profile}
+Fix $0<\eta<1/16$, $d=\eta r$, and require $8d\le |J|$. Use $\iota=1$ on the earlier closed half $J^+$ and $\iota=-1$ on the later closed half $J^-$. At their common midpoint both constructions are used. It suffices to assume
+
+\fitmath{\delta_p=E(|p|+E)\le c\eta ,}{(9)}
+with $c$ small. This follows from $E\le c_1\eta$ for a suitable fixed $c_1$. In fact $|U_{s_l}|\lesssim |p|+E$, $\mathbf g_{s_l}-m=O(\delta_p)$ and the transition product D11a (3) differs from identity by $O((|p|+E)\sum_l\|q_l\|_\infty)$. The Gram normalization then gives $|\widehat e-I_3|\lesssim\delta_p$. The full density satisfies $|\varrho-1|\lesssim\delta_p$.
+
+At fixed $P$, $h\mapsto r\vartheta$ fixes zero and has derivative
+
+\fitmath{r\partial_R\vartheta=\widehat e^{-1}
+          (I_3+U_v\otimes\zeta),\qquad \zeta=q(R)-v .}{(10)}
+It differs from identity in derivative by $O(\delta_p)$, so is injective on the time slab and preserves orientation. For $1\le\iota\vartheta^0/\eta\le2$, $|\vartheta_{\rm sp}|\le1/4$ the preimage exists and satisfies
+
+\fitmath{d/2\le\iota\tau\le3d,\qquad |z|\le r .}{(11)}
+Indeed solve $h=r\widehat e\vartheta-U_v\epsilon_F$ by contraction on the closed ball of radius $C\delta_p r$ about $r\widehat e\vartheta$. Its center differs from $r\vartheta$ by $O(\delta_p r)$. Take $C$ large first and $c$ in (9) sufficiently small. The whole ball satisfies (11) and lies strictly inside the time domain since $3d\le3|J|/8$. If $\delta_p=0$ the map is the identity. There is no extension through either time face.
+
+The density after the change of variables is
+
+\fitmath{r^{-3}dV_{\mathbf g}(R)=\mathcal J(P,R)\,d\vartheta,\qquad
+ \mathcal J=\frac{\varrho(R)}{\varrho_v(1+\zeta(U_v))}
+ =\left(1+\frac{a_v^2 H_v(\zeta,\zeta)}
+                    {(1+\zeta(U_v))^2}\right)^{1/2} .}{(12)}
+Here $\det\widehat e=\varrho_v^{-1}$, and the last step is the rank-one determinant identity applied to $E_{q(R)}=E_v(I_3+U_v\otimes\zeta)+a_v\nu_v\otimes\zeta$. The contraction can have either sign. Equations (4)--(5) give $|\mathcal J-1|\lesssim|\zeta|^2\lesssim E^2r^{2/3}$, uniformly even at $|J|=8d$.
+
+\clearpage
+\section*{D12b $\cdot$ The thin averages and their sources}
+\subsection*{1. The two estimates}
+Assume D12a (1), (9) with $m_*\le1$, and fix $j\ge1$ with $r=2^{-j}$, $d=\eta r$, $8d\le|J|$. We recall the sequences of D11a--c,
+
+\fitmath{\begin{aligned}
+ b_l&=\mu_l\sup_J\|q_l\|_2+
+              \sum_{\alpha=0}^2\sup_J\|\partial_\alpha q_l\|_2,
+ &h_l&=\mu_l^\sigma b_l,\qquad H_\sigma=\|h\|_{\ell^2},\\
+ \mathfrak d_j(\theta)&=\sum_{l\ge0}\min(1,\theta r\mu_l)b_l,
+ &\Omega_j(\theta)&=r^{-\sigma}\mathfrak d_j(\theta).
+\end{aligned}}{(1)}
+Use $\mathfrak d_j,\Omega_j$ for the values at $\theta=1$. Here $b_l$ is a numerical sequence. For $0<\theta\le1$, $\|\Omega(\theta)\|_{\ell^2}\lesssim\theta^\sigma H_\sigma$. D11c (1) bounds the $L^2_x$ difference of $w$ at any constant displacement of size at most $C_0\theta r$ by $C\mathfrak d_j(\theta)$, for all admissible times. It bounds the $L^1_tL^2_x$ difference of the column source $\mathcal S=\mathcal P_e w$ on the time overlap by $C\mathfrak d_j(\theta)\mathcal I(J)$. All constants may depend on the fixed support size $C_0\ge8$.
+
+Take nonnegative smooth unit masses $k$ and $\psi_0$ with compact support in $(1,2)$ and $|z|<1/4$, respectively, and $\psi_0$ even. Put $\psi=-\Delta_x\psi_0$. For $f=\psi,\psi_0$ set
+
+\fitmath{\begin{aligned}
+ K_f(P,R)&=r^{-3}\eta^{-1} k(\iota\vartheta^0/\eta)
+                                  f(\vartheta_{\rm sp}),\\
+ B_f V(P)&=\int_{J\times\mathbb R^2}K_f(P,R)V(R)\,dV_{\mathbf g}(R),
+ &m_f&=B_f1,\\
+ \alpha&=m_\psi/m_{\psi_0},\qquad
+ \mathcal T=B_\psi-\alpha B_{\psi_0}.
+\end{aligned}}{(2)}
+The sign is chosen as in D12a \S{}4. These $B_f$ are integral operators. The norm $B(t)$ has no subscript. For each fixed column $b$ of the second form use
+
+\fitmath{U_j(t,x)=\int\psi(z)w(t,x+rz)\,dz,\qquad
+ F_j^\iota=\mathcal T w,\qquad
+ G_{j,b}^\iota=(F_j^\iota)_{ab} e^a}{}
+with $e^a$ the full dual coframe and $\mathcal L G=(\mathbf D^\alpha G_\alpha,dG)$.
+
+\textbf{Claim.} Uniformly in $\eta$ and the other parameters of D12a,
+
+\fitmath{\begin{aligned}
+ R_j^\iota&=\sup_{J^\iota}\|F_j^\iota-U_j\|_2
+       \lesssim \mathfrak d_j(\eta),\\
+ Z_j^\iota&=\sum_b\|\mathcal LG_{j,b}^\iota\|_{L^1_{J^\iota}L^2_x}
+       \lesssim \eta^{-1}\mathfrak d_j\,\mathcal I(J).
+\end{aligned}}{(3)}
+This implies D12 (3). In the first bound the spatial comparison will cost $\delta_p$ in place of $E/\eta$.
+
+\subsection*{2. The masses and the spatial comparison}
+D12a (11)--(12) give
+
+\fitmath{|m_\psi|+|m_{\psi_0}-1|+|\alpha|\lesssim E^2 r^{2/3},
+ \qquad
+ |K_f|\lesssim D_{d,r}(h)
+   =\frac{\mathbf1_{\{|\tau|\le3d,\ |z|\le r\}}}{d r^2}.}{(4)}
+Indeed the profile integrals in $d\vartheta$ are zero and one, the absolute integrals are bounded, and $m_{\psi_0}\ge1/2$. The kernel majorant also holds with respect to $dR=dt'\,dy$ since $dV_{\mathbf g}=\varrho\,dR$. The normalized operator kills constants.
+
+At fixed $P,z$ integrate first in $\tau$. Denote the kernel with $k$ replaced by $k'$ in (2) by $K_f'$. We have
+
+\fitmath{\left|\int K_f\varrho(R)\,d\tau-r^{-2}f(z/r)\right|
+     +\left|\int K_f'\varrho(R)\,d\tau\right|
+ \lesssim \delta_p r^{-2}\mathbf1_{\{|z|\le r\}} .}{(5)}
+For $|z|\le r$, $r\partial_\tau\vartheta^0=1+O(\delta_p)$. At $\tau=0$ the time component is $O(\delta_p)$ and at $\tau=3\iota d$ it is $3\iota\eta+O(\delta_p)$. Thus the variable $s=\iota\vartheta^0/\eta$ covers $[1,2]$ once, with absolute Jacobian $d(1+O(\delta_p))$ for $d\tau$ relative to $ds$. Also $\vartheta_{\rm sp}=z/r+O(\delta_p)$ there. Use the smooth spatial factor, $\varrho=1+O(\delta_p)$, $\int k=1$ and $\int k'=0$. This proves (5) for both signs.
+
+In (2) replace $w(R)$ by $w(R_0)$, $R_0=(t,x+z)$. The error in $\mathcal T w$ is bounded in $L^2_x$ by $C\mathfrak d_j(\eta)$ by (4) and D11c at displacement $(\tau,0)$ followed by spatial translation by $z$. Use a fixed $\tau,z$ after majorizing and integrate over the box last. For the remaining spatial integral the normalized kernel differs from $r^{-2}\psi(z/r)$ by at most $C\delta_p r^{-2}\mathbf1_{\{|z|\le r\}}$ by (4)--(5). Its difference has integral zero, so subtract $w(P)$ and apply D11c at $(0,z)$. This costs $C\delta_p\mathfrak d_j$. Since $\delta_p\lesssim\eta$ and $\eta\mathfrak d_j\le\mathfrak d_j(\eta)$, the first line of (3) follows.
+
+\subsection*{3. Differentiation and both mass derivatives}
+For positive $a$ let
+
+\fitmath{\mathcal A_a f(t)=a^{-1}\int_{J\cap[t-C_0a,t+C_0a]}f(s)\,ds,
+ \qquad \mathcal W(t,\tau)=B(t)^2+B(t+\tau)^2+
+                                       \mathcal A_d(B^2)(t).}{}
+On the support the time integral term in D12a (6) is bounded by $\eta\mathcal A_d(B^2)(t)$. In the commutator $[e_c,B_f]$ integrate by parts in $R$ with the volume of the graph. The kernel relative to that volume is
+
+\fitmath{\begin{aligned}
+ \mathcal C_{c,f}&=(e_c^P+e_c^R)K_f+
+                       (\operatorname{div}_{\mathbf g}e_c)(R)K_f,\\
+ |\mathcal C_{c,f}|&\lesssim\eta^{-1}D_{d,r}(h)\mathcal W(t,\tau).
+\end{aligned}}{(6)}
+The divergence has a plus sign and costs $CB_R^2$ by the full frame estimate. There is no boundary term by D12a (11). The spatial profile derivative costs only the box size times $|\Xi_c|$. The extra $\eta^{-1}$ comes entirely from $(\iota/\eta)K_f'\Xi_c^0$.
+
+Apply each raw commutator to $1$ and use the quotient rule. Since the integral of $D_{d,r}B_R^2$ in $R$ costs at most $C\mathcal A_d(B^2)(t)$ we find
+
+\fitmath{|e_c m_\psi|+|e_c m_{\psi_0}|+|e_c\alpha|
+    \lesssim\eta^{-1}\big(B_P^2+\mathcal A_d(B^2)(t)\big).}{}
+The kernel of the normalized commutator is
+
+\fitmath{\mathcal C_{c,\psi}-\alpha\mathcal C_{c,\psi_0}
+                                -(e_c\alpha) K_{\psi_0}.}{(7)}
+It obeys the same bound as (6) and has zero integral in $R$. This proves D02 (9) in the thin range without the window of radius $r$. All differentiations at faces use one-sided limits. Each averaged form is smooth up to its two faces and has finite slice norms by (4) and the given smoothness.
+
+\subsection*{4. The divergence and curl list}
+Fix $b$ and write $w_a=w_{ab}$. Use
+
+\fitmath{\mathcal P_e w=(m^{ca} e_c w_a,\ e_c w_a-e_a w_c).}{}
+Let $\mathfrak C$ be the same list of contractions with $w_d A(e_c)^d{}_a$ in place of $e_c w_a$, where $\mathbf D_{e_c}e_a=e_d A(e_c)^d{}_a$. Then, in the frame,
+
+\fitmath{(\mathcal L G_{j,b}^\iota)_e
+   =\mathcal T\mathcal S+[\mathcal P_e,\mathcal T]w
+                        -\mathfrak C\mathcal T w .}{(8)}
+Here $\mathcal S=\mathcal P_e w$ includes \textbf{both} terms $\Theta(\mathbf D_{e_c}e_a,e_b)+\Theta(e_a,\mathbf D_{e_c}e_b)$ before contraction by D11b (1). The final correction in (8) is for the one-form slot only. It costs $C B_P^2$ times the size of the average.
+
+In the first term subtract $\mathcal S(P)$ and in the other two subtract $w(P)$ inside the kernels. Dominate by (4), (6)--(7) before taking spatial norms. For each fixed $h$ the time set is $J_h=J^\iota\cap(J-\tau)$. We have
+
+\fitmath{\int_{J_h}\mathcal W(t,\tau)\,dt
+          \le(2+2C_0)\mathcal I(J).}{}
+This uses time translation and Fubini. Apply D11c (1) at $\theta=1$ with its $L^1_tL^2_x$ bound for the first term and its time supremum for the other two. Minkowski in $h$ now costs $\int D_{d,r}\lesssim1$. Sum the three columns to obtain the second line of (3).
+
+\clearpage
+\section*{D12c $\cdot$ Propagation from either time face}
+\subsection*{1. The spatial test at all frequencies}
+Write $W_\sigma=\|w\|_{X_\sigma}$ and use D12b (1). The convolution convention for $U_j$ gives the symbol
+
+\fitmath{m_\psi(\zeta)=\int e^{iz\cdot\zeta}\psi(z)\,dz
+   =|\zeta|^2\int\cos(z\cdot\zeta)\psi_0(z)\,dz .}{}
+On $1/2\le|\zeta|\le2$ it is bounded below by $|\zeta|^2\cos(1/2)$. For all $\zeta$ it is bounded in absolute value by $C\min(|\zeta|^2,|\zeta|^{-2})$, using integration by parts at infinity and zero value at the origin. Consequently, for $j\ge1$,
+
+\fitmath{\|P_j w(t)\|_2\lesssim\|U_j(t)\|_2,\qquad
+ \sum_{j\ge1}\mu_j^{2\sigma}\|U_j(t_0)\|_2^2
+      \lesssim\|w(t_0)\|_{H^\sigma}^2 .}{(1)}
+For the second inequality let $a=|\xi|>0$. The sum of weighted squared multipliers is at most
+
+\fitmath{C\left(a^{-4}\sum_{2\le\mu_j\le a}\mu_j^{2\sigma+4}
+       +a^4\sum_{\mu_j>a,\ j\ge1}\mu_j^{2\sigma-4}\right)
+       \lesssim (1+a^2)^\sigma.}{}
+This also covers $a<1$ and the sum vanishes at zero. Use Plancherel on the full spatial plane. The spatial test is smooth in position and has no sharp frequency restriction on its input. This proves D02 (10).
+
+\subsection*{2. Two applications of the current}
+Let $t_m$ be the midpoint. For $8\eta r_j\le|J|$ use the column forms $G_{j,b}^\iota$ in D12b. D08c \S{}1 gives for either half and any trace $s$ on that half,
+
+\fitmath{\sup_{t\in J^\iota}\|G_{j,b}^\iota(t)\|_2
+ \lesssim\|G_{j,b}^\iota(s)\|_2+
+          \|\mathcal LG_{j,b}^\iota\|_{L^1_{J^\iota}L^2_x}.}{}
+For clarity the current is $-S[G]^\alpha{}_\beta e_0^\beta$, $S[G]=G\otimes G-\mathbf g H_q(G,G)/2$. The slice mass is $\int S[G] (T,e_0)\,d\mu_g\simeq\|G\|_2^2$. Here $T=n^{-1}(\partial_t-\beta^i\partial_i)$ with $\beta^i=g^{ij}\mathbf g_{0j}$ and $dV_{\mathbf g}=n\,dt\,d\mu_g=\varrho\,dt\,dx$. D08c (2) bounds the mass derivative in absolute value by $C\|\mathcal L G\|_2\|G\|_2+C B^2\|G\|_2^2$. The exponential costs at most $\exp(C\mathcal I(J))$. This argument applies in both directions and uses only $\mathcal I(J)\le1$ and small $E$.
+
+Let $\iota_0$ be the sign of the half containing $t_0$, $\iota_1=-\iota_0$ and $M_j^\iota=\sup_{J^\iota}\|F_j^\iota\|_2$. Convert between the coframe and coordinates at bounded cost. First use $s=t_0$, then $s=t_m$,
+
+\fitmath{\begin{aligned}
+ M_j^{\iota_0}&\lesssim\|U_j(t_0)\|_2+
+                     R_j^{\iota_0}+Z_j^{\iota_0},\\
+ M_j^{\iota_1}&\lesssim M_j^{\iota_0}+R_j^{\iota_0}+
+                         R_j^{\iota_1}+Z_j^{\iota_1}.
+\end{aligned}}{}
+The two errors on the second line compare two different averages at $t_m$ with the same $U_j(t_m)$. Returning to $U_j$ on each half adds at most its own comparison error. Using (1) and D12b (3) gives
+
+\fitmath{\mu_j^\sigma\sup_J\|P_j w\|_2
+ \lesssim\mu_j^\sigma\|U_j(t_0)\|_2+
+       \Omega_j(\eta)+\eta^{-1}\mathcal I(J)\Omega_j .}{(2)}
+Only two current applications occur at each such frequency.
+
+\subsection*{3. The remaining scales and strict absorption}
+If $j\ge1$ but $|J|<8\eta r_j$, use D11c (1) for the time translation by $t-t_0$ with $C_0\ge8$. The bounded $L^2$ multiplier $P_j$ gives
+
+\fitmath{\mu_j^\sigma\sup_J\|P_j(w(t)-w(t_0))\|_2
+       \lesssim \Omega_j(\eta).}{}
+The number of these indices need not be uniformly bounded. The common sequence is square summable before restricting to them. The ball uses $\sup_J\|w\|_2$ from D11a (2).
+
+Use the $\ell^2$ triangle inequality, (1), D11a (2) and D11c (1) with both $\theta=\eta$ and $\theta=1$. We obtain
+
+\fitmath{\begin{aligned}
+ W_\sigma
+ &\le C E_{\sigma,0}
+       +C\big(\eta^\sigma+\eta^{-1}\mathcal I(J)\big)H_\sigma,\\
+ H_\sigma+\|\Theta\|_{X_\sigma}
+ &\le C'(E_{\sigma,0}+W_\sigma).
+\end{aligned}}{(3)}
+The first line implies D02 (11), including its version with $\mathcal I(J)$ in place of $\mathcal M$. In this proof smallness of $E$ relative to $\eta$ enters the support and the spatial comparison.
+
+Fix $\eta<1/16$ so $CC'\eta^{1/3}<1/4$. Next take $e_*$ small enough for D11 and D12a (9) uniformly in the planes. Finally choose $m_*\le1$ with $CC'm_*/\eta<1/4$. These constants are independent of $\sigma$ and the higher initial norm. Substitution in (3) now gives a coefficient strictly below $1/2$ on $W_\sigma$. All sums are finite before absorption by smoothness. Thus
+
+\fitmath{W_\sigma+H_\sigma+\|\Theta\|_{X_\sigma}\lesssim E_{\sigma,0}.}{(4)}
+This proves D12 (1) and D12a (2) since $H_\sigma$ controls the full array of slope and derivative norms there. No comparison wave, dispersive estimate or construction from rough data has entered the proof.
+
+\subsection*{4. Larger integrated norms on a given graph}
+With the same small $E$, (4) implies the estimate with right hand side $C\exp(C\mathcal I(J)) E_{\sigma,0}$ for arbitrary finite $\mathcal I(J)$. Indeed partition $J$ from $t_0$ in the required direction into at most $1+\mathcal I(J)/m_*$ subintervals of mass at most $m_*$ by the continuous cumulative integral. On each piece use (4) with the block suprema recomputed there. The terminal $H^{1+\sigma}$ norm costs at most a fixed multiple of the entering norm, by Plancherel and the block estimates. These constants multiply. For the full $X$ norm use at each block the sum of squared suprema on the pieces to dominate the squared supremum on $J$. The additional square root of the count is bounded by the same type of exponential. The frame is defined on each slice and agrees at the common endpoints. This consequence keeps the small slope assumption throughout.
+
+\clearpage
+\section*{D12d $\cdot$ Spatial testing and the two time directions}
+\subsection*{1. Testing one time derivative}
+We keep D12a (1), (9) and D12b (1). The proof in D12c is complete independently of this part. We now show that the comparison error in D12b (3) satisfies
+
+\fitmath{R_j^\iota\lesssim\eta\mathfrak d_j .}{(1)}
+We also give a comparison for which the pure time shift drops out of the transfer of energy at the midpoint.
+
+The following spatial test will be used at several levels. Fix $r=2^{-j}$ and $l\ge j$. For a kernel $L(x,y)$ supported in $|y-x|\le C_0r$ suppose
+
+\fitmath{|L|\le M r^{-2},\qquad
+ |\partial_y L|\le M r^{-2}(\mu_l+\beta(y)),
+ \qquad\|\beta\|_{L^2_y}\le C_0 .}{(2)}
+Here $M\ge0$, $\beta\ge0$ and $y$ differentiations keep $x$ fixed. Use smooth kernels or compactly supported kernels with these weak derivatives. Uniformly for $s\in J$,
+
+\fitmath{\left\|\int L(x,y)\partial_t w(s,y)\,dy\right\|_{L^2_x}
+       \lesssim M\mu_l\mathfrak d_l .}{(3)}
+The kernel is held fixed during the time differentiation. It may depend on other times. The positive box $r^{-2}\mathbf1_{|y-x|\le C_0r}$ acts from $L^2$ to $L^2$ at cost $C$ and from $L^1$ to $L^2$ at cost $C/r$. The same conclusions hold for profiles decaying like $(1+|y-x|/r)^{-4}$ in (2) in place of the box.
+
+To prove this, write $w=A\partial_x q$ using the solved second form and frame, with $A=A(q,Y_\infty)$ smooth. Use $A_l=A(s_l,Y_l)$ so $w^{[l]}=A_l\partial_x s_l$ as in D11b. The low part of (3) follows from D11b (4),
+
+\fitmath{\|\partial_t w^{[l]}(s)\|_2
+     \lesssim\sum_{m\le l}\mu_m b_m\le\mu_l\mathfrak d_l .}{}
+For the remainder use
+
+\fitmath{w-w^{[l]}=(A-A_l)\partial_x s_l+A\partial_x(q-s_l).}{}
+The coefficient increment calculation preceding D11b (5) gives
+
+\fitmath{\mu_l\|A-A_l\|_2+\|\partial_t(A-A_l)\|_2
+       \lesssim\sum_{m>l} b_m .}{}
+The time derivative of the first product thus costs at most $C\mu_l\mathfrak d_l$ in $L^2$ by D11b (5). Also $\|\partial A\|_2\lesssim E$. Indeed $\|\partial s_k\|_2\lesssim E$ by the solved equation on the full graph. D11b (2), with $q_k$ in $L^\infty$, gives $\|D_k\|_2\lesssim E\sum_{m\le k}\|q_m\|_\infty\lesssim E^2$. The definition of $D_k$ bounds $\partial Y_k$ in $L^2$ and the limit follows by smooth local convergence.
+
+For the last product put $Q^+=q-s_l$. Its time derivative in the product rule gives the decomposition
+
+\fitmath{\partial_t(A\partial_i Q^+)
+  =(\partial_t A)\partial_i Q^+-(\partial_i A)\partial_t Q^+
+       +\partial_i(A\partial_t Q^+).}{}
+The first two terms cost $CE\sum_{m>l}b_m$ in $L^1$. Integrate the last term by parts against $L$. Its derivative bound costs $C M(\mu_l+r^{-1})\sum_{m>l}b_m$ by the two box bounds, using $\beta\partial_t Q^+$ in $L^1$. This proves (3) since $r^{-1}\le\mu_l$. The argument includes high inputs returning to a low spatial output.
+
+\subsection*{2. The graph kernel and the flat time average}
+Define $P_r^\psi$ by the spatial convolution in D12b and
+
+\fitmath{U_j^\iota(t)=\int k(s)P_r^\psi w(t+\iota d s)\,ds,\qquad d=\eta r.}{}
+In particular $U_j=P_r^\psi w(t)$. We claim
+
+\fitmath{\sup_{J^\iota}\|F_j^\iota-U_j^\iota\|_2
+                 \lesssim\delta_p\mathfrak d_j,
+ \qquad
+ \sup_{J^\iota}\|U_j^\iota-U_j\|_2
+                 \lesssim\eta\mathfrak d_j .}{(4)}
+The last bound follows by integrating (3) with $l=j$ and the fixed spatial kernel for a time at most $2d$. For the first bound use $R=(t+\tau,y)$ and form the kernel difference with respect to $d\tau\,dy$,
+
+\fitmath{L_\tau=(K_\psi-\alpha K_{\psi_0})\varrho(R)
+        -(d r^2)^{-1} k(\iota\tau/d)\psi((y-x)/r).}{}
+It acts on $w(t,y)$ at cost $C\delta_p\mathfrak d_j$ after time integration, by D12b (5) and subtraction of $w(t,x)$. On $w(t+\tau,y)-w(t,y)$ we use (3). For each admissible $|\tau|\le3d$, $L_\tau$ satisfies (2) at $l=j$ with $M=C\delta_p/(\eta d)$.
+
+Indeed $\vartheta-h/r=O(\delta_p)$ and the derivative of this difference in $y$ is $O(\delta_p/r)$. The time argument of $k$ differs by $O(\delta_p/\eta)$ and its spatial derivative is $O(\delta_p/(\eta r))$, since the flat time argument is constant in $y$. Differentiating the difference of the smooth profiles now costs at most $C\delta_p/(\eta r)$ before the common size factor. The correction coefficient is bounded by $CE^2r^{2/3}$, independent of $y$. The density term uses $\|\partial_x\varrho(t+\tau)\|_2\lesssim (|p|+E)E=\delta_p$ by the formula for $\mathbf g_q$. Divide its absolute derivative by $\delta_p$ for the $\beta$ in (2) when $\delta_p>0$. For $\delta_p=0$ the difference is zero. Apply (3) at each intermediate time with $L_\tau$ fixed. The two integrations cost
+
+\fitmath{C\frac{\delta_p}{\eta d}\int_{|\tau|\le3d}
+          |\tau|\,r^{-1}\mathfrak d_j\,d\tau
+      \lesssim\delta_p\mathfrak d_j .}{}
+This proves (4), hence (1). For $|J|<8d$ use (3) for the Schwartz kernel of $P_j$ to get $\sup_J\|P_j(w(t)-w(t_0))\|_2\lesssim\eta\mathfrak d_j$.
+
+\subsection*{3. Comparison with the flat first order system}
+For one column of $w$ let
+
+\fitmath{A(\xi)=\begin{pmatrix}0&\xi^T\\\xi&0_{2\times2}\end{pmatrix},
+ \qquad
+ \mathcal R=\partial_t w-i A(D_x)w,\qquad D_x=-i\partial_x .}{}
+Here $A(\xi)$ is the flat symbol, independent of the coefficient of \S{}1. We have
+
+\fitmath{\|\mathcal R\|_{X_{\sigma-1}}\lesssim\delta_p W_\sigma .}{(5)}
+Indeed take the divergence and the two $0i$ curl equations from $\mathcal P_e w=\mathcal S$. At $e=I_3$ their time matrix is $\operatorname{diag}(-1,1,1)$ and the homogeneous equations give $\partial_t w_0=\partial_i w_i$, $\partial_t w_i=\partial_i w_0$. At the true frame the time matrix is uniformly invertible. Thus $\mathcal R$ is a sum of $D^i(e)\partial_i w$ with $D^i(I_3)=0$ and a bounded matrix times $\mathcal S$. We have $\|\mathbf D e\|_2\lesssim E^2$ by the bound on $D_k$ in \S{}1 and the Gram formula of D11b \S{}1. Thus the source term is a sum of $L^\infty_J L^2_x$ coefficients of size $O(E^2)$ times entries of the full array $w$. Also $\|\partial_x D^i(e)\|_2\lesssim\delta_p$ by $\partial_x e=\mathbf D_x e-\mathbf\Gamma_x e$ and $\mathbf\Gamma=U_q\otimes\partial q$ in components.
+
+The two product estimates needed here are
+
+\fitmath{\|a V\|_{X_{\sigma-1}}\lesssim\|a\|_{L^\infty_J L^2_x}
+                                     \|V\|_{X_\sigma},
+ \qquad
+ \|D^i(e)V\|_{X_\sigma}\lesssim\delta_p\|V\|_{X_\sigma}.}{(6)}
+For the first, $\|P_j(a P_l V)\|_2$ costs at most $C\min(\mu_j,\mu_l)\|a\|_2\|P_l V\|_2$ by the output $L^1$ to $L^2$ bound or Bernstein on the input. The weighted tails are $2^{-(1-\sigma)(j-l)}$ at $j\ge l$ and $2^{-\sigma(l-j)}$ at $j<l$. Sum after the separate time suprema.
+
+For the second, the coefficient bounds of D11a (5) for $D^i(e)$ hold with $\delta_p$ in place of $E$. To check the extra factor, write $e^{(k)}-e^{(k-1)}$ using the transition and the Gram correction. The transition change contains $U_{s_k}\otimes q_k$. The Gram correction is quadratic in $q_k$ by D08a (8) and the smooth inverse square root. At spatial derivative orders $0\le a\le2$ the factor $U_{s_k}$ costs $C\mu_k^a(|p|+E)$ and an extra $q_k$ costs $C\mu_k^a E$ in $L^\infty$. All other smooth factors cost $C\mu_k^a$. Hence the increment of $D^i(e^{(k)})$ costs $C\mu_k^a(|p|+E)\|q_k\|_2$ in $L^2$, or the same with $\|q_k\|_\infty$ in $L^\infty$. Sum as in D11a (5)--(7), using also $\|D^i(e)\|_\infty\lesssim\delta_p$. This proves (6). Writing $D^i\partial_i w=\partial_i(D^i w)-(\partial_iD^i)w$ now gives (5), with the full column array on the right.
+
+\subsection*{4. Transfer at the midpoint by equality of norms}
+On $J^\iota$ compare to
+
+\fitmath{V_j^\iota(t)=P_r^\psi\int k(s)
+                       e^{i\iota d s A(D_x)}w(t)\,ds .}{}
+The real symmetric symbol has eigenvalues $0,\pm|\xi|$. The two integrated matrices are diagonal in the same orthonormal eigenbasis, with conjugate eigenvalues because $k$ is real. Their action on the same input has equal Euclidean norms. On the output annulus the real part of every eigenvalue of the integrated matrix is at least $\cos(1/4)$ since $2d|\xi|\le4\eta\le1/4$. Plancherel and D12c (1) give
+
+\fitmath{\|P_j w(t)\|_2\lesssim\|V_j^+(t)\|_2
+       =\|V_j^-(t)\|_2\le\|U_j(t)\|_2 .}{(7)}
+The comparison matrices can be applied on any slice. The equality holds even when the vectors differ.
+
+By the flat evolution integral starting at $t$, in either direction,
+
+\fitmath{\sup_{J^\iota}\|U_j^\iota-V_j^\iota\|_2
+     \le 2d\sup_J\|P_r^\psi\mathcal R(t)\|_2 .}{}
+After weighting by $\mu_j^\sigma$ and taking $\ell^2$, this costs at most $C\eta\|\mathcal R\|_{X_{\sigma-1}}$. Indeed the symbol on the input block $l$ costs at most $C2^{-2|j-l|}$ by D12c \S{}1, including the ball. The additional weight ratio $2^{(\sigma-1)(j-l)}$ leaves two summable tails. On the shorter intervals $|J|<8d$ unitarity gives directly
+
+\fitmath{\sup_J\|P_jw(t)\|_2\le\|P_jw(t_0)\|_2+
+                           8d\sup_J\|P_j\mathcal R(t)\|_2 .}{}
+This has the same error after summation.
+
+For $8d\le|J|$ use the two currents of D12c \S{}2 with $V_j^{\iota_0},V_j^{\iota_1}$ in the respective comparisons. At $t_m$ pass between them by (7). At $t_0$ use the last inequality of (7) and at the final observation use the first. Both errors $\|F_j^\iota-V_j^\iota\|_2$ are still charged. By (4)--(5) their combined weighted cost is at most $C\delta_p(H_\sigma+\eta W_\sigma)$. Also $W_\sigma\lesssim H_\sigma$ by D11a \S{}3 applied to $w=A\partial_x q$. Using D11a for the ball, we obtain
+
+\fitmath{W_\sigma\lesssim E_{\sigma,0}+\delta_p H_\sigma+
+ \sum_{\iota=\pm1}
+ \left(\sum_{j\ge1,\ 8\eta r_j\le|J|}
+        \mu_j^{2\sigma}(Z_j^\iota)^2\right)^{1/2}.}{(8)}
+The term $\eta^\sigma H_\sigma$ in D12c (3) has disappeared. This argument compares norms at the common time. Equality of the two averages as vectors would be false.
+
+\clearpage
+\section*{D12e $\cdot$ A smaller loss in the source estimate}
+\subsection*{1. The estimate and its frequency sum}
+Use D12a--b, in particular $d=\eta r$, $r=2^{-j}$ and $8d\le|J|$. Let $L$ be the last index with $d\mu_L\le1$. Set
+
+\fitmath{\mathfrak s_j=\mathfrak d_j+
+       \sum_{j<l\le L}2^{(l-j)/2}\mathfrak d_l
+                 +\eta^{-1/2}\mathfrak d_j(\eta) .}{}
+We will show
+
+\fitmath{Z_j^\iota\lesssim\mathcal I(J)\mathfrak s_j .}{(1)}
+The right side retains a contribution from each scale between the spatial radius and the time thickness. The weighted sum obeys
+
+\fitmath{\begin{aligned}
+ \|(\mu_j^\sigma\mathfrak s_j)_{j\ge1}\|_{\ell^2}
+     &\lesssim \mathcal B_\sigma(\eta) H_\sigma,\\
+ \mathcal B_\sigma(\eta)
+    &=1+\sum_{1\le n\le\log_2(1/\eta)}
+                   2^{(1/2-\sigma)n}+\eta^{\sigma-1/2}
+      \lesssim\eta^{-1/6}.
+\end{aligned}}{(2)}
+Indeed the middle sum is a sum of translated sequences $\Omega_{j+n}$ multiplied by the indicated powers. For the last term use D11c (1). The uniform bound follows by putting $\sigma=1/3$ in the positive sum. For fixed $\sigma>1/2$ it is bounded independently of $\eta$, with a constant depending on $\sigma$. At $\sigma=1/2$ the displayed majorant grows logarithmically.
+
+The only term requiring a new estimate in D12b (8) is the time profile derivative in the commutator. The unweighted time integral of its absolute kernel can cost a factor $\eta^{-1}$. We keep the cancellation of $k'$.
+
+\subsection*{2. Dependence on the second endpoint}
+Fix a direction $e_c$. Write $\xi(P,R)=\Xi_c^0(P,R)$ for a scalar component of D12a (7). Here $\xi$ denotes a function of the two points. Decompose it by keeping the partial frame at $R$ through level $j$, then its increments,
+
+\fitmath{\begin{aligned}
+ r\xi_j&=\left((\partial_{e_c(P)}\pi)\Delta X+
+              \pi(\bar e_c^{(j)}(R)-\bar e_c(P))\right)^0,\\
+ r\xi_l&=\left(\pi(\bar e_c^{(l)}(R)-\bar e_c^{(l-1)}(R))\right)^0
+                    \qquad(l>j),\qquad
+ \xi=\sum_{l\ge j}\xi_l .
+\end{aligned}}{(3)}
+Use $\mathcal W=\mathcal W(t,\tau)$ from D12b and put $a_l=(r\mu_l)^{-1/2}$ for $l\ge j$. On $|\tau|\le3d$, $|z|\le r$, $t,t+\tau\in J$, the bounds are
+
+\fitmath{\begin{aligned}
+ |\xi_l|+\mu_l^{-1}|\partial_R\xi_l|
+      &\lesssim a_l\mathcal W \qquad(l\ge j),\\
+ \|\xi_l(P,R)\|_{L^2_x}
+       +\mu_l^{-1}\|\partial_R\xi_l(P,R)\|_{L^2_x}
+      &\lesssim r^{-1/2}\mathcal W^{1/2}\mu_l^{-1} b_l
+                       \qquad(l>j).
+\end{aligned}}{(4)}
+Differentiate at fixed $P$, then evaluate at fixed $\tau,z$ with $y=x+z$. The $L^2$ estimate concerns this last function of $x$.
+
+For $l=j$ the value bound follows from the proof of D12a (6). For its derivative apply (7) there to $\partial_R X$. Its normal component relative to $v$ costs $C|q(R)-v|\lesssim\sqrt{r\mathcal W}$, and the derivative of the partial frame at $R$ after projection costs $C\mathcal W$ before division by $r$. For $l>j$ use the two terms of D08a (8) after projection. By D12a (5), (7) and the tail bound at $R$ they can be written together as
+
+\fitmath{r\xi_l=C_l(P,R)q_l(R),\qquad
+ |C_l|\lesssim\sqrt{r\mathcal W},\qquad
+ |\partial_R C_l|\lesssim \mu_l^{1/2} B_R .}{}
+Indeed the normal term contains $s_l(R)-v$ and the Gram difference is quadratic in $q_l(R)$ with smooth coefficients. Here $C_l$ denotes the resulting row. Its derivatives involve only first derivatives of $s_l,s_{l-1},Y_{l-1}$ and $q_l$ at $R$, bounded by D11a (4). Now use
+
+\fitmath{\|q_l(t')\|_\infty+\mu_l^{-1}\|\partial q_l(t')\|_\infty
+       \lesssim\mu_l^{-1/2}B_R,\qquad
+ \|q_l(t')\|_2+\mu_l^{-1}\|\partial q_l(t')\|_2
+       \lesssim\mu_l^{-1} b_l .}{}
+This proves (4). In particular no second derivative of the frame has occurred.
+
+For $R_0=(t,y)$ write $\delta\xi_l=\xi_l(P,R)-\xi_l(P,R_0)$. Integrate (4) along the vertical segment or take the two values. For $\tau\ne0$ the integral of $\mathcal W(t,s)$ between $0$ and $\tau$ is at most $Cd\mathcal W(t,\tau)$ by the definition of $\mathcal A_d$. Cauchy--Schwarz gives the analogous bound for the square root. Thus the value bounds in (4) hold for $\delta\xi_l$ with the additional factor $\min(1,d\mu_l)$, including $\tau=0$.
+
+\subsection*{3. Cancellation with the normalized mass}
+Write $dV=dV_{\mathbf g}(R)$ and set
+
+\fitmath{\overline w(P)=m_{\psi_0}^{-1} B_{\psi_0}w(P),\qquad
+ \mathcal C=\mathcal C_{c,\psi}-\alpha\mathcal C_{c,\psi_0}.}{}
+By D12b (6)--(7) the full commutator is exactly
+
+\fitmath{[e_c,\mathcal T] w(P)=
+           \int\mathcal C(P,R)\big(w(R)-\overline w(P)\big)\,dV .}{(5)}
+Indeed $\int\mathcal C\,dV=m_{\psi_0} e_c\alpha$. This accounts for both mass derivatives before estimation. In the difference in (5) insert $w(P)$ and split each difference into a spatial part and a time part,
+
+\fitmath{w(R)-w(P)=S_z+T_{\tau,z},\quad
+ S_z=w(t,x+z)-w(t,x),\quad
+ T_{\tau,z}=w(t+\tau,x+z)-w(t,x+z).}{}
+For $\overline w-w(P)$ use the same splitting under its own positive normalized kernel, with independent $\tau',z'$. By D11c, $\|S_z\|_2\lesssim\mathfrak d_j$ and $\|T_{\tau,z}\|_2\lesssim\mathfrak d_j(\eta)$. Terms of $\mathcal C$ with no $k'$ cost at most $C\mathcal I(J)\mathfrak d_j$ after integration, as in D12b \S{}4.
+
+It remains to bound the term $(\iota/\eta)(K_\psi'-\alpha K_{\psi_0}')\xi$. First consider the spatial part $S_z$ or its independent average. Freeze $\xi$ at $R_0$. Its magnitude there is $O(B_P^2)$ by D12a (6). Since $S_z$ and the independent average do not depend on $\tau$, D12b (5) yields the cost $C(\delta_p/\eta)\mathcal I(J)\mathfrak d_j$. The smallness condition D12a (9) makes this acceptable.
+
+For the variation of $\xi_j$ the extra factor in \S{}2 is $d\mu_j=\eta$, which cancels $\eta^{-1}$. For $l>j$ take $S_{z'}$ at any fixed $|z'|\le r$, allowing also $z'=z$. We have
+
+\fitmath{\|\delta\xi_l\, S_{z'}\|_2
+   \lesssim a_l\min(1,d\mu_l)\mathcal W(t,\tau)
+                            \mathfrak d_l .}{(6)}
+To see this, split $w$ at the approximation $w^{[l]}$ of D11b (3). It costs at most $C\mu_l^{1/2}B_P$ in $L^\infty$ and $\|w-w^{[l]}\|_2\lesssim\sum_{m>l} b_m$ by D11b (4)--(5). Use the $L^2$ variation bound in \S{}2 for the first product and the pointwise one for the second. The factor from the first product is $r^{-1/2}\mu_l^{-1/2}b_l=a_l b_l$. The positive box majorant (4) of D12b allows all displacements in the two kernels to be held fixed in this calculation.
+
+Sum (6) against $\eta^{-1}$. For $j<l\le L$ its coefficient is $2^{(l-j)/2}$. For $l>L$, $\mathfrak d_l\le\mathfrak d_j(\eta)$ and $\sum_{l>L}a_l\lesssim\sqrt\eta$. Thus after integrating the boxes and $\mathcal W$, the spatial contribution costs $C\mathfrak s_j\mathcal I(J)$.
+
+\subsection*{4. The time differences}
+For the independent average of $T_{\tau',z'}$ in (5), its spatial $L^2$ norm after averaging is at most $C\eta\mathfrak d_j$. In fact at each $\tau'$ apply D12d (2)--(3) with $l=j$ to the spatial kernel $m_{\psi_0}^{-1}K_{\psi_0}\varrho$ with $M=C/d$. Here $r|\partial_y\vartheta_{\rm sp}|\lesssim1$ and $r|\partial_y\vartheta^0|\lesssim\delta_p\lesssim\eta$. The spatial derivative of $\varrho$ costs $O(\delta_p)$ in $L^2$ and the normalizing mass is independent of $y$. Integrate the time derivative of $w$ over length at most $3d$ and then average in $\tau'$. Multiplication by the integral of the absolute outer kernel costs at most $C\eta^{-1}(B_P^2+\mathcal A_d(B^2)(t))$ by D12a (6) and D12b (4) with $k'$ in place of $k$. This contribution is bounded by $C\mathcal I(J)\mathfrak d_j$.
+
+For $T_{\tau,z}$ in the outer integration and $j\le l\le L$ use the spatial kernel
+
+\fitmath{\mathcal K_l(x,y)=
+      (K_\psi'-\alpha K_{\psi_0}')\xi_l(P,R)\varrho(R)}{}
+at fixed $t,\tau$. Put $\beta(y)=|\partial_y\varrho(t+\tau,y)|$. By (4) and the same spatial bounds on the profiles,
+
+\fitmath{|\partial_y\mathcal K_l|
+ \lesssim \frac{a_l\mathcal W(t,\tau)}{dr^2}
+   \big(\mu_l+(1+\delta_p/\eta)\mu_j+\beta(y)\big).}{}
+Thus D12d (2) holds with $M=C d^{-1}a_l\mathcal W(t,\tau)$. The kernel stays fixed as the time argument of the input ranges from $t$ to $t+\tau$. Thus D12d (3) gives
+
+\fitmath{\left\|\int\mathcal K_l(x,y) T_{\tau,y-x}\,dy\right\|_2
+ \lesssim d^{-1}a_l\mathcal W(t,\tau)\,
+                      d\mu_l\mathfrak d_l .}{}
+Restore $\eta^{-1}$ and integrate $\tau,t$, using $\int_{J_h}\mathcal W\,dt\lesssim\mathcal I(J)$ at fixed $\tau$. The coefficient on $\mathcal I(J)\mathfrak d_l$ is $C\eta^{-1} a_l d\mu_l=C2^{(l-j)/2}$. For $l>L$ use instead (4) and $\|T_{\tau,z}\|_2\lesssim\mathfrak d_j(\eta)$ before integrating the box. The sum costs at most $C\eta^{-1/2}\mathcal I(J)\mathfrak d_j(\eta)$. These summable bounds justify passage from finite tails in (3) to the full commutator.
+
+This proves (1) by D12b (8). The undifferentiated source and coframe terms there cost just $C\mathcal I(J)\mathfrak d_j$. Together with D12d (8) and (2) here we conclude
+
+\fitmath{W_\sigma\lesssim E_{\sigma,0}
+       +\big(\delta_p+\mathcal B_\sigma(\eta)\mathcal I(J)\big)H_\sigma .}{(7)}
+This is an alternative to the absorption in D12c. The coefficient is bounded using $\eta^{-1/6}$ uniformly in the regularity range. The calculation gives an upper bound only. It does not prove optimal dependence on $\eta$ for the source.
+
+\clearpage
+\section*{D12f $\cdot$ Tests on short intervals of smooth existence}
+\subsection*{1. A family at fixed spatial scale}
+We test the distinction between a pointwise kernel bound, an averaged error and propagation of norms. Take the horizontal plane $p=0$. Fix $j\ge1$, $r=2^{-j}$ once and for all. Take a real Schwartz function $f$ with smooth compact Fourier support in $|\xi|>2/r$. Use the data
+
+\fitmath{F(0,x)=0,\qquad \partial_t F(0,x)=a f(x),\qquad
+ a=c_0\eta,\qquad d=\eta r .}{(1)}
+The constant $c_0>0$ is fixed and small, and $\eta\downarrow0$. We use both signs of time. For the pointwise test take $J=[0,8d]$ or $[-8d,0]$. For the midpoint test use $J=[-4d,4d]$.
+
+These are data on the entire plane. D11d \S{}1 constructs the required smooth solution for a fixed time depending on the support radius, for all sufficiently small $a$. Indeed the linearization at $q=0$ has the same symmetric constant matrices also for $p=0$. With the support fixed the convergent series there bounds $q$ in each fixed $C_tH^m$ by $C_{m,f}a$. This follows by multiplying the degree $N$ estimate by $(1+NR)^m$, where $R$ is a fixed frequency radius, and summing on a smaller interval. Time derivatives obey the same type of bound by the solved equation. This uses no propagation conclusion of D02. For sufficiently small $\eta$ all the intervals above are contained in this period of existence. The timelike margin is at least $1/2$, $E\simeq_f a$, $B(t)\lesssim_f a$, $\mathcal I(J)\lesssim_f d a^2$, and $H_\sigma\lesssim_f a$ by the same bounds, summing a geometric tail. Take $c_0$ small to meet even the condition $E\le c_1\eta$.
+
+The frame and density differ from their flat values by $O_f(a^2)$, including any fixed number of derivatives. For the frame, every transition difference in D11a (3) contains $q_l$ and $U_{s_l}=H_{s_l}s_l$. Derivatives of the first factor sum absolutely at each fixed order by the smooth estimates. The other factor and its derivatives are $O_f(a)$ uniformly in $l$. The product rule and Gram normalization give the claim. Constants depending on $r,f$ are allowed in these tests and stay fixed as $\eta$ varies.
+
+\subsection*{2. The window factor and the pointwise kernel loss}
+Set $P=(0,x)$, $R=(\iota d s,y)$ with $1<s<2$, $z=y-x=rZ_1$ for a spatial vector $Z_1$ with $|Z_1|<1/4$. On the initial slice $s_j=0$ and $\partial s_j=0$. Indeed $S_j f=0$ by the upper frequency support, and $F_{tt}=0$ by the equation with vanishing spatial slope and Hessian. At every level the partial frame is diagonal on this slice. Its time column in the limit is $(1-a^2 f(x)^2)^{-1/2}\partial_t$. At level $j$ the seed time vector can acquire a contribution from the lower transitions only if there are lower blocks. They all vanish by the support choice, and their derivatives vanish as well.
+
+Thus $\pi$ at $P$ is projection to the first three coordinates, its derivative is zero, and $\vartheta=h/r$ exactly. Equation (7) of D12a gives
+
+\fitmath{\Xi_0^0(P,R)=
+     \frac{a^2}{2r}\big(f(y)^2-f(x)^2\big)
+     +O_{r,f}(a^4+a^2\eta).}{(2)}
+Here the change in the time component of the full frame from $(0,y)$ to $R$ costs $O_f(a^2 d)$ before division by $r$.
+
+Choose $s,Z_1$ with $k'(s)\psi(Z_1)\ne0$, $Z_1\ne0$. Such points exist by the mass, smoothness and nonzero Laplacian of the spatial bump. For any nonzero $f$ as above some $x$ has $f(x+rZ_1)^2\ne f(x)^2$ since $f$ decays at infinity. The chosen difference is independent of $\eta$. For the unnormalized window in D08b put $D=r^{-1}\int_{J\cap[-C_0r,C_0r]}B$. Then $D\lesssim_f\eta a$, so a bound on $|\Xi_0^0|$ by $C D(D+B_P+B_R)$ would cost only $C_f\eta a^2$. This contradicts (2) as $\eta\downarrow0$. The lower bound on the length of the window in D08b was essential for that stronger estimate. D12a (6) retains the endpoint squares.
+
+For the raw commutator of D12b (6), the term with $k'$ has magnitude comparable to $a^2\eta^{-2}r^{-4}$ at these points. The spatial terms and divergence cost at most $C_{r,f}a^2/\eta$. Even the normalized commutator has the same leading term. In fact for this fixed smooth family $\partial_R\Xi_c=O_{r,f}(a^2)$ by D12a (7). When computing either mass derivative, freeze $\Xi_c^0$ at $R_0=(0,y)$ in the time derivative term. Its variation is $O_{r,f}(\eta a^2)$ and the frozen term uses D12b (5) with $\delta_p=O_f(a^2)$. Thus both mass derivatives are $O_{r,f}(a^2)$, as is $e_c\alpha$. By D12b (4), (7) the normalization changes the kernel by at most $C_{r,f}(a^2/\eta+a^4/\eta^2)$. Consequently the extra factor $\eta^{-1}$ in the absolute pointwise bound relative to $D_{d,r}\mathcal W$ cannot be removed uniformly. This leaves room for D12e after integration.
+
+\subsection*{3. The size of the midpoint error}
+In (1) choose the Fourier support in $2<r|\xi|<3$ away from $\xi_1=0$ and take $f\ne0$. The cosine bound of D12c \S{}1 is still positive with $\cos(3/4)$ in place of $\cos(1/2)$. Hence $P_r^\psi\partial_{11}f\ne0$. At the midpoint $t_m=0$, $w_{11}=0$ and
+
+\fitmath{\partial_t w_{11}(0)=a\partial_{11}f+O_{L^2_x}(a^3),
+ \qquad \sup_J\|\partial_t^2 w_{11}\|_2\lesssim_f a .}{}
+Indeed the two spatial frame columns are unaltered on that slice and differentiating them costs $O_f(a^2)$ times a second form of size $O_{L^2}(a)$. The height factor $a_q=1+O_f(a^2)$ has the same derivative bound. The second estimate uses the fixed smooth norms of \S{}1.
+
+Put $m_1=\int s k(s)\,ds>0$. Since $U_{j,11}(0)=0$, Taylor expansion of the flat average in D12d \S{}2 gives
+
+\fitmath{(U_j^\iota)_{11}(0)=
+       \iota d\,m_1 a\, P_r^\psi\partial_{11}f
+                  +O_{L^2_x}(d a^3+d^2 a).}{}
+The error in replacing $U_j^\iota$ by $F_j^\iota$ costs $C_{r,f}a^3$ by D12d (4) since $\delta_p=E^2$ and $\mathfrak d_j\lesssim_f a$. As $a=c_0\eta$, both errors are $o(\eta a)$ for fixed $r$. Therefore
+
+\fitmath{\|(F_j^\iota-U_j)(0)\|_2\gtrsim_{r,f,k}\eta a,\qquad
+ \|F_j^+(0)-F_j^-(0)\|_2\gtrsim_{r,f,k}\eta a .}{(3)}
+This proves sharpness of the factor $\eta$ in D12d (1) for the vector comparison on actual smooth graphs. The equality of the two flat evolution norms in D12d (7) allows transfer without estimating their vector difference. Neither test gives a lower regularity bound for well-posedness.
+
+\clearpage
+\section*{Timelike graphs with two spatial variables}
+Work in harmonic graph coordinates. Write $m=\operatorname{diag}(-1,1,1)$, $\bar m=m+dz^2$, $X=(t,x,\phi)$, $Q(p)=1+m^{-1}(p,p)$ and $\mathbf g=m+d\phi\otimes d\phi$. The upward normal is $\nu=Q(d\phi)^{-1/2}(-m^{-1}d\phi,1)$. Use $\mathbf D,\mathbf R$ on spacetime, $g,\nabla,k$ on a slice, $T=-n\mathbf g^{-1}dt$, $n^{-2}=-\mathbf g^{00}$. The second form of the graph is $\Theta=Q(d\phi)^{-1/2}\partial^2\phi$. Greek indices run from $0$ to $2$, spatial indices from $1$ to $2$. The orthonormal frame $e_a$ has $a=0,1,2$ and $e_0$ future pointing. A component norm is positive. The contraction $\Theta_{\alpha\beta}\Theta^{\alpha\beta}$ is signed.
+
+Use $u=x\cdot\omega-t$ in the flat model, $\omega\in\mathbb S^1$. For a future optical function $L'=\mathbf g^{-1}du$, $b^{-1}=-T(u)$, $L=bL'=T+N$. A section has dimension one. Its outgoing second form has zero trace-free part, and the coefficient of $(\operatorname{tr}\chi)^2$ in Raychaudhuri is one. With $\mathbf R(X,Y,U,V)=\mathbf g(X,([\mathbf D_U,\mathbf D_V]-\mathbf D_{[U,V]})Y)$, Gauss gives $\mathbf R_{\alpha\beta\mu\nu}=\Theta_{\alpha\mu}\Theta_{\beta\nu}-\Theta_{\alpha\nu}\Theta_{\beta\mu}$. Keep $\mathbf{Ric}_{LL}=-\mathbf g^{-1}(\Theta(L,\cdot),\Theta(L,\cdot))$ on a minimal graph. The corrected phase $\widetilde u$ need not be optical.
+
+\subsection*{Coordinates near a plane}
+Allow $|p|\le A_1$, $Q_p=Q(p)\ge q_1>0$. Write $\phi=c_0+p\cdot(t,x)+f$. Define $D_p=(I_2+p_{\rm sp}p_{\rm sp}^T)^{1/2}$, $n_p=\sqrt{Q_p}/\det D_p$ and $\beta_p=p_0D_p^{-2}p_{\rm sp}$. Set
+
+\fitmath{y=C(t,x)=(n_pt,D_p(x+\beta_pt)),\quad
+ F=f\circ C^{-1},\quad q=d_yF,\qquad \ell=C^{-T}p .}{}
+Thus $C^TmC=m+p\otimes p$, $\det C=\sqrt{Q_p}$. This preserves the slices. Rename $y=(t,x)$. Here $q$ denotes the \textbf{perturbation slope}. For $p=0$ it is $d\phi$. The ambient unit vertical is $Z$. Suppressing a constant translation, set
+
+\fitmath{X(y)=Ey+ZF(y),\qquad Ey=(C^{-1}y,\ell(y)),\qquad E_v=E+Z\otimes v.}{}
+Taking ambient inner products and resolving $Z$ into its tangent and normal components gives
+
+\fitmath{\begin{aligned}
+ \mathbf g_v &=m+\ell\otimes v+v\otimes\ell+v\otimes v,\quad H_v=\mathbf g_v^{-1},\\
+ U_v &=H_v(\ell+v),\qquad a_v=Q(p+C^Tv)^{-1/2},\\
+ Z&=E_vU_v+a_v\nu_v,\qquad 1-(\ell+v)(U_v)=a_v^2 .
+\end{aligned}}{}
+Here $\nu_v$ is the upward normal at physical slope $p+C^Tv$. Use $\mathbf g=\mathbf g_q$, $\varrho=\sqrt{|\det\mathbf g|}=Q_p^{-1/2}/a_q$, $dV_{\mathbf g}=\varrho\,dt\,dx=n\,dt\,d\mu_g$. Resolving $\partial^2X$ gives $\Theta=a_q\partial q$, $\mathbf\Gamma^\alpha_{\mu\nu}=U_q^\alpha\partial_\mu q_\nu$. Minimality is $H_q^{\mu\nu}\partial_{\mu\nu}F=0$, hence $\square_{\mathbf g}w=H_q^{\mu\nu}\partial_{\mu\nu}w$ for a scalar. Solving for $\partial_t q_{\rm t}$ and using $\partial_t q_i=\partial_i q_{\rm t}$ gives $\partial_t q=J^i(q)\partial_iq$ with analytic coefficients on a uniform small ball. No minimality equation is imposed on a smoothed graph.
+
+\subsection*{Norms}
+Use $s=2+\gamma$ for \textbf{height} regularity. Slope order is $1+\gamma$. Use smooth inhomogeneous spatial blocks $P_j$, $j\ge0$, with the ball at zero and $\mu_j=2^j$, $S_j=\sum_{k\le j}P_k$, $q_j=P_jq$. Take $S_j$ from dilates of a smooth real even cutoff equal to one on the unit ball and zero outside the ball of radius two. Use $S_{-1}=0$. Spatial Fourier transform is unitary. Unless a geometric measure is specified use $dt\,dx$ with time norm outermost and the full spatial plane.
+
+\fitmath{B(t)^2=\sum_{j\ge0}\mu_j\|q_j(t)\|_\infty^2,\qquad
+ \mathcal I(J)=\int_J B(t)^2\,dt,\qquad
+ \varepsilon=\sup_J\|q(t)\|_{H^{1+\gamma}} .}{}
+An upper bound may replace $\varepsilon$. Dependence on the compact plane family, $\gamma$ and fixed smooth cutoffs is allowed. Bounds in D01 must be independent of higher smooth norms, dyadic frequencies, the length of the interval and the trace time.
+
+\end{document}

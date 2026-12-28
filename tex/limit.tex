@@ -1,0 +1,243 @@
+\section{Strong construction near an affine plane}\label{sec:limit}
+We return to physical coordinates. Keep $|p|\le A_1$, $Q_p\ge q_1$,
+$I_1=[-1,1]$ and write
+$\phi=c_0+p\cdot(t,x)+f$, $r=df$,
+$r[D]=(f_1,\partial_x f_0)$ for perturbation data $D=(f_0,f_1)$.
+The constant $c_0$ stays outside the Sobolev state. Put
+\[
+ \mathcal B_\delta=\{D\in\cH^s:\ \varepsilon(D)=\|r[D]\|_{H^s}<\delta\}.
+\]
+Choose $\delta$ below the common thresholds in
+Propositions~\ref{prop:smooth} and \ref{prop:comparison-balls}.
+It will be decreased once for analytic coefficients, independently of
+the regularity order. No smallness is needed for $\|f_0\|_2$.
+
+\begin{proposition}\label{prop:limit}
+For $D\in\mathcal B_\delta\cap\cH^l$, $l\ge s$, there is a solution
+on $I_1$ with $Q(p+r)\ge Q_p/2$ and
+\begin{equation}\label{eq:smallbounds}
+ \begin{aligned}
+ \|r\|_{X_l}+\|(\partial r,\Theta,\mathbf\Gamma,k)\|_{X_{l-1}}
+   &\lesssim_l \|r[D]\|_{H^l},\qquad
+ \|f\|_{X_{l+1}}\lesssim_l \|D\|_{\cH^l},\\
+ \|P_jr\|_{L^2_{I_1}L^\infty}
+   &\lesssim \varepsilon(D)\sqrt{1+j}\,2^{-73j/116},\\
+ \|P_j\Theta\|_{L^3_{I_1}L^6}
+   &\lesssim \varepsilon(D)2^{-j/348}.
+ \end{aligned}
+\end{equation}
+The solution is a strong limit of smooth solutions, continuous in
+$(p,D)$ in the first line and in the two spacetime sums of
+\eqref{eq:mainbounds} with $r$ in place of $q$. It has
+$f\in C_{I_1}H^{l+1}\cap C^1_{I_1}H^l\cap C^2_{I_1}H^{l-1}$.
+The ball comparison of Proposition~\ref{prop:comparison-balls} holds
+from time zero for the full slopes of any two of these solutions.
+\end{proposition}
+
+\begin{proof}
+For $i\ge0$ let $r^{(i)}$ be the exact slope perturbation for
+$S_iD$, and set $r^{(-1)}=0$. These smooth data satisfy the same
+threshold. Fix an integer $m_1>l$. Define
+\[
+ w_i=r^{(i)}-r^{(i-1)},\quad
+ c_i=2^{li}\|P_i r[D]\|_2,\qquad
+ a_i=\sum_{b=0}^i2^{-(m_1-l)(i-b)}c_b .
+\]
+Use the ball comparison at fixed plane and exhaust space, then
+use the order $m_1$ smooth estimate separately for the two solutions.
+The initial norms at the latter order are bounded by telescoping
+the \emph{data}. Consequently
+\begin{equation}\label{eq:twoestimates}
+ \|w_i\|_{C_{I_1}L^2}\lesssim 2^{-li}c_i,\qquad
+ \|w_i\|_{C_{I_1}H^{m_1}}\lesssim_{m_1}2^{(m_1-l)i}a_i .
+\end{equation}
+At output $k\le i$ use the first bound, including $k=0$.
+Above $i$ gain $2^{-m_1 k}$ from the second. Since $c_i\le a_i$,
+\[
+ 2^{lk}\|P_kw_i\|_{C_{I_1}L^2}
+   \lesssim_{m_1} a_i\min\{2^{l(k-i)},2^{-(m_1-l)(k-i)}\}.
+\]
+The kernel in $k-i$ is summable. Sum the increments inside each
+output and use Young's inequality twice to obtain
+\begin{equation}\label{eq:tail}
+ \sup_{n>J}\|r^{(n)}-r^{(J)}\|_{X_l}
+   \lesssim_{l,m_1}\|\mathbf1_{i>J}a_i\|_{\ell^2},\qquad
+ \|a\|_{\ell^2}\lesssim_{l,m_1}\|r[D]\|_{H^l}.
+\end{equation}
+Taking the limit first in $C_{I_1}H^l$, then on finite block sums,
+gives strong convergence in $X_l$ and the stated bound by $J=-1$.
+The limit is independent of $l$ by convergence in $C_{I_1}L^2$.
+
+For joint continuity, convergence of data in $\cH^l$ gives
+convergence of $c$ and $a$ in $\ell^2$, hence uniform smallness of
+the tails in \eqref{eq:tail}. At fixed cutoff and on any fixed ball
+use the smooth comparison with input radius enlarged by two.
+When the planes vary, subtract their difference on this bounded ball.
+This proves $C_{I_1}L^2_{\rm loc}$ convergence of the perturbations.
+For the exterior compare each graph with its \emph{own} plane.
+Cover $|x|>K+4$ by unit balls centered at lattice points of norm
+greater than $K+3$ (one may include the boundary). Their concentric
+balls of radius three have bounded overlap and lie outside $B_K$.
+Thus the squared exterior $L^2$ norms, uniformly in time, cost
+at most a constant times the squared initial perturbation tails
+outside $B_K$. These vanish uniformly for converging inputs.
+This yields global $C_{I_1}L^2$ convergence at fixed cutoff.
+The uniform $H^{m_1}$ bound there controls the weighted output tail
+by a multiple of $2^{-(m_1-l)k}$ at block $k$. This proves continuity
+in $X_l$. For a smooth input the limit agrees with its original
+smooth solution by comparison with its truncations at fixed plane.
+
+To recover the remaining fields we give the product argument
+explicitly. For a product of $d\ge1$ factors $h_b$, with $\epsilon=0$
+or one spatial derivative on any one factor, write $\mathcal P$ for
+the resulting expression. Then
+\begin{equation}\label{eq:tame}
+ \|\mathcal P\|_{X_{l-\epsilon}}
+ \le C_l C_*^d d^{l-\epsilon}
+      \sum_{b=1}^d\|h_b\|_{X_l}\prod_{a\ne b}\|h_a\|_{C_{I_1}H^s}.
+\end{equation}
+Telescope the products with all inputs truncated at level $j$.
+In each difference put the increment $P_jh_b$ in $L^2$ and
+the remaining low passes in $L^\infty$ using $s>3/2$.
+A derivative anywhere costs $C2^j$ by Bernstein. The product has
+frequency at most $d2^{j+1}$. The output kernel after weighting is
+$2^{(l-\epsilon)(k-j)}$ for $k-j\le2+\lceil\log_2 d\rceil$
+and zero above. Its sum costs $C_l d^{l-\epsilon}$, since
+$l-\epsilon>0$. Pass to the limit using convergence of truncated
+products in $C_{I_1}L^2$ and finite output sums. In particular
+$C_*$ is independent of $l$.
+
+Each coefficient $B$ in \eqref{eq:geometry}--\eqref{eq:slices},
+including those in \eqref{eq:solved}, has an expansion at $p$ in
+which the sum of absolute coefficients of degree $d$ is bounded by
+$C_0^{d+1}$ uniformly in the plane. Indeed factor out $Q_p$ and
+$1+|p_{\rm sp}|^2$ from the respective denominators and use the
+binomial series on a fixed smaller ball. Decrease $\delta$ so
+$C_0 C_*\|r\|_{C_{I_1}H^s}\le1/2$ also for all smooth truncations.
+Summing \eqref{eq:tame} against these coefficients proves
+\begin{equation}\label{eq:analytic}
+ \|B(p+r)-B(p)\|_{X_l}
+ +\|B(p+r)\partial_i r\|_{X_{l-1}}\lesssim_l\|r\|_{X_l}.
+\end{equation}
+Both expressions depend continuously on $(p,r)$ by polynomial
+continuity and uniformly small series tails. This single choice of
+$\delta$ works at every real order $l\ge s$.
+
+Now $f=f_0+\int_0^t r_0(a)\,da$ recovers the height with
+$\partial_x f=r_{\rm sp}$ by passage to the limit. Its $L^2$
+norm is at most $\|f_0\|_2+C|t|\|r[D]\|_2$ by comparison with the
+plane. For $j\ge1$ use
+$2^j\|P_jf\|_2\lesssim\|P_j\partial_x f\|_2$, also on differences.
+Equation \eqref{eq:solved} and \eqref{eq:analytic} give strong
+convergence of time derivatives of the slope in $X_{l-1}$.
+Integration identifies the derivative, including one-sided limits at
+the faces. The same argument gives all first-line bounds in
+\eqref{eq:smallbounds}, the vanishing contracted connection and
+$\tr_{\bg}\Theta=0$. The current in \eqref{eq:graph} converges
+locally uniformly and the margin passes to the limit.
+
+For the final two bounds of \eqref{eq:smallbounds} use
+Proposition~\ref{prop:priori} on both half intervals for the smooth
+solutions. At each fixed output Bernstein transfers convergence from
+$C_{I_1}L^2$ to either spacetime norm. The two series have summable
+majorants since $73/116>11/18$ and $1/348>0$. This proves strong
+continuity and convergence of arbitrary smooth approximations.
+Passing the smooth comparison inequality on a fixed ball finishes
+the proof.
+\end{proof}
+
+\section{Uniqueness without auxiliary spacetime assumptions}\label{sec:uniqueness}
+Let $\mathcal S_t^p D=(f(t),\partial_t f(t))$ on $\mathcal B_\delta$.
+By integration of the time component in the ball comparison, for
+a fixed plane, $|a|\le1$ and $L>|a|$,
+\begin{equation}\label{eq:stateball}
+ \|\mathcal S_a^p D^1-\mathcal S_a^p D^0\|_{\cH^0(B_{L-|a|})}
+ \lesssim\|D^1-D^0\|_{\cH^0(B_L)} .
+\end{equation}
+Here $\cH^0(B)$ uses the integral $H^1\times L^2$ norm.
+Indeed the output ball lies in every intervening ball.
+For $h,a,h+a\in I_1$ and $D,\mathcal S_h^pD\in\mathcal B_\delta$,
+\begin{equation}\label{eq:restart}
+ \mathcal S_a^p(\mathcal S_h^pD)=\mathcal S_{h+a}^pD .
+\end{equation}
+First take smooth approximations $D_j$. Both input states are
+admissible eventually by openness. By smooth uniqueness, translating
+the smooth graph by $h$ and subtracting the constant $p_0h$ gives
+the restarted graph on the overlap. Apply Proposition~\ref{prop:limit}
+again to the convergent sequence of restarted data
+$\mathcal S_h^pD_j$ to obtain \eqref{eq:restart}. This proves the
+identity before comparison with a general distributional solution.
+
+\subsection{The tangent of a distributional solution}
+Let $\psi$ solve \eqref{eq:graph} in distributions with state locally
+continuous in $\cH^s$ up to the time faces, and pointwise timelike.
+On compact subcylinders the slope $(v,W)=d\psi$ is continuous in
+$H^1$ and in the uniform norm, and $Q$ has a positive lower bound.
+Write $\pi=v/\sqrt Q$, $F_i=W_i/\sqrt Q$. Spatial smoothing on
+a slightly larger cylinder proves the spatial chain rule in $C_t L^2$
+by uniform convergence of the coefficients. Hence
+\[
+ \partial_t\pi=\partial_i F_i,\quad \partial_tW_i=\partial_i v,\quad
+ Q^{3/2}\partial_iF_i
+ =Q\partial_iW_i+vW_i\partial_i v-W_iW_j\partial_iW_j .
+\]
+Integrating against spatial tests shows that $U=(\pi,W)$ is
+$C_t^1L^2$ there. Continuity extends the primitive to the time faces.
+The inverse $v=V(U)=\pi\sqrt{D_W}/\sqrt{1+\pi^2}$ satisfies
+$V_\pi=Q^{3/2}/D_W$ and $V_{W_i}=vW_i/D_W$.
+For $\Delta U=U(t+h)-U(t)$ the remainder in its difference quotient
+has $L^2$ norm at most $C\|\Delta U\|_\infty\|\Delta U/h\|_2=o(1)$.
+This gives exactly \eqref{eq:solved}, including both mixed terms.
+Consequently the state has a strong time derivative in local
+$\cH^0$, determined by its instantaneous state. This also gives
+the one-sided tangent on either included face.
+
+\begin{lemma}[Agreement on a cone]\label{lem:unique}
+Choose $\epsilon_0>0$ so that for $\varepsilon(D)<\epsilon_0$ all states of
+Proposition~\ref{prop:limit} have size $\varepsilon(\mathcal S_t^pD)<\delta/2$.
+Assume $\varepsilon(D)<\epsilon_0$. If the full state agrees with that of
+$\psi$ as above on $B_L$ at
+$t_0\in I_1$, then agreement holds on $B_{L-b}$ at
+$t_0+\epsilon b\in I_1$, $0\le b<L$, $\epsilon=\pm1$, provided the
+competitor is defined on the intervening open balls.
+\end{lemma}
+\begin{proof}
+Fix elapsed time $H<L$ and $H<L'<L$. Suppose agreement has held on
+$B_{L'-b}$ through $b=b_*<H$. Put $t_*=t_0+\epsilon b_*$,
+$L_*=L'-b_*$. Choose a compactly supported spatial cutoff $\chi$
+equal to one near $\overline B_{L_*}$, supported strictly inside
+$B_{L-b_*}$. For $0\le a\le d$ with $d>0$ small its support remains
+inside the competitor domain. Define global perturbation data
+\[
+ E(a)=\mathcal S_{t_*}^pD+
+ \chi\big(\psi(t_*+\epsilon a)-\psi(t_*)-\epsilon a p_0,\,
+           v(t_*+\epsilon a)-v(t_*)\big).
+\]
+Zero extend the correction. The path is continuous in $\cH^s$ and
+lies in $\mathcal B_\delta$ on a sufficiently short interval.
+On $B_{L_*}$ this is exactly the state of the competitor after
+subtracting the moving affine plane and constant. The stored velocity
+is always the increasing-time derivative.
+
+Fix $0<\tau\le d$ with $d<\min(1,L_*)$ and restrict
+$G(a)=\mathcal S^p_{\epsilon(\tau-a)} E(a)$ to $B_{L_*-\tau}$
+for $0\le a\le\tau$. It is continuous in $\cH^0$ there. For each
+fixed $a<\tau$, the state $\mathcal S^p_{\epsilon h} E(a)$ is
+admissible for all sufficiently small $h>0$. By \eqref{eq:restart}
+and \eqref{eq:stateball}, with input ball $B_{L_*}$,
+\begin{equation}\label{eq:tangent}
+ \|G(a+h)-G(a)\|_{\cH^0(B_{L_*-\tau})}
+ \lesssim
+ \|E(a+h)-\mathcal S^p_{\epsilon h} E(a)\|_{\cH^0(B_{L_*})}
+ =o_a(h).
+\end{equation}
+The last equality follows from matching tangents on that ball.
+If $\|G(\tau)-G(0)\|>0$, then $\|G(a)-G(0)\|-\kappa a$ for small
+$\kappa>0$ has a minimum before $\tau$, contradicting its strictly
+negative upper right derivative there. Thus $G(\tau)=G(0)$.
+Using \eqref{eq:restart} for the original solution extends agreement.
+The set of elapsed times through which there is agreement is closed
+by continuity on compact subballs. This proves the claim up to $H$.
+Let $L'\uparrow L$. No common bound for the remainders in
+\eqref{eq:tangent} was used.
+\end{proof}

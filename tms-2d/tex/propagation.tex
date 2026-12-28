@@ -1,0 +1,749 @@
+\section{Propagation from a time face}\label{sec:propagation}
+
+We prove \eqref{eq:fcnext}. In fact the error in the
+spatial estimate can be taken linear in $\mathcal I(J)$.
+A second argument will compare the same spatial multiplier
+at two times. It gives a growth bound for the ordinary
+Sobolev norm with leading constant one in
+Corollary~\ref{cor:prsobolev}.
+
+Use the normalized harmonic coordinates of Section~\ref{sec:plane},
+$|p|\le A_1$, $Q_p\ge q_1>0$. On a closed interval $J$ with
+$0<|J|\le1$ let $F$ be a smooth exact solution with
+\[
+ q=dF\in C(J,H^\infty),\qquad
+ E=\sup_J\|q(t)\|_{H^{4/3}}\le e_*,\qquad
+ \delta_p=E(|p|+E).
+\]
+Use $w_{ab}=\Theta(e_a,e_b)$, the norms \eqref{eq:reconnorm},
+$1/3\le\sigma\le7/8$ and $E_{\sigma,0}=\|q(t_0)\|_{H^{1+\sigma}}$
+for either face $t_0$. Write $r_j=\mu_j^{-1}=2^{-j}$,
+$D_j=\mathfrak d(r_j)$ as in \eqref{eq:trmodulus}.
+All component norms are positive and use $dx$.
+
+\begin{theorem}[Propagation on a smooth graph]\label{thm:propagation}
+For $\mathcal I(J)\le1$ we have
+\begin{equation}\label{eq:prlinear}
+ W_\sigma\lesssim E_{\sigma,0}
+                +(\delta_p+\mathcal I(J))H_\sigma .
+\end{equation}
+For arbitrary finite $\mathcal I(J)$,
+\begin{equation}\label{eq:prglobal}
+ W_\sigma+H_\sigma+\|\Theta\|_{X_\sigma}
+     \lesssim e^{C\mathcal I(J)} E_{\sigma,0}.
+\end{equation}
+The threshold $e_*>0$ and constants can be chosen in
+terms of the plane bounds, fixed cutoffs and profiles,
+uniformly in $\sigma,J,t_0$ and all higher norms.
+\end{theorem}
+
+No condition of the form \eqref{eq:slab} is imposed.
+Every block takes its own time supremum before the square sum.
+
+\subsection{Passing from one half to the other}\label{sec:prhalves}
+
+First assume $\mathcal I(J)\le1$ and \eqref{eq:fctilt}.
+For $j\ge1$ write $r=r_j$, $d=\eta r$. If $8d\le|J|$,
+put $a_j^\iota=(\mathcal E_j^\iota)^{1/2}$ with
+\eqref{eq:tfmass} on the two closed halves of
+Section~\ref{sec:facecomparison}. For $s,t\in J^\iota$,
+\[
+ |a_j^\iota(t)-a_j^\iota(s)|^2
+ \le |\mathcal E_j^\iota(t)-\mathcal E_j^\iota(s)|
+ \lesssim\mathcal I(J)D_j^2
+\]
+by the first line of \eqref{eq:tfenergy}. The last
+line and \eqref{eq:tfsource} give a second bound.
+Write $\iota_0$ for the sign at $t_0$ and set
+\[
+ \Lambda_\eta=\min\{\mathcal I(J)^{1/2},\eta^{-1/2}\mathcal I(J)\}.
+\]
+Use at most two differences on the respective halves,
+and \eqref{eq:fcnorms} to change sign at the midpoint.
+For either choice at the midpoint this gives
+\begin{equation}\label{eq:prswitch}
+ \sup_{t\in J^\iota}|a_j^\iota(t)-a_j^{\iota_0}(t_0)|
+       \lesssim(\Lambda_\eta+\eta\delta_p)D_j .
+\end{equation}
+This includes equality $8d=|J|$ and vanishing traces.
+
+The first argument controls a difference of square roots.
+For example on $[0,1]$ the functions
+$M_l(t)=(2l)^{-1}\sin^4(\pi l t)$, $l$ a positive integer,
+satisfy $\operatorname{Var} M_l=1$ and
+$\operatorname{Var}\sqrt{M_l}=\sqrt{2l}$.
+Thus positivity and variation of the mass alone do not
+give a bound for the variation of the square root.
+On actual graphs \eqref{eq:tfoptimal} explains the
+factor $\eta^{-1/2}$ in the linear estimate at one radius.
+
+\subsection{Choosing the thickness}\label{sec:prthickness}
+
+Recall $V_j^\iota=\mathcal T_j^\iota w$ and $U_j=\Psi_r w$.
+The common correction in \eqref{eq:fccommon}, the
+contraction \eqref{eq:fcequal} and \eqref{eq:fcflat} give
+\[
+ \|V_j^\iota(t)-M_j^\iota(D_x)U_j(t)\|_2
+                 \lesssim\delta_p D_j,\qquad t\in J^\iota.
+\]
+By \eqref{eq:fctestnorm} and coercivity in \eqref{eq:tfmass},
+\[
+ \|P_j w(t)\|_2\lesssim a_j^\iota(t)+\delta_p D_j,\qquad
+ a_j^{\iota_0}(t_0)\lesssim\|U_j(t_0)\|_2+\delta_p D_j .
+\]
+Here the lower bound on the flat test is needed only on
+the output annulus. The upper bound is used on all
+frequencies. Substitution in \eqref{eq:prswitch} proves
+\begin{equation}\label{eq:prblock}
+ \sup_J\|P_j w(t)\|_2\lesssim\|U_j(t_0)\|_2+
+                 (\delta_p+\Lambda_\eta)D_j,\qquad j\ge1.
+\end{equation}
+Indeed if $8d>|J|$, \eqref{eq:fcshortnorm} gives directly
+$\|P_jw(t_0)\|_2+C\eta\delta_pD_j$ as an upper bound.
+Use \eqref{eq:fctestnorm} on that single slice.
+
+In particular \eqref{eq:prblock} holds with $\mathcal I(J)^{1/2}$
+in place of $\Lambda_\eta$ for every admissible thickness.
+For the stronger bound observe that $P_j,U_j,D_j$ are
+independent of the thickness. Take $\eta_*=1/32$ and
+choose $e_*$ so small that
+\[
+ e_*(A_1/\sqrt{q_1}+e_*)\le c\eta_* .
+\]
+Indeed $\ell_0=p_0/(\sqrt{Q_p}\det D_p)$ by \eqref{eq:chart}.
+Apply the argument with the split at $8\eta_*r=|J|$,
+using $\Lambda_{\eta_*}\lesssim\mathcal I(J)$. This
+choice concerns only the proof of the spatial estimate.
+
+\subsection{Summation of the spatial tests}\label{sec:prsum}
+
+We give the summation also with weights. Allow any sequence
+\begin{equation}\label{eq:prweights}
+ 0<\varpi_j\le1,\qquad 2^{-1/16}\le
+             \varpi_{j+1}/\varpi_j\le2^{1/16}.
+\end{equation}
+A superscript $\varpi$ on $X_a,H_\sigma,W_\sigma$
+multiplies each entry of the square sum in
+\eqref{eq:reconnorm} by $\varpi_j$ before squaring. Put
+\[
+ E_\sigma^\varpi(t)=
+ \left(\sum_{j\ge0}\varpi_j^2\mu_j^{2+2\sigma}
+                         \|P_jq(t)\|_2^2\right)^{1/2}.
+\]
+The choice $\varpi_j=1$ gives the usual initial norm
+up to uniform factors by finite overlap and the partition
+of unity. Keep $b_l,D_j$ unchanged. In $\varpi_j\mu_j^\sigma D_j$
+the coefficients of $\varpi_l h_l$ are bounded by
+\begin{equation}\label{eq:prtails}
+ \begin{cases}
+ 2^{-(1-\sigma-1/16)(j-l)}, & l\le j,\\
+ 2^{-(\sigma-1/16)(l-j)}, & l>j .
+ \end{cases}
+\end{equation}
+Both tails are uniformly summable.
+
+The multiplier preceding \eqref{eq:fctestnorm} satisfies
+$|m_\psi(\zeta)|\lesssim\min(|\zeta|^2,|\zeta|^{-2})$
+off zero and vanishes at zero. Use $\psi=-\Delta\psi_0$
+and integration by parts. Hence for $j\ge1$ Plancherel
+on input $P_lw$ costs at most $C2^{-2|j-l|}$,
+including $l=0$ by its upper support bound. The extra
+ratio $\varpi_j\mu_j^\sigma/(\varpi_l\mu_l^\sigma)$
+costs at most $2^{(\sigma+1/16)|j-l|}$. Discrete Young
+on the full input sum yields
+\begin{equation}\label{eq:prtests}
+ \|(\varpi_j\mu_j^\sigma\|U_j(t_0)\|_2)_{j\ge1}\|_{\ell^2}
+ \lesssim\|(\varpi_l\mu_l^\sigma\|P_lw(t_0)\|_2)_{l\ge0}\|_{\ell^2}.
+\end{equation}
+
+\subsection{Reconstruction with weights}\label{sec:prrecon}
+
+We record the weighted form of \eqref{eq:reconface}.
+Use \eqref{eq:reconranges} on the three maps in
+\eqref{eq:reconmaps}. In the proof of \eqref{eq:reconcomm}
+the weighted tails are now bounded by
+\[
+ 2^{-(1-\sigma-1/16)(j-l)}\quad(l\le j-4),\qquad
+ 2^{-(4/3+\sigma-1/16)(l-j)}\quad(l\ge j+4).
+\]
+On the middle range the weight ratio is bounded.
+Adding $A P_j v$ as before gives multiplication on
+$X_\sigma^\varpi$ and on the single slice version.
+Apply the forward map at $t_0$ to bound the right
+side of \eqref{eq:prtests} by $C E_\sigma^\varpi(t_0)$.
+Apply the two inverse maps on $J$ to obtain
+\[
+ \|\Theta\|_{X_\sigma^\varpi}
+       +\|\partial q\|_{X_\sigma^\varpi}
+        \lesssim W_\sigma^\varpi .
+\]
+For the ball, the current argument of
+Section~\ref{sec:reconenergy} and \eqref{eq:slopeone} give
+\[
+ \varpi_0\sup_J(\|q\|_2+\|w\|_2)
+   \lesssim\varpi_0\|q(t_0)\|_{H^1}
+   \lesssim E_\sigma^\varpi(t_0).
+\]
+Here $|w|\lesssim|\partial_x q|$ by the solved row,
+$\mathcal I(J)\le1$ and $\varpi_0\le2^{l/16}\varpi_l$.
+On every annulus use $\mu_j\|q_j\|_2\le2\|\partial_x q_j\|_2$.
+
+Combining with \eqref{eq:prblock} at $\eta_*$ and
+\eqref{eq:prtails} proves
+\begin{equation}\label{eq:prpair}
+\begin{aligned}
+ W_\sigma^\varpi
+   &\le C_1\big(E_\sigma^\varpi(t_0)
+             +(\delta_p+\mathcal I(J))H_\sigma^\varpi\big),\\
+ H_\sigma^\varpi+\|\Theta\|_{X_\sigma^\varpi}
+   &\le C_2\big(E_\sigma^\varpi(t_0)+W_\sigma^\varpi\big).
+\end{aligned}
+\end{equation}
+This proves \eqref{eq:prlinear}, hence \eqref{eq:fcnext}.
+
+\subsection{Absorption and subdivision}\label{sec:prpieces}
+
+Decrease $e_*$ and fix $0<m_*\le1$ such that
+\[
+ C_1 C_2 e_*(A_1+e_*)\le1/4,\qquad C_1 C_2 m_*\le1/4 .
+\]
+For $\mathcal I(J)\le m_*$ substitution in \eqref{eq:prpair}
+leaves a coefficient at most $1/2$ on $W_\sigma^\varpi$.
+All sums are finite before absorption by \eqref{eq:framehyp},
+\eqref{eq:solved} and the multiplier bounds. We obtain
+\[
+ Y^\varpi(J):=W_\sigma^\varpi+H_\sigma^\varpi+
+          \|\Theta\|_{X_\sigma^\varpi}\le K E_\sigma^\varpi(t_0)
+\]
+with $K\ge2$ fixed. In particular $E_\sigma^\varpi(t)$
+is at most this upper bound throughout $J$.
+
+For larger mass cut successively from $t_0$ at increments
+$m_*$ of the integral of $B^2$. By continuity there are
+$L\le1+\mathcal I(J)/m_*$ closed pieces $J_i$ of positive
+length, each of mass at most $m_*$. Recompute the time
+suprema, midpoint and indices on each piece. The frame
+is determined on each slice, so it agrees at the common
+endpoints. We have $Y^\varpi(J_i)\le K^i E_\sigma^\varpi(t_0)$,
+numbering from one. Each of the four suprema in $h_j$
+is bounded by the sum of its suprema on the pieces.
+The triangle inequality in $\ell^2$ gives
+\begin{equation}\label{eq:prweighted}
+ Y^\varpi(J)\le\sum_{i=1}^L Y^\varpi(J_i)
+     \le 2K^L E_\sigma^\varpi(t_0)
+     \lesssim e^{C\mathcal I(J)} E_\sigma^\varpi(t_0).
+\end{equation}
+This proves Theorem~\ref{thm:propagation} in both directions.
+In particular, taking $\varpi_l=2^{-|l-j|/16}$ bounds $h_j$
+and $\mu_j^\sigma\sup_J\|P_j(w,\Theta)\|_2$ by
+\[
+ C e^{C\mathcal I(J)}
+ \left(\sum_{l\ge0}2^{-|l-j|/8}\mu_l^{2+2\sigma}
+                    \|P_l q(t_0)\|_2^2\right)^{1/2}.
+\]
+
+\subsection{Comparing the same spatial projection}\label{sec:prosc}
+
+The preceding proof suffices for \eqref{eq:prglobal}.
+We now prove a more precise estimate. The loss of a
+fixed factor between two different spatial tests in
+\eqref{eq:prblock} can be avoided by choosing a spacetime
+kernel that reproduces a prescribed spatial test on flat
+solutions.
+
+\begin{proposition}\label{prop:prosc}
+Suppose $\mathcal I(J)\le1$. For $j\ge0$ let $L_j$ be a scalar
+spatial multiplier with real even symbol $m_j(\xi)$.
+Assume $m_j(\mu_j\,\cdot)$ are uniformly smooth, supported
+in a fixed ball and vanish at zero for $j\ge1$. Allow
+$m_0(0)\ne0$. For $s,t\in J$ put $I=[s,t]_*$
+with endpoints in increasing order. Then, for $j\ge1$,
+\begin{equation}\label{eq:prosc}
+ \big|\|L_jw(t)\|_2-\|L_jw(s)\|_2\big|
+ \lesssim\big(\delta_p\min(1,\mu_j|I|)+\mathcal I(I)\big)D_j .
+\end{equation}
+For the ball the right side may be replaced by
+$C\delta_p|I|D_1$. The bounds depend on the fixed support
+and uniform symbol seminorms.
+\end{proposition}
+
+This includes $L_j=P_j$. The projected field can change
+even under flat evolution. We compare the norms of the
+complete array. To start the proof, take $|I|\le r_j$.
+Apply the flat evolution integral of Section~\ref{sec:fcflat}
+to $L_jw$. The multiplier commutes with $\mathcal D$.
+Unitarity and \eqref{eq:fctest} give the bound
+$|I|\sup_I\|L_j\mathcal R\|_2\lesssim |I|\delta_pD_j/r_j$,
+since the kernel is uniformly Schwartz at scale $r_j$.
+At $j=0$ test instead at $r_1=1/2$ at bounded cost for
+all $|I|\le1$.
+
+\subsection{A scalar kernel for the three modes}\label{sec:prmodes}
+
+For a spatial test $f$ write
+\[
+ P_a^f w(t,x)=\int f(Z)w(t,x+aZ)\,dZ,\qquad
+ m_f(\xi)=\int f(Z)e^{\mathrm i Z\cdot\xi}\,dZ .
+\]
+Thus $m_f(\xi)=2\pi\widehat f(-\xi)$ in our convention.
+First take $f$ smooth of integral zero supported in
+$|Z|\le2$. Choose a smooth function $\chi$ equal to
+zero for $v\le1/8$ and one for $v\ge1/4$. Put
+\[
+ R(v,\rho)=\frac{1-\cos(v\rho)}{\rho^2},\quad
+ R(v,0)=v^2/2,\quad Y=\chi R,\quad
+ k(v,\rho)=\partial_v(\partial_v^2+\rho^2)Y.
+\]
+Define the spatial profile $K(v,\cdot)$ by
+\begin{equation}\label{eq:prmodes}
+ m_{K(v,\cdot)}(\xi)=m_f(\xi) k(v,|\xi|).
+\end{equation}
+For $\lambda=0,\pm\rho$,
+\[
+ \int_0^{1/4} e^{\mathrm i\lambda v} k(v,\rho)\,dv
+ =\left[e^{\mathrm i\lambda v}
+  \big(Y''-\mathrm i\lambda Y'+(\rho^2-\lambda^2)Y\big)
+                                    \right]_0^{1/4}=1 .
+\]
+Indeed the expression with $R$ in place of $Y$ is constant
+with value $R''(0,\rho)=1$. This proves the identity also
+for the stationary mode.
+
+The support is $1/8\le v\le1/4$, $|Z|\le 2+1/4$.
+For the spatial assertion integrate in $v$ the formula
+\[
+ \partial_v R(v,|\xi|)
+ =\frac{v}{4\pi}\int_{\mathbb S^2}
+       e^{\mathrm i v(\xi,0)\cdot\omega}\,d\omega ,
+\]
+obtained by integrating in the polar angle. Thus multiplication
+by $R$ averages translates of $f$ with displacement at most
+$v$ for $v\ge0$. The remaining differentiations are local.
+In particular $\|K\|_{C^1}\lesssim\|f\|_{C^6}$, and
+every spatial slice has integral zero.
+
+\subsection{A fixed profile on the graph}\label{sec:prfixed}
+
+For $a=2^{-l}\le c_*|I|$, $l\ge1$, use the two closed
+halves $I^\iota$ of $I$ with the earlier sign positive.
+Use the profiles $K_\iota(\theta)=K(\iota\theta^0,\theta_{\rm sp})$
+and a fixed smooth reference profile of integral one
+as in Section~\ref{sec:chordmass}. Fix a box containing
+the supports with $\iota\theta^0\ge1/16$, choose $C_0$
+as in Section~\ref{sec:immersionchord} and $C_0 c_*\le1/4$.
+Decrease $e_*$ for this fixed box.
+On $I^\iota$ put $V=\mathcal T[K_\iota]w$ at scale $a$.
+We claim
+\begin{equation}\label{eq:prfixed}
+ \sup_{I^\iota}\|V-P_a^f w\|_2
+               \lesssim\|f\|_{C^6}\delta_p D_l .
+\end{equation}
+
+First replace the normalized graph integral by
+\[
+ \int K(v,Z)w(t+\iota av,x+aZ)\,dv\,dZ .
+\]
+Both kernels annihilate constants. Relative to $dt'\,dy$,
+their difference is bounded by
+$C\|f\|_{C^6}\delta_p a^{-3}\mathbf1_{\{|h|\le C_0a\}}$
+for $h=(t'-t,y-x)$. Indeed \eqref{eq:thinresolve} and
+the partial frame estimate in the proof of \eqref{eq:fcframe}
+give $|\theta-h/a|\lesssim\delta_p$ on the box.
+The density error is $O(\delta_p)$ and the quotient
+is $O(\|K\|_\infty E^2 a^{2/3})$ by \eqref{eq:chordmass}.
+Both kernels stay inside $I$ in the input time. Apply
+\eqref{eq:trbounds} at each fixed $h$ after subtracting
+$w(t,x)$.
+
+In the flat integral replace the field at the shifted
+time by $e^{\iota av\mathcal D}w(t)$.
+The spatial convolution at each $v$ commutes with this
+group. By \eqref{eq:fctest} on $\mathcal R$ and unitarity
+the cost is at most $C\|f\|_{C^6}\delta_p D_l$.
+Use \eqref{eq:prmodes} with the eigenvalues of
+$\iota a A(\xi)$ to recover exactly $P_a^f w(t)$.
+
+\subsection{The equations for a fixed profile}\label{sec:prequations}
+
+In fact for any fixed smooth $K_\iota$ in the box,
+put $V=\mathcal T[K_\iota]w$, $G_b=V_{ab}e^a$.
+The following improvement of \eqref{eq:formaverage}
+uses the Codazzi source. With $D_l$ still computed on $J$,
+\begin{equation}\label{eq:prequations}
+\begin{aligned}
+ \sup_{I^\iota}\|V\|_2&\lesssim\|K_\iota\|_{C^1}D_l,\\
+ \sum_b\|\mathcal L G_b\|_{L^1(I^\iota,L^2_x)}
+       &\lesssim\|K_\iota\|_{C^1}\mathcal I(I)D_l .
+\end{aligned}
+\end{equation}
+Indeed \eqref{eq:tfidentity} holds for this scalar
+average as well, with both slots present in
+\eqref{eq:tfslots}. Its kernel and the kernel of the
+commutator with $e_c$ satisfy \eqref{eq:zerokernel}
+and \eqref{eq:scalarcommbound} at radius $a$.
+Both integrate to zero against
+$dV_{\bg}(R)=\varrho(R)\,dt'\,dy=n\,dt'\,d\mu_g$.
+Thus for the field and commutator we can subtract
+$w(P)$, and for the averaged source subtract
+$\mathcal S_b(P)$.
+
+Apply \eqref{eq:trbounds} with $h$ fixed on
+$I^\iota\cap(I-\tau)$, $\tau=t'-t$. The translated
+source costs $C\mathcal I(I)D_l$ in $L^1_t L^2_x$.
+The commutator costs the same since the time integral
+of $B(t)^2+B(t+\tau)^2$ on this intersection is at
+most $2\mathcal I(I)$. Now integrate in $h$ with
+$a^{-3}\mathbf1_{\{|h|\le C_0a\}}$. This gives also
+the field bound at each time. The last term of
+\eqref{eq:tfidentity} costs $CB(t)^2\|V(t)\|_2$ in
+$L^2_x$ by \eqref{eq:fullframe}. This proves
+\eqref{eq:prequations} with constants independent of
+the number of profiles to be used.
+
+\subsection{The spatial tail}\label{sec:prtail}
+
+Return to $j\ge1$ and $r=r_j$. Write $L_j=P_r^f$,
+where $f$ has integral zero and ranges over a bounded
+set of Schwartz functions. Choose a smooth cutoff $\chi_1$
+equal to one on the unit ball, supported in $|Z|\le2$,
+and a smooth unit mass $\varphi$ in the unit ball.
+For $n\ge0$ put
+\[
+\begin{aligned}
+ F_n(Z)&=\chi_1(2^{-n}Z)f(Z)
+              -c_n 2^{-2n}\varphi(2^{-n}Z),\\
+ c_n&=\int\chi_1(2^{-n}Z)f(Z)\,dZ,\qquad F_{-1}=0,\\
+ f_n(Z)&=2^{2n}(F_n-F_{n-1})(2^n Z),\qquad a_n=2^nr .
+\end{aligned}
+\]
+Each $f_n$ is supported in $|Z|\le2$ and has integral
+zero. For every fixed $M$,
+$\|f_n\|_{C^6}\lesssim_M 2^{-Mn}$.
+Indeed $c_n$ has this decay by $\int f=0$, and for
+$n\ge1$ the difference of cutoffs samples $f$ only
+at radii at least $2^{n-1}$. In particular $F_n\to f$
+in Schwartz space.
+
+Let $n_0$ be the first $n\ge0$ with $a_n>c_*|I|$.
+We have the exact identity
+\begin{equation}\label{eq:prsplit}
+ L_j=\sum_{0\le n<n_0}P_{a_n}^{f_n}+\mathcal B,\qquad
+ \mathcal B=P_r^{f-F_{n_0-1}} .
+\end{equation}
+The finite sum can be empty. Its radii have indices
+$l=j-n\ge1$. Put $b=2^{-2n_0}$. The kernel of
+$\mathcal B$ satisfies \eqref{eq:fckernel} with
+$M=Cb$, $\beta=0$, at the original radius $r$.
+This follows from Schwartz decay also for the rescaled
+bump in $F_{n_0-1}$. This bound covers all radii
+$a_n>1$ without extending the scale definitions.
+
+\subsection{Commuting the spatial tail}\label{sec:prcomm}
+
+Keep $\mathcal B w$ as a spatial convolution even on
+the shortest intervals. Its kernel integrates to zero.
+Split a spatial translation by $z$ into at most
+$1+|z|/r$ steps of length at most $r$. By \eqref{eq:trbounds}
+and integration with the majorant in \eqref{eq:fckernel},
+\[
+ \|\mathcal B w(t)\|_2\lesssim bD_j,\qquad
+ \|\mathcal B\mathcal S(t)\|_2\lesssim b B(t)^2D_j .
+\]
+The majorant has finite first moment in two dimensions.
+
+For each entry $A_c^\alpha=e_c^\alpha-\delta_c^\alpha$
+we have, summing in $\alpha$,
+\begin{equation}\label{eq:prcomm}
+\begin{aligned}
+ [e_c,\mathcal B]w
+      &=A_c^\alpha\mathcal B\partial_\alpha w
+                      -\mathcal B(A_c^\alpha\partial_\alpha w),\\
+ \|[e_c,\mathcal B]w(t)\|_2&\lesssim b\delta_p r^{-1}D_j .
+\end{aligned}
+\end{equation}
+For the second term the kernel multiplied by $A_c^\alpha(t,y)$
+satisfies \eqref{eq:fckernel} with $M=Cb\delta_p$ and
+$\beta=|\partial_x e(t)|/(C\delta_p)$ by \eqref{eq:fcframe}.
+At $\delta_p=0$ the commutator vanishes. Freeze this
+kernel when testing the time derivative by \eqref{eq:fctest}.
+For a spatial derivative use the split following
+\eqref{eq:fcresidual}. The lower part has derivative
+bounded by $Cr^{-1}D_j$ in $L^2$. For the upper part
+move the derivative onto the kernel. Its $\beta$ term
+uses $\|\beta w^+\|_1\lesssim D_j$ and the $L^1$ to $L^2$
+cost $Cr^{-1}$ of the majorant. The first term of
+\eqref{eq:prcomm} uses the original kernel.
+The integrated cost is at most $C\delta_pD_j$ since
+$b|I|/r<2^{-n_0}/c_*$.
+
+\subsection{One current for the sum}\label{sec:prcurrent}
+
+For $n<n_0$ use $V_n^\iota$ from \eqref{eq:prfixed} for
+$f_n,a_n$. On $I^\iota$ form
+\[
+ V^\iota=\sum_{0\le n<n_0} V_n^\iota+\mathcal B w,\qquad
+ G_b^\iota=V^\iota_{ab}e^a .
+\]
+Here $b$ again indexes the columns. By \eqref{eq:trmodulus},
+$D_{j-n}\le2^nD_j$. Summing \eqref{eq:prfixed} and
+\eqref{eq:prequations} with the decay of $\|f_n\|_{C^6}$,
+and using \eqref{eq:tfidentity} for the tail with
+\eqref{eq:prcomm}, yields
+\begin{equation}\label{eq:prsumfield}
+\begin{aligned}
+ \sup_{I^\iota}\|V^\iota\|_2&\lesssim D_j,\qquad
+ \sup_{I^\iota}\|V^\iota-L_j w\|_2\lesssim\delta_p D_j,\\
+ \sum_b\|\mathcal L G_b^\iota\|_{L^1(I^\iota,L^2_x)}
+       &\lesssim(\delta_p+\mathcal I(I))D_j .
+\end{aligned}
+\end{equation}
+Each form is locally $C^1$ up to the faces by the
+interior support for the chord kernels and smoothness
+for the spatial convolution.
+
+Take the stress after summing in $n$, retaining all
+cross terms. Put $M^\iota=2\sum_b\int_{\Sigma_t}
+S[G_b^\iota](T,e_0)\,d\mu_g$. By \eqref{eq:slicedensity}
+and \eqref{eq:fcframe} its density in $dx$ is
+$|V^\iota|^2+O(\delta_p)|V^\iota|^2$. Use the calculation of
+\eqref{eq:tfsigned} with \eqref{eq:stressdiv} and
+the spatial limit of Section~\ref{sec:formtails}.
+For $\epsilon>0$ we get
+\[
+ \left|\partial_t\sqrt{M^\iota+\epsilon^2}\right|
+ \lesssim\sum_b\|\mathcal L G_b^\iota(t)\|_2+B(t)^2\|V^\iota(t)\|_2 .
+\]
+Integrate and let $\epsilon\downarrow0$. The square root
+differs from $\|L_jw(t)\|_2$ by at most $C\delta_p D_j$
+at every trace. Compare both sides at the common midpoint
+and use \eqref{eq:prsumfield}. This proves \eqref{eq:prosc}
+for $|I|>r$ and finishes Proposition~\ref{prop:prosc}.
+
+\subsection{The ordinary Sobolev norm}\label{sec:prsobolev}
+
+Use the norm $\|q\|_{H^\alpha}=\|\langle D_x\rangle^\alpha q\|_2$
+in the normalized coordinates, with the Euclidean sum
+of squares of the three entries.
+
+\begin{corollary}\label{cor:prsobolev}
+Under the assumptions of Theorem~\ref{thm:propagation},
+for any $s,t\in J$ and $I=[s,t]_*$,
+\begin{equation}\label{eq:prsobolev}
+ \|q(t)\|_{H^{1+\sigma}}\le
+ e^{C(\delta_p+\mathcal I(I))}\|q(s)\|_{H^{1+\sigma}} .
+\end{equation}
+\end{corollary}
+
+To match this particular norm, denote the symbol of $P_j$
+by $p_j(\xi)$. Set
+\[
+ S(\xi)=\sum_{l\ge0}p_l(\xi)^2,\qquad
+ H(\rho)=\frac{(1+\rho^2)^{1+\sigma}-1}{\rho^2},\quad
+ H(0)=1+\sigma .
+\]
+Finite overlap and $\sum_l p_l=1$ give $S\gtrsim1$.
+Take in Proposition~\ref{prop:prosc}
+\begin{equation}\label{eq:prsymbols}
+ m_j(\xi)=\mu_j^{-\sigma}p_j(\xi)
+          \sqrt{H(|\xi|)/S(\xi)},\qquad
+ \sum_{j\ge0}\mu_j^{2\sigma}|m_j(\xi)|^2=H(|\xi|).
+\end{equation}
+On $1/2\le|\zeta|\le2$ we have
+\[
+ \mu_j^{-2\sigma} H(\mu_j|\zeta|)
+ =\frac{(\mu_j^{-2}+|\zeta|^2)^{1+\sigma}
+                         -\mu_j^{-2-2\sigma}}{|\zeta|^2}.
+\]
+This is uniformly positive and smooth there. Only neighboring
+indices contribute to $S(\mu_j\zeta)$ there. At the ball
+use $H(\rho)=(1+\sigma)\int_0^1(1+v\rho^2)^\sigma\,dv$.
+All seminorms required in \eqref{eq:prosc} are uniform.
+
+\subsection{The two parts of the slope energy}\label{sec:prleading}
+
+Freeze the forward map of \eqref{eq:reconmaps} at $(0,I_3)$.
+It gives $a_0 L(q)$, $a_0=Q_p^{-1/2}$, where
+\[
+ L_{00}=\partial_i q_i,\qquad L_{0i}=L_{i0}=\partial_i q_{\rm t},
+ \qquad L_{ik}=\partial_i q_k .
+\]
+Since $q_{\rm sp}$ is a spatial gradient,
+$|\widehat{L(q)}(\xi)|^2=2|\xi|^2|\widehat q(\xi)|^2$.
+By \eqref{eq:reconinc} summed in $L^\infty$ the forward
+coefficient differs from its frozen value by $O(\delta_p)$.
+Its commutator satisfies \eqref{eq:reconcomm} with $D_A=|p|+E$.
+Thus $\|w-a_0 L(q)\|_{H^\sigma}\lesssim\delta_p\|q\|_{H^{1+\sigma}}$
+on each slice.
+
+For $L_j=m_j(D_x)$ from \eqref{eq:prsymbols} form the vector
+\[
+ Z(t)=\left(\|q(t)\|_2,\
+       \left(\frac{\mu_j^\sigma}{\sqrt2\,a_0}
+                    \|L_j w(t)\|_2\right)_{j\ge0}\right).
+\]
+Replacing $w$ by $a_0 L(q)$ makes $\|Z(t)\|_{\ell^2}$ exactly
+$\|q(t)\|_{H^{1+\sigma}}$ by Plancherel. The replacement costs
+at most $C\delta_p\|q(t)\|_{H^{1+\sigma}}$.
+
+First take $0<|I|$ and $\mathcal I(I)\le1$. Use
+\eqref{eq:prosc}, \eqref{eq:fcsum} and \eqref{eq:prglobal}
+on $I$ to bound the change of the sequence in $Z$ in
+$\ell^2$ by $C(\delta_p+\mathcal I(I))\|q(s)\|_{H^{1+\sigma}}$.
+For the first entry use $\mathcal L q=0$. Twice its stress
+density in $dx$ is $|q|^2+O(\delta_p)|q|^2$ by
+\eqref{eq:fcframe}. Its mass satisfies
+$|\mathcal M'|\lesssim B^2\mathcal M$ as in
+Section~\ref{sec:reconenergy}. Integration in either direction
+gives the same bound on the change of the first entry.
+
+\subsection{The size of the change}\label{sec:prsize}
+
+The replacement error at the outgoing face is bounded
+using \eqref{eq:prglobal} on $I$. We obtain for $\mathcal I(I)\le1$
+\begin{equation}\label{eq:prchange}
+ \big|\|q(t)\|_{H^{1+\sigma}}-\|q(s)\|_{H^{1+\sigma}}\big|
+ \lesssim(\delta_p+\mathcal I(I))\|q(s)\|_{H^{1+\sigma}} .
+\end{equation}
+For larger $\mathcal I(I)$ cut at unit mass starting from $s$.
+Multiply the factors $1+C(\delta_p+\mathcal I(I_i))$
+on the resulting intervals $I_i$. Their number is at
+most $1+\mathcal I(I)$. Since $\delta_p\lesssim1$, the
+sum of the exponents is bounded by $C'(\delta_p+\mathcal I(I))$.
+This proves Corollary~\ref{cor:prsobolev}, including zero data.
+
+We test the size of \eqref{eq:prchange} on each fixed plane.
+Take initial data $(a f,a g)$ for $F$ with $a>0$ small
+and fixed smooth profiles of bounded Fourier support.
+Use Section~\ref{sec:reconrealize} on a fixed small interval
+$[0,h]$. For $\alpha=1+\sigma$ set
+\[
+ \mathcal K(t)=\tfrac12\|q(t)\|_{H^\alpha}^2,\qquad
+ \mathcal K'(t)=\langle\langle D_x\rangle^{2\alpha}\partial_t F,
+                                \partial_t^2 F-\Delta F\rangle .
+\]
+The identity follows by integrating the spatial term by
+parts. As in Section~\ref{sec:fcvariation} we compute the
+leading coefficient at zero with periodic profiles in
+$x^1$, writing primes on profiles for spatial derivatives.
+Use $\mathcal V=U_0^\beta\partial_\beta=\tau_0\partial_t+
+\tau_1\partial_1$ with the first axis chosen along the
+spatial part if nonzero.
+
+\subsection{Tests for the slope}\label{sec:prjets}
+
+For $p\ne0$ the coefficient of $a^2$ in
+$(\partial_t^2 F-\Delta F)(0)$ is
+\[
+ 2\tau_0(g f''-f'g')+2\tau_1(g g'-f'f'').
+\]
+This follows from the first variation of $H_q$ in
+Section~\ref{sec:fcvariation} and the flat value $f''$
+of the linear acceleration. Use the larger of
+$|\tau_0|,|\tau_1|$. With $x=x^1$ the coefficient of
+$a^3$ in $\mathcal K'(0)$ in the mean convention is
+\begin{equation}\label{eq:prjet}
+ \begin{cases}
+ -3\cdot2^\alpha\tau_0,& f=\cos(2x),\quad g=\cos x,\\
+ -5^\alpha\tau_1/2,& f=\cos x,\quad g=\sin(2x).
+ \end{cases}
+\end{equation}
+Indeed $g f''-f'g'$ in the first case has first harmonic
+$-3\cos x$. In the second $g g'-f'f''$ has second
+harmonic $-\sin(2x)/2$. The other terms are orthogonal
+to $g$ in each case. Reverse both profiles if necessary
+to make the coefficient positive.
+
+For $p=0$ the coefficient of $a^3$ in the same
+acceleration is $-(g^2+(f')^2)f''+2g f'g'$ by
+\eqref{eq:plane}. Taking $f=g=\cos x$ gives the coefficient
+$3\cdot2^\alpha/4$ of $a^4$ in $\mathcal K'(0)$.
+Pass to the whole plane using the envelope in
+Section~\ref{sec:fcvariation}, with degree three or four.
+The limit is uniform in $\sigma$ by compact frequency support.
+Fix a sufficiently large envelope. On the fixed interval
+$\mathcal K''=O(a^3)$ and for $p=0$ it is $O(a^4)$ by
+\eqref{eq:reconseries} and differentiation of the solved
+equation in the identity for $\mathcal K'$. Thus $h>0$
+can be fixed independently of $a,\sigma$. Since $E\simeq a$
+and $\mathcal I([0,h])\lesssim h a^2$, the relative increase
+in the norm is at least $c h\delta_p$.
+
+\subsection{Tests for a spatial block}\label{sec:prprojecttest}
+
+The same orders occur for the change of $\|P_1 w\|_2$
+in \eqref{eq:prosc}. For $p\ne0$ take the data of
+Section~\ref{sec:fcharmonics}. By \eqref{eq:fcvariation}
+the coefficient of $a^3$ in the derivative at zero of
+$\tfrac12\|P_1w\|_2^2$ is
+\[
+ a_0^2\left.\frac{d}{dt}
+    \langle P_1 D,P_1(f\mathcal V D)\rangle\right|_{t=0}.
+\]
+Here $f$ again denotes the linear wave. The pairing of
+the two flat Hessians is constant by unitarity.
+Use the first calculation of \eqref{eq:fcharmonics}
+without time averaging. The symbol of $P_1$ takes values
+$\gamma_1=0$, $\gamma_2=1$ at the two harmonics by
+Section~\ref{sec:scales}. Hence $J_1=1/4$ in
+\eqref{eq:fcmeans} and the periodic coefficient equals
+$-3a_0^2(\tau_0+\tau_1/2)/8$, nonzero with the axis
+chosen there.
+
+For $p=0$ use the two null waves of
+Section~\ref{sec:fchorizontal} at $\lambda=2$.
+Only the raw spatial projection enters. The common
+carrier still gives \eqref{eq:fchframe} and $P_1 H=H$,
+$P_1 G=G$ in the mean calculation. By \eqref{eq:fccubic}
+and its second residual the coefficient of $a^4$ in
+the same derivative is
+\[
+ 4\langle H(-2B^2 H'+4AGH)+G(2A^2 G'-4BHG)\rangle
+            =-2\epsilon\lambda^3+O(\epsilon^2).
+\]
+Fix $\epsilon$ small. Localize the data and fix $h>0$
+small as in the preceding tests, using the expansions
+of $w$ through two time derivatives. In both tests $D_1\simeq a$ by
+\eqref{eq:reconseries} and a nonzero initial block.
+Division by the sum of the norms gives a difference
+at least $ch\delta_pD_1$.
+On tilted planes $\mathcal I([0,h])=o(\delta_p)$ as
+$a\to0$. On the horizontal plane the tests detect the
+combined order of the two terms. They concern norm
+changes and leave the regularity threshold open.
+
+\subsection{The next spacetime estimate}\label{sec:prnext}
+
+Propagation still assumes small $E$. To obtain \eqref{eq:goal}
+from the data we need a spacetime bound with the same
+sequence $D_j$ for many different short intervals.
+Assume for now $\mathcal I(J)\le m_*$ and keep all
+the suprema in \eqref{eq:reconnorm} on $J$. Then
+\eqref{eq:prglobal} and \eqref{eq:fcsum} give
+\[
+ \left(\sum_{j\ge1}\mu_j^{2\sigma}D_j^2\right)^{1/2}
+       \lesssim E_{\sigma,0} .
+\]
+For $j\ge1$ take any grid of closed cells $C_k$ of
+length $r_j$ and any closed subinterval $I\subset J$
+of positive length satisfying
+$\max(|I|,\mathcal I(I))\le\delta\mu_j^{-1/3}$.
+Write $V=(w,\Theta,\partial q)$. The next estimate
+to prove is
+\begin{equation}\label{eq:prnext}
+ \left(\sum_k\sup_{t\in I\cap C_k}
+       \|(P_jV,\mu_j q_j)(t)\|_\infty^4\right)^{1/4}
+                 \lesssim\mu_j D_j ,
+\end{equation}
+with empty intersections contributing zero.
+
+For the field $w$ the fixed profiles in
+\eqref{eq:prequations} already have the required energy
+and source size for Theorem~\ref{thm:oneforms}. The
+remaining issue is spatial recovery on this grid.
+An error bounded on each slice by $C\delta_p D_j$ in
+$L^2_x$ alone could cost the fourth root of the cell
+count after spatial projection. One needs to retain
+the scale dependence in \eqref{eq:reccolumn} or control
+the variation of the projected field on a fraction of
+one cell. The bound on $\mathcal I$ from the data and
+the nonlinear Cauchy problem remain open in this draft.

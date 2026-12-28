@@ -1,0 +1,578 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{../../tex/krs}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Differentiating the Codazzi source on a timelike minimal graph}}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\title{Differentiating the Codazzi source on a timelike minimal graph}
+\author{}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We estimate the increments of the trace and curl sources of a
+graph second fundamental form in an orthonormal frame. A time
+derivative of the connection requires two time derivatives of
+a spatially truncated slope. On tilted planes, high frequencies
+can contribute even in the lowest spatial block. We bound that
+contribution, determine the sharp powers in a two-term estimate,
+and prove the source bounds with and without the spacetime density.
+\end{abstract}
+
+\section{The two occurrences of the time row}\label{sec:src-chart}
+
+\subsection{Graph and frame}\label{sec:src-frame}
+Let $m=\operatorname{diag}(-1,1,1,1)$, $Q(P)=1+m^{-1}(P,P)$.
+In physical coordinates $X=(\tau,z)$ take
+$\phi=c_0+p\cdot X+f$, $|p|\le A_1$, $Q_p=Q(p)\ge q_1>0$.
+Assume the graph is timelike and
+\[
+ \partial_{X^\alpha}
+ (Q(d_X\phi)^{-1/2}m^{\alpha\beta}\partial_{X^\beta}\phi)=0 .
+\]
+Use the slice-preserving plane chart of the
+\href{frame.tex}{frame estimate, (1.2)--(1.6)}.
+With $p'$ the spatial part of $p$, this is
+\[
+ D_p=(I_3+p'p'^T)^{1/2},\qquad
+ y=C_pX=\left(\frac{\sqrt{Q_p}}{\det D_p}\tau,\,
+      D_p z+p_0D_p^{-1}p'\tau\right).
+\]
+Rename $y=(t,x)$ and put $F=f\circ C_p^{-1}$, $q=dF$,
+$\ell=C_p^{-T}p$. For a covector $v$ near zero write
+\begin{equation}\label{eq:src-metric}
+ \begin{aligned}
+ \bg_v&=m+\ell\otimes v+v\otimes\ell+v\otimes v,
+ &H_v&=\bg_v^{-1},\\
+ U_v&=H_v(\ell+v),&a_v&=Q(p+C_p^Tv)^{-1/2},\\
+ \varrho_v&=Q_p^{-1/2}/a_v,
+ &\bg&=\bg_q .
+ \end{aligned}
+\end{equation}
+For closed $v$ the connection matrix in direction $\partial_\alpha$
+is $U_v\otimes\partial_\alpha v$. On the exact graph take the
+upward normal, so $\Theta_{\alpha\beta}=a_q\partial_\alpha q_\beta$
+and $\operatorname{tr}_{\bg}\Theta=0$. The future slice normal is
+$T=-nH_q\,dt$, $n=(-H_q^{00})^{-1/2}$. With $g$ the slice metric,
+$dV_{\bg}=\varrho_q\,dt\,dx=n\,dt\,d\mu_g$.
+The frame $e$ below can have $e_0\ne T$.
+
+Greek indices and frame indices $a,b,c$ run from zero to three.
+Spatial coordinate indices $i,h$ run from one to three. Use
+$q_{\rm t},q_{\rm sp}$ for slope components to distinguish them
+from frequency blocks. The trace equation and $dq=0$ give
+\begin{equation}\label{eq:src-solved}
+ \begin{aligned}
+ \partial_t q&=A^i(q)\partial_iq,\\
+ A^i_{00}(v)&=-2H_v^{0i}/H_v^{00},&
+ A^i_{0h}(v)&=-H_v^{ih}/H_v^{00},\\
+ A^i_{h0}(v)&=\delta^i_h,&
+ A^i_{hk}(v)&=0\quad(1\le k\le3).
+ \end{aligned}
+\end{equation}
+
+Throughout, $q\in C(J,H^\infty(\mathbb R^3))$ is from a smooth
+exact graph on a closed interval $0<|J|\le1$. Suppose
+\[
+ 2/3\le\gamma\le3/4,\qquad \delta=\gamma-1/2,\qquad
+ E_t=\|q(t)\|_{H^{1+\gamma}},\qquad \sup_J E_t\le\varepsilon .
+\]
+The small threshold and all estimate constants use only
+$A_1,q_1$ and the cutoff below. In particular $Q(p+C_p^Tv)\ge Q_p/2$
+and $-H_v^{00}\ge1/2$ for all slopes used below. Use positive
+component norms in $dx,dt$ and derivatives in increasing time,
+one-sided at the faces. There is no integrated smallness assumption.
+
+For integers $j\ge0$ take $\mu_j=2^j$, $\mathsf S_j=\chi(-\mathrm i
+\partial_x/\mu_j)$, $\mathsf S_{-1}=0$, $P_j=\mathsf S_j-\mathsf S_{j-1}$
+with smooth real even $\chi$ equal to one on the unit ball and
+supported in the ball of radius two. Put
+\begin{equation}\label{eq:src-blocks}
+ \begin{gathered}
+ s_j=\mathsf S_j q,\qquad q_j=P_j q,\qquad d_j=\|q_j(t)\|_\infty,\\
+ B^2=\sum_{j\ge0}\mu_jd_j^2,\qquad
+ \Lambda_j=\sum_{k\ge0}\min(\mu_j,\mu_k)d_k .
+ \end{gathered}
+\end{equation}
+Take $s_{-1}=0$, $\Lambda_{-1}=0$. The block $q_0$ includes
+the spatial ball. The frame construction starts at $Y_{-1}=I_4$,
+\begin{equation}\label{eq:src-frame}
+ \begin{aligned}
+ R_j&=I_4-U_{s_j}\otimes q_j,\qquad Y_j=R_jY_{j-1},\\
+ G_j&=Y_j^T\bg_{s_j}Y_j,\qquad
+ e^{(j)}=Y_j C(G_j),\qquad C(G)=(m^{-1}G)^{-1/2},\\
+ D_{\alpha,j}&=\partial_\alpha Y_j+
+             (U_{s_j}\otimes\partial_\alpha s_j)Y_j,\qquad
+ K_{\alpha,j}=\bD_\alpha^{s_j}e^{(j)} .
+ \end{aligned}
+\end{equation}
+Use the series at $I_4$ and let $D_j,K_j$ include all four
+derivatives. Both vanish at $j=-1$.
+By \href{frame.tex}{the frame estimate, Lemma 1 and (2.9)},
+$e^{(j)}$ is orthonormal for $\bg_{s_j}$ and converges smoothly to
+$e$ for $\bg$, through both faces. At each time
+\begin{equation}\label{eq:src-input}
+ \|\partial_{t,x}s_j\|_\infty\lesssim\Lambda_j,\qquad
+ \|D_j\|_\infty\lesssim\sum_{k\le j}d_k\Lambda_k
+        \lesssim\min(B^2,E_t\Lambda_j).
+\end{equation}
+The bounds involving $E_t$ use only that slice in the proof
+of the frame estimate.
+
+\subsection{The contracted equations}\label{sec:src-identity}
+For a fixed $b$ let $w_a=\Theta(e_a,e_b)$. For tangent fields
+$X_1,X_2$ the ambient derivative of the immersed $X_2$ in
+direction $X_1$ has tangent part $\bD_{X_1}X_2$ and normal
+coefficient $\Theta(X_1,X_2)$. Take the normal component of
+the flat ambient curvature applied to a third field $X_3$.
+The normal derivative is tangent, so this gives
+\[
+ \begin{aligned}
+ 0={}&X_1\Theta(X_2,X_3)+\Theta(X_1,\bD_{X_2}X_3)\\
+ &-X_2\Theta(X_1,X_3)-\Theta(X_2,\bD_{X_1}X_3)
+   -\Theta([X_1,X_2],X_3).
+ \end{aligned}
+\]
+By zero torsion, $\bD\Theta$ is symmetric in its first two
+slots. Symmetry of $\Theta$ makes it fully symmetric.
+Thus $m^{ca}(\bD_{e_c}\Theta)(e_a,e_b)
+=e_b(\operatorname{tr}_{\bg}\Theta)=0$ by metric compatibility.
+Differentiating the scalar components retains both frame terms,
+\begin{equation}\label{eq:src-slots}
+ \begin{aligned}
+ M_{ca,b}&=\Theta(\bD_{e_c}e_a,e_b)+\Theta(e_a,\bD_{e_c}e_b),\\
+ \mathcal S&=(m^{ca}e_c w_a,\ e_c w_a-e_a w_c)\\
+ &=\left(-M_{00,b}+\sum_{i=1}^3 M_{ii,b},\ M_{ca,b}-M_{ac,b}\right).
+ \end{aligned}
+\end{equation}
+The trace sums over $c,a$. The curl has these indices free.
+Its first pair of terms contains $\Theta([e_c,e_a],e_b)$.
+
+Take $\omega(v)=1$ or $\omega(v)=\varrho_v$ and
+$F_{\rm src}=\omega(q)\mathcal S$. For $v=s_j$ set
+\begin{equation}\label{eq:src-form}
+ \Theta^{[j]}_{i\beta}=a_v\partial_i v_\beta,\qquad
+ \Theta^{[j]}_{0\beta}=a_v(A^i(v)\partial_i v)_\beta .
+\end{equation}
+Define $F_j$ by the last line of \eqref{eq:src-slots} times
+$\omega(s_j)$ using $\Theta^{[j]}$, $e^{(j)}$ and
+$(e_c^{(j)})^\alpha K_{\alpha,j}$ for the differentiated
+columns. Let $F_{-1}=0$ and $\Delta_j F_{\rm src}=F_j-F_{j-1}$.
+The connection in \eqref{eq:src-frame} always uses
+$\partial_t s_j=\mathsf S_j\partial_t q$. The algebraic form
+\eqref{eq:src-form} uses only spatial derivatives of $s_j$.
+These prescriptions agree with their respective exact tensors
+in the limit. The truncated graph can fail the trace equation,
+so one cannot identify $F_j$ by differentiating truncated scalar
+components as on the exact graph.
+
+\section{Two derivatives and low spatial output}\label{sec:src-time}
+
+\begin{lemma}\label{lem:src-time}
+Under the preceding hypotheses, abbreviate $A^i=A^i(q)$ and put
+$M=\mu_j$, $\vartheta=(1-2\delta)^{-1}$. Then
+\begin{equation}\label{eq:src-residual}
+ \begin{aligned}
+ \partial_t^2 q&=\partial_i(A^i A^h\partial_h q)+\mathcal R,\\
+ \mathcal R&=dA^i[\partial_t q]\partial_iq-
+                dA^i[\partial_i q]\partial_t q,\\
+ \|\mathsf S_j\mathcal R\|_\infty&\lesssim M^{3/2-\delta} E_t B,\\
+ \|\partial_{t,x}^2 s_j\|_\infty&\lesssim
+         M\Lambda_j+M^{3/2-\delta}E_t B\lesssim M^{3/2}B .
+ \end{aligned}
+\end{equation}
+With the first term retained, define two tails on the slice,
+\[
+ E_{>j}^2=\sum_{k>j}\mu_k^{2+2\gamma}\|q_k\|_2^2,\qquad
+ B_{>j}^2=\sum_{k>j}\mu_k d_k^2 .
+\]
+Then there is a sharper bound
+\begin{equation}\label{eq:src-mixed}
+ \|\partial_{t,x}^2 s_j\|_\infty\lesssim M\Lambda_j+
+     M^{3/2}(|\ell_0|E_{>j} M^{-\delta})^\vartheta B_{>j} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\textbf{Differentiation.}
+Differentiate \eqref{eq:src-solved} before applying $\mathsf S_j$.
+Write $A^i\partial_i\partial_tq$ as a divergence minus the
+derivative of $A^i$ times $\partial_t q$. This proves the first
+two identities. The spatial components of $\mathcal R$ vanish
+since the corresponding rows of $A^i$ are constant.
+Write $V=q_{\rm t}$, $z=\partial_x V$, $W_{ih}=\partial_i(q_{\rm sp})_h$,
+$D=\operatorname{tr}W$, so $W=W^T$ and
+$\partial_t V=D+O(|q||\partial_x q|)$. Differentiating the inverse
+metric at zero gives $dH_0[r]=-r^\sharp\otimes\ell^\sharp
+-\ell^\sharp\otimes r^\sharp$, with $\sharp=m^{-1}$.
+Hence for a covector $r$ with components $(r_0,r_i)$,
+\[
+ \begin{aligned}
+ dA^i_{00}(0)[r]&=2\ell_0r_i+2\ell_i r_0,\\
+ dA^i_{0h}(0)[r]&=-2\ell_0r_0\delta_{ih}
+                      -\ell_i r_h-\ell_h r_i.
+ \end{aligned}
+\]
+Substitute $\partial_t q=(\partial_t V,z)$ and
+$\partial_iq=(z_i,W_{i\cdot})$. The terms
+$2\ell_i z_i\partial_t V$ cancel. We get
+\begin{equation}\label{eq:src-quadratic}
+ \mathcal R_{\rm t}
+ =4\ell_0(|z|^2-D^2)+\ell_i(D z_i-W_{ih}z_h)
+       +O(|q|\,|\partial_x q|^2) .
+\end{equation}
+The last term is a sum of products of two spatial derivatives
+with smooth coefficients vanishing at zero.
+
+\textbf{Single derivative and divergence.}
+Put $f_k=\mu_k^{1+\gamma}\|q_k(t)\|_2$ and
+$c_k=\sqrt{\mu_k}d_k$. Bounded overlap gives
+$\|f\|_{\ell^2}\lesssim E_t$ and $\|c\|_{\ell^2}=B$.
+The three-dimensional Bernstein bound gives
+$d_k+\|\partial_x q_k\|_3\lesssim\mu_k^{-\delta} f_k$.
+By geometric summation and Cauchy--Schwarz,
+\begin{equation}\label{eq:src-lambda}
+ \sum_k d_k+\|\partial_x q\|_3\lesssim E_t,\qquad
+ \Lambda_j\lesssim\min(M E_t,\sqrt M B).
+\end{equation}
+For the second alternative use
+$\sum_k\min(M,\mu_k)^2/\mu_k\lesssim M$.
+Every smooth matrix $G$ with bounded values and first derivatives
+on the slope ball satisfies
+\[
+ \|\mathsf S_j(G(q)\partial_i q)\|_\infty\lesssim_G\Lambda_j .
+\]
+Indeed the cutoff kernel $L_j=M^3 L(Mx)$ has bounded $L^1$ norm,
+so $k\le j$ costs $C\mu_k d_k$. For $k>j$ integrate by parts.
+The kernel term costs $\|\partial_i L_j\|_1 d_k$ and the
+coefficient term costs $C\|L_j\|_{3/2}\|\partial_i q\|_3 d_k$,
+both at most $CM d_k$. With $G=A^i A^h$, spatial Bernstein
+on the output gives $CM\Lambda_j$ for the divergence.
+The same bound holds whenever one derivative on $s_j$ is
+spatial by \eqref{eq:src-input}.
+
+\textbf{Products.}
+After using \eqref{eq:src-solved}, the residual consists of
+bounded coefficients times two spatial derivatives of $q$.
+Order the input frequencies $\mu_n\le\mu_k$, allowing either
+placement of the factors. For $\mu_k\le M$ their sums of
+$L^\infty$ costs are bounded respectively by
+$C\sqrt M B$ and $CM^{1-\delta}E_t$ by \eqref{eq:src-lambda}
+and the estimate for $d_k$. For any $L_*\ge M$ the sum of
+projected costs with $\mu_k>L_*$ is bounded by
+\begin{equation}\label{eq:src-high}
+ \begin{aligned}
+ C M^{3/2}\sum_{\mu_k>L_*}\mu_k^{-\delta} f_k
+      \sum_{n\le k}2^{-(k-n)/2} c_n
+ \lesssim M^{3/2}L_*^{-\delta} E_t B .
+ \end{aligned}
+\end{equation}
+Here $\|L_j\|_2\lesssim M^{3/2}$,
+$\|\partial_x q_k\|_2\lesssim\mu_k^{-\gamma} f_k$ and
+$\|\partial_x q_n\|_\infty\lesssim\sqrt{\mu_n}c_n$.
+Apply Cauchy--Schwarz at each fixed difference $k-n$ and
+sum the geometric series. Taking $L_*=M$ proves
+\eqref{eq:src-residual}, including two high inputs returning
+to the ball. These bounds allow every frequency in the coefficient.
+
+\textbf{Using the available first term.}
+The spatial tilt in \eqref{eq:src-quadratic} is
+$\partial_h[V\ell_i(\delta_{ih}D-W_{ih})]$ since $W$ is a
+spatial Hessian. Its output costs $CM\Lambda_j$ by the
+single derivative estimate. For the other products, both
+inputs below or at $M$ cost $C\Lambda_j^2\lesssim M\Lambda_j$.
+If $\mu_k>M$ but $\mu_n\le L_*$, sum the lower input first.
+Its derivative costs at most
+$C\min(\mu_k,L_*)\Lambda_j/M$ by the definition of $\Lambda_j$.
+Consequently the bound for this region per unit of coefficient
+supremum is
+\begin{equation}\label{eq:src-middle}
+ C M^{1/2}\Lambda_j\!
+   \sum_{\mu_k>M}\mu_k^{-\gamma} f_k\min(\mu_k,L_*)
+ \lesssim M^{1/2}\Lambda_j E_t L_*^{1-\gamma}.
+\end{equation}
+This again uses $\|L_j\|_2$ and a geometric sum on either side
+of $L_*$. The constants are uniform in the exponent range.
+
+For the error in \eqref{eq:src-quadratic} take $L_*=M^\vartheta$.
+Then $L_*^{1-\gamma}=M^{1/2}$. When both inputs exceed $L_*$,
+use $\|L_j\|_\infty\lesssim M^3$ and both derivatives in $L^2$.
+The coefficient costs $C\|q\|_\infty\le C\Lambda_j$. The result is
+\[
+ C M^3 \Lambda_j E_t^2 L_*^{-2\gamma}
+       \lesssim M\Lambda_j
+\]
+since $\gamma\vartheta\ge1$, with equality at $\gamma=2/3$.
+This is the only place in the refinement requiring that inequality.
+
+For the time tilt the remaining pairs with $\mu_n\le M<\mu_k$
+cost $CM\Lambda_j$ by \eqref{eq:src-middle} at $L_*=M$.
+For $M<\mu_n\le\mu_k$ both \eqref{eq:src-middle} and
+\eqref{eq:src-high} hold with $E_{>j},B_{>j}$ since both
+sequences can be restricted to those indices.
+Write $a=|\ell_0| E_{>j}$. These contributions vanish if $a=0$.
+Otherwise take $\varepsilon$ small enough that $a\le1$ and choose
+\[
+ L_*=M^\vartheta a^{-2\vartheta},\qquad
+ a L_*^{1-\gamma}=\sqrt M .
+\]
+Including $|\ell_0|$, \eqref{eq:src-middle} costs $CM\Lambda_j$.
+For both inputs larger than $L_*$, \eqref{eq:src-high} costs
+$C M^{3/2} a L_*^{-\delta}B_{>j}$.
+Since $1+2\delta\vartheta=\vartheta$, this proves
+\eqref{eq:src-mixed}. No cutoff at $L_*$ need be dyadic.
+\end{proof}
+
+\section{Increments of the two sources}\label{sec:src-increments}
+
+At a fixed time define
+\begin{equation}\label{eq:src-bracket}
+ \begin{aligned}
+ \alpha_j&=\mu_j\|q_j\|_2,\qquad
+ \beta_j=\alpha_j+\sum_{\alpha=0}^3\|\partial_\alpha q_j\|_2,\\
+ [V]_{j,r}&=\|V\|_r+\mu_j^{-1}
+               \sum_{\alpha=0}^3\|\partial_\alpha V\|_r .
+ \end{aligned}
+\end{equation}
+A superscript $x$ omits only the exterior time derivative.
+
+\begin{lemma}\label{lem:src-increments}
+For every column $b$ and either choice of $\omega$, the increments
+defined after \eqref{eq:src-form} satisfy, for every $j\ge0$,
+\begin{equation}\label{eq:src-main}
+ [\Delta_j F_{\rm src}]^x_{j,2}\lesssim B^2\alpha_j,\qquad
+ [\Delta_j F_{\rm src}]_{j,2}\lesssim B^2\beta_j .
+\end{equation}
+Their sum converges to $F_{\rm src}$ through one derivative in
+$C(J,L^2)$ on each such graph.
+\end{lemma}
+
+\begin{proof}
+\textbf{Normalization.}
+Metric compatibility for $\bg_{s_j}$ gives, writing $Y=Y_j$
+and $v=s_j$,
+\[
+ \begin{aligned}
+ \partial_\alpha G_j&=D_{\alpha,j}^T\bg_vY+Y^T\bg_vD_{\alpha,j},\\
+ K_{\alpha,j}&=D_{\alpha,j}C(G_j)+
+            Y\,dC_{G_j}[\partial_\alpha G_j] .
+ \end{aligned}
+\]
+This is linear in $D_{\alpha,j}$, including the skew part of the
+connection. The series for $C$ is smooth on a common neighborhood
+of the Gram matrices. Combining with \eqref{eq:src-slots}
+and \eqref{eq:src-form} gives one bilinear expression
+\begin{equation}\label{eq:src-product}
+ F_j=\mathfrak C(s_j,Y_j)[D_j,\partial_x s_j] .
+\end{equation}
+The smooth coefficient includes $\omega(s_j)$, the solved
+row coefficients and all undifferentiated frame factors.
+
+\textbf{A derivative of the unnormalized connection.}
+For this paragraph use $\partial$ for any coordinate derivative.
+Fix $j$ and $M=\mu_j$. At every step $0\le k\le j$, with minus
+subscripts denoting $k-1$, put $v=s_k$, $v_-=s_{k-1}$ and $w=q_k$.
+By \href{frame.tex}{the frame estimate, (2.8)}, for every $\alpha$,
+\begin{equation}\label{eq:src-step}
+ \begin{aligned}
+ D_{\alpha,k}&=R_k D_{\alpha,-}+Z_{\alpha,k},\\
+ Z_{\alpha,k}&=\big[a_{v_-}^2(H_v w)\otimes\partial_\alpha v_-
+           -a_v^2(H_v\partial_\alpha v)\otimes w\big]Y_- .
+ \end{aligned}
+\end{equation}
+The derivative on the new block has canceled in this recurrence.
+By \eqref{eq:src-frame} and \eqref{eq:src-input},
+$\|\partial Y_k\|_\infty+\|\partial R_k\|_\infty
++\|\partial q_k\|_\infty\lesssim\Lambda_k$.
+Differentiating \eqref{eq:src-step} and using
+$\|D_-\|_\infty\lesssim E_t\Lambda_k$ gives
+\[
+ \|\partial D_{\alpha,k}-R_k\partial D_{\alpha,-}\|_\infty
+ \lesssim \Lambda_k^2+d_k\mu_k^{3/2}B
+ \lesssim \mu_k B^2 .
+\]
+Indeed differentiating $w$ or a coefficient costs at most
+$C\Lambda_k$. Differentiating $\partial_\alpha v_-$ or
+$\partial_\alpha v$ uses \eqref{eq:src-residual}, retaining
+$d_k$ even for two time derivatives. The last bound uses
+$\sqrt{\mu_k}d_k\le B$ and \eqref{eq:src-lambda}.
+Products of the $R_k$ cost at most $\exp(C\sum_k d_k)$.
+Summing $\sum_{k\le j}\mu_k\le2M$ proves
+\begin{equation}\label{eq:src-D}
+ [D_k]_{j,\infty}\lesssim B^2\qquad (-1\le k\le j).
+\end{equation}
+
+\textbf{The last step in scaled norms.}
+Use the full brackets and $r_j=\beta_j$, or spatial brackets
+and $r_j=\alpha_j$ throughout the following estimates.
+Products obey $[UV]_{j,2}\lesssim[U]_{j,\infty}[V]_{j,2}$
+by the product rule. For $k=j,j-1$,
+\begin{equation}\label{eq:src-pair}
+ \begin{aligned}
+ [s_k]_{j,\infty}+[Y_k]_{j,\infty}&\lesssim 1,\qquad
+ [\partial_{t,x}s_k]_{j,\infty}\lesssim \sqrt M B,\\
+ [\partial_x s_k]_{j,\infty}&\lesssim\Lambda_j,\qquad
+ [q_j]_{j,2}\lesssim r_j/M,\qquad
+ [\partial_x q_j]_{j,2}\lesssim r_j .
+ \end{aligned}
+\end{equation}
+For the first line use \eqref{eq:src-input}, \eqref{eq:src-lambda}
+and \eqref{eq:src-residual}. For the spatial rows use spatial
+Bernstein on $s_k$ and its first derivatives. The same applies
+to $q_j$, including $\partial_t q_j$ in the full brackets,
+since the cutoff is spatial. In spatial brackets already
+$\|\partial_x q_j\|_2\lesssim\alpha_j$.
+
+Write $\Delta_j$ for the last difference of any array in this
+proof. Since $Y_j-Y_{j-1}=-(U_{s_j}\otimes q_j)Y_{j-1}$,
+\[
+ [\Delta_j Y]_{j,2}
+    +[\Delta_j\mathfrak C]_{j,2}\lesssim r_j/M .
+\]
+For the coefficient, integrate its derivative on the segment
+between $(s_{j-1},Y_{j-1})$ and $(s_j,Y_j)$. Both pairs are
+uniformly close to $(0,I_4)$, and differentiating once on this
+segment costs a bounded factor in the scaled supremum norm.
+This also accounts for the density difference.
+
+In \eqref{eq:src-step} at $k=j$, put $q_j$ in the scaled $L^2$
+norm in $(R_j-I_4)D_{\alpha,j-1}$ and in each term of $Z_{\alpha,j}$.
+By \eqref{eq:src-D} and \eqref{eq:src-pair},
+\begin{equation}\label{eq:src-Ddiff}
+ [\Delta_j D]_{j,2}\lesssim (r_j/M)(B^2+\sqrt M B).
+\end{equation}
+In particular the two time derivatives on $s_j$ paired with
+$q_j$ cost at most $CM^{-1}M^{3/2}B\|q_j\|_2$.
+The same holds with $s_{j-1}$, and a derivative on $q_j$
+itself only uses the first derivative in the bracket.
+No $L^2$ estimate of $\partial_t^2 q_j$ is needed.
+
+Finally difference the coefficient, connection and spatial
+row successively in \eqref{eq:src-product}. The three bounds give
+\[
+ [\Delta_j F_{\rm src}]_{j,2}
+ \lesssim r_j\left(\frac{B^2\Lambda_j}{M}
+      +\frac{(B^2+\sqrt M B)\Lambda_j}{M}+B^2\right)
+ \lesssim r_j B^2 .
+\]
+For the terms with $B^2$ use $\Lambda_j/M\lesssim E_t$.
+For the other term use $\Lambda_j/\sqrt M\lesssim B$.
+This proves both estimates even for large $B$, with the
+zero preceding array at $j=0$. No Fourier support was assigned
+to a source increment.
+
+On each fixed smooth graph, \eqref{eq:src-solved} gives
+$\partial_tq\in C(J,H^\infty)$, so $\beta_j$ decays faster
+than any power of $\mu_j$ uniformly on $J$ and $B$ is bounded
+there. Thus \eqref{eq:src-main} implies absolute convergence
+through one derivative in $C(J,L^2)$. The smooth frame convergence,
+$s_j\to q$ and \eqref{eq:src-solved} in \eqref{eq:src-form}
+identify the limit with $F_{\rm src}$. Only this convergence
+argument uses higher norms.
+\end{proof}
+
+\section{A time tilt and the sharp powers}\label{sec:src-test}
+
+Take any admissible plane with a nonzero time component
+$\ell_0=\kappa\ne0$. Let $\psi$ be real even Schwartz,
+with Fourier support in $|\xi|<1/4$, $\psi(0)=1$ and
+$\Delta_x\psi(0)=0$. Starting with any even such bump $\psi_0$
+of value one without the Laplacian condition, take
+$\psi=(4\psi_0(x/2)-\psi_0(x))/3$. For dyadic $\lambda\ge8M$ take
+\begin{equation}\label{eq:src-test}
+ F(0)=0,\quad
+ \partial_t F(0)=V=A\psi(Mx)\cos(\lambda x_1),\qquad
+ A=\eta M^{3/2}\lambda^{-1-\gamma}
+\end{equation}
+with $\eta>0$ sufficiently small.
+These are compatible data with $E_0\simeq\eta$ by scaling.
+The short existence argument in
+\href{frame.tex}{the frame estimate, Section 3.1} with frequency
+radius $2\lambda$ gives smooth exact graphs on either side of
+this face with $\sup_J E_t\lesssim\eta$. Timelikeness follows
+by smallness. The examples need no common lower bound on $|J|$.
+
+To compute at the face let $h=\ell_{\rm sp}$, $d=1-|h|^2$.
+For nearby times write $V=q_{\rm t}$, $W=q_{\rm sp}$ and
+$z=\partial_x V$. With $\beta_{\rm sh}$ the shift,
+block inversion of \eqref{eq:src-metric} gives
+\[
+ \begin{aligned}
+ g&=I_3+h\otimes W+W\otimes h+W\otimes W,\qquad
+ \beta_{\rm sh}=g^{-1}((\kappa+V)W+Vh),\\
+ \partial_t V&=2\beta_{\rm sh}\cdot z+
+ (n^2g^{ik}-\beta_{\rm sh}^i\beta_{\rm sh}^k)\partial_i W_k .
+ \end{aligned}
+\]
+At the face $W=0$, $\partial_t W=z$, so $n^2=1-2\kappa V-d V^2$,
+$\beta_{\rm sh}=Vh$ and $\partial_t V=2V h\cdot z$.
+Differentiating the shift gives
+$\partial_t\beta_{\rm sh}=(\kappa+dV)z+Vh(h\cdot z)$.
+Thus, at this face,
+\[
+ \begin{aligned}
+ \partial_t^2 V
+ &=n^2\Delta_x V+3V^2(h\cdot\partial_x)^2 V
+   +2(\kappa+dV)|z|^2+6V(h\cdot z)^2\\
+ &=\operatorname{div}_x(n^2 z+3V^2 h(h\cdot z))
+   +4(\kappa+dV)|z|^2 .
+ \end{aligned}
+\]
+The vector in the divergence has entries
+$(A^i\partial_t q)_{\rm t}$, so the last term is
+$\mathcal R_{\rm t}$. All additional terms from $h$ are cubic.
+The cutoff $\mathsf S_j$ kills the linear and cubic terms and
+all quadratic harmonics at $\pm2\lambda$. It passes the remaining
+quadratic envelopes since their Fourier support lies within
+radius $M/2$. At zero the retained parts of $|\partial_x V|^2$
+and $V\Delta_x V$ are $A^2\lambda^2/2$ and $-A^2\lambda^2/2$
+by the vanishing gradient and Laplacian of the envelope. Hence
+\begin{equation}\label{eq:src-obstruction}
+ (\partial_t^2 s_j)_{\rm t}(0,0)
+   =(\mathsf S_j\mathcal R_{\rm t})(0,0)
+   =2\kappa A^2\lambda^2 .
+\end{equation}
+The finitely many occupied blocks have $\mu_k\simeq\lambda$.
+The kernel bounds and reconstruction at zero imply
+$B=B_{>j}\simeq\sqrt\lambda A$, $E_{>j}\simeq E_0$ and
+$\Lambda_j\simeq MA$ on this face.
+
+At $\lambda=8M$ the magnitude in \eqref{eq:src-obstruction}
+is comparable to $|\kappa| M^{3/2-\delta}E_0 B$.
+This tests the isolated residual in \eqref{eq:src-residual}.
+The ratio to $M\Lambda_j$ is comparable to
+$|\kappa|\eta\lambda^{1-\gamma}/\sqrt M$, unbounded already at
+$M=1$ as $\lambda$ tends to infinity.
+
+For the mixed estimate take $\lambda$ rounded up to a dyadic
+frequency from
+\[
+ C_* M^\vartheta (|\kappa|\eta)^{-2\vartheta}.
+\]
+The ratio to $M\Lambda_j$ is now comparable to $C_*^{1-\gamma}$.
+Fix $C_*$ sufficiently large against any proposed constant
+multiplying $M\Lambda_j$. After subtracting that term we retain
+at least half of the magnitude in \eqref{eq:src-obstruction}.
+Dividing the latter by $B$ gives size
+\[
+ |\kappa|\eta M^{3/2}\lambda^{-\delta}
+ \simeq C_*^{-\delta} M^{3/2}
+             (|\kappa|\eta M^{-\delta})^\vartheta .
+\]
+Thus in \eqref{eq:src-mixed} the power of $M$ cannot be reduced
+with the other powers fixed, by sending $M$ to infinity.
+Nor can the power of $E_{>j}$ be increased, by sending $\eta$ to
+zero. The same test applies to $|\ell_0|$ if arbitrarily small
+nonzero time components are allowed. The source argument itself used
+only \eqref{eq:src-residual}.
+
+\begin{remark}
+The estimates are on a given smooth graph. To recover propagation
+one still has to control translations, reconstruct the slope
+from the columns and estimate the block suprema on the interval.
+The range of these lemmas includes $\gamma=2/3$. The unweighted
+Cauchy problem at that equality remains open.
+\end{remark}
+\end{document}

@@ -1,0 +1,180 @@
+\section{An operator bound at fixed time}\label{sec:operator}
+
+To estimate \eqref{eq:waveerr} we need a bound on oscillatory
+integrals at each time. The optical function will be constructed
+on a smoothed graph and then corrected by the height discarded
+in the smoothing. This height is small compared with the
+smoothing radius, but it can be large compared with a wavelength.
+We keep the correction in the phase throughout.
+
+\subsection{The estimate}\label{sec:column}
+Fix $\lambda\ge M\ge1$ and a compact annulus
+$\mathcal A=\{\zeta:c_1\le|\zeta|\le c_2\}$ with $0<c_1<c_2$. For smooth $a(x,\xi)$ write
+\[
+ [a]_{k,l}=\max_{|\alpha|\le k,\,|\beta|\le l}
+ \sup_{x,\,\xi/\lambda\in\mathcal A}
+ \big|(M^{-1}\partial_x)^\alpha(M\partial_\xi)^\beta a\big| .
+\]
+The spatial dimension is two. Use the unitary Fourier
+transform with factor $(2\pi)^{-1}$.
+
+\begin{lemma}\label{lem:column}
+Let $\Phi=U+hC$, where $U,C$ are smooth real functions of
+$(x,\xi)$ for $\xi\ne0$, positively homogeneous of degree
+one in $\xi$, and $h=h(x)$ is real and $C^1$.
+Assume
+\begin{equation}\label{eq:mixed}
+ [\partial_\xi C]_{4,3}\le C_0,\qquad
+ [\partial_x\partial_\xi U-I_2]_{3,3}
+       +M\|h\|_\infty+\|\widehat{\partial_x h}\|_1\le\tau .
+\end{equation}
+For $\tau$ sufficiently small depending only on $C_0$ and
+$\mathcal A$, and smooth amplitudes supported in
+$\xi/\lambda\in\mathcal A$,
+\begin{equation}\label{eq:oscillator}
+ \left\|\frac1{2\pi}\int e^{i\Phi(x,\xi)}
+                   a(x,\xi)f(\xi)\,d\xi\right\|_{L^2_x}
+       \lesssim_{C_0,\mathcal A} [a]_{3,3}\|f\|_{L^2_\xi} .
+\end{equation}
+The output is unrestricted.
+\end{lemma}
+
+\subsection{Separation on a pair of cubes}\label{sec:separate}
+For two cubes $Q,Q'$ of side $M^{-1}$ with parallel coordinate
+axes, consider representations on $Q\times Q'$ of the form
+\begin{equation}\label{eq:sep}
+\begin{aligned}
+ b(x,y,\xi)&=\int f_\alpha(x)g_\alpha(y)m_\alpha(\xi)\,d\mu(\alpha),\\
+ \int\|f_\alpha\|_\infty\|g_\alpha\|_\infty
+       \|m_\alpha\|_\infty\,d|\mu|(\alpha)&\le H .
+\end{aligned}
+\end{equation}
+We call $H$ a bound for the size of this representation.
+The frequency supremum is taken either on the given annulus
+or on the whole punctured plane, as specified below. Bounds
+add for sums and multiply for products by using disjoint
+unions and product measures. This includes countable sums
+with summable bounds.
+
+Write $\langle b\rangle$ for the mean of $b(z,\xi)$ along
+$z=y+l(x-y)$, $0\le l\le1$. If $b$ and its first three
+scaled spatial derivatives are bounded by $H_1$, its values
+at either endpoint and its mean admit representations of
+size $O(H_1)$, uniformly even for widely separated cubes.
+Indeed, for fixed $l$ the point $z$ stays in the cube of
+side $M^{-1}$ about the interpolated center $z_l$.
+Cut off smoothly in a larger fixed box in $M(z-z_l)$ and
+expand periodically there. Three integrations by parts in
+a largest Fourier coordinate bound the coefficients by
+$C H_1(1+|k|)^{-3}$, $k\in\mathbb Z^2$, uniformly in
+$\xi,l$. Each exponential splits into two modulations of
+modulus one. Sum over $k$ and integrate in $l$.
+We will also use the exact representation
+\[
+ \langle\partial_x h\rangle=\frac1{2\pi}
+   \int_0^1\!\!\int \widehat{\partial_x h}(\zeta)
+      e^{ilx\cdot\zeta}e^{i(1-l)y\cdot\zeta}\,d\zeta\,dl ,
+\]
+of size $O(\tau)$ by \eqref{eq:mixed}.
+
+\subsection{A positive frequency weight}\label{sec:weight}
+Put $W(\xi)=(1+|\xi|^2/\lambda^2)^{-2}$ and let $S_Q$ be
+the operator on the left of \eqref{eq:oscillator} with amplitude
+$\mathbf1_Q(x)W(\xi)^{1/2}$. This operator is Hilbert--Schmidt
+since $W$ is integrable. Our first aim is a uniform bound
+on $\|S_Q\|$. On $Q\times Q'$ a kernel
+\[
+   (2\pi)^{-2}\int e^{i(\Phi(x,\xi)-\Phi(y,\xi))}
+                    W(\xi)b(x,y,\xi)\,d\xi
+\]
+has operator norm at most $H\|S_Q\|\|S_{Q'}\|$ when
+\eqref{eq:sep} holds on all frequencies. Each term factors
+as $f_\alpha S_Q m_\alpha S_{Q'}^*g_\alpha$ with outside
+factors acting by multiplication. The absolute bounds and
+integrability of $W$ justify this identity on test functions.
+
+On a single cube introduce
+\[
+ \mathfrak p=\langle\partial_x U-\xi\rangle+
+       h(y)\langle\partial_x C\rangle+
+       \langle\partial_x h\rangle C(x,\xi).
+\]
+Inserting $h(y)C(x,\xi)$ shows that the phase difference is
+exactly $(x-y)\cdot(\xi+\mathfrak p)$. Every entry of $\partial_\xi \mathfrak p$
+has a representation of size $O_{C_0}(\tau)$ on all
+frequencies. Indeed the degree zero quantities in
+\eqref{eq:mixed} obey their pure spatial derivative bounds
+on every ray. Use the segment expansions above, grouping
+$Mh(y)$ with $M^{-1}\partial_x\partial_\xi C$ in the
+middle term. Euler's identity gives the same bound for
+$\mathfrak p/|\xi|$ by multiplication with $\xi/|\xi|$.
+In particular the map $\xi\mapsto\xi+\mathfrak p$ is a diffeomorphism
+away from zero with positive Jacobian. Extending $\mathfrak p$ by
+zero at zero, the derivative bound gives a global Lipschitz
+constant less than $1/2$ by splitting any segment through
+zero. Invertibility follows by contraction.
+
+Change frequency by this map in the kernel of the flat
+multiplier $\mathbf1_Q W(D_x)\mathbf1_Q$. Subtracting from
+$S_QS_Q^*$ gives the preceding weighted kernel with
+\[
+ b=1-\det(I_2+\partial_\xi \mathfrak p)(1+d)^{-2},\qquad
+ d=\frac{2\xi\cdot \mathfrak p+|\mathfrak p|^2}{\lambda^2+|\xi|^2}.
+\]
+The factors $\det(I_2+\partial_\xi \mathfrak p)-1$ and $d$ both
+have representations of size $O_{C_0}(\tau)$. Thus the
+series $\sum_{l\ge0}(-1)^l(l+1)d^l$ for $(1+d)^{-2}$
+converges absolutely in \eqref{eq:sep}. After cancellation
+of the constant term, $b$ has size less than $1/2$ for
+$\tau$ small. Plancherel now gives the finite inequality
+\[
+              \|S_Q\|^2\le1+\tfrac12\|S_Q\|^2 .
+\]
+The weight has allowed us to take a ratio at every frequency,
+including across the edges of the input annulus.
+
+\subsection{Summing over cubes}\label{sec:sumcubes}
+Let $T_Q$ denote the restriction of the operator in
+\eqref{eq:oscillator} to the output cube $Q$. For centers
+$x_0,y_0$ of $Q,Q'$ set $R=M|x_0-y_0|$. We show
+\begin{equation}\label{eq:cubepair}
+        \|T_QT_{Q'}^*\|\lesssim(1+R)^{-3}[a]_{3,3}^2 .
+\end{equation}
+For bounded $R$ apply \eqref{eq:sep} to
+$a(x,\xi)\overline{a(y,\xi)}/W(\xi)$, using the endpoint
+expansions and the bounded reciprocal on the support.
+
+For large $R$ set $\omega=(x_0-y_0)/|x_0-y_0|$,
+$D=M\omega\cdot\partial_\xi$ and
+$v=D(\Phi(x,\xi)-\Phi(y,\xi))/R$. On the annulus the
+functions $D^k(v-1)$ for $0\le k\le3$ have representations
+of size $\lesssim_{C_0}(\tau+R^{-1})$. Indeed
+\[
+ v=\frac{M}{R}(x-y)\cdot
+      \langle\partial_x(\omega\cdot\partial_\xi U)\rangle
+           +\frac{h(x)DC(x,\xi)-h(y)DC(y,\xi)}{R}.
+\]
+In the first term the identity matrix contributes one up to
+the two center offsets of size $O(R^{-1})$. The other
+matrix entries use the segment expansion with the mixed
+bounds in \eqref{eq:mixed}. In the last term keep $Mh$
+as an endpoint multiplier. For $\tau$ small and $R$ large
+the size for $v-1$ is less than $1/2$, so the geometric
+series for $1/v$ and the differentiated reciprocal formulas
+give bounded sizes through three $D$ derivatives.
+
+Starting from $a(x,\xi)\overline{a(y,\xi)}$, integrate
+three times by parts in frequency. Each step replaces an
+amplitude $b$ by $-D(b/(iRv))$. The original cutoff is
+smooth, so there is no boundary term. The resulting
+amplitude divided by $W$ has size $O(R^{-3}[a]_{3,3}^2)$
+by the product rule and the endpoint expansions. Extend
+the frequency factors by zero outside the annulus at this
+stage. The weighted kernel bound proves \eqref{eq:cubepair}.
+Finally tile the plane by half-open cubes and restrict the
+output first to any finite subcollection. The squared norm
+of the restricted operator is bounded by the norm of the
+matrix of paired operators. Summing \eqref{eq:cubepair}
+on the sequence of spatial $L^2$ norms uses
+$\sum_{k\in\mathbb Z^2}(1+|k|)^{-3}<\infty$. Exhaustion
+gives Lemma~\ref{lem:column}.

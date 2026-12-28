@@ -1,0 +1,357 @@
+\section{Projecting the principal average}\label{sec:projection}
+
+We prove \eqref{eq:recnext}. There are two operations to
+separate. We first pass the spatial projection through the
+evaluation of a profile at a point of the graph. We then
+estimate the projected family, using the equations only
+for fixed profiles.
+
+Use the graph, $J$, $J'$, $G$ and the tests of
+Section~\ref{sec:recovery}. In particular assume \eqref{eq:framehyp}
+and take $r=2^{-j}\le c_*|J|$, $j\ge1$. Let
+$\lambda=r^{-1}$ and $Q_\lambda=Q_{\rm out}(D_x/\lambda)$
+with $Q_{\rm out}$ smooth and compactly supported in an
+annulus. The output projection acts on coordinate components.
+Keep one grid of closed cells $C_k$ of length $r$ on the
+whole slab $I$. For a closed subinterval $K\subset I$ of
+positive length put
+\begin{equation}\label{eq:projectnorm}
+\begin{aligned}
+ \mathcal E_K(H)&=\sup_K\|H(t)\|_2+\|\mathcal L H\|_{L^1_KL^2_x},\\
+ \mathcal N_K(V)&=r\left(\sum_k\sup_{t\in K\cap C_k}
+                                     \|V(t)\|_\infty^4\right)^{1/4},\\
+ \mathfrak S&=\sup_{K,H}
+       \frac{\mathcal N_K(Q_\lambda H)}{\mathcal E_K(H)} .
+\end{aligned}
+\end{equation}
+The last supremum is over these intervals and the one-forms
+of Proposition~\ref{prop:formenergy} on them with positive
+denominator. Empty intersections contribute zero.
+By \eqref{eq:formenergy} the traces are continuous into
+$L^2_x$. The spatial kernel has $L^2$ norm at most $C_Q/r$,
+so $Q_\lambda H$ is continuous into bounded continuous
+functions and
+\begin{equation}\label{eq:projectfinite}
+ \mathfrak S\le C_Q(2+|I|/r)^{1/4}<\infty .
+\end{equation}
+Here we counted the cells meeting $I$, including its two
+endpoints. No uniform estimate for $\mathfrak S$ is assumed.
+
+Write $A_j(P)=e^{(j)}(P)$, $K_*=K_{I_3}$ and
+$L_p=|p|+\varepsilon$. The profile $K_a$ is defined by
+\eqref{eq:profileA} for a matrix parameter $a$ near $I_3$.
+All the averages use the actual chord, volume and coframe.
+In particular the identity parameter fixes only the profile.
+
+\begin{proposition}\label{prop:projected}
+On either closed half, under \eqref{eq:slab},
+\begin{equation}\label{eq:projectbound}
+\begin{aligned}
+ &\mathcal N_{J'}\big(Q_\lambda(\varrho^{-1}G_{K_{A_j}}-G_{K_*})\big)\\
+ &\qquad\lesssim_{\psi,Q} L_p\varepsilon
+    \big(\mathfrak S\mathcal E_J(G)+r^{1/6}E_G\big).
+\end{aligned}
+\end{equation}
+This holds for arbitrary grid origin and either midpoint
+value, uniformly in the scale, intervals and higher norms
+of the graph. The input may have nonzero curl and arbitrary
+frequency support.
+\end{proposition}
+
+We use the short interval assumptions only at the end.
+In particular the next two estimates hold under
+\eqref{eq:framehyp} alone with the stated support conditions.
+
+\subsection{Variation at the projection scale}\label{sec:projvariation}
+
+Let $P=(t,x)$, $v=s_j(P)$, $W=J\cap[t-C_0r,t+C_0r]$ and
+\[
+ \mathfrak m_j(t)=r\min_{\sigma\in W}\Lambda_j(\sigma),\qquad
+ W_{1/r}(y)=r^{-2}\langle y/r\rangle^{-10}.
+\]
+Here $\Lambda_j$ is the weighted block sum of
+Section~\ref{sec:cutoffrates}. In particular
+$\mathfrak m_j(t)\lesssim\varepsilon r^{1/3}$ by \eqref{eq:blocksum}.
+We need
+\begin{equation}\label{eq:projvariation}
+\begin{aligned}
+ \|A_j(t)-I_3\|_\infty &\lesssim L_p\varepsilon,\\
+ r\|\partial_x A_j(t)\|_\infty &\lesssim L_p \mathfrak m_j(t),\\
+ \left(\int W_{1/r}(y)
+ \left|\varrho^{-1}(t,x-y)-\det A_j(P)\right|^2dy\right)^{1/2}
+    &\lesssim L_p \mathfrak m_j(t).
+\end{aligned}
+\end{equation}
+In the last line we have frozen the density at the partial
+slope. The full density at $P$ would require an estimate of
+the high frequencies at one point.
+
+Indeed $|U_{s_k}|\lesssim L_p$ by \eqref{eq:plane}.
+The transitions \eqref{eq:projectstep} differ from the
+identity by at most $C L_p d_k(t)$. Their product gives
+$|Y_j-I_3|\lesssim L_p\varepsilon$ since
+$\sum_k d_k(t)\lesssim\varepsilon$. The Gram factor in
+\eqref{eq:gramframe} differs from $I_3$ by $O(\varepsilon^2)$.
+This proves the first line.
+
+For any $\sigma\in W$ and $0\le k\le j$ we have
+$\|\partial s_k(t)\|_\infty\lesssim\Lambda_k(\sigma)$
+by \eqref{eq:nearby}. Applying \eqref{eq:framerecurrence}
+before estimating the derivatives, and using monotonicity
+in $k$, gives
+\[
+ \|D_{\alpha,j}(t)\|_\infty
+   \lesssim\sum_{k\le j}d_k(t)\Lambda_k(\sigma)
+   \lesssim\varepsilon\Lambda_j(\sigma).
+\]
+The calculation following \eqref{eq:gramframe} gives the
+same estimate for $\bD^{s_j}_\alpha e^{(j)}$.
+Passing to the ordinary derivative costs at most
+$C L_p\Lambda_j(\sigma)$ by the connection formula for
+the slope $s_j$. Taking the minimum proves the second line.
+
+Finally take $q_*=q(\sigma,x)$ in \eqref{eq:localvariation}
+at scale $r^{-1}$. The kernel of $\mathsf S_j$ preserves
+constants and is bounded in absolute value by $C W_{1/r}$.
+It follows that
+\[
+ |v-q_*|+
+ \left(\int W_{1/r}(y)|q(t,x-y)-q_*|^2dy\right)^{1/2}
+ \lesssim r\Lambda_j(\sigma).
+\]
+Use $\det A_j(P)=\varrho_v^{-1}$,
+$D_v\varrho_v^{-1}=-\varrho_v^{-1} U_v$ and $|U_v|\lesssim L_p$
+on the ball of radius $C\varepsilon$ containing both slopes.
+This proves the last line of
+\eqref{eq:projvariation}.
+
+\subsection{The projection error}\label{sec:projerror}
+
+For a fixed parameter let
+\[
+ F_j(a;P)=G_{K_a}(P),\qquad
+ H_j(a;P)=(\det a)\big(Q_\lambda F_j(a;\cdot)\big)(P).
+\]
+In $F_j(a;P)$ the chord at $P$ still uses $A_j(P)$.
+Define the error $\mathcal C_j$ by
+\begin{equation}\label{eq:projsplit}
+ Q_\lambda(\varrho^{-1}G_{K_{A_j}})(P)
+     =H_j(A_j(P);P)+\mathcal C_j(P).
+\end{equation}
+The full density in the left side is evaluated before
+projection. We claim
+\begin{equation}\label{eq:projerror}
+ \|\mathcal C_j(t)\|_2+r\|\mathcal C_j(t)\|_\infty
+       \lesssim_{\psi,Q} L_p \mathfrak m_j(t) E_G .
+\end{equation}
+
+First, $G_K$ is linear in $K$, including the subtraction
+$m_K B_{\kappa_0}/m_{\kappa_0}$ since $\kappa_0$ is fixed.
+For $a$ in a fixed closed cube about $I_3$ as in
+Section~\ref{sec:frozenmoments}, the profiles and their
+parameter derivatives have a common support. Differentiating
+with respect to $a$ changes only the profile.
+Thus \eqref{eq:zerokernel} gives
+\begin{equation}\label{eq:projmajorant}
+\begin{aligned}
+ |F_j(a;P)|+|\partial_a F_j(a;P)|
+ &\lesssim_\psi M_j(P),\\
+ M_j(P)&=\int_{t+\tau\in J}\beta_r(h)|G(P+h)|\,dh,\qquad
+ \sup_{J'}\|M_j(t)\|_2\lesssim E_G .
+\end{aligned}
+\end{equation}
+Here $\beta_r$ is the majorant of Section~\ref{sec:scalarcomm}.
+The last bound follows by spatial translation and Minkowski.
+The same argument applies to any fixed number of parameter
+derivatives. The single majorant is important when the
+parameter varies inside the spatial integral.
+
+Write $P_y=(t,x-y)$ and let $k_r(y)=r^{-2}k(y/r)$ be
+the convolution kernel of $Q_\lambda$. In the integral for
+$\mathcal C_j(P)$ the factor multiplying $k_r(y)$ is
+\[
+ \varrho^{-1}(P_y)F_j(A_j(P_y);P_y)
+     -\det A_j(P)\, F_j(A_j(P);P_y).
+\]
+By \eqref{eq:projmajorant} its absolute value is bounded by
+$C_\psi M_j(P_y)\Delta(P,y)$, where
+\[
+ \Delta(P,y)=|\varrho^{-1}(P_y)-\det A_j(P)|
+                         +|A_j(P_y)-A_j(P)|.
+\]
+As $k$ is rapidly decreasing, $|k_r|\lesssim_Q W_{1/r}$.
+Use \eqref{eq:projvariation} for the first term and
+$|y|\|\partial_x A_j(t)\|_\infty$ for the second to obtain
+\[
+ \int |k_r(y)|\Delta(P,y)^2\,dy
+       \lesssim_Q L_p^2 \mathfrak m_j(t)^2 .
+\]
+Cauchy--Schwarz now gives
+\[
+ |\mathcal C_j(P)|\lesssim_{\psi,Q}
+     L_p \mathfrak m_j(t)\big(|k_r|* M_j(t)^2\big)(x)^{1/2}.
+\]
+The convolution has $L^1_x$ norm at most $C_Q E_G^2$
+and supremum at most $C_Q r^{-2}E_G^2$, proving
+\eqref{eq:projerror}. This proof uses the full spatial
+kernel, including high inputs returning to the output annulus.
+
+There is a joint estimate for this error and that of
+Section~\ref{sec:recovery}. For the scales and cells of
+Corollary~\ref{cor:recscales} define
+\[
+ D_j(P)=Q_\lambda P_r^\psi G(P)-H_j(A_j(P);P)
+       =Q_\lambda\mathcal R_{G,j}(P)+\mathcal C_j(P),
+ \qquad r=r_j,\quad\lambda=2^j .
+\]
+Then
+\begin{equation}\label{eq:projgrid}
+\begin{aligned}
+ &\left(\sum_{j,k}\sup_{t\in C_{j,k}\cap J'}
+    \big(\|D_j(t)\|_2+r_j\|D_j(t)\|_\infty\big)^2\right)^{1/2}\\
+ &\qquad\lesssim_{\psi,Q}\mathcal F_G+L_p\mathcal I(J)^{1/2}E_G .
+\end{aligned}
+\end{equation}
+Indeed $\mathfrak m_j(t)^2\le r_j\int_{J_{j,k}}\Lambda_j^2$ on
+each cell, with $J_{j,k}$ its enlargement as in the proof
+of \eqref{eq:recscales}. Sum \eqref{eq:projerror} in squares,
+using bounded overlap for each $j$ and
+$\sum_j 2^{-j}\Lambda_j^2\lesssim B^2$ by \eqref{eq:blocktime}.
+For the other term use $\|Q_\lambda f\|_2+
+r\|Q_\lambda f\|_\infty\lesssim_Q\|f\|_2$ in \eqref{eq:recscales}.
+The same graph, form, intervals and tests are used at every
+scale. The grid origins may vary with $j$. The estimate
+concerns the error. The parameter in $H_j$ has yet to be
+estimated.
+
+\subsection{Evaluation after projection}\label{sec:projevaluate}
+
+We use a parameter estimate which takes account of the
+fourth power in \eqref{eq:projectnorm}. If $\mathcal A$
+is the cube of radius $h>0$ about $I_3$ in the nine matrix
+entries and $f$ is smooth there, then
+\begin{equation}\label{eq:projcube}
+ \sup_{a\in\mathcal A}|f(a)-f(I_3)|
+ \lesssim\sum_{m=1}^3 h^m
+    \left(\frac1{|\mathcal A|}\int_{\mathcal A}
+                |\partial_a^m f(b)|^4\,db\right)^{1/4}.
+\end{equation}
+To see this, expand $f(a)$ to order two about $b$ and
+average in $b$. Subtract the same formula at $I_3$.
+The constant term drops out. The next two terms satisfy
+the bound by Hölder's inequality. In the integral remainder
+the third derivative is evaluated at $a+s(b-a)$ with weight
+$s^2/2$, $0<s<1$. The normalized fourth root of the integral
+of its fourth power costs at most $s^{-9/4}$ times the
+corresponding quantity on $\mathcal A$, by the change of
+variables and convexity. Thus the remaining integral in
+$s$ is bounded by a constant times $\int_0^1 s^{-1/4}\,ds$.
+
+Apply this with $h=C L_p\varepsilon$, large enough to
+contain the range of $A_j-I_3$ in the centered coordinates
+and small enough for \eqref{eq:projmajorant}. If $h=0$ the
+parameter is constant. For every fixed $a$ and every
+multi-index $|\alpha|\le3$,
+\[
+ \partial_a^\alpha H_j(a;\cdot)=Q_\lambda G_{K_{a,\alpha}},
+ \qquad K_{a,\alpha}=\partial_a^\alpha\big((\det a) K_a\big).
+\]
+Indeed the difference quotients of profiles converge in
+$C^1$ on the common box. By \eqref{eq:formaverage} the
+corresponding forms converge in the supremum of the slice
+$L^2$ norms, and after projection uniformly in $t,x$ at
+fixed $\lambda$. The derivative profiles have uniformly
+bounded $C^1$ norms by Section~\ref{sec:frozenmoments}.
+Their averages are locally $C^1$ up to the faces of $J'$
+by Section~\ref{sec:scalarcomm}. Applying the definition
+of $\mathfrak S$ on $J'$ itself and then \eqref{eq:formaverage}
+gives
+\begin{equation}\label{eq:projfixed}
+ \mathcal N_{J'}(\partial_a^\alpha H_j(a;\cdot))
+ \lesssim_\psi \mathfrak S
+         \big((1+\mathcal I(J))E_G+\mathcal F_G\big).
+\end{equation}
+The zero denominator case gives a vanishing form.
+
+In \eqref{eq:projcube} take $f(a)=H_j(a;P)$ for each $P$.
+For each of the three orders, move the supremum over the
+cell and space inside the positive integral, then sum fourth
+powers in the cells. The resulting fourth power of the
+grid norm under the parameter average is bounded by
+\eqref{eq:projfixed}. The suprema are measurable by continuity.
+Since $h\le1$, we obtain
+\begin{equation}\label{eq:projevaluation}
+\begin{aligned}
+ &\mathcal N_{J'}\big(H_j(A_j(\cdot);\cdot)-Q_\lambda G_{K_*}\big)\\
+ &\qquad\lesssim_\psi L_p\varepsilon\,\mathfrak S
+           \big((1+\mathcal I(J))E_G+\mathcal F_G\big).
+\end{aligned}
+\end{equation}
+Only the fixed forms in \eqref{eq:projfixed} were
+differentiated on the graph. Neither a derivative of the
+evaluated profile nor a spatial parity assumption on $K_a$
+occurs in this argument.
+
+\subsection{Reduction to one fixed profile}\label{sec:projreduce}
+
+At a single scale \eqref{eq:projerror} and the cell count give
+\[
+ \mathcal N_{J'}(\mathcal C_j)
+ \lesssim_{\psi,Q} L_p\varepsilon
+              r^{1/3}(2+|J'|/r)^{1/4}E_G .
+\]
+Now impose \eqref{eq:slab}. Then $\mathcal I(J)\le1$ and
+$r^{1/3}(2+|J'|/r)^{1/4}\lesssim r^{1/6}$.
+Using \eqref{eq:projsplit} and \eqref{eq:projevaluation}
+proves Proposition~\ref{prop:projected}, hence \eqref{eq:recnext}.
+
+The remaining error is controlled on the same grid. Indeed
+\eqref{eq:recgrid} and the spatial kernel bound imply
+\[
+ \mathcal N_{J'}(Q_\lambda\mathcal R_{G,j})
+ \lesssim_{\psi,Q}\mathcal F_G+L_p\mathcal I(J)^{1/2}E_G
+\]
+since the fourth power sum is controlled by the square sum.
+Writing $G_*=G_{K_*}$, we conclude
+\begin{equation}\label{eq:projreduce}
+\begin{aligned}
+ \mathcal N_{J'}(Q_\lambda P_r^\psi G)
+  &\le\mathcal N_{J'}(Q_\lambda G_*)\\
+  &\quad+C_{\psi,Q}(1+L_p\varepsilon\mathfrak S)\mathcal E_J(G).
+\end{aligned}
+\end{equation}
+
+For the given output we may fix $\psi$ so that
+\begin{equation}\label{eq:projtest}
+ \|Q_\lambda G(t)\|_\infty\le
+                  \tfrac43\|Q_\lambda P_r^\psi G(t)\|_\infty .
+\end{equation}
+Indeed choose a smooth real even annular multiplier equal
+to one on the support of $Q_{\rm out}$. Its unit scale
+convolution kernel is even, rapidly decreasing and of
+integral zero. Truncate it smoothly and evenly with discarded
+$L^1$ norm less than $1/8$. Subtract the integral of the
+truncation times an even nonnegative smooth compactly
+supported unit mass. The resulting $\psi$ has integral zero
+and differs from the original kernel by less than $1/4$ in
+$L^1$. Apply the difference to $Q_\lambda G(t)$ and commute
+the spatial convolutions. This choice precedes the support
+and smallness choices in Section~\ref{sec:recovery}.
+
+The next estimate concerns $G_*$ at a single trace. Let
+$\Pi$ be the orthogonal spatial projection on
+$a_0\lambda\le|\xi|\le A_0\lambda$, $0<a_0<1<A_0$,
+and let $\mathbb P_\perp$ have symbol
+$I_2-\xi\xi^T/|\xi|^2$ for $\xi\ne0$, with value zero at zero.
+The goal, with constant independent of the band edges, is
+\begin{equation}\label{eq:projtracenext}
+\begin{aligned}
+ &\sup_{s\in J'}\big(\|(1-\Pi)G_*(s)\|_2+
+                  \|\mathbb P_\perp(G_*)_{\rm sp}(s)\|_2\big)\\
+ &\quad\lesssim_\psi (L_p\varepsilon+a_0^2+A_0^{-2})E_G
+                         +\|(dG)_{12}\|_{L^1_J L^2_x}.
+\end{aligned}
+\end{equation}
+The transverse part here uses only the two spatial entries.
+We have yet to compare the remaining data with a scalar
+wave and obtain a uniform bound on $\mathfrak S$.

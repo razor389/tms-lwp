@@ -1,0 +1,174 @@
+\documentclass[11pt,letterpaper,reqno,twoside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in,top=1.08in,headheight=14pt,headsep=18pt]{geometry}
+\usepackage{../../../tex/krs}
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+
+\title{Supplementary notes on timelike minimal graphs}
+\author{Verification draft}
+\date{25 December 2026}
+\begin{document}
+\begin{abstract}
+These notes locate the stronger results of the research
+manuscript D70. They concern observation of waves, quantitative
+comparison and the choice of second datum. The page numbers
+in the text refer to D70. The statements retain the review
+status of that manuscript and are independent of the endpoint
+verification in progress.
+\end{abstract}
+\maketitle
+\tableofcontents
+
+\section{Observation, concentration and sharpness}\label{sup-observation}
+
+The endpoint argument asks for an ordinary $L^2$ estimate
+in time on one spatial annulus. On the slab below, Hölder
+would convert the fourth-power bound to that norm with
+factor $|I|^{1/4}$. Thus $\lambda^{3/4}|I|^{1/4}\lesssim
+\lambda^{2/3}$. The stronger observation results are
+kept separately here.
+
+\subsection{Varying the observation measure}\label{sup-observation1}
+
+On a smooth exact normalized graph with small $H^{4/3}$ slope
+and $\max(|I|,\mathcal I(I))\le\delta\lambda^{-1/3}$, let $r=\lambda^{-1}$ and set
+$m_r(\mu)=\sup_s\mu([s,s+r])$ for a finite positive measure
+supported on the interval. D70 Section~9 (p.~29)
+gives the comparison wave bound with factor
+$\lambda m_r(\mu)^{1/4}$ in $L^{4,2}(\mu)$. The annulus is
+at the input of this wave. For the one-form estimate of
+Section~19 (p.~75) it is at the output.
+Taking $\mu$ to be time measure restricted to a set of
+length $h$ gives the factor
+$\lambda^{3/4}\min(1,(\lambda h)^{1/4})$ directly.
+The graph hypotheses continue to use $dt$.
+
+\subsection{Lower bounds on one interval}\label{sup-observation2}
+
+On the flat cone a phase strip of height $\lambda^{-1}$ at
+separation $\tau$ has angular width comparable to
+$\min(1,(\lambda\tau)^{-1/2})$. This follows by solving
+$\tau(1-\cos\theta)\le\lambda^{-1}$. At length
+$\delta\lambda^{-1/3}$ the width has order $\lambda^{-1/3}$
+for fixed $\delta$. The corresponding concentration test is
+in Section~10 (p.~31).
+
+The exact-wave version is a separate assertion. For a
+nontrivial output projector and real free waves on the
+given graph, Section~20 (p.~79) studies the
+supremum of the observation norm of the projected gradient
+divided by its unprojected energy norm. On a subinterval of
+length $\tau$ the change from Lorentz index $2$ to
+$1\le p<2$ costs a factor of order
+$(1+\log^+(\lambda\tau))^{1/p-1/2}$. Further scalar observation
+estimates are in Section~35 (p.~329).
+These statements concern a particular operator and time
+scale. They leave sharpness of nonlinear well-posedness open.
+
+\section{Stability and other trace orders}\label{sup-stability}
+
+For construction near a fixed plane the endpoint proof uses
+smooth difference control in $H^1\times L^2$, followed by
+continuity at the data order. A uniform quantitative bound
+for differences in a weaker topology over \emph{all} data with
+shared $A,q_*,M$ is another problem. In particular, finite
+localization with a data-dependent number of patches gives
+no such constant by triangle inequality.
+
+\subsection{The additional estimates}\label{sup-stability1}
+
+D70, Proposition 1.2 (p.~4) uses
+the pair norm
+\[
+ W_R(f,v)=\|\langle RD_x\rangle^{1/2}f\|_2+
+                    R\|\langle RD_x\rangle^{-1/2}v\|_2
+\]
+and the difference of the heights in
+$L^{20/3}_tL^5_x$ and $L^8_tL^{14/3}_x$. Both are time
+outermost on a subinterval of length $hR$, $0<h\le1$.
+For the scaled bound their weights are respectively
+$R^{9/20}h^{-1/20}$ and $R^{25/56}h^{-3/56}$.
+The separate scalar, canonical trace, retarded and half-order
+arguments begin at Section~34 (p.~308)
+and continue through Section~40 (p.~436).
+The frequency bounds at the two ordinary energy orders
+and their limitations appear in Sections~41--42 (p.~463).
+Persistence beyond the endpoint uses higher estimates in
+Section~33 (p.~286) and
+Sections~43--44 (p.~503).
+
+\subsection{Uniformity over scales}\label{sup-stability2}
+
+For uniform general data comparison the full square
+summation of Section~51 (p.~686) and the
+estimates of Sections~53--55 (p.~712) control
+the accumulation of contributions from many regions. The
+low-frequency velocity is particularly sensitive to the
+choice of trace. For ordinary order $b$ near zero the factor
+in Section~56 (p.~741) is
+\[
+ \mathcal L_b(R)=
+ \left(1+\int_R^1 r^{2b-1}\,dr\right)^{1/2}.
+\]
+For fixed $b>0$ the integral is bounded by $1/(2b)$. At
+$b=0$ it is $\log(1/R)$. This low-frequency effect in a
+difference estimate has no immediate implication for the
+height regularity required to construct a single graph.
+Section~\ref{sup-data} explains the role of momentum.
+
+\section{Which second data are admissible?}\label{sup-data}
+
+This note concerns uniform comparison at \emph{order zero}.
+The endpoint existence theorem uses the ordinary velocity.
+The following choices leave the graphs and their slices
+unchanged. Here $p=\partial_x\phi$ is the spatial slope,
+$\pi=\phi_t/\sqrt{Q(d\phi)}$ and
+$H(\pi,p)=\sqrt{1+\pi^2}\sqrt{1+|p|^2}$.
+
+\subsection{The small range}\label{sup-data1}
+
+Compare the height and a smooth second datum $F(\pi,p)$
+with $F(0,0)=0$ and $F_\pi(0,0)\ne0$. For small compactly
+supported ordinary data in unit coordinates, ask for
+comparison of
+\[
+ \|\Delta\phi\|_2+
+       \|(\nu^2+|D_x|^2)^{-1/2}\Delta F\|_2
+\]
+from time zero to both time directions uniformly over
+$0<\nu\le1$ and support sizes. Here $\nu$ is a frequency
+parameter. D70, Theorem 57.1 (p.~760)
+identifies the admissible germs as
+\[
+ F=c\pi+\beta\cdot p+\pi\gamma\cdot p+d(H-1),
+ \qquad c\ne0.
+\]
+The same family is characterized by existence of a local
+conservation law. For example the graph equation gives
+$\partial_t\pi=\partial_i H_{p_i}$ and the gradient constraint
+gives $\partial_t p_i=\partial_i H_\pi$. Thus
+$\partial_t H=\partial_i(H_\pi H_{p_i})$.
+
+The role of the mean is visible in the radial integral
+$\int_0^1 r(\nu^2+r^2)^{-1}\,dr
+=\tfrac12\log(1+\nu^{-2})$. A compact smooth difference
+with initially vanishing mean of $\Delta F$ and nonzero
+mean later incurs a square root logarithm in the second norm.
+The existence of such data outside the family is a separate
+part of the archived proof.
+
+\subsection{The full range}\label{sup-data2}
+
+For normalized smooth $F$ on all of $\mathbb R^3$, require
+uniform comparison in $L^2\times H^{-1}$ for every choice of
+slope and margin bounds, uniformly over $M$ on the prescribed
+interval. Corollary 58.2 (p.~777)
+leaves exactly $F=c\pi+\beta\cdot p$, $c\ne0$. In particular,
+local conservation alone does not settle the global comparison
+question. Theorem 58.1 (p.~769)
+describes two-time estimates on a fixed range.
+The short-time sharpness question at the end of the archive
+is outside the present project.
+
+\end{document}

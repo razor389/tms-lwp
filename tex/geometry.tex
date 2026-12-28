@@ -1,0 +1,144 @@
+\section{Geometry of the graph and normalization of a plane}\label{sec:geometry}
+
+\subsection{Notation}
+We denote the spacetime by $(\mathcal M,\bg)$ and its connection
+by $\bD$. On a slice $\Sigma_t$ the corresponding objects are
+$g$ and $\nabla$. We write $\Theta$ for the second fundamental form
+of $\mathcal M$ in the ambient space and $k$ for that of $\Sigma_t$
+in $\mathcal M$. The ambient metric is $\bar m=m+dz^2$.
+Greek indices refer to graph coordinates and run from zero to three.
+The indices $i,j$ refer to spatial coordinates. Internal indices
+$a,b,c,d$ refer to an orthonormal spacetime frame $e=(e_a)_{a=0}^3$.
+We raise them with $m^{ab}$.
+
+Following \cite[arXiv v3, (3.1)--(3.2)]{krs}, we write
+\[
+ \begin{aligned}
+ (A_\mu)_{ab}&=\bg(\bD_\mu e_b,e_a)=-(A_\mu)_{ba},\\
+ \bD_\mu e_b&=(A_\mu)^a{}_b e_a,\qquad
+ \Theta_{ab}=\Theta(e_a,e_b).
+ \end{aligned}
+\]
+Only the internal indices are skew in $A$. The frame constructed
+in Section~\ref{fm:section} has future timelike $e_0$. In general
+$e_0$ differs from the future unit normal $T$ to $\Sigma_t$.
+
+\subsection{The graph and its slices}
+For $q=(v,W)=d\phi$
+write $q^\sharp=m^{-1}q$ and $D_W=1+|W|^2$. Then $Q=D_W-v^2$.
+For $X=(t,x,\phi)$ the upward normal and the tangential and normal
+parts of $\partial^2 X$ give
+\begin{equation}\label{eq:geometry}
+\begin{aligned}
+ \nu&=Q^{-1/2}(-q^\sharp,1),&
+ \bg&=m+q\otimes q,&
+ \bg^{-1}&=m^{-1}-Q^{-1}q^\sharp\otimes q^\sharp,\\
+ \Theta_{\alpha\beta}&=Q^{-1/2}\partial_\alpha q_\beta,&
+ \mathbf\Gamma^\gamma_{\alpha\beta}
+    &=Q^{-1}q^{\sharp\gamma}\partial_\alpha q_\beta,&
+ |\det\bg|&=Q .
+\end{aligned}
+\end{equation}
+Indeed the vertical unit vector pairs with $\nu$ to give $Q^{-1/2}$
+and with each $X_\alpha$ to give $q_\alpha$. The derivative of
+$q\mapsto Q^{-1/2}q^\sharp$ is $Q^{-1/2}\bg^{-1}$. Thus on a smooth
+solution $\tr_{\bg}\Theta=0$ and $\bg^{\alpha\beta}
+\mathbf\Gamma^\gamma_{\alpha\beta}=0$. The graph coordinates are
+harmonic, so $\wave w=\bg^{\alpha\beta}\partial_{\alpha\beta}w$ for
+scalars on this graph. Solving for the time derivative gives
+\begin{equation}\label{eq:solved}
+ \partial_t W_i=\partial_i v,\qquad
+ D_W\partial_t v=Q\partial_i W_i-W_iW_j\partial_iW_j+2vW_i\partial_i v .
+\end{equation}
+We justify this operation separately for a distributional competitor.
+
+The spatial metric $g$, future normal $T=-n\bg^{-1}dt$, lapse $n$,
+shift $\beta_{\rm sh}$ and slice second form $k_{ij}=-\bg(\bD_iT,\partial_j)$
+satisfy
+\begin{equation}\label{eq:slices}
+ \begin{gathered}
+ g=I+W W^T,\qquad n^2=Q/D_W,\qquad
+ \partial_t=nT+\beta_{\rm sh},\qquad \beta_{\rm sh}=vW/D_W,\\
+ k_{ij}=-n\mathbf\Gamma^0_{ij},\qquad
+ d\mu_g=\sqrt{D_W}\,dx,\qquad dV_{\bg}=n\,dt\,d\mu_g=\sqrt Q\,dt\,dx .
+ \end{gathered}
+\end{equation}
+These follow by inverting the metric and differentiating $T^\flat=-n\,dt$
+in tangential directions. On a bounded slope range with $Q$ bounded
+away from zero, $\bg+2T^\flat\otimes T^\flat$ is uniformly equivalent
+to the positive component metric. Contractions with $\bg^{-1}$ retain
+their Lorentzian signs. In particular, with
+$\bR(A,B,C,D)=\bg(A,([\bD_C,\bD_D]-\bD_{[C,D]})B)$, commuting
+ambient derivatives of $X_\alpha$ and taking tangential and normal
+parts gives Gauss and Codazzi. On a minimal graph these read
+\begin{equation}\label{eq:gauss}
+ \begin{aligned}
+ \bR_{\alpha\beta\gamma\delta}
+   &=\Theta_{\alpha\gamma}\Theta_{\beta\delta}
+      -\Theta_{\alpha\delta}\Theta_{\beta\gamma},&
+ \bRic_{\beta\delta}&=-\Theta_\beta{}^\gamma\Theta_{\gamma\delta},\\
+ \bD_\alpha\Theta_{\beta\gamma}&=\bD_\beta\Theta_{\alpha\gamma},&
+ \bD^\alpha\Theta_{\alpha\gamma}&=0 .
+ \end{aligned}
+\end{equation}
+The trace and divergence identities use minimality. There is no
+vacuum assumption. For a future optical function $u$ we use
+the orientation of \cite[arXiv v1, (2.6)--(2.11)]{szsharp},
+with
+$L'=\bg^{-1}du$, $b^{-1}=-T(u)$, $N=\nabla u/|\nabla u|_g$,
+$L=bL'=T+N$. Only $L'$ is automatically affinely parametrized.
+The flat sign is $u=x\cdot\omega-t$. A corrected phase with nonzero
+defect has no such null generator.
+
+\subsection{Constant normalization}
+Fix $|p|\le A_1$, $Q_p=Q(p)\ge q_1>0$ and write the height as
+$c_0+p\cdot(t,x)+f$. The pairing here is evaluation of the
+covector. Set $r=df$ and
+\begin{equation}\label{eq:normalize}
+ \begin{gathered}
+ D_p=(I+p_{\rm sp}p_{\rm sp}^T)^{1/2},\qquad
+ n_p=\sqrt{Q_p}/\det D_p,\qquad \beta_p=p_0D_p^{-2}p_{\rm sp},\\
+ y=C(t,x)=(n_pt,D_p(x+\beta_pt)),\qquad
+ F=f\circ C^{-1},\quad \ell=C^{-T}p,\quad q=d_yF=C^{-T}r\circ C^{-1}.
+ \end{gathered}
+\end{equation}
+In the normalized coordinates $q$ always denotes the perturbation
+slope. We often rename $y$ as $(t,x)$. Direct multiplication gives
+$C^TmC=m+p\otimes p$, $\det C=\sqrt{Q_p}$, and $0<n_p\le1$.
+Both matrices $C,C^{-1}$ are uniformly bounded. This transformation
+preserves the slices. At a fixed time the spatial shear contributes
+a translation. A normalized annulus intersects only boundedly many
+physical annuli of comparable size, with a bounded number of unit
+blocks at the bottom. Inserting the partition on the input side,
+the output multipliers have uniformly integrable convolution kernels.
+Thus all spatial block norms used below transfer in either direction
+with finite overlap, including with the time supremum taken on
+each block. The measure changes are $d y^0=n_p\,dt$ and
+$d y_{\rm sp}=\det D_p\,dx$ on a slice.
+
+Let $E y=(C^{-1}y,p(C^{-1}y))$ and $Z$ be the vertical unit vector.
+For a small covector $w$, projection of $Z$ onto the tangent space
+with tangent matrix $E_w=E+Z\otimes w$ gives
+\begin{equation}\label{eq:lift}
+ \begin{aligned}
+ \bg_w&=E_w^T\bar m E_w=m+\ell\otimes w+w\otimes\ell+w\otimes w,
+       &H_w&=\bg_w^{-1},\\
+ U_w&=H_w(\ell+w), & a_w&=Q(p+C^Tw)^{-1/2},\\
+ Z&=E_wU_w+a_w\nu_w,& 1-(\ell+w)(U_w)&=a_w^2 .
+ \end{aligned}
+\end{equation}
+Here $\nu_w$ is the upward normal at physical slope $p+C^Tw$.
+At $w=q$ this yields, with $\bg=\bg_q$,
+\begin{equation}\label{eq:normalized}
+ \varrho=\sqrt{|\det\bg|}=Q_p^{-1/2}/a_q,\qquad
+ \Theta=a_q\partial^2F,\qquad
+ \mathbf\Gamma=U_q\partial^2F,\qquad H_q^{\alpha\beta}F_{\alpha\beta}=0.
+\end{equation}
+In particular the normalized lapse is $1+O(\|q\|_\infty)$ and
+the shift is $O(\|q\|_\infty)$. The last equation and
+$\partial_t q_i=\partial_i q_0$ solve for
+$\partial_t q=H^i(q)\partial_i q$ with analytic matrices since
+$H_q^{00}$ is separated from zero. This use of a component subscript
+is distinct from a dyadic index in a block sum. Coefficient bounds,
+analytic radii about zero and all smallness thresholds in these
+coordinates are uniform over the compact plane family.

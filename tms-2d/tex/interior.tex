@@ -1,0 +1,855 @@
+\section{Comparison on an open region}\label{sec:interior}
+
+We prove \eqref{eq:pfnext}. In fact the final bound
+contains just the source on the backward region.
+The principal point is that a short step has a first
+order term in the velocity which can be measured
+before extending any data.
+
+Work in physical coordinates with $p,J,G,E$ as in
+Section~\ref{sec:pfnext}. Assume only the trace hypotheses
+and the small slope bound there for now. Fix
+\begin{equation}\label{eq:lctime}
+ \iota=\pm1,\quad t_s=a+\iota s\in J\quad(0\le s\le d),
+ \qquad 0<d\le\tau\le1,\qquad X_s=G[t_s].
+\end{equation}
+Here $s$ denotes elapsed time. Velocities are always
+physical time derivatives. Write $P_s=p+dG(t_s)$.
+Use $0\le b\le1$ and the restriction norms of
+Proposition~\ref{prop:pflocal}.
+
+\begin{theorem}[Interior comparison]\label{thm:lc}
+Let $O_s=B(x_*,\rho-s)$ with $\rho>d$. Suppose
+$\partial_\alpha\mathcal J^\alpha(p+dG)=R$ in
+distributions just for $0<s<d$, $x\in O_s$.
+For $d_0$ sufficiently small and $Y\in\mathcal U_{7/3}^p$,
+\begin{equation}\label{eq:lcball}
+\begin{aligned}
+ &\sup_{0\le s\le d}
+ \|X_s-\mathcal P_{\iota s}^p Y\|_{\cH_\tau^b(O_s)}\\
+ &\quad\lesssim_b \|X_0-Y\|_{\cH_\tau^b(O_0)}
+            +\int_0^d\|R_s\|_{H_\tau^{b-1}(O_s)}\,ds .
+\end{aligned}
+\end{equation}
+Here $R_s=R(t_s)$ with finite right side.
+The constant is independent of the balls.
+\end{theorem}
+
+The dependence on $A_1,q_1$ is understood. Take
+$K_*d_0<c_0/2$ in \eqref{eq:pfrange} and reduce $d_0$
+for the slope estimates below. The size of $G$ in
+$L^2$ does not enter.
+
+\subsection{The source on moving slices}\label{sec:lcsource}
+
+Let $\mathscr O$ be relatively open in $[0,d]\times
+\mathbb R^2$ with sections $O_s$. We allow a finite
+positive atomless Borel measure $\mu$ on $[0,d]$ in
+place of $ds$. Our hypothesis means that for smooth
+tests $\zeta$ compactly supported in the physical image
+of the open interior,
+\begin{equation}\label{eq:lcsource}
+\begin{aligned}
+ -\int\mathcal J^\alpha(p+dG)\partial_\alpha\zeta\,dt\,dx
+       &=\int\langle R_s,\zeta(t_s)\rangle\,d\mu(s),\\
+ \mathcal R_b(D)&=\int_D\|R_s\|_{H_\tau^{b-1}(O_s)}\,d\mu(s),
+ \qquad \mathcal R_b([0,d])<\infty .
+\end{aligned}
+\end{equation}
+Use distributions $R_s$ on $O_s$ with measurable
+pairings against each fixed spatial test while its
+support is inside. This includes the case of
+Theorem~\ref{thm:lc} with $\mu=ds$.
+
+For $U$ open, $\alpha=b-1$, the restriction norm is
+\begin{equation}\label{eq:lcdual}
+ \|f\|_{H_\tau^\alpha(U)}
+   =\sup_{\psi\in C_c^\infty(U),\ \|\psi\|_{H_\tau^{-\alpha}}\le1}
+                                      |\langle f,\psi\rangle| .
+\end{equation}
+Indeed the kernel of restriction is the annihilator
+of the tests. Use Hilbert space duality. The norm is
+zero on the empty set. Take countably many normalized
+tests dense on each finite union of rational balls,
+retaining a test when its compact support lies in $O_s$.
+Any compact subset of $O_s$ fits inside such a union
+with closure in $O_s$. This proves measurability of the
+moving norm. On a fixed $U\subset O_s$ throughout an
+interval, separability and the same testing give strong
+measurability in the quotient, hence a Bochner integral.
+
+\subsection{The physical momentum}\label{sec:lcmomentum}
+
+Use $P=(v,z)$ and $A,Q,M,j$ from \eqref{eq:phtdef}.
+With respect to $dt\,dx$,
+\begin{equation}\label{eq:lcmom}
+ \mathcal J=(-M,j),\qquad
+ v=\frac{\sqrt A\,M}{\sqrt{1+M^2}},\qquad
+ C^{\alpha\beta}=\partial_{P_\beta}\mathcal J^\alpha
+                      =Q^{-1/2}H^{\alpha\beta}(P).
+\end{equation}
+Thus $-C^{00}=A Q^{-3/2}$ and $C^{0i}=v z_i Q^{-3/2}$.
+In \eqref{eq:pfcurrent} the time density is $-M/d_p$
+in the chart. The ratio $C^{0i}/(-C^{00})$ at $p$ is
+$\beta_p^i$, consistently with \eqref{eq:pftrace}.
+
+Compare $\Phi+G$ with a solution $\Phi+W$ constructed
+at the same plane, with $\Phi$ affine of slope $p$.
+Write $\delta$ for the first value minus the second.
+Use the standard spatial basis $\mathbf e_i$ and put
+\begin{equation}\label{eq:lcsystem}
+\begin{aligned}
+ Z&=(\delta M,\delta z),\qquad
+ F^i=(\delta j_i,\mathbf e_i\delta v),\qquad e=(1,0,0),\\
+ d_s Z&=\iota\,\partial_i F^i\,ds-\iota e R_s\,d\mu(s),\\
+ d_s(G-W)&=\iota\,\delta v\,ds .
+\end{aligned}
+\end{equation}
+Evaluate at $t_s$ and use \eqref{eq:lcsource} for the time
+row and commutation of derivatives for the spatial rows.
+For $W$ restarted from $X_r$, both full slopes and
+their entire segment stay in a fixed timelike ball
+about $p$ by \eqref{eq:pfrange} and spatial embedding.
+Averaging $C$ on this segment, we obtain
+\begin{equation}\label{eq:lcinverse}
+ \delta v=\frac{Z_0+\overline C^{0i}Z_i}{-\overline C^{00}},
+ \qquad F^i=L^i Z .
+\end{equation}
+Indeed $\delta j_i=\overline C^{i0}\delta v+
+\overline C^{ik}Z_k$. This is the physical form of
+the inversion in \eqref{eq:dcsecant}.
+
+\subsection{Multiplication on a restriction space}\label{sec:lcmult}
+
+All matrices in \eqref{eq:lcinverse} are smooth functions
+of the two perturbation slopes. For any such coefficient
+$B$ write $B_p$ for its value at the plane. On the
+interval of a restart, \eqref{eq:dccompose} gives
+\begin{equation}\label{eq:lcsize}
+ \|Z\|_{H^{4/3}}+\|B-B_p\|_{H^{4/3}}\lesssim E .
+\end{equation}
+Here and below apply the same estimate to the finite
+list of coefficients separately. In particular,
+for any open $U$ and $|\alpha|\le1$,
+\begin{equation}\label{eq:lcmult}
+ \|Bf\|_{H_\tau^\alpha(U)}
+ \lesssim (|B_p|+\|B-B_p\|_{H^{7/6}})\|f\|_{H_\tau^\alpha(U)} .
+\end{equation}
+For the global estimate use the proof of \eqref{eq:dcmult}.
+At order one bound the term with a spatial derivative
+on the coefficient by
+$\|\partial_x B\|_{9/4}\|f\|_{18}$. The derivative
+cost above $H^1$ is $1/9<1/6$. For the undifferentiated
+term, including $\tau^{-1}Bf$, use the supremum bound.
+Interpolation and duality include both endpoints.
+
+If a distribution in the global space vanishes on $U$,
+its product does also. Indeed approximate $B-B_p$ by
+smooth functions in $H^{7/6}$ and apply the global
+bound to the error. Take the infimum over extensions.
+For any fixed smooth cutoff supported compactly in $U$,
+multiplication even gives a global output by the same
+argument. These facts include the inhomogeneous low
+frequency weight and require no boundary regularity.
+
+On a cylinder in $\mathscr O$, test \eqref{eq:lcsystem}
+in space. The continuous left traces and the primitive
+of the right side agree up to a constant, also at the
+time faces by continuity and absence of atoms. This
+justifies all step integrations below.
+
+\subsection{A single step with fixed cutoffs}\label{sec:lccut}
+
+First take $O_s=B_4$ for the whole interval. We
+give the direct frequency calculation for
+\eqref{eq:pfnext}. Put $H=d$, $\mathcal R=\mathcal R_b([0,H])$
+and $W[t_s]=\mathcal P_{\iota s}^p X_0$. Thus $Z$ vanishes
+at $a$. Choose fixed smooth functions $\eta_0,\eta_1$
+equal to one on $B_2,B_3$ and supported compactly in
+$B_{5/2},B_{7/2}$ respectively. Put $\eta_2=1$. For
+$k=0,1$ we have globally in physical time, with $R$
+denoting the full distribution in \eqref{eq:lcsource},
+\begin{equation}\label{eq:lccut}
+ \partial_t(\eta_k Z)=\partial_i(L^i\eta_k Z)
+       -(\partial_i\eta_k)L^i\eta_{k+1} Z-e\eta_k R .
+\end{equation}
+Write $A_k=\sup_{0\le s\le H}\|(\eta_k Z)(t_s)\|_{H_\tau^b}$.
+Let $\Pi$ denote the sharp spatial Fourier projection
+on $|\xi|\le\lambda=c/H$, $0<c<1$. After integration,
+\begin{equation}\label{eq:lclow}
+ \sup_s\|\Pi(\eta_k Z)(t_s)\|_{H_\tau^b}
+ \le C\big(c A_k+H A_{k+1}+(\tau^{-1}+\lambda)\mathcal R\big).
+\end{equation}
+Only the divergence of the first product costs
+$\lambda$ on the output. For the second product use
+\eqref{eq:lcmult} with the fixed cutoff derivative.
+For the last, first extend by multiplication with
+$\eta_k$ as above, then raise the order by one on
+the low frequencies. The estimates use spatial
+Plancherel before the time supremum, with no
+restriction on either frequency entering a product.
+Reversal of time multiplies all integrals by the
+same sign.
+
+\subsection{Absorption with the low ball included}\label{sec:lcstep}
+
+For $|\xi|>c/H$ we have $\tau^{-1}<|\xi|/c$ even
+when $c/H<1$. By \eqref{eq:lcsize},
+\[
+ \sup_s\|(1-\Pi)(\eta_k Z)(t_s)\|_{H_\tau^b}
+       \lesssim c^{-4/3} E H^{4/3-b}.
+\]
+Indeed use $|\xi|^b\le (H/c)^{4/3-b}|\xi|^{4/3}$
+after comparison of the weights. The two outputs
+are orthogonal. Fix $c$ so that $Cc<1/2$ in
+\eqref{eq:lclow}. Since $A_2\lesssim\tau^{-b}E$,
+\begin{equation}\label{eq:lcabsorb}
+\begin{aligned}
+ A_k&\lesssim EH^{4/3-b}+H^{-1}\mathcal R+H A_{k+1},\\
+ A_0&\lesssim EH^{4/3-b}+H^{-1}\mathcal R+H^2\tau^{-b}E
+       \lesssim EH^{4/3-b}+H^{-1}\mathcal R .
+\end{aligned}
+\end{equation}
+Thus two cutoffs suffice even for $\tau=H$.
+
+For the height integrate $\eta_0\delta v$ in $H_\tau^b$.
+For the velocity first integrate \eqref{eq:lcsystem}
+on $B_2$ in $H_\tau^{b-1}$. There the divergence equals
+$\partial_i(L^i\eta_0 Z)$, at cost $C A_0$ before time
+integration. Invert by \eqref{eq:lcinverse} on the
+terminal slice. We obtain
+\begin{equation}\label{eq:lcstep}
+ \|X_H-\mathcal P_{\iota H}^p X_0\|_{\cH_\tau^b(B_2)}
+       \lesssim_b EH^{7/3-b}+\mathcal R .
+\end{equation}
+This proves \eqref{eq:pfnext} by the method of
+\eqref{eq:dcstep}. Repeating the cutoff construction
+on shrinking collars would introduce their derivatives.
+We avoid that cost below.
+
+\subsection{An expansion on any persistent open set}\label{sec:lcexpand}
+
+For $D=[r,r+h]\subset[0,d]$, $h>0$, set
+\begin{equation}\label{eq:lcjump}
+\begin{aligned}
+ U_D&=\{x:D\times\{x\}\subset\mathscr O\},\\
+ W[t_s]&=\mathcal P_{\iota(s-r)}^p X_r\quad(s\in D),\\
+ J_D&=X_{r+h}-W[t_{r+h}] .
+\end{aligned}
+\end{equation}
+The set $U_D$ is open by compactness of $D$. Write
+$\omega(h)$ for the uniform $H^1$ modulus of the slope
+$dG$ on $J$, and put $\epsilon(h)=\omega(h)+E h^{1/3}$.
+Globally on $D$,
+\begin{equation}\label{eq:lcmod}
+ \|\delta P\|_{H^1}+\|\partial_i F^i\|_2
+                              \lesssim\epsilon(h).
+\end{equation}
+Indeed \eqref{eq:pflow} bounds the time derivative of
+$dW$ in $H^{1/3}$ by $CE$. Interpolate its increments
+with $H^{4/3}$ and use the coincidence at $r$. For
+the flux apply \eqref{eq:lcmult} to its slope secant.
+
+Set $a_D=1/(-\overline C^{00})$ at the right node.
+Integrating \eqref{eq:lcsystem} and using \eqref{eq:lcinverse},
+\begin{equation}\label{eq:lcexpand}
+ \left\|J_D+\left(0,\iota a_D\int_D R_s\,d\mu(s)\right)
+        \right\|_{\cH_\tau^b(U_D)}
+                   \lesssim_b \tau^{-b}h\epsilon(h).
+\end{equation}
+The height integral costs $Ch\epsilon(h)$ in $H^1$.
+The momentum and spatial rows after subtracting
+their source cost the same in restricted $L^2$ by
+\eqref{eq:lcmod}. The inverse is bounded at $b-1$.
+No spatial cutoff or time derivative of the inverse
+occurs here.
+
+\subsection{The coefficient of the residual}\label{sec:lccoef}
+
+Put
+\begin{equation}\label{eq:lccoef}
+ \lambda_s=\frac{Q(P_s)^{3/2}}{1+|(P_s)_{\rm sp}|^2},
+ \qquad
+ V_b(D)=\int_D\|\lambda_s R_s\|_{H_\tau^{b-1}(O_s)}\,d\mu(s).
+\end{equation}
+Since $\lambda_s$ and its inverse satisfy \eqref{eq:lcmult},
+$V_b(D)\simeq\mathcal R_b(D)$ uniformly. The coefficient
+is continuous in $H^{7/6}$ after subtraction of its
+plane value. Indeed apply the smooth secant bound to
+two slopes, use multiplication at order one and
+interpolate with \eqref{eq:lcsize}. This also gives
+measurable pairings for the product by approximation
+of the coefficient in time on fixed cylinders.
+By the same argument and \eqref{eq:lcmod},
+\[
+ \sup_{s\in D}\|a_D-\lambda_s\|_{H^{7/6}}
+        \lesssim E^{1/2}\epsilon(h)^{1/2} .
+\]
+Here the two arguments of the terminal secant are
+both within $C\epsilon(h)$ of $P_s$ in $H^1$. When
+both equal $P_s$ its reciprocal is $\lambda_s$.
+
+Consequently, with a nondecreasing modulus $\eta_\tau$
+tending to zero for each fixed path and scale,
+\begin{equation}\label{eq:lcrem}
+ \left\|J_D+\left(0,\iota\int_D\lambda_s R_s\,d\mu(s)\right)
+       \right\|_{\cH_\tau^b(U_D)}
+       \le \eta_\tau(h)(h+\mathcal R_b(D)).
+\end{equation}
+The integrals are in the fixed quotient for $U_D$.
+The order of limits matters. We refine at fixed $\tau$,
+even when $\tau=d$. Only the vanished error uses
+this modulus.
+
+\subsection{Variation of the restart errors}\label{sec:lcvar}
+
+For any partitions $\pi$ of $[0,d]$ into closed
+intervals with disjoint interiors and mesh $|\pi|$
+tending to zero,
+\begin{equation}\label{eq:lcvar}
+ \lim_{|\pi|\to0}\sum_{D\in\pi}
+              \|J_D\|_{\cH_\tau^b(U_D)}=V_b([0,d]).
+\end{equation}
+In particular no dependence on a cover of the region
+enters the comparison. By \eqref{eq:lcrem} it suffices
+to sum the norms of the integrals. The upper bound
+follows from the triangle inequality and restriction.
+
+For the reverse inequality take the first $N$ tests
+in \eqref{eq:lcdual} from the countable family of
+Section~\ref{sec:lcsource}. Let $I_k$ be the relatively
+open set of times when the support of $\psi_k$ lies in
+$O_s$. Put $f_k(s)=\langle\lambda_s R_s,\psi_k\rangle$
+on $I_k$, zero elsewhere. On each cell of positive
+measure the norm of the integral divided by $\mu(D)$
+dominates
+\[
+       \max_{k\le N}\mathbf1_{\{D\subset I_k\}}
+          \left|\frac{1}{\mu(D)}\int_D f_k\,d\mu\right|.
+\]
+The averages converge to $f_k$ in $L^1(d\mu)$ by
+approximation by continuous functions and contractivity.
+For each $s\in I_k$ its cell is eventually contained
+in $I_k$. Thus the displayed functions converge in
+$L^1$ to $\max_{k\le N}|f_k|$, ignoring null cells
+and the endpoints. Integrate and let $N$ increase.
+This proves \eqref{eq:lcvar}, including for nonnested
+sets $O_s$.
+
+\subsection{Detecting the divergence from the errors}\label{sec:lcdetect}
+
+There is a converse. Assume only the trace and slope
+conditions of Section~\ref{sec:interior}. If the sums
+in \eqref{eq:lcvar} stay bounded along one sequence of
+partitions of vanishing mesh, the divergence admits
+a representation \eqref{eq:lcsource}. Thus the limit
+exists along every such sequence.
+
+Pass to a weak limit $\nu$ of the positive measures
+\[
+       \sum_{D=[r,r+h]\in\pi}
+          \|J_D\|_{\cH_\tau^b(U_D)}\,\delta_{r+h}
+\]
+on the compact time interval. For a cylinder
+$I'\times U\subset\mathscr O$ with $I'$ a closed
+interval of positive length, put
+\begin{equation}\label{eq:lcdetect}
+ B_s=M(P_s)-M(p)
+         -\iota\int_{\min I'}^s\partial_i j_i(P_l)\,dl
+            \quad\text{in } H_\tau^{b-1}(U).
+\end{equation}
+This path is continuous. For $D\subset I'$, subtract
+the corresponding identity for the constructed
+solution from $X_r$. The terminal momentum difference
+costs at most $C\|J_D\|_{\cH_\tau^b(U_D)}$ by its secant
+and \eqref{eq:lcmult}, since $U\subset U_D$ and the
+spatial derivative acts on restrictions with norm at
+most one. The flux integral costs $Ch\epsilon(h)$
+by \eqref{eq:lcmod}, independently of any equation
+for $G$.
+
+For $u<v$ in $I'$ sum over whole cells in $[u,v]$.
+By continuity, and upper semicontinuity of the mass
+of a closed set under weak convergence,
+\[
+     \|B_v-B_u\|_{H_\tau^{b-1}(U)}\le C\nu([u,v]).
+\]
+Approximation from the interior replaces $[u,v]$ by
+$(u,v)$. Split at finitely many atoms, then remove
+all atoms. The same bound holds for the atomless
+part $\mu$ of $\nu$.
+
+\subsection{Recovering the source on the slices}\label{sec:lcrecover}
+
+In the separable Hilbert space $H_\tau^{b-1}(U)$
+we have on $I'$
+\begin{equation}\label{eq:lcrecover}
+             B_v-B_u=-\iota\int_u^v R_s^U\,d\mu(s),
+             \qquad \|R_s^U\|_{H_\tau^{b-1}(U)}\le C
+\end{equation}
+almost everywhere for the norm bound. Indeed, on step
+functions on intervals pair their values with the
+increments $-\iota(B_v-B_u)$. This functional is bounded
+by $C$ times the $L^1(d\mu)$ norm. Such steps are dense
+in $L^2(d\mu)$ by continuous approximation. Hilbert
+space representation gives the density, and testing
+on sets in its own unit direction gives the norm
+bound. The sign follows from
+$\partial_t M=\partial_i j_i-R$ in physical coordinates.
+
+Use all closed rational time intervals inside $(0,d)$
+and finite unions of rational balls whose product
+closures lie in $\mathscr O$. On smaller such cylinders
+the densities restrict to the same distribution outside
+a common null set. Indeed the increments in
+\eqref{eq:lcdetect} restrict exactly, so uniqueness of
+the density gives the assertion for each inclusion.
+For each remaining $s$ the spatial sets exhaust $O_s$
+and are directed by inclusion after shortening the
+time intervals around $s$. Discard their countably
+many time endpoints. By \eqref{eq:lcdual} the resulting
+distribution $R_s$ has norm at most $C$ on $O_s$.
+Measurable pairings follow from the countable cover.
+Testing \eqref{eq:lcrecover} first with separated tests
+on each cylinder gives \eqref{eq:lcsource} locally,
+hence on the whole open interior. This proves the
+converse.
+
+\subsection{A singular time derivative}\label{sec:lccantor}
+
+It is essential to count the whole distribution in
+\eqref{eq:lcsource}. Take $p=0$, $J=[0,1]$ and a smooth
+compactly supported function $\psi$ equal to one on
+$B_4$. Let $c(t)$ be the continuous Cantor staircase
+on $[0,1]$, with $c(0)=0$, $c(1)=1$. Put
+\begin{equation}\label{eq:lccantor}
+        G(t,x)=\epsilon\psi(x)\int_0^t c(l)\,dl .
+\end{equation}
+The ordinary traces are continuous even in every
+finite spatial order. For sufficiently small $\epsilon$
+they satisfy the slope condition. The initial pair
+vanishes. On $B_4$ we have $z=0$, $v=\epsilon c(t)$
+and
+\[
+ -dM=-\frac{\epsilon}{(1-\epsilon^2 c(t)^2)^{3/2}}\,dc(t).
+\]
+This is the full divergence measure in time.
+The identity follows by telescoping increments of $M$
+and using uniform continuity of its derivative on
+the velocity range in the Stieltjes sums. This measure
+is nonzero and supported on a set of Lebesgue measure
+zero. Using just the almost everywhere classical
+derivative would give zero on the entire cylinder.
+
+For $a=0$, $\iota=1$, $d=\tau=1$, the factor in
+\eqref{eq:lccoef} cancels the momentum derivative.
+On the fixed cylinder with section $B_4$ the limit
+in \eqref{eq:lcvar} is exactly
+$\epsilon\|1\|_{H^{b-1}(B_4)}$. The example does not
+involve contact with $Q=0$.
+
+\subsection{Transport to a common slice}\label{sec:lctransport}
+
+We prove Theorem~\ref{thm:lc} also with $V_b([0,d])$
+in place of the integral there, under \eqref{eq:lcsource}.
+Fix $0<l\le d$. For a partition of $[0,l]$ restart
+at each node. Writing $D=[r,u]$, \eqref{eq:pfrestart}
+gives
+\begin{equation}\label{eq:lctel}
+\begin{aligned}
+ X_l-\mathcal P_{\iota l}^p X_0
+    &=\sum_{D\in\pi}
+        \left(\mathcal P_{\iota(l-u)}^p X_u
+               -\mathcal P_{\iota(l-u)}^p W_D\right),\\
+ W_D&=\mathcal P_{\iota(u-r)}^p X_r .
+\end{aligned}
+\end{equation}
+All data on the segments from $W_D$ to $X_u$ have
+slope size below $c_0/2$. Every base of a point of
+$O_l$ at $u$ lies in $O_u$ by the speed bound one.
+Also $U_D=O_u$. Thus \eqref{eq:pflocal} bounds each
+summand on $O_l$ by $C_b\|J_D\|_{\cH_\tau^b(U_D)}$,
+using direct restriction if $u=l$.
+Each error has been propagated only once. Take the
+limit by \eqref{eq:lcvar}, and compare the solutions
+from $X_0,Y$ by \eqref{eq:pflocal} once more. This
+proves the theorem, since $l$ was arbitrary.
+
+In \eqref{eq:lcstep} take $\rho=2+H$ and $Y=X_0$.
+The term $E H^{7/3-b}$ can be deleted and the source
+measured just on $B_{2+H-s}$. For zero source and
+$a=0$ we obtain coincidence on $B_{2-|t|}$ in either
+direction by taking $\rho=2$, in fact on $B_{4-|t|}$
+under \eqref{eq:pfcomp}.
+
+\subsection{The causal bases of the restarted graphs}\label{sec:lcregion}
+
+We give a version for a general observation region
+$\mathscr A$, relatively open in $[0,d]\times\mathbb R^2$,
+with sections $A_l$. We also allow $\mathscr A$ to
+consist just of $\{d\}\times A_d$ with $A_d$ open.
+Denote by $P^s$ the full slope of the constructed
+solution from $X_s$ in its own physical time coordinate,
+with the original plane slope. Form the set
+\begin{equation}\label{eq:lcregion}
+ \Gamma=\big\{(s,y):0\le s\le l,\ (l,x)\in\mathscr A,\
+                      y\in K_{P^s}(l-s,x)\big\}.
+\end{equation}
+Use the orientation $\iota$ in \eqref{eq:pfbase} and
+$K_{P^s}(0,x)=\{x\}$. These graphs are determined by
+the given global traces even when the equation for
+$G$ holds only on a proper subset.
+
+\begin{theorem}[Comparison on the causal bases]\label{thm:lcregion}
+The set $\Gamma$ is relatively open. Suppose
+$\Gamma\subset\mathscr O$ and \eqref{eq:lcsource} holds.
+With $(w_l,v_l)=X_l-\mathcal P_{\iota l}^p X_0$,
+\begin{equation}\label{eq:lclocal}
+ \sup_l\|(w_l,v_l)\|_{\cH_\tau^b(A_l)}\lesssim_b V_b([0,d]).
+\end{equation}
+For $b=1/2$, on any interval $I'\subset[0,d]$ of
+length $h>0$,
+\begin{equation}\label{eq:lcmixed}
+ h^{-\alpha}\|\mathbf1_{A_l}w_l\|_{L^m_{l\in I'}L^r_x}
+                      \lesssim V_{1/2}([0,d]),
+ \qquad \alpha=1/m+2/r-1/2 ,
+\end{equation}
+where $(m,r)=(20/3,5)$ or $(8,14/3)$.
+\end{theorem}
+
+One may take $\mathscr O=\Gamma$. No estimate on
+the spacetime norms of the competitor is assumed.
+
+\subsection{Openness up to a time face}\label{sec:lcopen}
+
+The family of slopes $P^s$ is continuous in $s$ in
+the uniform norm on the full evolution interval.
+Indeed $X_s$ varies continuously in $\cH^1$.
+Use \eqref{eq:pfscaled} at scale one on each half
+interval, interpolate the slope differences between
+$L^2$ and $H^{4/3}$ to $H^{7/6}$, and embed. Each slope
+is also jointly continuous in space and time.
+
+Consider a path in \eqref{eq:lcregion} with $s<l$.
+We need a path with strict margin, from the same
+point $y$ to some point in $A_l$ in the same duration.
+Use the displacement of
+Sections~\ref{sec:pftimelike}--\ref{sec:pfadvance}
+on this constructed graph with $\sigma=\iota$ and
+zero initial displacement. Stop at elapsed time
+$l-s$ as in Section~\ref{sec:pfhausdorff}. More
+explicitly, the available parameter to that face is
+continuous and positive initially, zero at the old
+end. At first meeting, the omitted old time and
+the displacement are $O(\epsilon(l-s))$ by
+\eqref{eq:pftime}. The new tip remains in $A_l$
+for small $\epsilon$. The path has the uniform
+margin \eqref{eq:pfstrict} even if $l-s=1$.
+
+For a nearby start $(s',y')$ use the spatial path
+$y'-y+\gamma(v(l-s)/(l-s'))$ at elapsed time $v$,
+where $\gamma$ is the displaced path starting at $y$.
+At matched parameters its velocity changes by at most
+$|(l-s)/(l-s')-1|$ almost everywhere. By the margin
+and continuity just proved, this path is admissible
+with tip in $A_l$. This proves
+openness there. For $s=l$ use $\mathscr A\subset\Gamma$
+when $\mathscr A$ is open. For observations just at
+$d$ use the straight velocity $-\iota\beta_p$ from
+\eqref{eq:pfball} for the short remaining time.
+
+\subsection{Compact families of observations}\label{sec:lccompact}
+
+Fix a compact $K\subset\mathscr A$. Its union of bases
+recorded with their start times as in \eqref{eq:lcregion}
+is compact in $\mathscr O$. Indeed for converging
+parameters the paths have uniformly bounded speed.
+Take a uniformly convergent subsequence, extending
+spatial paths constantly past their durations. The
+limiting lift has speed at most one on its interval
+by \eqref{eq:pfbase} and uniform convergence of the
+slopes and local convergence of the heights. The latter
+follows from pair convergence in $\cH^1$ and interpolation.
+At duration zero use the spatial speed bound alone.
+
+For $D=[r,u]$ a partition cell, put
+\begin{equation}\label{eq:lcsegment}
+         Y_\theta=W_D+\theta J_D,\qquad 0\le\theta\le1 ,
+\end{equation}
+and denote its constructed full slope by $P_{D,\theta}$.
+For all sufficiently fine partitions depending on $K$,
+\begin{equation}\label{eq:lccontain}
+ K_{P_{D,\theta}}(l-u,x)\subset U_D
+       \quad ((l,x)\in K,\ l\ge u,\ 0\le\theta\le1).
+\end{equation}
+Indeed $J_D$ tends to zero in global $\cH^1$ uniformly
+by \eqref{eq:lcmod} and height integration. Thus
+$P_{D,\theta}-P^u$ tends to zero uniformly by the same
+interpolation as above. If containment failed there
+would be cells of lengths tending to zero, base points
+$y$ and times $s\in D$ with $(s,y)\notin\mathscr O$.
+Pass to a convergent subsequence of tips, times and
+paths. The limit is a base point with its start time
+in the compact union, a contradiction. This argument
+uses only interior room for the chosen compact set,
+without a uniform distance for all of $\mathscr A$.
+
+\subsection{Spacetime estimates from restricted inputs}\label{sec:lcspace}
+
+Fix a cell as in \eqref{eq:lccontain}. Put
+\[
+ D_l^*=\mathcal P_{\iota(l-u)}^p X_u
+               -\mathcal P_{\iota(l-u)}^p W_D,\qquad l\ge u.
+\]
+For $K_l=\{x:(l,x)\in K\}$ the height entry satisfies
+\begin{equation}\label{eq:lcspace}
+ \|\mathbf1_{K_l}(D_l^*)_0\|_{L^m_{l\in I'\cap[u,d]}L^r_x}
+          \lesssim h^\alpha\|J_D\|_{\cH_\tau^{1/2}(U_D)} .
+\end{equation}
+First consider global inputs below $c_0$ in slope
+size. If the observation interval after $u$ has
+length $k>0$, apply \eqref{eq:pfhybrid} there from its
+first endpoint. At that endpoint the ordinary
+$H^{1/2}$ norm and $H_k^{-1/2}$ norm are bounded by
+the corresponding scaled norms at $\tau\ge h\ge k$.
+Use \eqref{eq:pfscaled} from $u$ to that endpoint,
+then $k^\alpha\le h^\alpha$.
+
+To restrict, use the compact union in
+\eqref{eq:lccontain} over $\theta$ and $K$ with $l\ge u$.
+It is compact by the preceding path argument.
+For any global extension $Z$ of $J_D|_{U_D}$,
+smooth $Z-J_D$ as in Section~\ref{sec:pfinf} and
+add back $J_D$. The result $Z_\epsilon$ equals $J_D$
+near this union for small $\epsilon$. Subdivide
+\eqref{eq:lcsegment} into $n$ parts, choosing $n$
+large after smoothing. Then $Y_{j/n}+Z_\epsilon/n$
+has size below $c_0$. Its output agrees on $K$
+after $u$ with that of $Y_{(j+1)/n}$ by
+Theorem~\ref{thm:pfbase} applied with the latter first.
+Sum the global bounds as in \eqref{eq:pfsegment},
+let $\epsilon$ tend to zero, and take the infimum.
+
+\subsection{Summing the propagated errors}\label{sec:lcsum}
+
+For a partition of $[0,d]$ put $Z_l^\pi=
+\mathcal P_{\iota(l-r)}^p X_r$ on each half-open cell
+$[r,u)$ and $Z_d^\pi=X_d$. By \eqref{eq:lcmod}
+and integration of the velocity,
+\begin{equation}\label{eq:lclimit}
+ \sup_l\|X_l-Z_l^\pi\|_{\cH^1}\longrightarrow0 .
+\end{equation}
+In particular the heights converge uniformly in time
+in both finite spatial powers in \eqref{eq:lcmixed}.
+The restart identity gives
+\[
+ Z_l^\pi-\mathcal P_{\iota l}^p X_0
+             =\sum_{D=[r,u]\in\pi,\ u\le l} D_l^* .
+\]
+On $K$ sum \eqref{eq:lcspace} by the triangle inequality.
+Use \eqref{eq:lcvar}, \eqref{eq:lclimit} and then exhaust
+$\mathscr A$ by increasing compact sets. Monotone
+convergence proves \eqref{eq:lcmixed}. The indicators
+only restrict a norm of the height.
+
+For \eqref{eq:lclocal} fix $l$ and a relatively compact
+open subset of $A_l$. Take its closure at time $l$
+as $K$. By \eqref{eq:lccontain} and \eqref{eq:pflocal}
+each term on that open set costs at most
+$C_b\|J_D\|_{\cH_\tau^b(U_D)}$. At $u=l$ use direct
+restriction. Sum and pass to the limit at fixed $\tau$.
+Exhaust $A_l$ using \eqref{eq:lcdual} for both entries,
+with the same duality for the positive order.
+This proves Theorem~\ref{thm:lcregion}.
+
+For the shrinking balls of \eqref{eq:lcball}, take
+$A_l=O_l$. Then $\Gamma=\mathscr O$. The mixed
+conclusion holds on every subinterval with powers
+$1/20$ and $3/56$, respectively.
+
+\subsection{Changing the initial pair}\label{sec:lcinitial}
+
+In Theorem~\ref{thm:lcregion} one may compare instead
+with $\mathcal P_{\iota l}^p Y$ for
+$Y\in\mathcal U_{7/3}^p$ at additional cost
+\begin{equation}\label{eq:lcinitial}
+     \|X_0-Y\|_{\cH_\tau^b(O_0)}
+\end{equation}
+on the right up to a uniform constant, with $b=1/2$
+and $E_{4/3}(Y)<c_0$ for the mixed conclusion.
+Require for each $(l,x)\in\mathscr A$ that
+\[
+ K_{P_\theta}(l,x)\subset O_0,\qquad 0\le\theta\le1,
+\]
+where $P_\theta$ is the full slope of the solution
+from $(1-\theta)X_0+\theta Y$. Indeed compare this
+pair of constructed solutions separately using
+\eqref{eq:pflocal}. For the mixed bound repeat
+Section~\ref{sec:lcspace} with $u=0$ and the compact
+base union in $O_0$. The segment has strict slack
+below $c_0$, which suffices after smoothing and
+subdivision. At the initial slice use equality of
+the restricted inputs in the extension argument.
+
+In particular the initial perturbation and the
+divergence error can be localized by different
+families of graphs. The latter uses only the traces
+of $G$ at restart. Neither family needs a prescribed
+regularity of the spatial boundary. The choice of
+$\Gamma$ may depend on how those traces were given
+outside the region. The round bound
+\eqref{eq:lcball} avoids this dependence.
+
+For $R=0$ we now give a criterion using only the
+causal paths of a single prescribed solution.
+It permits different reference planes and requires
+agreement just almost everywhere on the closed
+initial base.
+
+\subsection{An exact comparison on one causal past}\label{sec:lcclosed}
+
+Let $\phi$ be a constructed graph from time $a$ with
+initial perturbation size below $c_0$, possibly at a
+different admissible plane. Write $\psi=\Phi+G$.
+For a tip $(t_d,x)$ put
+\begin{equation}\label{eq:lctube}
+ K_s=\{y:\text{a causal path of }\phi
+                 \text{ joins }(t_s,y)\text{ to }(t_d,x)\}.
+\end{equation}
+Use the lift of \eqref{eq:pfbase} on this subinterval.
+The union with time coordinates is compact by the
+same path argument, with $K_d=\{x\}$.
+
+\begin{corollary}[Comparison with an interior solution]\label{cor:lcclosed}
+Assume $\mathscr O$ contains this compact family
+in elapsed coordinates and \eqref{eq:lcsource} holds
+there with zero source. If $\phi[a]=\psi[a]$ almost
+everywhere on $K_0$ for spatial Lebesgue measure,
+then the heights and full slopes agree at the tip.
+\end{corollary}
+
+To prove Corollary~\ref{cor:lcclosed}, choose a
+partition so fine that for every cell $[r,u]$ of
+length $h$ and $y\in K_u$,
+$[r,u]\times B(y,2h)\subset\mathscr O$. This is
+possible by compactness. By \eqref{eq:lcball},
+$\psi$ agrees at $u$ on $B(y,h)$ with its constructed
+restart from $X_r$, hence also in slope by spatial
+differentiation and continuity. Restart $\phi$ at $r$
+using \eqref{eq:pfrange} and \eqref{eq:pfrestart}.
+Its base for $y$ at $r$ lies in $K_r$ by concatenation.
+Apply Theorem~\ref{thm:pfbase} with this graph first.
+Agreement almost everywhere at $r$ on $K_r$ thus
+gives pointwise agreement at $u$ on all of $K_u$.
+Induction proves the assertion.
+
+\subsection{Tests of the source order}\label{sec:lcsharp}
+
+Take $p=0$, $a=0$, $J=\iota[0,d]$, $\tau=d$.
+Let $0\ne\psi\in C_c^\infty(B_1)$ and let $\chi$ be
+smooth on $[0,1]$, zero near zero and with
+$\chi'(1)=1$. First take
+\[
+                G(t_s,x)=\epsilon d\chi(s/d)\psi(x).
+\]
+Here $E\lesssim\epsilon$ and the actual divergence
+has $L^1_s L^2_x$ norm $O(\epsilon)$ by \eqref{eq:lcmom}.
+For any $\sigma>0$ the source in $L^1_s H_d^{b-1-\sigma}$
+therefore costs at most $C\epsilon d^{1-b+\sigma}$.
+The final velocity on $B_2$ costs at least
+$c\epsilon d^{1-b}$ by pairing with $\psi$ in
+\eqref{eq:lcdual}. Thus lowering the source order
+fails even with the additive term in \eqref{eq:lcstep}.
+
+For the mixed powers take $\rho=3d$, $x_*=0$ and
+\begin{equation}\label{eq:lcsharp}
+       G(t_s,x)=\epsilon d^{4/3}\chi(s/d)\psi(x/d).
+\end{equation}
+The slope amplitude is $O(\epsilon d^{1/3})$ and
+$E\lesssim\epsilon$ by scaling in two space dimensions.
+The source amplitude is $O(\epsilon d^{-2/3})$
+on spatial area $O(d^2)$. Thus
+$V_{1/2}([0,d])\lesssim\epsilon d^{11/6}$.
+The entire height is observed on the moving balls
+and has norm comparable to
+\[
+ \epsilon d^{4/3+2/r+1/m}=\epsilon d^{11/6+\alpha}.
+\]
+This proves sharpness of both gains in \eqref{eq:lcmixed}
+uniformly in the scale. The tests have zero initial
+data, so the constructed comparison is the plane.
+
+\subsection{Where a source can be detected}\label{sec:lcomit}
+
+Fix a plane $\Phi$, a tip $(t_d,x)$ and any
+$0<s_0<d$. Suppose
+\begin{equation}\label{eq:lcomit}
+          y\in x-(d-s_0)\mathcal V_\iota(p).
+\end{equation}
+Any open neighborhood of $(s_0,y)$ in elapsed
+coordinates can support a smooth divergence error
+for which the initial perturbation is zero and
+the final height differs from the plane at the tip.
+
+Indeed choose the nonnegative bump in
+Proposition~\ref{prop:pcsupport} positive at $y$,
+with support in a small ball there. Start the
+solution $\Phi+F$ of that proposition at $t_{s_0}$,
+including the affine constant at that time.
+The perturbation at the tip is nonzero by
+\eqref{eq:pcsupport}. On $[s_0,s_0+\delta]$ its
+support lies within distance $\delta$ of the bump
+support. Choose the ball and then $\delta<d-s_0$
+so that this whole portion of the support lies
+in the prescribed neighborhood.
+
+Multiply $F$ by a smooth function of elapsed time
+which vanishes near and before $s_0$ and equals one
+from $s_0+\delta$ onwards, and extend by zero to the
+left. For fixed switch the slope bound follows for
+small amplitude by \eqref{eq:pflow} and integration
+of the velocity for the height. The resulting
+perturbation gives the required source. At $p=0$
+this tests every open omission inside a round past
+cone. For a general plane it tests its own ellipse.
+This gives a uniform obstruction to discarding
+such open sets. It makes no minimality assertion
+for $\Gamma$ of a fixed competitor.
+
+\subsection{From local graphs to global traces}\label{sec:lcnext}
+
+The input in Theorem~\ref{thm:lc} still includes
+global traces with small slope. To use it for the
+local class in Theorem~\ref{thm:cauchy}, let $\phi$
+satisfy \eqref{eq:phtdata} with $\gamma=1/3$
+near a compact set, up to the available time faces.
+Take a center $(a,y)$ there with $p=d\phi(a,y)$
+in the fixed strict plane family. Fix
+$\chi\in C_c^\infty(B_5)$ equal to one on $B_4$.
+For small $R>0$ put
+\begin{equation}\label{eq:lcextend}
+\begin{aligned}
+ G(s,z)=\chi(z)\bigg(&\frac{\phi(a+Rs,y+Rz)-\phi(a,y)}{R}\\
+                       &-p_0s-p_{\rm sp}\cdot z\bigg).
+\end{aligned}
+\end{equation}
+Use $|s|\le1$ within the available segment. Let $M$
+bound the $H^{4/3}$ norms of fixed spatial localizations
+of the slope on a finite cylinder cover with room,
+and let $\omega$ bound its time modulus in the
+supremum norm there.
+
+The next estimate to establish uniformly in these
+centers is
+\begin{equation}\label{eq:lcnext}
+        \sup_s\|G[s]\|_{\cH^{7/3}}
+                     \lesssim R^{1/3}M+\omega(R).
+\end{equation}
+One needs both ordinary traces, the equation on
+$B_4$ after rescaling, and a common scale at points
+of agreement independent of the previous radius of
+agreement. Theorem~\ref{thm:pht} gives continuity
+through possible contact. At a point of agreement
+with a strict graph the common plane is strict.
+Local comparison from such points and assembly
+of a solution for general data remain separate steps.

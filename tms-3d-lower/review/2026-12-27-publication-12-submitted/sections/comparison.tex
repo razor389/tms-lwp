@@ -1,0 +1,525 @@
+\section{Normal variations and comparison of smooth solutions}\label{sec:comparison}
+
+The difference equation \eqref{eq:smooth-difference} contains
+a derivative of the second solution. We use it only to measure
+the error made in linearizing along a short segment of the data.
+For the linear term we pass to the normal variation by
+\eqref{eq:jacobi}. The two factors of the second fundamental form
+will be estimated together with the field on which they act.
+
+Use $I=[-1,1]$ in the chart \eqref{eq:chart}. For an $L^2$ array
+$G$ allow $\|G\|_{\dot H^{-1}}=\||\xi|^{-1}\widehat G(\xi)\|_2$
+to be infinite, with the hat here denoting the spatial Fourier
+transform.
+
+\begin{proposition}\label{prop:comparison}
+Let $5/3<r=1+\gamma\le7/4$, $\Delta=r-5/3$. Consider two
+sets of data \eqref{eq:smooth-data} at the same plane with
+$\|q_*^i\|_{H^r}\le c\sqrt\Delta$, $i=0,1$. For a uniform
+$c>0$ the corresponding solutions of Proposition~\ref{prop:smooth}
+satisfy
+\begin{equation}\label{eq:comparison}
+ \begin{aligned}
+ \sup_I\|q^1-q^0\|_2&\lesssim\|q_*^1-q_*^0\|_2,\\
+ \sup_I\|q^1-q^0\|_{\dot H^{-1}}
+   &\lesssim\|q_*^1-q_*^0\|_{\dot H^{-1}}
+           \qquad(q_*^1-q_*^0\in\dot H^{-1}).
+ \end{aligned}
+\end{equation}
+Only the difference needs the additional norm in the second line.
+The constants are independent of the higher norms and the
+additive constants in the heights.
+\end{proposition}
+
+The second estimate will control the return of high input
+frequencies to low outputs. Its proof uses the first estimate
+with the observation time as the initial face.
+
+\subsection{The three factors in the Jacobi equation}\label{subsec:three}
+
+First work on a single smooth exact graph under
+\eqref{eq:smooth-class}, including $r=5/3$. On a closed
+subinterval $K\subseteq J$ with $h=|K|>0$ assume
+$\mathcal I(q,K)\le1$. In \eqref{eq:count-temporary} we may
+take $K$ itself as the whole interval. Thus with the notation
+of Section~\ref{sec:counting},
+\begin{equation}\label{eq:jac-size}
+ \kappa=h^{2\gamma-1}H_\gamma(K)^2,\qquad
+ \|c(K)\|_{\ell^2}\lesssim H_\gamma(K)\lesssim E
+\end{equation}
+by \eqref{eq:count-envelope}. This use of the spacetime
+estimates requires no weight on the initial trace.
+
+\begin{lemma}\label{lem:three}
+Let $Z$ be a scalar, locally $C^2$ up to the faces of $K$,
+with $Z(t)\in L^6_x$ on each slice and
+\[
+ \mathcal E_K(dZ)=\sup_K\|dZ(t)\|_2+
+                       \|\wave Z\|_{L^1_KL^2_x}<\infty .
+\]
+For any two entries $U_1,U_2$ of $\partial_{t,x}q,\Theta$,
+$\Theta(\cdot,e_b)$ or $\Theta(e_a,e_b)$,
+\begin{equation}\label{eq:three}
+ \sum_{i,l,j\ge0}\|(P_iU_1)(P_lU_2)(P_jZ)\|_{L^1_KL^2_x}
+       \lesssim\kappa\,\mathcal E_K(dZ).
+\end{equation}
+This also bounds $\|U_1 U_2 Z\|_{L^1_KL^2_x}$.
+\end{lemma}
+
+\begin{proof}
+For the ball we use the homogeneous inequality
+\begin{equation}\label{eq:slice-six}
+ \|f\|_6\lesssim\|\partial_x f\|_2,\qquad f\in L^6,\quad
+ \partial_x f\in L^2 .
+\end{equation}
+Indeed on compactly supported smooth functions apply the
+$H^1$ Sobolev inequality to $f(Rx)$ and let $R\to\infty$.
+For general $f$ apply the resulting estimate by approximation
+after cutting off at radius $R$. The cutoff derivative costs
+at most $C\|f\|_{L^6(R<|x|<2R)}$.
+
+For $a$ among the reciprocals below write
+$Y(a)=L^{1/a}_K L^{1/(1/2-a)}_x$. By Lemma~\ref{lem:count-observe}
+and \eqref{eq:count-finite} we have, for either graph factor $U$,
+\begin{equation}\label{eq:three-blocks}
+ \begin{aligned}
+ \|P_j U\|_{Y(a)}
+    &\lesssim\mathcal W_j(a,h)\mu_j^{-\gamma}c_j(K),\\
+ \|P_j Z\|_{Y(a)}
+    &\lesssim\mathcal W_j(a,h)\mu_j^{-1}\mathcal E_K(dZ)
+                                  \qquad(a>1/3).
+ \end{aligned}
+\end{equation}
+The first line uses the full projected entries of $V_j$ in
+Proposition~\ref{prop:transfer}. For the second use the locally
+$C^1$ one-form $dZ$ with $\mathfrak L(dZ)=(\wave Z,0)$.
+For $j\ge1$ invert the projected spatial gradient by
+$-\mathrm i\xi^T/|\xi|^2$ with an enlarged annular cutoff,
+whose kernel has $L^1$ norm $O(\mu_j^{-1})$. For $j=0$ use
+\eqref{eq:slice-six} and fixed ball convolution from $L^6$ to
+$L^{1/(1/2-a)}$ at cost $O(h^a)$ after time integration.
+This is $\mathcal W_0(a,h)$.
+
+Start with the three time reciprocals $(2,2,3)/7$ in the
+order $(i,l,j)$. Arrange the indices in increasing order,
+breaking ties by position. Increase the reciprocal at the
+first index by $1/28$ and decrease that at the last by $1/28$.
+The resulting $(a_1,a_2,a_3)$ satisfy
+\[
+ \sum a_b=1,\qquad \sum(1/2-a_b)=1/2,\qquad
+ 7\le28a_1,28a_2\le9,\qquad 11\le28a_3\le13 .
+\]
+In particular the ball estimate for $Z$ is always available.
+For each graph factor in \eqref{eq:three-blocks} use
+\[
+ \min(1,(\mu h)^{2a/3})\le(\mu h)^{\gamma-2/3}
+\]
+since $0\le\gamma-2/3\le1/12$. Bound the analogous minimum
+for $Z$ by one. Spatial and then temporal Hölder give the
+power $1/3+2(\gamma-2/3)=2\gamma-1$ of $h$. The frequency
+powers are $7a_1/3-2/3,7a_2/3-2/3,7a_3/3-1$. All three
+vanish at the starting reciprocals. The shifts therefore
+bound each summand by
+\begin{equation}\label{eq:three-gap}
+ C h^{2\gamma-1} c_i(K)c_l(K)
+ 2^{-(\max(i,l,j)-\min(i,l,j))/12}\mathcal E_K(dZ).
+\end{equation}
+The exponential is bounded by $2^{-(|i-j|+|l-j|)/24}$.
+Sum first in $i,l$ and take the squared $\ell^2$ norm of
+the convolution in $j$. This proves \eqref{eq:three} by
+\eqref{eq:jac-size}, including all high inputs returning to low
+frequency. To identify the sum, truncate the three series at
+the same upper index. On each slice the three low passes
+converge in $L^6$ by smoothness of the graph, boundedness of
+the frame and the hypothesis on $Z$. The products thus converge
+in $L^2$ to the asserted product, identifying also the limit
+in $L^1_K L^2_x$.
+\end{proof}
+
+\subsection{Forced variations from one trace}\label{subsec:variations}
+
+Keep the assumptions of \eqref{eq:jac-size}. With the signed
+contraction $\mathcal V_q=\Theta_{\alpha\beta}\Theta^{\alpha\beta}$
+write $\mathcal J_q=\wave+\mathcal V_q$. Recall
+$\mathcal L_q v=\mathcal J_q(a_q v)$ from \eqref{eq:jacobi}.
+
+\begin{lemma}\label{lem:variations}
+Let $s_0\in K$ and let $v$ be locally $C^2$ through the faces.
+For finite right side one has $dv\in C(K,L^2)$ and
+\begin{equation}\label{eq:vertical-energy}
+ \sup_K\|dv\|_2\lesssim\|dv(s_0)\|_2+
+                      \|\mathcal L_qv\|_{L^1_K L^2_x}.
+\end{equation}
+For a scalar normal variation $Z$ locally $C^2$ through
+the faces with $Z(s_0)\in L^6$,
+$dZ(s_0)\in L^2$ and $B_F=\|\mathcal J_q Z\|_{L^1_K L^2_x}<\infty$,
+one has $dZ\in C(K,L^2)$. With $A=\sup_K\|dZ\|_2$ and
+$P_Z=\||\Theta|^2 Z\|_{L^1_K L^2_x}$, using the positive
+coordinate length inside $P_Z$,
+\begin{equation}\label{eq:normal-energy}
+ \begin{aligned}
+ A+P_Z&\lesssim\|dZ(s_0)\|_2+B_F,\qquad
+ P_Z\lesssim\kappa(A+B_F),\\
+ \int_{K\times\mathbb R^3}|\mathcal V_q Z\,e_0(Z)|\dVol
+    &\lesssim\kappa A(A+B_F).
+ \end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:coefficients}, the spatial Bernstein estimate
+in the proof of Proposition~\ref{prop:frame} and \eqref{eq:solved},
+\[
+ a_q\simeq1,\qquad
+ \|d(a_q^{\pm1})\|_3\lesssim (|p|+E)E .
+\]
+Thus for a locally $C^1$ field $w$ on any slice where
+$w\in L^6$ and one of the two norms below is finite, the product rule and
+\eqref{eq:slice-six} in both directions give
+\begin{equation}\label{eq:vertical-conversion}
+ \|d(a_q w)\|_2\simeq\|dw\|_2 .
+\end{equation}
+Given $Z$ use $v=Z/a_q$ and $c_*=0$. Given $v$ choose
+the unique constant $c_*$ with $v(s_0)-c_*\in L^6$ and put
+$Z=a_q(v-c_*)$. To see existence, invert the initial spatial
+gradient on $1/N<|\xi|<N$ as above. The primitives are in
+$H^1$ and their gradients converge in $L^2$ by closedness.
+By \eqref{eq:slice-six} they converge in $L^6$ to a function
+differing from $v(s_0)$ by a constant. In either case
+$\mathcal L_q v=\mathcal J_q Z=:f$ since $\mathcal J_q a_q=0$.
+
+We first justify finiteness with constants allowed to depend
+on the smooth graph. The equation
+\[
+ \wave v=a_q^{-1}\big(f-2H(da_q,dv)\big)
+\]
+has a first order coefficient bounded on the slab. Apply the
+local identity \eqref{eq:divergence} to $G=dv$ with zero curl.
+For $D,V$ in the proof of Lemma~\ref{lem:energy} one gets
+\[
+ |\partial_t D+\partial_i V^i|\lesssim
+ (B^2+\|da_q\|_\infty)D+|f|\sqrt D,\qquad |V|\le2D .
+\]
+Here $D\,dx=2S(T,e_0)\,d\mu_g$, and \eqref{eq:speed} includes
+the shift. With $t=s_0\pm\sigma$ the shrinking cutoffs of that
+proof again give a nonpositive boundary term, from
+$2D\pm V\cdot x/|x|\ge0$. The same square root inequality
+with $B^2+\|da_q\|_\infty$ in place of $B^2$ gives
+$\sup_K\|dv\|_2<\infty$ by Gronwall and exhaustion.
+Now $\wave v\in L^1_K L^2_x$, so Lemma~\ref{lem:energy}
+gives continuity. By time integration $v(t)-v(s_0)$ is in
+$L^2$, hence in $H^1$ by the gradient bound. This proves that
+the same constant works throughout $K$. In particular $Z$
+is bounded in $L^6$ and $A<\infty$ by \eqref{eq:vertical-conversion}.
+Smoothness and \eqref{eq:solved} give a finite bound on
+$\|\Theta\|_{L^\infty_K L^6_x}$, hence $P_Z<\infty$.
+
+We can now discard these preliminary constants. Since
+$|\mathcal V_q|\lesssim|\Theta|^2$, the form $dZ$ has
+divergence $f-\mathcal V_q Z$ in $L^1_K L^2_x$.
+Lemma~\ref{lem:energy} gives continuity and the first bound
+below. Lemma~\ref{lem:three} gives the second.
+\[
+ A\le C(\|dZ(s_0)\|_2+B_F+P_Z),\qquad
+ P_Z\le C\kappa(A+B_F+P_Z).
+\]
+Since $\kappa\lesssim\varepsilon^2$ by \eqref{eq:jac-size},
+first absorb the last term in the second bound, then substitute
+in the first and absorb again. In the work integral use
+$dV_{\bg}=\varrho\,dt\,dx$, \eqref{eq:frame-first} and
+spatial Cauchy--Schwarz to obtain $C A P_Z$.
+This proves \eqref{eq:normal-energy}, and \eqref{eq:vertical-conversion}
+gives \eqref{eq:vertical-energy}.
+\end{proof}
+
+\subsection{Finite increments of compatible data}\label{subsec:increments}
+
+We return to Proposition~\ref{prop:comparison}, with $\Delta>0$.
+The following two arguments prove its two estimates in order.
+
+\begin{proof}
+For the first estimate interpolate both initial heights and
+velocities linearly with parameter $0\le\theta\le1$. Write
+$q_\theta=dF_\theta$ for the exact solution slopes. The trace
+bound is convex on this path. By Proposition~\ref{prop:smooth}
+and \eqref{eq:count-result}, the hypotheses of
+Lemma~\ref{lem:variations} hold separately on each half of $I$
+for all $\theta$, since the mass there is $O(c^2\Delta+c^6)$.
+Here and below take $c$ sufficiently small. For
+$0<\delta\le1-\theta$ set
+\[
+ q=q_\theta,\quad \widetilde q=q_{\theta+\delta},\quad
+ v=F_{\theta+\delta}-F_\theta,\qquad z=dv=\widetilde q-q.
+\]
+A subscript $\rm pair$ allows dependence on the two original
+smooth traces, uniformly in $\theta,\delta$.
+
+First we claim
+\begin{equation}\label{eq:increment-preliminary}
+ \sup_I\big(\|z\|_{H^2}+\|\partial_t z\|_2\big)
+                   \le C_{\rm pair}\delta .
+\end{equation}
+Indeed \eqref{eq:smooth-difference} reads
+$\partial_tz=A^i(q)\partial_i z+B_1z$, where
+\[
+ B_1 \zeta=\int_0^1 dA^i(q+\sigma z)[\zeta]\,d\sigma\,
+                                      \partial_i\widetilde q .
+\]
+The $H^5$ bound from \eqref{eq:smooth-bounds} controls the
+first three spatial derivatives of both slopes in $L^\infty$,
+and hence the coefficients through two spatial derivatives.
+The intermediate slopes in $B_1$ lie in the same small ball.
+Also $\partial_t\mathsf M(q)$ is bounded by \eqref{eq:solved}.
+For a spatial derivative $w=\partial_x^\alpha z$, $|\alpha|\le2$,
+the error $f_\alpha=\partial_t w-A^i(q)\partial_i w$ thus costs
+$C_{\rm pair}\|z\|_{H^2}$ in $L^2$, since the commutator
+differentiates the coefficient at least once. With
+$\mathsf M=\mathsf M(q)$ of \eqref{eq:smooth-matrices},
+\[
+ \frac{d}{dt}\int w^T\mathsf M w\,dx
+ =\int\big(w^T(\partial_t\mathsf M-\partial_i(\mathsf M A^i))w
+              +2w^T\mathsf M f_\alpha\big)\,dx .
+\]
+The spatial flux is integrable by the smooth bounds. Sum,
+use Gronwall in either direction from
+$z(0)=\delta(q_*^1-q_*^0)$ and recover the time derivative
+by the equation. This proves \eqref{eq:increment-preliminary}.
+
+Now write the flux of \eqref{eq:graph} in this chart as
+$\mathcal P(w)=a_w C_p m^{-1}P(w)$ for slope argument $w$.
+Thus $\partial_\alpha\mathcal P^\alpha(q)=0$ and
+$d\mathcal P(q)=a_q H=:A_q$ by Subsection~\ref{subsec:immersion}.
+In particular
+\begin{equation}\label{eq:increment-source}
+ \begin{aligned}
+ \mathcal R&=\mathcal P(q+z)-\mathcal P(q)-A_q z,\\
+ \mathcal L_qv&=-\partial_\alpha\mathcal R^\alpha,\qquad
+ |\partial_{t,x}\mathcal R|\lesssim
+             |z||\partial_{t,x}z|+|z|^2|\partial_{t,x}q| .
+ \end{aligned}
+\end{equation}
+The inequality follows by differentiating in the two arguments
+$q,z$ separately. The $q$ derivative retains the quadratic
+Taylor remainder and the $z$ derivative vanishes at $z=0$.
+There is no extra volume factor in the source. Since $H^2$
+controls both $L^\infty$ and $L^3$, \eqref{eq:increment-preliminary}
+implies
+\begin{equation}\label{eq:increment-error}
+ \|\mathcal L_qv\|_{L^1_I L^2_x}+
+ \|\mathcal L_qv\|_{L^1_I L^{6/5}_x}\le C_{\rm pair}\delta^2 .
+\end{equation}
+For the second norm take one undifferentiated $z$ in $L^3$
+and the differentiated factor in $L^2$, including the time row.
+
+Apply \eqref{eq:vertical-energy} from zero on each half. This gives
+\begin{equation}\label{eq:increment-mesh}
+ \sup_I\|z\|_2\le C\delta\|q_*^1-q_*^0\|_2+C_{\rm pair}\delta^2 .
+\end{equation}
+Sum over $N$ successive steps of size $1/N$. At fixed endpoints
+the entire second contribution is at most $C_{\rm pair}/N$.
+Letting $N\to\infty$ gives the first line of \eqref{eq:comparison}
+without differentiability of the solution map.
+\end{proof}
+
+\subsection{Duality at a terminal slice}\label{subsec:duality}
+
+\begin{proof}
+For the second line of \eqref{eq:comparison}, recall first that
+the $\dot H^{-1}$ norm of an $L^2$ row $G$ equals the supremum
+of the absolute pairing against smooth compactly supported rows
+$\psi$ with $\|\partial_x\psi\|_2\le1$. One direction is
+Cauchy--Schwarz. For the other, take the inverse transform of
+$|\xi|^{-2}\widehat G$ restricted to $1/N<|\xi|<N$,
+approximate this $H^1$ test in $H^1$ by smooth compactly
+supported tests and normalize before letting $N\to\infty$.
+
+For $q=q_\theta$ write the momentum of a field $w$ as
+$\pi_q(w)=-A_q^{0\beta}\partial_\beta w$.
+Every entry $b$ of $A_q$ and also $1/A_q^{00}$ satisfy
+\[
+ \|b\|_\infty+\|\partial_x b\|_3\lesssim1,\qquad
+ \|\partial_x(b\psi)\|_2\lesssim\|\partial_x\psi\|_2
+\]
+by the same coefficient estimates as in
+\eqref{eq:vertical-conversion} and $-A_q^{00}\gtrsim1$.
+This controls multiplication on $\dot H^{-1}$ by duality.
+
+In each step of the preceding path, $z(0)$ now has finite
+$\dot H^{-1}$ norm. Subtract a constant from $v$ so that
+$v(0)\in L^2$. Indeed the Fourier inversion of the initial
+spatial gradient converges also in $L^2$ by this norm.
+Time integration gives $v\in C(I,H^1)$. Since
+$\|\partial_x v\|_{\dot H^{-1}}=\|v\|_2$, solving for the time
+row by the momentum gives
+\begin{equation}\label{eq:momentum}
+ \|z(t)\|_{\dot H^{-1}}\simeq
+       \|v(t)\|_2+\|\pi_q(v)(t)\|_{\dot H^{-1}} ,
+\end{equation}
+allowing infinite values at this point.
+
+Fix $s\in I$, $s\ne0$, and let $K$ join zero and $s$.
+For real $f,g_*\in C^\infty_c(\mathbb R^3)$ put
+$N_*=\|\partial_x f\|_2+\|g_*\|_2$. We construct approximate
+homogeneous tests with prescribed height and momentum at $s$.
+For this purpose set
+\begin{equation}\label{eq:terminal-data}
+ f_1=-\frac{g_*+A_q^{0i}(s)\partial_i f}{A_q^{00}(s)},
+ \qquad \|(f_1,\partial_x f)\|_2\lesssim N_* .
+\end{equation}
+By \eqref{eq:smooth-bounds}, $\|q(s)\|_{H^r}\le C c\sqrt\Delta$.
+Decrease $c$ uniformly so this is at most half the threshold
+for the first comparison. With $s$ as initial time, perturb
+the background height and velocity by $\eta(f,f_1)$. These
+added data are smooth of compact support. For fixed background,
+time and tests take $\eta_0>0$ small enough for that comparison
+whenever $0<\eta\le\eta_0$. Both exact solutions reach zero,
+and smooth uniqueness identifies the unperturbed one on $K$
+with the original background.
+
+Let $w$ be the resulting height difference divided by $\eta$.
+Then $w(s)=f$, $\pi_q(w)(s)=g_*$ and
+\begin{equation}\label{eq:terminal-test}
+ \sup_K\|dw\|_2\lesssim N_*,\qquad
+ \|\mathcal L_qw\|_{L^1_K L^{6/5}_x}=O_{q,s,f,g_*}(\eta).
+\end{equation}
+The first bound is the first comparison from $s$. For the
+second take the fixed segment from the background data at
+$s$ to those perturbed by $\eta_0(f,f_1)$. Apply
+\eqref{eq:increment-error} to its first step of length
+$\eta/\eta_0$ and divide by $\eta$. Also $w\in C(K,H^1)$
+by time integration.
+
+The current $w A_q dv-v A_q dw$ has time component
+$v\pi_q(w)-w\pi_q(v)$. By symmetry of $A_q$ we obtain
+\begin{equation}\label{eq:symplectic}
+ \begin{aligned}
+ \Omega(t)&=\int_{\mathbb R^3}(v\pi_q(w)-w\pi_q(v))(t)\,dx,\\
+ \Omega(s)-\Omega(0)
+   &=\int_0^s\int_{\mathbb R^3}
+                    (w\mathcal L_qv-v\mathcal L_qw)\,dx\,dt .
+ \end{aligned}
+\end{equation}
+The spatial flux is integrable by the $H^1$ and energy bounds,
+so exhaustion gives the identity with this orientation also
+for $s<0$. The initial pairing costs
+$C N_*\|z(0)\|_{\dot H^{-1}}$ by \eqref{eq:momentum}
+and \eqref{eq:terminal-test}, using $w(0)\in H^1$.
+By \eqref{eq:slice-six} and \eqref{eq:increment-error}
+the first bulk term costs $C_{\rm pair}\delta^2 N_*$.
+The second tends to zero by \eqref{eq:terminal-test} for
+fixed step, $s$ and tests. The terminal expression is independent
+of $\eta$. Letting $\eta\to0$ therefore gives
+\[
+ \left|\int(v(s)g_*-f\pi_q(v)(s))\,dx\right|
+ \le N_*\big(C\|z(0)\|_{\dot H^{-1}}+C_{\rm pair}\delta^2\big).
+\]
+Take the two test suprema separately. By \eqref{eq:momentum}
+this gives \eqref{eq:increment-mesh} in $\dot H^{-1}$, uniformly
+in $s,\theta,\delta$. Sum the slope bounds over the path and
+let the mesh tend to zero as before. This proves the second
+comparison. The momenta used on different steps need never be
+added.
+\end{proof}
+
+\subsection{Real orders and uniform tails}\label{subsec:real-orders}
+
+We apply the comparison at a different truncation of the
+initial data for each output. At order zero, using only the
+first line of \eqref{eq:comparison} would count a discarded high
+block once for each lower output. The negative norm supplies
+a summable factor even at this order.
+
+\begin{proposition}\label{prop:real-orders}
+For one solution as in Proposition~\ref{prop:comparison},
+after a uniform reduction of $c$, let $a>-1$ be real,
+$k>\max(a,0)$ an integer and $d_l^*=\mu_l^a\|P_lq_*\|_2$.
+Then
+\begin{equation}\label{eq:real-block}
+ \mu_j^{2a}\sup_I\|P_j q\|_2^2\lesssim_k
+ \sum_{l\le j}2^{-2(k-a)(j-l)}(d_l^*)^2
+ +\sum_{l>j}2^{-2(1+a)(l-j)}(d_l^*)^2 .
+\end{equation}
+In particular, with one threshold for all $a$,
+\begin{equation}\label{eq:real-orders}
+ \begin{aligned}
+ \|q\|_{X_a(I)}&\lesssim_a\|q_*\|_{H^a},\\
+ \|F\|_{X_{1+a}(I)}
+ &\lesssim_a\|P_0 F_0\|_2+\|q_*\|_{H^a}
+                              \qquad(P_0 F_0\in L^2).
+ \end{aligned}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $q^{[j]}$ be the exact solution slope with data
+$(\mathsf S_j F_0,\mathsf S_j F_1)$. The height grows at most
+linearly by its bounded spatial gradient. Thus convolution
+is defined and gives compatible slope $\mathsf S_j q_*$.
+Allow the factor $\max(1,\|\chi\|_\infty)$ in its $H^r$ bound
+when reducing the threshold. The initial difference is supported
+on $|\xi|\ge\mu_j$, so the second line of \eqref{eq:comparison}
+and bounded overlap give, including $j=0$,
+\begin{equation}\label{eq:real-high}
+ \begin{aligned}
+ \sup_I\|P_j(q-q^{[j]})\|_2^2
+ &\lesssim\mu_j^2\|(1-\mathsf S_j)q_*\|_{\dot H^{-1}}^2\\
+ &\lesssim\sum_{l>j}(\mu_j/\mu_l)^2\|P_lq_*\|_2^2 .
+ \end{aligned}
+\end{equation}
+
+At $j\ge1$, use \eqref{eq:smooth-bounds} to get
+\[
+ \sup_I\|P_j q^{[j]}\|_2^2
+ \lesssim_k\mu_j^{-2k}\|\mathsf S_j q_*\|_{\dot H^k}^2
+ \lesssim_k\sum_{l\le j}(\mu_l/\mu_j)^{2k}\|P_lq_*\|_2^2 .
+\]
+At $j=0$ the final sum suffices by order zero with data
+$P_0 q_*$. Combining the estimates gives \eqref{eq:real-block}.
+Both kernels are summable. For the height, use
+$\mu_j\|P_j F\|_2\le2\|P_jq\|_2$ at $j\ge1$ and integrate
+$P_0q_{\rm t}$ from zero using \eqref{eq:real-block} at the ball.
+This proves \eqref{eq:real-orders}.
+\end{proof}
+
+For $J_0\ge1$, summing first over outputs gives
+\begin{equation}\label{eq:real-tail}
+ \sum_{j\ge J_0}\mu_j^{2a}\sup_I\|P_jq\|_2^2
+ \lesssim_{a,k}
+ \sum_{l\ge J_0}(d_l^*)^2+
+ \sum_{l<J_0}2^{-2(k-a)(J_0-l)}(d_l^*)^2 .
+\end{equation}
+The right side tends to zero uniformly on bounded families
+with uniformly vanishing $H^a$ tails, by splitting at $J_0/2$.
+For the spacetime estimate, on either closed half $K$ from
+zero, \eqref{eq:count-tail} gives at fixed $\Delta>0$
+\begin{equation}\label{eq:mass-tail}
+ \sum_{j\ge J_0}\mu_j\|P_jq\|_{L^2_KL^\infty_x}^2
+ \lesssim (1+\Delta^{-1})
+ \sum_{l\ge0}2^{-\max(J_0-l,0)/4}\mu_l^{2r}\|P_lq_*\|_2^2 .
+\end{equation}
+Indeed $X\le1$, the restricted $\ell^6$ norm is bounded by
+the restricted $\ell^2$ norm, and the sum of the squared
+envelope in \eqref{eq:envelope-outline} has the indicated
+kernel. This gives the corresponding uniform tail for a
+bounded family with uniformly vanishing $H^r$ tails.
+
+The comparisons and tail estimates transfer to the physical
+perturbation slope $d_X f=C_p^Tq(C_p X)$ at the same plane.
+Indeed $dx=(\det D_p)\,dz$ on a slice,
+$\xi_z=D_p^T\xi_x$, and the translation in \eqref{eq:chart}
+preserves the slice norms. Thus both comparison norms are
+equivalent in the two charts, including the weight $|\xi|^{-1}$.
+For the block estimates each output in one chart meets only a
+bounded number of neighboring blocks in the other, including at
+the ball. Insert their sum before the time supremum or mixed
+norm, using the uniform convolution bound of the output
+projection. The same finite overlap applies to the trace,
+so the tail bounds persist with constants allowed to depend
+on the orders. Here $dt=n_p\,d\tau$ and $I$ contains the image
+in time of $[-1,1]$ in physical coordinates. The height estimate
+uses spatial inversion and integration of the physical time row
+with the physical initial ball. A fixed decrease of the trace
+constant suffices for all these transfers at $5/3<r\le7/4$.
+For comparisons between different planes the full slope
+difference can have a nonzero constant part. We next work on
+physical balls.

@@ -1,0 +1,416 @@
+\section{Uniqueness on physical cones}\label{sec:cones}
+
+The comparison on physical balls in Section~\ref{sec:completion}
+concerns solutions obtained by completion. To identify an
+arbitrary competitor we will compare smooth solutions launched
+from successive traces of each graph. The negative norm is
+important twice. It makes the error of smoothing small enough
+to survive many short steps, and it allows us to recover the
+part of the competitor's trace needed for the next step.
+
+\begin{proposition}\label{prop:cones}
+Consider the cone
+\begin{equation}\label{eq:physical-cone}
+ \tau=\tau_0+\epsilon t,\qquad
+ 0\le t\le d<R_0,\qquad |z-z_*|\le R_0-t,\qquad \epsilon=\pm1 .
+\end{equation}
+Let $\phi^0,\phi^1$ solve \eqref{eq:graph} in distributions
+on a neighborhood of the cone, allowing one-sided time
+neighborhoods at the end faces. Assume the hypotheses of
+Lemma~\ref{lem:trace} locally there, with order $5/3$ for
+$P^1=d_X\phi^1$ and some $5/3<r\le7/4$ for $P^0=d_X\phi^0$.
+If the two slopes agree on the base, they agree throughout
+the cone and $\phi^1-\phi^0$ is constant there.
+\end{proposition}
+
+We first give a local form of the smooth comparison. All
+balls in the next two subsections are centered at zero in
+spatial coordinates $y$, with Lebesgue measure $dy$.
+
+\subsection{A local negative norm}\label{subsec:local-negative}
+
+For $1/2\le\rho\le1$ and a compatible row
+$V=(f,\partial_y h)\in L^2(B_\rho)$ with $h\in H^1(B_\rho)$ put
+\begin{equation}\label{eq:local-negative}
+ \mathcal N_\rho(V)=
+ \|h-h_{B_\rho}\|_{L^2(B_\rho)}
+ +\sup_{\substack{\psi\in C_c^\infty(B_\rho)\\
+                         \|\partial_y\psi\|_2\le1}}
+             \left|\int_{B_\rho} f\psi\,dy\right| .
+\end{equation}
+Here $h_{B_\rho}$ denotes the mean. On the spatial row a
+negative derivative recovers the height up to a constant.
+On the velocity we must test against functions vanishing
+at the boundary.
+
+This is a norm on the rows and decreases under restriction,
+since the mean minimizes the distance to constants and tests
+on the smaller ball extend by zero. We have
+\begin{equation}\label{eq:negative-restriction}
+ \mathcal N_\rho(V)\lesssim\|V\|_{L^2(B_\rho)},\qquad
+ \mathcal N_\rho(V)\lesssim\|V\|_{\dot H^{-1}(\mathbb R^3)}
+\end{equation}
+where the second estimate assumes a global compatible row.
+The first uses Poincar\'e as in \eqref{eq:ball-extension} and
+$\|\psi\|_{L^2(B_\rho)}\lesssim\|\psi\|_6\lesssim
+\|\partial_y\psi\|_2$. For the second, a global gradient of
+finite negative norm has an $L^2$ primitive of that norm by
+Fourier inversion, and we again extend tests by zero.
+The norm depends continuously on $\rho$ and on the rows
+in $L^2(B_1)$. Indeed it equals
+$\rho^{5/2}\mathcal N_1(V(\rho\,\cdot))$ by rescaling the
+primitive and the tests. Use the first estimate and continuity
+of dilation in $L^2$.
+
+\begin{lemma}\label{lem:reflection}
+For smooth compatible rows on a neighborhood of $\overline B_\rho$
+there is a linear compatible extension $\mathsf E_\rho V$,
+supported in $B_2$, with
+\begin{equation}\label{eq:reflection}
+ \|\mathsf E_\rho V\|_{\dot H^{-1}}\lesssim\mathcal N_\rho(V),
+ \qquad
+ \|\mathsf E_\rho V\|_{H^i}\lesssim\|V\|_{H^i(B_\rho)}
+ \quad(i=0,2).
+\end{equation}
+It is a limit in both $H^2$ and $\dot H^{-1}$ of smooth
+compactly supported compatible extensions agreeing with the
+given row on $B_\rho$ and a possibly shrinking outer collar.
+The constants in \eqref{eq:reflection} are uniform in $\rho$.
+\end{lemma}
+
+\begin{proof}
+Extend the scalars $f$ and $h-h_{B_\rho}$, taking the gradient
+of the second extension. For either scalar $F$ keep $F$ inside
+the ball. For $y=(\rho+t)\omega$, $0<t<1/32$, set
+\begin{equation}\label{eq:reflection-moments}
+ \begin{aligned}
+ F_{\rm ext}(y)&=\zeta(t)\sum_{i=1}^4 c_i F((\rho-it)\omega),
+ & (c_1,c_2,c_3,c_4)&=(-10,40,-45,16),\\
+ \sum_{i=1}^4 c_i(-i)^k&=1, & k&=-1,0,1,2 .
+ \end{aligned}
+\end{equation}
+Here $i$ is an integer index, $\zeta$ is smooth, one near zero
+and zero near $1/32$, and we continue by zero. The three
+nonnegative moments match normal derivatives through order
+two, hence also all derivatives through that order by tangential
+differentiation. No surface term occurs through order three.
+All changes of variables and their inverses have uniformly
+bounded derivatives on these collars. We thus have bounded
+extension in each integer order from zero to three, using
+the interior derivative norms. Apply Poincar\'e to the
+centered height for the inhomogeneous bounds in
+\eqref{eq:reflection}. Its extended $L^2$ norm controls the
+negative norm of the spatial row.
+
+For the velocity take a compact smooth test $\psi$ on
+$\mathbb R^3$. Pairing against the extension adds to the
+interior test $\psi$ the following four terms, written at
+$(\rho-s)\omega$ for $0<s<i/32$ and zero elsewhere,
+\[
+ \frac{c_i}{i}\,\zeta(s/i)
+       \frac{(\rho+s/i)^2}{(\rho-s)^2}\,\psi((\rho+s/i)\omega).
+\]
+The trace of the sum including $\psi$ vanishes since
+$1+\sum_i c_i/i=0$. Its gradient costs at most
+$C\|\partial_y\psi\|_2$ in $L^2$, using
+$\|\psi\|_{L^2(B_2)}\lesssim\|\partial_y\psi\|_2$
+for terms with no derivative on $\psi$. The sum is admissible
+after normalization and approximation by interior tests.
+Indeed cutting it off in a boundary layer of thickness
+$\delta$ costs $O_\psi(\delta^{1/2})$ in $H^1$ by linear
+vanishing. Duality proves the remaining bound.
+
+Finally add $\zeta_1(t/\delta)(F-F_{\rm ext})$ on the outer
+collar, with $\zeta_1$ smooth, one through $1/2$ and zero
+near and beyond one. Because two derivatives match, the
+correction has derivatives of orders $k\le3$ bounded by
+$C_F\delta^{3-k}$, including the cutoff derivatives.
+It tends to zero in $H^3$. For the velocity use also
+$L^{6/5}\subset\dot H^{-1}$ on this bounded support.
+This gives the asserted approximation.
+\end{proof}
+
+\subsection{Localizing the short comparison}\label{subsec:local-short}
+
+Use the parameters of \eqref{eq:short-gaps} and the trace norm
+\eqref{eq:short-window}. On global smooth compatible rows, with
+restriction understood on the right of $\mathsf E_\rho$, we have
+\begin{equation}\label{eq:reflection-blocks}
+ \begin{aligned}
+ d_l^*(\mathsf E_\rho V)&\lesssim
+   \sum_{k\ge0}2^{-(l-k)_+/3-5(k-l)_+/3}d_k^*(V),\\
+ \mathcal Y_j(\mathsf E_\rho V)&\le C_E \mathcal Y_j(V).
+ \end{aligned}
+\end{equation}
+Indeed each block $P_k V$ is compatible. Apply \eqref{eq:reflection}
+with two derivatives for $l>k$ and none for $l\le k$.
+The $L^2$ bound allows reconstruction under the extension.
+The weight ratio following \eqref{eq:short-propagation}
+costs at most $\sqrt{1+|l-k|}\,2^{|l-k|/32}$, which leaves
+a summable kernel. This argument also gives boundedness on
+$H^{5/3}$ and $H^{5/3+1/32}$ by square summation.
+Moreover $\mathcal Y_j(V)\lesssim\|V\|_{H^2}$ uniformly in $j$.
+
+\begin{lemma}\label{lem:local-short}
+Let $U^0,U^1$ be full smooth physical slopes from a common
+plane $p$ as in \eqref{eq:chart}, launched at $s_0$ from
+$p+V^i$ with smooth compatible perturbations as in
+Proposition~\ref{prop:short}. There is a uniform $c_L>0$
+such that if $\mathcal Y_j(V^i)\le c_L$, then for $d_*=|s-s_0|\le h_j$
+and $1/2\le\rho-d_*\le\rho\le1$,
+\begin{equation}\label{eq:local-short}
+ \mathcal N_{\rho-d_*}((U^1-U^0)(s))
+      \le C_L\mathcal N_\rho(V^1-V^0).
+\end{equation}
+Both constants are independent of $j,\rho$ and higher norms.
+\end{lemma}
+
+\begin{proof}
+Use the physical constants of Subsection~\ref{subsec:short-restart}
+and take $c_L=c_{\rm ph}/(2+4C_E)$. Put $V=V^1-V^0$.
+Replace $V^1$ by $V^0+W$ where $W$ approximates
+$\mathsf E_\rho V$ as in Lemma~\ref{lem:reflection}.
+The limiting perturbation has $\mathcal Y_j$ at most $c_{\rm ph}/2$
+by \eqref{eq:reflection-blocks}. For sufficiently close
+approximation the modified trace is admissible.
+
+The modified smooth solution agrees in slope with $U^1$
+on the shrinking cone by the zero initial difference argument
+through \eqref{eq:cone-side}, valid for any two smooth timelike
+solutions. Compare it to $U^0$ by \eqref{eq:short-paths}
+in physical coordinates and restrict by
+\eqref{eq:negative-restriction}. This bounds the left side
+of \eqref{eq:local-short} by $C\|W\|_{\dot H^{-1}}$.
+Pass to the limit on the right and use \eqref{eq:reflection}.
+In particular a finite global negative norm of $V$ was
+unnecessary.
+\end{proof}
+
+\subsection{Subtracting a common plane}\label{subsec:cone-scaling}
+
+We record the smallness available on a single slice. Write
+$\tau=\tau_c+Rs$, $z=z_c+Ry$ and divide the height by $R$.
+The full slope in $(s,y)$ is $P$ composed with this change
+and satisfies \eqref{eq:physical-system} in these variables.
+Take $0<R\le1$ and a smooth cutoff $\chi_*$ supported in
+$B_3$, equal to one on $B_2$. For any constant plane $p$
+write, on a given slice,
+\begin{equation}\label{eq:cone-cutoff}
+ \begin{aligned}
+ H_c(y)&=R^{-1}\big(\phi(\tau,z_c+Ry)-\phi(\tau,z_c)\big)-p'\cdot y,\\
+ V(y)&=\big(\chi_*(y)(P_{\rm t}(\tau,z_c+Ry)-p_0),
+                              \partial_y(\chi_* H_c)(y)\big).
+ \end{aligned}
+\end{equation}
+Then $p+V$ agrees with the full rescaled slope on $B_2$.
+For $5/3\le b\le7/4$ let $G\in H^b(\mathbb R^3)$ agree
+with $P(\tau)$ on $B_{4R}(z_c)$. We claim
+\begin{equation}\label{eq:cone-small}
+ \|V\|_{H^b}\lesssim R^{b-3/2}\|G\|_{\dot H^b}
+                                  +|P(\tau,z_c)-p| .
+\end{equation}
+
+Indeed, put $G_R(y)=G(z_c+Ry)$. The first term on the right
+is $\|G_R\|_{\dot H^b}$. It controls
+$\chi_*(G_R-G_R(0))$ in $H^b$ for any such fixed cutoff.
+For frequencies $|\xi|\le1$, subtract the value at zero
+and bound the function on $B_3$ and its first two derivatives
+by a constant times
+\[
+ \int_{|\xi|\le1}|\xi|\,|\widehat G_R(\xi)|\,d\xi
+   \lesssim\|G_R\|_{\dot H^b}
+\]
+since $b<5/2$. For higher frequencies the full $H^b$ norm
+is controlled, hence also the value at zero since $b>3/2$.
+Multiplication by a smooth compact cutoff is bounded by
+convolution with its rapidly decreasing Fourier transform,
+using $\langle\xi\rangle^b\lesssim_b
+\langle\xi-\eta\rangle^b\langle\eta\rangle^b$ with
+$\langle\xi\rangle=(1+|\xi|^2)^{1/2}$.
+This proves the centered estimate, also with a larger cutoff
+equal to one on $B_3$. Thus the right side of
+\eqref{eq:cone-small} bounds $\partial_y H_c$ in $L^\infty$
+and $H^1$ on $B_3$. Integrating on radii from $H_c(0)=0$
+bounds $H_c$ there in $L^\infty$. Hence $H_c\partial_y\chi_*$
+is bounded in $H^2$ by the same quantity, proving the claim.
+
+\subsection{Comparison toward a fixed time}\label{subsec:cone-target}
+
+We now prove Proposition~\ref{prop:cones}.
+
+\begin{proof}
+\textbf{Small cones.}
+By Lemma~\ref{lem:trace} we have continuous slopes and the
+local Sobolev bounds on every slice. Cover the compact cone
+by finitely many smaller cylinders with larger working
+cylinders available, relative to the time faces. On these
+smaller cylinders use fixed spatial cutoffs of the slopes
+equal to the slopes there, supported in the working cylinders.
+We have one bound for their respective Sobolev norms, and
+one plane family $|p|\le A_1$, $Q_p\ge q_1>0$ containing
+all values of the two slopes.
+
+Take a time $\tau_c$ and center $z_c$ in the cone with
+agreement on $B_R(z_c)$ at $\tau_c$. We will obtain agreement
+on $B_{R(1-a)}(z_c)$ at $\tau_c+\epsilon R a$ for
+$0\le a\le a_*$, with $0<a_*\le1/4$ fixed below. Take $R$
+sufficiently small to have the $4R$ ball and these times
+in one smaller cylinder, shortening the duration at an end
+face as necessary. Use $p=P^0(\tau_c,z_c)=P^1(\tau_c,z_c)$
+throughout this step. In the variables of
+\eqref{eq:cone-cutoff}, $s=\epsilon a$ and the velocity
+row is always the derivative in $s$.
+
+Let $V^i(a)$ be the two perturbations in \eqref{eq:cone-cutoff}
+at $s=\epsilon a$. For any prescribed $\delta_0>0$ we have
+\begin{equation}\label{eq:cone-traces}
+ \sup_a\big(\|V^0(a)\|_{H^r}+\|V^1(a)\|_{H^{5/3}}\big)
+ \le\delta_0
+\end{equation}
+for sufficiently small $R$ uniformly in the centers.
+Indeed the first term of \eqref{eq:cone-small} gains at
+least $R^{1/6}$. For the second, uniform continuity on
+the finitely many closed smaller cylinders gives
+$|P^i(\tau_c+\epsilon R a,z_c)-p|=o(1)$.
+This choice of radius is for uniqueness only and may
+depend on both solutions.
+
+\textbf{Recovery of the traces.}
+Use the compact smoothing $S$ of Section~\ref{sec:short}
+in $y$ at $\eta=2^{-j}$, $j\ge2$, with the same parameters
+\eqref{eq:short-gaps} for both solutions. Set
+\begin{equation}\label{eq:cone-distance}
+ \begin{aligned}
+ A^i(a)&=p+S V^i(a),\qquad \rho(a)=1-\eta-a,\\
+ D(a)&=\mathcal N_{\rho(a)}(A^1(a)-A^0(a)).
+ \end{aligned}
+\end{equation}
+On $B_{3/2}$ each $A^i$ is the smoothed local slope, hence
+$C^1$ in $a$ with all spatial derivatives, by Lemma~\ref{lem:trace}.
+We have $\rho(a)\ge1/2$, $D$ continuous and $D(0)=0$,
+the last by agreement on $B_1$ and the support of the kernel.
+On this same interior region \eqref{eq:interior-path} gives
+\begin{equation}\label{eq:cone-error}
+ \partial_a A^i-\epsilon\mathcal F(A^i)=\epsilon f_j^i,\qquad
+ \|f_j^i\|_{\dot H^{-1}(\mathbb R^3)}\lesssim 2^{-11j/6},
+\end{equation}
+where $f_j^i$ uses $V^i(a)$ on this slice only. Its spatial
+rows vanish.
+
+On any initial segment with $D(a)\le2^{-\theta j}$ consider
+the two perturbation traces
+\[
+ W^0=S V^0(a),\qquad
+ W^1=W^0+\mathsf E_{\rho(a)}(A^1(a)-A^0(a)).
+\]
+The reference gives $\mathcal Y_j(W^0)\lesssim_r\delta_0$.
+Indeed $\sup_l\sqrt{1+l}\,2^{-(r-5/3)l}<\infty$, and
+smoothing controls the last weight of \eqref{eq:short-window}.
+For $W^1-W^0$, smoothing and \eqref{eq:reflection-blocks}
+give
+\[
+ \|W^1-W^0\|_{H^{5/3}}
+  +2^{-j/32}\|W^1-W^0\|_{H^{5/3+1/32}}\lesssim\delta_0 .
+\]
+For the middle weight use
+$\|W^1-W^0\|_{\dot H^{-1}}\lesssim D(a)$ and
+\eqref{eq:short-recovery}, which give
+\begin{equation}\label{eq:cone-window}
+ \sup_{l\le\sigma_1j}\sqrt{1+l}\,d_l^*(W^1-W^0)
+ \lesssim\sqrt{1+j}\,2^{(8\sigma_1/3-\theta)j}=o(1).
+\end{equation}
+Above this range the middle weight is bounded.
+Thus the choice of $\delta_0$ sufficiently small at fixed
+$r$, followed by $R$ sufficiently small and then $j$
+sufficiently large, gives
+$\mathcal Y_j(W^i)\le c_L/(4C_{\rm ph})$ at every such $a$.
+
+Use $W^0$ itself and replace the extension in $W^1$ by a
+smooth approximation from Lemma~\ref{lem:reflection}, so
+both resulting norms are at most $c_L/(2C_{\rm ph})$.
+Adding $p$ gives smooth traces agreeing with $A^i(a)$ on
+$B_{\rho(a)}$ and some outer collar. The smooth solutions
+from these traces are admissible for Lemma~\ref{lem:local-short}
+even after one restart by Subsection~\ref{subsec:short-restart}.
+These choices can be made separately at each $a$.
+
+\textbf{One short interval.}
+Take $[a_-,a_+]$ in the segment above with
+$a_+-a_-\le h_j=(1+j)^{-1}$. For each of the two paths
+suppress the superscript $i$ and let $U^a$ be the full smooth
+slope launched at $s=\epsilon a$ as just constructed. Compare
+at a common target
+\[
+ Y(a)=U^a(\epsilon a_+)|_{B_{\rho(a_+)}} .
+\]
+The target is independent of the extension chosen outside
+the base by agreement on smooth cones. For signed $h$ with
+$a+h\in[a_-,a_+]$, restart $U^a$ at $\epsilon(a+h)$.
+Smooth uniqueness identifies the restart on the common
+interval. The remaining duration $a_+-a-h$ is exactly
+$\rho(a+h)-\rho(a_+)$. Thus \eqref{eq:local-short} gives
+\begin{equation}\label{eq:cone-increment}
+ \begin{aligned}
+ \mathcal N_{\rho(a_+)}(Y(a+h)-Y(a))
+ &\le C_L\mathcal N_{\rho(a+h)}
+      \big(A(a+h)-U^a(\epsilon(a+h))\big)\\
+ &\le C|h|\,2^{-11j/6}+o_{a,j}(|h|).
+ \end{aligned}
+\end{equation}
+To prove the second line fix the launch at $a$. On a ball slightly larger
+than $B_{\rho(a)}$, fixed inside $B_{3/2}$ with the extra
+annulus contained in the collar, expand the difference in the first line
+in $L^2$. The constant term vanishes and the derivative
+is $\epsilon f_j(a)$ by \eqref{eq:cone-error} and the
+smooth equation. This ball contains $B_{\rho(a+h)}$ even
+for small negative $h$. Use \eqref{eq:negative-restriction}
+in $L^2$ for the remainder and in $\dot H^{-1}$ for
+the derivative. No differentiability in the choice of
+extensions or uniform collar width is required.
+
+In particular $Y$ is continuous in the target norm. For
+$\delta>0$ the continuous function
+\[
+ \mathcal N_{\rho(a_+)}(Y(a)-Y(a_-))
+       -(C2^{-11j/6}+\delta)(a-a_-)
+\]
+has strictly negative upper right derivative before $a_+$.
+A positive final value would force a minimum before $a_+$,
+which is impossible. Let $\delta$ tend to zero. Since
+$Y(a_+)=A(a_+)$ on the target ball, this estimates the error
+of replacing each path by the single smooth evolution from
+$a_-$. Compare the two such evolutions by \eqref{eq:local-short}.
+We obtain, for a fixed $C_4\ge2$,
+\begin{equation}\label{eq:cone-step}
+ D(a_+)\le C_4D(a_-)+C_4(a_+-a_-)\,2^{-11j/6}.
+\end{equation}
+In particular the factor on the initial distance occurs
+only once on the interval.
+
+\textbf{First exit and subdivision.}
+Choose $0<a_*\le1/4$ so that $a_*\log_2 C_4<11/6-\theta$.
+Up to and including a first contact with $2^{-\theta j}$,
+at most $1+(1+j)a_*$ steps suffice to reach any $a\le a_*$.
+Since $D(0)=0$, iteration of \eqref{eq:cone-step} gives
+\begin{equation}\label{eq:cone-exit}
+ D(a)\le C_4^{1+(1+j)a_*} a_*\,2^{-11j/6}
+                     =o(2^{-\theta j}).
+\end{equation}
+Continuity rules out contact for all sufficiently large $j$.
+For fixed $a$ and $1/2<\rho<1-a$ restrict to $B_\rho$
+and let $j$ tend to infinity. Convolution converges there
+in $L^2$, so monotonicity and \eqref{eq:negative-restriction}
+give equality of the two slopes. Exhaustion and continuity
+give equality on the closed ball of radius $1-a$.
+
+Finally take a common $R<R_0-d$ small enough for the argument
+at every center of \eqref{eq:physical-cone}, using compactness
+and the finite cylinder cover. If the slopes agree on the ball
+of radius $R_0-t$ at elapsed time $t$, apply the small cone
+argument at all centers within $R_0-t-R$ of $z_*$. After
+any further duration $h\le\min(a_*R,d-t)$ the balls of radius
+$R-h$ about these centers cover the ball of radius $R_0-t-h$.
+Finitely many time steps suffice, for either $\epsilon$.
+The $C^1$ representatives of Lemma~\ref{lem:trace} now give
+constancy of the height difference on the cone.
+\end{proof}

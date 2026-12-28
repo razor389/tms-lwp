@@ -1,0 +1,796 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{../../tex/krs}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Higher covariant energy and mixed cubic sources}}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\title{Higher covariant energy and mixed cubic sources}
+\author{}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+On a given smooth timelike minimal graph we propagate every
+integer slope norm with a common smallness threshold at low
+regularity. Estimates along spatial segments compare the
+highest covariant derivative with spatial derivatives of the
+slope. The cubic sources satisfy both a slice bound and a
+spacetime estimate with a sharp power of the interval length.
+\end{abstract}
+
+\section{Setting and estimates}\label{sec:hi-setting}
+
+In physical coordinates $X'=(\tau,z)$ use
+$m_{\rm flat}=\operatorname{diag}(-1,1,1,1)$, $Q(P)=1+m_{\rm flat}^{-1}(P,P)$,
+$\phi=c_0+p\cdot X'+f$ with $|p|\le A_1$, $Q_p=Q(p)\ge q_1>0$.
+Assume a smooth solution of
+\[
+ \partial_{X'^\alpha}
+ \big(Q(d_{X'}\phi)^{-1/2}(m_{\rm flat}^{-1})^{\alpha\beta}\partial_{X'^\beta}\phi\big)
+ =0,\qquad Q(d_{X'}\phi)>0 .
+\]
+Use the \href{frame.tex}{plane chart of the frame estimate, Section 1}.
+For $p'=p_{\rm sp}$, $D_p=(I_3+p'p'^T)^{1/2}$ put
+\begin{equation}\label{eq:hi-chart}
+ \begin{aligned}
+ (t,x)=C_p X'&=\left(\frac{\sqrt{Q_p}}{\det D_p}\tau,\,
+                    D_p z+p_0D_p^{-1}p'\tau\right),\\
+ F&=f\circ C_p^{-1},\qquad q=dF,\qquad \ell=C_p^{-T}p,\\
+ \bg_v&=m_{\rm flat}+\ell\otimes v+v\otimes\ell+v\otimes v,\qquad
+ H_v=\bg_v^{-1},\qquad a_v=Q(p+C_p^Tv)^{-1/2}.
+ \end{aligned}
+\end{equation}
+Here $v$ is a slope perturbation. At $v=q$ use $\bg,\bD$ and
+the upward second form $\Theta=a_q\partial q$, with
+$H_q^{\alpha\beta}\partial_\alpha q_\beta=0$.
+On the original slices $T=-nH_q\,dt$, $n=(-H_q^{00})^{-1/2}$,
+$\partial_t=nT+\beta_{\rm sh}$ and
+$dV_{\bg}=(a_0/a_q)\,dt\,dx=n\,dt\,d\mu_g$.
+All estimates below use $dt,dx$ and positive component norms.
+
+Assume $q\in C(J,H^\infty(\mathbb R^3))$ on a closed
+interval $0<|J|\le1$. Suppose
+\[
+ 2/3\le\gamma\le3/4,\qquad
+ E=\sup_J\|q(t)\|_{H^{1+\gamma}}\le\varepsilon,\qquad
+ Q(p+C_p^Tq)\ge Q_p/2 .
+\]
+Use $D_x=-\mathrm i\partial_x$, $\mu_l=2^l$ for $l\ge0$,
+$\mathsf S_l=\chi(D_x/\mu_l)$, $\mathsf S_{-1}=0$,
+$P_l=\mathsf S_l-\mathsf S_{l-1}$, $q_l=P_lq$.
+Take $\chi$ smooth, real and even, one on the unit ball,
+zero outside the ball of radius two. Include $P_0$ in sums.
+For $j\ge0$ put $\lambda=\mu_j$. On any closed interval
+$K\subseteq J$ of length $h>0$ use
+\begin{equation}\label{eq:hi-sizes}
+ \begin{aligned}
+ B^2&=\sum_l\mu_l\|q_l(t)\|_\infty^2,\qquad
+       \mathcal I(K)=\int_K B^2\,dt,\\
+ b_l(K)&=\mu_l\sup_K\|q_l\|_2+
+                \sum_{\alpha=0}^3\sup_K\|\partial_\alpha q_l\|_2,\\
+ H_\gamma(K)&=\|(\mu_l^\gamma b_l(K))_l\|_{\ell^2},\\
+ D_j(K)&=\sum_l\min(1,\mu_l/\mu_j)b_l(K),\qquad
+ c_j=\mu_j^\gamma D_j(K).
+ \end{aligned}
+\end{equation}
+
+Use the orthonormal columns $e_a$ of
+\href{frame.tex}{the frame estimate, Lemma 1}, with future $e_0$.
+By that lemma and \href{current.tex}{the current estimate, Section 1.1},
+with $H=H_q$ and $\varrho=a_0/a_q$,
+\begin{equation}\label{eq:hi-frame}
+ \begin{aligned}
+ \|\bD e(t)\|_\infty&\lesssim B(t)^2,\qquad
+ \sum_{l\ge0}\|q_l(t)\|_\infty\lesssim E,\\
+ |e-I_4|+|H-m_{\rm flat}^{-1}|+|n-1|+|\beta_{\rm sh}|+|\varrho-1|
+ &\lesssim E(|p|+E).
+ \end{aligned}
+\end{equation}
+This covers all frame derivatives including time. In particular
+$-H^{00}\ge1/2$ and $e,e^{-1}$ are uniformly bounded.
+
+For integers $r\ge1$ let $V_r=\bD^{r-1}\Theta$ with derivatives
+ordered outermost first. For an integer $m\ge2$ take
+$W=V_{m-1}$ and $e_A=(e_{a_1},\ldots,e_{a_m})$ for every
+list of frame indices in $\{0,1,2,3\}$. Set
+\begin{equation}\label{eq:hi-forms}
+ \begin{aligned}
+ w_A&=W(e_A),\qquad G_{A,\nu}=(\bD_\nu W)(e_A),\\
+ \mathcal LG_A&=(\bD^\nu G_{A,\nu},dG_A),\\
+ \mathcal E_K(G)&=\sup_K\|G(t)\|_2+\|\mathcal LG\|_{L^1_K L^2_x}.
+ \end{aligned}
+\end{equation}
+Keep the outer derivative slot free in coordinates.
+Write $D^{[m]}(t)=\|\partial_x^m q(t)\|_2=\|q(t)\|_{\dot H^m}$
+with all ordered spatial derivatives and $D^{[0]}=\|q\|_2$.
+
+We will show for every integer $m\ge0$ and every $s_0\in K$,
+\begin{equation}\label{eq:hi-goal}
+ \begin{aligned}
+ \sup_K D^{[m]}&\lesssim_m \exp(C_m\mathcal I(K))D^{[m]}(s_0),\\
+ \sup_K\|q(t)\|_{H^m}&\lesssim_m
+             \exp(C_m\mathcal I(K))\|q(s_0)\|_{H^m}.
+ \end{aligned}
+\end{equation}
+For $m\ge2$ the first bound also holds with $\mathcal E_K(G)$
+on the left. If $\mathcal I(J)\le1$, we will prove
+\begin{equation}\label{eq:hi-mixed}
+ \big\||V_{r_1}|\,|V_{r_2}|\,|V_{r_3}|\big\|_{L^1_KL^2_x}
+ \lesssim_m h^{2\gamma-1}H_\gamma(K)^2\mathcal E_K(G),
+ \qquad r_i\ge1,\quad \sum_i r_i=m+1 .
+\end{equation}
+A single $\varepsilon>0$ suffices. It depends on the plane
+bounds and the fixed cutoffs and profiles used below. Estimate
+constants may also depend on $m$. They are uniform in $\gamma$,
+higher norms, truncations, interval lengths and time direction.
+
+\section{Trace and curl of the differentiated columns}\label{sec:hi-commute}
+
+Use $\bR(X,Y,U,V)=\bg(X,([\bD_U,\bD_V]-\bD_{[U,V]})Y)$
+and $\square_{\bg}=\bD^\mu\bD_\mu$. With the upward normal
+the derivative of a tangent vector in the ambient space has
+normal component $\Theta$ and the normal derivative has
+tangent matrix $-H\Theta$. Commuting ambient coordinate
+derivatives of the tangent map in
+\href{frame.tex}{the frame estimate, Section 1.2} gives
+\begin{equation}\label{eq:hi-gauss}
+ \begin{aligned}
+ \bR_{\alpha\beta\mu\nu}
+   &=\Theta_{\alpha\mu}\Theta_{\beta\nu}
+                 -\Theta_{\alpha\nu}\Theta_{\beta\mu},
+ &\mathbf{Ric}&=-\Theta H\Theta,\\
+ \bD_\mu\Theta_{\nu\beta}&=\bD_\nu\Theta_{\mu\beta},
+ &\bD^\nu\Theta_{\nu\beta}&=0 .
+ \end{aligned}
+\end{equation}
+Indeed the first and third identities are the tangent and
+normal components. Both traces use minimality.
+For any covariant tensor $Z$ and list $I$ of coordinate slots set
+\[
+ (\mathcal R_{\mu\nu} Z)_I=
+       -\sum_b\bR^\rho{}_{i_b\mu\nu} Z_{I[b\mapsto\rho]} .
+\]
+
+\begin{lemma}\label{lem:hi-commute}
+For every $m\ge2$,
+\begin{equation}\label{eq:hi-cubic}
+ |\mathcal LG|\lesssim_m B^2|G|+
+     \sum_{\substack{r_i\ge1\\r_1+r_2+r_3=m+1}}
+         |V_{r_1}|\,|V_{r_2}|\,|V_{r_3}| .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use Codazzi on the inner derivative, then commute on both slots.
+With $\Theta:\Theta=\operatorname{tr}(H\Theta H\Theta)$ signed,
+\begin{equation}\label{eq:hi-wave}
+ \begin{aligned}
+ \square_{\bg}\Theta_{\alpha\beta}
+ &=H^{\mu\nu}(\mathcal R_{\mu\alpha}\Theta)_{\nu\beta}\\
+ &=-(\Theta H\Theta H\Theta)_{\alpha\beta}
+   -(\Theta:\Theta)\Theta_{\alpha\beta}
+   +(\Theta H\Theta H\Theta)_{\alpha\beta}\\
+ &=-(\Theta:\Theta)\Theta_{\alpha\beta}.
+ \end{aligned}
+\end{equation}
+Here $H^{\mu\nu}\bR^\rho{}_{\nu\mu\alpha}
+=-\mathbf{Ric}^\rho{}_\alpha$. Moving first the inner and
+then the outer wave derivative past $\bD_\alpha$ gives
+\begin{equation}\label{eq:hi-slot}
+ \begin{aligned}
+ (\square_{\bg}\bD Z)_{\alpha I}
+   -\bD_\alpha(\square_{\bg}Z)_I
+ &=H^{\mu\nu}\big((\mathcal R_{\mu\alpha}\bD Z)_{\nu I}
+            +(\bD_\mu(\mathcal R Z))_{\nu\alpha I}\big).
+ \end{aligned}
+\end{equation}
+The first action includes $\nu$, producing
+$\mathbf{Ric}^\rho{}_\alpha\bD_\rho Z_I$.
+The second differentiates all slots, producing a second
+curvature action on $I$ and a derivative of curvature on $Z$.
+
+For a tensor $Z$ contracted with $e_A$, write
+$Z(\bD_\mu e_A)$ for the sum with one column at a time
+replaced by $\bD_\mu e_{a_i}$. Then
+\begin{equation}\label{eq:hi-columns}
+ \begin{aligned}
+ \bD^\nu G_{A,\nu}
+ &= (\square_{\bg}W)(e_A)+(\bD^\nu W)(\bD_\nu e_A),\\
+ (dG_A)_{\mu\nu}
+ &= (\mathcal R_{\mu\nu} W)(e_A)
+      +(\bD_\nu W)(\bD_\mu e_A)-(\bD_\mu W)(\bD_\nu e_A).
+ \end{aligned}
+\end{equation}
+In particular no permutation of covariant derivatives is
+implicit in the definition of the one-forms.
+By \eqref{eq:hi-wave}, \eqref{eq:hi-slot} and $\bD H=0$,
+$\square_{\bg}V_r$ is cubic with sum of orders $r+2$.
+In the induction the new terms are of types
+$V_1 V_1 V_{r+1}$ and $V_1 V_2 V_r$ by \eqref{eq:hi-gauss}.
+The curl has orders $1,1,m-1$.
+Since $|V_m|\simeq_m |G|$, \eqref{eq:hi-frame} controls all
+the column errors. This proves \eqref{eq:hi-cubic}.
+\end{proof}
+
+At orders two and three only $|\Theta|^2|W|$ occurs on the
+cubic side of the bound. At order four there is also
+$|\Theta|\,|\bD\Theta|^2$. Section 6 tests this contribution.
+
+\section{Positive norms on one slice}\label{sec:hi-slice}
+
+For the spatial calculations use also the annular differences
+$\dot P_l$ on all $l\in\mathbb Z$, extending the multipliers
+by the formula at $l\ge1$. Write $\dot q_l=\dot P_lq$,
+$d_l=\|\dot q_l(t)\|_\infty$ and $x_l=\mu_l^{1/2}d_l$, where
+$\mu_l=2^l$ also below zero. Then
+\begin{equation}\label{eq:hi-annuli}
+ \sum_{l\in\mathbb Z}d_l\lesssim E,\qquad
+ \sum_{l\in\mathbb Z} x_l^2\lesssim B^2 .
+\end{equation}
+For $l\ge1$ use \eqref{eq:hi-frame} and \eqref{eq:hi-sizes}.
+For $l\le0$ apply $\dot P_l$ to $q_0+q_1$. Use Bernstein
+with $\mu_l^{3/2}$ from $L^2$ for the first sum and the
+absolute kernel integral from $L^\infty$ for the second.
+We can work with finite annular sums in the products below.
+At the high end all differentiated series converge by the
+smooth slope bounds. At the low end the $L^\infty$ series
+converge by Bernstein and the $L^2$ series converge by
+Plancherel. All estimates are independent of the truncation.
+
+\begin{lemma}\label{lem:hi-compare}
+For every integer $m\ge2$,
+\begin{equation}\label{eq:hi-compare}
+ \|G(t)\|_2\simeq_m\|V_m(t)\|_2\simeq_m D^{[m]}(t),\qquad
+ \|w(t)\|_6\lesssim_m D^{[m]}(t).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\textbf{Spatial representation.}
+By \href{frame.tex}{the solved rows in Section 1.2 of the frame estimate},
+\[
+ \partial_t q_i^{\rm sp}=\partial_i q_{\rm t},\qquad
+ \partial_t q_{\rm t}
+   =-\frac{2H^{0i}\partial_i q_{\rm t}+H^{ij}\partial_i q_j^{\rm sp}}{H^{00}},
+ \qquad \mathbf\Gamma^\rho_{\mu\nu}=U_q^\rho\partial_\mu q_\nu,
+ \quad U_q=H(\ell+q).
+\]
+Inductively every entry of $V_r$ is a sum of terms
+\begin{equation}\label{eq:hi-products}
+ A(q)R_s,\qquad R_s=\prod_{i=1}^d \partial_x^{s_i}q,\qquad
+ s_i\ge1,\qquad \sum_i s_i=r ,
+\end{equation}
+with indices suppressed. The coefficients are smooth with
+uniform derivative bounds at each fixed order on the slope ball.
+A time derivative on a spatial factor uses the solved rows
+before applying the spatial derivatives. For the first $r$
+slots spatial, the linear term is $a_q\partial_x^r q$,
+including the time component in the last slot. Quadratic
+coefficients can be of order $|p|+E$ from $U_q$ and derivatives
+of $a_q$ and of the solved matrices. They vanish at $p=q=0$.
+
+\textbf{Upper bounds.}
+For a product of order $r$ with $d\ge2$, order its homogeneous
+input indices $k\ge l\ge\cdots$ and relabel the factors.
+Their derivative powers are bounded by $\mu_k^{r-1}\mu_l$.
+Take $L^2$ on the highest, $L^\infty$ elsewhere. Since
+$\mu_k^r\|\dot q_k\|_2\lesssim_r D^{[r]}$, Bernstein and
+\eqref{eq:hi-annuli} give
+\begin{equation}\label{eq:hi-upper}
+ \|R_s\|_2\lesssim_r D^{[r]} E^{d-2}
+      \sum_l d_l\sum_{k\ge l}2^{l-k}
+ \lesssim_r E^{d-1} D^{[r]} .
+\end{equation}
+The single factor is bounded directly. This proves
+$\|V_r\|_2\lesssim_r D^{[r]}$. Apply the same estimate to
+the spatial derivative of each coordinate entry of $W$.
+The spatial inequality $\|f_0\|_6\lesssim\|\partial_x f_0\|_2$
+then gives the bound for $w$ by contracting afterwards.
+For completeness, for compactly supported smooth $z$ bound
+$|z|^{3/2}$ by the product of the square roots of the three
+line integrals of $|\partial_i z|$ in $x^i$. Integration by
+Cauchy--Schwarz first in $x^1$ then in the remaining pair
+gives $\|z\|_{3/2}\lesssim\|\partial_x z\|_1$. Use $z=|f_0|^4$,
+Hölder and approximation in $H^1$ for the stated inequality.
+
+\textbf{Lower bound with a common threshold.}
+Absorbing the lower products of the spatial rows by
+\eqref{eq:hi-upper} would require control of $C_m E$.
+Instead use the scale invariant bounds
+\begin{equation}\label{eq:hi-segment}
+ \|q\|_\infty+\|q\|_{\dot H^{3/2}}+\|\partial_xq\|_3+
+ \sup_x\int_{\mathbb R^3}\frac{|\partial_xq(y)|}{|x-y|^2}\,dy
+ \lesssim E .
+\end{equation}
+For the integral take $L^2$ outside the unit ball and $L^{10/3}$
+inside since $20/7<3$. The latter norm costs at most
+$C\sum_{l\ge0}\mu_l^{8/5}\|q_l\|_2\lesssim E$ by Bernstein and
+$1+\gamma\ge5/3$. Interpolation also gives the $L^3$ bound.
+
+Fix the slice. If $D^{[m]}>0$, dilate $q(x)$ to $q(\rho x)$
+and $V_r(x)$ to $\rho^r V_r(\rho x)$ with
+$\rho=(D^{[m]})^{-1/(m-3/2)}$. Then $D^{[m]}=1$ in the
+scaled variables. The spatial equations, \eqref{eq:hi-products},
+\eqref{eq:hi-segment} and the upper bound
+$\|V_r\|_2\lesssim_r D^{[r]}$ persist by scaling.
+No inhomogeneous bound on the scaled data is needed.
+For $1\le r<m$ put
+\[
+ p_r=2m/r,\qquad z_1=3,\quad z_r=2\ (r\ge2),\qquad
+ Y_r=\|V_r\|_{p_r},\quad Y_m=\|V_m\|_2 .
+\]
+We have $\|V_r\|_{z_r}\lesssim_m1$ by the solved rows and
+\eqref{eq:hi-segment} for $r=1$, and by interpolating the
+homogeneous orders $3/2$ and $m$ for $2\le r<m$.
+
+At each $x$, polar integration in \eqref{eq:hi-segment} gives
+at least half the directions with
+$\int_0^\infty|\partial_x q(x+s\omega)|\,ds\lesssim1$.
+Along them $|\partial_\omega V_r|\lesssim_m
+|V_{r+1}|+|\partial_x q|\,|V_r|$, where
+$\partial_\omega=\omega^i\partial_i$ here.
+Integrate from $x+d\omega$ back to $x$ by Gronwall and average
+over these directions and $R<d<2R$ with normalized measures.
+Enlarging the positive integrals to the whole sphere gives
+\[
+ |V_r|\lesssim_m R^{-3}\mathbf 1_{|x|\le2R}*|V_r|
+        + (|x|^{-2}\mathbf 1_{|x|\le2R})*|V_{r+1}| .
+\]
+The second kernel uses reciprocal exponent $1-1/(2m)>2/3$
+in Young's inequality. Hence, for $R>0$,
+\begin{equation}\label{eq:hi-descent}
+ Y_r\lesssim_m R^{-d_r}+R^a Y_{r+1},\qquad
+ d_r=3(1/z_r-1/p_r)>0,\quad a=1-3/(2m)>0 .
+\end{equation}
+
+Optimizing gives $Y_r\lesssim_m Y_{r+1}^{d_r/(a+d_r)}$,
+also when $Y_{r+1}=0$ by a limit. Differentiate
+$\partial_i q_\nu=a_q^{-1}(V_1)_{i\nu}$ spatially $m-1$
+times. Each derivative on $V_s$ gives $V_{s+1}$ plus
+connection terms with $V_1 V_s$, and on a coefficient it
+adds $V_1$. Thus Hölder with $p_m=2$ gives
+\[
+ 1=D^{[m]}\lesssim_m
+ \sum_{s_i\ge1,\ \sum s_i=m}\prod_i Y_{s_i}.
+\]
+Every product is bounded by a constant times a positive
+power of $Y_m$. Consequently $Y_m\ge c_m>0$.
+Undo the dilation. At $D^{[m]}=0$ the upper bound suffices.
+Finally $\|V_m\|_2\simeq_m\|G\|_2$ by \eqref{eq:hi-frame}.
+\end{proof}
+
+\begin{lemma}\label{lem:hi-current}
+For $m\ge2$ we have
+\begin{equation}\label{eq:hi-slice}
+ \|\mathcal LG(t)\|_2\lesssim_m B(t)^2\|G(t)\|_2 .
+\end{equation}
+In particular \eqref{eq:hi-goal} holds at every integer order,
+including the bound for $\mathcal E_K(G)$ at $m\ge2$.
+\end{lemma}
+
+\begin{proof}
+The triples of \eqref{eq:hi-cubic} reduce by
+\eqref{eq:hi-products} to bounded coefficients times products
+of $d\ge3$ factors of total order $m+1$. In decreasing order
+of homogeneous frequencies $k_1\ge\cdots\ge k_d$,
+\begin{equation}\label{eq:hi-three}
+ \prod_{i=1}^d\mu_{k_i}^{s_i}
+       \le \mu_{k_1}^{m-1}\mu_{k_2}\mu_{k_3}.
+\end{equation}
+Keep one derivative each on the second and third inputs and
+transfer all remaining powers to the largest. This works below
+unit frequency as well. Use $L^2$ at the top and $L^\infty$
+on the others. Sum the last $d-3$ factors by \eqref{eq:hi-annuli}.
+With $k=k_1$ the bound for the product in $L^2$ becomes
+\[
+ C_m D^{[m]}\sum_{k\in\mathbb Z}
+       \left(\sum_{l\le k}2^{-(k-l)/2}x_l\right)^2
+ \lesssim_m D^{[m]} B^2 .
+\]
+The last step uses discrete Young. Lemmas 1 and 2 give
+\eqref{eq:hi-slice}. No output separation was needed.
+
+For each one-form $G_A$ write $Z=G_A$, $f_Z=\bD^\nu Z_\nu$,
+$S_{\alpha\beta}=Z_\alpha Z_\beta-\bg_{\alpha\beta}H(Z,Z)/2$,
+$\mathfrak j^\alpha=-S^\alpha{}_\beta e_0^\beta$.
+The \href{current.tex}{current estimate, Lemma 1} gives
+\begin{equation}\label{eq:hi-current}
+ \begin{aligned}
+ \varrho\mathfrak j^0\,dx&=S(T,e_0)d\mu_g\simeq |Z|^2dx,\\
+ \varrho^{-1}\partial_\alpha(\varrho\mathfrak j^\alpha)
+ &=-f_Z Z(e_0)-Z^\alpha e_0^\beta(dZ)_{\alpha\beta}
+       -S^{\alpha\beta}\bD_\alpha(e_0)_\beta .
+ \end{aligned}
+\end{equation}
+The upper face has positive orientation. Sum over $A$ and
+exhaust space, the cutoff error tending to zero by finiteness
+of $\sup_K\|G\|_2$. By \eqref{eq:hi-frame} and
+\eqref{eq:hi-slice}, the sum of the face integrals has absolute
+derivative bounded by $C_m B^2$ times itself. Gronwall in
+both directions, Lemma 2 and integration of \eqref{eq:hi-slice}
+give the homogeneous assertion and the source estimate,
+increasing $C_m$ in the exponential if necessary.
+For $m=1$ use the Codazzi columns and for $m=0$ the conserved
+slope integral in \href{current.tex}{Lemma 2 of the current estimate}.
+These give \eqref{eq:hi-goal}, including the inhomogeneous norms.
+\end{proof}
+
+\section{Projection of the lower field}\label{sec:hi-projection}
+
+For the rest of the estimates suppose $\mathcal I(J)\le1$.
+For $0<a<1/2$, $1/z=1/2-a$ put
+\begin{equation}\label{eq:hi-cost}
+ Y(a)=L^{1/a}_K L^z_x,\qquad
+ \psi_j(a)=h^{a/3}\min(1,(\mu_j h)^{2a/3})\mu_j^{7a/3-1},
+ \quad j\in\mathbb Z .
+\end{equation}
+Here $a$ is a time reciprocal, unrelated to $a_q$.
+By \href{counting.tex}{the counting estimate, Lemmas 1 and 2 and Section 3.1}
+at optical weight $1/2$, for $j\ge1$,
+\begin{equation}\label{eq:hi-observe}
+ \|P_j G\|_{Y(a)}\lesssim\mu_j\psi_j(a)\mathcal E_K(G),\qquad
+ \|\mu_j q_j\|_{Y(a)}\lesssim\mu_j\psi_j(a)D_j(K).
+\end{equation}
+The first estimate allows arbitrary input support. Use only
+$28a\in\{8,9,11,12,13\}$ or $a=1/3$, so a common threshold suffices.
+The count $O(1+(\mu_j h)^{1/3})$ already includes both wave
+signs and the transfer with every curl. We use ordinary time
+norms here.
+
+\begin{lemma}\label{lem:hi-project}
+For $a=1/3$ or $28a\in\{11,12,13\}$, and $m\ge2$,
+\begin{equation}\label{eq:hi-project}
+ \begin{aligned}
+ \|P_j(w,\partial_x^{m-1}q)\|_{Y(a)}
+   &\lesssim_m \psi_j(a)\mathcal E_K(G) &&(j\ge0),\\
+ \mu_j^{m-1}\|\dot q_j\|_{Y(a)}
+   &\lesssim_m \psi_j(a)\mathcal E_K(G) &&(j\in\mathbb Z).
+ \end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $j\ge1$ apply spatial gradient inversion after projecting.
+Use the row $-\mathrm i\xi_i/|\xi|^2$ with a smooth enlargement
+of the output annulus. Its convolution costs $C/\lambda$ on
+$L^z$. First,
+\[
+ \partial_i w=G_i+C_i w,\qquad |C_i|\lesssim_m B^2 .
+\]
+Here $C_i$ inserts $e^{-1}\bD_i e$ in the contracted slots.
+Also $\|C_i\|_3\lesssim_m E$. Indeed in the frame construction
+put $s_l=\mathsf S_l q$. A derivative of a matrix
+$I_4-U_{s_l}\otimes q_l$ in $L^3$ costs
+$C(\|\partial_xq_l\|_3+\|q_l\|_\infty\|\partial_xs_l\|_3)$.
+These costs sum by Bernstein as in \eqref{eq:hi-segment}.
+The surrounding products are bounded by \eqref{eq:hi-frame}
+and the summable deviations of the factors from identity.
+Differentiate the smooth orthonormalization and add the
+coordinate connection, which costs $O(|\partial_x q|)$.
+
+The projected $G_i$ term gives the desired estimate by
+\eqref{eq:hi-observe}. For the second term use $L^3 L^6$
+into $L^2$ or $L^\infty L^6$ into $L^6$ in space, then
+Bernstein since $z\ge6$. By Lemma 2 its inverted cost in $L^z$
+on each slice is at most
+\[
+ C_m\lambda^{3a-1}\min(1,\lambda^{-1}B^2)D^{[m]} .
+\]
+For either this error or one with the square root of the
+minimum, use
+\begin{equation}\label{eq:hi-min}
+ \begin{aligned}
+ \|\min(1,\lambda^{-1/2}B)\|_{L^{1/a}_K}
+   &\le\min(h^a,\lambda^{-a}\mathcal I(K)^a),\\
+ \lambda^{3a-1}\min(h^a,\lambda^{-a})&\le\psi_j(a).
+ \end{aligned}
+\end{equation}
+Indeed $1/a>2$ and the two length regimes split at $\lambda h=1$.
+Thus the first assertion for $w$ follows.
+
+\textbf{Spatial derivatives of the slope.}
+Solve the spatial rows of \eqref{eq:hi-products} at order $m$
+for the gradient of $\partial_x^{m-1}q$. They give terms
+$A(q,e)G_i$ by undoing the frame and dividing by $a_q$, and
+terms $A_s(q)R_s$ of order $m$ with $d\ge2$. All these
+coefficients have spatial increments at displacement $y$ bounded by
+\[
+ C_m\min(1,|y|^{1/2}B).
+\]
+For $q$ and the partial sums $s_l$ this follows by summing
+$\min(1,\mu_l|y|)\|q_l\|_\infty$ over $l\ge0$ by Cauchy--Schwarz.
+Telescope the same frame products as above. Increments of
+the factors $U_{s_l}$ come multiplied by $\|q_l\|_\infty$,
+which sum, and the increments of $q_l$ already sum absolutely.
+The normalization is smooth on the common coefficient set.
+
+Commute each coefficient outside $P_j$. For $Z=G_i$ or $R_s$,
+the absolute commutator kernel is bounded by
+$C_m\lambda^3(1+\lambda |y|)^{-6}\min(1,|y|^{1/2}B)$.
+Using Young from $L^2$ to $L^z$ and Lemma 2 or
+\eqref{eq:hi-upper} gives
+\begin{equation}\label{eq:hi-error}
+ \|[P_j,A]Z\|_z\lesssim_m
+       \lambda^{3a}\min(1,\lambda^{-1/2}B)D^{[m]} .
+\end{equation}
+This uses no output support of the commutator.
+After summing main terms and errors, use the enlarged
+inversion multiplier on every term separately.
+
+For the pure product $P_j R_s$ the same right side holds.
+The bound without the gain follows from \eqref{eq:hi-upper}.
+For the gain order the inputs with largest index $k$.
+Then $N=\mu_k\gtrsim_m\lambda$ by support.
+Use $L^2$ on that input at cost $C_m N^{s_1-m}D^{[m]}$,
+and $L^\infty$ on the others. For one of those,
+\[
+ \sum_{l\le k}(\mu_l/N)^{s_2}d_l
+ \lesssim_m N^{-1/2} B
+\]
+by \eqref{eq:hi-annuli} and $s_2\ge1$.
+All remaining normalized sums cost $O(E)$.
+Since $\sum s_i=m$, this gives $C_m N^{-1/2}B D^{[m]}$
+at fixed $k$ in $L^2$. Sum geometrically over all
+$N\gtrsim_m\lambda$, including high inputs returning to low
+output, and use Bernstein on the projection. Now
+\eqref{eq:hi-observe}, \eqref{eq:hi-min} and the inversion
+give the claimed bound for $P_j\partial_x^{m-1}q$.
+
+For the ball use $L^6$ in Lemma 2 and the same spatial
+Sobolev inequality for $\partial_x^{m-1}q$, followed by
+Bernstein and $h^a=\psi_0(a)$. On annuli $j\ge1$ invert
+the $m-1$ derivatives with smooth enlarged multipliers,
+using the sum of the squares of their symbols in modulus,
+$|\xi|^{2m-2}$. For $j\le0$ use
+$\|\dot q_j\|_2\lesssim_m\mu_j^{-m}D^{[m]}$ and Bernstein.
+This costs $h^a\mu_j^{3a-1}=\psi_j(a)$ after multiplication
+by $\mu_j^{m-1}$. An undifferentiated inhomogeneous ball
+cannot be estimated this way from the homogeneous top norm.
+\end{proof}
+
+\section{Summing the spacetime products}\label{sec:hi-sum}
+
+\begin{lemma}\label{lem:hi-sum}
+Under the mass bound $\mathcal I(J)\le1$,
+\eqref{eq:hi-mixed} holds for every listed triple.
+\end{lemma}
+
+\begin{proof}
+Extend the sequence $c_j$ for this proof by putting
+$\widetilde c_j=c_j$ when $j\ge1$ and
+$\widetilde c_j=\mu_j^{1+\gamma}(b_0(K)+b_1(K))$ when $j\le0$.
+Then
+\begin{equation}\label{eq:hi-others}
+ \begin{aligned}
+ \|\widetilde c\|_{\ell^2(\mathbb Z)}&\lesssim H_\gamma(K),\\
+ \|\mu_j\dot q_j\|_{Y(a)}
+ &\lesssim \psi_j(a)\mu_j^{1-\gamma}\widetilde c_j
+          \qquad(a=1/3,8/28,9/28).
+ \end{aligned}
+\end{equation}
+The first line uses the two summable tails in
+\href{counting.tex}{the counting estimate, Section 3}.
+For the second use \eqref{eq:hi-observe} or, below the first
+annulus, Bernstein at cost $h^a\mu_j^{1+3a}(b_0+b_1)$.
+
+Use \eqref{eq:hi-products} and \eqref{eq:hi-three} again.
+Fix the three largest indices $k\ge l\ge i$, with ties
+broken by position. First at each time take spatial Hölder
+and apply Bernstein for every derivative before moving powers.
+Use $L^\infty_x$ for factors after the first three.
+Their sum costs at most $C_m E^{d-3}$ at that time by
+\eqref{eq:hi-annuli}. This order of summation avoids taking
+a time supremum separately on every low block.
+For the first three inputs choose time reciprocals
+\[
+ (a_1,a_2,a_3)=(11,8,9)/28 .
+\]
+Their sum is one and the spatial reciprocals $1/2-a_b$
+sum to $1/2$. This transfers $1/28$ from a highest to
+a lowest retained frequency relative to $(3,2,2)/7$.
+
+Apply time Hölder with \eqref{eq:hi-project} at $k$ and
+\eqref{eq:hi-others} at $l,i$. For $\epsilon=\gamma-2/3$
+the respective frequency powers are $-1/12,-\epsilon,
+1/12-\epsilon$. On the last two inputs use
+\[
+ \mu_j^{-\epsilon}\min(1,(\mu_j h)^{2a_b/3})\le h^\epsilon
+ \qquad (b=2,3)
+\]
+since $2a_b/3\ge\epsilon$. Drop the first minimum.
+The remaining majorant is
+\begin{equation}\label{eq:hi-geometric}
+ C_m h^{1/3+2\epsilon}\mathcal E_K(G)
+       \sum_{k\ge l\ge i} 2^{-(k-i)/12}
+             \widetilde c_l\widetilde c_i .
+\end{equation}
+Sum first in $k$, then use the summable kernel in $l-i$ and
+\eqref{eq:hi-others}. This proves \eqref{eq:hi-mixed}.
+\end{proof}
+
+In fact equal exponents work after sorting. Use $a_b=1/3$
+for all three inputs in the preceding argument. The powers
+after extracting $h^\epsilon$ twice are $-2/9,1/9,1/9$, giving
+\[
+ 2^{-(k-l)/9-(k-i)/9}\le 2^{-(k-i)/12}
+\]
+on the ordered region. Estimating each curvature factor in
+$L^3_K L^6_x$ alone would leave a power $1/9$ per input
+at $\gamma=2/3$ in the counting estimate. The free derivative
+in \eqref{eq:hi-forms} and the allocation in
+\eqref{eq:hi-three} use the high order energy in one slot.
+
+\textbf{Independent absorption by subdivision.}
+One can recover the higher energy estimate under
+$\mathcal I(J)\le1$ without \eqref{eq:hi-slice}.
+For $I\subseteq K$ set
+$U=\sup_I\|G\|_2$, $P=\|\mathcal LG\|_{L^1_I L^2_x}$.
+The one-form energy estimate in
+\href{current.tex}{the current estimate, Lemma 1},
+\eqref{eq:hi-cubic} and Lemma 5 give for $s\in I$
+\begin{equation}\label{eq:hi-absorb}
+ \begin{aligned}
+ U&\le C(\|G(s)\|_2+P),\\
+ P&\le C_m\big(\mathcal I(I)U+
+                   |I|^{2\gamma-1}H_\gamma(I)^2(U+P)\big).
+ \end{aligned}
+\end{equation}
+By \href{propagation.tex}{the propagation estimate, Lemma 3}
+with unit weights, $H_\gamma(I)\lesssim E$.
+Cut in both directions from $s_0$ into intervals with
+$|I|+\mathcal I(I)\le\tau_m$ for a sufficiently small
+order-dependent $\tau_m>0$. Since $2\gamma-1\ge1/3$,
+substitute the first bound into the second and absorb at
+most $P/2$. At most $2+(|K|+\mathcal I(K))/\tau_m$ pieces
+suffice. Iterate the face estimate and sum $P$.
+This changes the constants without changing the slope threshold.
+
+\section{Tests on smooth exact graphs}\label{sec:hi-tests}
+
+Fix a plane and real Schwartz initial displacement and velocity
+of compact Fourier support. Multiply them by a small positive
+$\delta$. By the power series in
+\href{frame.tex}{the frame estimate, Section 3.1}, the slope is
+\[
+ q^\delta=\delta\,df_*+O(\delta^2)
+\]
+in every fixed $C_t H^r_x$ on $[0,d_*]$ for some fixed
+$0<d_*\le1$, where $f_*$ solves the flat wave equation on
+the chart with unscaled data. Indeed for data radius $R\ge1$
+take $Rd_*\le(\log 2)/2$. The terms of degree $n'$ have
+frequency at most $Rn'$ and form a geometrically convergent
+series there at a fixed small amplitude. Homogeneity gives
+the quadratic remainder also after any fixed number of
+spatial derivatives, and the solved rows give the time
+derivatives. This argument works uniformly on the admissible
+plane family by the rational coefficients of the solved rows.
+It only constructs the special examples used here.
+
+\subsection{The mixed term at order four}\label{sec:hi-jet}
+
+Let the displacement and velocity both be
+$(x^1)^2\psi(x)/2$ with real even band limited Schwartz
+$\psi=1+O(|x|^4)$ at the origin. For example use
+$(4\psi_0(x)-\psi_0(2x))/3$ with $\psi_0$ even of the same
+class and value one at zero. At $(t,x)=(0,0)$ the slope
+vanishes. Replacing two linear time derivatives by the spatial
+Laplacian gives, with $S=\bD\Theta$ here and $r=z=a_0\delta$,
+\begin{equation}\label{eq:hi-jet}
+ \Theta_{00},\Theta_{11}=r+O(\delta^2),\qquad
+ S_{000},S_{011}=z+O(\delta^2),\qquad V_3,V_4=O(\delta^2).
+\end{equation}
+All other entries of the first two arrays up to permutation
+are $O(\delta^2)$. Indeed the fourth and fifth linear height
+derivatives vanish at that point. On a tilted plane the term
+$(V_2)_{111}=-3a_0\ell_1\delta^2$ is exact there, by
+differentiating $a_q$ and retaining both connection terms.
+
+In $(\square_{\bg}S)_{000}$ the derivative of
+\eqref{eq:hi-wave} gives $-6r^2 z$ at cubic order.
+The derivative slot in \eqref{eq:hi-slot} contributes
+$-r^2z$ since $\mathbf{Ric}^0{}_0=-r^2$ to second order.
+Each of the two original slots costs $-2r^2z$, using
+$\bR^1{}_{010}=r^2$ to that order. The differentiated
+curvature terms paired with $\Theta_{\rho0}$ select
+$\rho=0$ to leading order and vanish by antisymmetry in
+the lowered pair. Thus the cubic coefficient is $-11r^2 z$.
+For its covariant derivative in direction zero, $\bD_0\Theta$
+has the same diagonal pattern with $r$ replaced by $z$,
+and $\bD_0 S=O(\delta^2)$. This calculation differentiates
+the trilinear tensor expression, whose leading inputs and
+their derivatives are given by \eqref{eq:hi-jet}.
+In commuting once more on $S$ the curvature terms on
+$\bD S$ cost $O(\delta^4)$ and the differentiated curvature
+terms again vanish to leading order since $S_{\rho00}$
+selects $\rho=0$. As $B(0)=O(\delta)$, \eqref{eq:hi-columns}
+at $m=4$ now gives
+\begin{equation}\label{eq:hi-failure}
+ \bD^\nu G_{(0,0,0,0),\nu}=-22r z^2+O(\delta^4),\qquad
+ B^2 |G|+|\Theta|^2|W|=O(\delta^4).
+\end{equation}
+This rules out the proposed pointwise truncation. For an
+affine graph every term in \eqref{eq:hi-cubic} vanishes.
+
+\subsection{The power of the length}\label{sec:hi-power}
+
+Take zero velocity and displacement with Fourier transform
+supported in two small patches about $\pm(1,0,0)$ on which
+$\chi(\xi)-\chi(2\xi)>0$. Take a nonnegative nonzero smooth
+bump on the positive patch times $\exp(\mathrm i\pi/4)$
+and its conjugate reflection on the negative patch.
+All pure first-axis derivatives of the displacement are
+nonzero at the origin, also after the unit annular projection,
+by the real part of $\mathrm i^r\exp(\mathrm i\pi/4)$.
+For large dyadic $\lambda=2^j$ put
+\[
+ \delta=\eta\lambda^{1/2-\gamma},\quad
+ q(t,x)=q^\delta(\lambda t,\lambda x),\quad
+ K=J=[0,d_*/\lambda]
+\]
+with fixed small $\eta>0$. The height perturbation dilates
+with prefactor $\lambda^{-1}$, preserving the equation.
+Bernstein using the unscaled $L^2$ and $H^4$ estimates gives
+\[
+ \|P_l q(t)\|_\infty\lesssim\delta
+     \min\{(\mu_l/\lambda)^{3/2},(\mu_l/\lambda)^{-5/2}\}.
+\]
+Thus $\mathcal I(K)\lesssim\delta^2$, and
+$E\simeq H_\gamma(K)\simeq\eta$ by scaling, the initial
+annulus and the unit weight propagation estimate.
+
+In the unscaled variables $V_r/(\delta\lambda^r)$ converges
+to $a_0\partial^{r+1} f_*$ in $C_t(L^2_x\cap L^\infty_x)$
+at each fixed order. Contracting by the frame gives the same
+limit since $e\to I_4$ uniformly. The selected components have
+simultaneous lower bounds on a common open set for each fixed
+$m$. This remains true for the projected components of the
+lower field by convergence through the unit multiplier.
+Together with Lemmas 3--5 this proves
+\begin{equation}\label{eq:hi-sharp}
+ \begin{aligned}
+ \mathcal E_K(G)&\simeq_m\delta\lambda^{m-3/2},\\
+ \|P_j w\|_{Y(a)}&\simeq_m\delta\lambda^{m-5/2+2a},\\
+ \big\||V_{r_1}|\,|V_{r_2}|\,|V_{r_3}|\big\|_{L^1_K L^2_x}
+   &\simeq_m\delta^3\lambda^{m-3/2}
+    \simeq_m h^{2\gamma-1}H_\gamma(K)^2\mathcal E_K(G).
+ \end{aligned}
+\end{equation}
+In particular the time power in \eqref{eq:hi-mixed} is attained
+on exact graphs. At $\gamma=2/3$ this uses the assumed mass
+bound directly.
+
+\section{Continuation from a smooth face}\label{sec:hi-next}
+
+On any existing smooth branch of length at most one from
+$t_0$, use \href{counting.tex}{the counting estimate, Lemma 3}
+with optical weight $1/2$. For $2/3<\gamma\le3/4$ take
+$\|q(t_0)\|_{H^{1+\gamma}}\le c\sqrt{\gamma-2/3}$.
+At $\gamma=2/3$ take the same norm and
+\[
+ \|(\sqrt{1+l}\,\mu_l^{5/3}\|P_l q(t_0)\|_2)_l\|_{\ell^6}
+\]
+both sufficiently small. Then $Q\ge3Q_p/4$, $E$ is small
+and $\mathcal I(J)\le1$ on every closed subinterval from
+that face. Equation \eqref{eq:hi-goal} bounds all integer
+norms, with a single choice of the data threshold.
+
+Suppose a branch has an open end within this time range.
+The solved rows and the integer estimates bound $\partial_t q$
+in every spatial $H^r$ of nonnegative integer order by using
+finitely many higher norms. Thus $q$ has a common strong limit
+in all these spaces. The spatial curl still vanishes.
+Integration of the time component recovers the limiting
+height with this spatial gradient, without requiring the
+initial height to lie in $L^2$. Given local existence for
+each such smooth compatible trace, solve at the limit.
+All time derivatives match by the solved rows. This extends
+the branch in either time direction.
+
+The first missing input for this continuation argument is
+a smooth solution for general compatible data. Uniqueness,
+comparison of different graphs and approximation at rough
+regularity require separate proofs.
+
+\end{document}

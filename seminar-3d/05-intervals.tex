@@ -1,0 +1,129 @@
+\lecture{Why the time sum closes}
+
+\subsection{Derive the interval length from the errors}
+
+Here is a way to read §§3--8 in reverse. Grant only the short-interval output estimates at the end of Lecture 4. How short can the intervals be before the estimates become useless? At frequency $\lambda$, $m$ disjoint intervals each costing $\lambda^{-1/12}$ in $L^3_tL^6_x$ cost $m^{1/3}\lambda^{-1/12}$ in total. To retain a power gain we want $m$ to grow more slowly than $\lambda^{1/4}$.
+
+Write $M\simeq\lambda^\beta$ for the optical cutoff. Impose $|I|,\mathcal I_\sigma(I)\le\delta\lambda^{-\alpha}$. Three quantities in \paper{(3.3)} determine the choice of powers. For the coarse rays, integrating the bound for $\partial^2 a$ costs
+\[
+ M^{1-\sigma}\sqrt{|I|\mathcal I_\sigma(I)}
+ \lesssim \delta\lambda^{(1-\sigma)\beta-\alpha}.
+\]
+For the leading quadratic defect in the corrected wave, the prefactor $\lambda^{-1}$ leaves one power of frequency after two derivatives of the exponential. The cost is
+\[
+ \lambda\int_I\|dh\|_\infty^2\,dt
+ \lesssim \lambda M^{-2\sigma}\mathcal I_\sigma(I)
+ \lesssim\delta\lambda^{1-2\sigma\beta-\alpha}.
+\]
+Finally, the mixed phase estimates use $M(1+M|I|)\lesssim\lambda$. This includes the requirement that the transverse scale $\sqrt{|I|/\lambda}$ fit inside the smoothing length $M^{-1}$. For $0<\beta\le1$ the three requirements are
+\[
+ \alpha\ge(1-\sigma)\beta,\qquad
+ \alpha\ge1-2\sigma\beta,\qquad
+ \alpha\ge2\beta-1 .
+\]
+Increasing the smoothing frequency makes the coarse rays harder to control but leaves a smaller discarded tail. The first two constraints meet at $\beta=1/(1+\sigma)$, where the third also binds. The smallest $\alpha$ allowed by this calculation is $(1-\sigma)/(1+\sigma)$. For the paper's $\sigma=11/18$ we obtain $\beta=18/29$ and $\alpha=7/29$, just below $1/4$.
+
+\subsection{Measure the cost of an interval before counting it}
+
+Return to $J$ of length at most one. Write $\mathcal I=\mathcal I_\sigma(J)$. We know $\mathcal I<\infty$ on a given smooth Sobolev solution by Bernstein, even though we have no useful uniform estimate yet. Partition $J$ at frequency $\lambda$ by successive masses $\delta\lambda^{-\alpha}$ of $(1+B_\sigma^2)\,dt$, allowing a shorter final piece. If the slope is especially concentrated in time the intervals there are shorter. Both conditions on $I$ are automatic and
+\[
+ m_j\le1+\delta^{-1}\lambda^\alpha(|J|+\mathcal I).
+\]
+
+For a model on $[0,1]$, let the density be one on the outer thirds and five on the middle third. Its integral is $7/3$. Target mass $1/3$ gives one interval on each outer third and five in the middle. A fixed time mesh with the same number of intervals would violate the mass limit in the middle.
+
+\diagram{intervals}{Two partitions of the same model density. The rows have target masses $1/3$ and $1/6$. Halving the target is an illustration. Passing from $\lambda$ to $2\lambda$ in the proof multiplies the target by $2^{-\alpha}$.}
+
+This partition is chosen afresh for every $j\ge1$. On an annulus invert a spatial derivative on $P_j\partial_iq$, gaining $\lambda^{-1}$ for every component of $q$, including its time component. Add squares across intervals for the slope and cubes for $\Theta$. With $\log(1+\lambda |I|)\lesssim 1+j$, \paper{(8.1)} becomes
+\[
+ \begin{aligned}
+ \|P_jq\|_{L^2_JL^\infty_x}
+   &\lesssim_\delta\varepsilon(1+\mathcal I)^{1/2}
+                  \sqrt{1+j}\,2^{-(3/4-\alpha/2)j},\\
+ \|P_j\Theta\|_{L^3_JL^6_x}
+   &\lesssim_\delta\varepsilon(1+\mathcal I)^{1/3}
+                  2^{-(1/12-\alpha/3)j}.
+ \end{aligned}
+\]
+Use the slice bounds and Bernstein directly at $j=0$. The two exponents that must remain positive after weighting the slope by $2^{\sigma j}$ are
+\[
+ g_q=\tfrac34-\tfrac\alpha2-\sigma,\qquad
+ g_\Theta=\tfrac1{12}-\tfrac\alpha3 .
+\]
+At $\sigma=11/18$ they equal $19/1044$ and $1/348$. The $\sqrt{1+j}$ factor is harmless against positive geometric decay. A fixed power loss larger than $1/348$ in the second estimate would spoil this summation.
+
+\diagram{powers}{Margins after summing in time. The shaded interval is where both geometric series decay. The marked choice is the one in the draft.}
+
+\subsection{Integrated control on a smooth interval}
+
+\diagram{energy}{Two absorptions in §8. The branch through (7.10) counts the observation intervals. The other two inputs let us propagate the energy through all of $J$. Only after they meet can we rule out a first exit in §9.}
+
+First square the slope bound with its weight and sum in $j$. Tonelli's theorem identifies the left side with the original integral,
+\[
+ \mathcal I\le C_\delta\varepsilon^2(1+\mathcal I)
+                        \sum_{j\ge0}(1+j)2^{-2g_q j}.
+\]
+The series is finite. With the threshold on $\varepsilon$ small enough, the coefficient multiplying $\mathcal I$ on the right is at most $1/2$. Since the full mass was finite before this step, $\mathcal I_{1/2}(J)\le\mathcal I\lesssim\varepsilon^2$. The two unsquared frequency sums are now bounded by $C\varepsilon$. At this point $\varepsilon$ still measures the unknown solution throughout $J$.
+
+\subsection{The two traces at the midpoint}
+
+The second absorption recovers an estimate from one initial slice. Write $\varepsilon_0=\|q(t_0)\|_{H^{7/4}}$ at the left endpoint of $J$, $\gamma=3/4$ and $\mathcal E_\Theta=\|\Theta[e]\|_{X_\gamma(J)}$. The other endpoint follows by time reversal. A small time integral of a trace error does not control its value at $t_0$. This is why §8 goes back to the averages and gives them thinner time support, of thickness $\eta r_j$ at $r_j=2^{-j}$. Equation \paper{(6.8)} measures the cost by $\eta^\gamma+\varepsilon/\eta$. The first term is translation in time. The second is the sensitivity of a thin kernel to small changes of frame.
+
+Here is how to see both costs. Take a unit mass time profile $\eta^{-1}k(\tau/\eta)$ with $k$ supported in $(1,2)$ in scaled coordinates. At thickness $\eta r_j$, time translation at input $2^l$ has the derivative bound or the two endpoint bounds from Lemma 5.5. As in Lecture 4, the sum of the resulting kernel is bounded by
+\[
+ \sum_{m\in\mathbb Z}2^{-\gamma m}\min(1,\eta 2^m)
+ \lesssim \eta^\gamma,\qquad m=l-j .
+\]
+Indeed, split at $2^m\simeq\eta^{-1}$. Below the split the sum grows like $\eta 2^{(1-\gamma)m}$ up to the last term. Above it the terms decay from size $\eta^\gamma$. The geometric perturbation changes the argument of the profile by $O(\varepsilon)$. Its derivative is $O(\eta^{-2})$ on a set of scaled time length $O(\eta)$, for a total cost $O(\varepsilon/\eta)$ when $C\varepsilon\le\eta$. Sending $\eta$ to zero with $\varepsilon$ fixed would lose this estimate.
+
+Look ahead on the first half of $J$, then back on the second. If $F_j^\pm$ are the two averages and $U_j$ the corresponding spatial convolution, the two trace errors at the midpoint $t_m$ enter through
+\[
+ \|F_j^-(t_m)\|_2\le\|F_j^+(t_m)\|_2+
+      \|F_j^+(t_m)-U_j(t_m)\|_2+\|F_j^-(t_m)-U_j(t_m)\|_2 .
+\]
+The current propagates the first average from the initial slice and the second from this midpoint. When $|J|<8\eta r_j$, compare directly with the initial slice using the time derivative estimate of Lemma 5.5. The bottom block is covered by the currents for $q$ and the four columns of $\Theta$ in \paper{(8.3)}. The resulting square sum is \paper{(8.5)},
+\[
+ \mathcal E_\Theta\le C\varepsilon_0+
+ C(\eta^\gamma+\varepsilon/\eta)(\mathcal E_\Theta+\varepsilon^2)
+             +C\eta^{-1}\varepsilon\mathcal I_{1/2}(J).
+\]
+Choose $\eta$ first so $C\eta^\gamma\le1/8$, then decrease the slope threshold so $C\varepsilon/\eta\le1/8$. Smoothness supplies finiteness of $\mathcal E_\Theta$. The previous mass estimate gives $\mathcal E_\Theta\lesssim\varepsilon_0+\varepsilon^2$. Converting back from frame components and inverting a spatial derivative off the bottom block gives
+\[
+ \varepsilon\lesssim\|q\|_{X_{7/4}(J)}
+ \lesssim\varepsilon_0+\varepsilon^2 .
+\]
+Decreasing the threshold once more absorbs the quadratic term. We can finally read the central estimate of \paper{Proposition 5.1} as a single statement on the smooth graph,
+\[
+ \begin{aligned}
+ &\|q\|_{X_{7/4}(J)}+\|(\partial q,\Theta)\|_{X_{3/4}(J)}\\
+ &\quad+\sum_{j\ge0}\big(2^{11j/18}\|P_jq\|_{L^2_J L^\infty_x}
+                 +\|P_j\Theta\|_{L^3_JL^6_x}\big)\lesssim\varepsilon_0 .
+ \end{aligned}
+\]
+The constant plane change transfers these bounds using finite overlap of the transformed annuli, including the low ball. The new information is that the right side only sees one slice.
+
+\subsection{A common interval for smooth solutions}
+
+So far we have estimated an existing smooth solution. In §9 the solved system for the normalized slope has positive symmetrizer $\operatorname{diag}(-H_q^{00},(H_q^{ij}))$ near $q=0$. The regularization in \paper{Lemma 9.2} starts the smooth solution on an interval that can depend on the higher norms. We must prevent either the small slope condition or smooth continuation from failing too early.
+
+For the first issue use the estimate just proved, in physical perturbation variables $r=df$. If the threshold is $\varepsilon_b$, the constant is $C_L$ and the initial size is at most $\varepsilon_b/(2C_L)$, a first time of size $\varepsilon_b$ before unit time would have size at most $\varepsilon_b/2$. Apply this separately in the two time directions.
+
+For continuation let $m_1\ge1$ be an integer. The energy of the columns of $\bD^{m_1-1}\Theta$ is comparable after taking a square root to $\|q\|_{\dot H^{m_1}}$ by \paper{Lemma 9.3}. Its lower bound needs a slope threshold independent of $m_1$. The commuted sources are cubic. For $m_1>2$ the three derivative orders on $\Theta$ add to $m_1-2$. The interpolation fractions in \paper{(9.12)} therefore add to one. Hölder with three $L^6_x$ factors leaves two powers of $\|\Theta\|_6$ and one high norm. At $m_1=2$ use $\|\Theta\|_6\lesssim\|q\|_{\dot H^2}$ for one factor. For $m_1=1$ the sources vanish. Thus \paper{(9.21)} has the form
+\[
+ |\mathcal E_{m_1-1}'|\lesssim_{m_1}
+          (B^2+\|\Theta\|_6^2)\mathcal E_{m_1-1}.
+\]
+Both coefficients are now integrable by \paper{(5.3)}. Gronwall and the low energy bound keep $H^3$ finite for each smooth datum. This permits continuation on the same unit interval even though the value of its $H^3$ bound may vary greatly. This distinction is needed for taking limits.
+
+\textbf{Try one intermediate derivative.} Take $m_1=4$ and write $D_4=\|q\|_{\dot H^4}$. The three orders in a source add to two. Up to permutation the possibilities are $(2,0,0)$ and $(1,1,0)$. Equation \paper{(9.12)} gives
+\[
+ \|\bD^2\Theta\|_6\lesssim D_4,\qquad
+ \|\bD\Theta\|_6\lesssim\|\Theta\|_6^{1/2}D_4^{1/2}.
+\]
+The first triple costs $D_4\|\Theta\|_6^2$ in $L^2_x$. For the second the two half powers of $D_4$ combine into one and the two half powers of $\|\Theta\|_6$ combine with the undifferentiated factor. Both terms have the same cost. Estimating each differentiated factor by the top norm would make the differential inequality nonlinear in the high energy.
+
+\problem{How much freedom is there in $\sigma$?}
+Keep the same single-interval estimates. Determine the open range where both sums have a positive power margin. What goes wrong at $\sigma=4/7$?
+
+\solution
+Substitution gives $g_\Theta>0$ exactly for $\sigma>3/5$, while $g_q>0$ requires $4\sigma^2-\sigma-1<0$. The intersection is $3/5<\sigma<(1+\sqrt{17})/8$. At $4/7$ we have $\alpha=3/11$, so the exponent of $\lambda$ in the $\Theta$ bound is $-1/12+1/11=1/132$. The estimate grows. This is a test of the summation method, with no conclusion about ill-posedness.

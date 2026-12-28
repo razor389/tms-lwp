@@ -1,0 +1,4 @@
+interface:
+  display_name: "TMS Research Session"
+  short_description: "Run one bounded proof attempt and record its audit"
+  default_prompt: "Use $tms-session to continue the first open dependency in the graph endpoint project."

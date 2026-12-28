@@ -1,0 +1,225 @@
+\section{Comparison on the exact graph}\label{sec:waveproof}
+
+We now prove Proposition~\ref{prop:waves}. We keep
+$\mathcal U$ for the optical function of $\bg_v$ constructed
+in Section~\ref{sec:optics}. The comparison phase on the
+unit circle is the restriction of the homogeneous function
+\begin{equation}\label{eq:corrected}
+ \mathcal F=\mathcal U+h\mathcal C,\qquad
+                \widetilde u(t,x,\omega)=\mathcal F(t,x,\omega).
+\end{equation}
+This $\widetilde u$ need not be optical for the exact metric.
+The role of the correction is to remove the part of the
+null defect linear in the discarded slope.
+
+\subsection{The gradient and the two defects}\label{sec:defect}
+By \eqref{eq:jets}, \eqref{eq:optbounds} and
+\eqref{eq:correction}, $|d\widetilde u|\lesssim1$. At the time $s$,
+$Y_{\rm sp}=\omega$ and $Y_0$ is the smooth root in
+\eqref{eq:rayvel}. Thus $Y-(-1,\omega)$ is $O(\varepsilon)$
+in $C^4_\omega$ there. The initial formulas for $S$ in
+Section~\ref{sec:transport} bound it in the same angular
+norm by $C A(s)$, so \eqref{eq:cdiff} also gives
+$\|d\mathcal C(s)\|_{C^4_\omega}\lesssim A(s)$.
+Here the derivatives are unscaled since the initial momentum
+is the label. Using $d(h\mathcal C)=\mathcal C\,dh+h\,d\mathcal C$
+proves \eqref{eq:startphase}.
+
+For any label on our fixed annulus, the ambient vector
+$E_v V$ is null. Its vertical component is $\mathcal C$.
+As $E_q=E_v+Z\otimes dh$, its dual restricts to the
+covector $Y+\mathcal C\,dh$ on the exact tangent plane.
+The signed normal component is
+$\langle E_v V,\nu(q)\rangle=-a_q Vh$.
+Taking the squared length after subtraction of this normal
+component and then differentiating the full correction gives
+\begin{equation}\label{eq:defects}
+\begin{aligned}
+ \mathcal P&=H_q(d\mathcal F,d\mathcal F)\\
+   &=-a_q^2(Vh)^2
+       +2h H_q(Y+\mathcal C\,dh,d\mathcal C)
+       +h^2 H_q(d\mathcal C,d\mathcal C),\\
+ \mathcal W&=\wave\mathcal F\\
+   &=H_q^{\alpha\beta}\big(S_{\alpha\beta}
+       +2\partial_\alpha\mathcal C\,\partial_\beta h
+       +h\partial_{\alpha\beta}\mathcal C\big).
+\end{aligned}
+\end{equation}
+For the second formula, the coordinates of the exact graph
+are harmonic. In $\partial^2\mathcal U=S+\mathcal C J$
+the last term combines with $\mathcal C\partial^2 h$.
+Their sum is $\mathcal C\partial^2 F$, whose $H_q$-trace
+vanishes by the graph equation. Thus no second derivative
+of $h$ remains. The Hessian $S$ uses the smoothed metric
+in both formulas for the derivatives of $\mathcal C$.
+
+\subsection{Integrated error of the waves}\label{sec:wavebound}
+Write $\eta=\sigma\xi/\lambda$, where $\sigma=\pm1$.
+By homogeneity the phase in \eqref{eq:signedwaves} is
+\[
+ \Phi_\sigma=\sigma\lambda\mathcal F(t,x,\eta)
+       =U+hC,\qquad
+ (U,C)=\sigma\lambda(\mathcal U,\mathcal C)(t,x,\eta).
+\]
+Apply Lemma~\ref{lem:column} with a fixed annulus containing
+the support of $\chi$ in its interior. We verify
+\eqref{eq:mixed}. A first frequency derivative cancels the
+factor $\sigma\lambda$ in $U,C$. The mixed matrix $\partial_x\partial_\xi U$
+is $\mathcal B$ up to transpose, and $\partial_\xi C$ is
+given by \eqref{eq:labelrow}. Each subsequent scaled
+frequency derivative costs $MP_*/\lambda\lesssim1$
+times a scaled label derivative by \eqref{eq:optbounds}.
+The two seminorms in \eqref{eq:mixed} use
+\eqref{eq:mixedrays} through order seven for $\partial_\xi C$
+and six for $\partial_x\partial_\xi U$. The height enters
+only through \eqref{eq:jets}. This proves \eqref{eq:mixed}
+with $\tau=O_\chi(\varepsilon+\delta)$.
+
+The cutoff is independent of spacetime, so the amplitude
+in the integral for $\wave\psi_f$, including the prefactor
+$\lambda^{-1}$, is
+\[
+     \chi(r\xi)(i\sigma\mathcal W-\lambda\mathcal P)(t,x,\eta).
+\]
+These derivatives are justified as in Lemma~\ref{lem:wavetrace}.
+Use \eqref{eq:defects} and keep $H_q,a_q^2,h,dh$ as
+multipliers on the spatial output of each integral.
+In $[\,\cdot\,]_{3,3}$ the smooth factors
+$Y,V,\mathcal C$ are bounded, while $S,d\mathcal C,
+\partial^2\mathcal C$ cost respectively
+$C_\chi K,C_\chi E_1,C_\chi ME_1$ by \eqref{eq:mixedrays}
+and \eqref{eq:correction}, evaluated at $\eta=\sigma\xi/\lambda$.
+In the last bound six scaled derivatives can fall on
+$\partial_t S=\mathcal T S-w\cdot\partial_x S$.
+The transport equation controls the first term by $C E_1^2$
+and the second uses $|S|_7\lesssim K$ at cost $C M K$.
+Both costs are bounded by $C M E_1$. Put
+$\alpha=\|dh\|_\infty+M\|h\|_\infty$. The product rule and
+\eqref{eq:oscillator} now give, for the sum of both signs,
+\[
+ \|\wave\psi_f(t)\|_2\lesssim_\chi
+ \left(K+\alpha E_1+
+ \lambda\left(\alpha^2+\frac{\alpha E_1}{M}
+                       +\frac{\alpha^2 E_1^2}{M^2}\right)\right)\|f\|_2 .
+\]
+There is no output restriction after the multiplications.
+Since $\alpha\lesssim A/M$ and $E_1/M\lesssim1$, the
+parenthesis is bounded by $C(K+\lambda E_1^2/M^2)$.
+Integration gives
+\[
+ \|\wave\psi_f\|_{L^1(I,L^2)}
+       \lesssim_\chi\big(d_I K+(\lambda/M)X_I\big)\|f\|_2
+       \lesssim_\chi\delta\|f\|_2 .
+\]
+This proves \eqref{eq:waveerr} for the wave operator on the exact graph.
+
+\subsection{Comparing two events}\label{sec:displacement}
+We need only angular strips of width at least one wavelength.
+Fix events $(t,x),(t',y)$ with $t>t'$, interchanging them
+if necessary. Write
+\[
+ T_0=t-t',\qquad R=|x-y|,\qquad d_0=T_0+R .
+\]
+Use $\Delta$ for their difference at fixed label, and a
+prime for the arc length derivative on the unit circle.
+First, \eqref{eq:labelrow}, \eqref{eq:correction} and
+\eqref{eq:jets} imply for $g_1=\Delta(h\mathcal C)$
+and every width $\nu\ge\lambda^{-1}$,
+\begin{equation}\label{eq:width}
+ \|g_1\|_{C^1_\omega}
+ \lesssim\varepsilon\min(M^{-4/3},d_0 M^{-1/3})
+ \lesssim\varepsilon\sqrt{d_0\nu}.
+\end{equation}
+Indeed $\|\mathcal C\|_{C^1_\omega}\lesssim1$ and
+$\|d\mathcal C\|_{C^1_\omega}\lesssim M$ by those formulas.
+This gives the first bound by estimating at both endpoints
+and by integrating on the straight segment. For the second
+use the geometric mean and $M^{-5/6}\lesssim\lambda^{-1/2}$.
+
+To estimate the difference of the coarse phases, follow the
+ray $X(l)$ for the label $\omega$ back from $X(t)=x$ to $t'$.
+By \eqref{eq:mixedrays} we have
+\[
+  \int_I\|\partial_x w\|_\infty\,dl\lesssim\delta,\qquad
+  \|w-\omega\|_{C^1_\omega}\lesssim\varepsilon+\delta
+\]
+uniformly in the remaining variables. For the second bound,
+$Y_{\rm sp}=\mathcal B^T\omega$ by homogeneity, while its
+label derivative has rows $\mathcal B$. Use the smooth
+velocity formula \eqref{eq:rayvel}. The derivative $X'$
+solves
+\[
+   \frac{d}{dl}X'=(\partial_x w)X'+\partial_\theta w,
+   \qquad X'(t)=0 ,
+\]
+where $\theta$ parametrizes $\omega$ and $\partial_\theta w$ is
+taken at fixed position. Thus $|X'(l)|\lesssim t-l$ by Gronwall.
+Substitution into the integral equation for $X$ yields
+\begin{equation}\label{eq:foot}
+ d=X(t')-y=x-y-T_0\omega+e,\qquad
+              \|e\|_{C^1_\omega}\lesssim(\varepsilon+\delta)T_0 .
+\end{equation}
+
+The vector $\mathcal Z=\partial_\eta\mathcal U$ is constant
+on this ray. Integrating at time $t'$ gives
+\[
+ \Delta\mathcal Z=\overline{\mathcal B}d,\qquad
+ \overline{\mathcal B}=\int_0^1\mathcal B(t',y+ld,\omega)\,dl
+                                  =I_2+O(\delta).
+\]
+At the original fixed events Euler's identity gives
+$\Delta\mathcal U=\omega\cdot\Delta\mathcal Z$. The
+chain rule separately gives
+$(\Delta\mathcal U)'=\omega'\cdot\Delta\mathcal Z$.
+Thus no angular derivative of the averaged matrix occurs.
+Put $O=(\omega,\omega')$, $A_*=O^T\overline{\mathcal B}O$,
+$(p_\parallel,p_\perp)^T=O^T d$ and $f_0=\Delta \widetilde u$. We get
+\begin{equation}\label{eq:twoangles}
+ \binom{f_0}{f_0'}=A_*\binom{p_\parallel}{p_\perp}
+                   +\binom{g_1}{g_1'},\qquad A_*=I_2+O(\delta).
+\end{equation}
+
+\subsection{Length of an angular strip}\label{sec:strip}
+Let $z=\nu/d_0$. It suffices to consider $0<z\le1/64$.
+By \eqref{eq:foot}, \eqref{eq:width} and \eqref{eq:twoangles},
+\[
+ f_0=(x-y)\cdot\omega-T_0+O((\varepsilon+\delta)d_0).
+\]
+Take the smallness so that this error and the $C^1$ norm
+of $e\cdot\omega'$ are at most $d_0/64$. A nonempty strip
+$|f_0|\le\nu$ forces $R\ge31d_0/64$. Measure $\theta$ from
+$(x-y)/R$ on $[-\pi,\pi]$. Every strip point satisfies
+$R\cos\theta\ge T_0-d_0/32$, hence $\cos\theta\ge-1/4$.
+On this arc
+\[
+                 p_\perp=-R\sin\theta+e\cdot\omega'.
+\]
+For $|\theta|\le\pi/3$ we have $p_\perp'<-d_0/5$.
+On the two flanks $|p_\perp|>d_0/3$ with sign opposite to
+$\theta$. Therefore $|p_\perp|\le d_0\sqrt z$ describes a
+single central interval of length at most $10\sqrt z$.
+Its center need not be zero.
+
+On the two remaining intervals eliminate the longitudinal
+entry from \eqref{eq:twoangles}. With $A_*=(a_{ij})$ set
+\[
+ \beta=a_{21}/a_{11},\quad m_*=\det(A_*)/a_{11},\quad
+ \mu(\theta)=\exp\left(-\int_0^\theta\beta(l)\,dl\right).
+\]
+Then $|\beta|\lesssim\delta$, $m_*\ge1/2$ and
+$1/2\le\mu\le2$. Exactly
+\[
+         (\mu f_0)'=\mu(m_* p_\perp+g_1'-\beta g_1).
+\]
+By \eqref{eq:width} the last two terms inside parentheses
+together have absolute value at most $d_0\sqrt z/4$.
+Hence the derivative has fixed sign and magnitude at least
+$d_0\sqrt z/8$ throughout each remaining interval.
+At two strip points in the same interval the difference
+of $\mu f_0$ is at most $4\nu$. Their separation is
+therefore at most $32\sqrt z$, whether or not the strip
+is connected. Adding the three lengths proves a bound
+$C\sqrt{\nu/d_0}$, which implies \eqref{eq:strip}.
+
+This completes Proposition~\ref{prop:waves} and hence
+Proposition~\ref{prop:forms}.

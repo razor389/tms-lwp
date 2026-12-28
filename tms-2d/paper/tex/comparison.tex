@@ -1,0 +1,183 @@
+\section{Local comparison}\label{sec:localcomparison}
+
+We prove the remaining assertion of
+Proposition~\ref{prop:cone} using the plane flow of
+Section~\ref{sec:flow}. First we establish finite speed for
+the constructed flow. This lets us use its global order-one
+estimate to compare data known only on a ball.
+
+\subsection{Speed one for the constructed solutions}\label{sec:speed}
+For two smooth strictly timelike solutions in physical
+coordinates write $f=\phi-\widetilde\phi$ and let $\bg,H$
+refer to the first graph. Harmonicity gives
+\[
+ \wave f=(\widetilde H-H)^{\alpha\beta}
+                  \partial_{\alpha\beta}\widetilde\phi,\qquad
+ \widetilde H-H=H(\bg-\widetilde{\bg})\widetilde H .
+\]
+Thus on a compact cone $|\wave f|\le C|df|$, where here
+$C$ may depend on both smooth graphs. No interpolation
+of the two slopes is needed.
+
+With $T=-nH\,dt$ and $\nabla$ the gradient on the slice,
+put
+\[
+\begin{aligned}
+ S&=df\otimes df-\tfrac12\bg\,H(df,df),\\
+ e&=S(T,T)=\tfrac12\big((Tf)^2+|\nabla f|_g^2\big),\\
+ J^\alpha&=-S^\alpha{}_\beta T^\beta,\qquad
+ J=eT-(Tf)\nabla f .
+\end{aligned}
+\]
+Since $|Tf|\,|\nabla f|_g\le e$, $J$ is future causal
+or zero. The identity $\bg=m+d\phi\otimes d\phi$ implies
+$|J^{\rm sp}|\le J^0=e/n$. Symmetry of the scalar Hessian
+gives
+\[
+ \bD_\alpha J^\alpha=-(\wave f)Tf-S^{\alpha\beta}\bD_\alpha T_\beta,
+ \qquad |\bD_\alpha J^\alpha|\le C e .
+\]
+Indeed $e$ controls $|df|^2$ on the compact cone.
+Only the symmetric derivative of $T$ enters this contraction.
+
+At $t=t_0+\iota l$ with $\iota=\pm1$ take the ball
+$\Omega_l=B(x_0,r-l)$. Its energy is
+$\int_{\Omega_l} e\,d\mu_g=\int_{\Omega_l}\sqrt Q J^0\,dx$.
+Using the divergence of $\sqrt Q J$ and differentiating the
+moving integral gives
+\[
+ \frac{d}{dl}\int_{\Omega_l}e\,d\mu_g
+ +\int_{\partial\Omega_l}\sqrt Q(J^0+\iota\omega_i J^i)\,dS_x
+       =\iota\int_{\Omega_l}n\bD_\alpha J^\alpha\,d\mu_g ,
+\]
+where $\omega$ and $dS_x$ are the outward Euclidean normal
+and boundary length. The side term is nonnegative. Gronwall's
+inequality propagates zero energy, and integration of
+$\partial_t f$ on the nested balls propagates the height.
+One may first shrink $r$ and then exhaust the initial ball.
+
+For two constructed solutions from the same plane, mollify
+both perturbation pairs with the same smooth kernel supported
+in a ball of radius tending to zero. This preserves equality
+on every strictly smaller initial ball eventually. The
+approximants are admissible by openness. Smooth propagation
+and top continuity give speed one for the constructed pairs
+by exhaustion, including terminal traces.
+
+\subsection{Data near a strict point}\label{sec:strictpoint}
+Take any solution in the comparison class at a point
+$(a,x_*)$ with $Q(p)>0$, $p=d\phi(a,x_*)$. Use one available
+time direction. For small $R>0$ put
+\[
+ f(s,y)=R^{-1}\big(\phi(a+Rs,x_*+Ry)-\phi(a,x_*)\big)-\Phi_p(s,y),
+ \qquad D_s=\chi f[s] .
+\]
+Here $\chi$ is the cutoff of Section~\ref{sec:tangent},
+with $B_b=B(0,b)$. Take $|s|\le1$ in this direction and
+$R$ small enough for the cylinder over $\overline B_4$
+to lie in the domain. On $B_3$ the graph $\Phi_p+f$ satisfies
+the physical equation by scaling.
+
+For a fixed spatial cutoff equal to one near $x_*$, the
+cutoff physical pairs on a fixed short time interval have
+a uniform top bound $M_{\rm loc}$ by Section~\ref{sec:faces}.
+Apply Lemma~\ref{lem:tangent} to these data at each time
+after translation and scaling. Restoring the value of the
+height remainder at the center costs a fixed multiple of
+$|f(s,0)|$. Thus
+\begin{equation}\label{eq:localdata}
+ \|D_s\|_{\cH^{7/3}}\lesssim R^{1/3}M_{\rm loc}
+       +|d\phi(a+Rs,x_*)-p|+|f(s,0)| .
+\end{equation}
+The last term is bounded by
+$\sup_\tau|\partial_t\phi(a+R\tau,x_*)-p_0|$ on the same
+segment by integration. The identity holds pointwise since
+the velocity is continuous and the height is its time
+primitive. Hence the data tend to zero uniformly in $s$.
+For fixed $R$, $s\mapsto D_s$ is $C^1$ into $\cH^1$ by
+Section~\ref{sec:faces}.
+
+\subsection{Identification by restart}\label{sec:identify}
+Choose $\zeta$ smooth, equal to one on $B_2$ and supported
+in $B_3$. Fix $\epsilon>0$ so small that all pairs
+$\zeta D+(1-\zeta)D'$ with both top norms at most $\epsilon$
+belong to $\mathcal U_p$. This follows from the cutoff
+bound. By \eqref{eq:localdata} and continuity at zero we
+can make $D_s$ and all $\mathcal P^p_hD_s$, $h\in I$,
+this small. The same holds for any finite collection of
+solutions with the common strict slope at the center.
+
+Fix a terminal time $b$ in the scaled segment and consider
+the path with values in $H^1(B_1)\times L^2(B_1)$
+\[
+   W(s)=(\mathcal P^p_{b-s}D_s)|_{B_1},
+                \qquad s\ \text{between }0\text{ and }b .
+\]
+For an admissible small increment $h$ put
+\[
+   D'=\mathcal P^p_hD_s,\qquad
+   D''=D'+\zeta(D_{s+h}-D').
+\]
+We claim that
+\begin{equation}\label{eq:tangent}
+              \|D''-D'\|_{\cH^1}=o_s(|h|).
+\end{equation}
+At $h=0$ the two pairs being subtracted agree. Their
+derivatives in $h$ agree on $B_3$. Indeed the first entry
+differentiates to the velocity, and \eqref{eq:physicalrow}
+determines the acceleration from the full pair on this
+ball, after restoring the plane. Translating the plane by $s$
+only adds the constant $p_0s$ to the height. Both paths are differentiable
+at order one there, also one-sided at a face. Multiplication
+by $\zeta$ proves \eqref{eq:tangent}. Its rate may depend on $s$.
+
+At time $b-s-h$ the evolutions of $D''$ and $D_{s+h}$
+agree on $B_1$ by speed one from $B_2$. The evolution of
+$D'$ gives $W(s)$ there by \eqref{eq:restart}. Therefore
+\eqref{eq:physicalcomp} gives
+\[
+ \|W(s+h)-W(s)\|_{H^1(B_1)\times L^2(B_1)}
+       \lesssim_p\|D''-D'\|_{\cH^1}=o_s(|h|).
+\]
+The path has derivative zero and is continuous through its
+endpoints. Testing by continuous linear functionals proves
+it is constant. Evaluating at both ends gives
+\begin{equation}\label{eq:identify}
+              f[b]|_{B_1}=(\mathcal P^p_bD_0)|_{B_1}.
+\end{equation}
+This argument used only a uniform top bound for the cutoff
+path and differentiability at order one.
+
+\subsection{Propagation of equality}\label{sec:propagate}
+Fix $\iota=\pm1$ and a terminal elapsed time $l_1<r$ as
+in Proposition~\ref{prop:cone}. Choose $l_1<r'<r$.
+By continuity the times through which the pairs agree on
+all closed balls $\overline B(x_0,r'-l)$ at times
+$t_0+\iota l$ form a closed initial interval in $[0,l_1]$.
+At its last time the slopes agree, including at the boundary
+by continuity from inside the ball. Both graphs are therefore
+strict on this section since the first is strict.
+
+If time remains, take each point $x_*$ of the section as
+a center for \eqref{eq:identify}, with the same plane,
+height constant and scale $R_*$ for both graphs. The common
+relative neighborhood permits these small cylinders. Take
+a finite subcover of the section by $B(x_*,R_*/2)$.
+For an advance $h>0$ smaller than all $R_*/2$ and the
+remaining time, let $x$ be any interior point of the new
+ball. Choose a covering center. Writing $\rho$ for the radius of the previous section, choose
+\[
+ h<d<\min\{\rho-|x-x_0|,3R_*-|x-x_*|\}.
+\]
+The ball $B(x,d)$ lies in the previous section and in
+$B(x_*,3R_*)$. On it the two constructed
+initial pairs agree in the common scaling. Speed one and
+\eqref{eq:identify} give equality at $x$ after time $h$.
+Continuity gives the boundary as well. This contradicts
+maximality unless the interval reaches $l_1$.
+Exhausting $r'\uparrow r$ proves Proposition~\ref{prop:cone}.
+
+Proposition~\ref{prop:plane} was proved in
+Section~\ref{sec:flow}. Applying the construction of
+Section~\ref{sec:localization} with this plane flow and
+the comparison just established proves Theorem~\ref{thm:main}.

@@ -1,0 +1,512 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{../../tex/krs}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Jacobi forcing on a timelike minimal graph}}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\title{Jacobi forcing on a timelike minimal graph}
+\author{}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We estimate a product of two second derivatives of the
+height and a scalar field in the source norm of the wave
+equation. The field may occur at any frequency. Redistributing
+the time exponents gives a summable estimate even at height
+order $8/3$ under an integrated bound on the slope. We obtain
+a forced energy estimate for normal and vertical variations
+on a given graph. A spatial translation tests the time power.
+\end{abstract}
+
+\section{Hypotheses on the graph}\label{sec:jac-data}
+
+In $X=(\tau,z)$ set $m=\operatorname{diag}(-1,1,1,1)$,
+$P=d_X\phi$, $Q(P)=1+m^{-1}(P,P)$. Let
+$\phi=c_0+p\cdot X+f$ be a smooth exact solution of
+$\partial_{X^\alpha}(Q^{-1/2}m^{\alpha\beta}P_\beta)=0$,
+$|p|\le A_1$, $Q_p=Q(p)\ge q_1>0$, $Q(P)\ge Q_p/2$.
+Use $p'$ for the spatial part of $p$. As in
+\href{construction.tex}{the smooth construction, Section 1}, take
+\begin{equation}\label{eq:jac-chart}
+ \begin{aligned}
+ D_p&=(I_3+p'p'^T)^{1/2},\qquad
+ y=(t,x)=C_p X=\left(\frac{\sqrt{Q_p}}{\det D_p}\tau,
+                  D_pz+p_0D_p^{-1}p'\tau\right),\\
+ F&=f\circ C_p^{-1},\qquad q=dF,\qquad P=p+C_p^Tq,\\
+ \bg&=C_p^{-T}(m+P\otimes P)C_p^{-1},\qquad
+ H=\bg^{-1},\qquad a_q=Q(P)^{-1/2}.
+ \end{aligned}
+\end{equation}
+Use $\bD$ for the metric connection, $\partial=\partial_{t,x}$
+and $d$ for the full differential in this chart. Greek indices
+range from zero to three. Write $\Theta=a_q\partial q$ for
+the second form with upward normal. The equation gives
+$H^{\alpha\beta}\Theta_{\alpha\beta}=0$. On the original slices
+with induced metric $g$ we have
+\begin{equation}\label{eq:jac-slice}
+ \begin{aligned}
+ n&=(-H^{00})^{-1/2},\qquad T=-nHdt,\qquad
+ \partial_t=nT+\beta_{\rm sh},\qquad \beta_{\rm sh}^i=n^2H^{0i},\\
+ dV_{\bg}&=\varrho\,dt\,dx=n\,dt\,d\mu_g,\qquad
+ \varrho=a_0/a_q,\qquad a_0=Q_p^{-1/2}.
+ \end{aligned}
+\end{equation}
+All norms use $dx,dt$ and positive component lengths. Use
+the signed potential
+\begin{equation}\label{eq:jac-pot}
+ \mathcal V=H^{\alpha\mu}H^{\beta\nu}
+                  \Theta_{\alpha\beta}\Theta_{\mu\nu},\qquad
+ \square_{\bg}Z=\varrho^{-1}\partial_\alpha
+                       (\varrho H^{\alpha\beta}\partial_\beta Z).
+\end{equation}
+
+On a closed interval $J$, $0<|J|\le1$, assume
+\[
+ q\in C(J,H^\infty(\mathbb R^3)),\qquad
+ 2/3\le\gamma\le3/4,\qquad E=\sup_J\|q\|_{H^{1+\gamma}}\le\varepsilon .
+\]
+Here $H^\infty$ is the intersection of the nonnegative
+integer Sobolev spaces. Put $\mu_l=2^l$, $\mathsf S_l=
+\chi(-\mathrm i\partial_x/\mu_l)$ for $l\ge0$, $\mathsf S_{-1}=0$,
+$P_l=\mathsf S_l-\mathsf S_{l-1}$, $q_l=P_lq$, with smooth
+real even $\chi$ equal to one on the unit ball and zero outside
+the ball of radius two. On any closed subinterval $K\subseteq J$ of
+length $h>0$ use
+\begin{equation}\label{eq:jac-sizes}
+ \begin{aligned}
+ B(t)^2&=\sum_{l\ge0}\mu_l\|q_l(t)\|_\infty^2,\qquad
+                   \mathcal I(K)=\int_K B^2\,dt\le1,\\
+ b_l(K)&=\mu_l\sup_K\|q_l\|_2+
+                  \sum_{a=0}^3\sup_K\|\partial_a q_l\|_2,\qquad
+ H_\gamma(K)=\|(\mu_l^\gamma b_l(K))_l\|_{\ell^2},\\
+ c_j&=\mu_j^\gamma\sum_{l\ge0}\min(1,\mu_l/\mu_j)b_l(K),\qquad
+ \kappa=h^{2\gamma-1}H_\gamma(K)^2 .
+ \end{aligned}
+\end{equation}
+The mass hypothesis concerns just $K$. Constants and the
+smallness threshold depend only on the plane bounds and fixed
+cutoffs. They are uniform in $\gamma$, $K$, higher norms,
+frequency truncations of the sums and time direction.
+
+Take the frame $e_a$ of \href{frame.tex}{the frame estimate, Lemma 1}.
+By \href{current.tex}{the current estimate, Section 1.1},
+$e_0$ is future unit and, for $\delta_p=(|p|+E)E$,
+\begin{equation}\label{eq:jac-frame}
+ \begin{aligned}
+ |e-I_4|+|H-m^{-1}|+|\bg-m|+|n-1|+
+           |\beta_{\rm sh}|+|\varrho-1|&\lesssim\delta_p,\\
+ \|\bD e(t)\|_\infty&\lesssim B(t)^2 .
+ \end{aligned}
+\end{equation}
+This frame change keeps $T$ as the normal to the faces.
+By \href{counting.tex}{the propagation step in the proof of the counting estimate, Lemma 3}
+applied on $K$ with $\sigma=1/2$,
+\begin{equation}\label{eq:jac-prop}
+ H_\gamma(K)\lesssim\|q(t_*)\|_{H^{1+\gamma}}\le E
+\end{equation}
+for either face $t_*$, since $\mathcal I(K)\le1$ already.
+This step uses \href{propagation.tex}{dyadic propagation, Lemma 3}
+with unit weights. It does not require a weighted trace
+at $\gamma=2/3$.
+
+\section{Three input frequencies}\label{sec:jac-three}
+
+Use a real or complex scalar $Z$, locally $C^2$ up to both
+faces of $K$, with $Z(t)\in L^6_x$ on every slice. Set
+\[
+ A=\sup_K\|dZ(t)\|_2,\qquad
+ \mathcal E_K(dZ)=A+\|\square_{\bg}Z\|_{L^1_K L^2_x}.
+\]
+Here $A$ is allowed to be infinite until finiteness is imposed
+or proved.
+
+\begin{lemma}\label{lem:jac-product}
+If $\mathcal E_K(dZ)<\infty$ and $U_1,U_2$ are any two
+entries of $\partial q,\Theta,\Theta(\cdot,e_b),\Theta(e_a,e_b)$,
+then
+\begin{equation}\label{eq:jac-product}
+ \sum_{i,l,j\ge0}\|(P_iU_1)(P_lU_2)(P_jZ)\|_{L^1_K L^2_x}
+        \lesssim \kappa\,\mathcal E_K(dZ).
+\end{equation}
+The sum bounds $\|U_1U_2 Z\|_{L^1_K L^2_x}$.
+\end{lemma}
+
+\begin{proof}
+\textbf{The representative.}
+We use $\|Z(t)\|_6\lesssim\|\partial_xZ(t)\|_2$.
+For a compactly supported smooth $w$ apply the fundamental
+theorem of calculus in each coordinate to $W=|w|^4$.
+Then $|W|^{3/2}\le(f_1 f_2 f_3)^{1/2}$, where
+$f_i=\int_{\mathbb R}|\partial_i W|\,dx^i$ depends on
+the other two coordinates. Integrate first in $x^1$ using
+Cauchy--Schwarz on $f_2^{1/2}f_3^{1/2}$, then in the other
+two against $f_1^{1/2}$. This gives
+$\|W\|_{3/2}\le\prod_i\|\partial_iW\|_1^{1/3}$.
+Use $\|\partial_i W\|_1\le4\|w\|_6^3\|\partial_iw\|_2$.
+For $Z(t)$ cut off at radius $R$ and pass to infinity.
+The gradient of the cutoff contributes at most
+$C\|Z(t)\|_{L^6(R<|x|<2R)}$ in $L^2$, which vanishes.
+
+\textbf{Projected inputs.}
+For $0<a<1/2$ in the finite set below write
+\[
+ Y(a)=L^{1/a}_K L^{1/(1/2-a)}_x,\qquad
+ W_j(a)=h^{a/3}\min(1,(\mu_jh)^{2a/3})\,\mu_j^{7a/3}.
+\]
+By \href{counting.tex}{the counting estimate, Lemma 1 and Section 3.1}
+at $\sigma=1/2$, for $U=U_1,U_2$ we have
+\begin{equation}\label{eq:jac-block}
+ \begin{aligned}
+ \|P_jU\|_{Y(a)}&\lesssim W_j(a)\mu_j^{-\gamma}c_j,\\
+ \|P_jZ\|_{Y(a)}&\lesssim W_j(a)\mu_j^{-1}\mathcal E_K(dZ)
+                      \qquad (a>1/3).
+ \end{aligned}
+\end{equation}
+In the first line the projections act on the full entries,
+including any frame factors. In the second line apply the
+one-form estimate to $dZ$ with divergence $\square_{\bg}Z$
+and zero exterior derivative. On annuli invert the spatial
+gradient after projection by the symbol
+$-\mathrm i\xi^T/|\xi|^2$ with a smooth enlarged annular cutoff.
+Its kernel costs $C\mu_j^{-1}$ in $L^1$. Both time signs and
+all input frequencies enter the
+\href{transfer.tex}{one-form transfer, Section 1}.
+At $j=0$ the first line is the ball bound. The second follows
+from the slice inequality and the fixed ball convolution from
+$L^6$ to $L^{1/(1/2-a)}$, at cost $C h^a=C W_0(a)$.
+No $L^2$ bound for $Z$ is required.
+
+\textbf{All orders of the three indices.}
+Assign $(a_1,a_2,a_3)=(2,2,3)/7$ to $(i,l,j)$.
+Order the indices, settling ties by their positions.
+Add $1/28$ at the first position in increasing order and
+subtract it at the last. Thus
+\begin{equation}\label{eq:jac-shift}
+ \begin{gathered}
+ \sum_{u=1}^3 a_u=1,\qquad
+ \sum_{u=1}^3(1/2-a_u)=1/2,\qquad
+ 1/4\le a_1,a_2\le9/28,\quad 1/3<11/28\le a_3\le13/28 .
+ \end{gathered}
+\end{equation}
+For each graph factor at frequency $\mu$ use
+\[
+ \min(1,(\mu h)^{2a/3})\le(\mu h)^{\gamma-2/3},
+ \qquad 0\le\gamma-2/3\le1/12\le2a/3 .
+\]
+Drop the minimum for $Z$. Apply spatial and then temporal
+Hölder to each triple in \eqref{eq:jac-product}.
+The length power is $1/3+2(\gamma-2/3)=2\gamma-1$.
+The powers of $(\mu_i,\mu_l,\mu_j)$ are
+$(7a_1/3-2/3,7a_2/3-2/3,7a_3/3-1)$.
+They were all zero before the shifts. Thus the triple costs
+\begin{equation}\label{eq:jac-kernel}
+ C h^{2\gamma-1} c_i c_l\,
+    2^{-(\max(i,l,j)-\min(i,l,j))/12}\mathcal E_K(dZ).
+\end{equation}
+For fixed $i,l$ the $j$ sum of the kernel costs at most
+$C(1+|i-l|)2^{-|i-l|/12}$ by splitting at $i,l$.
+The convolution from $\mu_l^\gamma b_l$ to $c_i$ has tails
+$2^{-(1-\gamma)(i-l)}$ for $l\le i$ and
+$2^{-\gamma(l-i)}$ otherwise. Both kernels are uniformly
+summable. Young's inequality and Cauchy--Schwarz give the
+bound after the separate time suprema in \eqref{eq:jac-sizes}.
+There is no output projection or restriction, including on
+nearly cancelling high inputs.
+
+Finally, the partial sums through scale $N$ converge on
+each slice in $L^6$ for $Z$ and in $L^6$ for the graph
+entries by smoothness, finite slope norms and bounded frame.
+The slice product therefore converges in $L^2$. This
+identifies the absolutely convergent mixed norm sum.
+\end{proof}
+
+\section{The vertical equation}\label{sec:jac-vertical}
+
+For a slope $w$ let $P_w=p+C_p^Tw$ and define
+\[
+ \mathcal P(w)=C_p Q(P_w)^{-1/2}m^{-1}P_w.
+\]
+The coordinate divergence of $\mathcal P(q)$ vanishes.
+Differentiating in $w$ gives $d\mathcal P_q=a_qH$ since
+$(m+P\otimes P)^{-1}=m^{-1}-Q^{-1}(m^{-1}P)\otimes(m^{-1}P)$.
+Write $\mathcal J Z=(\square_{\bg}+\mathcal V)Z$.
+
+\begin{lemma}\label{lem:jac-vertical}
+For a locally $C^2$ vertical variation $v$ and $Z=a_qv$,
+\begin{equation}\label{eq:jac-vertical}
+ \begin{aligned}
+ \mathcal J a_q&=0,\qquad
+ \mathcal J Z=\partial_\alpha(a_qH^{\alpha\beta}\partial_\beta v),\\
+ \varrho^{-1}\partial_\alpha
+      (\varrho a_q^2 H^{\alpha\beta}\partial_\beta v)&=a_q\mathcal J Z .
+ \end{aligned}
+\end{equation}
+On any slice where $v$ or $Z$ belongs to $L^6_x$, both do.
+If either full derivative is in $L^2_x$ on that slice then
+\begin{equation}\label{eq:jac-convert}
+ \|dZ(t)\|_2\simeq\|dv(t)\|_2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+In the ambient flat metric $m+dz_4^2$ the immersion
+$\mathcal X=(X,\phi(X))$ parametrized by $y$ has upward
+unit normal $\mathfrak n=a_q(-m^{-1}P,1)$.
+Write $\mathcal X_\beta=\partial_\beta\mathcal X$.
+Resolving second derivatives into tangent and normal parts
+and differentiating orthogonality gives
+\[
+ \bD_\alpha\mathcal X_\beta=\Theta_{\alpha\beta}\mathfrak n,\qquad
+ \partial_\alpha\mathfrak n=-\Theta_\alpha{}^\beta\mathcal X_\beta .
+\]
+Here $\bD$ acts on the graph indices and the ambient components
+are in a constant basis. Commuting the two derivatives of
+$\mathcal X_\beta$ and taking the normal component gives
+$\bD_\mu\Theta_{\alpha\beta}=\bD_\alpha\Theta_{\mu\beta}$,
+since the commutator on the covector index is tangent.
+Therefore $\bD^\alpha\Theta_{\alpha\beta}=0$ by the trace
+equation. Contracting a second derivative of the normal gives
+\[
+ \square_{\bg}\mathfrak n
+   =-(\bD^\alpha\Theta_\alpha{}^\beta)\mathcal X_\beta
+     -\Theta^{\alpha\beta}\Theta_{\alpha\beta}\mathfrak n
+   =-\mathcal V\mathfrak n.
+\]
+Take the vertical component. Then
+$\mathcal J(a_q v)=a_q\square_{\bg}v+2H(da_q,dv)$,
+which is exactly the coordinate divergence in
+\eqref{eq:jac-vertical} since $\varrho a_q=a_0$ is constant.
+The last line follows by the same identity.
+
+For \eqref{eq:jac-convert}, $\|q\|_\infty\lesssim E$ and
+$\|\partial_xq\|_3\lesssim E$ on each slice by Bernstein and
+the summable square of $\mu_j^{1/2-\gamma}$. The mixed
+rows $\partial_tq_i=\partial_iq_{\rm t}$ and the trace
+equation with $-H^{00}\ge1/2$ give the same $L^3$ bound on
+$\partial_t q$. Consequently
+\begin{equation}\label{eq:jac-grad}
+ a_q\simeq1,\qquad
+ \|\partial_{t,x}(a_q^{\pm1})\|_3\lesssim (|p|+E)E .
+\end{equation}
+Use the product rule, $L^3\cdot L^6\subset L^2$ and the
+slice inequality from Lemma 1 in each direction.
+\end{proof}
+
+A fixed vertical constant $c$ contributes the entire normal
+field $c a_q$, which solves the homogeneous equation and
+lies outside $L^6_x$ for $c\ne0$. Subtracting $c$ from $v$
+preserves the vertical equation. To choose this constant on
+one slice with spatial gradient $g_*\in L^2$, invert $g_*$
+on $1/N<|\xi|<N$ by the gradient inverse in Lemma 1.
+The resulting $H^1$ functions have gradients converging to
+$g_*$ in $L^2$ by the curl identity. They converge in $L^6$
+by the slice inequality, extended to $H^1$ by smooth
+approximation. The limit differs from $v$ by a constant.
+The same choice works thereafter if, for example,
+$\partial_t v\in L^1_K H^1_x$, by time integration.
+A time-dependent subtraction changes the differential.
+
+\section{Forced energy on one graph}\label{sec:jac-energy}
+
+\begin{lemma}\label{lem:jac-energy}
+Let $Z$ have the local regularity and $L^6$ representatives
+of Section 2. Assume $dZ(s_0)\in L^2_x$ for one $s_0\in K$
+and $B_F=\|F_Z\|_{L^1_K L^2_x}<\infty$ where $F_Z=\mathcal J Z$.
+Then $dZ\in C(K,L^2_x)$, and with
+$P_Z=\||\Theta|^2 Z\|_{L^1_K L^2_x}$ for the positive
+coordinate norm we have
+\begin{equation}\label{eq:jac-forced}
+ \begin{aligned}
+ P_Z&\lesssim \kappa (A+B_F),\qquad
+ A+P_Z\lesssim\|dZ(s_0)\|_2+B_F,\\
+ \int_{K\times\mathbb R^3}|\mathcal V Z\, e_0(Z)|\,dV_{\bg}
+    &\lesssim\kappa A(A+B_F).
+ \end{aligned}
+\end{equation}
+In particular $\|\mathcal V Z\|_{L^1_K L^2_x}\lesssim P_Z$.
+\end{lemma}
+
+\begin{proof}
+\textbf{The current and the two faces.}
+For $G=dZ$ take, on each real component,
+\[
+ S=G\otimes G-\tfrac12\bg H(G,G),\qquad
+ \mathfrak j^\alpha=-S^\alpha{}_\beta e_0^\beta,\qquad
+ D=2\varrho\mathfrak j^0,\quad V^i=2\varrho\mathfrak j^i .
+\]
+Sum these quantities for complex $Z$. By
+\href{current.tex}{the current estimate, Lemma 1 and its proof}
+the real identity and bounds are
+\begin{equation}\label{eq:jac-face}
+ \begin{aligned}
+ D\,dx&=2S(T,e_0)\,d\mu_g,\qquad D\simeq|G|^2,\qquad |V|\le 2D,\\
+ \partial_t D+\partial_iV^i
+  &=-2\varrho\left(e_0(Z)(F_Z-\mathcal V Z)
+                 +S^\alpha{}_\beta\bD_\alpha e_0^\beta\right).
+ \end{aligned}
+\end{equation}
+The exterior derivative row vanishes. The upper face carries
+a plus sign and the lower a minus sign in increasing time.
+The speed bound includes the shift in \eqref{eq:jac-slice}.
+
+\textbf{Finiteness.}
+Set $Z_0=Z(s_0)$, $W=Z-Z_0$. Initially $W=0$ and
+$Z_0\in L^6$. For this preliminary step only, smoothness
+and $q\in C(J,H^\infty)$ give uniform finite
+$L^3_x$ and $L^\infty_x$ bounds for $|\Theta|^2$ by the
+solved time rows. For $D_*=D+|W|^2$, with the same $V$,
+\[
+ |\partial_t D_*+\partial_i V^i|
+ \le C(1+B^2+\|\mathcal V\|_\infty)D_*
+       + C\sqrt{D_*}(|F_Z|+|\mathcal V Z_0|).
+\]
+Use $t=s_0+\sigma r$ for $\sigma=\pm1$ and the ball
+$|x|\le R-2r$, $R>3$. For its integral $M_R$ of $D_*$,
+the lateral term is nonpositive since $|V|\le2D_*$.
+Divide the resulting upper bound for $M_R'$ by
+$2\sqrt{M_R+\epsilon^2}$, $\epsilon>0$, using spatial
+Cauchy--Schwarz. The source norm is integrable since
+$\|\mathcal V Z_0\|_2\le\|\mathcal V\|_3\|Z_0\|_6$.
+Gronwall, $\epsilon\downarrow0$ and $R\to\infty$ give
+$A+\sup_K\|W\|_2<\infty$. Thus $P_Z<\infty$ by the split
+$Z=Z_0+W$. All constants from this step are discarded.
+
+\textbf{Uniform estimates.}
+Now $G$ satisfies the hypotheses of the current estimate
+with divergence $F_Z-\mathcal V Z$. This gives continuity
+and the second of the two bounds
+\begin{equation}\label{eq:jac-absorb}
+ P_Z\le C_1\kappa (A+B_F+C_2 P_Z),\qquad
+ A\le C_3(\|dZ(s_0)\|_2+B_F+P_Z).
+\end{equation}
+Here the exponential of $C\mathcal I(K)$ is bounded.
+The first bound follows from Lemma 1 with both factors
+entries of $\Theta$. By \eqref{eq:jac-prop},
+$C_1\kappa(C_2+C_3)\le1/2$ after decreasing $\varepsilon$.
+Absorb first with $A$ retained and then with its upper bound
+substituted. Finally spatial Cauchy--Schwarz, the density and
+the frame bound give the absolute integral at cost $C A P_Z$.
+\end{proof}
+
+Combining Lemmas 2 and 3, under the same graph hypotheses,
+for a locally $C^2$ vertical field with the stated representative,
+finite initial derivative and finite right side,
+\begin{equation}\label{eq:jac-increment}
+ \sup_K\|dv\|_2\lesssim\|dv(s_0)\|_2+
+   \|\partial_\alpha(a_q H^{\alpha\beta}\partial_\beta v)\|_{L^1_K L^2_x}.
+\end{equation}
+This estimate uses the strong source norm even when the
+source is presented in divergence form.
+
+\section{Tests and scope}\label{sec:jac-tests}
+
+\textbf{Sign and representatives.}
+On the reference plane, $\bg=m$, $a_q=a_0$ and
+$\mathcal V=0$. On a flat base $p=0$, a height
+$F=f_*(x^1-t)$ has $Q=1$ and a rank one null Hessian,
+so $\mathcal V=0$ even where $|\Theta|>0$. This is a
+pointwise test, since the wave is constant in two spatial
+variables. In contrast a mixed time and space entry of
+$\Theta$ has negative weight in the contraction at a
+horizontal tangent plane.
+
+\textbf{An exact test of length.}
+Choose $p=0$ and smooth compactly supported data
+$(F_0,F_1)=\delta(\psi_0,\psi_1)$ with
+$\psi_0=x^1+(x^1)^2/2$, $\psi_1=x^1/2$ near the origin.
+Use \href{construction.tex}{the local construction, Lemma 3}
+on a fixed interval $[0,c]$ with $\delta>0$ small.
+Denote this solution by $F^\delta$. Its slope is $O(\delta)$
+in every fixed integer Sobolev norm. Its derivatives of any
+fixed positive order are $O(\delta)$ in $L^\infty$ by the
+solved time equation and spatial Sobolev bounds. At the
+origin, $\delta^{-1}\partial^2 F^\delta$ tends to the matrix
+with $00,11$ entries one, $01,10$ entries $1/2$, all others
+zero. Indeed the equation determines the $00$ entry and
+$H=m^{-1}+O(\delta^2)$. The limiting signed square is $3/2$.
+Also $\partial_1F^\delta/\delta=1$ and
+$\partial_t\partial_1F^\delta/\delta=1/2$ there.
+These three quantities (using $\mathcal V/\delta^2$ for
+the square) stay bounded below on a common cylinder
+$[0,c]\times\{|x|<c\}$ by the derivative bounds after
+reducing $c$ and $\delta$.
+
+For dyadic $R\ge2$ and a small fixed $\eta>0$ take
+\begin{equation}\label{eq:jac-test}
+ \begin{aligned}
+ \delta&=\eta R^{1/2-\gamma},\qquad
+ F(t,x)=R^{-1}F^\delta(Rt,Rx),\qquad K=J=[0,c/R],\\
+ v&=R^{1/2}\partial_1F/\delta,\qquad Z=a_qv .
+ \end{aligned}
+\end{equation}
+This is an exact graph by scaling. Differentiating the
+coordinate divergence of $\mathcal P(q)$ in $x^1$ gives
+$\mathcal J Z=0$ by \eqref{eq:jac-vertical}.
+Scaling gives $E\lesssim\delta R^{\gamma-1/2}=\eta$
+and $A\lesssim1$ by \eqref{eq:jac-convert}.
+For $\mu_l\le R$ we have $\|q_l\|_\infty\lesssim\delta$.
+For $\mu_l>R$ use
+$\|q_l\|_\infty\lesssim\mu_l^{-5/2}\|q\|_{\dot H^4}
+\lesssim\delta(R/\mu_l)^{5/2}$.
+Thus $\mathcal I(K)\lesssim\delta^2$ and $H_\gamma(K)\lesssim\eta$
+by \eqref{eq:jac-prop}. All representatives decay in the
+required norms.
+
+On the rescaled cylinder the potential is bounded below
+by $c'R^2\delta^2$, $Z$ by $c'R^{1/2}$ and $e_0(Z)$ by
+$c'R^{3/2}$ for a fixed $c'>0$. Indeed
+$|\partial a_q|\lesssim R\delta^2$ and
+$|e_0-\partial_t|\lesssim\eta^2$ by \eqref{eq:jac-frame}.
+It follows that
+\begin{equation}\label{eq:jac-sharp}
+ \begin{aligned}
+ \|\mathcal V Z\|_{L^1_K L^2_x}&\gtrsim\delta^2,\qquad
+ \int_{K\times\mathbb R^3}|\mathcal V Z\, e_0(Z)|\,dV_{\bg}
+       \gtrsim\delta^2,\\
+ \delta^2&\simeq\eta^2 h^{2\gamma-1}.
+ \end{aligned}
+\end{equation}
+Since $\mathcal E_K(dZ)\lesssim1$ by Lemma 3, this also
+tests the power in Lemma 1. Any uniform increase in the
+length exponent fails even for homogeneous variations.
+
+\textbf{The separate angular question.}
+Lemma 1 keeps the scalar in the product. It gives no estimate
+of $\|\mathcal V\|_{L^1_K L^3_x}$ by $C H_{2/3}(K)^2$.
+For flat null covectors $\rho(-\epsilon,\omega)$ and
+$\rho'(-\epsilon',\omega')$ with signs $\epsilon,\epsilon'=\pm1$
+the squared pairing is
+$(\rho\rho')^2(1-\epsilon\epsilon'\omega\cdot\omega')^2$.
+This symbol calculation gives no angular sum on a graph.
+For a genuine optical function $u$ with $T(u)<0$, take
+$L'=Hdu$, $b^{-1}=-T(u)$ and $L=bL'=T+N$ with unit spatial
+$N$. The corresponding slot and measure are
+\[
+ \Theta(L',L')=b^{-2}\Theta(L,L),\qquad
+ dV_{\bg}=nb\,dt\,d\mu_{\gamma_{AB}}\,du
+\]
+by $|\nabla u|_g=b^{-1}$ and spatial coarea, where
+$\gamma_{AB}$ is the section metric. We use no bound on
+the trace of that slot summed over directions, nor any
+identification of a corrected phase with $u$.
+
+\section{The remaining comparison}\label{sec:jac-next}
+
+For two smooth graphs at one plane write $z=dv=q^1-q^0$,
+$q=q^0$. The source in \eqref{eq:jac-increment} is
+$-\partial_\alpha\mathcal R^\alpha$ with
+\[
+ \mathcal R=\mathcal P(q+z)-\mathcal P(q)-a_qHz .
+\]
+To compare the graphs uniformly one still needs to make
+the accumulated $L^1_tL^2_x$ cost of these differentiated
+remainders tend to zero along finite increments of the data.
+No differentiability of the solution map has been assumed.
+The endpoint mass hypothesis, real order estimates for the
+slopes, localization and rough comparison remain separate
+questions.
+
+\end{document}

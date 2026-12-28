@@ -1,0 +1,188 @@
+\lecture{The energy of almost closed forms}
+
+\subsection{The plane underneath the oscillation}
+
+The argument first treats a small perturbation of a possibly steep plane. Write $\phi=c_0+p\cdot(t,x)+f$. This is the problem that appears when we zoom in on large initial data and subtract a tangent plane. We need estimates uniform for $|p|\le A_1$, $Q_p=Q(p)\ge q_1>0$.
+
+For a physical slope $(v,W)$, let $g$ be the induced Riemannian metric on $\Sigma_t$ and $T=-n\bg^{-1}dt$ its future unit normal. Computing the tangential and normal parts of $\partial_t$ gives \paper{(2.3)},
+\[
+ g=I+WW^T,\quad n^2=Q/D_W,\quad
+ \partial_t=nT+\beta_{\rm sh},\quad \beta_{\rm sh}=vW/D_W .
+\]
+The slice form $k_{ij}=-n\mathbf\Gamma^0_{ij}$ obeys the same slice bound as the connection. It measures the bending of $\Sigma_t$ inside the spacetime graph. The earlier $\Theta$ measures the bending of the whole graph in the ambient space. Already on a plane the shift can be nonzero.
+
+One can recover these formulas just by demanding orthogonality. For any vector $X$ tangent to $\Sigma_t$, the identity $\bg(\partial_t-nT,X)=vW(X)$ gives $\beta_{\rm sh}=g^{-1}(vW)$. Subtract its spatial squared length from $\bg(\partial_t,\partial_t)=-1+v^2$ to obtain $-n^2$. The volume density follows at once,
+\[
+ d\mu_g=\sqrt{D_W}\,dx,\qquad
+ dV_{\bg}=n\,dt\,d\mu_g=\sqrt Q\,dt\,dx .
+\]
+The same computation distinguishes the two normals. The graph normal $\nu$ lives in the ambient space and is spacelike. The time normal $T$ lies in the graph and is timelike. From $T^\flat=-n\,dt$ and $\mathbf\Gamma^0_{ij}=-(v/Q)\partial_{ij}\phi$ we find
+\[
+ k_{ij}=-\bg(\bD_i T,\partial_j)
+       =\frac{v}{\sqrt{1+|W|^2}}\,\Theta_{ij}.
+\]
+In particular, a zero initial velocity makes the slice totally geodesic in the graph even when the graph bends sharply in the ambient space. In contrast, a moving graph can have nonzero $\tr_g k$ while $\tr_{\bg}\Theta=0$.
+
+Here is a consistency check with the two surfaces in Lecture 1. Regard the time slice as a hypersurface of the graph. Its normal $T$ has squared length $-1$, so the product of its second forms enters Gauss with the opposite sign from the product for $\nu$. With all four indices spatial this gives
+\[
+ \begin{aligned}
+ {}^{(3)}R_{ijkl}
+ &=\bR_{ijkl}-(k_{ik}k_{jl}-k_{il}k_{jk})\\
+ &=\left(1-\frac{v^2}{D_W}\right)
+               (\Theta_{ik}\Theta_{jl}-\Theta_{il}\Theta_{jk})\\
+ &=\frac{\partial_{ik}\phi\,\partial_{jl}\phi
+           -\partial_{il}\phi\,\partial_{jk}\phi}{1+|W|^2}.
+ \end{aligned}
+\]
+The last line is exactly Gauss applied to the ordinary Euclidean height graph at fixed $t$. The velocity cancels because the intrinsic metric of that slice only knows the spatial slope. At a point where $v=0$ the two curvature tensors agree on spatial vectors.
+
+Evaluate lapse and shift at $p$. For $D_p=(I+p_{\rm sp}p_{\rm sp}^T)^{1/2}$, completing the square in the plane metric gives
+\[
+ y=C(t,x)=(n_pt,D_p(x+\beta_pt)),\qquad C^Tm C=m+p\otimes p .
+\]
+Time has been multiplied by a constant. On each slice the spatial transformation is a fixed linear map followed by a translation. Both matrices $C,C^{-1}$ are uniformly bounded and the same slices remain in use.
+
+\subsection{A tilted plane with both rays moving left}
+
+Try $\phi=vt+x^1$ with $v=6/5$. In the $(t,x^1)$ section the metric restricted to the plane is
+\[
+ -dt^2+(dx^1)^2+(v\,dt+dx^1)^2
+ =-n^2dt^2+2(dx^1+\beta\,dt)^2,\qquad
+ n^2=1-v^2/2,\quad\beta=v/2 .
+\]
+The condition $Q=2-v^2>0$ holds. A null vector with time component one has spatial speed $-\beta\pm n/\sqrt2$. Both speeds are negative. The following picture draws the actual cone in these coordinates and the image of the same cone under $C$.
+
+\diagram{tilt}{The two future rays on the plane and their images under the constant change of coordinates. The central arrow is the direction of the slice normal. The dashed line is the original coordinate time direction. The two horizontal lines represent the same pair of slices in both panels.}
+
+The coordinate vector $\partial_t$ is spacelike since $\bg_{00}=v^2-1>0$. Yet the covector $dt$ is timelike since $\bg^{00}=-2/Q<0$. Thus constant time surfaces are good Cauchy surfaces even though a point with fixed spatial coordinates moves outside the graph light cone. In particular, $\bg^{11}=1-1/Q<0$ here. This explains why the spatial block of the inverse spacetime metric in the symmetrizer of \paper{(9.4)} is tested in the normalized chart. In that chart $\tau=nt$ and the new spatial coordinate is $\sqrt2(x^1+\beta t)$, giving speeds $\pm1$.
+
+\textbf{Slope convention.} In Lectures 2--5 we rename $y$ as $(t,x)$ and use $q=d_y F$ for the perturbation slope, with $F=f\circ C^{-1}$. The physical slope at the corresponding point is $p+C^Tq$. Put $\ell=C^{-T}p$. A tangent vector $X$ at perturbation slope $v$ lifts to $E_v X=(C^{-1}X,(\ell+v)(X))$. Taking inner products and projecting the unit vertical $Z$ gives \paper{(2.6)},
+\[
+ \begin{aligned}
+ \bg_v &=m+\ell\otimes v+v\otimes\ell+v\otimes v,\qquad H_v=\bg_v^{-1},\\
+ Z&=E_vU_v+a_v\nu_v,\qquad U_v=H_v(\ell+v),\quad a_v=Q(p+C^Tv)^{-1/2}.
+ \end{aligned}
+\]
+Here $\nu_v$ is the upward unit normal. To check the tangential part, pair both sides with $E_v X$. The resulting identity is $\bg_v(U_v,X)=(\ell+v)(X)$. In these coordinates $\bg=\bg_q$, $\Theta=a_q\partial^2 F$, $\mathbf\Gamma=U_q\partial^2F$, and $dV_{\bg}=\varrho\,dt\,dx$ with $\varrho=Q_p^{-1/2}/a_q$. The terms linear in $v$ remember the tilt of the plane.
+
+\subsection{An energy norm and an integrated norm}
+
+For now we have a smooth solution, $q\in C_JH^\infty_x$, $|J|\le1$, with $\varepsilon=\sup_J\|q\|_{H^{7/4}}$ small. All uniform estimates below allow the plane bounds and fixed cutoff profiles. Their point is independence from higher norms. Use a smooth spatial low pass $S_j$ equal to one through radius $2^j$ and zero from $2^{j+1}$, $S_{-1}=0$, $P_j=S_j-S_{j-1}$. The bottom block $P_0$ contains zero. At $j\ge1$, $P_j$ selects frequencies comparable to $\lambda=2^j$. Keep two measurements separate,
+\[
+ \begin{aligned}
+ \|U\|_{X_a(J)}^2&=\sum_{j\ge0}2^{2aj}\sup_{t\in J}\|P_jU(t)\|_2^2,\\
+ B_\sigma(t)^2&=\sum_{j\ge0}2^{2\sigma j}\|P_jq(t)\|_\infty^2,\qquad
+ \mathcal I_\sigma(J)=\int_J B_\sigma(t)^2\,dt .
+ \end{aligned}
+\]
+The first is a stronger version of a uniform Sobolev bound. Different frequencies may reach their maximum at different times. A sequence with one unit entry active at a time has bounded pointwise square sum, yet summing its separate squared maxima counts every entry. This is why the supremum in \paper{(1.2)} must stay inside the series. The second measurement is additive in time after squaring and integrating. We abbreviate $B=B_{1/2}$.
+
+Two rules will be used repeatedly. A smooth cutoff at $\lambda$ has convolution kernel $\lambda^3 K(\lambda x)$ for a rapidly decreasing $K$. Its $L^1$ norm is constant, while its $L^2$ norm scales as $\lambda^{3/2}$. Thus Cauchy--Schwarz gives the Bernstein cost $\lambda^{3/2}$ from $L^2$ to $L^\infty$. On an annulus a derivative costs $\lambda$. We can recover a function from its spatial gradient at cost $\lambda^{-1}$ by applying the multiplier $-i\xi\cdot/|\xi|^2$ there. That inverse has no bounded analogue at the bottom block.
+
+\subsection{What it means for a form to resemble a wave}
+
+A scalar wave gradient $d\psi$ is closed and has divergence $\wave\psi$. Conversely, on a contractible patch a smooth closed form has a potential. This observation suggests the first order operator
+\[
+ \mathcal LG=(\bD^\mu G_\mu,dG),\qquad
+ \mathcal L(d\psi)=(\wave\psi,0).
+\]
+Choose four orthonormal spacetime frame vectors $e_b$, $0\le b\le3$, and take $G_b=\Theta(\cdot,e_b)$. Codazzi makes $\bD\Theta$ totally symmetric. Its trace is zero by minimality. Expanding the product rule therefore gives
+\[
+ \begin{aligned}
+ \bD^\mu(G_b)_\mu&=\Theta_{\mu\nu}(\bD^\mu e_b)^\nu,\\
+ (dG_b)_{\mu\nu}&=\Theta_{\nu\rho}(\bD_\mu e_b)^\rho
+                    -\Theta_{\mu\rho}(\bD_\nu e_b)^\rho .
+ \end{aligned}
+\]
+The derivative of $\Theta$ has disappeared from the source. In \paper{(5.13)} the first slot is also expressed in the frame. This accounts for a second connection term. The indices $a,b$ of $(A_\mu)_{ab}=\bg(\bD_\mu e_b,e_a)$ are skew, with internal indices raised by $m^{ab}$. The curl above can see the full covariant derivative of each vector. Even a perfect estimate of the symmetric deformation tensor of one multiplier would leave a problem here.
+
+\subsection{Why repeated projection saves a derivative}
+
+First see what projection does to one vector in two different signatures. In the $(x,z)$ plane let $E=(1,0)$ and $e=(\cos\vartheta,\sin\vartheta)$. Its projection onto the new line is $\cos\vartheta\,e$. In a $(t,z)$ plane take $E=(1,0)$ future timelike and $e=(\cosh\rho,\sinh\rho)$. The parameter $\rho$ is the rapidity, so the slope of the new line is $\tanh\rho$. Since $e$ has squared length $-1$, the projection is $-\bar m(E,e)e=\cosh\rho\,e$.
+
+\diagram{transport}{Project the same coordinate vector onto the line of slope $1/2$ in two metrics. Each rust arrow is the correction along the new normal. On the left its slope is $-2$. Orthogonality in the Lorentzian metric gives slope $+2$ on the right.}
+
+In the first case the squared length changes by $-\sin^2\vartheta$. In the second the signed squared length changes by $-\sinh^2\rho$. The positive proper time grows on the right, yet the same projection identity describes both panels. What matters in the iteration is that the change of each inner product begins at second order, even when the vectors themselves move at first order.
+
+A frame made by pointwise orthonormalization of coordinate vectors generally differentiates to a term involving $\partial q$. The $H^{7/4}$ bound gives no uniform $L^\infty$ bound for that derivative. Instead imagine adding just one frequency of slope and making the smallest geometric adjustment suggested by the new tangent space. Project each old tangent vector along the new normal.
+
+Set $v=S_jq$, $v_-=S_{j-1}q$ and $w=P_jq$. As $E_{v_-}=E_v-Z\otimes w$, the vertical decomposition above gives the update for the four columns of the matrix $Y_j$,
+\[
+ Y_{-1}=I_4,\qquad Y_j=(I_4-U_v\otimes w)Y_{j-1}.
+\]
+The removed normal part of a column is $-a_v\nu_v$ times the corresponding entry of $wY_{j-1}$. The change of Gram matrix is thus quadratic,
+\[
+ Y_j^T\bg_vY_j-Y_{j-1}^T\bg_{v_-}Y_{j-1}
+       =-a_v^2(wY_{j-1})^T(wY_{j-1}).
+\]
+To see the derivative cancellation, suppress $\mu$ and write $D_j=\partial_\mu Y_j+(U_v\otimes\partial_\mu v)Y_j$. Ordinary differentiation of the projection contributes $-U_v\otimes\partial_\mu w$. The connection contributes $U_v\otimes\partial_\mu v$ before the update. Their sum contains just the lower derivative $\partial_\mu v_-$. The full formula \paper{(5.9)} is
+\[
+ \begin{aligned}
+ D_j-D_{j-1}={}&-(U_v\otimes w)D_{j-1}\\
+ &+\big(a_{v_-}^2 (H_v w)\otimes\partial_\mu v_-
+       -a_v^2(H_v\partial_\mu v)\otimes w\big)Y_{j-1}.
+ \end{aligned}
+\]
+It is worth reproducing the algebra once. Set $P=I_4-U_v\otimes w$ and abbreviate $\partial=\partial_\mu$. The product rule puts the terms other than $PD_{j-1}$ into a single matrix acting on $Y_{j-1}$,
+\[
+ \begin{aligned}
+ &\partial P+(U_v\otimes\partial v)P-P(U_{v_-}\otimes\partial v_-)\\
+ &\quad=(U_v-PU_{v_-})\otimes\partial v_-\\
+ &\qquad-(\partial U_v+(\partial v)(U_v)U_v)\otimes w .
+ \end{aligned}
+\]
+The right side of this identity can be evaluated without a power series. Differentiate $\bg_v U_v=\ell+v$ in a covector direction $h$ and use $1-(\ell+v)(U_v)=a_v^2$. For the discrete difference apply $\bg_v$ to $U_v-PU_{v_-}$ and use $\bg_v-\bg_{v_-}=w\otimes(\ell+v_-)+(\ell+v)\otimes w$. The two answers are
+\[
+ dU_v[h]=a_v^2 H_vh-h(U_v)U_v,\qquad
+ U_v-PU_{v_-}=a_{v_-}^2 H_vw .
+\]
+These identities give the two coefficients in (5.9). Each term retains an undifferentiated $w$, even for $\mu=0$. The spatial model gives a quick way to remember the gain. Differentiating the projected length gives $-\sin\vartheta\,\partial\vartheta$. For the timelike line the analogue is $\sinh\rho\,\partial\rho$. In both cases a small factor survives the derivative.
+
+For a spatial derivative, set $c_j=2^{j/2}\|P_jq\|_\infty$. Bernstein and Cauchy--Schwarz in the frequency index give
+\[
+ \sum_j\|P_jq\|_\infty\|\partial_x S_jq\|_\infty
+ \lesssim\sum_{k\le j}2^{-(j-k)/2}c_jc_k\lesssim B^2 .
+\]
+This is the origin of the half derivative. For time derivatives one first solves for $\partial_tq=H^i(q)\partial_iq$. When an input frequency $2^k$ with $k>j+4$ contributes to the low pass $S_j$, the coefficient must also contain high frequencies. Its $L^2$ tail costs $O(\varepsilon 2^{-7k/4})$. See \paper{(5.4)} for this part of the estimate.
+
+By Bernstein, $\sum_j\|P_jq\|_\infty\lesssim\varepsilon$. Hence the product of update norms stays bounded. The limiting Gram matrix is close to $m$ and can be orthonormalized by a convergent matrix power series. Metric compatibility controls its derivative by the same $D_j$. The outcome used from \paper{Lemma 5.2} is
+\[
+ \|\bD e\|_\infty+\|\bD Y\|_\infty\lesssim B^2,\qquad
+ \|\bD e\|_{H^1_x}\lesssim\varepsilon^2 .
+\]
+The lemma also keeps the intermediate frames. We will need those at a chosen averaging scale. In general $e_0$ differs from the slice normal $T$.
+
+\subsection{Energy measures the error of a comparison}
+
+For a real one-form $G$ use the stress tensor and future multiplier current
+\[
+ S[G]=G\otimes G-\tfrac12\bg\,\bg^{-1}(G,G),\qquad
+ J^\alpha=-S[G]^\alpha{}_\beta Y_0^\beta ,
+\]
+where $Y_0$ here denotes the time column of the limiting frame before orthonormalization. In an orthonormal frame adapted to $T$,
+$S[G](T,T)=(G(T)^2+|G_{\rm sp}|_g^2)/2$. This explains why the Lorentzian contraction in the stress produces a positive energy. In normalized coordinates $Y_0$ is close to $T$. Consequently
+\[
+ \mathcal H(t)=\int_{\Sigma_t} S[G](T,Y_0)\,d\mu_g
+            =\int\varrho J^0\,dx\simeq\|G(t)\|_2^2 .
+\]
+Here is a quantitative reason why a different time direction is allowed. Write $Y_0=yT+Z_{\rm sp}$ with $Z_{\rm sp}$ tangent to the slice. The mixed term $S[G](T,Z_{\rm sp})$ is $G(T)G(Z_{\rm sp})$ and has absolute value at most $|Z_{\rm sp}|_g S[G](T,T)$. Consequently
+\[
+ \begin{aligned}
+ (y-|Z_{\rm sp}|_g)S[G](T,T)
+ &\le S[G](T,Y_0)\\
+ &\le(y+|Z_{\rm sp}|_g)S[G](T,T).
+ \end{aligned}
+\]
+The lower coefficient is uniformly positive since $y=1+O(\varepsilon)$ and $|Z_{\rm sp}|_g=O(\varepsilon)$. We keep the foliation fixed while using a multiplier whose derivative enjoys a better estimate. The price in energy is only a bounded factor.
+
+The divergence identity \paper{(5.11)} yields $|\mathcal H'|\lesssim B^2\mathcal H+\|\mathcal LG\|_2\sqrt{\mathcal H}$. To allow for zero energy, divide by $2\sqrt{\mathcal H+\eta^2}$ with $\eta>0$. The new unknown $\sqrt{\mathcal H+\eta^2}$ has a linear differential inequality with integrable coefficient $CB^2$. Integrate in either time direction and send $\eta$ to zero. This gives \paper{Lemma 5.3}. For any $a$ in a closed subinterval $K$ with $\mathcal I_{1/2}(K)\le1$, a locally $C^1$ form of finite energy satisfies
+\[
+ \sup_K\|G\|_2\lesssim\|G(a)\|_2+\|\mathcal LG\|_{L^1_KL^2_x}.
+\]
+Apply it to $G-d\psi$. We need an accurate gradient at one time and a small integrated error in the scalar wave equation. This is the precise request we make of the scalar construction in the next lecture.
+
+\problem{Locate the curl in the current}
+Differentiate $S[G]$ before choosing a multiplier. Which terms disappear when $G$ is a scalar gradient? Which part of the multiplier derivative remains visible?
+
+\solution
+Metric compatibility gives $\bD^\alpha S_{\alpha\beta}=(\bD^\alpha G_\alpha)G_\beta+G^\alpha(\bD_\alpha G_\beta-\bD_\beta G_\alpha)$. Torsion freeness turns the bracket into $(dG)_{\alpha\beta}$, zero for a gradient. Symmetry of $S$ makes the multiplier term in $\Div_{\bg}J$ equal to $-\tfrac12 S^{\alpha\beta}(\bD_\alpha Y_{0,\beta}+\bD_\beta Y_{0,\alpha})$. Compare this with the earlier formula for $dG_b$ to see why a full frame estimate is stronger than the current alone requires.

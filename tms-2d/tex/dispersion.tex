@@ -1,0 +1,182 @@
+\section{Dispersion on one interval}\label{sec:dispersion}
+
+\subsection{The estimate}\label{sec:observation}
+Assume \eqref{eq:slab}. Use the comparison wave \eqref{eq:wave}
+with both signs and put
+\[
+ U_f(t)=\|(\lambda\psi_f,d\psi_f)(t)\|_{L^\infty(\mathbb R^2,dx)} .
+\]
+The cutoff acts on the input. We keep every spatial output,
+including the ball at zero. The following result allows the times
+of observation to have an arbitrary distribution. All the graph
+bounds in the hypotheses continue to use $dt$.
+
+\begin{proposition}[Spacetime bound]\label{prop:spacetime}
+For all measurable $D\subset I$ and $f\in L^2_\xi\oplus L^2_\xi$,
+\begin{equation}\label{eq:spacetime}
+ \|U_f\|_{L^4(D,dt)}
+ \lesssim_\chi W_\lambda(|D|)\|f\|_2,\qquad
+ W_\lambda(m)=\lambda^{3/4}\min\{1,(\lambda m)^{1/4}\}.
+\end{equation}
+More generally let $\mu$ be any finite positive Borel measure
+on $I$, with $r=\lambda^{-1}$ and
+$m_r(\mu)=\sup_{a\in\mathbb R}\mu(I\cap[a,a+r])$. Then
+\begin{equation}\label{eq:observation}
+ \|U_f\|_{L^4(\mu)}\lesssim\|U_f\|_{L^{4,2}(\mu)}
+        \lesssim_\chi\lambda m_r(\mu)^{1/4}\|f\|_2 .
+\end{equation}
+\end{proposition}
+
+Here and below the time norm is outermost. Our convention
+for the Lorentz norms, $1\le p<\infty$, is
+\[
+ \|V\|_{L^{4,p}(\mu)}^p
+   =\int_0^\infty\big(a\,\mu\{|V|>a\}^{1/4}\big)^p\frac{da}{a}
+   \simeq_p\sum_{j\in\mathbb Z}2^{pj}\mu\{|V|>2^j\}^{p/4}.
+\]
+The equivalence follows by splitting into dyadic intervals.
+For $p=4$ the integral equals $\|V\|_{L^4(\mu)}^4/4$,
+so the first inequality of \eqref{eq:observation} follows
+from $\ell^2\subset\ell^4$. Taking $d\mu=\mathbf 1_D\,dt$
+gives \eqref{eq:spacetime} since $m_r(\mu)\le\min(|D|,r)$.
+For disconnected sets the local mass can be much smaller.
+
+\subsection{The kernel}\label{sec:radial}
+Write $\xi=\sigma\lambda a\omega$, $a>0$,
+$d\xi=\lambda^2 a\,da\,d\omega$. By homogeneity
+$\Phi_\sigma=\sigma\lambda a\widetilde u(t,x,\omega)$.
+Apart from $(2\pi)^{-1}$ the four row amplitudes are
+\[
+ \chi(a)(1,i\sigma a\,d\widetilde u).
+\]
+The factor $\lambda^{-1}$ in \eqref{eq:wave} has canceled.
+By \eqref{eq:angularfirst} and the estimates on $Y$,
+$|d\widetilde u|\lesssim1$. On a sector of angular length
+$\gamma$, Cauchy--Schwarz gives the pointwise bound
+$C_\chi\lambda\sqrt\gamma$ times the input norm there.
+Using the whole circle proves \eqref{eq:spacetime} for
+$|D|\le\lambda^{-1}$. Dominated convergence gives continuity
+in $(t,x)$, since the annular input is integrable.
+
+Fix a row $\mathcal V$ with amplitude $b_\sigma$.
+For events $P_1=(t,x)$ and $P_2=(s,y)$ its product with its
+adjoint has kernel
+\[
+\begin{aligned}
+ K(P_1,P_2)=\frac{\lambda^2}{(2\pi)^2}
+ \sum_{\sigma=\pm1}\int_{\mathbb S^1}\int_0^\infty
+ &e^{i\sigma\lambda a\Delta\widetilde u}\\
+ &{}\cdot b_\sigma(P_1,a,\omega)\overline{b_\sigma(P_2,a,\omega)}
+                \,a\,da\,d\omega .
+\end{aligned}
+\]
+Only equal signs pair, by orthogonality of the input summands.
+The same formula with the corresponding two amplitudes applies
+to different rows. At fixed $\omega$ two radial integrations
+by parts and the annular volume bound give
+$C_\chi(1+\lambda|\Delta\widetilde u|)^{-2}$ for the inner
+integral. The two radial derivatives are uniformly bounded
+on a fixed compact annulus.
+
+Use \eqref{eq:stripgoal} on $\lambda|\Delta\widetilde u|\le1$
+and then on $2^{j-1}<\lambda|\Delta\widetilde u|\le2^j$,
+$j\ge1$. With $\mathfrak d=|t-s|+|x-y|>0$ this gives
+\begin{equation}\label{eq:kernel}
+\begin{aligned}
+ |K(P_1,P_2)|&\lesssim_\chi\lambda^2
+   \sum_{j\ge0}2^{-2j}\min\left(1,\frac{2^{j/2}}{\sqrt{\lambda\mathfrak d}}\right)\\
+ &\lesssim_\chi\lambda^2(1+\lambda\mathfrak d)^{-1/2}.
+\end{aligned}
+\end{equation}
+At $\mathfrak d=0$ the last bound follows directly by volume.
+In particular it applies to the diagonal for atomic observations.
+We have used neither angular integration by parts nor any
+width below $\lambda^{-1}$.
+
+\subsection{Integration in time}\label{sec:timekernel}
+Let $k_\lambda(t-s)=(1+\lambda|t-s|)^{-1/2}$,
+$m=m_r(\mu)$. We may suppose $m>0$. For $0<v<1$ a cover by
+intervals of length $r$ gives
+\[
+ \sup_t\mu\{s:k_\lambda(t-s)>v\}\lesssim m v^{-2}.
+\]
+Indeed the set lies in an interval of length $2rv^{-2}$.
+Integrating the smaller of $\mu(E)$ and $Cmv^{-2}$ gives
+\begin{equation}\label{eq:timelevel}
+ \sup_t\int_E k_\lambda(t-s)\,d\mu(s)\lesssim\sqrt{m\mu(E)} .
+\end{equation}
+
+For clarity we first derive the ordinary time convolution
+estimate. For $H\ge0$ in $L^{4/3}(\mu)$ put
+$D_j=\{2^j\le H<2^{j+1}\}$, $b_j=2^{4j/3}\mu(D_j)$.
+By symmetry and \eqref{eq:timelevel},
+\[
+\begin{aligned}
+ \iint k_\lambda(t-s)H(t)H(s)\,d\mu(t)d\mu(s)
+ &\lesssim\sqrt m\sum_{j\ge l}2^{j+l}\mu(D_j)\mu(D_l)^{1/2}\\
+ &=\sqrt m\sum_{j\ge l}2^{-(j-l)/3}b_j b_l^{1/2}
+ \lesssim\sqrt m\,\|H\|_{4/3}^2 .
+\end{aligned}
+\]
+In the last step bound $b_l^{1/2}$ by $(\sum_i b_i)^{1/2}$
+and sum the geometric series. Applying this to the sum
+of two normalized nonnegative functions gives the
+$L^{4/3}(\mu)$ to $L^4(\mu)$ bound with constant $C\sqrt m$.
+For $dt$, the cost after multiplying by $\lambda^2$ in
+\eqref{eq:kernel} is at most $C\lambda^{3/2}$.
+The same proof for $|t-s|^{-1/2}$ on $\mathbb R$ with $dt$
+gives the usual time convolution estimate, since its level
+sets have length $2v^{-2}$ for all $v>0$.
+
+\subsection{The spatial supremum}\label{sec:supremum}
+Select any measurable $x(t)$ with finitely many values in
+$\mathbb Q^2$ and let $V(t)=\mathcal V f(t,x(t))$.
+Taking the adjoint of this scalar operator in the input
+Hilbert space gives, for $g\in L^{4/3}(\mu)$,
+\begin{equation}\label{eq:selection}
+ \left|\int V\overline g\,d\mu\right|^2
+ \lesssim_\chi\lambda^2\|f\|_2^2
+ \iint k_\lambda(t-s)|g(t)g(s)|\,d\mu(t)d\mu(s).
+\end{equation}
+Indeed Cauchy--Schwarz gives the squared norm of the adjoint
+applied to $g$. Expanding yields the kernel in
+\eqref{eq:kernel} at the selected points. Fubini is justified
+by the finite input annulus and $g\in L^1(\mu)$.
+The preceding convolution bound already gives
+$\|V\|_{L^4(\mu)}\lesssim_\chi\lambda m^{1/4}\|f\|_2$.
+
+To retain the second index $2$, take a finite set of levels
+$j$ with $E_j=\{|V|>2^j\}$, $m_j=\mu(E_j)>0$. Put
+\[
+ S=\sum_j 2^{2j}\sqrt{m_j},\qquad
+ g=\frac{V}{|V|}\sum_j 2^j m_j^{-1/2}\mathbf 1_{E_j},
+\]
+with value zero at $V=0$. Then $S\le\int V\overline g\,d\mu$.
+For $j\ge l$ use \eqref{eq:timelevel} on $E_l$ and then
+integrate on $E_j$. Equation \eqref{eq:selection} gives
+\[
+ S^2\lesssim_\chi\lambda^2\|f\|_2^2\sqrt m
+   \sum_{j\ge l}2^{j+l}\sqrt{m_j}
+ \lesssim_\chi\lambda^2\|f\|_2^2\sqrt m\,S.
+\]
+This is uniform in the finite set. The dyadic expression
+for $L^{4,2}$ gives the required bound for $V$.
+
+Enumerate the rational points and at each time choose the first
+maximizer of $|\mathcal V f|$ among the first $n$ points.
+This selection is measurable. By spatial continuity the
+maxima increase to the spatial supremum, equal to the essential
+supremum. Pass to the limit in the level sets. The union bound
+over the four rows proves \eqref{eq:observation} and completes
+the proof of Proposition~\ref{prop:spacetime}.
+
+For example, take any $a\in\mathbb R$ and the closed cells
+$C_k=[a+kr,a+(k+1)r]$, $k\in\mathbb Z$, $r=\lambda^{-1}$. Then
+\begin{equation}\label{eq:sampling}
+ \lambda^{-1}\left(\sum_{k:I\cap C_k\ne\varnothing}
+             \sup_{I\cap C_k}U_f^4\right)^{1/4}\lesssim_\chi\|f\|_2 .
+\end{equation}
+Choose one point in each nonempty intersection approaching its
+supremum. The sum of the corresponding unit masses, counting
+multiplicity, has $m_r\le3$ even at shared faces. Apply
+\eqref{eq:observation} and pass to the supremum.

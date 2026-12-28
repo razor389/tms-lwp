@@ -1,0 +1,4 @@
+interface:
+  display_name: "Graph Energies"
+  short_description: "Track balanced energies and weighted commutators"
+  default_prompt: "Use $tms-energy to compute the localized commutator before using an energy bound."

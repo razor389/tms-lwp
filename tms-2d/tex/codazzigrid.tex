@@ -1,0 +1,824 @@
+\section{The Codazzi field on a time grid}\label{sec:codazzigrid}
+
+We prove \eqref{eq:prnext} with the Lorentz index of
+Theorem~\ref{thm:oneforms}. The main point is to recover
+the spatial output from a spacetime average without
+paying a constant error on every time cell.
+
+Work on the smooth exact graph of Theorem~\ref{thm:propagation}
+in normalized harmonic coordinates. Take $|p|\le A_1$,
+$Q_p\ge q_1>0$, $0<|J|\le1$ and
+\[
+ E=\sup_J\|q\|_{H^{4/3}}\le e_*,\qquad
+ \mathcal I(J)\le m_*,\qquad L_p=|p|+E,\qquad\delta_p=EL_p .
+\]
+For $1/3\le\sigma\le7/8$ compute $b_l$ and
+$D_j=\mathfrak d(2^{-j})$ on all of $J$ as in
+\eqref{eq:srcnorm} and \eqref{eq:trmodulus}. Use
+$w_{ab}=\Theta(e_a,e_b)$ and set
+\[
+ \lambda=\mu_j=2^j,\qquad r=\lambda^{-1},\qquad
+ V=(w,\Theta,\partial q),\qquad U_j=(P_j V,\lambda q_j).
+\]
+Here $j\ge1$, $\partial$ includes time and all projections
+are spatial. Norms of arrays are positive. Let $I\subset J$ be closed with
+\begin{equation}\label{eq:cgslab}
+ 0<|I|,\qquad \max(|I|,\mathcal I(I))\le\delta r^{1/3}.
+\end{equation}
+
+\begin{theorem}[Observation of the graph derivatives]\label{thm:cggrid}
+On any grid of closed cells $C_k$ of length $r$ put
+$v_k=\sup_{I\cap C_k}\|U_j(t)\|_\infty$, with value zero
+for an empty intersection. For sufficiently small $e_*,m_*,\delta$,
+\begin{equation}\label{eq:cggrid}
+ \|(v_k)\|_{\ell^{4,2}}\lesssim\lambda D_j .
+\end{equation}
+For every finite positive Borel measure $\mu$ on $I$,
+\begin{equation}\label{eq:cgmeasure}
+ \big\|\|U_j(t)\|_\infty\big\|_{L^{4,2}(\mu)}
+                 \lesssim\lambda m_r(\mu)^{1/4}D_j .
+\end{equation}
+The constants and thresholds are uniform in the intervals,
+grid, measure, frequency, $\sigma$ and higher graph norms
+for fixed plane bounds and cutoffs.
+\end{theorem}
+
+\subsection{The cost of the errors on the grid}\label{sec:cgcost}
+
+Use the convention of Section~\ref{sec:observation} and
+the notation
+\[
+ \mathcal N_{K,2}(Z)=r\left\|\left(\sup_{K\cap C_k}
+       \|Z(t)\|_\infty\right)_k\right\|_{\ell^{4,2}},\qquad
+ m_r(\mu)=\sup_s\mu([s,s+r]).
+\]
+By \eqref{eq:formmeasure},
+\eqref{eq:cggrid} implies \eqref{eq:cgmeasure}.
+In particular on any measurable $D\subset I$,
+\begin{equation}\label{eq:cgtime}
+ \|U_j\|_{L^4(D,L^\infty_x)}
+ \lesssim\big\|\|U_j(t)\|_\infty\big\|_{L^{4,2}(\mathbf1_D\,dt)}
+ \lesssim \lambda^{3/4}\min(1,(\lambda|D|)^{1/4})D_j .
+\end{equation}
+The graph and source bounds always use $dt,dx$.
+
+Choose $C_0$ large for the fixed profiles below. For $C_k$
+meeting $I$ put
+\begin{equation}\label{eq:cgwindow}
+\begin{aligned}
+ W_k&=I\cap(C_k+[-C_0r,C_0r]),\qquad M_k=\mathcal I(W_k),\\
+ \gamma_k&=\sup_{s\in W_k}r\Lambda_j(s)
+      =\sup_{s\in W_k}\sum_{l\ge0}
+            \min(1,\mu_l r)\|q_l(s)\|_\infty .
+\end{aligned}
+\end{equation}
+Use zero elsewhere. The windows overlap a bounded
+number of times. By \eqref{eq:blocksum},
+$\gamma_k\lesssim E r^{1/3}$. At most $2+|I|/r$ cells meet
+$I$, and $n$ ones have $\ell^{4,2}$ norm $n^{1/4}/\sqrt2$.
+Consequently
+\begin{equation}\label{eq:cgcost}
+ \|(L_p\gamma_k+M_k)_k\|_{\ell^{4,2}}
+ \lesssim\delta_p r^{1/6}+\mathcal I(I) .
+\end{equation}
+Here the first term uses \eqref{eq:cgslab} and the
+second uses the sum of the $M_k$. This explains why
+an error of size $\delta_pD_j$ alone as in \eqref{eq:prfixed}
+is insufficient after projection. Its estimate by the
+same counting argument would cost up to $C\delta_p r^{-1/6}D_j$
+in $\mathcal N_{I,2}$.
+
+\subsection{Spatial tests of the full field}\label{sec:cgspatial}
+
+Use \eqref{eq:reconmaps} with the full coefficient
+$\mathsf F=\mathsf F(q,e)$. Split only its input,
+\[
+ w^-=\mathsf F\partial_x s_j,\qquad
+ w^+=\mathsf F\partial_x(q-s_j),\qquad w=w^-+w^+ .
+\]
+Thus the equation for the second time derivative has
+already been solved. On every slice of $J$,
+\begin{equation}\label{eq:cgsplit}
+\begin{aligned}
+ \|w^-\|_\infty+\|\partial_x w^-\|_2
+   &\lesssim\sum_{l\le j}\mu_l b_l\le\lambda D_j,\\
+ \|w^+\|_2&\lesssim\sum_{l>j} b_l\le D_j .
+\end{aligned}
+\end{equation}
+Indeed $\|\partial_x q_l\|_\infty+
+\|\partial_x^2q_l\|_2\lesssim\mu_l b_l$ by spatial
+Bernstein, also on the ball. For the differentiated
+coefficient use $\|\partial_x\mathsf F\|_2\lesssim\delta_p$
+from \eqref{eq:recontail}. The high inputs may return
+to arbitrarily low output.
+
+By annular inversion on $w^-$ this gives
+$\sup_J\|P_jw\|_2\lesssim D_j$. We will also use
+\begin{equation}\label{eq:cgkernel}
+ \sup_J\left\|\int r^{-2}(1+|z|/r)^{-5}
+                |w(t,\cdot+z)|\,dz\right\|_\infty
+          \lesssim\lambda D_j .
+\end{equation}
+Use the kernel in $L^1$ on the first part and in $L^2$
+on the second. This estimate takes absolute values
+before averaging. It applies with an additional bounded
+matrix in the integrand, without any frequency restriction
+on that matrix.
+
+\subsection{Variation of the frame near one cell}\label{sec:cgvariation}
+
+Fix $P=(t,x)$, $t\in I\cap C_k$, and put
+$d_x(y)=1+|y-x|/r$, $\alpha_k=L_p\gamma_k$.
+For $R=(s,y)$ with $s\in W_k$ we have
+\begin{equation}\label{eq:cgosc}
+\begin{aligned}
+ |q(R)-q(P)|+|s_j(R)-q(P)|&\lesssim\gamma_k d_x(y),\\
+ |e(R)-e(P)|+|e^{(j)}(R)-e(P)|
+        &\lesssim\alpha_k d_x(y).
+\end{aligned}
+\end{equation}
+Here $s_j=\mathsf S_j q$. For the first line use
+\eqref{eq:blocktime} on the segment
+and $\sum_{l>j}\|q_l(s)\|_\infty\le\gamma_k$ at either end.
+By \eqref{eq:partialconnection} the partial covariant
+derivative before Gram normalization costs
+\[
+ C\sum_{l\le j}\|q_l(s)\|_\infty(\Lambda_l+\Lambda_{l-1})
+ \lesssim E\Lambda_j(s).
+\]
+This remains true in \eqref{eq:srck}. To obtain the
+coordinate derivative subtract the connection
+$U_{s_j}\otimes\partial s_j$ acting on each column.
+Since $|U_{s_j}|\lesssim L_p$, this proves
+$\|\partial e^{(j)}(s)\|_\infty\lesssim L_p\Lambda_j(s)$.
+By \eqref{eq:projectstep} and \eqref{eq:gramframe}
+the remaining frame increments sum to at most
+$CL_p\sum_{l>j}\|q_l(s)\|_\infty$.
+
+The second bound of \eqref{eq:cgosc} holds also for
+the difference between $R$ and $P$ of any of
+$\varrho,a_q,\mathsf T,\mathsf G$. Indeed the slope
+derivatives of the first two cost $CL_p$ by
+\eqref{eq:plane} and \eqref{eq:normalized}. Use smooth
+matrix inversion for the other two.
+
+\subsection{The estimate for a fixed profile}\label{sec:cgfixed}
+
+Suppose first $r\le c_*|I|$. Use the two closed halves
+$I^\iota$ with $\iota=1$ on the earlier half and $-1$
+on the later half. Take the common support box as in
+Section~\ref{sec:prfixed}, enlarged to include the
+profiles of Section~\ref{sec:recovery}. Fix $C_0$ for
+this box, $C_0 c_*\le1/4$, and decrease $e_*$ accordingly.
+
+For a fixed smooth profile $K$ in the signed box, put
+$G_b=(\mathcal T[K]w_{ab})e^a$ using the dual coframe
+and the subtraction of \eqref{eq:zerokernel} at scale $r$.
+Recall from \eqref{eq:tfidentity} that
+\[
+ (\mathcal L G_b)_e=\mathcal T[K]\mathcal S_b
+   +\mathcal P([e_c,\mathcal T[K]]w_{ab})
+   -\mathcal P(A_{ca}^{\,d}(P)\mathcal T[K]w_{db}).
+\]
+The input $\mathcal S_b$ contains both differentiated
+slots in \eqref{eq:tfslots}. Each average uses
+$dV_{\bg}(R)=\varrho(R)\,ds\,dy=n\,ds\,d\mu_g$ once.
+Thus \eqref{eq:prequations} gives
+\[
+ \sup_{I^\iota}\|G\|_2\lesssim\|K\|_{C^1}D_j,\qquad
+ \|\mathcal L G\|_{L^1(I^\iota,L^2_x)}
+       \lesssim\|K\|_{C^1}\mathcal I(I)D_j .
+\]
+Apply \eqref{eq:formobservation} and \eqref{eq:formmeasure}.
+For any fixed smooth annular output $Q_\lambda$ on
+coordinate components,
+\begin{equation}\label{eq:cgfixed}
+ \mathcal N_{I^\iota,2}(Q_\lambda G)
+             \lesssim_Q\|K\|_{C^1} D_j .
+\end{equation}
+Using only the fourth power estimate in
+\eqref{eq:formgrid} here would lose the Lorentz refinement.
+
+\subsection{The conservative system for a column}\label{sec:cgsystem}
+
+We first give a proof using just one profile for each
+sign. Suppress the column index $b$ of $w$ and retain
+all three rows. With $E_{ab}$ the matrix units put
+\[
+ J^0=I_3,\qquad J^i=-E_{0i}-E_{i0},\qquad
+ H_A^\mu=\sum_a A^\mu_a J^a,\qquad M^\mu=\varrho H_e^\mu .
+\]
+Here $A^\mu_a$ is entry $\mu$ of column $a$ of $A$.
+Then
+\begin{equation}\label{eq:cgsystem}
+ \partial_\mu(M^\mu w)=S,\qquad
+ S=\varrho\sum_a J^a(e_a w+\vartheta_a w),\qquad
+ \vartheta_a=\Div_{\bg} e_a .
+\end{equation}
+Indeed $\sum_a J^a e_a w$ consists of the negative
+$m$-trace and the $0i$ differences in \eqref{eq:tfslots}.
+The remaining term comes from
+$\partial_\mu(\varrho e_a^\mu)=\varrho\vartheta_a$.
+In particular, restoring all columns in the bounds,
+\begin{equation}\label{eq:cgsource}
+ |S(s,y)|\lesssim B(s)^2 |w(s,y)|,\qquad
+ \|P_j S(s)\|_\infty\lesssim B(s)^2\lambda D_j .
+\end{equation}
+The first inequality uses \eqref{eq:fullframe}, including
+the trace of the full covariant derivative. For the
+second apply \eqref{eq:cgkernel} directly. The conservative
+form keeps coordinate derivatives of the coefficients in
+the flux. Estimating them separately by the covariant
+derivative would omit the Christoffel term.
+
+\subsection{Freezing after spatial projection}\label{sec:cgfreeze}
+
+For $t\in I^\iota\cap C_k$ fix $P=(t,x)$ and use
+$A=e(P)$, $M_*^\mu=M^\mu(P)$ at every $(s,y)$.
+Define
+\[
+ U=P_jw,\qquad Z=(M_*^0)^{-1}P_j(M^0w),\qquad
+ R^\mu=P_j((M^\mu-M_*^\mu)w).
+\]
+Here $H_A^0$ is positive definite close to $I_3$. Thus
+$Z-U=(M_*^0)^{-1}R^0$ and \eqref{eq:cgsystem} gives
+\begin{equation}\label{eq:cgflux}
+ M_*^0\partial_s Z+M_*^i\partial_i Z
+   =P_j S+\partial_i\big(M_*^i(Z-U)-R^i\big).
+\end{equation}
+For $s\in W_k$, \eqref{eq:cgosc} and \eqref{eq:cgkernel}
+give
+\[
+ |R^\mu(s,y)|+r|\partial_y R^\mu(s,y)|
+      \lesssim\lambda D_j\alpha_k d_x(y).
+\]
+Use $d_x(y')\le d_x(y)(1+|y'-y|/r)$ under the Schwartz
+kernel, differentiating only that kernel.
+
+Write $\mathcal U_A(\tau)$ for the group with symbol
+$\exp(-\mathrm i\tau(H_A^0)^{-1}H_A^i\xi_i)$.
+On the projected fields insert a smooth annular cutoff
+equal to one on the output support. For $|\tau|\le C_0r$
+the resulting kernels are uniformly Schwartz at scale $r$
+by smoothness in $r\xi,\tau/r,A$. Integrating
+\eqref{eq:cgflux} in either direction using \eqref{eq:cgsource}
+gives, for $t+\tau\in W_k$ and $|\tau|\le C_0r$,
+\begin{equation}\label{eq:cgevolution}
+ |U(t+\tau,y)-(\mathcal U_A(\tau)U(t))(y)|
+ \lesssim\lambda D_j\big(\alpha_k d_x(y)+M_k\big).
+\end{equation}
+The length cancels the spatial derivative cost. Use
+$Z-U$ at both ends. No time derivative of $R^0$ occurs.
+
+\subsection{The chord with the same frozen frame}\label{sec:cgchord}
+
+Choose $\psi=-\Delta\psi_0$ for a real even nonnegative
+smooth $\psi_0$ of integral one supported in $|z|<1/8$.
+Use \eqref{eq:prmodes} with $f=\psi$ and
+$K_\iota(\theta)=K(\iota\theta^0,\theta_{\rm sp})$ in
+\eqref{eq:cgfixed}. For $h=(\tau,z)$ put
+\[
+ L_A(h)=(\det A)^{-1}r^{-3}K_\iota(A^{-1}h/r).
+\]
+This kernel has integral zero. Both the frozen and the
+graph supports have $|h|\le C_0r$ and input times
+inside $I$ by the signed support and smallness of $E$.
+
+For $P'=(t,x')$, $R=P'+h$, we claim
+\begin{equation}\label{eq:cgchord}
+\begin{aligned}
+ &\big|A^T e(P')^{-T}Z_{K_\iota}(P',R)\varrho(R)-L_A(h) I_3\big|\\
+ &\hspace{30mm}\lesssim
+   \alpha_k d_x(x') r^{-3}\mathbf1_{\{|h|\le C_0r\}} .
+\end{aligned}
+\end{equation}
+Indeed in \eqref{eq:thinresolve} based at $P'$,
+$v=s_j(P')$, $\widehat e=e^{(j)}(P')$. Integrating
+$q-v$ along the segment gives $|\epsilon_F|\lesssim r\gamma_k$
+by the argument of \eqref{eq:cgosc} centered at $P'$.
+Hence
+\[
+ \left|r^{-1}\widehat e^{-1}(h+U_v\epsilon_F)-A^{-1}h/r\right|
+     \lesssim\alpha_k d_x(x') .
+\]
+Use \eqref{eq:cgosc} also on the coframe and density,
+with $(\det A)^{-1}=\varrho(P)$. This proves
+\eqref{eq:cgchord} before subtraction. Integrating the
+scalar difference, omitting the coframe, gives
+$|m_{K_\iota}(P')|\lesssim\alpha_k d_x(x')$.
+Now $m_{\kappa_0}\ge1/2$ gives the same kernel bound
+for the subtraction.
+
+\subsection{The matrix multiplier of the average}\label{sec:cgmatrix}
+
+Apply $P_j$ to the coordinate form $G$ in
+Section~\ref{sec:cgfixed}. For every $y$ we get
+\begin{equation}\label{eq:cgcomparison}
+\begin{aligned}
+ A^T(P_jG)(t,y)
+   &=\int L_A(h) U(t+\tau,y+z)\,dh+\mathcal R(t,y),\\
+ |\mathcal R(t,y)|&\lesssim\lambda D_j\alpha_k d_x(y).
+\end{aligned}
+\end{equation}
+In fact apply \eqref{eq:cgchord} inside the convolution
+in $x'$ with output $y$. At fixed $\tau,x'$ the integral
+against $r^{-2}\mathbf1_{\{|z|\le C_0r\}}$ costs
+$C\lambda D_j$ by \eqref{eq:cgkernel}. The time factor
+$r^{-1}$ integrates at bounded cost, and the projection
+kernel carries the weight $d_x(x')$ to $d_x(y)$.
+Since $A$ is the same for all $x'$, the remaining
+convolution gives precisely $P_jw$ at the translated
+point.
+
+Insert \eqref{eq:cgevolution} in \eqref{eq:cgcomparison}.
+The resulting integral is $\mathfrak m_{\iota,A}(rD_x)U(t)$
+with
+\begin{equation}\label{eq:cgmatrix}
+\begin{aligned}
+ \mathfrak m_{\iota,A}(\zeta)
+  =\int &(\det A)^{-1}K_\iota(A^{-1}(v,Z))
+                     e^{\mathrm i Z\cdot\zeta}\\
+   &\cdot\exp\big(-\mathrm i v(H_A^0)^{-1}H_A^i\zeta_i\big)\,dv\,dZ .
+\end{aligned}
+\end{equation}
+The total error at $y$ is bounded by
+$C\lambda D_j(\alpha_k d_x(y)+M_k)$. It is essential
+here to have the comparison on the whole slice for the
+single matrix $A=e(t,x)$.
+
+\subsection{Inversion and the two halves}\label{sec:cginverse}
+
+At $A=I_3$ the real symmetric matrix $J^i\zeta_i$
+has eigenvalues $0,\pm|\zeta|$. The three moment
+identities following \eqref{eq:prmodes} give
+\[
+ \mathfrak m_{\iota,I_3}(\zeta)=m_\psi(\zeta)I_3,\qquad
+ m_\psi(\zeta)=|\zeta|^2\int\cos(Z\cdot\zeta)\psi_0(Z)\,dZ .
+\]
+This works for both signs, including on the stationary
+mode. On $1/4\le|\zeta|\le4$ the scalar is at least
+$|\zeta|^2\cos(1/2)$. By smooth dependence in
+\eqref{eq:cgmatrix}, for $e_*$ small the inverse exists
+on this annulus with all fixed symbol bounds uniform.
+
+Multiply the inverse by a smooth cutoff there equal
+to one on $1/2\le|\zeta|\le2$. Apply this multiplier
+at scale $\lambda$ to the comparison on the slice and
+evaluate at $x$. Its convolution kernel has uniformly
+bounded integral against $d_x(y)$ in absolute value.
+Since $U=P_jw$ we obtain
+\begin{equation}\label{eq:cginverse}
+ \|P_jw(t)\|_\infty\lesssim
+   \|P_jG(t)\|_\infty+\lambda D_j(\alpha_k+M_k).
+\end{equation}
+Using \eqref{eq:cgfixed} with $Q_\lambda=P_j$ and
+\eqref{eq:cgcost}, then \eqref{eq:formcover} with both
+midpoint traces, gives
+\begin{equation}\label{eq:cgfield}
+ \mathcal N_{I,2}(P_j w)\lesssim D_j .
+\end{equation}
+If $r>c_*|I|$, at most $2+1/c_*$ cells meet $I$.
+Then \eqref{eq:cgfield} follows immediately from
+\eqref{eq:cgkernel}. This includes a cell meeting
+$I$ just at a time face.
+
+\subsection{Returning to coordinates}\label{sec:cgreconstruct}
+
+For either $C=\mathsf T(q,e)$ or $C=\mathsf G(q,e)$
+in \eqref{eq:reconmaps}, projection gives
+\[
+ P_j(Cw)=C P_j w+[P_j,C]w .
+\]
+At $P=(t,x)$ with $t\in I\cap C_k$ the last term is
+the integral of $[C(t,y)-C(P)]w(t,y)$ against the
+kernel of $P_j$ at $x-y$. By \eqref{eq:cgosc} it costs
+at most
+\begin{equation}\label{eq:cgcomm}
+ |[P_j,C]w(P)|\lesssim\alpha_k\lambda D_j .
+\end{equation}
+Indeed the weight $d_x(y)$ consumes one power of
+kernel decay. Apply \eqref{eq:cgkernel} with the low
+inputs in $L^\infty$ and the high inputs in $L^2$.
+There is no output localization assumption on the
+commutator itself.
+
+Thus \eqref{eq:cgcost} and \eqref{eq:cgfield} bound
+$P_j V$ in $\mathcal N_{I,2}$ by $CD_j$, including
+every entry of $\partial_t q$. Finally on the output
+annulus, with $\zeta=r\xi$,
+\[
+ \sum_{i=1}^2\frac{-\mathrm i\zeta_i}{|\zeta|^2}
+               \widehat{\partial_i q_j}(\xi)
+        =\lambda\widehat{q_j}(\xi) .
+\]
+Insert the cutoff of Section~\ref{sec:cginverse}.
+Its multipliers have bounded kernel masses on each
+slice. This proves \eqref{eq:cggrid}, hence
+Theorem~\ref{thm:cggrid} and \eqref{eq:prnext}.
+
+\subsection{The size of the coefficient error}\label{sec:cgimprove}
+
+We can now improve \eqref{eq:cgcost} to
+\begin{equation}\label{eq:cgimprove}
+ \|(\alpha_k+M_k)_k\|_{\ell^{4,2}}
+           \lesssim\delta_p r^{1/3}+\mathcal I(I).
+\end{equation}
+Use \eqref{eq:prglobal} and \eqref{eq:fcsum} at
+$\sigma=1/3$ to get $D_l\lesssim E\mu_l^{-1/3}$
+for $l\ge1$. The numbers $b_l$ and hence $D_l$
+are independent of $\sigma$ by \eqref{eq:reconnorm}.
+
+For $1\le l\le j$ apply \eqref{eq:cggrid} at $\mu_l$
+on $I$. Each cell of length $1/\mu_l$ meets at most
+$C\lambda/\mu_l$ windows $W_k$. Counting at each level
+as in \eqref{eq:formsort} gives
+\[
+ \left\|\left(\sup_{W_k}\|q_l(s)\|_\infty\right)_k
+       \right\|_{\ell^{4,2}}\lesssim(\lambda/\mu_l)^{1/4}D_l .
+\]
+For $l>j$ cut $I$ at mass $\delta\mu_l^{-1/3}$ of
+$(1+B^2)dt$ into at most $C(\mu_l/\lambda)^{1/3}$ pieces.
+Each fine cell meets a bounded number of windows. Apply
+\eqref{eq:cggrid} on each piece and add squares by
+the union argument of \eqref{eq:formcover}. The factor
+is now $(\mu_l/\lambda)^{1/6}$.
+
+The ball costs $Cr(2+|I|/r)^{1/4}E$. Thus
+\[
+ \|\gamma\|_{\ell^{4,2}}\lesssim E r^{5/6}
+  +\sum_{1\le l\le j}(\mu_l/\lambda)^{3/4}D_l
+  +\sum_{l>j}(\mu_l/\lambda)^{1/6}D_l .
+\]
+After factoring out $E r^{1/3}$ the rates are $5/12$
+and $1/6$. This proves \eqref{eq:cgimprove} after
+completion of the grid argument.
+
+\subsection{A second proof by the spatial test}\label{sec:cgdisk}
+
+Here is a derivation of \eqref{eq:cgfield} independent
+of the frozen evolution argument. Again $r\le c_*|I|$.
+For each column take $A=e^{(j)}(P)$ in \eqref{eq:reccolumn},
+with $c(P,R)=w(R)-w(P)$ and the same $\psi$ as above.
+The outward sign $-\iota$ times the active trace
+$-\iota\psi_r\mathsf J(\eta_A^0)/a_*$ in \eqref{eq:recparts}
+gives the positive boundary contribution on both halves.
+By \eqref{eq:trbounds}, $M_c(t)\lesssim D_j$.
+We obtain, for $t\in I^\iota\cap C_k$,
+\begin{equation}\label{eq:cgdisk}
+\begin{aligned}
+ \varrho P_r^\psi w&=\mathcal T[K_A]w+\mathcal U+\mathcal V,\\
+ \|\mathcal U(t)\|_2+\|\mathcal V(t)\|_2
+       &\lesssim(\delta_p r^{1/3}+M_k)D_j .
+\end{aligned}
+\end{equation}
+For $\mathcal V$ use the notation of Section~\ref{sec:recovery},
+with $Z_P\le E r^{1/3}$ in
+\eqref{eq:recwindow} and $|U_{s_j}|\lesssim L_p$.
+For $\mathcal U$ the integral in \eqref{eq:recmatrix}
+equals
+\[
+ \int\mathsf H_{A,r}(\tau,z)\,
+    \delta_{(0,z)}(\varrho\mathcal S_b)(t+\tau,x)\,d\tau\,dz .
+\]
+Indeed \eqref{eq:frozenslicemoments} gives zero spatial
+integral at fixed original $\tau$. This cancellation
+need not hold after tilting the profile. Apply the
+spatial line of \eqref{eq:trbounds} at fixed $z$ and
+use the majorant $Cr^{-2}\mathbf1_{\{|h|\le C_0r\}}$
+for the kernel. This gives $CM_kD_j$, with the density
+included exactly once.
+
+\subsection{Projection before parameter evaluation}\label{sec:cgparameter}
+
+Let $Q_\lambda$ have symbol
+$(\chi_0(\zeta)-\chi_0(2\zeta))/m_\psi(\zeta)$ on the
+annulus, extended by zero, $\zeta=r\xi$. Divide
+\eqref{eq:cgdisk} by $\varrho$ and apply $Q_\lambda$.
+The left side is $P_jw$. The errors cost
+$C\lambda(\delta_p r^{1/3}+M_k)D_j$ by the $L^2$ kernel
+bound. Write the principal input as $C(P)F_{A(P)}(P)$,
+\[
+ C=\varrho^{-1}e^T,\qquad F_a=e^{-T}\mathcal T[K_a]w .
+\]
+On a fixed small cube about $I_3$, $F_a,\partial_aF_a$
+have a common majorant
+$C'\int\beta_r(h)|\delta_h w(P)|\,dh$ by \eqref{eq:zerokernel}
+and \eqref{eq:profileA}. The subtraction is linear
+in the profile. This majorant has slice $L^2$ norm
+$O(D_j)$ by \eqref{eq:trbounds}. By \eqref{eq:cgosc}
+the changes of $C,A$ from $x$ to $y$ cost $C'\alpha_k d_x(y)$.
+Cauchy--Schwarz with the weighted kernel therefore gives
+\[
+ \big|Q_\lambda(C F_{A(\cdot)})(P)
+            -C(P)\big[(Q_\lambda F_a)(P)\big]_{a=A(P)}\big|
+      \lesssim\lambda\alpha_k D_j .
+\]
+
+For each fixed $a$, \eqref{eq:cgfixed} bounds
+$Q_\lambda\partial_a^\nu F_a$ through order five.
+Apply \eqref{eq:formcube} in the nine matrix entries.
+Move the space and cell suprema inside the positive
+square means and use \eqref{eq:formsquare}. This gives
+$CD_j$ in $\mathcal N_{I^\iota,2}$ even after evaluation.
+Use \eqref{eq:cgcost} and the same count for the constant
+$\delta_p r^{1/3}$ to conclude \eqref{eq:cgfield}.
+
+\subsection{Sharpness on exact minimal graphs}\label{sec:cgsharp}
+
+The field here is constrained by the equation for the
+graph itself. The following examples test all its entries
+at once. Put $I=J=[0,h]$, $0<h\le\delta r^{1/3}$,
+$L=\lambda h$, $D=\max(1,L)$ and
+$N_*=1+\log D$. For one scalar entry of $U_j$ write
+$V_*(t)$ for its spatial supremum in absolute value
+and $v_{*,k}=\sup_{I\cap C_k}V_*$.
+
+\begin{proposition}\label{prop:cgsharp}
+Under the hypotheses of Theorem~\ref{thm:cggrid}, for
+Lorentz indices $1\le\alpha\le2$,
+\begin{equation}\label{eq:cgsharp}
+ \frac{\|V_*\|_{L^{4,\alpha}(I)}}{W_\lambda(h)}
+ +\frac{\|v_*\|_{\ell^{4,\alpha}}}{\lambda}
+ \lesssim D_j N_*^{1/\alpha-1/2}.
+\end{equation}
+For each allowed plane, scale, length and $\sigma$ there
+is a smooth exact graph with $D_j>0$ giving a matching
+lower bound for each term, simultaneously for all entries,
+grids and indices. At $p=0$ we can take
+$E_{\sigma,0}\simeq\epsilon$ for any sufficiently small
+fixed $\epsilon>0$, with initial face zero.
+For each finite positive measure $\mu$ there is also
+an example with $D_j>0$ giving
+\begin{equation}\label{eq:cgmeasurelower}
+ \|V_*\|_{L^4(\mu)}\gtrsim\lambda m_r(\mu)^{1/4}D_j .
+\end{equation}
+\end{proposition}
+
+For the upper bounds use the argument of
+\eqref{eq:exactupper} with \eqref{eq:cgmeasure} and
+$m_r(dt|_I)=\min(h,r)$. For the grid use counting
+measure on the occupied cells, with total mass at most
+$2+L$ and unit mass per cell. In both cases
+$V_*,v_{*,k}\lesssim\lambda D_j$ by \eqref{eq:cggrid}.
+
+\subsection{A family of sectors with a common ray}\label{sec:cgsectors}
+
+Write $s=\lambda t$, $z=\lambda x$, $F=\lambda^{-1} f(s,z)$.
+Fix small $c_0>0$ and then large $R>16$. Put
+\[
+ N=1+\lfloor\log_R\sqrt D\rfloor,\qquad
+ d_i=D R^{i+1-N},\qquad \theta_i=c_0d_i^{-1/2}
+ \quad(0\le i<N).
+\]
+Thus $\sqrt D\le d_0<R\sqrt D$ and $N\simeq N_*$.
+Use coefficients $c_i=N^{-1/2}$ except $c_{N-1}=1$.
+Let $\omega_*=(1,1)/\sqrt2$ and let $\theta$ be signed
+angle from $\omega_*$. Take smooth nonnegative
+\[
+ g_i(\xi)=\theta_i^{-1/2}\eta(|\xi|)\chi(\theta/\theta_i)
+\]
+with fixed nonzero bumps near $1$ and in $(1/2,1)$
+respectively. Choose the radial support so that
+$\chi_0(\xi)-\chi_0(2\xi)>1/2$ there and $|\xi|<2$.
+The sectors are disjoint. In $d\xi=\rho\,d\rho\,d\theta$,
+$\|g_i\|_2\simeq1$, $\|g_i\|_1\simeq\sqrt{\theta_i}$.
+
+For amplitude $a>0$ put
+\begin{equation}\label{eq:cgwave}
+ f_1=a\,\mathrm{Re}\left((1-\mathrm i)\sum_i c_i
+       \int e^{\mathrm i(z\cdot\xi-s|\xi|)}g_i(\xi)\,d\xi\right).
+\end{equation}
+This real flat wave includes the opposite frequencies.
+For its unit slope $v_1=df_1$, at every $s$,
+\begin{equation}\label{eq:cgamp}
+ \|v_1\|_2\simeq a,\qquad
+ \|\widehat v_1\|_1\lesssim\beta,\qquad
+ \beta=aD^{-1/8}/\sqrt N .
+\end{equation}
+Use disjointness for the first and sum $c_i d_i^{-1/4}$
+geometrically for the second, with
+$\sqrt N\lesssim D^{1/8}$ for the last term.
+
+\subsection{Simultaneous lower bounds}\label{sec:cgray}
+
+Denote by $P$ the unit multiplier with symbol
+$\chi_0(\xi)-\chi_0(2\xi)$. Take $z=s\omega_*$,
+$\kappa=(-\rho,\xi)$ and $\Phi=s\rho(\cos\theta-1)$.
+The factors from the first and second derivatives in
+\eqref{eq:cgwave} are
+\[
+ (\cos\Phi-\sin\Phi)\kappa,\qquad
+ -(\cos\Phi+\sin\Phi)\kappa\otimes\kappa .
+\]
+For $L\ge1$ put $T_i=[d_i/2,d_i]$. For $L<1$ take
+$T_0=[0,L]$. If $s\in T_i$, all sectors $l\ge i$
+have $|\Phi|\lesssim c_0^2$. Each entry has fixed
+sign on these sectors and absolute size bounded below,
+also after multiplication by the output symbol. In
+particular sector $i$ contributes at least
+$c a c_i\sqrt{\theta_i}$ in absolute value.
+
+On a sector $l<i$, one radial integration by parts
+gives the upper bound
+\[
+ C a c_l\sqrt{\theta_l}\,c_0^{-2}d_l/d_i .
+\]
+Indeed $s(1-\cos\theta)\gtrsim c_0^2d_i/d_l$ and one
+radial derivative of the amplitude with the measure,
+output and derivative factors costs $C\sqrt{\theta_l}$
+in $L^1$ before the scalar $a c_l$. Since $c_l\le c_i$,
+the relative sum is at most
+$C c_0^{-2}\sum_{m\ge1}R^{-3m/4}$. Choose $R$ so
+this is less than $1/2$. Thus every scalar entry satisfies
+\begin{equation}\label{eq:cgray}
+ |(P v_1)_a|,\quad |(P\partial v_1)_{ab}|
+             \gtrsim a c_i d_i^{-1/4}
+       \qquad (s\in T_i,\ z=s\omega_*).
+\end{equation}
+
+\subsection{Exact evolution over the required times}\label{sec:cgseries}
+
+Take $a=\epsilon\lambda^{-\sigma}$ at $p=0$, and
+$a=\epsilon\lambda^{-\sigma}/D$ on other planes. In
+\eqref{eq:solved} for $v=df$ the nonlinear terms have
+degree at least $m=3$ at $p=0$ by \eqref{eq:plane},
+and at least $m=2$ in general. In either case
+$D\beta^{m-1}\lesssim\epsilon^{m-1}$ since
+$L\le\delta\lambda^{2/3}$. We give the long time
+estimate in the scaled variables.
+
+Repeat the degree expansion of \eqref{eq:reconseries}
+with initial slope $v_1(0)$ and norm
+\[
+ \|v\|_{\mathcal A}=\|\widehat v\|_1+
+                        (\beta/a)\|\widehat v\|_2 .
+\]
+It is an algebra uniformly by convolution, placing
+the weighted $L^2$ on one factor. The flat group is
+unitary at each frequency. For $M=C'\beta$ bounding
+the linear term and a fixed large $C$, induction gives
+\begin{equation}\label{eq:cgseries}
+ \operatorname{supp}\widehat v_n\subset\{|\xi|\le2n\},\qquad
+ \|v_n(s)\|_{\mathcal A}
+     \le M2^{1-n} n^{-2}\exp(C M^{m-1} n |s|).
+\end{equation}
+Indeed the spatial derivative in a product costs $2n$.
+Integration of the exponential cancels $n$, leaving
+$2/(CM^{m-1})$. By the convolution bound for $n^{-2}$
+in Section~\ref{sec:reconstruction}, after division by
+the claimed bound we get at most
+\[
+ \frac{2}{CM^{m-1}}\sum_{k\ge m}C_1^k M^{k-1}<1
+\]
+for $C$ large and $M$ small. The coefficient bounds
+are uniform on the plane family.
+
+\subsection{The graph derivatives in the example}\label{sec:cgexample}
+
+For $\epsilon$ small the series converges on $|s|\le L$
+with all fixed spatial moments in frequency. The equation
+gives smoothness in time and compatibility as after
+\eqref{eq:reconseries}, with $Q(p+C_p^T q)\ge Q_p/2$.
+In particular at every fixed spatial order $b\ge0$,
+\begin{equation}\label{eq:cgerror}
+\begin{aligned}
+ \|\langle D_z\rangle^b (v,\partial_s v)\|_{\mathcal A}
+      &\lesssim_b\beta,\\
+ \|\langle D_z\rangle^b (v-v_1)\|_{\mathcal A}
+      &\lesssim_b L\beta^m,\\
+ \|\langle D_z\rangle^b \partial_s(v-v_1)\|_{\mathcal A}
+      &\lesssim_b (1+L)\beta^m .
+\end{aligned}
+\end{equation}
+For the second line integrate the nonlinear terms of
+size $O_b(\beta^m)$ by the flat group. Use the equation
+on the difference for the last line.
+
+In the original normalized variables $q=v(\lambda t,\lambda x)$,
+$\sum_l\|q_l\|_\infty\lesssim\beta$ by finite overlap
+in Fourier $L^1$. Thus \eqref{eq:projectstep} and
+\eqref{eq:gramframe} give
+\[
+ |e-I_3|+|a_q-a_0|\lesssim (|p|+\beta)\beta .
+\]
+It follows that replacing $U_j$ by the linear array
+from \eqref{eq:cgray}, with factors $\lambda$ and
+also $a_0$ for $w,\Theta$, costs at most
+$C\lambda D\beta^m$ in supremum norm. Relative to
+$\lambda a D^{-1/4}/\sqrt N$ this is bounded by
+$Ca^2D^{7/8}/N$ at $p=0$ and $CaD/\sqrt N$ otherwise.
+Both are small, so all lower bounds persist.
+
+\subsection{Energy and the time integral in the example}\label{sec:cgsize}
+
+By \eqref{eq:cgamp} and \eqref{eq:cgerror},
+\begin{equation}\label{eq:cgsize}
+ E_{\sigma,0}\simeq\lambda^\sigma a,\qquad
+ E\lesssim\lambda^{1/3}a,\qquad D_j\simeq a .
+\end{equation}
+Indeed the spatial $L^2$ factor for the slope is
+$\lambda^{-1}$. At zero $\lambda\|P_jq\|_2\gtrsim a$
+by the support and positivity of the symbol.
+For $l\le j$ we have $b_l\lesssim a$ by the unit
+$H^1$ and time derivative bounds, also on the ball.
+For $l>j$ use one more derivative to obtain
+$b_l\lesssim a\lambda/\mu_l$. Sum with \eqref{eq:trmodulus}.
+
+For the linear part use \eqref{eq:formgrid} on the
+flat graph for the exact one-form
+$d(\lambda^{-1} f_1(\lambda t,\lambda x))$.
+Its energy is $O(a/\lambda)$, and a fixed annular
+output equal to one on its support suffices.
+There are boundedly many spatial blocks, so Hölder
+gives an integral of $B^2$ at most
+\[
+ C\lambda h^{1/2}(\lambda^{3/4}a/\lambda)^2
+        =Ca^2\sqrt L .
+\]
+For the difference, summing the blocks in Fourier
+$L^1$ with weights $\mu_l^{1/2}$ costs
+$C\lambda^{1/2}L\beta^m$ by \eqref{eq:cgerror}
+and finite overlap. Its squared integral costs at most
+$CL^3\beta^{2m}$. Dividing by $a^2\sqrt L$ gives at most
+$C D^{7/4}a^4$ for $m=3$ and $C D^2a^2$ for $m=2$.
+Both are bounded. Consequently
+\begin{equation}\label{eq:cgmass}
+ \mathcal I(I)\lesssim a^2\sqrt L
+          \le\epsilon^2\sqrt\delta\,\lambda^{-1/3}.
+\end{equation}
+Choose $\epsilon$ small after $\delta,e_*,m_*$.
+All graph hypotheses hold on $J=I$.
+
+\subsection{Levels and observation measures}\label{sec:cglevels}
+
+For $L\ge1$ each time set $T_i/\lambda$ has length
+$d_i/(2\lambda)$ and meets at least $d_i/2$ cells
+of every grid. On it $V_*\gtrsim\lambda a c_i d_i^{-1/4}$.
+The last sector gives both ordinary fourth norms with
+the desired powers. For the Lorentz bounds take disjoint
+level intervals $[b_i'/2,b_i']$ with
+\[
+ b_i'=c\lambda a N^{-1/2}d_i^{-1/4}
+\]
+for a sufficiently small fixed $c$, using $N^{-1/2}$
+even on the last sector. In the distribution integral
+for $L^{4,\alpha}$ each gives at least
+\[
+ c'\,(b_i')^\alpha(d_i/\lambda)^{\alpha/4}
+       =c' (c\lambda^{3/4}a/\sqrt N)^\alpha .
+\]
+For the grid replace $d_i/\lambda$ by $d_i$. Summing
+and using \eqref{eq:cgsize} proves the lower bounds
+of \eqref{eq:cgsharp}. For $L<1$ use the whole interval
+and at least one cell.
+
+For \eqref{eq:cgmeasurelower} take $\mu\ne0$ and a
+closed window of length $r$ carrying at least half
+$m_r(\mu)$. Center the data at the midpoint of its
+intersection with $I$. Use just one sector of aperture
+$c_0$, with $\beta=a=\epsilon\lambda^{-\sigma}/D$
+on every plane. Use the quadratic bound in
+\eqref{eq:cgseries} in both time directions. The error
+relative to $\lambda a$ costs $CDa$, and directly
+$\mathcal I(I)\lesssim La^2$ by Fourier $L^1$ with
+one half derivative. We still have $D_j\simeq a$.
+On the entire observed window the shifted unit time
+has absolute value at most one, so the same ray gives
+$V_*\gtrsim\lambda a$. This completes the proof of
+Proposition~\ref{prop:cgsharp}.
+
+\subsection{The estimate from the initial slope}\label{sec:cgnext}
+
+The examples test a single allowed interval. They do
+not establish necessity of a Sobolev exponent in the
+Cauchy problem. The next question is whether one can
+dispense with the two assumptions on $E$ and
+$\mathcal I(J)$ for a given smooth solution.
+
+Use a closed interval $J$ of length at most one,
+$t_0$ either face, $E_{\sigma,0}=\|q(t_0)\|_{H^{1+\sigma}}$
+as before. For a closed interval $K\subset J$ of length
+$h>0$ set
+\[
+ \|Z\|_{Y_b(K)}^2
+   =\sum_{l\ge0}\mu_l^{2b}\|P_l Z\|_{L^4(K,L^\infty_x)}^2 .
+\]
+The next bound to prove, assuming just small $E_{1/3,0}$
+on a smooth exact graph in the same chart, is
+\begin{equation}\label{eq:cgnext}
+\begin{aligned}
+ H_\sigma+W_\sigma+\|\Theta\|_{X_\sigma}
+   &\lesssim E_{\sigma,0},\\
+ \|q\|_{Y_{\sigma+1/6}(K)}+\|V\|_{Y_{\sigma-5/6}(K)}
+   &\lesssim h^{1/12}E_{\sigma,0},\\
+ \mathcal I(K)&\lesssim h^{2/3} E_{1/3,0}^2 .
+\end{aligned}
+\end{equation}
+This would imply \eqref{eq:goal}. The count at
+frequency $\lambda$ must include a possibly very
+short final interval. The gain from adding fourth
+powers over disjoint interiors in \eqref{eq:cgtime}
+applies to the ordinary time norm. For the Lorentz
+norm the union estimate \eqref{eq:formcover} only
+adds squares. The nonlinear construction, stability
+and uniqueness are separate questions.

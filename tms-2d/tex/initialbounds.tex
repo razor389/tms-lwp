@@ -1,0 +1,534 @@
+\section{Bounds from the initial slope}\label{sec:initialbounds}
+
+We prove \eqref{eq:goal} and \eqref{eq:cgnext}.
+At the lowest order the time integral used to choose
+the intervals reappears on the right of the estimate.
+Its power there will be strictly less than one.
+
+Use the normalized graph coordinates of
+Section~\ref{sec:plane} with $|p|\le A_1$, $Q_p\ge q_1>0$.
+Let $F$ be a smooth exact timelike solution on a closed
+interval $J$ with $0<|J|\le1$, $q=dF\in C(J,H^\infty)$.
+Take $t_0$ either face of $J$ and set
+\[
+ E_{\sigma,0}=\|q(t_0)\|_{H^{1+\sigma}},\qquad
+ a=E_{1/3,0},\qquad 1/3\le\sigma\le7/8 .
+\]
+Use \eqref{eq:reconnorm} on $J$ and $Y_b(K)$ of
+Section~\ref{sec:cgnext}. Write $w_{ab}=\Theta(e_a,e_b)$
+in the frame of Proposition~\ref{prop:frame} and
+$V=(w,\Theta,\partial q)$ including all time entries.
+
+\begin{theorem}[Estimate from one time face]\label{thm:ibdata}
+There exists $c>0$ such that if $a\le c$, the frame
+exists on $J$, $Q(p+C_p^Tq)\ge Q_p/2$ and, for every
+closed interval $K\subset J$ of length $h>0$,
+\begin{equation}\label{eq:ibdata}
+\begin{aligned}
+ H_\sigma+W_\sigma+\|\Theta\|_{X_\sigma}
+       &\lesssim E_{\sigma,0},\\
+ \|q\|_{Y_{\sigma+1/6}(K)}+\|V\|_{Y_{\sigma-5/6}(K)}
+       &\lesssim h^{1/12}E_{\sigma,0},\\
+ \|B\|_{L^4(K)}&\lesssim h^{1/12}a,\qquad
+ \mathcal I(K)\lesssim h^{2/3}a^2 .
+\end{aligned}
+\end{equation}
+In particular $\|q\|_{X_{1+\sigma}}+\|V\|_{X_\sigma}
+\lesssim E_{\sigma,0}$ by \eqref{eq:reconnorm}.
+The threshold and constants are uniform in the intervals,
+time direction, $\sigma$, truncations of the sums and
+higher norms for fixed plane bounds, cutoffs and profiles.
+\end{theorem}
+
+\subsection{One sequence on the interval of propagation}\label{sec:ibsequence}
+
+Let $J_s$ be the closed interval of length $s$ starting
+at $t_0$ towards the opposite face, $0\le s\le |J|$.
+Take the thresholds of Theorems~\ref{thm:propagation}
+and~\ref{thm:cggrid} with $m_*\le1$ and fix $\delta$
+in \eqref{eq:cgslab}. Assume temporarily that $s>0$ and
+\begin{equation}\label{eq:ibassume}
+ E(s)=\sup_{J_s}\|q(t)\|_{H^{4/3}}\le e_*,
+ \qquad \mathcal I(J_s)\le m_* .
+\end{equation}
+Both conditions involve only the slope. Take $e_*$ small
+so that $|Q(p+C_p^Tq)-Q_p|\le C(E(s)+E(s)^2)\le q_1/2$
+by spatial Sobolev embedding. We can now
+construct the frame on $J_s$. Its successive tangent
+projections and Gram normalization are defined on each
+slice, so the frames agree on overlapping intervals.
+
+In this argument use $J_s$ in \eqref{eq:reconnorm} and
+in the definitions of $b_l,D_j$. Thus $b_l$ includes
+the separate suprema over $J_s$ of all $\|\partial_\gamma q_l\|_2$.
+All projections are spatial, with positive norms in
+$dt,dx$. Put $\Omega_j=\mu_j^\sigma D_j$ for $j\ge1$.
+By \eqref{eq:trmodulus},
+\[
+ \Omega_j=\sum_{l\le j}2^{-(1-\sigma)(j-l)}h_l+
+             \sum_{l>j}2^{-\sigma(l-j)}h_l .
+\]
+The tails have rates at least $1/8$ and $1/3$.
+Consequently \eqref{eq:fcsum} and \eqref{eq:prglobal} give
+\begin{equation}\label{eq:ibsequence}
+ H_\sigma+W_\sigma+\|\Theta\|_{X_\sigma}
+       +\|(\Omega_j)_{j\ge1}\|_{\ell^2}
+      \lesssim E_{\sigma,0} .
+\end{equation}
+This sequence will serve on every $K\subset J_s$,
+including all the smaller intervals selected at frequency
+$\mu_j$.
+
+\subsection{Counting the intervals}\label{sec:ibcount}
+
+Fix a closed subinterval $K\subset J_s$, $h=|K|>0$, $m_K=\mathcal I(K)$.
+For $j\ge1$ set $\lambda=\mu_j$, $r=\lambda^{-1}$,
+$U_j=(P_j V,\lambda q_j)$ and
+\[
+ d\nu=(1+B^2)\,dt,\qquad b_*=\delta r^{1/3}.
+\]
+Cut $K$ at successive masses $b_*$ of $\nu$, retaining
+any positive remainder. The distribution function of
+$\nu$ is continuous and strictly increasing along $K$.
+Thus the closed pieces $I_i$ have disjoint interiors,
+each satisfies \eqref{eq:cgslab}, and their number is
+\begin{equation}\label{eq:ibcount}
+ N=\left\lceil\frac{h+m_K}{b_*}\right\rceil
+   \le 1+\delta^{-1}\lambda^{1/3}(h+m_K).
+\end{equation}
+If the quotient is an integer the final piece is full.
+
+Apply \eqref{eq:cgtime} on each piece. For the ordinary
+fourth power the common endpoints have measure zero.
+Hence
+\begin{equation}\label{eq:ibfour}
+\begin{aligned}
+ \|U_j\|_{L^4_K L^\infty_x}^4
+   &\lesssim\lambda^3D_j^4
+                 \sum_{i=1}^N\min(1,\lambda |I_i|)\\
+   &\le\lambda^3D_j^4\min(N,\lambda h).
+\end{aligned}
+\end{equation}
+In particular,
+\begin{equation}\label{eq:ibmin}
+\begin{aligned}
+ &\lambda^{\sigma-5/6}\|U_j\|_{L^4_K L^\infty_x}\\
+ &\quad\lesssim_\delta \Omega_j
+     \min\{h^{1/4}\lambda^{1/6},
+             (\lambda^{-1/3}+h+m_K)^{1/4}\}.
+\end{aligned}
+\end{equation}
+Here $3/4+1/12=5/6$. The term $\lambda^{-1/3}$
+allows the last interval even if $h+m_K<b_*$.
+Using the union bound \eqref{eq:formcover} on the
+Lorentz norm would add squares at this step.
+
+\subsection{The estimate for the time integral}\label{sec:ibmass}
+
+Denote the sum of $Y$ norms in \eqref{eq:ibdata} by
+$\mathcal Y_\sigma(K)$. For $\lambda h\le1$ the first
+term of the minimum in \eqref{eq:ibmin} is at most
+$h^{1/12}$. For $\lambda h>1$ use the second term
+and $\lambda^{-1/3}<h^{1/3}$. On the ball spatial
+Bernstein and \eqref{eq:ibsequence} give
+\[
+ \|P_0(q,V)\|_{L^4_K L^\infty_x}
+          \lesssim h^{1/4}E_{\sigma,0} .
+\]
+This uses $h_0$ in \eqref{eq:reconnorm} for
+$P_0\partial_t q$. The factor $\lambda$ on the slope
+in $U_j$ gives weight $\sigma+1/6$. Squaring after
+the time norm of each block and using \eqref{eq:ibsequence}
+gives
+\begin{equation}\label{eq:ibtemporary}
+ \mathcal Y_\sigma(K)
+     \lesssim E_{\sigma,0}(h^{1/3}+m_K)^{1/4}.
+\end{equation}
+
+At $\sigma=1/3$ this slope weight is exactly $1/2$.
+The triangle inequality in $L^2(K)$ gives
+\[
+ \|B\|_{L^4(K)}^2
+ =\left\|\sum_{l\ge0}\mu_l\|q_l(t)\|_\infty^2\right\|_{L^2(K)}
+ \le\|q\|_{Y_{1/2}(K)}^2 .
+\]
+One can first take finite sums, then use monotone
+convergence. Hölder and \eqref{eq:ibtemporary} imply
+\begin{equation}\label{eq:ibmass}
+\begin{aligned}
+ m_K &\le h^{1/2}\|B\|_{L^4(K)}^2\\
+     &\le C a^2 h^{2/3}+ C a^2 h^{1/2} m_K^{1/2}\\
+     &\le \tfrac12 m_K+C' (a^2 h^{2/3}+a^4h).
+\end{aligned}
+\end{equation}
+For $a\le1$ we obtain $m_K\lesssim a^2h^{2/3}$.
+Substitution in \eqref{eq:ibtemporary} gives the
+claimed time factors at every order.
+
+\subsection{Moving the time face}\label{sec:ibclose}
+
+Finite overlap and Plancherel give
+$\sup_{J_s}\|q(t)\|_{H^{1+\sigma}}\lesssim H_\sigma$.
+By \eqref{eq:ibsequence} and \eqref{eq:ibmass} with
+$K=J_s$, wherever \eqref{eq:ibassume} holds we have
+\begin{equation}\label{eq:ibimprove}
+ E(s)\le C_E a,\qquad
+ \mathcal I(J_s)\le C_I s^{2/3}a^2 ,
+ \qquad C_E\ge1 .
+\end{equation}
+Choose $0<c\le1$ so that $C_E c<e_*/2$ and
+$C_I c^2<m_*/2$. This choice follows all choices of
+profile, annulus and interval budget.
+
+Both quantities on the left are continuous in $s$.
+For the first use continuity into $H^{4/3}$. For the
+second note that
+\[
+ \sup_{t\in J}\sum_{l>L}\mu_l\|q_l(t)\|_\infty^2
+   \lesssim 2^{-L}\sup_J\|q(t)\|_{H^2}^2
+\]
+by spatial Bernstein and finite overlap. The higher
+norm is used here just to verify convergence. At $s=0$
+the two quantities equal $a$ and zero. At any first
+contact with either threshold we can apply the preceding
+argument on the whole closed interval up to that face.
+The strict improvement \eqref{eq:ibimprove} excludes
+this contact, in either direction.
+
+Taking $s=|J|$ proves the estimates on $J$. The margin
+follows from the choice of $e_*$ in the normalized
+chart \eqref{eq:chart}. This proves Theorem~\ref{thm:ibdata}.
+In particular \eqref{eq:goal} holds on every given
+smooth interval as stated there.
+
+\subsection{Counting with observation measures}\label{sec:ibobserve}
+
+Take $s=|J|$ and retain the partition of
+Section~\ref{sec:ibcount}. Set
+$f(t)=\|U_j(t)\|_\infty/(\lambda D_j)$ for $D_j>0$.
+If $D_j=0$ the output vanishes by \eqref{eq:cggrid}
+and we put $f=0$. Let $\mu$ be a nonzero finite positive
+Borel measure on $K$. Assign each shared face to one
+neighbor for observation, keeping both closed pieces for
+the equations. For the disjoint sets $I_i^*$ so obtained put
+\[
+ \mu^{(i)}=\mu|_{I_i^*},\qquad m_i=m_r(\mu^{(i)}),\qquad
+ m_r(\mu)\le S=\sum_i m_i\le\min(\mu(K),N m_r(\mu)).
+\]
+By \eqref{eq:cggrid} and \eqref{eq:cgmeasure},
+$\sup_K f\lesssim1$ and
+$\|f\|_{L^{4,2}(\mu^{(i)})}\lesssim m_i^{1/4}$. Hence
+\begin{equation}\label{eq:ibobserve}
+ \|f\|_{L^4(\mu)}^4\lesssim S,\qquad
+ \|f\|_{L^{4,2}(\mu)}^2\lesssim\sum_i\sqrt{m_i}.
+\end{equation}
+The second bound uses subadditivity of the square root
+of the distribution function. There is another bound.
+For $1\le\alpha\le4$ and $\tau_\alpha=1/\alpha-1/4$,
+\begin{equation}\label{eq:iblog}
+ \|f\|_{L^{4,\alpha}(\mu)}
+ \lesssim S^{1/4}\big(1+\log(\mu(K)/S)\big)^{\tau_\alpha}.
+\end{equation}
+Indeed take the $L^\alpha(dz/z)$ norm of
+$z\mu\{f>z\}^{1/4}$ as in Section~\ref{sec:observation}.
+Below $(S/\mu(K))^{1/4}$ use the total mass at cost
+$O(S^{1/4})$. Above this level up to a fixed upper
+bound on $f$, apply Hölder from $L^4(dz/z)$ and use
+the first bound of \eqref{eq:ibobserve}.
+
+\subsection{A power bound for the measure}\label{sec:ibgrowth}
+
+Suppose $\mu([t,t+l])\le M l^\kappa$ for all $t$ and
+$0<l\le1$, $0\le\kappa\le1$. In the definition of
+$Y_b(K,\mu)$ replace the time norm of each block by
+$L^4(\mu)$, still with $\mu$ supported in $K$. Then for
+$0\le d\le\max(0,\kappa-1/3)/4$,
+\begin{equation}\label{eq:ibgrowth}
+\begin{aligned}
+ &\|q\|_{Y_{\sigma+d}(K,\mu)}
+       +\|V\|_{Y_{\sigma-1+d}(K,\mu)}\\
+ &\hspace{25mm}\lesssim M^{1/4}h^{\kappa/4-d}E_{\sigma,0}.
+\end{aligned}
+\end{equation}
+Only observation uses $\mu$. The partition and all
+source bounds still use graph time $dt$.
+
+In fact the fourth power of the coefficient on
+$\Omega_j$ is at most $C\lambda^{4d} S$ by
+\eqref{eq:ibobserve}. The bound $S\le M h^\kappa$
+suffices when $d=0$ or $\lambda h\le1$. Otherwise
+$\kappa>1/3$ and $4d-\kappa+1/3\le0$.
+By \eqref{eq:ibcount} and \eqref{eq:ibdata},
+\[
+ \lambda^{4d}S\lesssim_\delta
+ M\big(\lambda^{4d-\kappa}
+       +\lambda^{4d-\kappa+1/3}(h+m_K)\big)
+ \lesssim M h^{\kappa-4d}.
+\]
+Use the energy bound with $\mu(K)^{1/4}$ on the ball
+and sum the squares by \eqref{eq:ibsequence}.
+In particular $\kappa=1$ gives $d=1/6$ at the upper
+endpoint. The length $h$ is that of the enclosing
+interval, regardless of the support inside it.
+
+\subsection{Lorentz bounds over many intervals}\label{sec:iblevels}
+
+For $1\le\alpha\le4$ write
+\[
+ \|Z\|_{4,\alpha;K}
+   =\big\|\|Z(t)\|_\infty\big\|_{L^{4,\alpha}(K,dt)} .
+\]
+For $j\ge1$ we claim
+\begin{equation}\label{eq:iblevels}
+ \lambda^{\sigma-1}\|U_j\|_{4,\alpha;K}
+       \lesssim h^{1/4}\Omega_j\,G_\alpha(\lambda h),
+\end{equation}
+where
+\[
+ G_\alpha(x)=
+ \begin{cases}
+  1 & 0<x\le1,\\
+  x^{-1/6}(1+\log x)^{\tau_\alpha} & x>1.
+ \end{cases}
+\]
+For $\lambda h\le1$ the supremum bound suffices.
+For $x=\lambda h>1$ take $\mu=\mathbf1_K\,dt$.
+Then $S\ge m_r(\mu)=r$. Using \eqref{eq:ibcount} and
+\eqref{eq:ibdata} we have
+\[
+ S\le Nr\lesssim_\delta r+r^{2/3}(h+m_K)
+      \lesssim h^{1/3}r^{2/3}=h x^{-2/3} .
+\]
+Use the lower bound for $S$ in the logarithm and
+the upper bound in the leading factor in \eqref{eq:iblog}.
+This proves \eqref{eq:iblevels}.
+
+At the weights of \eqref{eq:ibdata} this argument
+therefore gives a factor $(1+\log^+(\lambda h))^{1/4}$
+on each block for $\alpha=2$. For $\alpha=4$ there
+is no loss. We will test the distinction below.
+At intermediate spatial weights
+Corollary~\ref{cor:ibabsolute} will give absolute
+summability even for $\alpha=1$.
+
+\subsection{Absolute sums and the continuation bound}\label{sec:ibabsolute}
+
+For $0\le d<1/6$ set
+\[
+ A_{\sigma,d,\alpha}(K)
+  =\sum_{l\ge0}\big(\mu_l^{\sigma+d}\|q_l\|_{4,\alpha;K}
+      +\mu_l^{\sigma-1+d}\|P_l V\|_{4,\alpha;K}\big).
+\]
+
+\begin{corollary}\label{cor:ibabsolute}
+Under Theorem~\ref{thm:ibdata}, for $1\le\alpha\le4$,
+\begin{equation}\label{eq:ibabsolute}
+ A_{\sigma,d,\alpha}(K)\lesssim_d E_{\sigma,0}
+ \begin{cases}
+   h^{1/4-d} & 0<d<1/6,\\
+   h^{1/4}\sqrt{1+\log(1/h)} & d=0 .
+ \end{cases}
+\end{equation}
+In particular
+\begin{equation}\label{eq:ibcontinue}
+ \|\partial q\|_{L^1_K L^\infty_x}
+       \lesssim h^{7/8}\|q(t_0)\|_{H^{15/8}} .
+\end{equation}
+\end{corollary}
+
+After extracting $h^{1/4-d}$ in \eqref{eq:iblevels},
+the coefficient on $\Omega_j$ is $x^d G_\alpha(x)$,
+$x=\lambda h$. Its squares sum geometrically below one
+when $d>0$. At $d=0$ count at most $C(1+\log(1/h))$
+terms there. Above one the decay $x^{d-1/6}$ absorbs
+the logarithm. Use Cauchy--Schwarz, \eqref{eq:ibsequence}
+and the ball bound $C h^{1/4}E_{\sigma,0}$.
+
+For $\sigma=7/8$, $d=1/8$ the weight of $V$ is zero.
+Take $\alpha=4$ and use Hölder in time, gaining
+$h^{3/4}$ on top of $h^{1/8}$. This proves
+\eqref{eq:ibcontinue} for all derivatives. The higher
+norm on the right may grow along smooth approximations
+bounded at slope order $4/3$.
+
+\subsection{Time powers on exact graphs}\label{sec:ibsharp}
+
+The time powers of \eqref{eq:ibdata}, \eqref{eq:ibgrowth},
+\eqref{eq:ibabsolute} for $0<d<1/6$, and
+\eqref{eq:ibcontinue} cannot be increased uniformly.
+Indeed take $K=J=[0,h]$, $h=\lambda^{-1}$ with
+$\lambda$ large enough for $h\le\delta\lambda^{-1/3}$.
+Use the exact graph of Sections~\ref{sec:cgsectors}--\ref{sec:cgsize}.
+Here $L=D=N=1$ in that construction, so the amplitude
+is $A=\epsilon\lambda^{-\sigma}$ on every allowed plane.
+Take $\epsilon>0$ fixed and small. On $[h/2,h]$,
+\begin{equation}\label{eq:ibsharp}
+ \|q_j(t)\|_\infty\gtrsim A,\qquad
+ \|P_j V(t)\|_\infty\gtrsim\lambda A .
+\end{equation}
+These follow from \eqref{eq:cgray} with the error of
+Section~\ref{sec:cgexample}. The data are annular,
+so $E_{\rho,0}\simeq\lambda^\rho A$ at both
+$\rho=\sigma$ and $\rho=1/3$.
+
+At weights $\sigma+d,\sigma-1+d$ each time norm costs
+at least $c h^{1/4-d} E_{\sigma,0}$ from this block.
+Taking $d=1/6$ gives $1/12$. Also
+\[
+ \mathcal I(K)\gtrsim h\lambda A^2
+         \simeq h^{2/3} E_{1/3,0}^2 .
+\]
+For \eqref{eq:ibgrowth} take $d\mu=h^{\kappa-1}\mathbf1_K\,dt$,
+which satisfies the growth bound with $M=1$. The fourth
+norm gains exactly $h^{(\kappa-1)/4}$. Finally the
+lower bound in \eqref{eq:ibsharp} holds for $P_j\partial q$
+alone. Since $P_j$ is bounded on $L^\infty_x$, integration
+gives $c h\lambda A$ in \eqref{eq:ibcontinue} at
+$\sigma=7/8$.
+
+\subsection{The logarithm in the absolute sum}\label{sec:iblowlog}
+
+At $d=0$ in \eqref{eq:ibabsolute} the square root
+of the logarithm is necessary even on exact graphs.
+Fix a real Schwartz function $g$ with smooth even
+nonnegative nonzero Fourier transform supported close
+to $|\xi|=1$, where $\chi_0(\xi)-\chi_0(2\xi)>1/2$.
+For $1\le i\le M$ put $\lambda_i=16^i$. Take
+\begin{equation}\label{eq:iblowdata}
+ F(0)=0,\qquad
+ \partial_t F(0,x)=\frac{\epsilon}{\sqrt M}
+      \sum_{i=1}^M\lambda_i^{-\sigma}g(\lambda_i x).
+\end{equation}
+By disjoint supports and $\|g(\lambda_i\,\cdot)\|_2
+=\lambda_i^{-1}\|g\|_2$,
+$E_{\sigma,0}\simeq\epsilon$ and $a\lesssim\epsilon$.
+For small fixed $\epsilon$, \eqref{eq:reconrealize}
+with $\mu=2\lambda_M$ supplies a smooth exact graph on
+$K=J=[0,h]$ for $h=c_0/(\lambda_M\sqrt M)$, $c_0>0$
+small. No common time of existence is needed.
+
+At $t=0$, the $4i$ block sees only input $i$. At the
+origin its time entry is at least
+$c_1\epsilon\lambda_i^{-\sigma}/\sqrt M$, $c_1>0$.
+By \eqref{eq:ibdata}, \eqref{eq:reconnorm} and Bernstein,
+\[
+ \sup_K\|q_{4i}(t)-q_{4i}(0)\|_\infty
+ \le C h\lambda_i^{1-\sigma}\epsilon
+ \le C c_0\epsilon\lambda_i^{-\sigma}/\sqrt M .
+\]
+Decrease $c_0$ to retain half the lower bound. Spatial
+annular inversion gives
+$\|P_{4i}\partial_x q\|_\infty\gtrsim\lambda_i\|q_{4i}\|_\infty$.
+Thus each of the two sums in \eqref{eq:ibabsolute} costs
+at least $c\epsilon h^{1/4}\sqrt M$ for every $\alpha$,
+and $M\simeq1+\log(1/h)$.
+
+\subsection{A test of the interval count}\label{sec:ibmodel}
+
+The logarithm in \eqref{eq:iblevels} for $\lambda h>1$
+raises a different question. We test the deduction
+using just the scalar size bounds in \eqref{eq:cggrid}
+and the budget for $B^2$. The following functions
+are numerical tests of these inequalities. The issue
+of their realization by the graph equation is open.
+
+Take $J=[0,1]$, $r=\lambda^{-1}$ small. Divide $J$
+into $M=\lfloor(\delta r^{1/3})^{-1}\rfloor$ equal
+intervals of length $l=1/M$. Put
+\[
+ L=1+\lfloor\log_{16}(l/(4r))\rfloor .
+\]
+For each $i=0,\ldots,L-1$ use $\simeq M/L$ of the
+intervals, rounding the counts to sum to $M$. At the
+center of each interval of type $i$ put a smooth
+nonnegative bump of height $2^{-i}$ and width $16^i r$,
+equal to that height on the middle half of its support.
+Their sum $g_j$ satisfies for every grid of length $r$
+\begin{equation}\label{eq:ibmodel}
+ \left\|\left(\sup_{I\cap C_k}g_j\right)_k\right\|_{\ell^{4,2}}
+     \lesssim 1\qquad (|I|\le\delta r^{1/3}).
+\end{equation}
+Indeed any such interval meets at most three of the
+equal intervals. For one bump the cost is at most
+$C2^{-i}(2+16^i)^{1/4}$. This checks both closed faces
+and every admissible interval even before imposing the
+bound on its integral of $B^2$.
+
+Over $J$, for $1\le\alpha\le4$,
+\begin{equation}\label{eq:ibmodellower}
+ \|g_j\|_{L^{4,\alpha}(J)}
+     \gtrsim (Mr)^{1/4} L^{1/\alpha-1/4}.
+\end{equation}
+Indeed on levels $2^{-i-2}<z<2^{-i-1}$ the distribution
+has size at least $c(M/L)16^i r$. Integrate over these
+disjoint ranges.
+
+\subsection{Checking the scalar budget}\label{sec:ibbudget}
+
+Use any finite set of large indices $j$ with respective
+weights $\omega_j>0$. Prescribe numerical slope sizes
+$z_j(t)=\mu_j^{-\sigma}\omega_j g_j(t)$ and derivative
+sizes $\mu_j z_j(t)$, taking zero elsewhere. Set
+$b_j=\mu_j^{-\sigma}\omega_j$ on active indices and zero
+elsewhere, and form $D_j$ by \eqref{eq:trmodulus}.
+Then $\mu_j^\sigma D_j\ge\omega_j$ and its square sum
+is bounded by $C\sum_j\omega_j^2$. Thus \eqref{eq:ibmodel}
+gives the numerical version of \eqref{eq:cggrid}.
+
+For any interval $K$ of length $h$ count the bumps met,
+using $M$ and $r$ for the frequency in question. Since
+each bump has fourth integral at most $r$,
+\[
+ \int_K g_j^4\,dt\lesssim\min(h,(2+Mh)r)
+              \lesssim_\delta h^{1/3}r^{2/3} .
+\]
+Use the first term for $h\le r$ and the second otherwise.
+By Cauchy--Schwarz in time the scalar budget satisfies
+\begin{equation}\label{eq:ibbudget}
+ \int_K\sum_j\mu_j z_j^2\,dt
+   \lesssim_\delta h^{2/3}\sum_j\mu_j^{2/3-2\sigma}\omega_j^2 .
+\end{equation}
+For $K=J$, $M\simeq_\delta\lambda^{1/3}$ and
+$L\simeq\log\lambda$. With only $j$ active, $D_j=b_j$.
+Compared to the bound $Cr^{1/4}$ for $g_j$ on a single
+allowed interval, \eqref{eq:ibmodellower} at $\alpha=4$
+requires the full factor $\lambda^{1/12}$. At smaller
+indices it tests also the logarithm in \eqref{eq:iblevels}.
+At $d=1/6$ the absolute sum
+of ordinary fourth norms with weight $\mu_j^{\sigma+d}$
+costs at least $c\epsilon\sqrt n$ for $n$ active indices
+with $\omega_j=\epsilon/\sqrt n$. Theorem~\ref{thm:ibdata}
+uses a square sum at this endpoint. These tests give
+no lower bound on the regularity for well-posedness.
+
+\subsection{The next step in the Cauchy problem}\label{sec:ibnext}
+
+Theorem~\ref{thm:ibdata} is an estimate for a given
+smooth solution. The next step is to construct such
+solutions on a common interval. Take smooth compatible
+data $q^{\rm in}=(F_1,\partial_x F_0)\in H^\infty$
+with $\|q^{\rm in}\|_{H^{4/3}}\le c$, fixing $F_0$.
+The target is a smooth solution with these data and
+\begin{equation}\label{eq:ibnext}
+ q=dF\in C([-1,1],H^\infty),\qquad
+ Q(p+C_p^Tq)\ge Q_p/2 .
+\end{equation}
+The estimates of Theorem~\ref{thm:ibdata} would then
+apply separately on the two halves from zero.
+
+To use Corollary~\ref{cor:ibabsolute} one needs a local construction
+and a quantitative restart for the solved system
+\eqref{eq:solved}. In particular for smooth exact
+solutions in a fixed small coefficient ball, $t_0$ either
+face of $J$, the desired coordinate energy estimate is
+\begin{equation}\label{eq:ibrestart}
+ \sup_J\|q(t)\|_{H^3}
+ \lesssim\|q(t_0)\|_{H^3}
+       \exp\left(C\int_J\|\partial q(t)\|_\infty\,dt\right).
+\end{equation}
+The bound in \eqref{eq:ibcontinue} is finite for each
+fixed smooth data set. A local time depending on its
+higher norms could therefore suffice for restart.
+The smooth regularization itself need not solve the
+minimal graph equation. One must pass to an exact solution
+before invoking Theorem~\ref{thm:ibdata}.

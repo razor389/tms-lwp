@@ -1,0 +1,684 @@
+\section{Higher spacetime estimates and smooth truncations}\label{sec:truncations}
+
+We prove \eqref{eq:limnext} and estimate smooth truncations
+by splitting the data at the frequency of observation.
+Fix one chart \eqref{eq:chart}, $|p|\le A_1$, $Q_p\ge q_1>0$,
+$I=[-1,1]$. For $D=(D_0,D_1)$ put
+\[
+ q[D]=(D_1,\partial_x D_0),\qquad E=\|q[D]\|_{H^{4/3}} .
+\]
+Let $K\subset I$ range over closed intervals of length
+$0<h\le1$. Put $\mu_i=2^i$, $i\ge0$. For $0\le\kappa\le1$ write
+\begin{equation}\label{eq:htweight}
+ \mathcal M_i(h,\kappa)^4=\min\big(h\mu_i^{2/3},
+                 \mu_i^{-1/3}+h+h^{2/3}\kappa^2\big).
+\end{equation}
+Thus $h^{1/4}\le\mathcal M_i(h,\kappa)\le M_i^*(h)$.
+Use $dt\,dx$, with time outermost.
+
+\begin{theorem}[Higher spacetime estimates]\label{thm:ht}
+For the smooth data of Theorem~\ref{thm:sgexist} with
+$E$ sufficiently small, let $q=dF$ on $I$.
+For every integer $m\ge1$ and each $i\ge1$,
+\begin{equation}\label{eq:htmain}
+\begin{aligned}
+ &\mu_i^m\sup_I\|P_iq(t)\|_2
+ +\sup_K\frac{\mu_i^{m-5/6}}{\mathcal M_i(h,E)}
+                        \|P_i q\|_{L^4_K L^\infty_x}\\
+ &\qquad\lesssim_m \|q[D]\|_{\dot H^m}.
+\end{aligned}
+\end{equation}
+For $i=0$ the same left side is bounded by $C\|q[D]\|_2$.
+The threshold depends only on the plane bounds and fixed
+choices of cutoffs and profiles.
+\end{theorem}
+
+An $L^2$ bound on $D_0$ is unnecessary. We first prove
+a version on the annuli for measures in time.
+
+\subsection{The commuted one-forms}\label{sec:htforms}
+
+Put $L_m^\circ=\|q[D]\|_{\dot H^m}$,
+$W=\bD^{m-1}\Theta$. By \eqref{eq:sgbounds} and
+\eqref{eq:heconsequence},
+\begin{equation}\label{eq:htinput}
+\begin{aligned}
+ \sup_I\|q(t)\|_{H^{4/3}}&\lesssim E,\qquad
+ \mathcal I(K)\lesssim h^{2/3} E^2,\\
+ \sup_I\|q(t)\|_{\dot H^m}&\lesssim_m L_m^\circ .
+\end{aligned}
+\end{equation}
+For $K$ crossing zero add the two masses, using
+$h_-^{2/3}+h_+^{2/3}\le 2^{1/3}h^{2/3}$.
+Use the full frame of Proposition~\ref{prop:frame}.
+With $A$ an ordered list of $m-1$ frame indices, set
+\[
+ G_{A,b}=W(e_{a_1},\ldots,e_{a_{m-1}},\,\cdot\,,e_b),
+ \qquad \mathcal LG=
+ \big(\varrho^{-1}\partial_\mu(\varrho H_q^{\mu\nu}G_\nu),dG\big).
+\]
+Here $G$ denotes the list of coordinate one-forms.
+By \eqref{eq:heforms}--\eqref{eq:heerror},
+\eqref{eq:hesource} and \eqref{eq:heremainder},
+\begin{equation}\label{eq:htsource}
+ \|G(t)\|_2\lesssim_m L_m^\circ,\qquad
+ \|\mathcal LG(t)\|_2\lesssim_m B(t)^2L_m^\circ .
+\end{equation}
+Before contraction the trace and curl vanish at $m=1$.
+For $m\ge2$ they are cubic in covariant derivatives of
+$\Theta$ by \eqref{eq:hecubic}, including order zero.
+Each additional term from differentiating the contraction
+puts one covariant derivative on one frame column. Its full bound, including the time and skew
+entries, is \eqref{eq:fullframe}. Smoothness up to the faces
+and \eqref{eq:htsource} give the local $C^1$ regularity, trace
+at any time and integrated sources of Proposition~\ref{prop:formenergy}.
+
+\subsection{Subdivision and the observation measure}\label{sec:htmass}
+
+Let $\lambda=\mu_i$, $i\ge1$, and let $\mu$ be a finite
+positive Borel measure on $K$. Set
+\begin{equation}\label{eq:htmass}
+\begin{aligned}
+ \mathcal A&=1+\lambda^{1/3}(h+\mathcal I(K)),\\
+ m_r(\mu)&=\sup_y\mu(K\cap[y,y+r]),\qquad r=\lambda^{-1},\\
+ \mathcal T&=\min\{\mu(K),\mathcal A\,m_r(\mu)\}.
+\end{aligned}
+\end{equation}
+We claim
+\begin{equation}\label{eq:htobserve}
+ \|P_i G\|_{L^4(d\mu)L^\infty_x}
+                   \lesssim_m \lambda\mathcal T^{1/4} L_m^\circ .
+\end{equation}
+
+Divide $K$ at successive masses $\delta\lambda^{-1/3}$
+of $(1+B^2)\,dt$, retaining a last piece of smaller positive
+mass if necessary. The resulting closed intervals $J$
+satisfy \eqref{eq:slab}, and there are at most
+$1+\delta^{-1}\lambda^{1/3}(h+\mathcal I(K))$ of them.
+Assign each shared endpoint to only one piece for the
+measure and denote its restriction by $\mu_J$.
+On the full closed $J$, \eqref{eq:htsource} gives
+$\mathcal E_J(G)\lesssim_m L_m^\circ$ in \eqref{eq:projectnorm}.
+Theorem~\ref{thm:oneforms} gives
+\[
+ \|P_i G\|_{L^4(d\mu_J)L^\infty_x}^4
+     \lesssim_m\lambda^4 m_r(\mu_J)(L_m^\circ)^4 .
+\]
+Only the output is projected, with the single symbol
+$\chi_0(\xi)-\chi_0(2\xi)$. The source uses $dt$ on $J$
+even for an atomic observation. Sum fourth powers using
+both $m_r(\mu_J)\le\mu_J(J)$ and
+$m_r(\mu_J)\le m_r(\mu)$ to prove \eqref{eq:htobserve}.
+
+\subsection{Recovering the coordinate derivatives}\label{sec:htcoeff}
+
+We need all spatial rows of order $m$ and all three
+components of $q$. Invert the frame in \eqref{eq:heforms}
+and use \eqref{eq:herows}. With finite component sums
+understood,
+\begin{equation}\label{eq:htrows}
+\begin{aligned}
+ \partial_x^m q&=A G+\sum_\alpha A_\alpha R_\alpha,\\
+ R_\alpha&=\prod_{j=1}^k\partial_x^{\alpha_j}q_{\beta_j},
+ \quad k\ge2,\quad a_j=|\alpha_j|\ge1,\quad
+                       \sum_j a_j=m .
+\end{aligned}
+\end{equation}
+Indeed $A$ uses $a_q^{-1}$ and $m$ coframe entries.
+The remaining coefficients are smooth functions of $q$
+from \eqref{eq:heorders}, including the time rows
+eliminated using \eqref{eq:solved}. For $m=1$ the
+remainder is empty.
+
+Put $L_p=|p|+E$. On every slice we have
+\begin{equation}\label{eq:htcoeff}
+\begin{aligned}
+ \|A\|_\infty+\|A_\alpha\|_\infty&\lesssim_m 1,\qquad
+ [A]_{C^{1/3}_x}\lesssim_m L_p E,\\
+ \|A_\alpha\|_\infty&\lesssim_m L_p\quad(k=2).
+\end{aligned}
+\end{equation}
+The last bound follows from \eqref{eq:herows}.
+For the principal coefficient use the proof of
+\eqref{eq:recontail} on each half of $I$. In the notation
+of Section~\ref{sec:reconincrements}, the explicit slope
+dependence of $\Psi$ passes through $a_v$ and $\bg_v$.
+Their first derivatives are $O(L_p)$. The $Y$ derivative
+is paired with $U_{s_l}=O(L_p)$. Thus the increment
+bound \eqref{eq:reconinc} holds with $D_A=L_p$, since
+each spatial derivative on the smooth multiplier supplies
+a factor $O(E)$ after rescaling. Summing increments gives
+\eqref{eq:htcoeff}.
+
+\subsection{Products on one slice}\label{sec:htproducts}
+
+The lower order products in \eqref{eq:htrows} satisfy
+\begin{equation}\label{eq:htproduct}
+             \|R_\alpha\|_3\lesssim_m E^{k-1}L_m^\circ .
+\end{equation}
+To see this put
+\[
+ \rho=1+\frac{1}{3(k-1)},\qquad
+ \sigma_j=a_j+1-\frac{2}{3k},\qquad
+ \theta_j=\frac{\sigma_j-\rho}{m-\rho}.
+\]
+Since $1\le a_j\le m-k+1$ we have
+$\rho<\sigma_j<m$. The choice of $\rho$ gives
+\[
+ \sum_j\sigma_j=m+k-\tfrac23=m+(k-1)\rho,
+             \qquad \sum_j\theta_j=1 .
+\]
+In particular $\rho\le4/3$, so
+$\|q\|_{\dot H^\rho}\lesssim E$ by \eqref{eq:htinput}
+and the inhomogeneous lower norm.
+
+Using homogeneous spatial blocks at all $l\in\mathbb Z$,
+Bernstein gives
+\begin{equation}\label{eq:htsplit}
+\begin{aligned}
+ \|\partial_x^{\alpha_j}q\|_{3k}
+ &\lesssim_m
+  \sum_l 2^{l\sigma_j}\min\{2^{-l\rho} E,
+                                    2^{-lm}L_m^\circ\}\\
+ &\lesssim_m E^{1-\theta_j}(L_m^\circ)^{\theta_j}.
+\end{aligned}
+\end{equation}
+Split where $2^{l(m-\rho)}$ crosses $L_m^\circ/E$.
+Both tails are geometric. Zero norms give the estimate
+directly. The derivatives are recovered in distributions
+by the $L^2$ decomposition, and the sums above converge
+absolutely in $L^{3k}$. Hölder proves \eqref{eq:htproduct}.
+Using $\rho=4/3$ for every $k$ in this argument would
+give a sum of exponents strictly below one for $k>2$.
+The smaller order retains exactly one homogeneous top norm.
+
+\subsection{Commuting the projection}\label{sec:htcomm}
+
+Write $K_\lambda(z)=\lambda^2 K_1(\lambda z)$ for the
+convolution kernel of $P_i$ on an annulus. Then
+\[
+ \|[P_i,A]G\|_\infty\le
+ [A]_{C^{1/3}_x}\||z|^{1/3}K_\lambda\|_2\|G\|_2
+           \lesssim_m L_p E\lambda^{2/3} L_m^\circ .
+\]
+This uses the difference $A(x-z)-A(x)$ against the full
+input $G(x-z)$. In the remaining terms keep the
+coefficients inside the projection. By \eqref{eq:htproduct}
+and $\|K_\lambda\|_{3/2}\lesssim\lambda^{2/3}$,
+\[
+ \|P_i(A_\alpha R_\alpha)\|_\infty
+ \lesssim_m \lambda^{2/3}\|A_\alpha\|_\infty E^{k-1}L_m^\circ .
+\]
+For $k=2$ use \eqref{eq:htcoeff} and for $k\ge3$ use
+$E^{k-1}\le E^2\le L_p E$. In particular the estimate
+\begin{equation}\label{eq:htcomm}
+ \|P_i\partial_x^m q-A P_i G\|_\infty
+       \lesssim_m L_p E\lambda^{2/3} L_m^\circ
+\end{equation}
+includes all interactions of high inputs returning to
+low output. On the horizontal plane the error has two
+small factors of $E$.
+
+By covering $K$ with intervals of length $r$,
+$\mu(K)\le(1+\lambda h)m_r(\mu)$. Consequently
+$\mathcal T\gtrsim\lambda^{-1}\mu(K)$ and
+\[
+ \lambda^{2/3}\mu(K)^{1/4}\lesssim\lambda\mathcal T^{1/4}.
+\]
+Thus \eqref{eq:htobserve} and \eqref{eq:htcomm} bound
+$P_i\partial_x^m q$ with the right side of
+\eqref{eq:htobserve}. There is no absorption depending on $m$.
+
+\subsection{The annuli and the ball}\label{sec:htinverse}
+
+On the rescaled annulus take a smooth cutoff $\chi_1$
+supported away from zero and equal to one on the support
+of the symbol of $P_i$ in rescaled variables. The multipliers
+\[
+ \chi_1(\xi)\frac{\prod_{j=1}^m(-\mathrm i\xi_{b_j})}{|\xi|^{2m}},
+              \qquad b_j\in\{1,2\},
+\]
+summed against the corresponding ordered spatial
+derivatives give the identity there. Their kernels
+are integrable. Rescaling costs $\lambda^{-m}$ in
+the inversion, so for \eqref{eq:htmass},
+\begin{equation}\label{eq:htmeasure}
+ \lambda^m\|P_i q\|_{L^4(d\mu)L^\infty_x}
+       \lesssim_m\lambda\mathcal T^{1/4}L_m^\circ .
+\end{equation}
+With $d\mu=\mathbf 1_K\,dt$ we have $m_r(\mu)\le r$
+and hence
+\begin{equation}\label{eq:htfourth}
+\begin{aligned}
+ \lambda^4\mathcal T
+ &\le \min\{\lambda^4 h,\lambda^3\mathcal A\}\\
+ &\lesssim\lambda^{10/3}\mathcal M_i(h,E)^4
+\end{aligned}
+\end{equation}
+by \eqref{eq:htinput}. This proves the spacetime part of
+\eqref{eq:htmain}. The trace follows from \eqref{eq:htinput}.
+
+At the ball use $\mathcal L q=0$ and
+Proposition~\ref{prop:formenergy} with the trace at zero,
+since $\wave F=0$ and $dq=0$. Thus
+$\sup_I\|q(t)\|_2\lesssim\|q[D]\|_2$. Spatial Bernstein
+gives the fourth norm at cost $h^{1/4}=\mathcal M_0(h,E)$.
+This proves Theorem~\ref{thm:ht}, including \eqref{eq:limnext}.
+
+\subsection{A test on short intervals}\label{sec:htsharp}
+
+Choose a real Schwartz function $\psi$ with Fourier support
+in a fixed annulus about $|\xi|=1$ such that
+$((\chi_0(D_x)-\chi_0(2D_x))\psi)(0)>0$.
+The symbol is one on the unit circle. For
+$\lambda=2^i$, $i\ge1$, take
+\[
+ D_0=0,\qquad D_1(x)=a\psi(\lambda x),\qquad
+                       a=\epsilon\lambda^{-1/3}.
+\]
+Here $E\simeq\epsilon$ and $L_m^\circ\simeq_m a\lambda^{m-1}$.
+Take $\epsilon>0$ sufficiently small and use
+Theorem~\ref{thm:sgexist}. By the solved equation and
+\eqref{eq:htinput} with $m=1$,
+\[
+ \sup_I\|\partial_t P_i q\|_\infty
+ \lesssim\lambda\sup_I\|\partial_x q\|_2\lesssim\lambda a .
+\]
+The projected ordinary velocity is therefore at least
+a fixed positive multiple of $a$ at $x=0$ for
+$|t|\le c_1/\lambda$ with fixed $c_1>0$.
+
+Take an interval $K$ of length $h$ from zero in either
+direction. We obtain
+\begin{equation}\label{eq:htsharp}
+ \frac{\lambda^{m-5/6}\|P_i q\|_{L^4_K L^\infty_x}}
+      {L_m^\circ}
+ \gtrsim_m
+      \min\{h\lambda^{2/3},\lambda^{-1/3}\}^{1/4}.
+\end{equation}
+For $h\le\lambda^{-1/2}$ the right side is comparable
+even to $M_i^*(h)$. In particular at $h=\lambda^{-1}$
+one obtains $h^{1/12}$, so a uniform bound by a power
+of $h$ cannot have a larger exponent. The test does
+not decide the optimal cost for long intervals.
+
+\subsection{The two data norms}\label{sec:htnorms}
+
+Take $D\in\cH^s$, $s\ge7/3$ real. Let $C_S\ge1$ bound
+the symbols of all $\mathsf S_l$. Require $C_SE$ below
+the common small threshold in Theorems~\ref{thm:sgexist},
+\ref{thm:ht}, \ref{thm:oo} and Corollary~\ref{cor:oovelocity}.
+Use the exact solutions
+\[
+       F^l[0]=\mathsf S_lD,\quad l\ge0,\qquad F^{-1}=0.
+\]
+For smooth Sobolev data only, include $l=\infty$ with
+$\mathsf S_\infty=1$. The initial slopes are $\mathsf S_l q[D]$.
+No estimate on a regularized evolution is used.
+
+Choose a common number $C_SE\le\epsilon_*\le1$ for the
+weights $M_i(h)=\mathcal M_i(h,\epsilon_*)$. Define
+\begin{equation}\label{eq:htnorms}
+\begin{aligned}
+ Z_{i,b}(v)&=\mu_i^b\sup_I\|P_iv(t)\|_2
+      +\sup_K\frac{\mu_i^{b-5/6}}{M_i(h)}
+                       \|P_i v\|_{L^4_K L^\infty_x},\\
+ \mathcal W_{i,s}(f)&=Z_{i,s}(f)+Z_{i,s-1}(df),\\
+ \|f\|_{\mathcal W^s}&=\|(\mathcal W_{i,s}(f))_i\|_{\ell^2}.
+\end{aligned}
+\end{equation}
+The ordinary velocity is included in $df$.
+The two trace terms together are equivalent to
+$\sup_I\|P_i f[t]\|_{\cH^s}$ by spatial support.
+The two interval suprema can also be taken together
+up to a factor of two.
+
+Fix any integer $m\ge2$ with $d=m+1-s>0$ and put
+\begin{equation}\label{eq:htdata}
+ c_j=\|P_jD\|_{\cH^s},\qquad
+ g_j=\|P_j q[D]\|_{H^{s-1}},\qquad
+ A_l^2=\sum_{0\le j\le l}2^{-2d(l-j)}g_j^2 .
+\end{equation}
+Thus $g_j\lesssim c_j$ at the ball and $g_j\simeq c_j$
+on the annuli. The $L^2$ norm of the low height can be large.
+
+\subsection{One bound for every truncation}\label{sec:httails}
+
+\begin{theorem}[Smooth truncations]\label{thm:httails}
+With the assumptions above put
+\begin{equation}\label{eq:htkernel}
+ H_i^2=A_i^2+\sum_{j>i}2^{-2s(j-i)}g_j^2,\qquad
+ T_N^2=A_N^2+\sum_{j>N}g_j^2 .
+\end{equation}
+Uniformly in $i\ge0$,
+\begin{equation}\label{eq:htenvelope}
+\begin{aligned}
+ \sup_l Z_{i,s-1}(dF^l)&\lesssim_{m,s} H_i,\\
+ \sup_l\mathcal W_{i,s}(F^l)&\lesssim_{m,s}
+                          H_i+\mathbf 1_{\{i=0\}}\|P_0D_0\|_2 .
+\end{aligned}
+\end{equation}
+For every finite $N\ge0$,
+\begin{equation}\label{eq:httails}
+\begin{aligned}
+ &\sum_{i\ge0}\sup_{r,l\ge N}
+               \mathcal W_{i,s}(F^r-F^l)^2\\
+ &\qquad+\sum_{i>N}\sup_l\mathcal W_{i,s}(F^l)^2
+                 \lesssim_{m,s} T_N^2 .
+\end{aligned}
+\end{equation}
+For the single increment $f_l=F^l-F^{l-1}$, $0\le l<\infty$,
+\begin{equation}\label{eq:htincrement}
+ \mathcal W_{i,s}(f_l)\lesssim_{m,s}
+ \begin{cases}
+     2^{-s(l-i)}c_l,& i\le l,\\
+     2^{-d(i-l)}A_l,& i>l .
+ \end{cases}
+\end{equation}
+\end{theorem}
+
+The indices $r,l,N$ here are truncation levels. Each
+output can choose the two levels and the time intervals
+independently. The high output bound in
+\eqref{eq:htincrement} also implies the version with
+$\sum_{j\le l}2^{-d(l-j)}c_j$ in place of $A_l$.
+
+\subsection{Data above the output}\label{sec:htlow}
+
+For two of our smooth graphs with data difference $D_*$
+and height difference $f$, Theorem~\ref{thm:oo} and
+Corollary~\ref{cor:oovelocity} give
+\begin{equation}\label{eq:htzero}
+         \mathcal W_{i,s}(f)
+            \lesssim_s\mu_i^s\|D_*\|_{\cH^0}.
+\end{equation}
+Indeed the weight in \eqref{eq:segweight} is bounded
+above by $M_i(h)$. Multiplying the height term there
+by $\mu_i^{-1/2}$ gives $\mu_i^{-5/6}$ before division
+by the weight. For the velocity in \eqref{eq:oonext}
+the corresponding power is $-4/3-1/2=-1-5/6$.
+Its squared majorant after this multiplication is
+bounded by
+\[
+ \mu_i^{-1}\sum_{k\ge0}2^{-|i-k|}
+                    \|P_kD_*\|_{\cH^{1/2}}^2
+ \lesssim\sum_{k\ge0}\|P_kD_*\|_{\cH^0}^2,
+\]
+since $2^{-|i-k|}\mu_k\le\mu_i$. Use Bernstein for
+the spatial derivatives and \eqref{eq:ooenergy} at
+order zero for the ordinary trace. This proves
+\eqref{eq:htzero} using only a supremum over outputs
+at order zero.
+
+In particular $D_*=P_lD$ gives the first line of
+\eqref{eq:htincrement}, including $l=0$. More generally
+for $r\ge l\ge0$ the data difference is
+$\sum_{l<j\le r}P_jD$. All these blocks are annular.
+By finite overlap at input and \eqref{eq:htzero},
+\begin{equation}\label{eq:htlow}
+ \mathcal W_{i,s}(F^r-F^l)^2
+     \lesssim_s\sum_{l<j\le r}2^{-2s(j-i)}g_j^2 .
+\end{equation}
+We use this bound when $i\le l$.
+
+\subsection{Data at and below the output}\label{sec:hthigh}
+
+For $i\ge1$, the annular inverse applied to the spatial
+gradient gives
+\[
+  \mathcal W_{i,s}(F^l)\lesssim_s Z_{i,s-1}(dF^l).
+\]
+For finite $l\ge0$ use \eqref{eq:htmain} and
+$M_i(h)\ge\mathcal M_i(h,\|\mathsf S_l q[D]\|_{H^{4/3}})$.
+By Plancherel and finite overlap,
+\begin{equation}\label{eq:hthigh}
+\begin{aligned}
+ Z_{i,s-1}(dF^l)^2
+ &\lesssim_{m,s}\mu_i^{-2d}\|\mathsf S_l q[D]\|_{\dot H^m}^2\\
+ &\lesssim_{m,s}\sum_{j\le l}2^{-2d(i-j)}g_j^2 .
+\end{aligned}
+\end{equation}
+The input ball is estimated with its bounded Fourier radius.
+For $i>l$ apply this separately at $l$ and $l-1$,
+with the zero graph at $-1$. This gives the second line of
+\eqref{eq:htincrement}.
+
+For $i\ge1$ and $l\le i$, \eqref{eq:hthigh} costs at
+most $C_{m,s}A_i^2$. For $l>i$ split
+\[
+          F^l=F^i+(F^l-F^i).
+\]
+Apply \eqref{eq:hthigh} to the first term and
+\eqref{eq:htlow} to the second. This proves
+\eqref{eq:htenvelope} on all annuli.
+
+At $i=0$ use $F^0$ in the split. The ball bound of
+Theorem~\ref{thm:ht} gives $Z_{0,s-1}(dF^0)\lesssim_s g_0$.
+Integrating the projected velocity from zero gives
+$\sup_I\|P_0F^0\|_2\lesssim \|P_0D_0\|_2+g_0$
+since $P_0\mathsf S_0=P_0^2$ is bounded on this input.
+Bernstein on the ball gives the fourth norm since
+$M_0(h)=h^{1/4}$. Apply \eqref{eq:htlow} to $F^l-F^0$
+to finish \eqref{eq:htenvelope}.
+
+\subsection{Summation with independent suprema}\label{sec:htsum}
+
+From \eqref{eq:htkernel} we obtain
+\begin{equation}\label{eq:htsum}
+ \sum_{i\ge0}H_i^2\lesssim_{m,s}\sum_jg_j^2,\qquad
+ \sum_{i>N}H_i^2\lesssim_{m,s}
+      A_N^2+\sum_{j>N}g_j^2 .
+\end{equation}
+Indeed the two kernels have geometric sums. For $i>N$
+and $j\le N$ the contribution to $H_i^2$ sums in $j$
+to $2^{-2d(i-N)}A_N^2$. Thus \eqref{eq:htenvelope}
+bounds the second sum in \eqref{eq:httails} and the part
+of the first with $i>N$. For $i\le N$, \eqref{eq:htlow}
+gives
+\[
+ \sum_{i\le N}\sup_{r,l\ge N}\mathcal W_{i,s}(F^r-F^l)^2
+   \lesssim_s\sum_{j>N}g_j^2\sum_{i\le N}2^{-2s(j-i)}
+   \lesssim_s\sum_{j>N}g_j^2 .
+\]
+This proves Theorem~\ref{thm:httails}. The square sums
+use orthogonality only in the data. In particular
+\[
+ \sum_i\sup_l Z_{i,s-1}(dF^l)^2
+                 \lesssim_{m,s}\|q[D]\|_{H^{s-1}}^2 .
+\]
+For smooth data the same estimate includes the exact
+untruncated graph.
+
+Since $g\in\ell^2$, $T_N\to0$ by dominated convergence.
+Moreover
+\begin{equation}\label{eq:htuniform}
+ |T_N(D)-T_N(\widetilde D)|
+      \lesssim_s \|q[D-\widetilde D]\|_{H^{s-1}}
+\end{equation}
+by the reverse triangle inequality and finite overlap.
+Hence the tails vanish uniformly on convergent sequences
+of data. This gives the Cauchy estimate in $\mathcal W^s$.
+
+\subsection{A weight determined by the initial slope}\label{sec:htweight}
+
+One can improve the common time weight for fixed data.
+For $D$ as in Theorem~\ref{thm:httails}, set
+\begin{equation}\label{eq:htphi}
+\begin{aligned}
+ b_j&=\|P_jq[D]\|_{H^{4/3}},\\
+ \Phi_D(h)&=\sum_{j\ge0} b_j^2
+       \min\{h\mu_j^{1/3},\,h^{1/2}\mu_j^{-1/6}+h\}.
+\end{aligned}
+\end{equation}
+For a nonnegative nondecreasing function $R$ on $(0,1]$ put
+\[
+ \mathcal N_i(h,R)^4=
+      \min\{h\mu_i^{2/3},\mu_i^{-1/3}+h+R(h)\}.
+\]
+
+\begin{proposition}[A common interval bound]\label{prop:htweight}
+After a fixed reduction of the slope threshold,
+Theorem~\ref{thm:httails} also holds with
+$M_i(h)=\mathcal N_i(h,\Phi_D)$. Uniformly over the same
+smooth truncations,
+\begin{equation}\label{eq:htphibound}
+ \sup_l\sup_{0<|K|\le h}\int_K B[dF^l](t)^2\,dt
+                            \lesssim \Phi_D(h) ,
+\end{equation}
+where $B[v](t)^2=\sum_i\mu_i\|P_iv(t)\|_\infty^2$.
+\end{proposition}
+
+Indeed $h\sum_j b_j^2\le\Phi_D(h)\lesssim h^{2/3}E^2$,
+splitting at $h\mu_j=1$ for the upper bound.
+For each $j$ the summand divided by $h^{2/3}$ tends to
+zero and is at most $2b_j^2$. Dominated convergence gives
+$\Phi_D(h)=o_D(h^{2/3})$.
+This improvement depends on the data. In the example of
+Section~\ref{sec:htsharp} the integral on $[0,1/\lambda]$
+is at least a constant times $a^2\simeq E^2\lambda^{-2/3}$.
+
+\subsection{A common weight along every data segment}\label{sec:htfamily}
+
+Consider all smooth Sobolev pairs $Y$ with
+\[
+              \|P_j q[Y]\|_{H^{4/3}}\le C_S b_j
+                    \qquad(j\ge0).
+\]
+This convex family contains our truncations and is preserved
+by real even scalar Fourier multipliers with symbols
+bounded by one in absolute value.
+Its slopes have $H^{4/3}$ norm $O(C_S E)$ by finite overlap.
+Reduce the original threshold by this fixed factor.
+For the graph $F_Y$ set
+\begin{equation}\label{eq:htfamily}
+ R(h)=\sup_Y\sup_{0<|K|\le h}
+                      \int_K B[dF_Y]^2\,dt .
+\end{equation}
+By \eqref{eq:htinput}, $R(h)\lesssim E^2 h^{2/3}$.
+In particular this quantity is finite before using any
+improved estimates.
+
+For this family \eqref{eq:htmain} holds with
+$\mathcal N_i(h,R)$ by the first line of \eqref{eq:htfourth}.
+We verify that \eqref{eq:htzero} holds for any two members
+with this same weight in \eqref{eq:htnorms}.
+On their smooth data segment the individual weight
+\eqref{eq:cpM} is bounded by $\mathcal N_i(h,R)$ on
+every interval by \eqref{eq:htfamily}. In \eqref{eq:oopairpath}
+use this domination in passing from \eqref{eq:oover} on
+the interval to the common bound. The weight is nondecreasing
+in $h$, so adding the two fourth powers across zero is valid.
+The splitting \eqref{eq:oosplit} and integration
+\eqref{eq:segintegral} are unchanged. This proves
+\eqref{eq:oosquare} for the traces and height with the
+new weight. The trace part alone does not use the weight.
+
+\subsection{The ordinary velocity for this weight}\label{sec:htfamilyvelocity}
+
+For the velocity, use \eqref{eq:ooaverage}. Each translate
+has the same weight, which depends only on length. Moreover
+\begin{equation}\label{eq:htratio}
+ h^{1/4}\le\mathcal N_i(h,R),\qquad
+ \mathcal N_i(h,R)^2\le
+           2^{|i-j|/3}\mathcal N_j(h,R)^2 .
+\end{equation}
+Both statements follow from the two entries in the minimum.
+For the second, their ratios before taking fourth roots
+are at most $2^{2|i-j|/3}$. Thus the near indices in
+Section~\ref{sec:ooproduct} have comparable weights.
+For the separated indices use the first inequality in
+\eqref{eq:htratio} to cancel $h^{1/4}$ in
+\eqref{eq:ooproduct}. The trace majorant from
+\eqref{eq:oosquare} has not changed. Its square root
+at $k$ costs at most $2^{|i-k|/2}$ times that at $i$.
+The separated sums still have decay $1/6$ and $1/3$.
+
+For distinct data, the normalized supremum in
+Section~\ref{sec:oolimits} is finite by smoothness,
+$h^{1/4}\le\mathcal N_i(h,R)$ and the majorant's lower
+bound from one nonzero input. The same absorption at
+the seven neighboring indices applies since the slope
+norms are uniformly small. For identical data use smooth
+uniqueness. This proves \eqref{eq:oonext} for the common
+weight, hence \eqref{eq:htzero} by the same input calculation.
+
+We will first use this weight on smooth data only.
+In particular no supremum over solutions from rough data
+occurs in \eqref{eq:htfamily}.
+
+\subsection{Estimating the mass from the data}\label{sec:htclose}
+
+For each $Y$ in the family and $i\ge1$ compare its graph
+with that from $Y^{[i]}$ defined by
+$\widehat{Y^{[i]}}=\mathbf 1_{\{|\xi|\le\mu_i\}}\widehat Y$.
+This multiplier cuts off the data in spatial frequency.
+It preserves the family and all Sobolev orders.
+Use the first line of \eqref{eq:hthigh} at $s=7/3$, $m=2$
+for the latter graph, and \eqref{eq:htzero} for the difference, both
+with $\mathcal N_i(h,R)$. The two data costs are
+\[
+ \mu_i^{-2/3}\|q[Y^{[i]}]\|_{\dot H^2},\qquad
+ \mu_i^{7/3}\|Y-Y^{[i]}\|_{\cH^0}.
+\]
+Only $j\le i+1$ enter the first cost and $j\ge i$ the
+second by the support of $P_j$. The same calculation
+as in \eqref{eq:hthigh} and \eqref{eq:htlow} gives
+\begin{equation}\label{eq:htmaj}
+ Z_{i,4/3}(dF_Y)^2\lesssim
+                 \sum_{j\ge0}2^{-4|i-j|/3}b_j^2 .
+\end{equation}
+The second cost has the faster squared decay $14/3$.
+For $i=0$ use $\|q[Y]\|_2^2\lesssim
+\sum_j2^{-8j/3}b_j^2$ and the ball estimate.
+
+Apply time Hölder on $K$, $|K|\le h$. The exponent
+$4/3-5/6=1/2$ gives
+\begin{equation}\label{eq:htmasssum}
+\begin{aligned}
+ \int_K B[dF_Y]^2\,dt
+ &\lesssim h^{1/2}\sum_{i,j}
+       \mathcal N_i(h,R)^2 2^{-4|i-j|/3} b_j^2\\
+ &\lesssim h^{1/2}\sum_j\mathcal N_j(h,R)^2 b_j^2 .
+\end{aligned}
+\end{equation}
+Here \eqref{eq:htratio} leaves the summable kernel
+$2^{-|i-j|}$.
+
+\subsection{Absorption and the limiting problem}\label{sec:htnext}
+
+Take the suprema in \eqref{eq:htmasssum}. By the definition
+of $\mathcal N_j$ and $\min(x,y+z)\le\min(x,y)+z$ for
+nonnegative arguments,
+\begin{equation}\label{eq:htabsorb}
+\begin{aligned}
+ R(h)&\lesssim\Phi_D(h)+h^{1/2}R(h)^{1/2}\sum_j b_j^2,\\
+ R(h)&\le \tfrac12 R(h)+C\Phi_D(h)+C h\Big(\sum_j b_j^2\Big)^2 .
+\end{aligned}
+\end{equation}
+The last term is at most $C'\Phi_D(h)$ since
+$\sum_j b_j^2\lesssim E^2\le1$ after the fixed reduction
+of threshold. Thus $R(h)\lesssim\Phi_D(h)$, proving
+\eqref{eq:htphibound}. Since
+$\mathcal N_i(h,R)\lesssim\mathcal N_i(h,\Phi_D)$,
+the proof from \eqref{eq:htzero} through \eqref{eq:htsum}
+applies with the latter weight. This proves
+Proposition~\ref{prop:htweight}.
+
+The next question is to construct a solution for
+$D\in\cH^s$ in the same small slope neighborhood.
+For convergence of varying data take the common
+weight $M_i^*(h)$ in \eqref{eq:htnorms}. For every
+sequence of smooth Sobolev pairs $D^{(j)}\to D$ in
+$\cH^s$, can one identify a single limit $F$ with
+\begin{equation}\label{eq:htnext}
+\begin{aligned}
+ \|F_{D^{(j)}}-F\|_{\mathcal W^s}
+   +\sup_I\|\partial_t^2(F_{D^{(j)}}-F)\|_{H^{s-2}}
+    &\longrightarrow0,\\
+ F[0]=D,\quad Q(p+C_p^T dF)&\ge Q_p/2,\\
+ \partial_\alpha(\varrho U_q^\alpha)&=0,\qquad q=dF
+\end{aligned}
+\end{equation}
+with the equation in distributions and continuous dependence
+on $D$? This still leaves uniqueness among general
+distributional solutions and physical localization.

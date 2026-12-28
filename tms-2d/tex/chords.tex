@@ -1,0 +1,534 @@
+\section{Differentiating the immersion chord}\label{sec:immersionchord}
+
+We prove a stronger form of \eqref{eq:chordgoal}. We work
+under \eqref{eq:framehyp} on the given exact graph. Use $J$,
+$r=2^{-j}$, $P=(t,x)$, $R=(t',y)$ and the two profiles
+of Section~\ref{sec:chordnext}. Take $C_0\ge1$ sufficiently
+large in terms of the box, $C_0 c_*\le1/4$ and
+$r\le c_*|J|$. Keep $j$ fixed in all differentiations.
+The constants and the smallness of $\varepsilon$ may depend
+on the plane family, the cutoffs and the box, uniformly
+in both time halves and up to their faces.
+
+Write
+\[
+ W=J\cap[t-C_0r,t+C_0r],\qquad D=\frac1r\int_W B(l)\,dl,
+ \qquad B_P=B(t),\quad B_R=B(t').
+\]
+The next estimate uses the exact equation to compare the
+slope at nearby times with a constant slope. In particular
+we can use just the endpoint values in the second bound
+inside the minimum.
+
+\begin{proposition}[Simultaneous differentiation]\label{prop:chordkernel}
+For $b=0,1,2$ and either choice of $\iota$,
+\begin{equation}\label{eq:chordkernel}
+\begin{aligned}
+ |(e_b^P+e_b^R)\mathcal K_{r,\iota}(P,R)|
+ &\lesssim \|K_\iota\|_{C^1} r^{-3}\mathbf 1_{\{|R-P|\le C_0r\}}\\
+ &\qquad{}\cdot\min\{\varepsilon^2 r^{-1/3},
+                    B_P^2+B_R^2,D(B_P+B_R)\}.
+\end{aligned}
+\end{equation}
+The derivatives are those of the full frame in
+Proposition~\ref{prop:frame}.
+\end{proposition}
+
+We first derive estimates for spatial cutoffs on a time
+interval of length comparable to the inverse cutoff. We
+then differentiate the chord at the two endpoints separately.
+The cancellation of the leading terms will take place
+before taking absolute values.
+
+\subsection{Comparison with a constant slope}\label{sec:constantslope}
+
+Let $s,\sigma\in I$, let $\mu_l=2^l$, $l\ge0$, and
+recall $s_l=\mathsf S_l q$, $w_l=P_l q$ and $\Lambda_l$
+from Section~\ref{sec:cutoffrates}.
+
+\begin{lemma}\label{lem:nearby}
+Whenever $|s-\sigma|\le 2C_0\mu_l^{-1}$,
+\begin{equation}\label{eq:nearby}
+ \mu_l\|w_l(s)\|_\infty+\|\partial s_l(s)\|_\infty
+           \lesssim\Lambda_l(\sigma).
+\end{equation}
+The derivative includes time. Both time orders are allowed.
+\end{lemma}
+
+\begin{proof}
+For a small slope $v$ put $\mathsf L(v)=\varrho_v$ and
+$\mathsf J^\alpha(v)=\partial_{v_\alpha}\mathsf L(v)$.
+From \eqref{eq:plane} and \eqref{eq:normalized},
+\[
+ \mathsf J(v)=\varrho_v U_v,\qquad
+ D^2\mathsf L(v)=\varrho_v a_v^2 H_v,\qquad
+ \partial_\alpha \mathsf J^\alpha(q)=0 .
+\]
+Indeed the derivative of the volume density is given by
+half the metric trace of the variation times the density.
+The derivative of $U_v$ computed after \eqref{eq:framerecurrence}
+gives the Hessian. The last equality is the graph equation
+in the normalized chart.
+
+Fix a small constant covector $q_*$ and write
+$\Delta q=q-q_*$, $\Delta \mathsf J=\mathsf J(q)-\mathsf J(q_*)$. Define
+\begin{equation}\label{eq:relativeconstant}
+ \mathsf E=\mathsf L(q)-\mathsf L(q_*)-
+      \mathsf J^\alpha(q_*)\Delta q_\alpha-\Delta q_0\Delta \mathsf J^0 .
+\end{equation}
+For uniformly small slopes,
+\[
+ \mathsf E\simeq|\Delta q|^2,\qquad
+ \partial_t\mathsf E=\partial_i(\Delta q_0\Delta \mathsf J^i).
+\]
+For the first assertion replace the Hessian along the segment
+by $a_0^2 m^{-1}$, with an error bounded by
+$C(|q|+|q_*|)|\Delta q|^2$ in the density.
+The last term in \eqref{eq:relativeconstant} changes the
+temporal sign and the leading expression is
+$a_0^2|\Delta q|^2/2$. For the identity use
+$\partial_t q_i=\partial_i q_0$ and
+$\partial_t\Delta \mathsf J^0=-\partial_i\Delta \mathsf J^i$.
+The length of the spatial flux is bounded by $C\mathsf E$.
+Integration on shrinking balls as in Section~\ref{sec:formtails}
+therefore gives, for every $d>0$,
+\begin{equation}\label{eq:ballcompare}
+ \|\Delta q(s)\|_{L^2(B_d(x))}
+ \lesssim\|\Delta q(\sigma)\|_{L^2(B_{d+C|s-\sigma|}(x))}.
+\end{equation}
+No integrability at infinity of the constant comparison is
+needed.
+
+Now fix $x$ and take $q_*=q(\sigma,x)$. Put $M=\mu_l$,
+$V=M^{-1}\Lambda_l(\sigma)$. The definition of $\Lambda_l$
+controls both the low derivative divided by $M$ and the
+undifferentiated tail. Hence
+\[
+ |q(\sigma,y)-q_*|\lesssim (1+M|y-x|) V .
+\]
+With $W_M(z)=M^2\langle Mz\rangle^{-10}$ this gives
+\begin{equation}\label{eq:localvariation}
+ \left(\int W_M(x-y)|q(s,y)-q_*|^2\,dy\right)^{1/2}
+       \lesssim V .
+\end{equation}
+In fact on the ball of radius $2^k/M$ for $k\ge0$ the
+right side of \eqref{eq:ballcompare} is at most
+$C 2^{2k}V/M$ by the time restriction and the area bound.
+Sum the weighted squares over the central ball and
+successive annuli.
+
+The kernels of $\mathsf S_l$ and $P_l$ are bounded by
+$C W_M$ and their first derivatives by $CM W_M$.
+For $l\ge1$ the kernel of $P_l$ has mean zero. For $l=0$
+we have $|q_*|\le\sum_k d_k(\sigma)=V$ up to a constant.
+This proves the first bound in \eqref{eq:nearby} by
+\eqref{eq:localvariation}. Differentiating the spatial kernel
+also proves the spatial bound for $s_l$.
+
+For the time derivative, use \eqref{eq:solved} at time $s$.
+Let $K_l$ be the kernel of $\mathsf S_l$. Integrate by parts
+in
+\[
+ \int K_l(x-y)\mathsf A^i(q(s,y))\partial_{y^i}
+                         (q(s,y)-q_*)\,dy .
+\]
+The kernel derivative costs $C M V$ by
+\eqref{eq:localvariation}. When the derivative falls on the
+coefficient the cost is at most
+\[
+ C V\left(\int W_M(x-y)|\partial_xq(s,y)|^2\,dy\right)^{1/2}
+       \lesssim V M\varepsilon .
+\]
+Here we used $\|W_M\|_\infty=M^2$ and \eqref{eq:framehyp}.
+The constant $q_*$ is held fixed in the integration, and
+the rapidly decreasing kernels justify the boundary limit.
+This proves \eqref{eq:nearby} also for a high frequency
+interaction with output in the unit ball.
+\end{proof}
+
+\subsection{The frame on the time window}\label{sec:chordwindow}
+
+For the moment suppose $|R-P|\le C_0r$. Write $B_*=\min_W B$
+and, for $A=P,R$ with time coordinate $t_A$, set
+\begin{equation}\label{eq:windowminimum}
+ D_A=\sup_{0<d\le r}\frac d r
+      \min_{\substack{l\in W\\|l-t_A|\le d}} B(l),\qquad
+ B_*\le D_A\le\min(B_A,D).
+\end{equation}
+Indeed $C_0 r\le |W|\le2C_0r$, so each smaller interval
+in the minimum has length at least $d$. The lower bound
+uses $d=r$. The smooth solution has continuous $B$ by
+uniform convergence of the dyadic sum.
+
+Take $\sigma\in W$ with $B(\sigma)=B_*$. At all levels
+$k\le j$, Lemma~\ref{lem:nearby} applies between $\sigma$
+and any time in $W$. Thus
+\[
+ \sup_{l\in W}\big(\mu_k d_k(l)+\|\partial s_k(l)\|_\infty\big)
+      \lesssim\Lambda_k(\sigma),\qquad k\le j .
+\]
+Since $\sum_k\mu_k^{-1}\Lambda_k(\sigma)^2\lesssim B_*^2$
+by \eqref{eq:blocktime}, we obtain
+\begin{equation}\label{eq:windowframe}
+\begin{aligned}
+ \sup_W B_{\le j}&\lesssim B_*,\\
+ \|\partial s_j\|_{L^\infty(W\times\mathbb R^2)}
+    &\lesssim\min\{\varepsilon r^{-2/3},r^{-1/2}B_*\},\\
+ \|\mathsf A_j\|_{L^\infty(W\times\mathbb R^2)}
+    &\lesssim\min\{\varepsilon^2 r^{-1/3},B_*^2\}.
+\end{aligned}
+\end{equation}
+Here $\mathsf A_j(Y)=(e^{(j)})^{-1}\bD_Y^{s_j}e^{(j)}$
+is the partial frame connection. For the last line use
+\eqref{eq:framerecurrence} before summing. The terms are
+bounded in sum by
+\[
+ C\sum_{k\le j}\mu_k^{-1}\Lambda_k(\sigma)
+       \big(\Lambda_k(\sigma)+\Lambda_{k-1}(\sigma)\big)
+        \lesssim B_*^2 .
+\]
+The differentiated Gram normalization of Section~\ref{sec:gramframe}
+preserves this bound. The other bounds follow from
+\eqref{eq:blocksum} and \eqref{eq:frameparts}.
+
+For $k=j+n$, $n>0$, apply Lemma~\ref{lem:nearby} from
+a minimizing time in \eqref{eq:windowminimum} for
+$d=\mu_k^{-1}$ to $t_A$. Also use the bound at $t_A$ itself.
+Since $\Lambda_k\lesssim\sqrt{\mu_k}B$, we have
+\begin{equation}\label{eq:chordblock}
+ d_{j+n}(t_A)\lesssim
+      \sqrt r\min\{2^{-n/2}B_A,2^{n/2}D_A\}.
+\end{equation}
+In particular
+\begin{equation}\label{eq:chordtail}
+\begin{aligned}
+ T_j(A):=\sum_{k>j}d_k(t_A)
+     &\lesssim\min\{\varepsilon r^{1/3},\sqrt{r D_A B_A}\},\\
+ \|(1-\mathsf S_j)F(t_A)\|_\infty
+     &\lesssim r\min\{\varepsilon r^{1/3},\sqrt r D_A\}.
+\end{aligned}
+\end{equation}
+For the first line split the geometric sums at
+$2^n=B_A/D_A$ if $D_A>0$. For the second invert the spatial
+gradient on each annulus and use the factor $\mu_k^{-1}$
+on the second branch of \eqref{eq:chordblock}. This defines
+the height tail even if only the slope is in Sobolev space.
+The bounds in $\varepsilon$ use $d_k\lesssim\varepsilon\mu_k^{-1/3}$.
+If $D_A=0$, \eqref{eq:chordblock} gives zero directly.
+
+\subsection{The two endpoint derivatives}\label{sec:chordderivatives}
+
+Set $h=R-P$, $v=s_j(P)$, $\widehat e=e^{(j)}(P)$ and
+$\bar e=E_q e$. We use $z=r\theta$ for the projected chord
+before division by the length scale. For the standard
+coordinate columns $\mathbf u_b$ of $I_3$ we claim, on
+the entire ball $|h|\le C_0r$,
+\begin{equation}\label{eq:chordends}
+\begin{aligned}
+ |e_b^P z+\mathbf u_b|
+   &\lesssim\min\{\varepsilon^2 r^{2/3},r(B_P D_P+B_*D_R)\},\\
+ |e_b^R z-\mathbf u_b|
+   &\lesssim\min\{\varepsilon^2 r^{2/3},r B_R D_R\}.
+\end{aligned}
+\end{equation}
+The time coordinates may be equal.
+
+Put $\Delta X=X(R)-X(P)$ and
+$\epsilon_F=F(R)-F(P)-v(h)$. Decomposing the ambient vertical
+as in Section~\ref{sec:plane} gives
+\begin{equation}\label{eq:chordresolve}
+ \Delta X=E_v(h+U_v\epsilon_F)+a_v\nu_v\epsilon_F,\qquad
+ z=\pi_P\Delta X=\widehat e^{-1}(h+U_v\epsilon_F).
+\end{equation}
+Indeed $\pi_P E_v=\widehat e^{-1}$ and $\pi_P\nu_v=0$.
+On the straight segment from $P$ to $R$,
+\begin{equation}\label{eq:heighterror}
+\begin{aligned}
+ \sup_{[P,R]}|s_j-v|
+       &\lesssim\min\{\varepsilon r^{1/3},\sqrt r B_*\},\\
+ |\epsilon_F|&\lesssim r\min\{\varepsilon r^{1/3},
+                                      \sqrt r(D_P+D_R)\}.
+\end{aligned}
+\end{equation}
+For the first line integrate \eqref{eq:windowframe}.
+For the second, integrate $s_j-v$ on the segment for the
+low part of $F$, and use \eqref{eq:chordtail} at the two
+endpoints for the rest. There is no division by $t'-t$.
+
+First hold the projection fixed. For any nearby slope $w$,
+\begin{equation}\label{eq:projectnormal}
+ \pi_P\nu_w=-a_w m^{-1}\widehat e^T(w-v)^T .
+\end{equation}
+This follows by pairing $\nu_w$ with $E_v=E_w-Z\otimes(w-v)$,
+writing covectors as rows. Along the segment, the derivative
+of $\bar e^{(j)}$ has tangential part $\bar e^{(j)}\mathsf A_j$
+and normal part given by \eqref{eq:normalframe} after
+normalization. Thus
+\[
+ |\pi_P\partial\bar e^{(j)}|
+ \lesssim |\mathsf A_j|+|s_j-v|\,|\partial s_j|
+ \lesssim \min\{\varepsilon^2 r^{-1/3},B_*^2\}.
+\]
+At $P$ the projected partial frame is $I_3$. Integration
+bounds its difference from $I_3$ at $R$ by
+$C\min(\varepsilon^2 r^{2/3},r B_*^2)$.
+
+For $A=P,R$ apply $\pi_P$ to the increments
+\eqref{eq:frameincrement} at all $k>j$. The linear part is
+normal to the plane of slope $s_k(A)$. By
+\eqref{eq:projectnormal} we obtain
+\begin{equation}\label{eq:projecttail}
+\begin{aligned}
+ |\pi_P(\bar e-\bar e^{(j)})(A)|
+ &\lesssim\sum_{k>j}
+  \big(|s_k(A)-v|\,d_k(t_A)+d_k(t_A)^2\big)\\
+ &\lesssim |s_j(A)-v|\,T_j(A)+T_j(A)^2\\
+ &\lesssim\min\{\varepsilon^2 r^{2/3},r B_A D_A\}.
+\end{aligned}
+\end{equation}
+At $P$ the first term on the second line vanishes.
+At $R$ use $B_*\le D_R\le B_R$ in
+\eqref{eq:heighterror} and \eqref{eq:chordtail}.
+The improvement over estimating the tail first is the
+second slope factor in the first line.
+
+It remains to differentiate the projection itself. For a
+coordinate direction $Y$ at $P$,
+\begin{equation}\label{eq:movingprojection}
+ (\partial_Y\pi_P)\Delta X
+    =-\mathsf A_j(Y) z+
+     a_v^2 m^{-1}\widehat e^T(\partial_Ys_j)^T\epsilon_F .
+\end{equation}
+In fact the tangent term uses
+$\mathsf A_j(Y)^T m=-m\mathsf A_j(Y)$ and the normal term uses
+$\bar m(\nu_v,\Delta X)=a_v\epsilon_F$. For $Y=e_b(P)$
+the first term costs at most
+$C\min(\varepsilon^2 r^{2/3},r B_*^2)$ since $|z|\lesssim r$.
+By \eqref{eq:windowframe} and \eqref{eq:heighterror} the
+second costs at most
+$C\min(\varepsilon^2 r^{2/3},r B_*(D_P+D_R))$.
+The exact formulas
+\[
+ e_b^P z=(\partial_{e_b(P)}\pi_P)\Delta X-\pi_P\bar e_b(P),
+ \qquad e_b^R z=\pi_P\bar e_b(R)
+\]
+now prove \eqref{eq:chordends}.
+
+\subsection{Support and change of variables}\label{sec:chordmeasure}
+
+At fixed $P$ put $\zeta=q(R)-v$. By \eqref{eq:chordresolve},
+\begin{equation}\label{eq:chordmap}
+ \partial_R z=\widehat e^{-1}(I_3+U_v\otimes\zeta).
+\end{equation}
+On the whole slab the map $h\mapsto U_v\epsilon_F$ vanishes
+at zero and has Lipschitz constant $L_0\lesssim\varepsilon$.
+Hence $R\mapsto\theta$ is injective, and $|\theta|\le H_*$
+implies $|h|\le C_0 r$ for sufficiently large $C_0$.
+Conversely, for any point in the box solve
+\[
+ h=r\widehat e\theta-U_v\epsilon_F
+\]
+on the closed ball about $r\widehat e\theta$ of radius
+$L_0 r\|\widehat e\|H_* /(1-L_0)$. Since
+$\widehat e=I_3+O(\varepsilon)$, this ball lies in
+$|h|\le C_0r$ and $\iota h^0\ge cr/2$ after decreasing
+$\varepsilon$. In the selected time direction at least
+$|J|/2$ is available from $P$, and $C_0r\le|J|/4$.
+Thus $R$ lies strictly between the faces of $J$, also
+when $P$ is on a face or the midpoint. The map on the
+right preserves the ball and is a contraction. This proves
+coverage for each half separately.
+
+On the support of the differentiated profile the terms
+$\mp\mathbf u_b$ in \eqref{eq:chordends} cancel. The
+remaining terms are multiplied by $r^{-4}\partial_\theta K_\iota$
+in the kernel derivative. Since $B_*\le B_R$ and
+$D_A\le\min(B_A,D)$, this proves Proposition~\ref{prop:chordkernel}
+and in particular \eqref{eq:chordgoal}.
+
+The volume factor also has a quadratic error. Write
+$w=q(R)$, $\varrho_w=\sqrt{|\det\bg_w|}$. With positive
+orientation and $dR=dt'\,dy$,
+\begin{equation}\label{eq:chorddensity}
+\begin{aligned}
+ r^{-3}\varrho_w\,dR&=\mathfrak J(P,R)\,d\theta,\\
+ \mathfrak J(P,R)&=\frac{\varrho_w}{\varrho_v(1+\zeta(U_v))}
+        =\frac1{\bar m(\nu_v,\nu_w)},\\
+ \mathfrak J(P,R)^2&=
+       1+\frac{a_v^2 H_v(\zeta,\zeta)}{(1+\zeta(U_v))^2}.
+\end{aligned}
+\end{equation}
+Indeed $\det\widehat e=\varrho_v^{-1}$ and the rank one
+perturbation in \eqref{eq:chordmap} has determinant
+$1+\zeta(U_v)>0$. To identify it geometrically, pair
+$Z=E_vU_v+a_v\nu_v$ with $\nu_w$. This gives
+$a_v\bar m(\nu_v,\nu_w)=a_w(1+\zeta(U_v))$, and
+$\varrho_v a_v=\varrho_w a_w=Q_p^{-1/2}$.
+The tangential projection of $\nu_w$ onto the plane at $v$
+is $-a_w E_v H_v\zeta^T$. Its signed square plus
+$\bar m(\nu_v,\nu_w)^2$ equals one, which proves the last
+identity.
+
+The pairing of the normals is positive, while
+$H_v(\zeta,\zeta)$ in \eqref{eq:chorddensity} can have
+either sign. If $p=v=0$, pure time and pure spatial
+increments give $\sqrt{1-\zeta_0^2}$ and
+$\sqrt{1+|\zeta_{\rm sp}|^2}$ respectively for $\mathfrak J$.
+A null increment for $H_v$ gives $\mathfrak J=1$.
+Since the two normals are spacelike unit vectors,
+\[
+ \bar m(\nu_v,\nu_w)=
+ 1-\tfrac12\bar m(\nu_w-\nu_v,\nu_w-\nu_v).
+\]
+This displays the cancellation of the linear part. Using
+$|\zeta|\le T_j(R)+|s_j(R)-v|$ yields
+\begin{equation}\label{eq:chorddensitybound}
+ |\mathfrak J-1|\lesssim|\zeta|^2
+        \lesssim\min\{\varepsilon^2 r^{2/3},r B_R D_R\}
+                  \qquad(|R-P|\le C_0r).
+\end{equation}
+
+There is a stronger integral estimate. Denote the profile
+box by $\mathcal B_\iota$ and regard $R$ as a function of
+$\theta$ with $P$ fixed. Then
+\begin{equation}\label{eq:boxdensity}
+ \int_{\mathcal B_\iota}(|\mathfrak J-1|+|\zeta|^2)\,d\theta
+  \lesssim r^2\Lambda_j(\sigma)^2
+  \lesssim\min\{\varepsilon^2 r^{2/3},r B_*^2\},
+ \qquad B(\sigma)=B_*,\quad \sigma\in W .
+\end{equation}
+Indeed take $q_*=q(\sigma,x)$ in \eqref{eq:localvariation}
+at $M=r^{-1}$. Convolution at $P$ gives
+$|v-q_*|\lesssim r\Lambda_j(\sigma)$. At each $l\in W$
+the same estimate in weighted $L^2$ bounds
+\[
+ r^{-2}\int_{|y-x|\le C_0r}|q(l,y)-v|^2\,dy
+        \lesssim r^2\Lambda_j(\sigma)^2 .
+\]
+Use $d\theta\lesssim r^{-3}\,dt'\,dy$ and $|W|\le2C_0r$,
+then apply \eqref{eq:blocksum}.
+
+\subsection{Holding the projected chord fixed}\label{sec:chordinverse}
+
+For fixed $\theta$ in the appropriate box let $R=\Phi_\theta(P)$
+be the unique point just constructed. The inverse is smooth
+up to the faces on each half by \eqref{eq:chordmap}.
+In the full frames put
+$M=e(R)^{-1}d\Phi_\theta(P)e(P)$. Differentiating
+$z(P,\Phi_\theta(P))=r\theta$ gives
+\begin{equation}\label{eq:chordinverse}
+ M-I_3=-(\pi_P\bar e(R))^{-1}
+          \big[(e_b^P+e_b^R)z\big]_{b=0,1,2},
+\end{equation}
+where the vectors in brackets are columns. In particular
+\[
+ |M-I_3|+
+ \left|\frac{\Phi_\theta^*dV_{\bg}}{dV_{\bg}}-1\right|
+ \lesssim \min\{\varepsilon^2 r^{2/3},r(B_P D_P+B_R D_R)\}.
+\]
+Indeed $\pi_P\bar e(R)$ is close to $I_3$ by
+\eqref{eq:chordends}. The density ratio is $\det M$ since
+both frames have positive determinant equal to the reciprocal
+volume density. In coordinates $d\Phi_\theta=I_3+O(\varepsilon r^{1/3})$
+by the joint continuity estimate of Lemma~\ref{lem:partialframes}.
+Integrating on segments proves injectivity and a uniform
+Lipschitz bound for the inverse on the image of each half.
+This does not identify the two maps at the midpoint.
+
+As an algebraic check take $p=0$, $u=x^1-t$, $\kappa=du$,
+$K=m^{-1}\kappa$ and $F=f(u)$. Write $\rho=f'$,
+$s_j=\sigma(u)\kappa$. Since $(K\otimes\kappa)^2=0$,
+the product in \eqref{eq:projectstep} is
+$I_3-\tfrac12(\sigma^2+\sum_{k\le j}(P_k\rho)^2)K\otimes\kappa$
+on vectors. The Gram factor adds back half the sum of squares.
+Thus $e^{(j)}=I_3-\tfrac12\sigma^2K\otimes\kappa$,
+with $\rho$ in place of $\sigma$ for $e$.
+Now $\mathfrak J=1$, but the simultaneous derivative need
+not vanish. Using $\Delta$ for the value at $R$ minus the
+value at $P$, and $\sigma,\sigma'$ at $P$, we get
+\[
+\begin{aligned}
+ z&=h+K(\sigma\Delta f-\tfrac12\sigma^2\Delta u),\\
+ (e_b^P+e_b^R)z&=K\kappa_b\big(
+   \sigma'\epsilon_F+\tfrac12(\rho_P-\sigma)^2
+                     -\tfrac12(\rho_R-\sigma)^2\big).
+\end{aligned}
+\]
+Indeed $e_b u=\kappa_b$ at both points.
+The example tests the identities only, as a nonconstant
+plane wave lacks transverse integrability.
+
+\subsection{Mass of a fixed profile}\label{sec:chordmass}
+
+On either closed half let $K=K_\iota$ be the fixed profile,
+write $\mathcal K[K]=\mathcal K_{r,\iota}$ and put
+\[
+ B_K w(P)=\int_{J\times\mathbb R^2}
+         \mathcal K[K](P,R)w(R)\,dV_{\bg}(R),\qquad m_K=B_K1 .
+\]
+
+\begin{corollary}\label{cor:chordmass}
+Uniformly up to the faces on each half,
+\begin{equation}\label{eq:chordmass}
+\begin{aligned}
+ \left|m_K(P)-\int K\,d\theta\right|
+   &\lesssim\min\{\|K\|_1\varepsilon^2 r^{2/3},
+                         \|K\|_\infty r B_*^2\},\\
+ |e_b m_K(P)|
+   &\lesssim\|K\|_{C^1}\min\{\varepsilon^2 r^{-1/3},B_*^2\}.
+\end{aligned}
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+For the first bound change variables and use
+\eqref{eq:chorddensitybound} and \eqref{eq:boxdensity}.
+For the derivative hold $R$ fixed first. The support in $R$
+is locally uniformly compact and stays inside the time faces.
+Put $Y=e_b(P)$,
+\[
+ A=\mathsf A_j(Y),\qquad
+ c_b=a_v^2m^{-1}\widehat e^T(\partial_Y s_j)^T .
+\]
+After changing variables, \eqref{eq:movingprojection} gives
+\begin{equation}\label{eq:chordmassderivative}
+ e_b m_K=r^{-1}\int
+  \partial_\theta K\,
+  \big(-\pi_P\bar e_b(P)-rA\theta+c_b\epsilon_F\big)
+  \mathfrak J\,d\theta .
+\end{equation}
+Here $\partial_\theta K$ is a row. For the part with
+$\mathfrak J-1$ the entire column in parentheses is bounded by
+\eqref{eq:chordends}. Thus \eqref{eq:boxdensity} gives a bound
+$C\|K\|_{C^1} r\Lambda_j(\sigma)^2$.
+
+Against density one the constant column integrates to zero.
+The second column gives $(\operatorname{tr} A)\int K\,d\theta=0$
+since $m A$ is skew. Integrate by parts in the remaining term.
+The profile is smooth and compactly supported, and
+\eqref{eq:chordmap} gives
+\[
+ \partial_\theta\epsilon_F
+   =\zeta\,\partial_\theta R
+   =r\,\frac{\zeta\widehat e}{1+\zeta(U_v)} .
+\]
+By \eqref{eq:nearby}, $|c_b|\lesssim\Lambda_j(\sigma)$.
+By Cauchy--Schwarz and \eqref{eq:boxdensity},
+$\int_{\mathcal B_\iota}|\zeta|\,d\theta\lesssim r\Lambda_j(\sigma)$.
+This proves the same bound for the last term and hence
+\eqref{eq:chordmass}. No derivative falls on the full slope at $R$.
+\end{proof}
+
+Fix a nonnegative smooth profile $\kappa_0$ of integral one
+in the same box. Then $m_{\kappa_0}\ge1/2$ and
+\[
+ \mathcal T[K]w=B_Kw-\frac{m_K}{m_{\kappa_0}}B_{\kappa_0}w
+\]
+annihilates constants. For the passage to one-forms we next
+need to bound the kernel of $[e_b,\mathcal T[K]]$ relative to
+$dV_{\bg}(R)$ by
+\begin{equation}\label{eq:chordcommgoal}
+ C\|K\|_{C^1}r^{-3}\mathbf 1_{\{|R-P|\le C_0r\}}
+                    (B_P^2+B_R^2).
+\end{equation}
+The profile is still held fixed in this commutator.

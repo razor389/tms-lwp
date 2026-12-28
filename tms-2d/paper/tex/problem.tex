@@ -1,0 +1,200 @@
+\section{The Cauchy problem}\label{sec:problem}
+
+The immersion $(t,x)\mapsto(t,x,\phi(t,x))$ in Minkowski
+space induces on $\mathbb R^{1+2}$ the metric
+\[
+       \bg=m+d\phi\otimes d\phi,\qquad
+       m=\operatorname{diag}(-1,1,1).
+\]
+For a covector $V$ put
+\[
+ Q(V)=1+m^{\alpha\beta}V_\alpha V_\beta,\qquad
+ \mathcal J^\alpha(V)=Q(V)^{-1/2}m^{\alpha\beta}V_\beta .
+\]
+The graph is timelike for $Q(d\phi)>0$. The first variation
+of the volume density $\sqrt{Q(d\phi)}$ gives the equation
+\begin{equation}\label{eq:graph}
+               \partial_\alpha\mathcal J^\alpha(d\phi)=0 .
+\end{equation}
+We work in the graph coordinates throughout. A weak solution
+satisfies \eqref{eq:graph} in the interior with respect to
+$dt\,dx$. Thus $\int\mathcal J^\alpha(d\phi)\partial_\alpha
+\psi\,dt\,dx=0$ for every compactly supported smooth test
+$\psi$ there.
+
+Write $\phi[t]=(\phi(t),\partial_t\phi(t))$,
+$\cH^s=H^s(\mathbb R^2)\times H^{s-1}(\mathbb R^2)$ and
+\[
+ \mathcal X(J)=C(J,H^{7/3})\cap C^1(J,H^{4/3})
+                         \cap C^2(J,H^{1/3}).
+\]
+These norms use spatial Lebesgue measure and sums over
+components. We use the unitary spatial Fourier transform.
+
+\begin{theorem}[Local well-posedness]\label{thm:main}
+Let $D=(\phi_0,\phi_1)\in\cH^{7/3}$, put
+$P=(\phi_1,\partial_x\phi_0)$, and suppose
+\begin{equation}\label{eq:bounds}
+     \|P\|_\infty\le A,\qquad Q(P)\ge q_*>0,\qquad
+                 \|P\|_{\dot H^{4/3}}\le M .
+\end{equation}
+There is a constant $0<c=c(A,q_*)\le1$ such that, for
+$R=c(1+M)^{-3}$ and $I_R=[-R,R]$, the problem
+\eqref{eq:graph} with $\phi[0]=D$ has a solution satisfying
+\begin{equation}\label{eq:solution}
+        \phi\in\mathcal X(I_R),\qquad Q(d\phi)\ge q_*/2 .
+\end{equation}
+The map into $\mathcal X(I_R)$ is defined and continuous
+on a neighborhood of $D$ in $\cH^{7/3}$. Uniqueness holds
+in the class of Section~\ref{sec:inputs}. In this class the
+trace and domain of dependence conclusions of
+Proposition~\ref{prop:cone} hold.
+\end{theorem}
+
+\subsection{Two local assertions}\label{sec:inputs}
+
+The size of the slope in \eqref{eq:bounds} need not be
+small. On a sufficiently short scale, however, the graph
+can be compared with a plane. We isolate the two assertions
+needed to make this reduction. Both are stated in physical
+time, with ordinary Cauchy pairs.
+
+\begin{proposition}[Plane flow]\label{prop:plane}
+Fix a covector $p$ with $Q(p)>0$ and write
+$\Phi_p(\sigma,y)=p_0\sigma+p_{\rm sp}\cdot y$.
+On $I=[-1,1]$ there is a continuous map from an open
+neighborhood of zero in $\cH^{7/3}$ into $\mathcal X(I)$,
+sending zero to zero, which assigns to $D'$ a perturbation
+$f_p$ with $f_p[0]=D'$ such that $\Phi_p+f_p$ is a strictly
+timelike solution of \eqref{eq:graph}.
+\end{proposition}
+
+The comparison class consists of distributional solutions
+with ordinary pairs locally bounded in $L^\infty_t\cH^{7/3}_x$
+up to the time faces, $Q(d\phi)>0$ almost everywhere and
+$\mathcal J(d\phi)$ locally integrable in the interior.
+Local bounds are measured with spatial cutoffs.
+
+\begin{proposition}[Traces and comparison]\label{prop:cone}
+In this class the ordinary pairs have canonical weakly
+continuous local traces in $\cH^{7/3}$ and strongly continuous local traces
+at every lower order. If two pairs agree on $B(x_0,r)$
+at $t_0$, then they agree on $B(x_0,r-|t-t_0|)$ for
+$|t-t_0|<r$ in either time direction, provided the first
+solution remains strictly timelike on the comparison region.
+\end{proposition}
+
+Precisely, for each $|t-t_0|<r'<r$ we require a common
+relative neighborhood of the compact cone
+$|x-x_0|\le r'-|\tau-t_0|$ between $t_0$ and $t$,
+including its two faces. The first solution is required
+to be strict on each such cone. Its slope is continuous
+by the trace assertion and spatial embedding.
+
+Adding a constant to $\Phi_p$ has no effect on the flow.
+Section~\ref{sec:localization} explains why Proposition~\ref{prop:plane}
+requires continuity only for fixed $p$. Even the size of
+its domain can depend on the individual plane.
+
+\subsection{Relation to earlier work}\label{sec:prior}
+We cite the sections and equations of the arXiv versions.
+The scaling $\phi(t,x)\mapsto R^{-1}\phi(Rt,Rx)$
+preserves the homogeneous data norm at $s=2$. For the
+scalar graph equation in two space dimensions,
+Ai, Ifrim and Tataru prove local well-posedness for
+$s>2+3/8=19/8$ in \cite[Theorem~1.3, (1.19)]{ait}.
+Their uniqueness statement concerns limits of smooth solutions.
+Theorem~\ref{thm:main} treats the single order
+$7/3=19/8-1/24$. Proposition~\ref{prop:cone} compares
+distributional solutions directly. We do not address the
+optimal Sobolev order.
+
+Two features of the energy argument have precedents.
+The balanced multiplier of Ai, Ifrim and Tataru
+\cite[Lemma~7.4]{ait} controls the deformation term in
+an energy identity. To take differences of tensor components
+we need a bound on every entry of the covariant derivative
+of a frame. We construct such a frame in
+Lemma~\ref{lem:frame}. The use of the second fundamental
+form as an evolution variable also occurs in the work of
+Moschidis and Rodnianski \cite[Sections~2.3 and~4]{mr}.
+Their existence theorem \cite[Theorem~3.2]{mr} concerns
+small perturbations of a flat immersion in three space
+dimensions in a balanced gauge. Here the first order
+Codazzi system is used in the original graph foliation.
+
+Our geometric notation follows Klainerman, Rodnianski
+and Szeftel. In their work on the Einstein vacuum equations,
+a basic spacetime bound controls curvature flux through
+weakly regular null hypersurfaces
+\cite[Definition~5.3, (5.4)]{krs}. In the graph problem
+the Gauss equation expresses curvature as a quadratic
+expression in the second form. The optical construction
+below estimates it on a smoothed graph over short time
+intervals. No curvature flux hypothesis enters the proof.
+
+\subsection{Structure of the proof}\label{sec:strategy}
+The main difficulty is to estimate one derivative of the
+slope when the initial second fundamental form has only
+one third of a spatial derivative in $L^2$. At this order
+even the time integral of its spatial supremum is unavailable
+in the argument. We use two properties of the immersion.
+Codazzi gives a first order system for the second form, and
+successive projections onto tangent planes yield a frame
+whose full covariant derivative is quadratic in the slope
+increments. These estimates allow a common treatment of
+energy and dispersion.
+
+After the localization of Section~\ref{sec:localization},
+normalize the plane by a linear map preserving the time
+slices. In these coordinates let $q$ be the perturbation
+slope. At frequency $\lambda$ the short interval bound
+costs $\lambda^{2/3}$ in $L^2_tL^\infty_x$. The interval
+count costs another $\lambda^{1/6}$. The second form involves
+one derivative of the slope. Its energy at frequency
+$\lambda$ carries the weight $\lambda^{1/3}$.
+Consequently the power left in its $L^2_tL^\infty_x$ estimate is
+\[
+                 \frac23+\frac16-\frac13=\frac12 .
+\]
+More precisely, the bound for an annular block is
+$\|P_j\partial q\|_{L^2_t L^\infty_x}\lesssim\lambda^{1/2} b_j$
+with $\lambda=2^j$ and $(b_j)$ square summable. Inverting
+a spatial derivative gives
+$\lambda^{1/2}\|P_j q\|_{L^2_t L^\infty_x}\lesssim b_j$.
+Summing the squares controls the integral of $B^2$ in
+\eqref{eq:budget}, including a separate estimate on the
+lowest block. This integral controls the derivative of the
+frame and enters the interval count in
+Section~\ref{sec:closing}.
+
+Section~\ref{sec:observe} gives the short interval
+estimate for a one-form with prescribed divergence and
+curl. A short average makes the spatial part close to a
+gradient at one time. For the scalar comparison, Sections~\ref{sec:operator}
+through~\ref{sec:waveproof} construct waves by correcting an
+optical function on a smoothed graph. To use the one-form
+estimate for the second form one needs decay of the energy
+at each frequency. In Sections~\ref{sec:codazzi}
+and~\ref{sec:propagation} we obtain this decay by averaging
+differences of frame components along chords of the graph.
+
+The passage to rough data requires two further estimates.
+Section~\ref{sec:jacobian} gives a linearized estimate at
+energy order. The signed equation for the unit normal removes
+a product of two high derivatives against a low frequency
+variation. In Section~\ref{sec:smooth} we commute the Codazzi
+equations to control smooth solutions at slope order three.
+Section~\ref{sec:flow} passes from linearized energy to
+order-one differences by subdividing a segment of data.
+At each output frequency we use difference control and
+the higher estimate on opposite sides of a single input
+truncation. This gives continuity in the data topology.
+
+Finally a competing solution need not be given as a limit
+of smooth solutions. Section~\ref{sec:contact} uses the
+equation in divergence form to identify its traces even
+at possible contact with $Q=0$. Section~\ref{sec:localcomparison}
+compares its local data at successive times by restarting
+the constructed flow on shrinking balls. The only
+differentiability needed along this path is at energy order.

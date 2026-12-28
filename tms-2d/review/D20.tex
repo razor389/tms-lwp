@@ -1,0 +1,637 @@
+
+\documentclass[11pt,letterpaper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{../../tex/krs}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\newsavebox{\mathbox}
+\newcommand{\fitmath}[2]{\sbox{\mathbox}{$\displaystyle #1$}%
+  \par\medskip\noindent\makebox[\linewidth][c]{%
+  \ifdim\wd\mathbox>.91\linewidth\resizebox{.91\linewidth}{!}{\usebox{\mathbox}}%
+  \else\usebox{\mathbox}\fi}\llap{#2}\par\medskip}
+\emergencystretch=2em
+\begin{document}
+
+\title[Uniqueness in a fixed chart]{Uniqueness of distributional timelike minimal graphs}
+\date{23 December 2026. Research note D20.}
+\begin{abstract}We compare a distributional solution in two space dimensions with smooth solutions restarted from its spatial truncations. We also give a stability estimate with a source and sharp bounds for the truncation error. Equation numbers are local to each part.\end{abstract}
+\maketitle
+\section*{D20a $\cdot$ Uniqueness in the ordinary trace class}
+\subsection*{1. Small data in a fixed chart}
+Use one normalized harmonic graph chart at $|p|\le A_1$, $Q_p\ge q_1>0$, as in the conventions at the end. Put $I=[-1,1]$, $\mathcal H^s=H^s_x\times H^{s-1}_x$ and $G[t]=(G,G_t)(t)$. Use $dt,dx$ on the full spatial plane. Write
+
+\fitmath{\mathcal J(v)=\varrho_v U_v,\qquad
+ q[D]=(D_1,\partial_xD_0),\qquad E_0=\|q[D]\|_{H^{4/3}} .}{}
+\textbf{Proposition.} Assume the common smooth lifespan of D14a, the smooth stability estimate D18a (1) and the construction of D19a. There is $c>0$ depending only on the plane bounds and fixed cutoffs such that the following holds. For $D\in\mathcal H^{7/3}$ with $E_0<c$, let $F$ be the constructed solution on $I$. On any closed subinterval $J\subset I$ containing zero let $G$ be a timelike graph with
+
+\fitmath{\begin{aligned}
+ G[\,\cdot\,]&\in C(J,\mathcal H^{7/3}),\qquad G[0]=D,\\
+ q&=dG,\qquad \partial_\alpha\mathcal J^\alpha(q)=0
+              \quad\text{in distributions on the interior}.
+\end{aligned}}{(1)}
+Then $G[t]=F[t]$ throughout $J$. No spacetime estimate, approximation property or bound for $G_{tt}$ is imposed on $G$. Only the initial perturbation slope is small.
+
+Consequently the construction in this chart gives local well-posedness at every real $s\ge7/3$, with uniqueness already in (1). The statement is conditional on the preceding smooth estimates. Localization to general timelike data is a separate problem.
+
+For the shortest proof read \S{}\S{}2--4 here and D20g. D20b--c give a proof by smooth restarts with an explicit truncation estimate. D20d gives a quantitative comparison for graphs with a source, including a version with weaker time regularity under a smallness bound on the whole segment. D20e--f test the sharp size of the spatial projection error.
+
+\subsection*{2. Recovering the time derivative from the current}
+Work first on a segment from zero on which $E=\sup\|q(t)\|_{H^{4/3}}\le d_0$, with $d_0$ small. Write $q_{\rm t}=G_t$. The momentum and the spatial gradient form the state
+
+\fitmath{\begin{aligned}
+ \mathcal M(v)&=(-\mathcal J^0(v)+\mathcal J^0(0),v_1,v_2),\\
+ \partial_t\mathcal M(q)
+     &=\big(\partial_i\mathcal J^i(q),
+                        \partial_1q_{\rm t},\partial_2q_{\rm t}\big).
+\end{aligned}}{(2)}
+The second line is distributional. Its last rows follow from commuting distributional derivatives. The constant in the first row of $\mathcal M$ makes the momentum square integrable on the plane.
+
+Here is an explicit inverse which retains the shift. Let $P=p+C^Tv$ be the physical slope and set $c_p=n_p/\sqrt{Q_p}$. Then
+
+\fitmath{\begin{aligned}
+ P_{\rm sp}&=p_{\rm sp}+D_p v_{\rm sp},\\
+ P_0&=p_0+n_p v_{\rm t}+(D_p\beta_p)\cdot v_{\rm sp},\\
+ \mathcal J^0(v)&=-c_p P_0/\sqrt{Q(P)} .
+\end{aligned}}{(3)}
+Indeed $H_v=C(m+P\otimes P)^{-1} C^T$ and $\ell+v=C^{-T}P$. Hence $U_v=Cm^{-1}P/Q(P)$, with $\varrho_v=\sqrt{Q(P)/Q_p}$. Given $\mathcal M(v)$, read off $v_{\rm sp}$ and put
+
+\fitmath{R=\frac{p_0}{\sqrt{Q_p}}+\frac{\mathcal M_0(v)}{c_p},
+ \qquad P_0=\frac{R\sqrt{1+|P_{\rm sp}|^2}}{\sqrt{1+R^2}} .}{}
+This inverts the timelike branch with the correct sign. Recover $v_{\rm t}$ from (3). The inverse is smooth with uniform derivatives near zero and sends zero to zero.
+
+In particular D17a (2) gives
+
+\fitmath{D\mathcal J(v)=\varrho_v a_v^2 H_v,\qquad
+ \partial_{v_{\rm t}}\mathcal M_0(v)
+                  =-\varrho_v a_v^2 H_v^{00}\gtrsim1 .}{}
+The density in this derivative uses the normalized chart.
+
+\subsection*{3. Multipliers and the chain rule up to the faces}
+For $0<\delta\le1/3$ let $r=1+\delta$. For a scalar or matrix coefficient $B$ put
+
+\fitmath{\|B\|_{\mathcal B_\delta}=\|B\|_\infty+
+           \|\partial_xB\|_{L^{2/(1-\delta)}} .}{}
+For $-1\le\alpha\le1$,
+
+\fitmath{\|Bf\|_{H^\alpha}\lesssim_\delta
+                    \|B\|_{\mathcal B_\delta}\|f\|_{H^\alpha}.}{(4)}
+Indeed the product rule at order one uses $H^1\subset L^{2/\delta}$ by the spatial embeddings of D16b \S{}1. Use interpolation with order zero and duality for the transpose. Equivalently the two nonnegative orders give a summable matrix $\min_{a=0,1}2^{(\alpha-a)(k-l)}$ from input $l$ to output $k$ at $0<\alpha<1$.
+
+If $B=B(v)$ is smooth on the coefficient ball, $v\in H^r$, then $B(v)$ depends continuously on $v$ in $\mathcal B_\delta$ by the chain rule, $H^r\subset L^\infty$ and $H^\delta\subset L^{2/(1-\delta)}$. The rule follows by smoothing in space and passing in $L^2$ and the indicated gradient space. Furthermore $B(v)-B(0)$ depends continuously on $v$ in $H^r$. Use (4) on $DB(v)\partial_i v$ in $H^\delta$ and the mean value bound in $L^2$. All statements apply to the inverse from \S{}2.
+
+Now take $\delta=1/3$. Both $\mathcal M(q)$ and $\mathcal J(q)-\mathcal J(0)$ are continuous into $H^{4/3}$. By (2), $\mathcal M(q)$ is $C^1$ into $H^{1/3}$. Indeed subtract the time primitive of the continuous right hand side. The difference has zero distributional derivative, hence is constant, with the same identity at the faces by continuity.
+
+For $M=\mathcal M(q)$ and $\Psi=\mathcal M^{-1}$ use
+
+\fitmath{\frac{q(t+h)-q(t)}h=
+ \int_0^1 D\Psi\big(M(t)+\theta(M(t+h)-M(t))\big)\,d\theta
+                     \ \frac{M(t+h)-M(t)}h .}{}
+For $d_0$ small the segments stay in the inverse chart. The multiplier converges in $\mathcal B_{1/3}$ and the quotient on the right in $H^{1/3}$. Thus $q$ is $C^1$ into $H^{1/3}$ with the time chain rule, also one-sided at both faces.
+
+\subsection*{4. The solved system}
+Use the same chain rule for $\mathcal J(q)$. Now (1) and the gradient constraint give
+
+\fitmath{\begin{aligned}
+ 0&=\varrho_q a_q^2 H_q^{\alpha\beta}\partial_\alpha q_\beta,\\
+ 0&=H_q^{00}\partial_t q_{\rm t}
+                  +2H_q^{0i}\partial_i q_{\rm t}
+                  +H_q^{ij}\partial_i q_j .
+\end{aligned}}{(5)}
+Here and below the spatial indices are summed. The denominators in solving (5) are bounded away from zero on the small ball. Their inverses act by (4). Thus in $C H^{1/3}$,
+
+\fitmath{\partial_t q=\mathsf A^i(q)\partial_i q,\qquad
+ \mathsf A^i(v)=
+ \begin{pmatrix}
+ -2H_v^{0i}/H_v^{00}&-H_v^{ij}/H_v^{00}\\
+ \delta_l^i&0
+ \end{pmatrix}.}{(6)}
+This is precisely D14a (4). The last two rows give $\partial_t q_l=\partial_l q_{\rm t}$, and the spatial curl vanishes since $q_{\rm sp}=\partial_xG$.
+
+Write $A^i$ for the first row and
+
+\fitmath{B(q)=A^i(q)\partial_i q,\qquad V(q)=(q_{\rm t},B(q)).}{}
+Consequently $\partial_t(G[t])=V(q(t))$. In particular $G_{tt}$ has the continuous $H^{1/3}$ trace $B(q)$ up to the faces. The following two bounds also hold for arbitrary slopes $q,\widetilde q$ in a fixed small $H^{4/3}$ ball, for $0<b<1$,
+
+\fitmath{\begin{aligned}
+ \|\mathsf A^i(q)\partial_i q\|_{H^{1/3}}
+       +\|V(q)\|_{\mathcal H^{4/3}}
+      &\lesssim\|q\|_{H^{4/3}},\\
+ \|V(q)-V(\widetilde q)\|_{\mathcal H^b}
+      &\lesssim_b\|q-\widetilde q\|_{H^b}.
+\end{aligned}}{(7)}
+Use (4) at $1/3$ and at $b-1$ on the differentiated difference. For the other term pair against $\psi\in H^{1-b}$. Hölder uses $q-\widetilde q$ in $L^{2/(1-b)}$, $\partial_x\widetilde q$ in $L^2$ and $\psi$ in $L^{2/b}$. This proves (7) including the negative order needed for the velocity.
+
+\clearpage
+\section*{D20b $\cdot$ The error of a spatial truncation}
+\subsection*{1. The estimate needed for uniqueness}
+Work on the small segment of D20a. Use the inhomogeneous spatial cutoff $S=S_j=\chi(D_x/\lambda)$, $\lambda=2^j$, $j\ge0$, with a real even smooth symbol equal to one on the unit ball and zero outside radius two. Write $X_j(t)=S G[t]$. Its ordinary slope is $S q(t)$. Since $S$ commutes with both types of derivatives, D20a (6) gives
+
+\fitmath{X_j'-V(Sq)=(0,R_j),\qquad R_j=S B(q)-B(S q).}{(1)}
+In particular $X_j$ is $C^1$ in every integer trace space for fixed $j$. The projected graph does not have to solve the equation.
+
+For $E=\sup\|q(t)\|_{H^{4/3}}$ small enough that also $S q$ lies in the coefficient ball, D20a (7) gives
+
+\fitmath{\begin{aligned}
+ \|R_j\|_{H^{-1/2}}
+ &\le\|(1-S)B(q)\|_{H^{-1/2}}
+       +\|B(q)-B(Sq)\|_{H^{-1/2}}\\
+ &\lesssim \lambda^{-5/6}\|B(q)\|_{H^{1/3}}
+                   +\|q-Sq\|_{H^{1/2}}\\
+ &\lesssim E\lambda^{-5/6}.
+\end{aligned}}{(2)}
+The gain uses the support of $1-\chi(\xi/\lambda)$. Both contributions have discarded the cancellation of the constant coefficient part. This estimate suffices for D20c.
+
+The following improvement is a spatial statement on each slice, valid even before any spacetime estimate. For an arbitrary small $H^{4/3}$ slope $q$, with $e=\|q\|_{H^{4/3}}$, we prove for $0<b\le1$
+
+\fitmath{\sum_{j\ge0} 2^{(5/3-b)j}\|R_j\|_{H^{b-1}}
+                \lesssim_b (|p|+e)e^2 .}{(3)}
+At $b=1/2$ the exponent is $7/6$. For paths use (3) at fixed time. No interchange of the sum and the time supremum is implicit.
+
+\subsection*{2. Two cancellations}
+It suffices to treat one term $A(q)\partial_i q$ in $B(q)$, with $A$ a component of the first row of D14a (4). Write $a=A(q)-A(0)$, $w=\partial_i q$ for the component being differentiated, and $\Delta=|p|+e$. On the slope ball under consideration $|DA|\lesssim\Delta$ and the higher derivatives are bounded. D20a (4) gives
+
+\fitmath{\|a\|_{H^{4/3}}\lesssim\Delta e .}{}
+Indeed $\partial_i a=DA(q)\partial_i q$, with $\|DA(q)\|_{\mathcal B_{1/3}}\lesssim\Delta$. The constant coefficient cancels in (1). The remainder is the sum of
+
+\fitmath{C_j=S(aw)-(Sa)(Sw),\qquad
+           D_j=(S A(q)-A(Sq))Sw .}{(4)}
+The first term is a difference of products. The second one measures the replacement of the original slope in the coefficient and may have arbitrarily high output.
+
+Let $K_\lambda(z)=\lambda^2 K(\lambda z)$ be the Schwartz kernel of $S$, normalized to have integral one. Write $\delta_z f(x)=f(x-z)-Sf(x)$ in this calculation. Then
+
+\fitmath{\begin{aligned}
+ C_j&=\int K_\lambda(z)\,\delta_z a\,\delta_z w\,dz,\\
+ |D_j|&\lesssim |Sw|\int |K_\lambda(z)|\,|\delta_z q|^2\,dz .
+\end{aligned}}{(5)}
+Expand the first product. In the second use Taylor's formula about $Sq$ and integrate the linear term to zero. No sign condition is needed on $K_\lambda$. All segments lie in the coefficient ball since $e$ is small and the kernel norms are uniform.
+
+For $\mu_l=2^l$ put
+
+\fitmath{d_j(f)=\sum_{l\ge0}2^{-|j-l|/6}\mu_l^{4/3}\|P_l f\|_2,
+ \qquad H_j=d_j(a)d_j(q)+e\,d_j(q)^2 .}{}
+Young and Cauchy--Schwarz give $\sum_j H_j\lesssim\Delta e^2$. For the full row add the finitely many such sequences.
+
+\subsection*{3. Outputs near and above the cutoff}
+For $f=a,q$ and $L=1+\lambda|z|$, the following three bounds suffice,
+
+\fitmath{\begin{aligned}
+ \|\delta_z f\|_\infty&\lesssim L\lambda^{-1/3}d_j(f),\\
+ \|\delta_z f\|_4&\lesssim L\lambda^{-5/6}d_j(f),\\
+ \|\delta_z\partial_i f\|_2&\lesssim L\lambda^{-1/3}d_j(f).
+\end{aligned}}{(6)}
+On input $l$, the translation minus the cutoff costs $C L\min(1,\mu_l/\lambda)$ on any of the three spatial spaces, by integration against $K_\lambda$ and Bernstein. Relative to $\mu_l^{4/3}\|P_l f\|_2$ the remaining factors are $\mu_l^{-\alpha}$ with $\alpha=1/3,5/6,1/3$. After factoring out $\lambda^{-\alpha}$ the decay is $1-\alpha$ on $l\le j$ and $\alpha$ on $l>j$. This includes the ball.
+
+Apply (6) to (5). Use the first and last estimates on $C_j$, and the first twice on $D_j$ with $\|Sw\|_2\lesssim e$. This gives
+
+\fitmath{\|C_j\|_2+\|D_j\|_2\lesssim\lambda^{-2/3}H_j .}{(7)}
+On $|\xi|\ge\lambda/4$, the $H^{b-1}$ cost for $b\le1$ is at most $C_b\lambda^{b-1}$ times (7). The bound uses no upper support assumption on the composed coefficient.
+
+There is a direct check at half order. Use the $L^4$ and gradient bounds from (6) on $C_j$ and use the $L^4$ and supremum bounds on the two differences in $D_j$. Thus
+
+\fitmath{\|R_j\|_{4/3}\lesssim \lambda^{-7/6} H_j .}{}
+The inclusion $L^{4/3}\subset H^{-1/2}$ follows by duality from D16b \S{}1. For the other orders one must also examine the low outputs.
+
+\subsection*{4. Two large inputs returning to low frequency}
+For $|\xi|\le\lambda/4$ the multiplier of $C_j$ in the convolution of $\widehat a$ and $\widehat w$ is
+
+\fitmath{\chi(\xi/\lambda)-
+          \chi(\eta/\lambda)\chi((\xi-\eta)/\lambda).}{}
+If either input has radius at most $\lambda/4$, the other has radius at most $\lambda/2$, and the multiplier vanishes. Thus in this output region one can replace both inputs in $C_j$ by their tails after $S_{j-3}$, using zero for negative cutoffs. The tail norms in $L^2$ are bounded respectively by
+
+\fitmath{C\lambda^{-4/3}d_j(a),\qquad
+        C\lambda^{-1/3}d_j(q).}{}
+For the second bound apply one spatial derivative on each input block above the cutoff. Both follow by summing the blocks with $l\ge\max(0,j-2)$.
+
+Cauchy--Schwarz in the Fourier convolution bounds $|\widehat C_j|$ there by $C\lambda^{-5/3}d_j(a)d_j(q)$. For $D_j$ use (5), the $L^4$ bound in (6) twice and $Sw$ in $L^2$. This controls its full spatial $L^1$ norm. Hence
+
+\fitmath{\sup_{|\xi|\le\lambda/4}|\widehat R_j(\xi)|
+                 \lesssim\lambda^{-5/3}H_j .}{(8)}
+With the unitary spatial Fourier transform and $d\xi=\rho\,d\rho\,d\omega$,
+
+\fitmath{\int_0^{\lambda/4} (1+\rho^2)^{b-1}\rho\,d\rho
+      \lesssim_b
+      \begin{cases}
+       \lambda^{2b},&b>0,\\
+       1+j,&b=0 .
+      \end{cases}}{}
+Combining with (7) proves (3). At $b=0$ this argument gives the additional factor $\sqrt{1+j}$ on a single block. D20e identifies the part of the graph coefficient that produces it.
+
+For each continuous slope path as in D20a the tails in (3) tend to zero uniformly in time. Indeed the paths of $q$ and $a$ have compact range in $H^{4/3}$. The corresponding sequences $d_j$ therefore have compact range in $\ell^2$. This gives a uniform tail for $H_j$ by Cauchy--Schwarz. The examples in D20f vary the data with the cutoff.
+
+\clearpage
+\section*{D20c $\cdot$ Comparison at a common terminal time}
+\subsection*{1. Which evolutions are used}
+Let $\Phi_\tau(X)$ denote the ordinary trace at time $\tau$ of the smooth solution from smooth Sobolev data $X$ at zero. Only D14a solutions enter this notation. We prove on the small segment of D20a, for either orientation from zero to $t_*$,
+
+\fitmath{\|X_j(t_*)-\Phi_{t_*}(S_j D)\|_{\mathcal H^{1/2}}
+       \le C\int_{[0,t_*]_{\rm seg}}\|R_j(t)\|_{H^{-1/2}}\,dt .}{(1)}
+Here $[a,b]_{\rm seg}$ always means the closed segment with these endpoints in increasing order. Recall that $X_j(t)=S_j G[t]$ and $R_j$ is D20b (1). Both the constant and the admissible slope size are uniform in the frequency and the location of the terminal time.
+
+Choose $C_S\ge1$ bounding all $S_j$ in $H^{4/3}$. Let $C_{14}\ge1$ bound the slope in $C_I H^{4/3}$ from the data by D14a (2), and let $c_{\rm sm}$ be a common slope threshold for D14a, D18a and D19b. Decrease $c_{\rm sm}$ if needed to satisfy the coefficient bounds of D20a. With $c_{19}$ the final domain threshold in D19a, choose $d_0$ sufficiently small that
+
+\fitmath{C_{14} C_S d_0<\min(c_{\rm sm},c_{19}).}{}
+Thus $X_j(t)$ has slope at most $C_S E$, and every smooth evolution from it of duration at most one has slope at most $C_{14}C_S E$. Both may be used as data for the final comparison. Only the initial states of the short evolutions come from the competitor.
+
+All these data are smooth in space in every Sobolev order by the cutoff or by D14a. Their higher norms can be arbitrarily large. No bound on them is used in (1). The smallness requirements allow arbitrary $L^2$ height.
+
+\subsection*{2. A single step}
+Take a step from $t$ to $t+h$ on the oriented segment to $t_*$. On this step compare the slopes
+
+\fitmath{v(s)=S_jq(s),\qquad
+     w(s)=q[\Phi_{s-t}(X_j(t))] .}{}
+Both slopes start at the same value. By D20a (6)--(7) on $q$ and on the smooth restart,
+
+\fitmath{\|v(s)-w(s)\|_{H^{1/3}}\lesssim E |s-t|,\qquad
+ \|v(s)-w(s)\|_{H^{4/3}}\lesssim E .}{}
+Indeed the derivative of $v$ is the projection of the original derivative. We do not use the solved equation on $v$. Interpolation at $1/2=(5/6)(1/3)+(1/6)(4/3)$ gives
+
+\fitmath{\|v(s)-w(s)\|_{H^{1/2}}\lesssim E|s-t|^{5/6}.}{}
+The difference of the ordinary states at the end of the step is exactly
+
+\fitmath{\begin{aligned}
+ X_j(t+h)-\Phi_h(X_j(t))
+ &=\int_t^{t+h}\big(V(v(s))-V(w(s))\big)\,ds\\
+ &\quad+\int_t^{t+h}(0,R_j(s))\,ds .
+\end{aligned}}{}
+Use (7) of D20a at $b=1/2$. Writing $\|\cdot\|_*$ for the $\mathcal H^{1/2}$ norm in this part gives
+
+\fitmath{\|X_j(t+h)-\Phi_h(X_j(t))\|_*
+ \le\int_{[t,t+h]_{\rm seg}}\|R_j(s)\|_{H^{-1/2}}\,ds
+                            + C E |h|^{11/6}.}{(2)}
+This estimate is uniform before either limiting process. In particular the term involving the actual defect has coefficient one and is integrated over the step.
+
+\subsection*{3. Transport before summing}
+Choose any monotone partition $0=t_0,\ldots,t_m=t_*$, put $h_l=t_{l+1}-t_l$ and $\delta=\max_l|h_l|$. Compare the terminal traces
+
+\fitmath{Y_l=\Phi_{t_*-t_l}(X_j(t_l)).}{}
+Set $A_l=\Phi_{h_l}(X_j(t_l))$, $B_l=X_j(t_{l+1})$, $\tau_l=t_*-t_{l+1}$. Time translation and uniqueness of smooth D14a solutions on the overlap imply
+
+\fitmath{Y_l=\Phi_{\tau_l}(A_l),\qquad
+        Y_{l+1}=\Phi_{\tau_l}(B_l).}{}
+Indeed the first solution started at $t_l$ already exists on the whole segment to $t_*$. Its restriction after $t_{l+1}$ agrees with the smooth solution from $A_l$. The same reasoning applies in decreasing time. The chart, plane and initial time coordinate direction are unchanged.
+
+By D18a (1), each difference costs at most $C_{18}\|B_l-A_l\|_*$. All differences are measured at $t_*$. Thus
+
+\fitmath{\begin{aligned}
+ \|X_j(t_*)-\Phi_{t_*}(S_jD)\|_*
+   &\le\sum_{l=0}^{m-1}\|Y_{l+1}-Y_l\|_*\\
+   &\le C_{18}\int_{[0,t_*]_{\rm seg}}\|R_j(s)\|_{H^{-1/2}}\,ds\\
+   &\quad+C E |t_*|\delta^{5/6}.
+\end{aligned}}{}
+Here $\sum_l |h_l|^{11/6}\le|t_*|\delta^{5/6}$. There is no iteration of the Lipschitz constant or of the admissible slope size. Let $\delta\downarrow0$ for fixed $j$. This proves (1), including $t_*=0$ trivially. In particular a chain rule for the rough solution map is unnecessary.
+
+\subsection*{4. Identification and the smallness interval}
+Combine (1) with D20b (2). Uniformly for terminal times on the small segment,
+
+\fitmath{\|S_j G[t_*]-\Phi_{t_*}(S_jD)\|_{\mathcal H^{1/2}}
+                  \lesssim E |t_*|\,2^{-5j/6}.}{(3)}
+By D20b (3) one can replace the right side by $C(|p|+E)E^2|t_*|\,2^{-7j/6}$. The assertion uses only that the bound tends to zero. Since $S_jD\to D$ in $\mathcal H^{7/3}$, the smooth outputs converge to $F[t_*]$ by D19d \S{}\S{}3--4. The projected competitor tends to $G[t_*]$ by its trace hypothesis. Equality in $\mathcal H^{1/2}$ identifies both entries of the original states, including the height at low frequency.
+
+Let $C_{19}\ge1$ bound $\sup_I\|dF(t)\|_{H^{4/3}}$ by $C_{19}E_0$ from D19a (3). Decrease the data constant $c$ of D20a so that it lies inside the D19 domain and
+
+\fitmath{C_{19}c<d_0/2.}{}
+By continuity there is a segment from zero with $\|q\|_{H^{4/3}}\le d_0$. On every such closed segment equality gives $\|q\|_{H^{4/3}}<d_0/2$. A first contact with $d_0$ is impossible. Apply this argument on each side of zero in $J$. This proves D20a (1) implies equality on $J$.
+
+In particular the spacetime bounds and stability of D19 now hold for every solution in this trace class with admissible data. Higher regularity follows by comparison with the same constructed solution at the higher order. No upper bound on the higher data norm is needed to choose the common interval.
+
+\clearpage
+\section*{D20d $\cdot$ Stability with a residual in the graph equation}
+\subsection*{1. A comparison requiring only bounded top traces}
+Let $J$ be a closed time segment of positive length from zero to $T\in[-1,1]$, in either direction. Take $1/6<b<5/6$. Suppose a distributional height $G$ and its distributional time derivative satisfy
+
+\fitmath{\begin{aligned}
+ (G,G_t)&\in L^\infty(J,\mathcal H^{7/3}),\qquad q=dG,\\
+ E&=\operatorname*{ess\,sup}_{J}\|q(t)\|_{H^{4/3}}\le d_0,\\
+ \partial_\alpha\mathcal J^\alpha(q)&=\mathfrak f,\qquad
+                       \mathfrak f\in L^1(J,H^{b-1}).
+\end{aligned}}{(1)}
+Use $d_0$ from D20c \S{}1. The source is the divergence density in the normalized coordinates. Use $dt,dx$ for its norm.
+
+\textbf{Proposition.} There are canonical traces continuous into $\mathcal H^{7/3-\eta}$ for every $\eta>0$ and weakly continuous into $\mathcal H^{7/3}$. For the D19a solution $F$ from any admissible data $D$,
+
+\fitmath{\|G-F\|_{\mathcal W^b(J)}
+    \lesssim_b \|G[0]-D\|_{\mathcal H^b}
+                     +\|\mathfrak f\|_{L^1_J H^{b-1}} .}{(2)}
+At $b=1/2$ one may add on the left
+
+\fitmath{\sup_{K\subset J}\left(h^{-1/20}\|G-F\|_{L^{20/3}_K L^5_x}
+             +h^{-3/56}\|G-F\|_{L^8_K L^{14/3}_x}\right),
+ \qquad h=|K|>0 ,}{}
+using closed intervals. The norm in (2) is D19a \S{}2 restricted to $J$ as detailed below. In particular if $\mathfrak f=0$ and $G[0]=D$, then $G$ equals $F$. Here the small bound is required on all of $J$. Weak continuity at the top order alone would not give the first-contact argument of D20c \S{}4.
+
+\subsection*{2. Traces and the sign of the source}
+Put $M=\mathcal M(q)$. By D20a \S{}3 this belongs to $L^\infty_J H^{4/3}$. In distributions,
+
+\fitmath{\partial_t M=(\partial_i\mathcal J^i(q)-\mathfrak f,
+                    \partial_1 q_{\rm t},\partial_2 q_{\rm t})
+              \in L^1_J H^{b-1}.}{}
+Subtract its time primitive as in D20a. This gives an absolutely continuous representative into $H^{b-1}$ on the closed segment. It takes values in the same closed $H^{4/3}$ ball at every time. Indeed approach any time from the full measure set and extract a weak limit at order $4/3$. The lower trace identifies that limit. This also proves weak continuity at the top order by uniqueness of every subsequential weak limit. Interpolation gives strong continuity into $H^r$ for $r<4/3$.
+
+In particular take $r=7/6$. Apply the inverse in D20a \S{}2 to this representative. It has small range in $L^\infty_x$ and the composition gives $q\in C_J H^{7/6}$, equal to the original slope almost everywhere. The preceding weak limit argument and interpolation apply to $q$ too, giving $\sup_J\|q\|_{H^{4/3}}\le E$. For $G$ itself use $G_t=q_{\rm t}$ and the same argument starting with the time primitive in $L^2$. This gives the claimed ordinary traces, still satisfying $q_{\rm sp}=\partial_xG$.
+
+The inverse is absolutely continuous along $M$ in $H^{b-1}$ by the averaged derivative formula of D20a \S{}3 and (4) there with $\delta=1/6$. Its difference quotient converges at almost every time since the primitive is differentiable there in $H^{b-1}$ and its multiplier converges in $\mathcal B_{1/6}$. The same reasoning applies to $\mathcal J(q)-\mathcal J(0)$. Thus (5) of D20a has right hand side $\mathfrak f$ in the first line. Solving gives
+
+\fitmath{\partial_t(G[t])=V(q)+(0,r),\qquad
+ r=(\varrho_q a_q^2 H_q^{00})^{-1}\mathfrak f,\qquad
+ \|r\|_{L^1_J H^{b-1}}\lesssim_b \|\mathfrak f\|_{L^1_J H^{b-1}} .}{(3)}
+The multiplier in (3) is negative. The spatial rows of the slope system are unchanged.
+
+\subsection*{3. A uniform bound for all the steps}
+For $X_j=S_j G[\,\cdot\,]$ we have
+
+\fitmath{X_j'=V(S_j q)+(0,R_j+S_j r)}{}
+almost everywhere. For fixed $j$ this is an absolutely continuous path into each integer trace space. Indeed project (3) before separating the two terms. The defect $R_j$ is the expression in D20b (1) at the given time.
+
+On a partition from $0$ to $T$ use the states $A_l,B_l$ of D20c \S{}3. Then
+
+\fitmath{\begin{aligned}
+ \sum_l\|B_l-A_l\|_{\mathcal H^b}
+ &\le \|R_j+S_jr\|_{L^1_J H^{b-1}}
+          + C_b|T|\big(\omega(\delta)+E\delta^\alpha\big),\\
+ \omega(\delta)&=\sup_{t,s\in J,\ |t-s|\le\delta}
+                            \|q(s)-q(t)\|_{H^b},\\
+ \alpha&=\min(1,4/3-b),
+\end{aligned}}{(4)}
+where $\delta$ is the mesh. To check this, on each step integrate as in D20c \S{}2. The change of $S_jq$ in $H^b$ is at most $C_S\omega(\delta)$. The smooth restart changes in that space by at most $C_b E\delta^\alpha$ by the $H^{1/3}$ derivative bound and interpolation with $H^{4/3}$. Use D20a (7) on their difference, which is zero at the start. Integrating and summing proves (4). By \S{}2, $\omega(\delta)\to0$.
+
+This argument bounds the sum of the errors made at the ends of the steps. For use below the error within a single step has the same bound with $|T|$ replaced by $\delta$ and the source integral restricted to the step. Its maximum tends to zero for fixed $j$ by absolute continuity of the integral. Both claims hold also for negative $T$.
+
+\subsection*{4. Transporting a whole time trace}
+For an ordinary pair $Y=(Y_0,Y_1)$ let $q[Y]=(Y_1,\partial_xY_0)$ in this section. Define $\mathcal N_b(Y)$ as the spatial $\ell^2$ norm of
+
+\fitmath{Z_{k,b}(Y_0)+Z_{k,b-1}(q[Y]),}{}
+where, with $M_k$ from D19a \S{}2,
+
+\fitmath{Z_{k,a}(z)=\mu_k^a\sup_J\|P_k z\|_2
+    +\mu_k^{a-5/6}\sup_{K\subset J}
+                M_k(|K|)^{-1}\|P_k z\|_{L^4_KL^\infty_x}.}{}
+For $Y=G[\,\cdot\,]$ this is $\|G\|_{\mathcal W^b(J)}$. For piecewise paths always use the specified second entry. We never take a time derivative of an indicator.
+
+Given the partition $\pi$, let $Y^\pi(t)$ be the smooth restart $\Phi_{t-t_l}(X_j(t_l))$ from the last node reached on the oriented segment to $t$. Use $X_j(t_l)$ at a node itself, including the final node. Smooth uniqueness on overlaps gives the telescoping identity
+
+\fitmath{\begin{aligned}
+ Y^\pi(t)-\Phi_t(X_j(0))
+  =\sum_{l:\ t_{l+1}\in[0,t]_{\rm seg}}
+     \big(&\Phi_{t-t_{l+1}}(B_l)\\
+          &-\Phi_{t-t_{l+1}}(A_l)\big).
+\end{aligned}}{(5)}
+For each $l$ the difference is used only on $[t_{l+1},T]_{\rm seg}$, and is zero elsewhere. Its $\mathcal N_b$ norm is at most $C_b\|B_l-A_l\|_{\mathcal H^b}$ by D19f (2) for the two smooth solutions. The thresholds of D20c are chosen to allow this use of D19. Indeed each observation interval meets the support in a subinterval, and $M_k(h)$ is increasing in $h$. Intersections of zero length contribute only to the trace. Translation of the starting time preserves the norms. At $b=1/2$ the two additional height norms have the same restriction property by D18a (1).
+
+Take the triangle inequality in (5) and apply (4). This uses a single stability constant for the whole partition. In particular it preserves the interval supremum inside the square sum.
+
+\subsection*{5. Both limits and the uniqueness class}
+First fix $j$. By the last bound of \S{}3, $Y^\pi$ tends uniformly in $\mathcal H^b$ to $X_j$ as the mesh tends to zero. At each fixed spatial output the corresponding norms in \S{}4 converge, by Bernstein and $h^{1/4}/M_k(h)\le1$. Fatou in $k$ now gives
+
+\fitmath{\mathcal N_b\big(X_j-\Phi_{\cdot}(S_j G[0])\big)
+      \lesssim_b \|R_j\|_{L^1_J H^{b-1}}
+                              +\|S_jr\|_{L^1_J H^{b-1}} .}{(6)}
+For the extra mixed norms at half order, uniform trace convergence implies $L^2$ convergence of heights on $J\times\mathbb R^2$. Take a subsequence converging almost everywhere. Fatou in space, then in time, works on every $K$ with the same null set. Take the supremum in $K$ last. This proves the same estimate there.
+
+Now let $j\to\infty$. D20b (3) gives $\|R_j\|_{L^1_J H^{b-1}}\lesssim_b  |T|(|p|+E)E^2 2^{-(5/3-b)j}$. The projected source converges in $L^1_J H^{b-1}$ by strong spatial convergence and domination. The initial trace belongs to the D19 domain by \S{}2 and the small bound in (1). Thus the smooth solutions in (6) converge by D19d to the solution from $G[0]$. Moreover $X_j\to G[\,\cdot\,]$ uniformly in $\mathcal H^b$ by the bounded top norm. Apply the same fixed output and Fatou arguments. Finally compare the solution from $G[0]$ with $F$ by D19f (1)--(2). This and (3) prove (2).
+
+For zero residual and matching initial data the initially weak top traces therefore coincide with the continuous top traces of $F$. This variant assumes a small essential supremum for the slope. The main uniqueness statement D20a uses only initial smallness because the competitor there has continuous top traces. The comparison in (2) is against an exact unforced solution. It does not assert well-posedness of a forced equation.
+
+\clearpage
+\section*{D20e $\cdot$ Which part of the tilt enters at order zero}
+\subsection*{1. A uniform version of the error estimate}
+Write $q=(v,z)$ with $z$ a spatial gradient. Retain the conventions $\ell=C^{-T}p$, $\ell=(\ell_0,\ell_{\rm sp})$. All norms of components are positive. For $\lambda=2^j$ and $0\le b\le1$ set
+
+\fitmath{\Lambda_b(j)=\left(\sum_{k=0}^j2^{-2b(j-k)}\right)^{1/2},
+ \qquad
+ D_b(j,e)=|\ell_{\rm sp}|+(|\ell_0|+e)\Lambda_b(j).}{}
+Then for each nonzero sufficiently small slope with $e=\|q\|_{H^{4/3}}$,
+
+\fitmath{\sum_{j\ge0}\frac{2^{(5/3-b)j}}{D_b(j,e)}
+                       \|R_j(q)\|_{H^{b-1}}\lesssim e^2 .}{(1)}
+Here $R_j(q)=S_j B(q)-B(S_jq)$ is D20b (1). The constant is uniform on the stated interval of $b$ and the compact plane family. The zero slope has zero defect. At fixed $b>0$ the weight $D_b(j,e)$ is comparable to $|p|+e$ with constants allowed to depend on $b$.
+
+At $b=0$, $\Lambda_0(j)=\sqrt{1+j}$. A derivative on the output removes this factor from the spatial part of the quadratic term. The time component of the tilt can produce nonzero mean at quadratic order. Even over the horizontal plane a low velocity can produce it at cubic order. D20f shows that for each sufficiently small $\epsilon>0$ and all sufficiently large dyadic $\lambda$,
+
+\fitmath{\sup_{\|q[D]\|_{H^{4/3}}\le\epsilon}
+      \|R_j(q[D])\|_{H^{b-1}}
+       \simeq \lambda^{b-5/3}\epsilon^2 D_b(j,\epsilon) .}{(2)}
+The supremum here is over smooth Sobolev data. The tests are made on an initial slice of actual solutions. They do not assert sharpness for time integrals or for the change in a solution after propagation. In particular $b=0$ here is a spatial estimate only.
+
+\subsection*{2. The quadratic term in graph coordinates}
+For this calculation put $\zeta=\ell_{\rm sp}$, regarded as a column by Euclidean identification. Use the spatial metric, shift and squared lapse
+
+\fitmath{\begin{aligned}
+ g&=I_2+\zeta\otimes z+z\otimes\zeta+z\otimes z,\\
+ \beta&=g^{-1}(v \zeta+(\ell_0+v)z),\\
+ n^2&=1-2\ell_0 v-v^2+g(\beta,\beta).
+\end{aligned}}{(3)}
+These follow from $\mathbf g_q$ in the normalized chart. The time row of the inverse is $(-1,\beta)/n^2$. Set $P=n^2g^{-1}-\beta\otimes\beta$. Then D14a (4) gives the acceleration
+
+\fitmath{B(q)=2\beta\cdot\partial_x v+P^{ij}\partial_i z_j .}{(4)}
+At zero the linear parts of $\beta$ and $P$ are $v\zeta+\ell_0 z$ and $-2\ell_0 v I_2-\zeta\otimes z-z\otimes\zeta$ respectively. Since $\partial_i z_j=\partial_j z_i$,
+
+\fitmath{\begin{aligned}
+ B(q)&=\operatorname{div}z+B_{\rm sp}(q)+B_{\rm t}(q)
+                               + A_2^i(q)\partial_i q,\\
+ B_{\rm sp}(q)&=\zeta\cdot\partial_x(v^2-|z|^2),\\
+ B_{\rm t}(q)&=2\ell_0(z\cdot\partial_x v-v\operatorname{div}z).
+\end{aligned}}{(5)}
+The last coefficient is the Taylor remainder in $(2\beta,P)$. It satisfies $A_2^i(0)=0$, $|DA_2^i(q)|\lesssim |q|$ and $|D^2A_2^i(q)|\lesssim1$. The expansion uses the spatial gradient constraint only. It therefore applies to the smoothed slope as well. In particular $\operatorname{div}z$ cancels in the defect.
+
+At $z=0$ we will also use the exact values
+
+\fitmath{\beta=v \zeta,\qquad n^2=1-2\ell_0v-(1-|\zeta|^2)v^2.}{}
+Here $\zeta=D_p^{-1}p_{\rm sp}$ and $1-|\zeta|^2=(1+|p_{\rm sp}|^2)^{-1}$ is uniformly positive.
+
+\subsection*{3. Proof of the uniform bound}
+On the temporal quadratic term and the Taylor remainder in (5), use D20b \S{}\S{}2--4 with $|\ell_0|+e$ in place of $|p|+e$. The first derivatives of their coefficients are bounded by $C(|\ell_0|+e)$ and the second derivatives are uniformly bounded. Write $U_j$ for their combined defect. D20b (7)--(8) give a sequence $h_j\ge0$, $\sum_j h_j\lesssim (|\ell_0|+e)e^2$, with
+
+\fitmath{\|U_j\|_2\lesssim \lambda^{-2/3}h_j,\qquad
+ \sup_{|\xi|\le\lambda/4}|\widehat U_j(\xi)|
+                                      \lesssim\lambda^{-5/3}h_j.}{}
+Use the first estimate for $|\xi|>\lambda/4$. At lower frequencies integrate over the unit ball and dyadic annuli of radius $\mu_k\le\lambda$. On the latter the area factor after the square root is $O(\mu_k)$ and the Sobolev weight costs $O(\mu_k^{b-1})$. Hence
+
+\fitmath{\|U_j\|_{H^{b-1}}\lesssim
+             \lambda^{b-5/3}\Lambda_b(j)h_j .}{(6)}
+There is no factor blowing up as $b\downarrow0$ outside the stated sum.
+
+For the spatial quadratic term the defect is $\zeta\cdot\partial_x W_j$, with
+
+\fitmath{W_j=S_j(v^2-|z|^2)-(S_jv)^2+|S_jz|^2 .}{}
+The support of $\widehat W_j$ has radius at most $4\lambda$. The identity D20b (5) on each square and the $L^4$ increment bound D20b (6) yield
+
+\fitmath{\begin{aligned}
+ \|W_j\|_2&\lesssim\lambda^{-5/3}d_j(q)^2,\\
+ \|\zeta\cdot\partial_x W_j\|_{H^{b-1}}
+   &\lesssim|\zeta|\lambda^{b-5/3}d_j(q)^2 .
+\end{aligned}}{}
+At $b=0$ the derivative suffices even on the lowest block. Divide these bounds and (6) by the weights in (1) and sum. The resulting estimate includes the upper bound in (2), since $D_b(j,e)$ increases with $e$.
+
+\clearpage
+\section*{D20f $\cdot$ Sharpness on initial traces of smooth solutions}
+\subsection*{1. A purely spatial tilt contribution}
+Use $\lambda=2^j$, $\zeta=\ell_{\rm sp}$ and the exact coefficients of D20e (3)--(4). Take a real Schwartz function $f$ with smooth radial, nonnegative, nonzero Fourier transform supported in $3<|\xi|<4$. Let $\psi$ be real Schwartz with $\psi(0)=1$ and Fourier support in the ball of radius $1/4$. Write
+
+\fitmath{r=\kappa\epsilon,\qquad a=r\lambda^{-1/3},
+                        \qquad y=\lambda x .}{}
+Here $\kappa>0$ is fixed small. All data used below have smooth Sobolev heights and velocities with $\|q[D]\|_{H^{4/3}}\le\epsilon$. Indeed a high slope $a f(y)$ or $a(\partial_i f)(y)$ costs at most $C a\lambda^{4/3-1}=Cr$, and the low velocity costs $C r$. Choose $\kappa$ once for this list and then take $\epsilon$ small for D14a. The graphs are exact solutions on $[-1,1]$ with $Q\ge Q_p/2$ there. We evaluate the defect at time zero.
+
+First set $D_0=0$, $D_1=a f(y)$. At $z=0$ the formula $B(q)=2v\zeta\cdot\partial_x v$ is exact. Since the high input is killed by $S_j$, the entire error is
+
+\fitmath{R_j(x)=a^2\lambda
+           \big[S_0(\zeta\cdot\partial_y(f^2))\big] (y).}{(1)}
+On a fixed small annulus inside the unit disk, $|\widehat{f^2}|$ is bounded below by continuity at zero. On the sector $|\zeta\cdot\xi|\ge|\zeta||\xi|/2$ the derivative has size comparable to $|\zeta|$ in these rescaled variables. Plancherel and the factor $\lambda^{-1}$ in spatial $L^2$ give
+
+\fitmath{\|R_j\|_{H^{b-1}}\gtrsim
+                \epsilon^2|\zeta|\lambda^{b-5/3},
+                      \qquad 0\le b\le1 .}{(2)}
+For $\zeta=0$ this lower bound is vacuous.
+
+\subsection*{2. A nonzero mean for every plane}
+To test the other term in D20e (2), choose $c=r$ if $\ell_0\ge0$ and $c=-r$ otherwise. Set $v_0(x)=c\psi(x)$ and prescribe the two data
+
+\fitmath{D_0^\pm=\frac a\lambda f(y),\qquad
+       D_1^\pm=v_0(x)\pm a f(y) .}{}
+Both projected slopes are $(v_0,0)$. In particular their $B(S_jq)$ terms cancel. Take half the difference of the two defects, denoted by $R^{\rm odd}$.
+
+For the expansion at a constant background $(s_0,0)$ put
+
+\fitmath{m_0=1-|\zeta|^2,\qquad d(v)=\ell_0+m_0v,\qquad
+ K_v=d(v)I_2-v\zeta\otimes\zeta .}{}
+Differentiating (3)--(4) of D20e at $v=s_0$, $z=0$, gives
+
+\fitmath{\begin{aligned}
+ \beta(v,0)&=v\zeta,\qquad D_v\beta(v,0)=\zeta,\quad
+                       D_z\beta(v,0)=K_v,\\
+ D_vP(v,0)&=-2d(v)I_2-2v\zeta\otimes\zeta .
+\end{aligned}}{(3)}
+Indeed the derivative of $g^{-1}$ on an increment $w$ is $-\zeta\otimes w-w\otimes\zeta$. Multiplication by $v\zeta$ and addition of $(\ell_0+v)w$ give the third identity.
+
+Keeping the terms odd under the sign change, the two terms linear in $a$ before projection are
+
+\fitmath{2a\lambda v_0\zeta\cdot(\partial_y f)(y)
+           +2a f(y)\zeta\cdot\partial_x v_0 .}{}
+Their supports miss the output ball of radius $2\lambda$ since $3\lambda-1/4>2\lambda$. The terms with one high derivative and one high undifferentiated factor are $a^2\lambda L(v_0(x),y)$, where
+
+\fitmath{L(v,y)=2K_v(\partial f,\partial f)(y)
+                 + f(y)\,D_vP(v,0):\partial^2 f(y).}{(4)}
+Here $\partial$ in the profile is spatial in $y$.
+
+\subsection*{3. Uniformity as the tilt tends to zero}
+Freeze $v_0$ at $c$ in (4). The expansion of \S{}2 yields
+
+\fitmath{\frac{R^{\rm odd}(y/\lambda)}{a^2\lambda}
+          =S_0\big(L(c,\cdot)+\mathcal E\big)(y),
+ \qquad
+ \|\mathcal E\|_{L^1_y}\lesssim a+r/\lambda .}{(5)}
+Indeed the Taylor remainder after a first derivative of either coefficient is bounded by $C a^2(|f|+|\partial f|)^2$. When multiplied by a high derivative, division by $a^2\lambda$ costs $Ca$ times a fixed integrable profile. When multiplied by $\partial_xv_0$ the cost is $Cr/\lambda$. Terms linear in the high spatial slope times $\partial_xv_0$ are even. Finally $|v_0(y/\lambda)-c|\lesssim r|y|/\lambda$ and the first moments of all the profiles in (4) are finite. This proves (5) with no restriction relating $\epsilon$ to the tilt or to $\lambda$.
+
+By (3) and spatial integration by parts,
+
+\fitmath{\int L(c,y)\,dy
+   =\int (2K_c-D_vP(c,0))(\partial f,\partial f)\,dy
+   =4d(c)\int|\partial f|^2\,dy .}{}
+The two anisotropic matrices cancel here. Our choice of sign and the lower bound on $m_0$ give $|d(c)|\gtrsim|\ell_0|+r$. The first absolute moment of $L(c,\cdot)$ is at most $C(|\ell_0|+r)$. Thus $|\widehat{L(c,\cdot)}|$ is bounded below by $c_1(|\ell_0|+r)$ on a fixed disk $|\xi|\le c_2<1$. On this disk the cutoff equals one. Increase the fixed lower threshold for $\lambda$ so that (5) costs less than half this bound. Rescaling the Fourier transform gives
+
+\fitmath{|\widehat{R^{\rm odd}}(\xi)|
+       \gtrsim \frac{a^2}{\lambda}(|\ell_0|+r),
+                    \qquad |\xi|\le c_2\lambda .}{(6)}
+The constants are uniform across the compact family. In particular the low velocity supplies the lower bound at $p=0$.
+
+\subsection*{4. The frequency sum in the lower bound}
+Integrate (6) in the inhomogeneous $H^{b-1}$ norm. For a fixed integer $C_0$ with $2^{-C_0}\le c_2$, use the ball and the annuli of outer radii $2^k$ through $k=j-C_0$. The integral of the squared weight on each such annulus is bounded below by $c\,2^{2bk}$ for $0\le b\le1$. For $j\ge 2C_0+1$,
+
+\fitmath{\sum_{k=0}^{j-C_0}2^{2bk}
+       \gtrsim_{C_0} \sum_{k=0}^j2^{2bk}
+       =\lambda^{2b}\Lambda_b(j)^2 .}{}
+Indeed shifting down by $C_0$ loses at most $2^{2C_0}$ on the later terms, and the ball controls the finitely many earlier ones. Therefore
+
+\fitmath{\|R^{\rm odd}\|_{H^{b-1}}
+      \gtrsim \epsilon^2 (|\ell_0|+\epsilon)
+                    \lambda^{b-5/3}\Lambda_b(j).}{(7)}
+At least one of the two data has defect norm at least the left hand side. Taking the larger bound in (2) and (7) proves the lower bound in D20e (2).
+
+For instance at $b=1/2$, uniformly over this family,
+
+\fitmath{\sup_{\|q[D]\|_{H^{4/3}}\le\epsilon}
+       \|R_j(q[D])\|_{H^{-1/2}}
+              \simeq \epsilon^2(|p|+\epsilon)\,2^{-7j/6}.}{}
+The inhomogeneous order zero trace instead measures an acceleration in $H^{-1}$ and can retain the square root of the number of low frequency annuli. The spatial tilt term alone has no such growth.
+
+These lower bounds concern the acceleration of the projected graph relative to the equation evaluated at its projected data. Even if a large defect occurs on a slice, (1) of D20c is one-sided. It gives no lower bound for the accumulated change in the terminal state.
+
+In fact, once D20c identifies $G$ with $F$, we also have
+
+\fitmath{\sup_{t\in J}\|S_j G[t]-\Phi_t(S_jD)\|_{\mathcal H^{1/2}}
+                    \lesssim E_0\,2^{-11j/6}.}{(8)}
+Insert $F[t]$. The term $(S_j-1)F[t]$ is supported above $\lambda$. Taking a spatial derivative on the height there, D19a (3) gives the gain $4/3-(-1/2)=11/6$ from the slope. The other term costs at most $C\|(1-S_j)D\|_{\mathcal H^{1/2}}$ by D19f (1), with the same gain. This argument would be circular in D20c.
+
+\subsection*{5. A purely high input on the horizontal plane}
+To see the effect of the low velocity, take $p=0$ and restrict the data to $S_j q=0$. Then $q$ has no frequencies below $\lambda$. If $\|q\|_{H^{4/3}}\le\epsilon$, the $L^\infty,L^2$ bounds for $q$ and the $L^2$ bound for $\partial_x q$ are respectively $C\epsilon\lambda^{-1/3}$, $C\epsilon\lambda^{-4/3}$ and $C\epsilon\lambda^{-1/3}$, by Bernstein and summation. The linear term is killed. The other terms in D20e (5) start at cubic order and give
+
+\fitmath{\|\widehat R_j\|_\infty
+            \lesssim \|q\|_\infty\|q\|_2\|\partial_x q\|_2
+            \lesssim \epsilon^3\lambda^{-2}.}{}
+The support now has radius at most $2\lambda$, yielding $\|R_j\|_{H^{-1/2}}\lesssim\epsilon^3\lambda^{-3/2}$.
+
+This rate is attained. Take $D_0=a f(y)/\lambda$, $D_1=a f(y)$ with $f$ from \S{}1. At $p=0$,
+
+\fitmath{B(q)=\operatorname{div}z+
+ \frac{2v z\cdot\partial_x v-v^2\operatorname{div}z-
+                (z\otimes z):\partial_x z}{1+|z|^2} .}{}
+Consequently $R_j(y/\lambda)/(a^3\lambda)$ equals $S_0(C_f/(1+a^2|\partial f|^2))$ with
+
+\fitmath{C_f=2 f|\partial f|^2-f^2\Delta f-
+                \partial^2 f(\partial f,\partial f).}{}
+The error from replacing the denominator by one is $O(a^2)$ in $L^1_y$. Integration by parts gives
+
+\fitmath{\int C_f=\int(4 f+\tfrac12\Delta f)|\partial f|^2<0 .}{}
+Indeed on Fourier triples $\xi+\eta+\theta=0$ in the shell $3<|\cdot|<4$, $4-|\xi|^2/2<0$ and $-\eta\cdot\theta=(|\eta|^2+|\theta|^2-|\xi|^2)/2>0$. The three Fourier factors are nonnegative and positive on an open set of triples near an equilateral triple. Thus on a fixed small annulus the rescaled output has a uniform positive Fourier magnitude. The lower bound is $c a^3\lambda^{-1/2}$, as claimed.
+
+\clearpage
+\section*{D20g $\cdot$ A shorter proof by restarting the constructed solution}
+\subsection*{1. Direct comparison in the ordinary trace class}
+Here is a second proof of D20a after its chain rule. Write $\Pi_\tau X$ for the D19a trace from $X$ at time $\tau$, and $\|\cdot\|_*=\|\cdot\|_{\mathcal H^{1/2}}$. We use no uniqueness for rough solutions.
+
+For $h,\tau,h+\tau\in I$, if $X,\Pi_h X$ are in the open D19a domain at $s=7/3$, then
+
+\fitmath{\Pi_\tau(\Pi_h X)=\Pi_{h+\tau}X.}{(1)}
+Indeed approximate $X$ strongly by smooth data. Their traces at $h$ converge strongly by D19a, so eventually belong to the same domain. For these data (1) holds by D14a uniqueness on the overlap, which contains the segment from $h$ to $h+\tau$. Pass to the limit by D19a at both starts.
+
+Work on a closed segment from zero with $\sup\|q(t)\|_{H^{4/3}}\le d$, $q=dG$. Take $d$ so small that $C_{19}d<c_{19}$ and all slopes used below lie in the D20a coefficient ball. Here $C_{19}\ge1$ bounds the slope growth by D19a (3) and $c_{19}$ is its data threshold. For any step in the segment compare $q(t+s)$ to $w_t(s)=q[\Pi_s G[t]]$, between $0$ and $h$. They start together. Their difference is $O(d|h|)$ in $H^{1/3}$ by D20a (6)--(7), and $o(1)$ in $H^{4/3}$ uniformly in $t$ as $|h|\to0$. Indeed the two paths depend jointly continuously on $(t,s)$ on a compact set by (1) of D20a and continuity of the D19a map. Interpolate at $1/2$, then integrate D20a (7), to get
+
+\fitmath{\|G[t+h]-\Pi_hG[t]\|_*
+ \lesssim\int_{[0,h]_{\rm seg}}\|q(t+s)-w_t(s)\|_{H^{1/2}}\,ds
+                       =o(|h|^{11/6}).}{(2)}
+Partition from zero to $t_*$ into $m$ equal steps $h$. By (1) and D19f (1) successive values of $\Pi_{t_*-t}G[t]$ differ by at most a constant times (2). Their sum of differences tends to zero in norm. Thus $G[t_*]=\Pi_{t_*}D$ for either sign. Take $C_{19}E_0<d/2$ to exclude first contact with $d$ by continuity. This proves uniqueness.
+
+Even a uniform bound $C\|X-Y\|_*^{6/11}$ for differences of propagated traces at $\|X-Y\|_*\le1$ would suffice here, retaining the top continuity and other D19a hypotheses. Each transported error would be $o(|h|)$ by (2). This observation concerns only the comparison step.
+
+\clearpage
+\section*{Timelike graphs with two spatial variables}
+Work in harmonic graph coordinates. Write $m=\operatorname{diag}(-1,1,1)$, $\bar m=m+dz^2$, $X=(t,x,\phi)$, $Q(p)=1+m^{-1}(p,p)$ and $\mathbf g=m+d\phi\otimes d\phi$. The upward normal is $\nu=Q(d\phi)^{-1/2}(-m^{-1}d\phi,1)$. Use $\mathbf D,\mathbf R$ on spacetime, $g,\nabla,k$ on a slice, $T=-n\mathbf g^{-1}dt$, $n^{-2}=-\mathbf g^{00}$. The second form of the graph is $\Theta=Q(d\phi)^{-1/2}\partial^2\phi$. Greek indices run from $0$ to $2$, spatial indices from $1$ to $2$. The orthonormal frame $e_a$ has $a=0,1,2$ and $e_0$ future pointing. A component norm is positive. The contraction $\Theta_{\alpha\beta}\Theta^{\alpha\beta}$ is signed.
+
+Use $u=x\cdot\omega-t$ in the flat model, $\omega\in\mathbb S^1$. For a future optical function $L'=\mathbf g^{-1}du$, $b^{-1}=-T(u)$, $L=bL'=T+N$. A section has dimension one. Its outgoing second form has zero trace-free part, and the coefficient of $(\operatorname{tr}\chi)^2$ in Raychaudhuri is one. With $\mathbf R(X,Y,U,V)=\mathbf g(X,([\mathbf D_U,\mathbf D_V]-\mathbf D_{[U,V]})Y)$, Gauss gives $\mathbf R_{\alpha\beta\mu\nu}=\Theta_{\alpha\mu}\Theta_{\beta\nu}-\Theta_{\alpha\nu}\Theta_{\beta\mu}$. Keep $\mathbf{Ric}_{LL}=-\mathbf g^{-1}(\Theta(L,\cdot),\Theta(L,\cdot))$ on a minimal graph. The corrected phase $\widetilde u$ need not be optical.
+
+\subsection*{Coordinates near a plane}
+Allow $|p|\le A_1$, $Q_p=Q(p)\ge q_1>0$. Write $\phi=c_0+p\cdot(t,x)+f$. Define $D_p=(I_2+p_{\rm sp}p_{\rm sp}^T)^{1/2}$, $n_p=\sqrt{Q_p}/\det D_p$ and $\beta_p=p_0D_p^{-2}p_{\rm sp}$. Set
+
+\fitmath{y=C(t,x)=(n_pt,D_p(x+\beta_pt)),\quad
+ F=f\circ C^{-1},\quad q=d_yF,\qquad \ell=C^{-T}p .}{}
+Thus $C^TmC=m+p\otimes p$, $\det C=\sqrt{Q_p}$. This preserves the slices. Rename $y=(t,x)$. Here $q$ denotes the \textbf{perturbation slope}. For $p=0$ it is $d\phi$. The ambient unit vertical is $Z$. Suppressing a constant translation, set
+
+\fitmath{X(y)=Ey+ZF(y),\qquad Ey=(C^{-1}y,\ell(y)),\qquad E_v=E+Z\otimes v.}{}
+Taking ambient inner products and resolving $Z$ into its tangent and normal components gives
+
+\fitmath{\begin{aligned}
+ \mathbf g_v &=m+\ell\otimes v+v\otimes\ell+v\otimes v,\quad H_v=\mathbf g_v^{-1},\\
+ U_v &=H_v(\ell+v),\qquad a_v=Q(p+C^Tv)^{-1/2},\\
+ Z&=E_vU_v+a_v\nu_v,\qquad 1-(\ell+v)(U_v)=a_v^2 .
+\end{aligned}}{}
+Here $\nu_v$ is the upward normal at physical slope $p+C^Tv$. Use $\mathbf g=\mathbf g_q$, $\varrho=\sqrt{|\det\mathbf g|}=Q_p^{-1/2}/a_q$, $dV_{\mathbf g}=\varrho\,dt\,dx=n\,dt\,d\mu_g$. Resolving $\partial^2X$ gives $\Theta=a_q\partial q$, $\mathbf\Gamma^\alpha_{\mu\nu}=U_q^\alpha\partial_\mu q_\nu$. Minimality is $H_q^{\mu\nu}\partial_{\mu\nu}F=0$, hence $\square_{\mathbf g}w=H_q^{\mu\nu}\partial_{\mu\nu}w$ for a scalar. Solving for $\partial_t q_{\rm t}$ and using $\partial_t q_i=\partial_i q_{\rm t}$ gives $\partial_t q=J^i(q)\partial_iq$ with analytic coefficients on a uniform small ball. No minimality equation is imposed on a smoothed graph.
+
+\subsection*{Norms}
+Use $s=2+\gamma$ for \textbf{height} regularity. Slope order is $1+\gamma$. Use smooth inhomogeneous spatial blocks $P_j$, $j\ge0$, with the ball at zero and $\mu_j=2^j$, $S_j=\sum_{k\le j}P_k$, $q_j=P_jq$. Take $S_j$ from dilates of a smooth real even cutoff equal to one on the unit ball and zero outside the ball of radius two. Use $S_{-1}=0$. Spatial Fourier transform is unitary. Unless a geometric measure is specified use $dt\,dx$ with time norm outermost and the full spatial plane.
+
+\fitmath{B(t)^2=\sum_{j\ge0}\mu_j\|q_j(t)\|_\infty^2,\qquad
+ \mathcal I(J)=\int_J B(t)^2\,dt,\qquad
+ \varepsilon=\sup_J\|q(t)\|_{H^{1+\gamma}} .}{}
+An upper bound may replace $\varepsilon$. Dependence on the compact plane family, $\gamma$ and fixed smooth cutoffs is allowed. Bounds in D01 must be independent of higher smooth norms, dyadic frequencies, the length of the interval and the trace time.
+
+\end{document}

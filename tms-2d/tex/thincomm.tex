@@ -1,0 +1,698 @@
+\section{The commutator with a thin average}\label{sec:thincomm}
+
+We prove \eqref{eq:massnext}. Taking the absolute value
+of the kernel costs $\eta^{-1}$. On a component of the
+second fundamental form the cost is $\eta^{-1/2}$ at one
+radius and $\eta^{-1/6}$ in the square sum at slope order
+$4/3$. We give examples for each of these powers.
+
+Keep the smooth graph of Section~\ref{sec:reconstruction}
+in normalized harmonic graph coordinates, $E\le e_*$,
+$\mathcal I(J)\le1$, $0<|J|\le1$. Fix $0<\eta<1/16$ with
+$E(|\ell_0|+E)\le c\eta$ as in \eqref{eq:masshyp}.
+Take $j\in\mathcal A=\{j\ge1:8\eta r_j\le |J|\}$,
+$r=r_j=2^{-j}$ and $d=\eta r$. Use the earlier closed
+half for $\iota=1$, the later one for $\iota=-1$ and
+each sign separately at the midpoint. Write
+$\mathcal T=\mathcal T_j^\iota$ for the normalized
+operator in Section~\ref{sec:thinaverage}.
+
+For $w=w_{ab}=\Theta(e_a,e_b)$, $c=0,1,2$, put
+\begin{equation}\label{eq:tcost}
+ N_{c,j}^\iota(w)=
+ \|[e_c,\mathcal T_j^\iota]w\|_{L^1(J^\iota,L^2_x)},
+ \qquad [e_c,\mathcal T]=e_c\mathcal T-\mathcal T e_c .
+\end{equation}
+Recall $\mathfrak d$ from \eqref{eq:trmodulus} and $H_\sigma$
+from \eqref{eq:reconnorm}. Each input block has its own
+time supremum on $J$.
+
+\begin{proposition}\label{prop:thincomm}
+The kernel relative to graph volume satisfies
+\eqref{eq:massnext}. For every component $w$ and
+$1/3\le\sigma\le7/8$ we have
+\begin{equation}\label{eq:tcmain}
+\begin{aligned}
+ N_{c,j}^\iota(w)&\lesssim\eta^{-1/2}\mathcal I(J)\mathfrak d(r),\\
+ \left(\sum_{j\in\mathcal A}\mu_j^{2\sigma}
+                  N_{c,j}^\iota(w)^2\right)^{1/2}
+    &\lesssim\max(1,\eta^{\sigma-1/2})\mathcal I(J)H_\sigma .
+\end{aligned}
+\end{equation}
+Constants are uniform in $\sigma,\eta,j,J$ and higher
+norms, for fixed profiles, cutoffs and plane bounds.
+\end{proposition}
+
+\subsection{The kernel in graph volume}\label{sec:tckernel}
+
+Write $P=(t,x)$, $R=(s,y)$, $h=(\tau,z)=R-P$,
+$\mathcal W=B(t)^2+B(s)^2$. Put
+\[
+ f=\psi-\alpha(P)\psi_0,\qquad
+ K=k(\iota\vartheta^0/\eta) f(\vartheta_{\rm sp}),
+ \qquad Z^\iota=(d\,r^2)^{-1}K .
+\]
+Use $dV_{\bg}(R)=\varrho(R)\,ds\,dy=n\,ds\,d\mu_g$.
+The adjoint at $R$ is $-e_c-\Div_{\bg}e_c$. Indeed
+$\Div_{\bg}e_c=\varrho^{-1}\partial_\alpha(\varrho e_c^\alpha)$.
+By \eqref{eq:thinsupport} there is no boundary term,
+even when $P$ is on a face. Differentiate first at fixed
+$R$, one-sided at the ends of the half. This proves
+the first identity of \eqref{eq:massnext}. Applying the
+commutator to $1$ gives its last identity since $\mathcal T1=0$.
+
+With $\Xi_c=(e_c^P+e_c^R)\vartheta$ and $\xi=\Xi_c^0$,
+the full kernel satisfies
+\begin{equation}\label{eq:tckernel}
+\begin{aligned}
+ d\,r^2\mathcal C_c^\iota
+  ={}&(\iota/\eta) k' f\,\xi+k\,\partial f\cdot(\Xi_c)_{\rm sp}\\
+     &+K(\Div_{\bg}e_c)(R)-(e_c\alpha) k\psi_0 .
+\end{aligned}
+\end{equation}
+Here $\partial f$ differentiates the spatial profile alone.
+The last three terms cost $C\mathcal W$ by
+\eqref{eq:thinmain}, \eqref{eq:fullframe} and
+\eqref{eq:masspiece}. The first costs
+$C(\mathcal W+\eta^{-1}\min_{[t,s]_*}B^2)$ by
+\eqref{eq:thinsegment}, since $|\tau|\le3d$.
+This proves \eqref{eq:massnext}. In particular
+\[
+ \int|\mathcal C_c^\iota(P,R)|\,dV_{\bg}(R)
+ \lesssim \eta^{-1}B(t)^2+
+          d^{-1}\int_{d/2}^{3d} B(t+\iota v)^2\,dv .
+\]
+On the plane the commutator vanishes.
+
+By the zero integral we may use $\delta_h w(P)$ for
+$w(R)$ throughout. For fixed $h$ use \eqref{eq:trbounds}
+and integrate in $t\in J^\iota\cap(J-\tau)$, where
+$\int\mathcal W\,dt\le2\mathcal I(J)$. The displacement
+box has volume $O(d\,r^2)$. Thus the last three terms cost
+$C\mathcal I(J)\mathfrak d(r)$ in \eqref{eq:tcost}.
+Estimating the first in the same way loses $\eta^{-1}$.
+
+\subsection{Testing a time derivative in space}\label{sec:tctest}
+
+Set $D_l=\mathfrak d(r_l)$, so that
+$\mu_l D_l=\sum_{m\le l}\mu_m b_m+\mu_l\sum_{m>l} b_m$,
+with $b_m$ as in \eqref{eq:srcnorm}. We give the
+spatial estimate needed when a time derivative falls on $w$.
+
+\begin{lemma}\label{lem:tctest}
+Let $l\ge j$. For any smooth kernel supported in
+$|y-x|\le r$ with
+\begin{equation}\label{eq:tctest}
+ |L(x,y)|\le M r^{-2},\qquad
+ |\partial_y L(x,y)|\le M r^{-2}(\mu_l+\beta(y)),
+ \qquad \|\beta\|_2\le1 ,
+\end{equation}
+where $M,\beta\ge0$, we have for every $s\in J$
+\begin{equation}\label{eq:tctested}
+ \left\|\int L(x,y)\partial_s w(s,y)\,dy\right\|_{L^2_x}
+             \lesssim M\mu_l D_l .
+\end{equation}
+The kernel is held fixed in the differentiation.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:reconmaps} write $w=A^i\partial_i q$,
+$A^i=A^i(q,e)$ smooth. Then
+$\|\partial A^i\|_2+\|\partial\varrho\|_2\lesssim E$
+including time. Indeed $\|\partial s_k\|_2\lesssim E$
+by the solved equation before projection. In
+\eqref{eq:framerecurrence} the new terms cost
+$C E\|q_k\|_\infty$ in $L^2$. Bounded transition
+products and summation give $\|D_{\alpha,k}\|_2\lesssim E^2$.
+Use the Gram derivative in \eqref{eq:srck} and
+$\mathbf\Gamma=U_q\otimes\partial q$ in the limit.
+
+For the part $A^i\partial_i s_l$, use
+$\|\partial_x s_l\|_\infty+\|\partial_s\partial_x s_l\|_2
+\lesssim\mu_l D_l$ by spatial Bernstein on the input
+blocks, including the ball. The differentiated product
+is bounded in $L^2$ by $C\mu_l D_l$.
+For $Q^+=q-s_l$ use
+\[
+ \partial_s(A^i\partial_i Q^+)
+ =(\partial_s A^i)\partial_i Q^+-(\partial_i A^i)\partial_s Q^+
+                       +\partial_i(A^i\partial_s Q^+).
+\]
+The first two terms cost $CE D_l$ in $L^1$.
+Integrate the last one by parts. The product
+$\beta|\partial_s Q^+|$ costs $C D_l$ in $L^1$.
+The spatial box $r^{-2}\mathbf1_{|z|\le r}$ acts on
+$L^2$ at cost $C$ and from $L^1$ to $L^2$ at cost
+$C/r\le C\mu_l$. This proves \eqref{eq:tctested}.
+\end{proof}
+
+\subsection{The projected increments at the second endpoint}\label{sec:tcproj}
+
+For each $l\ge0$ set
+\begin{equation}\label{eq:tcweights}
+ \mathcal B_l(s)=\mu_l^{-1/2}\Lambda_l(s),\qquad
+ I_l=\|\mathcal B_l\|_{L^2(J)},\qquad
+ \sum_l I_l^2\lesssim\mathcal I(J) .
+\end{equation}
+The last estimate follows from \eqref{eq:blocktime}.
+We retain the index of the chord and that of the frame
+increment separately.
+
+Put $v=s_j(P)$, $\Delta X=X(R)-X(P)$ and
+$\pi=\pi_P$. Keep the full frame at $P$ and decompose
+$\xi=\sum_{l\ge j}\xi_l$ by
+\begin{equation}\label{eq:tcproj}
+\begin{aligned}
+ r\xi_j&=\big((e_c^P\pi)\Delta X+
+         \pi(\bar e_c^{(j)}(R)-\bar e_c(P))\big)^0,\\
+ r\xi_l&=\big(\pi(\bar e_c^{(l)}(R)-\bar e_c^{(l-1)}(R))\big)^0,
+                      \qquad l>j .
+\end{aligned}
+\end{equation}
+All $\partial_R$ derivatives hold $P$ fixed. On the
+displacement box of \eqref{eq:masspiece}, \eqref{eq:nearby}
+from $s$ along the segment and the tail at $R$ give
+\begin{equation}\label{eq:tcvariation}
+ |s_l(R)-v|+|q(R)-v|+\mu_l^{-1}\Lambda_l(s)
+                  \lesssim r\Lambda_j(s),\qquad l\ge j .
+\end{equation}
+Indeed $\sum_{k>j}\|q_k(s)\|_\infty\le r\Lambda_j(s)$
+and $\mu_l^{-1}\Lambda_l(s)$ decreases with $l$.
+
+For $l>j$ we have a row $\mathsf U_l(P,R)$ such that
+\begin{equation}\label{eq:tcrow}
+ r\xi_l=\mathsf U_l q_l(R)^T,\qquad
+ |\mathsf U_l|\lesssim r\Lambda_j(s),\qquad
+ |\partial_R \mathsf U_l|\lesssim\Lambda_l(s).
+\end{equation}
+By \eqref{eq:frameincrement} and \eqref{eq:projectnormal}
+the projected normal term has a factor $s_l(R)-v$ besides
+$q_l(R)$. In the other term $C_l-C_{l-1}$ is linear in
+the Gram increment with coefficients
+depending smoothly on the two Gram matrices, by the mean
+value formula. The increment contains two copies of $q_l$.
+After extracting one copy, each product has a factor
+bounded by $C r\Lambda_j(s)$ by \eqref{eq:tcvariation}.
+The remaining factors are bounded and each first
+derivative costs $C\Lambda_l(s)$ by \eqref{eq:framejets}.
+
+\subsection{The two estimates for an increment}\label{sec:tcinc}
+
+For $l\ge j$ set $a_{jl}=(r\mu_l)^{-1/2}$ and
+$\mathcal V_l=|\xi_l|+\mu_l^{-1}|\partial_R\xi_l|$.
+For $l>j$ the bounds are
+\begin{equation}\label{eq:tcinc}
+\begin{aligned}
+ \mathcal V_l&\lesssim a_{jl}\mathcal B_j(s)\mathcal B_l(s),\\
+ \|\mathcal V_l(P,P+h)\|_{L^2_x}
+     &\lesssim r^{-1/2}\mathcal B_j(s)\mu_l^{-1} b_l .
+\end{aligned}
+\end{equation}
+Indeed \eqref{eq:tcrow} gives
+\[
+ \mathcal V_l\lesssim\Lambda_j(s)(|q_l(R)|+\mu_l^{-1}|\partial q_l(R)|)
+\]
+by \eqref{eq:tcvariation}. Use \eqref{eq:blocktime}
+at $l,l-1$ in the first bound, and \eqref{eq:reconnorm}
+at fixed $h$ in the second.
+
+At the bottom level $\mathcal V_j\lesssim\mathcal W$. For the
+value use \eqref{eq:thinmain} and sum \eqref{eq:tcinc}.
+For the derivative, \eqref{eq:movingprojection} bounds
+the derivative of the first term of $r\xi_j$ by
+\[
+ C\big(|\mathsf A_j(P)|+|\partial s_j(P)|\,|q(R)-v|\big)
+          \lesssim\mathcal W .
+\]
+The derivative of the projected partial column costs
+$C(|\mathsf A_j(R)|+|s_j(R)-v|\,|\partial s_j(R)|)$
+by \eqref{eq:normalframe} and \eqref{eq:projectnormal}.
+Use \eqref{eq:thinlow} and \eqref{eq:tcvariation} again.
+
+For $l>j$ we claim
+\begin{equation}\label{eq:tcproduct}
+ \|\mathcal V_l(P,P+h)\delta_h w(P)\|_{L^2_x}
+ \lesssim a_{jl}\mathcal B_j(s)
+        (\mathcal B_l(s)+\mathcal B_l(t))D_l .
+\end{equation}
+At each endpoint split $w=A^i\partial_i s_l+
+A^i\partial_i(q-s_l)$ as in Lemma~\ref{lem:tctest}.
+At time $s'$ the first term costs $C\Lambda_l(s')$
+in supremum norm. Use the second line of \eqref{eq:tcinc}
+on this product and $b_l\le D_l$. For the second term
+use its $L^2$ bound $C D_l$ and the first line.
+At $l=j$ use $C\mathcal W D_j$ by \eqref{eq:trbounds}.
+
+\subsection{The derivative of the time profile}\label{sec:tctime}
+
+It remains to estimate the first term of \eqref{eq:tckernel}.
+For $d\mu_l>1$ use \eqref{eq:tcproduct} directly with
+factor $\eta^{-1}$. For $d\mu_l\le1$ write
+\begin{equation}\label{eq:tctime}
+ (\iota/\eta) k'f=r\partial_s K
+   +(\iota/\eta) k'f(1-r\partial_s\vartheta^0)
+   -k\,\partial f\cdot r\partial_s\vartheta_{\rm sp}.
+\end{equation}
+By \eqref{eq:thinvolume} the time row is that of
+$\widehat e^{-1}(I_3+U_v\otimes\zeta)$, with
+$\zeta=q(R)-v$. By \eqref{eq:thinrow} and
+$|U_v^0|\lesssim|\ell_0|+E$ we have
+$|1-r\partial_s\vartheta^0|\lesssim E(|\ell_0|+E)\lesssim\eta$.
+Thus the last two terms of \eqref{eq:tctime} cost $C$
+on the box. Summing $|\xi_l|$ before using
+\eqref{eq:trbounds} gives $C\mathcal I(J)D_j$ for their
+contribution to \eqref{eq:tcost}.
+
+Integrate $r\partial_s K$ by parts at fixed $P,y$,
+using the interior support. In the measure
+$(d\,r^2)^{-1}ds\,dy$ this leaves
+\[
+ -r K\,\partial_s\big(\xi_l\varrho(R)(w(R)-w(P))\big).
+\]
+When the derivative falls on $\xi_l$, use
+\eqref{eq:tcproduct} with factor $r\mu_l$, or
+$C\mathcal W D_j$ at $l=j$.
+
+For the density use $\sum_{l\ge j}|\xi_l|\lesssim\mathcal W$.
+At fixed $t,s$
+the spatial average satisfies
+\begin{equation}\label{eq:tcdensity}
+ \left\|r^{-2}\int_{|y-x|\le r}|\partial_s\varrho(s,y)|
+                    |w(s,y)-w(t,x)|\,dy\right\|_{L^2_x}
+       \lesssim r^{-1}E D_j .
+\end{equation}
+Use Cauchy--Schwarz in $y$, the global bound for
+$\partial_s\varrho$ from Lemma~\ref{lem:tctest} and
+\eqref{eq:trbounds} at each fixed $z=y-x$ for the
+second square integral. This pays for the factor $r$,
+giving a total cost $C\mathcal I(J)D_j$ after the
+time integrations.
+
+\subsection{Summation of the two frequency indices}\label{sec:tcsum}
+
+When the derivative falls on $w$, apply Lemma~\ref{lem:tctest}
+to $L=r^{-2}K\xi_l\varrho(R)$ at fixed $t,s$.
+Since $r|\partial_y K|\lesssim1$ by \eqref{eq:massK},
+we may take $\beta=|\partial_y\varrho(s)|$ for small
+$e_*$ and
+\[
+ M=C\mathcal W\quad(l=j),\qquad
+ M=C a_{jl}\mathcal B_j(s)\mathcal B_l(s)\quad(l>j).
+\]
+Indeed \eqref{eq:tcinc} includes the spatial derivative
+of $\xi_l$. With the factor $r$ the cost is
+$C r\mu_l M D_l$. This completes the list of derivatives.
+
+At fixed $\tau$ use Cauchy--Schwarz in
+$t\in J^\iota\cap(J-\tau)$ to get
+\[
+ \int\mathcal B_j(t+\tau)
+     (\mathcal B_l(t+\tau)+\mathcal B_l(t))\,dt\le 2 I_j I_l .
+\]
+Integrate in $\tau$ with $d^{-1}$ over length $O(d)$.
+Together the two ranges give
+\begin{equation}\label{eq:tcsum}
+\begin{aligned}
+ N_{c,j}^\iota(w)&\lesssim\mathcal I(J)D_j+
+                I_j\sum_{l>j}I_l\,p_{l-j}D_l,\\
+ p_n&=\min(2^{n/2},\eta^{-1}2^{-n/2}).
+\end{aligned}
+\end{equation}
+In fact $a_{jl}\min(r\mu_l,\eta^{-1})=p_{l-j}$.
+The positive bounds justify passage from finite sums
+to the full frame.
+
+Since $D_l\le D_j$ for $l>j$, summing the two geometric
+tails of $p_n$ proves the first line of \eqref{eq:tcmain}.
+For the second use
+\[
+ \sup_{n>0}2^{-\sigma n}p_n\le\max(1,\eta^{\sigma-1/2}),
+ \qquad
+ \|(\mu_l^\sigma D_l)_l\|_{\ell^2}\lesssim H_\sigma
+\]
+by \eqref{eq:trbounds}. Apply Cauchy--Schwarz to
+$\sum_l I_l\mu_l^\sigma D_l$, then take the square sum
+of the remaining $I_j$ using \eqref{eq:tcweights}.
+This proves Proposition~\ref{prop:thincomm}. Replacing
+$I_j I_l$ by $\mathcal I(J)$ before summing would cost
+a logarithm at $\sigma=1/2$.
+
+\subsection{The ordered quadratic term of the frame}\label{sec:tcordered}
+
+For the lower bounds we need the time entry of each
+projected column. Write $\pi_\circ=m^{-1}E^T\bar m$ for
+projection onto the fixed plane in \eqref{eq:plane}.
+For a covector field $\zeta$ with summable blocks set
+\begin{equation}\label{eq:tcordered}
+ T_c(\zeta)=\sum_{l\ge0}
+ \left((\mathsf S_{l-1}\zeta)_0+\tfrac12(P_l\zeta)_0\right)(P_l\zeta)_c .
+\end{equation}
+Thus $T_0(\zeta)=\zeta(\partial_t)^2/2$ by telescoping.
+The order of the blocks in the spatial entries matters.
+
+Whenever $\sum_l\|q_l\|_\infty\le C a$ with $a$ small,
+we have
+\begin{equation}\label{eq:tcframe}
+ (\pi_\circ\bar e)^0{}_c=\delta^0_c+a_0^2 T_c(q)+O(a^3),
+                  \qquad a_0=Q_p^{-1/2}.
+\end{equation}
+Indeed \eqref{eq:projectnormal} on the plane gives
+$\pi_\circ\nu_{s_l}=-a_{s_l}m^{-1}s_l^T$. Hence by
+\eqref{eq:projectstep} and the Gram increment in
+Section~\ref{sec:gramframe},
+\[
+\begin{aligned}
+ \pi_\circ V_\infty&=I_3-\sum_l a_{s_l}^2
+           (m^{-1}s_l^T)\otimes(q_lY_{l-1}),\\
+ C_\infty&=I_3+\tfrac12 a_0^2 m^{-1}\sum_l q_l^Tq_l+O(a^3).
+\end{aligned}
+\]
+Use $Y_l=I_3+O(a)$ in the sums and multiply the two
+matrices. The time row of $m^{-1}$ supplies the sign in
+\eqref{eq:tcframe}. The Gram correction removes half the
+diagonal term.
+
+For the tests below the slopes are obtained by
+Section~\ref{sec:reconrealize}. Their linear part has
+support in $|\xi|>2/r$. At fixed frequency parameters
+$q=a q^{\rm lin}+O(a^2)$ as in Section~\ref{sec:massleading}.
+The error is $O(a^2)$ also in the sum of block supremum
+norms by Bernstein. The partial slopes through $j$ are
+$O(a^2)$ with first derivatives, so $\pi_P-\pi_\circ=O(a^2)$
+and $\mathsf A_j(P)=O(a^4)$ by \eqref{eq:framerecurrence}.
+Thus the projection error on the difference of the two
+columns is $O(a^3)$. The moving projection also costs
+$O(a^3)$ by \eqref{eq:movingprojection} since $\epsilon_F=O(a)$.
+
+\subsection{An example for the absolute kernel}\label{sec:tcabsolute}
+
+\begin{proposition}\label{prop:tcabsolute}
+On every allowed plane, at each $j\ge1$ and for all
+sufficiently small $\eta$, there are smooth graphs on
+$J=[-4d,4d]$ satisfying \eqref{eq:masshyp} with
+$B(s)^2\simeq a^2/r$ throughout $J$. At $P=(0,0)$
+for both signs and all $c$ simultaneously,
+\begin{equation}\label{eq:tcabsolute}
+ \int|\mathcal C_c^\iota(P,R)|\,dV_{\bg}(R)
+       \gtrsim\eta^{-1} B(0)^2 .
+\end{equation}
+For each sign the kernel has size at least
+$c'\eta^{-1}B(0)^2/(d\,r^2)$ on a set of volume
+comparable to $d\,r^2$ common to all three columns.
+\end{proposition}
+
+Take real Schwartz $g$ with $g(0)=1$ and smooth even
+nonnegative Fourier transform compactly supported in
+$2<|\xi|<3$, $\xi_1\xi_2>0$. Define real $H_i$ by
+$\widehat H_i(\xi)=\widehat g(\xi)/(\mathrm i\xi_i)$ on
+this support and zero elsewhere. Thus $\partial_i H_i=g$
+for each $i$, without summation. Use
+\begin{equation}\label{eq:tcabsdata}
+ F(0,x)=a r H(x/r),\qquad q_{\rm t}(0,x)=a g(x/r),
+                 \qquad a=c_*\eta r^{1/3}.
+\end{equation}
+For $G_H=(g,\partial_x H)$ let $L_c(H;Z)$ denote
+$T_c(G_H(\cdot/r))(rZ)$. Only blocks $j+1,j+2$ occur,
+with symbols independent of $j$ after rescaling. Thus
+\[
+ L_0(H;Z)=\tfrac12 g(Z)^2,\qquad
+ L_i(H_i;Z)=\tfrac12 g(Z)^2 .
+\]
+Fix $Z_*\ne0$ with $\psi(Z_*)\ne0$. Then $|g(Z_*)|<1$
+by the open set where $\widehat g>0$. For $H=H_1+b H_2$
+both spatial differences $L_i(H;Z_*)-L_i(H;0)$
+are affine in $b$. For $i=1$ the constant term is nonzero,
+and for $i=2$ the linear coefficient is nonzero.
+Choose $b\in\{1,2,3\}$ avoiding both zeros. Fix this $H$.
+
+\subsection{The lower bound on a set of positive volume}\label{sec:tcpatch}
+
+Solve at unit spatial scale and rescale as in
+Section~\ref{sec:thinscale}. For small fixed $c_*$ the
+smooth graph hypotheses and \eqref{eq:masshyp} hold.
+Uniformly for $s\in J$,
+\begin{equation}\label{eq:tcabsscale}
+\begin{aligned}
+ E&\simeq ar^{-1/3},\qquad B(s)^2\simeq a^2/r,\\
+ \sum_l(\|q_l(s)\|_\infty+r\|\partial q_l(s)\|_\infty)
+      &\lesssim a .
+\end{aligned}
+\end{equation}
+For $l\le j$ use the rescaled $L^2$ bounds and Bernstein,
+giving $C a\mu_l r$ in the second line per block.
+Above $j$ the rescaled smooth bounds give arbitrary
+power decay in $\mu_l r$. One nonzero trace block
+persists over this time interval.
+
+At $P$ all blocks through $j$ vanish exactly. Thus
+$\pi_P=\pi_\circ$, $\mathsf A_j(P)=0$ and
+$|\partial s_j(P)|\lesssim a^2/r$ since the linear part
+of the solved equation projects to zero. In the variables
+$\vartheta=(\iota\eta b',Z)$ we have
+$|\epsilon_F|\lesssim ar$ and $h=r\vartheta+O(ar)$ by
+\eqref{eq:thinresolve}. The moving projection in
+\eqref{eq:movingprojection} costs $C a^3$.
+By \eqref{eq:tcabsscale} replacing the blocks at $R$ by
+those at $(0,rZ)$ costs $C a(a+\eta)$ in their absolute
+sum. By \eqref{eq:tcframe},
+\[
+ r\xi=a_0^2a^2\big(L_c(H;Z)-L_c(H;0)\big)+O(a^2(a+\eta)).
+\]
+Consequently \eqref{eq:tckernel} and $\alpha=O(a^2)$ give
+\begin{equation}\label{eq:tcpatch}
+ \frac{\eta^2 r^4}{a^2}\mathcal C_c^\iota
+  =\iota k'(b')\psi(Z)a_0^2
+          \big(L_c(H;Z)-L_c(H;0)\big)+O(a+\eta).
+\end{equation}
+Choose a neighborhood of $(b'_*,Z_*)$ with $k'(b'_*)\ne0$
+on which the three leading terms stay away from zero.
+As $dV_{\bg}=d\,r^2\mathfrak J\,db'\,dZ$ with
+$\mathfrak J\simeq1$ by \eqref{eq:thinvolume}, this proves
+Proposition~\ref{prop:tcabsolute}.
+
+\subsection{Two scales in the velocity data}\label{sec:tcsigned}
+
+The preceding test takes absolute values before integration.
+We now test \eqref{eq:tcmain} on the fields of the graph
+itself. Fix a spatial index $i$, without summation. Use
+\[
+ w^{(0)}=w_{ii},\qquad w^{(i)}=w_{0i}.
+\]
+
+\begin{proposition}\label{prop:tcsigned}
+For every allowed plane and $j\ge1$ take $M$ large dyadic,
+$0<\eta M\le c_0$ with $0<c_0\le(\log 2)/16$ fixed,
+and $J=[-4d,4d]$. There are smooth graphs satisfying
+\eqref{eq:masshyp} for which, for both signs and
+$c=0,i$,
+\begin{equation}\label{eq:tcsigned}
+\begin{aligned}
+ N_{c,j}^\iota(w^{(c)})&\gtrsim
+                  \sqrt M\,\mathcal I(J)D_j>0,\\
+ \mu_j^\sigma N_{c,j}^\iota(w^{(c)})&\gtrsim
+                  M^{1/2-\sigma}\mathcal I(J)H_\sigma .
+\end{aligned}
+\end{equation}
+The bounds also hold for the norm of
+$[e_0,\mathcal T]w_{ii}-[e_i,\mathcal T]w_{0i}$
+in place of $N_{c,j}^\iota(w^{(c)})$.
+\end{proposition}
+
+Write $\lambda=M/r$. Take $g$ as in
+Section~\ref{sec:tcabsolute} and $G$ real Schwartz,
+$G(0)=1$ with smooth even nonnegative Fourier transform
+supported in the unit ball. Prescribe
+\begin{equation}\label{eq:tcsigndata}
+ F(0,x)=0,\qquad
+ q_{\rm t}(0,x)=a\big(g(x/r)+M^{-1/2}G(x/r)\cos(\lambda x^i)\big).
+\end{equation}
+Apply Section~\ref{sec:massleading} at bandwidth $2\lambda$,
+taking $a$ small after $r,M,\eta$. This gives an exact
+graph with $Q\ge Q_p/2$ over $J$ since $4d\le4c_0/\lambda$.
+All linear blocks through $j$ vanish. The low group
+occupies only the two blocks above $j$. The two translates
+of the high group occupy a bounded number of blocks at
+$\lambda$, disjoint from the low group. We use the
+frequency separation in the ordered expression
+\eqref{eq:tcordered}.
+
+\subsection{The flat solution on the short interval}\label{sec:tcflat}
+
+Use $Y=y/r$, $\beta=\lambda s$ and $\chi=M Y^i$.
+Write $q^{\rm lin}=q^L+q^H$ for the flat solution with
+the two terms of \eqref{eq:tcsigndata} at unit amplitude.
+At $(s,y)=(\beta/\lambda,rY)$ we have
+\begin{equation}\label{eq:tcflat}
+\begin{aligned}
+ q^L_{\rm t}&=g(Y)+O(M^{-2}), \qquad q^L_{\rm sp}=O(M^{-1}),\\
+ q^H_{\rm t}&=M^{-1/2}G(Y)\cos\beta\cos\chi+O(M^{-3/2}),\\
+ q^H_i&=-M^{-1/2}G(Y)\sin\beta\sin\chi+O(M^{-3/2}).
+\end{aligned}
+\end{equation}
+The errors hold in $L^2_Y$ and $L^\infty_Y$ through one
+$\beta$ derivative for $|\beta|\le4c_0$. One spatial
+$Y$ derivative has the same costs for the low group and
+at most $M$ times the indicated costs for the high group.
+
+Indeed at frequency $\zeta$ dual to $Y$ the velocity
+multipliers are $\cos(\beta|\zeta|/M)$ and
+$\mathrm i\zeta\sin(\beta|\zeta|/M)/|\zeta|$. On the low support
+expand at zero. On the two high translates
+$|\zeta|/M=1+O(M^{-1})$ and $\zeta/|\zeta|$ differs from
+the corresponding signed axis by $O(M^{-1})$.
+Use Fourier $L^1$ and $L^2$ on the fixed envelopes,
+also after one $\beta$ derivative.
+
+Consequently, on the exact graphs with $a$ sufficiently small,
+\begin{equation}\label{eq:tcnorms}
+\begin{aligned}
+ \sup_J B^2&\lesssim a^2/r,\qquad \mathcal I(J)\lesssim\eta a^2,\\
+ D_j&\lesssim a\sqrt M,\qquad
+ H_\sigma\lesssim a\sqrt M\,\lambda^\sigma .
+\end{aligned}
+\end{equation}
+For the linear estimates the two groups cost $C$ and
+$C\sqrt M$ in the sum of the $b_l$, respectively,
+since $L^2_y$ contributes $r$ and a derivative costs
+$r^{-1}$ or $\lambda$. The squared supremum norms
+weighted by frequency cost $C/r$ in each group.
+For fixed parameters the $O(a^2)$ error in $C^1_s H^4_y$
+is summable in all these norms by Bernstein and geometric
+decay. Decrease $a$ to absorb it and meet all smallness
+conditions. No uniform lower bound on $a$ is required.
+
+\subsection{The surviving spatial moment}\label{sec:tcmoment}
+
+Put $X=x/r$, $Y=X+Z$ and abbreviate
+$T_c(s,y)=T_c(q^{\rm lin})(s,y)$. Define
+\[
+ V_0(s,y)=r\partial_i q^{\rm lin}_i(s,y),\qquad
+ V_i(s,y)=r\partial_i q^{\rm lin}_{\rm t}(s,y).
+\]
+These are the leading coefficients of $r w^{(c)}/(a a_0)$.
+With $t,X$ fixed and $s=\beta/\lambda$ put
+\begin{equation}\label{eq:tcmoment}
+ \mathcal H_c(\beta)=\int\psi(Z)
+        (T_c(s,rY)-T_c(t,rX)) V_c(s,rY)\,dZ .
+\end{equation}
+Uniformly in $t\in J$ and $X$, with $\epsilon_0=-1$,
+$\epsilon_i=1$, we claim
+\begin{equation}\label{eq:tcmomentvalue}
+\begin{aligned}
+ \mathcal H_c(\beta)&=\tfrac12\epsilon_c
+             \mathcal P(X)\sin\beta\cos\beta+O_{C^1_\beta}(M^{-1/2}),\\
+ \mathcal P(X)&=\int\psi(Z)g(X+Z)G(X+Z)^2\,dZ .
+\end{aligned}
+\end{equation}
+
+Indeed the mixed term of $T_c$ is exactly
+$q^L_{\rm t} q^H_c$. The high pair costs $C/M$ by the
+block count. The low pair is $g^2/2+O(M^{-2})$ for
+$c=0$ and $O(M^{-1})$ for $c=i$. The low part of
+$V_0$ costs $C/M$, while that of $V_i$ costs $C$.
+Its product with the difference of the two $T_i$ thus
+costs $C M^{-1/2}$. All bounds include one $\beta$
+derivative with $t$ held fixed.
+
+The leading high parts of $V_0,V_i$ are respectively
+$-\sqrt M G\sin\beta\cos\chi$ and
+$-\sqrt M G\cos\beta\sin\chi$. A single such harmonic
+against the low pair or the constant in $Z$ from $P$
+costs $O(M^{-1/2})$ after one spatial integration by
+parts. The mixed products leave respectively
+$-gG^2\sin\beta\cos\beta\cos^2\chi$ and
+$gG^2\sin\beta\cos\beta\sin^2\chi$. Replacing each
+square by $1/2$ costs $O(M^{-1})$ the same way.
+This proves \eqref{eq:tcmomentvalue}.
+
+\subsection{The signed lower bounds}\label{sec:tclower}
+
+We have $\mathcal P(0)>0$. Indeed $\widehat{gG^2}$ is
+nonnegative, nonzero and supported in $|\zeta|\le5$.
+On that ball $\widehat{\psi_0}>0$ by $\cos(5/4)>0$,
+and $\widehat\psi=|\zeta|^2\widehat{\psi_0}$.
+Fix a closed ball about zero where $\mathcal P$ has
+a strictly positive lower bound.
+
+Take the first term of \eqref{eq:tckernel} against
+$w^{(c)}(R)$ and multiply the result by $r^2/(a^3M)$.
+At fixed $r,M,\eta$ its limit as $a\to0$ is
+\begin{equation}\label{eq:tclimit}
+\begin{aligned}
+ &\frac{\iota a_0^3}{\eta M}\int k'(b)
+          \mathcal H_c(\lambda t+\iota M\eta b)\,db\\
+ &\qquad=-a_0^3\int k(b)\mathcal H_c'(\lambda t+\iota M\eta b)\,db .
+\end{aligned}
+\end{equation}
+In fact $r\xi/a^2\to a_0^2(T_c(R)-T_c(P))$ by
+Section~\ref{sec:tcordered}. In the limiting flat box
+$R=(t+\iota d b,r(X+Z))$, the density tends to one
+and $\alpha$ to zero. For fixed parameters use $s=t+\iota d b$, $y=r(X+Z)$
+also before the limit. The support \eqref{eq:thinsupport}
+lies in a fixed compact box in $(b,Z)$. Smooth convergence
+gives uniform limits there for $X$ in the fixed ball and
+$t$ in each closed half.
+
+The other three terms after scaling cost $C M^{-1/2}$
+by \eqref{eq:tcnorms} and $\|w^{(c)}\|_\infty\lesssim a\sqrt M/r$.
+After the integration by parts in \eqref{eq:tclimit},
+\eqref{eq:tcmomentvalue} gives for the full scaled output
+\[
+ -\tfrac12\epsilon_c a_0^3\mathcal P(X)
+       \int k(b)\cos(2\lambda t+2\iota M\eta b)\,db
+       +O(M^{-1/2})+o_{a\to0}(1).
+\]
+The phase in the cosine has absolute value at most
+$6c_0$ on the support. Fix $M$ sufficiently large, then take $a$
+small for the chosen parameters. The outputs have opposite
+signs. Each, and their difference, costs at least
+$c'\eta M a^3$ in $L^1_tL^2_x$ by the time length $4d$
+and spatial radius comparable to $r$. With
+\eqref{eq:tcnorms} this proves Proposition~\ref{prop:tcsigned}.
+
+\subsection{The next estimate for one-forms}\label{sec:tcnext}
+
+The same signed test works for $i=1,2$ simultaneously
+if we use $\cos(\lambda x^1)+\cos(\lambda x^2)$ in
+\eqref{eq:tcsigndata}. For each $i$ the transverse
+oscillation contributes only $O(M^{-1/2})$ to $V_0,V_i$
+since the derivative is in direction $i$. In the mixed
+product for $c=0$ the cross terms oscillate at
+$M(Z^1\pm Z^2)$ up to a constant phase. One integration
+by parts again suffices in \eqref{eq:tcmomentvalue}.
+
+For any sufficiently small $\eta$ choose $M$ dyadic with
+$c_0/2<\eta M\le c_0$. This forces $\eta^{-1/2}$ in
+the first line of \eqref{eq:tcmain} and $\eta^{\sigma-1/2}$
+in the second for $\sigma\le1/2$, already from one radius.
+For $\sigma>1/2$ fix one large $M$ and let $\eta$ tend to
+zero, choosing $a$ after $\eta$. The second bound then
+admits no uniform gain tending to zero. The estimates
+concern a bound valid for every component of the form on
+the given graph. Optimality of a regularity threshold for
+the nonlinear Cauchy problem is a separate question.
+
+For a fixed column $b$ let $w_a=w_{ab}$ and
+$G_{j,b}^\iota=(\mathcal T_j^\iota w_a)e^a$ in the full
+dual coframe. Recall $\mathcal L G=(\bD^\alpha G_\alpha,dG)$.
+The next step is to estimate
+\[
+ Z_j^\iota=\sum_b\|\mathcal L G_{j,b}^\iota\|_{L^1(J^\iota,L^2_x)} .
+\]
+With $I_l,p_n$ from \eqref{eq:tcweights} and \eqref{eq:tcsum},
+the bounds to prove are
+\begin{equation}\label{eq:tcnext}
+\begin{aligned}
+ Z_j^\iota&\lesssim\mathcal I(J)D_j+
+                 I_j\sum_{l>j} I_l p_{l-j}D_l,\\
+ \left(\sum_{j\in\mathcal A}\mu_j^{2\sigma}(Z_j^\iota)^2\right)^{1/2}
+     &\lesssim\max(1,\eta^{\sigma-1/2})\mathcal I(J)H_\sigma .
+\end{aligned}
+\end{equation}
+In using \eqref{eq:formcomm} we must keep both slots
+of the source in \eqref{eq:srcslots} and the derivative
+of the coframe at the center. The difference tested by
+Proposition~\ref{prop:tcsigned} occurs in the $0i$ curl
+of column $i$. Its contribution must be compared with
+the other terms before inferring a lower bound for the
+curl.

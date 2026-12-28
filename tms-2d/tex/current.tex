@@ -1,0 +1,237 @@
+\section{Energy of a one-form}\label{sec:current}
+
+\subsection{The stress current}\label{sec:formstress}
+
+Keep \eqref{eq:framehyp}, $\bg=\bg_q$, and use the frame of
+Proposition~\ref{prop:frame}. For a coordinate one-form $G$
+define
+\[
+ \mathcal L G=(f,\Omega),\qquad
+ f=\bD^\alpha G_\alpha=
+    \varrho^{-1}\partial_\alpha(\varrho H_q^{\alpha\beta}G_\beta),
+ \qquad \Omega=dG .
+\]
+All norms of the arrays are positive, with $dx$ on a slice and
+$dt$ on the outside.
+
+\begin{proposition}[Energy from one trace]\label{prop:formenergy}
+Let $J\subset I$ be a closed interval of positive length and
+$s\in J$ arbitrary. Let $G$ be locally $C^1$ on
+$J\times\mathbb R^2$ up to the faces, with $G(s)\in L^2_x$
+and $\mathcal L G\in L^1_J L^2_x$. Then $G\in C(J,L^2_x)$ and
+\begin{equation}\label{eq:formenergy}
+ \sup_{t\in J}\|G(t)\|_2
+   \lesssim e^{C\mathcal I(J)}
+    \big(\|G(s)\|_2+\|\mathcal L G\|_{L^1_J L^2_x}\big).
+\end{equation}
+The constant is uniform in $J,s$. There is no frequency
+restriction, and the curl may be nonzero.
+\end{proposition}
+
+For a real form put $Y=e_0$ and
+\[
+ S_{\alpha\beta}=G_\alpha G_\beta
+        -\tfrac12\bg_{\alpha\beta}H_q(G,G),\qquad
+ \mathfrak j^\alpha=-S^\alpha{}_\beta Y^\beta .
+\]
+For complex forms add the two real currents.
+Writing ${}^{(Y)}\pi_{\alpha\beta}=\bD_\alpha Y_\beta+\bD_\beta Y_\alpha$,
+we have for a real form
+\begin{equation}\label{eq:stressdiv}
+\begin{aligned}
+ \bD^\alpha S_{\alpha\beta}&=f G_\beta+G^\alpha\Omega_{\alpha\beta},\\
+ \varrho^{-1}\partial_\alpha(\varrho\mathfrak j^\alpha)
+ &=-fG(Y)-G^\alpha\Omega_{\alpha\beta}Y^\beta
+       -\tfrac12 S^{\alpha\beta}{}^{(Y)}\pi_{\alpha\beta}.
+\end{aligned}
+\end{equation}
+Indeed differentiation of the trace subtracts
+$G^\alpha\bD_\beta G_\alpha$. The torsion-free identity gives
+$\Omega_{\alpha\beta}=\bD_\alpha G_\beta-\bD_\beta G_\alpha$.
+The last contraction in \eqref{eq:stressdiv} sees only the
+symmetric part of the derivative of $Y$.
+
+With $v=G(e_0)$ and $w_i=G(e_i)$ the two source terms in the
+second line are $-fv+\sum_i w_i\Omega(e_0,e_i)$, and
+\[
+ \mathfrak j=\tfrac12(v^2+|w|^2)e_0-v\sum_i w_i e_i .
+\]
+Thus the current is future causal or zero. Write
+$\mathfrak j=A T+V$ with $V$ tangent to the slice. Then
+$|V|_g\le A=S(T,Y)$. To see coercivity write
+$Y=aT+W$, with $W$ spatial. For the pullback $G_{\rm sp}$
+to the slice,
+\[
+ A=\tfrac a2\big(G(T)^2+|G_{\rm sp}|_g^2\big)+G(T)G(W)
+          \simeq |G|^2 .
+\]
+Indeed $a>0$, $a^2-|W|_g^2=1$ and $a+|W|_g$ is bounded.
+The change from coordinate components to $(G(T),G_{\rm sp})$
+and its inverse are uniformly bounded.
+
+In graph coordinates $T=n^{-1}(\partial_t-\beta^i\partial_i)$
+and $\varrho=n\sqrt{\det g}$. Set
+\begin{equation}\label{eq:slicedensity}
+ h=\varrho\mathfrak j^0=\sqrt{\det g}\,A,\qquad
+ j^i=\varrho\mathfrak j^i=\varrho V^i-\beta^i h .
+\end{equation}
+Thus $h\,dx=S(T,Y)\,d\mu_g$. Since $n=1+O(\varepsilon)$,
+$\beta=O(\varepsilon)$ and $g=I_2+O(\varepsilon)$, the
+Euclidean length satisfies $|j|\le2h$ for small $\varepsilon$.
+By \eqref{eq:fullframe} and \eqref{eq:stressdiv},
+\begin{equation}\label{eq:currentbound}
+ h\simeq |G|^2,\qquad
+ |\partial_t h+\partial_i j^i|
+       \lesssim |\mathcal L G|\sqrt h+B(t)^2 h .
+\end{equation}
+All three bounds hold for the sum of the real currents.
+
+\subsection{Both time directions and spatial infinity}\label{sec:formtails}
+
+We prove Proposition~\ref{prop:formenergy} first on bounded
+regions. Put $t=s+\sigma\tau$ with $\sigma=\pm1$, $\tau\ge0$,
+stopping at the corresponding face of $J$. For $R>0$ and
+$L_0>R+4|J|$, take either of the regions
+\[
+ D_\tau=\{|x|<L_0-2\tau\},\qquad
+ D_\tau=\{R+2\tau<|x|<L_0-2\tau\}.
+\]
+Let $H(\tau)=\int_{D_\tau}h(t,x)\,dx$.
+All boundary circles have outward normal velocity $-2$,
+including the inner circle of the annulus. With $\nu_D$ the
+Euclidean outward unit normal,
+\[
+ H'(\tau)=\sigma\int_{D_\tau}(\partial_t h+\partial_i j^i)\,dx
+        -\int_{\partial D_\tau}(2h+\sigma j\cdot\nu_D)\,dS .
+\]
+The boundary integrand is nonnegative for both signs by
+\eqref{eq:slicedensity} and $|j|\le2h$. Equation
+\eqref{eq:currentbound} and Cauchy--Schwarz give
+\[
+ H'(\tau)\lesssim
+   \|\mathcal L G(t)\|_{L^2(D_\tau)}\sqrt{H(\tau)}
+                    +B(t)^2 H(\tau).
+\]
+Apply the integrating factor for the inequality on
+$\sqrt{H+\eta}$ and let $\eta\downarrow0$. This bounds
+$\sqrt{H(\tau)}$ by
+\[
+ C e^{C\mathcal I(J)}
+  \left(\|G(s)\|_{L^2(D_0)}
+   +\int_0^\tau\|\mathcal L G(s+\sigma \tau_1)\|_{L^2(D_{\tau_1})}\,d\tau_1\right).
+\]
+For balls let $L_0\to\infty$ and use monotone convergence
+at each time, then take the supremum. This proves
+\eqref{eq:formenergy} from the stated one-trace hypothesis.
+
+For annuli the same limit gives
+\begin{equation}\label{eq:formtails}
+ \sup_{t\in J}\|G(t)\|_{L^2(|x|>R+2|J|)}
+ \lesssim e^{C\mathcal I(J)}
+ \big(\|G(s)\|_{L^2(|x|>R)}
+      +\|\mathcal L G\|_{L^1_J L^2(|x|>R)}\big).
+\end{equation}
+The right side tends to zero by dominated convergence.
+Local continuity on compact cylinders now implies strong
+continuity on the full slice, completing the proof of
+Proposition~\ref{prop:formenergy}.
+
+In particular the mass $\int h(t,x)\,dx$ is absolutely continuous.
+To recover its signed variation between any two slices,
+integrate \eqref{eq:stressdiv} with a spatial cutoff equal
+to one on $|x|\le R$ and zero on $|x|\ge2R$.
+The cutoff derivative costs
+$C R^{-1}|J|\sup_J\|G(t)\|_2^2$ by $|j|\le2h$.
+Let $R\to\infty$ using the integrable majorant in
+\eqref{eq:currentbound}. This gives the difference of the
+two masses as the oriented integral of
+$\partial_\alpha(\varrho\mathfrak j^\alpha)$ against $dt\,dx$.
+
+\subsection{The Codazzi equations}\label{sec:codazzienergy}
+
+To see why we estimated the full derivative of the frame,
+write $w_b=G(e_b)$. For each pair $a,b$,
+\begin{equation}\label{eq:curlframe}
+ (dG)(e_a,e_b)=e_a w_b-e_b w_a-
+          G(\bD_{e_a}e_b-\bD_{e_b}e_a).
+\end{equation}
+Even in flat space one may keep $e_0=\partial_t$ and rotate
+the two spatial columns through angle $\varepsilon\sin(Mt)$.
+The multiplier in \eqref{eq:stressdiv} is unchanged, but
+$[e_0,e_1]$ has size $\varepsilon M$ at $t=0$. Thus the
+multiplier estimate alone would leave an uncontrolled
+coefficient in \eqref{eq:curlframe}.
+
+Now take the three one-forms $G^{(b)}=\Theta(\cdot,e_b)$.
+By \eqref{eq:gauss} and minimality,
+$\bD^\alpha\Theta_{\alpha\beta}=\bD_\beta\tr_{\bg}\Theta=0$.
+Consequently
+\begin{equation}\label{eq:codazziform}
+\begin{aligned}
+ \bD^\alpha G^{(b)}_\alpha&=
+          \Theta_{\alpha\gamma}(\bD^\alpha e_b)^\gamma,\\
+ (dG^{(b)})_{\alpha\beta}&=
+       \Theta_{\beta\gamma}(\bD_\alpha e_b)^\gamma
+       -\Theta_{\alpha\gamma}(\bD_\beta e_b)^\gamma .
+\end{aligned}
+\end{equation}
+Since the frame and its inverse are bounded,
+\[
+ \sum_b |G^{(b)}|^2\simeq|\Theta|^2,\qquad
+ \sum_b|\mathcal L G^{(b)}|\lesssim B(t)^2|\Theta| .
+\]
+Summing \eqref{eq:currentbound} over the columns thus gives
+a source bounded by $C B^2$ times the sum of their densities.
+One may add the current of $q=dF$ since $dq=0$ and
+$\bD^\alpha q_\alpha=\wave F=0$ by \eqref{eq:normalized}
+and harmonicity. The sum of all four densities is comparable
+to $|q|^2+|\partial_x q|^2$ by
+$\Theta=a_q\partial q$ and \eqref{eq:solved}.
+The ball argument in Section~\ref{sec:formtails} gives
+\begin{equation}\label{eq:slopeone}
+ \sup_{t\in J}\|q(t)\|_{H^1}
+       \lesssim e^{C\mathcal I(J)}\|q(s)\|_{H^1}
+       \qquad(s\in J).
+\end{equation}
+This is an estimate on a given solution. To reach the
+square sum required in \eqref{eq:goal} we still need
+estimates after spatial frequency projection.
+
+\subsection{The differentiated chord to be estimated}\label{sec:chordnext}
+
+The scalar bound \eqref{eq:sampling} concerns a comparison
+wave at one frequency. For one-forms the intended passage
+to a frequency band uses averages of chords of the immersion.
+We specify the first estimate needed in this passage.
+
+Let $r=2^{-j}$, $j\ge1$, $r\le c_*|J|$.
+Use $\iota=+1$ on the first closed half of $J$ and $\iota=-1$
+on the second. On each half take its own fixed smooth profile
+$K_\iota$ supported in $|\theta|\le H_*$, $\iota\theta^0\ge c>0$.
+For $P=(t,x)$ with $t$ in that half and $R=(t',y)$ with
+$t'\in J$, put
+\[
+ \pi_P=m^{-1}(\bar e^{(j)}(P))^T\bar m,\qquad
+ r\theta=\pi_P(X(R)-X(P)),\qquad
+ \mathcal K_{r,\iota}(P,R)=r^{-3}K_\iota(\theta).
+\]
+At the midpoint take the two definitions and derivatives
+separately from their respective sides. For a sufficiently
+large $C_0$ depending on the box take $C_0c_*\le1/4$.
+The next goal is
+\begin{equation}\label{eq:chordgoal}
+\begin{aligned}
+ |(e_b^P+e_b^R)\mathcal K_{r,\iota}(P,R)|
+ &\lesssim \|K_\iota\|_{C^1}r^{-3}
+       \mathbf 1_{\{|R-P|\le C_0r\}}\\
+ &\quad{}\cdot\left(B(t)^2+B(t')^2+
+    \frac1r\int_{J\cap[t-C_0r,t+C_0r]}B(l)^2\,dl\right).
+\end{aligned}
+\end{equation}
+Here the derivatives at both points use the full frame,
+and $e_b^P$ differentiates the projection as well.
+The tail bound in \eqref{eq:framejets} alone would cost
+$r^{-1/2}B(t)$ after dividing the displacement by $r$.
+The leading increment in \eqref{eq:frameincrement} is normal
+to its own tangent plane. One must quantify the gain when
+projecting it on the frozen plane at $P$.

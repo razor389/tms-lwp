@@ -1,0 +1,784 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{../../tex/krs}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Constructing the physical graph from local solutions}}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\title{Constructing the physical graph from local solutions}
+\author{}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We assemble solutions about different tangent planes on one
+physical time interval. The radius depends only on the lower
+slope norm and the timelike margin. At height order $8/3$ we
+use a weighted trace. The weighted norms of the local data
+can fail to be square summable. We sum squares at each
+frequency for the slope and sixth powers over the cells for
+the nonlinear part of the spacetime estimate. This recovers
+the sharp short interval logarithm in physical coordinates.
+\end{abstract}
+
+\section{Data and estimates}\label{sec:asm-data}
+
+In physical coordinates $X=(\tau,z)$ take the full slope
+$P=d_X\phi=(v,w)$ of a real height and
+$m=\operatorname{diag}(-1,1,1,1)$. The equation is
+\begin{equation}\label{eq:asm-graph}
+ \partial_\alpha\mathcal P^\alpha(P)=0,\qquad
+ \mathcal P(P)=Q(P)^{-1/2}m^{-1}P,\qquad Q(P)=1+m^{-1}(P,P).
+\end{equation}
+We use distributions and positive component norms in
+$d\tau,dz$. For $\bg=m+P\otimes P$, $H=\bg^{-1}$, rank one
+inversion gives the slice metric, lapse, normal and shift
+\begin{equation}\label{eq:asm-metric}
+ \begin{aligned}
+ g&=I_3+w\otimes w,\qquad n=\sqrt{Q/(1+|w|^2)},\qquad
+ T=-nH\,d\tau,\\
+ \partial_\tau&=nT+vw/(1+|w|^2),\qquad
+ n\,d\tau\,d\mu_g=\sqrt Q\,d\tau\,dz .
+ \end{aligned}
+\end{equation}
+Thus a positive lower bound on $Q$ and an upper bound on
+$|P|$ control these coefficients and $1/n$.
+
+Use the unitary spatial Fourier transform, $\mu_j=2^j$,
+$\mathsf S_j=\chi(-\mathrm i\partial_z/\mu_j)$,
+$\mathsf S_{-1}=0$, $P_j=\mathsf S_j-\mathsf S_{j-1}$
+for $j\ge0$, including the ball. The smooth real even
+profile is one on the unit ball and zero outside radius two.
+For closed intervals $K\subseteq J$ of positive length set
+\begin{equation}\label{eq:asm-norms}
+ \begin{aligned}
+ d_j^b(U;J)&=\mu_j^b\sup_{\tau\in J}\|P_j U(\tau)\|_2,
+ &\|U\|_{X_b(J)}&=\|(d_j^b(U;J))_j\|_{\ell^2},\\
+ w_j&=\sqrt{1+j},
+ &Z_J(U)&=\|(w_j d_j^{5/3}(U;J))_j\|_{\ell^6},\\
+ \mathcal I(U,K)&=\sum_{j\ge0}\mu_j
+            \|P_j U\|_{L^2_K L^\infty_z}^2 .
+ \end{aligned}
+\end{equation}
+On traces omit the supremum, writing $d_j^b(U)$ and
+$Z(U)$. We also use the shifted trace
+$Z^{[h]}(U)=\|(w_{h+j}d_j^{5/3}(U))_j\|_{\ell^6}$.
+
+Fix the orders and physical data
+\begin{equation}\label{eq:asm-data}
+ \begin{aligned}
+ &a=s-1\ge5/3,\quad r=\min(a,7/4),\quad
+ \rho=r-3/2,\quad \Delta=r-5/3,\\
+ &(\phi_0,\phi_1)\in H^s(\mathbb R^3)\times H^a(\mathbb R^3),
+ \qquad G=(\phi_1,\partial_z\phi_0),\\
+ &Q(G)\ge q_0>0,\qquad
+ A_r(G)=\|G\|_{H^r}+1_{\{\Delta=0\}}Z(G)\le M .
+ \end{aligned}
+\end{equation}
+Omit the weight for $\Delta>0$. The slopes have continuous
+representatives by Fourier Cauchy--Schwarz. For
+$R=2^{-k}\le1/2$ put
+\[
+ J=[-R/2,R/2],\qquad D_b=\|G\|_{\dot H^b}+R^{-b}\|G\|_2.
+\]
+
+\begin{lemma}\label{lem:asm-main}
+There exists a dyadic $R_*>0$ depending only on $M,q_0,r$
+and the profiles such that for every dyadic $0<R\le R_*$
+there is a solution of \eqref{eq:asm-graph} with the given
+height and velocity at zero, $Q(P)\ge3q_0/4$ and
+\begin{equation}\label{eq:asm-solution}
+ \begin{aligned}
+ \phi&\in C(J,H^s)\cap C^1(J,H^a),\\
+ P&\in C(J,H^a)\cap C^1(J,H^{a-1}),\\
+ \|P\|_{X_b(J)}+\|\partial_X P\|_{X_{b-1}(J)}
+       &\lesssim_b D_b\qquad (b=r,a),\\
+ \|\phi\|_{X_s(J)}&\lesssim_s \|P_0\phi_0\|_2+D_a .
+ \end{aligned}
+\end{equation}
+For every $K$ as in \eqref{eq:asm-norms},
+\begin{equation}\label{eq:asm-mass}
+ \begin{aligned}
+ \mathcal I(P,K)&\lesssim |K|^{2\rho}D_r^2+
+                  1_{\{\Delta=0\}} |K| Z(G)^6,\\
+ Z_J(P)&\lesssim Z(G)+w_k R^{-5/3}\|G\|_2\qquad (\Delta=0).
+ \end{aligned}
+\end{equation}
+At equality there is also the sharp bound
+\begin{equation}\label{eq:asm-log}
+ \mathcal I(P,K)\lesssim_{M,q_0}
+       \frac{|K|^{1/3}}{1+\log_2(1/|K|)} Z(G)^2 .
+\end{equation}
+The solution is unique among distributional graphs with
+the same traces, a positive timelike margin and slopes
+locally essentially bounded in time in $H^{5/3}$, on compact
+subcylinders up to included faces. The local bounds and the
+margin of the competitor can depend on the subcylinder.
+\end{lemma}
+
+Constants allow the bounded plane family determined by $M,q_0$
+and fixed profiles. They are uniform in smaller radii, intervals,
+cells, time direction and higher norms. Dependence on a displayed
+order is uniform for $b=r$. The proof uses
+\href{completion.tex}{strong completion, Lemmas 1 and 3}
+and \href{local.tex}{physical cones, Lemmas 1, 2 and 7}.
+We give the two summation arguments separately.
+
+\section{Compatible data on the lattice}\label{sec:asm-cells}
+
+Let $\eta$ be smooth, one on $B_4$ and supported in $B_8$.
+Write $V(y)=G(Ry)$, $x_i=Ri$ for $i\in\mathbb Z^3$ and
+$p_i=V(i)$. In the cell variable $y=z/R-i$ use
+\begin{equation}\label{eq:asm-height}
+ \begin{aligned}
+ H_i(y)&=R^{-1}(\phi_0(x_i+Ry)-\phi_0(x_i))-p_{i,\rm sp}\cdot y,\\
+ f_{i,0}&=\eta H_i,\qquad f_{i,1}=\eta(V_{\rm t}(i+\cdot)-p_{i,\rm t}),\\
+ E_i&=(f_{i,1},\partial_y f_{i,0}) .
+ \end{aligned}
+\end{equation}
+Then $p_i+E_i=V(i+\cdot)$ on $B_4$.
+For a list $U=(U_i)$ put
+\[
+ S_h(U)=\left\|\left(w_{h+l}
+           \Big(\sum_i d_l^{5/3}(U_i)^2\Big)^{1/2}\right)_l
+                                      \right\|_{\ell^6}.
+\]
+
+\begin{lemma}\label{lem:asm-cells}
+The following estimates hold also on differences at fixed $R$,
+\begin{equation}\label{eq:asm-square}
+ \begin{aligned}
+ \sup_i A_r(E_i)&\lesssim R^\rho A_r(G),\\
+ \sum_i(|p_i|^2+\|E_i\|_{H^b}^2)
+     &\lesssim_b R^{2b-3}D_b^2 \qquad (b=r,a).
+ \end{aligned}
+\end{equation}
+At $r=5/3$ and any integer $0\le h\le k$,
+\begin{equation}\label{eq:asm-shift}
+ \begin{aligned}
+ w_h\|(p_i)_i\|_{\ell^2}+S_h(E)
+      &\lesssim w_h R^{-3/2}\|G\|_2+R^{1/6} Z(G),\\
+ \sum_i Z^{[h]}(E_i)^6&\lesssim R Z(G)^6 .
+ \end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\textbf{Square sum at one frequency.}
+Write $V_n=P_n V$ in the scaled variable. Thus
+$V_0=(\mathsf S_kG)(R\,\cdot)$ and for $n\ge1$,
+$V_n=(P_{k+n}G)(R\,\cdot)$. Denote the linear contributions
+to \eqref{eq:asm-height} by $E_i[V_n]$ and $p_i[V_n]=V_n(i)$.
+For $W$ supported in Fourier on $|\xi|\le 2\mu_n$,
+\begin{equation}\label{eq:asm-sampling}
+ \sum_i\sup_{|y|\le8}|W(i+y)|^2\lesssim\mu_n^3\|W\|_2^2 .
+\end{equation}
+Indeed reproduce by a smooth enlarged cutoff and use
+Cauchy--Schwarz with the absolute kernel. After taking the
+supremum the kernel at $x$ is bounded by
+$C\mu_n^3(1+|x-i|)^{-5}$. Sum in $i$.
+
+Fix an even integer $m_0>b$. For $n\ge1$,
+\begin{equation}\label{eq:asm-in}
+ \Big(\sum_i\|P_l E_i[V_n]\|_2^2\Big)^{1/2}
+ \lesssim_{m_0}
+ \big(2^{-m_0(l-n)_+}+2^{-m_0 l}\mu_n^{3/2}\big)\|V_n\|_2 .
+\end{equation}
+Here $t_+=\max(t,0)$. For the first term use the translates
+of $V_n$ and the annular primitive $A_n$ of its spatial
+row. This primitive exists by curl freedom, with
+$\widehat A_n=-\mathrm i\xi\cdot\widehat V_{n,\rm sp}/|\xi|^2$
+and norm at most $2\mu_n^{-1}\|V_n\|_2$. Multiply by $\eta$
+or $\partial_y\eta$ before projection. Bounded overlap
+gives the $L^2$ estimate and the product rule gives the
+estimate after $m_0$ derivatives with an extra $C_{m_0}\mu_n^{m_0}$.
+Invert on the output annulus for $l>n$. All remaining terms
+are fixed smooth functions times samples of $A_n$ or $V_n$,
+since the height difference subtracts $A_n(i)$ and the
+linear term. Apply \eqref{eq:asm-sampling} and use $m_0$
+derivatives on the fixed functions when $l>0$.
+
+At $n=0$ integrate the centered spatial row on radii
+to estimate the height. By \eqref{eq:asm-sampling} on
+the ball and its derivatives the cost in $\ell_i^2 H^{m_0}_y$
+is $C_{m_0}\|V_0\|_2$ for the perturbations. Thus
+\eqref{eq:asm-in} holds at zero too. Multiplication by
+$\mu_l^b$ bounds the right side by $C_{m_0} d_n^b(V)$ times
+\begin{equation}\label{eq:asm-kernel}
+ 2^{-(m_0-b)(l-n)_+-(b-3/2)(n-l)_+}.
+\end{equation}
+Use Young in $\ell^2$ and Cauchy--Schwarz with
+$2^{-(b-3/2)n}$ on the samples. Finite overlap and sum
+one identify the square sum of $d_n^b$ with $H^b$
+up to constants. The scaling is
+\[
+ \|V_0\|_2=R^{-3/2}\|\mathsf S_k G\|_2,\qquad
+ d_n^b(V)=R^{b-3/2}d_{k+n}^b(G)\quad(n\ge1).
+\]
+This proves the second line of \eqref{eq:asm-square}.
+Likewise $w_{h+l}/w_{h+n}\le w_{|l-n|}$ leaves a summable
+kernel. Young in $\ell^6$ and Hölder on the samples give
+the first line of \eqref{eq:asm-shift}, since
+$w_{h+n}\le w_{k+n}$.
+
+\textbf{Centering below the lattice frequency.}
+For $n\ge1$ the preceding proof already gives the first
+line of \eqref{eq:asm-square} on this part of the input.
+At equality use also $\ell_i^2\subset\ell_i^6$ inside $S_h$
+and interchange the sixth powers. This gives the second line
+of \eqref{eq:asm-shift} for this part.
+
+For $j\le k$ let $B_{i,j}$ denote the $H^2_y$ norm of the
+perturbation on $(P_jG)(R\,\cdot)$ alone. The centered
+estimate in \href{local.tex}{physical cones, Lemma 2} and
+its lattice versions are
+\begin{equation}\label{eq:asm-center}
+ \begin{aligned}
+ \|B_{\cdot,j}\|_{\ell^\infty}&\lesssim
+         R^\rho 2^{-(1-\rho)(k-j)} d_j^r(G),\\
+ \|B_{\cdot,j}\|_{\ell^2}&\lesssim
+         R^\rho 2^{(r-1)(k-j)} d_j^r(G),\\
+ \|B_{\cdot,j}\|_{\ell^6}&\lesssim
+         R^\rho 2^{-(2-r)(k-j)}d_j^r(G).
+ \end{aligned}
+\end{equation}
+For the first line the centered differences gain $R\mu_j$
+by the mean value formula. Each derivative on the slope
+costs the same factor, at most one. Use Bernstein with
+$\mu_j^{3/2}\|P_jG\|_2$ and integrate the centered gradient
+on radii in $B_8$ for the height. For the second line
+replace Bernstein by \eqref{eq:asm-sampling} on the scaled
+ball applied to the differentiated slope. This gives
+$C R^{-3/2}R\mu_j\|P_j G\|_2$. Interpolate with powers
+$2/3,1/3$ to obtain the last line.
+
+Sum the first line in $j$ for the unweighted supremum.
+At equality $Z^{[h]}(U)\lesssim w_h\|U\|_{H^2}$ since
+$5/3<2$. Sum the last line by Hölder using
+$w_h/w_j\le w_{k-j}$. This proves the sixth power bound
+and the remaining weighted supremum. The linear estimates
+pass from finite block sums by their summable kernels and
+uniform convergence of the slopes. The formulas on differences
+use the same lattice. All spatial tails in the stated sums
+vanish by dominated convergence, uniformly on convergent
+sequences by applying the bounds to differences.
+\end{proof}
+
+\section{What can be summed over the cells}\label{sec:asm-tests}
+
+Use zero height and velocities with a small fixed factor
+$\delta>0$ so the margin is at least $1/2$. A fixed smooth
+compact velocity equal to $\delta$ on $B_1$ gives
+$\|(p_i)_i\|_2\gtrsim\delta R^{-3/2}$ as $R$ tends to zero.
+This forces the low terms in the two estimates with samples,
+including the factor $w_h$.
+
+\textbf{Perturbations alone.}
+At equality the optimal low price in this form is
+\begin{equation}\label{eq:asm-price}
+ S_h(E)\lesssim w_h 2^{-d_*}R^{-3/2}\|G\|_2+R^{1/6}Z(G),
+ \qquad d_*=\tfrac34\log_2((1+k)/(1+h)).
+\end{equation}
+Indeed for $k-j\ge d_*$ sum the second line of
+\eqref{eq:asm-center} in the form
+$C R^{-3/2}2^{j-k}\|P_jG\|_2$, gaining $2^{-d_*}$.
+Here $H^2$ controls the shifted output in $S_h$ with factor
+$Cw_h$. For $0\le k-j<d_*$ use $1+j\gtrsim 1+k$ and
+\[
+ (w_h/w_j)2^{2(k-j)/3}\lesssim 2^{-2(d_*-(k-j))/3}.
+\]
+Use Hölder against $w_jd_j^{5/3}(G)$. Higher inputs were
+covered in Lemma 2.
+
+For a lower bound put $d=\lceil d_*\rceil+D$, $j=k-d$,
+where $D$ is a fixed large integer and $k$ sufficiently
+large. Use $\phi_1=A f(2^j z)$ for $f$ smooth compactly
+supported and equal to $1+z_1$ on $B_1$,
+$A=\delta 2^{-j/6}/w_j$. The weighted input costs at most
+$C A w_j2^{j/6}$ by $L^2$ below $j$ and four derivatives
+above. On $\gtrsim 2^{3d}$ interior cells the perturbation
+velocity is $A2^{-d}\eta(y)y_1$. Its ball is nonzero since
+the Fourier transform of a nonzero compact smooth function
+cannot vanish on an open set, by its convergent power series.
+Consequently
+\[
+ S_h(E)\gtrsim w_h 2^{-d}R^{-3/2}\|G\|_2,\qquad
+ R^{1/6}Z(G)/S_h(E)\lesssim (w_j/w_h)2^{-2d/3}\le 2^{-2D/3}.
+\]
+Choose $D$ large for any prescribed constant on the high
+term. This forces the low coefficient up to constants.
+
+\textbf{The order of summation.}
+The triangle inequality in $\ell^3_l$ gives
+$S_0(E)^2\le\sum_i Z(E_i)^2$. For a test of the reverse
+bound fix $k\ge1$ and take a nonzero real smooth bump
+$\psi$ supported in $1/4<|z|<1/2$. Put
+\begin{equation}\label{eq:asm-disjoint}
+ \begin{aligned}
+ i_m&=(20m,0,0),\qquad j_m=2k+m,\qquad
+ c_m=(1+m)^{-1/6}/\log(2+m),\\
+ \phi_1(z)&=\delta\sum_{m\ge1}
+   (c_m/w_{j_m})2^{-j_m/6}\psi(2^{j_m}(z-Ri_m)).
+ \end{aligned}
+\end{equation}
+The $d_l^{5/3}$ of each scaled bump including $2^{-j_m/6}$
+costs $C2^{-|l-j_m|}$ by $L^2$ and four derivatives.
+Convolution gives $Z(G)\lesssim\delta\|(c_m)_m\|_6$ and
+$\|G\|_{H^{5/3}}\lesssim\delta\|(c_m/w_{j_m})_m\|_2$.
+Both are finite. All samples vanish. Only the indicated
+bump meets the support of $\eta$ at $i_m$ and it lies
+where $\eta=1$. At $l=j_m-k$ this gives
+\[
+ Z(E_{i_m})\ge w_l d_l^{5/3}(E_{i_m})
+   =c_\psi\delta R^{1/6}c_m w_l/w_{j_m}
+   \gtrsim \delta R^{1/6} c_m .
+\]
+Indeed the multiplier $\chi(\xi)-\chi(2\xi)$ equals one
+on the unit sphere, so $c_\psi>0$ by the Fourier observation
+above. The cell list fails to belong to $\ell^p$ for every
+$0<p<6$. Finite partial sums already rule out uniform bounds
+for those exponents on smooth compact traces. One bump gives
+the order $R^{1/6}$ in the sixth root of \eqref{eq:asm-shift}.
+
+\section{Local solutions and physical agreement}\label{sec:asm-patch}
+
+Take one plane family $|p|\le A_1=C(M+1)$, $Q_p=Q(p)\ge q_0$,
+containing all samples by Sobolev embedding. Use
+$\sigma=\tau/R$, $y=z/R-i$, $p=p_i=(p_{\rm t},p')$ and
+\begin{equation}\label{eq:asm-chart}
+ \begin{aligned}
+ D_p&=(I_3+p'p'^T)^{1/2},\qquad
+ n_p=\sqrt{Q_p}/\det D_p,\qquad \beta_p=p_{\rm t}D_p^{-2}p',\\
+ (t,x)&=C_p(\sigma,y)=(n_p\sigma,D_p(y+\beta_p\sigma)),\\
+ F_{i,0}&=f_{i,0}\circ D_p^{-1},\qquad
+ F_{i,1}=n_p^{-1}(f_{i,1}-\beta_p\cdot\partial_y f_{i,0})
+                                 \circ D_p^{-1},\\
+ v_i&=(F_{i,1},\partial_x F_{i,0})=C_p^{-T}E_i\circ D_p^{-1}.
+ \end{aligned}
+\end{equation}
+Here $0<c\le n_p\le1$ and $C_p^{\pm1}$ are uniformly bounded.
+Each slice has $dx=\det D_p\,dy$ and $dt=n_p\,d\sigma$.
+The relation $\xi_y=D_p^T\xi_x$ gives a bounded change
+of block index in both directions, also for the ball.
+Projecting after composition costs a bounded sum of the
+neighboring norms, by the $L^1$ kernel bound and translation
+invariance on each slice. This applies to $L^2$ and $L^\infty$
+and to shifted weights since their ratios are bounded over
+a fixed number of indices.
+
+Choose $R_*$ as the largest dyadic radius at most $1/2$ with
+\begin{equation}\label{eq:asm-small}
+ C_0 R_*^\rho (M+1)\le c_{31}
+ \begin{cases}\Delta^{3/4}&\Delta>0,\\1&\Delta=0 .\end{cases}
+\end{equation}
+Here $C_0$ includes Lemma 2 and the chart cost, and $c_{31}$
+is sufficiently small in
+\href{completion.tex}{strong completion, Lemma 1}.
+Thus $v_i$ is admissible at the lower order for all $i$.
+The stricter power in \eqref{eq:asm-small} makes the constants
+in the mass bound uniform in $\Delta>0$.
+
+Write $F_i$ for the resulting height, $q^{(i)}=dF_i$ in
+the normalized chart on $[-1,1]$. In particular the compact
+initial perturbation height belongs to $H^{a+1}$ by its
+gradient and its $L^2$ norm. In physical coordinates define
+\begin{equation}\label{eq:asm-pull}
+ \begin{aligned}
+ \phi^{(i)}(\tau,z)&=\phi_0(x_i)+R\big(p_i\cdot(\sigma,y)
+                                         +F_i(C_p(\sigma,y))\big),\\
+ d_X\phi^{(i)}(\tau,z)&=p_i+U_i(\sigma,y),\qquad
+ U_i=C_p^T q^{(i)}\circ C_p .
+ \end{aligned}
+\end{equation}
+The chart flux is $C_p\mathcal P(p_i+C_p^Tq^{(i)})$.
+Indeed in the weak physical integral the change gives
+$R^3/\det C_p$ times the integral against the transformed
+test gradient. The metric on the chart before the overall
+dilation is $C_p^{-T}\bg C_p^{-1}$, with volume
+$\sqrt{Q/Q_p}\,dt\,dx$ since $\det C_p=\sqrt{Q_p}$.
+This proves \eqref{eq:asm-graph} on each patch with the
+original foliation. The margin is at least
+$3Q_{p_i}/4\ge3q_0/4$ and $|P|$ there is bounded by the
+plane family and the uniform perturbation estimate.
+
+\begin{lemma}\label{lem:asm-overlap}
+The heights in \eqref{eq:asm-pull} give a common graph on
+the sets $|\tau|\le R/2$, $|z-x_i|<4R-|\tau|$. This graph
+is independent on common intervals of the chosen radii and
+profiles, and has the uniqueness in Lemma 1.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:asm-height} and \eqref{eq:asm-chart} the height
+and the velocity equal the original data on $B_{4R}(x_i)$.
+The plane solutions have continuous local $H^a$ slopes.
+At equality they have bounded local $Z$ by the fixed chart,
+fixed dilation and multiplication by compact cutoffs. For
+the dilation use the index shift $k$ above the scaled ball
+and bound the finitely many lower outputs in $L^2$.
+For a compact multiplier the first kernel in
+\eqref{eq:asm-in} without the sample terms applies by
+the same product rule. The affine slope after cutoff is
+smooth. At strict regularity the extra power above $5/3$
+bounds the weighted block supremum. These local assertions
+need only finiteness at each fixed $R$.
+
+At any point of overlap a ball centered at the spatial
+point of radius strictly greater than $|\tau|$ fits in
+both initial balls. By
+\href{local.tex}{physical cones, Lemma 7}, the slopes
+agree on the shrinking cone in either direction of time.
+The height difference vanishes by its trace. The sets cover
+since the nearest center has distance at most $\sqrt3 R/2$.
+The common height solves the equation by locality, including
+at time zero. Equivalently the derivatives of a subordinate
+partition cancel against the common flux in the weak equation.
+
+On each compact subcylinder finitely many patches with
+fixed spatial cutoffs inside $B_{3R}(x_i)$ suffice. Thus
+the common graph supplies the weighted reference of the
+same cone lemma there. For any competitor of Lemma 1,
+\href{local.tex}{physical cones, Lemma 1} gives its time
+traces. Apply the cone lemma on arbitrary compact cones
+from zero inside the slab. This proves the uniqueness
+assertions with no mass hypothesis on the competitor.
+\end{proof}
+
+\section{Synthesis after multiplication}\label{sec:asm-sum}
+
+Let $\zeta$ be a smooth function supported in $B_2$ with
+$\sum_i\zeta(y-i)=1$, obtained by normalizing translates
+of a bump positive on the closed unit ball. Write
+$I=J/R=[-1/2,1/2]$. For a list $W=(W_i)$ of fields on
+$I\times\mathbb R^3$ set
+\[
+ \mathcal T_{R,i} W_i=\zeta(z/R-i) W_i(\tau/R,z/R-i),\qquad
+ \mathcal T_R W=\sum_i\mathcal T_{R,i} W_i.
+\]
+For $(p_t,p_x)=(\infty,2)$ or $(2,\infty)$ let $Y(K)$ denote
+$L^{p_t}_K L^{p_x}_z$ and use $Y(K/R)$ in the cell coordinates.
+For either pair define
+\[
+ A_l(W)=\Big(\sum_i\|P_lW_i\|_{Y(K/R)}^2\Big)^{1/2}.
+\]
+For constant fields $p=(p_i)_i$ take
+$A_0(p)=(|K|/R)^{1/p_t}\|(p_i)_i\|_2$ and $A_l(p)=0$ for $l>0$.
+
+\begin{lemma}\label{lem:asm-sum}
+For $b>0$ and an even integer $m_0>b$, put
+$K_{b,m_0}(t)=2^{-(m_0-b)t_+-b(-t)_+}$.
+Suppose $(\mu_l^b A_l(W))_l$ belongs to $\ell^2$ or
+$\ell^6$. Then
+\begin{equation}\label{eq:asm-out}
+ \begin{aligned}
+ &\mu_j^b\left(\|P_j\mathcal T_R W\|_{Y(K)}
+   +\Big(\sum_i\|P_j\mathcal T_{R,i}W_i\|_{Y(K)}^2\Big)^{1/2}\right)\\
+ &\qquad\lesssim_{m_0} R^{1/p_t+3/p_x-b}
+       \sum_{l\ge0} K_{b,m_0}(j-k-l)\mu_l^b A_l(W).
+ \end{aligned}
+\end{equation}
+The same holds for the separate list of constants.
+\end{lemma}
+
+\begin{proof}
+Begin with a finite list and one input block $l$.
+Before projecting the product, bounded overlap at each time
+controls the spatial norm of the sum by the $\ell^2$ norm of
+the individual spatial norms. This works also in supremum
+norm. For the time norm use
+\[
+ \left\|\left(\sum_i |a_i(\tau)|^2\right)^{1/2}\right\|_{L^{p_t}}
+             \le\left(\sum_i\|a_i\|_{L^{p_t}}^2\right)^{1/2}.
+\]
+Dilation costs $R^{1/p_t+3/p_x} A_l(W)$. The same bound
+controls the square root of the sum of the separate squared
+mixed norms.
+For $m_0$ spatial derivatives the product rule and Bernstein
+cost another $C_{m_0}(2^l/R)^{m_0}$. For constants differentiate
+only the compact cutoff. Apply the uniform $L^1$ kernel
+bound to the sum and to the individual terms. If $j>k+l$,
+invert $(-\Delta_z)^{m_0/2}$ on the output annulus with kernel
+integral $O_{m_0}(2^{-m_0j})$. This gives \eqref{eq:asm-out}
+after weighting, including $j=0$ and arbitrarily high
+inputs returning to low output. No overlap after projection
+is required. The estimates extend by truncation whenever
+the weighted input lists below have finite norm. Indeed
+$b>0$ gives convergence of the unweighted block series
+and the displayed kernels control all truncated tails.
+\end{proof}
+
+\section{Energy, height and the weighted blocks}\label{sec:asm-energy}
+
+Write $U=(U_i)$ as in \eqref{eq:asm-pull}. Since the
+solutions coincide on the supports of the cutoffs,
+\begin{equation}\label{eq:asm-diff}
+ P=\mathcal T_R(p+U),\qquad
+ \partial_X P=R^{-1}\mathcal T_R(\partial_{\sigma,y} U).
+\end{equation}
+All differentiated partition terms sum to zero. In particular
+the second list in this formula consists of products of
+the cutoffs with derivatives. On a proper subset of the
+cells it need not give the derivative of the partial sum.
+For the time row,
+\[
+ \partial_\sigma U_i=C_p^T
+   \big((n_p\partial_t+(D_p\beta_p)\cdot\partial_x)q^{(i)}\big)
+                                                     \circ C_p .
+\]
+By \href{completion.tex}{strong completion, Lemma 1} and
+\eqref{eq:asm-chart}, for $b=r,a$,
+\[
+ \|U_i\|_{X_b(I)}+\|\partial_{\sigma,y} U_i\|_{X_{b-1}(I)}
+                              \lesssim_b \|E_i\|_{H^b}.
+\]
+Apply \eqref{eq:asm-out} with $(p_t,p_x)=(\infty,2)$
+and sum using Young, first on finite lists. The shift
+by $k$ preserves the convolution bound by zero extension.
+The two square sums commute after the separate time suprema.
+For any subset $D$ write $\mathcal T_R^D$ for the restricted
+sum. We obtain
+\begin{equation}\label{eq:asm-tail}
+ \begin{aligned}
+ &\|\mathcal T_R^D(p+U)\|_{X_b(J)}
+       +R^{-1}\|\mathcal T_R^D(\partial_{\sigma,y} U)\|_{X_{b-1}(J)}\\
+ &\qquad\lesssim_b R^{3/2-b}
+       \Big(\sum_{i\in D}(|p_i|^2+\|E_i\|_{H^b}^2)\Big)^{1/2}
+ \lesssim_b D_b.
+ \end{aligned}
+\end{equation}
+The factor on the derivative is $R^{-1}R^{3/2-(b-1)}$.
+This controls also the square sum of the separate product
+norms after taking its square root.
+
+For each finite list the two fields are continuous in
+$H^a,H^{a-1}$ by the chart solutions, strong continuity
+of translations and smooth multiplication. The tails
+in \eqref{eq:asm-tail} tend to zero by \eqref{eq:asm-square},
+and $X_b$ dominates the uniform $H^b$ norm. This proves
+the global time assertions on $P$, using \eqref{eq:asm-diff}
+for the derivative. Finally integrate the time row of $P$
+from $\phi_0$ on each fixed inner cylinder. This yields
+\begin{equation}\label{eq:asm-primitive}
+ \begin{aligned}
+ \sup_J\|P_0\phi\|_2&\le\|P_0\phi_0\|_2+
+                          (R/2)\sup_J\|P_0 P_{\rm t}\|_2,\\
+ \mu_j\|P_j\phi\|_2&\le 2\|P_j P_{\rm sp}\|_2\qquad (j\ge1).
+ \end{aligned}
+\end{equation}
+This proves \eqref{eq:asm-solution}, using the last inequality
+also on two times. No separate sum of height constants enters.
+
+\textbf{At equality.}
+For a subset $D$ put
+\[
+ B_h(D)=S_h((E_i)_{i\in D})+w_h\|(p_i)_{i\in D}\|_2,\qquad
+ T_6(D)=\sum_{i\in D} Z(E_i)^6 .
+\]
+We use the block envelope from
+\href{completion.tex}{strong completion, Section 2.1}
+with integer order two. It passes by the convergence of
+Section 3 there, since the input envelope converges and
+the output converges blockwise. The squared decay exponents
+there are $2(2-r)$ and $2(1+r)$. By the bounded change
+of indices of both chart maps,
+\begin{equation}\label{eq:asm-envelope}
+ \begin{aligned}
+ &w_{h+l}^2\sum_{i\in D} d_l^r(U_i;I)^2\\
+ &\quad\lesssim\sum_{m\ge0}(1+|l-m|)2^{-|l-m|/2}
+                     w_{h+m}^2\sum_{i\in D}d_m^r(E_i)^2 .
+ \end{aligned}
+\end{equation}
+Use Young on $\ell^3_l$ and take square roots.
+In \eqref{eq:asm-out} use $b=5/3$ and
+$w_j/w_{k+l}\le w_{|j-k-l|}$, including $j=0$.
+Young in $\ell^6$ now gives
+\begin{equation}\label{eq:asm-z}
+ Z_J(\mathcal T_R^D(p+U))\lesssim R^{-1/6} B_k(D).
+\end{equation}
+The same bound applies to the list of separate output
+products with the cell square sum inside the frequency norm.
+Apply \eqref{eq:asm-shift} at $h=k$ for the second line
+of \eqref{eq:asm-mass}.
+
+\section{Observation on subintervals}\label{sec:asm-time}
+
+Put $H_*=|K|/R\le1$, $I_i=n_{p_i}K/R$,
+$h_i=|I_i|=n_{p_i}H_*$ and $e_i=\|v_i\|_{H^r}$.
+With $(p_t,p_x)=(2,\infty)$ and $b=1/2$, the dilation
+factor in \eqref{eq:asm-out} is one. Sum in $\ell^2$ as
+before and use the chart kernel bounds with the time
+Jacobian inside the cell sum. This gives
+\begin{equation}\label{eq:asm-interval}
+ \mathcal I(\mathcal T_R^D(p+U),K)
+ \lesssim H_*\sum_{i\in D}|p_i|^2+
+       \sum_{i\in D} n_{p_i}^{-1}\mathcal I(q^{(i)},I_i).
+\end{equation}
+The same right side bounds the sum of the separate masses.
+Each cell uses its own intervals in
+\href{completion.tex}{strong completion, Lemma 1}.
+The estimate there includes both signs and intervals
+crossing zero. Using only the slice energy would give
+a factor $|K|\,2^{(4-2r)j}$ on the squared order $r$
+block by Bernstein. The power grows throughout this range.
+
+For $\Delta>0$ the excess in the chart estimate satisfies
+\[
+ \Delta^{-3}h_i^{1+6\Delta}e_i^6
+                  \le c_{31}^4 h_i^{2\rho} e_i^2
+\]
+by \eqref{eq:asm-small} and $1+6\Delta-2\rho=2/3+4\Delta$.
+If one uses the larger threshold $c_{31}\sqrt\Delta$
+instead, the right side takes a further factor $\Delta^{-1}$.
+At equality bound $Z(v_i)$ by $C Z(E_i)$. Thus
+\begin{equation}\label{eq:asm-subset}
+ \mathcal I(\mathcal T_R^D(p+U),K)
+ \lesssim H_*^{2\rho}
+     \sum_{i\in D}(|p_i|^2+\|E_i\|_{H^r}^2)
+     +1_{\{\Delta=0\}}H_* T_6(D).
+\end{equation}
+We have $H_*^{2\rho}R^{2r-3}=|K|^{2\rho}$ and at equality
+$H_* T_6(D)\lesssim |K| Z(G)^6$ by \eqref{eq:asm-shift}.
+This proves the first line of \eqref{eq:asm-mass}.
+
+\subsection{The weighted logarithm}\label{sec:asm-weight}
+
+Summing the logarithmic estimate of
+\href{completion.tex}{strong completion, Lemma 3} separately
+with the squared weighted trace would require precisely
+the exchange tested in \eqref{eq:asm-disjoint}. Instead
+we keep the first sum in the tail estimate of Section 2.2
+there. Work on one side of zero and put
+\[
+ C_{il}^2=\sum_{m\ge0}2^{-|l-m|/4}d_m^{5/3}(v_i)^2,\quad
+ G_*(y)=y^{-1/3}\log(1+y),\quad
+ X_i^*=h_i^{-1/3}\mathcal I(q^{(i)},I_i).
+\]
+At all outputs together the tail estimate gives
+\begin{equation}\label{eq:asm-young}
+ \begin{aligned}
+ X_i^*&\lesssim\sum_l G_*(2^l h_i)C_{il}^2
+                         + h_i^{2/9}(X_i^*)^{2/3} Z(v_i)^2,\\
+ X_i^*&\lesssim\sum_l G_*(2^l h_i)C_{il}^2
+                         + h_i^{2/3} Z(v_i)^6 .
+ \end{aligned}
+\end{equation}
+Use Young to absorb half of $X_i^*$. The second inequality
+passes from smooth data on each fixed interval by the
+convergence of the input blocks and the weighted trace,
+then by finite partial sums on the left.
+
+Let $L_*=\log_2(1/H_*)$. Since $h_i\simeq H_*$ uniformly,
+\[
+ G_*(2^l h_i)\lesssim(1+|l-L_*|)2^{-|l-L_*|/3},\qquad
+ \frac{1+k+L_*}{1+k+l}\le1+|l-L_*|.
+\]
+As in \eqref{eq:asm-envelope}, now at input with exponent
+$1/4$, one has $\sup_l w_{k+l}^2\sum_{i\in D} C_{il}^2
+\lesssim B_k(D)^2$. This uses the summable weighted kernel
+and $\ell^3\subset\ell^\infty$. Sum in $i$ first, and then
+in $l$. In the plane term of \eqref{eq:asm-interval} use
+$H_*^{2/3}(1+k+L_*)\lesssim 1+k$. We obtain
+\begin{equation}\label{eq:asm-logcell}
+ \mathcal I(\mathcal T_R^D(p+U),K)\lesssim
+       \frac{H_*^{1/3}}{1+k+L_*} B_k(D)^2+H_* T_6(D) .
+\end{equation}
+Both time factors increase with $H_*$, so splitting at
+zero costs at most a constant. Again this includes the
+sum of the separate masses.
+
+For $D=\mathbb Z^3$, use \eqref{eq:asm-shift} to get
+\begin{equation}\label{eq:asm-logfull}
+ \mathcal I(P,K)\lesssim
+ \frac{|K|^{1/3}(Z(G)+w_k R^{-5/3}\|G\|_2)^2}
+      {1+\log_2(1/|K|)}
+       + |K|Z(G)^6 .
+\end{equation}
+Here $1+k+L_*=1+\log_2(1/|K|)$. By Lemma 3 we may use
+$R_*$ and restrict the resulting solution. Hölder with
+$\sum_j w_j^{-3}<\infty$ gives $\|G\|_{H^{5/3}}\lesssim Z(G)$.
+Now use $Z(G)\le M$ and boundedness of
+$d^{2/3}(1+\log_2(1/d))$ on $0<d\le1$ to obtain
+\eqref{eq:asm-log}. This completes Lemma 1.
+
+For $D=\{i:|i|>A\}$, all the right hand input sums tend
+to zero as $A\to\infty$, for fixed $R$. In particular
+\eqref{eq:asm-logcell} gives vanishing tails even after
+division by $|K|^{1/3}/(1+\log_2(1/|K|))$, uniformly on
+intervals $K$. The same holds in \eqref{eq:asm-subset}
+with divisor $|K|^{2\rho}$. This justifies the infinite
+sums by passage on each fixed $K$ and identification by
+distributional convergence. The tail assertions are uniform
+on convergent data sequences at common radius, by Lemma 2.
+They use no common choice of optical intervals.
+
+\subsection{Tests of the rates}\label{sec:asm-sharp}
+
+For $a>5/3$, $b=r,a$ and $\theta_b=\min(2b-3,1)$ we have
+\[
+ \mathcal I(P,K)\lesssim_b
+ (|K|/R)^{\theta_b} R^{2b-3} D_b^2 .
+\]
+For $b=r$ this is \eqref{eq:asm-mass} with its uniform
+constant. For $b=a>r$ sum the higher order estimate in
+\href{completion.tex}{strong completion, Lemma 3}
+in \eqref{eq:asm-interval} and apply \eqref{eq:asm-square}.
+At $a\ge2$ the order two norm is controlled by $H^a$.
+One may again fix $R_*$ for an estimate in
+terms of $\|G\|_{H^b}$. To test the strict and weighted
+powers use the exact smooth solutions from Section 5
+of the same proof at plane zero, with zero height and
+\[
+ \phi_1(z)=\delta_j 2^{(3/2-b)j}\psi(2^j z),\qquad
+ \delta_j=\begin{cases}\delta/w_j& b=5/3,\\
+                         \delta&5/3<b<2.\end{cases}
+\]
+Here $\psi$ is real Schwartz with annular transform and
+nonzero projected value at zero. The data have a common
+margin and bounded order $b$ norms including the indicated
+weight, for small fixed $\delta$. Lemma 3 identifies the
+solutions on the common slab. With $d=c_b2^{-j}$, the
+projected velocity at zero retains at least half its initial
+size on $[0,d]$ by the derivative bound
+$C_b\delta_j2^{(5/2-b)j}$ there. Thus
+$\mathcal I(P,[0,d])\gtrsim_b d^{2b-3}\delta_j^2$.
+When $b=r<a$ this tests only the lower norm. For $b\ge2$
+a single smooth nonzero velocity gives order $d$ by continuity.
+
+On the fixed plateau of Section 3 the inner cut products
+are constant slopes times $\zeta(z/R-i)$ by cone agreement
+with the plane. At $j=k$ their $L^2$ sizes are comparable
+to $\delta R^{3/2}$ and their suprema to $\delta$, by the
+nonzero annular projection of $\zeta$. There are at least
+$cR^{-3}$ such cells. This forces the low scale prices
+$R^{-b}$ and $w_k R^{-5/3}$ in the separate product norms
+and order $R^{-3}$ in the sum of masses on $J$. The
+assembled graph admits the fixed radius estimates above.
+The height ball in \eqref{eq:asm-primitive} is necessary
+even at fixed $R$. Take $\phi_0(z)=A^{-3/2}f(z/A)$ for
+a nonzero smooth compact $f$, with zero velocity. As
+$A\to\infty$ the slope norm tends to zero while
+$\|P_0\phi_0\|_2$ tends to $\|f\|_2$.
+
+\section{The next comparison}\label{sec:asm-next}
+
+The spatial tails are controlled even when the planes vary.
+For continuity one must still compare the remaining finite
+list. In particular let $(p^n,E^n)\to(p,E)$ in the plane
+and trace norms of Section 1, with each perturbation in
+the same small range and all solutions written on the
+unit physical slab. For the fields $U^n,U$ of
+\eqref{eq:asm-pull} the first comparison to justify is
+\begin{equation}\label{eq:asm-next}
+ \sup_I\|U^n-U\|_{L^2_y}
+ \ \stackrel{?}{\lesssim}\
+ \|E^n-E\|_{L^2_y}+|p^n-p|\|E\|_{H^1_y}.
+\end{equation}
+The plane difference itself need not be integrable on
+space. The change of charts and the normalized interval
+observations require separate checks. Comparison of unequal
+data on arbitrary physical balls and continuation are also
+left to the next argument. The construction at equality
+still assumes the weighted trace.
+
+\end{document}

@@ -1,0 +1,299 @@
+\section{The wave error on the exact graph}\label{sec:error}
+
+\subsection{Derivatives of the correction}\label{sec:dercorrection}
+Let $\mathcal U$ be the phase of Proposition~\ref{prop:eikonal}.
+We use a fixed label annulus containing $\Omega^*$ and
+$\mathbb S^1$. We shall need both a second spacetime derivative
+of $\mathcal C$ and a first label derivative taken without
+scaling.
+
+\begin{lemma}\label{lem:correction}
+On the whole interval $I$,
+\begin{equation}\label{eq:dercorrection}
+\begin{aligned}
+ |d\mathcal C|_{10}+M_c^{-1}|\partial^2\mathcal C|_{10}
+     &\lesssim E_1(t),\\
+ |\partial_\eta d\mathcal C|_{10}
+     &\lesssim P_* K+A_c(t)\lesssim M_c(\varepsilon+\delta).
+\end{aligned}
+\end{equation}
+For $\omega\in\mathbb S^1$ write $c=\mathcal C(t,x,\omega)$
+and $\widetilde u=u+h_c c$. With arc length on the circle,
+\begin{equation}\label{eq:angularfirst}
+\begin{aligned}
+ \|w(t,x,\omega)-\omega\|_{L^\infty_x C^1_\omega}
+    &\lesssim\varepsilon+\delta,\\
+ \|d(\widetilde u-u)\|_{L^\infty_x C^1_\omega}
+    &\lesssim\alpha_c(t).
+\end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+From \eqref{eq:component}, \eqref{eq:flowbounds} and the product
+rule, $|\mathcal T S|_{10}\lesssim E_1^2$. Also
+$|\partial_x S|_{10}\lesssim M_c K$ by order eleven in
+\eqref{eq:flowbounds}. Hence
+\[
+ |\partial_t S|_{10}
+ =|\mathcal T S-w\cdot\partial_x S|_{10}
+ \lesssim M_c K+E_1^2 .
+\]
+For $d\mathcal C$ use \eqref{eq:dc}. Each first spacetime
+derivative of $v,U_v,a_v$ costs $O(A_c)$ through order ten
+and that of $V$ costs $O(E_1)$ by \eqref{eq:component}.
+Thus
+\begin{equation}\label{eq:twoc}
+ |\partial^2\mathcal C|_{10}\lesssim
+       M_c K+E_1^2+|\partial J|_{10}\lesssim M_c E_1 .
+\end{equation}
+This includes $\partial_t^2\mathcal C$, for which the estimate
+on $\partial_t J_{00}$ in \eqref{eq:coarse} is essential.
+
+For the unscaled label derivative recall from
+Section~\ref{sec:optical} that
+$\partial_\eta Y=(-B^*w,B^*)$ with label rows.
+In particular $|\partial_\eta V|_{10}\lesssim1$.
+In \eqref{eq:dc} only $S,V$ carry a label. We have
+$|\partial_\eta S|_{10}\lesssim P_* K$, which proves the
+second line of \eqref{eq:dercorrection} since
+\[
+ \frac{P_* K}{M_c}=\frac{K}{M_c}+d_I K\lesssim\varepsilon+\delta .
+\]
+Applying $P_*$ to the whole bound for $d\mathcal C$ would
+require a pointwise bound on $d_I A_c(t)$ unavailable from
+\eqref{eq:budgets}.
+
+For the first line of \eqref{eq:angularfirst},
+$Y_{\rm sp}=(B^*)^T\eta$ differs from $\eta$ by $O(\Delta_1)$
+and its label derivative differs from the identity by the
+same amount. Apply the smooth velocity formula
+\eqref{eq:velocity} with $v$ independent of the label and
+$|v|_0\lesssim\varepsilon$. At $v=0$ this formula gives
+$\eta/|\eta|$ at momentum $\eta$. Finally
+$d(h_c c)=c\,dh_c+h_c\,dc$. Both $c$ and its first angular
+derivative are bounded by the first label formula of
+Section~\ref{sec:optical}. Equation \eqref{eq:dercorrection}
+then gives the second line of \eqref{eq:angularfirst}.
+\end{proof}
+
+\subsection{The two defects}\label{sec:defects}
+Keep the homogeneous label $\eta$ and put
+$\mathcal F=\mathcal U+h_c\mathcal C$. The metric in this
+subsection is $\bg=\bg_q$. Write
+$\mathcal P=H_q(d\mathcal F,d\mathcal F)$ and
+$\mathcal W=\wave\mathcal F$. The projection identity of
+Section~\ref{sec:optical} gives
+\begin{equation}\label{eq:defects}
+\begin{aligned}
+ \mathcal P
+ &=-a_q^2(Vh_c)^2+2h_c H_q(Y+\mathcal C\,dh_c,d\mathcal C)
+                 +h_c^2 H_q(d\mathcal C,d\mathcal C),\\
+ \mathcal W
+ &=H_q^{\alpha\beta}\big(S_{\alpha\beta}
+            +2\partial_\alpha\mathcal C\,\partial_\beta h_c
+            +h_c\partial_{\alpha\beta}\mathcal C\big).
+\end{aligned}
+\end{equation}
+For the second identity, $\partial^2\mathcal U=S+\mathcal C J$.
+The two terms with coefficient $\mathcal C$ therefore have trace
+\[
+ \mathcal C H_q^{\alpha\beta}\partial_{\alpha\beta}(a+h_c)
+       =\mathcal C H_q^{\alpha\beta}\partial_{\alpha\beta}F=0 .
+\]
+The identity uses the exact equation and harmonic coordinates.
+It removes every second derivative of the tail. The first
+identity accounts for the derivative of the full correction,
+including $h_c\,d\mathcal C$.
+
+As a check, consider $F=f(s)$ where $s=x\cdot\omega-t$ and
+$f'$ is small. Spatial smoothing preserves this form, say
+$a=g_0(s)$. With $\kappa=ds$, $W=m^{-1}\kappa$,
+\[
+ \bg_v(W,\cdot)=(1+\ell(W)g_0')\kappa,\qquad
+ \bg_q(W,\cdot)=(1+\ell(W)f')\kappa .
+\]
+Thus $\kappa$ is null for both inverse metrics and the graph
+is minimal. For the parallel label $u=s+t_*$,
+$c=\ell(W)/(1+\ell(W)g_0')$ can vary even though $Vh_c=0$.
+The corrected phase depends only on $s$ and both defects
+vanish. This is an identity check. Nonconstant plane waves
+lack the transverse integrability of \eqref{eq:slab}.
+
+\subsection{The operator bound}\label{sec:wavebound}
+
+\begin{proposition}[Comparison wave on one interval]\label{prop:wave}
+Assume \eqref{eq:slab}. Use the common $t_*$ of
+Section~\ref{sec:anchor} and the phases
+$\Phi_\sigma(t,x,\xi)=\sigma\lambda\mathcal F(t,x,\sigma\xi/\lambda)$
+in \eqref{eq:wave}. For every $f\in L^2_\xi\oplus L^2_\xi$
+the conclusions \eqref{eq:tracematrix} hold at every time
+including the faces, and
+\begin{equation}\label{eq:wavebound}
+ \|\wave\psi_f\|_{L^1_I L^2_x}
+     \lesssim_\chi
+       \left(D_1+D_1^2+\frac{\lambda}{M_c}X_I\right)\|f\|_2
+     \lesssim_\chi\delta\|f\|_2 .
+\end{equation}
+The bounds are uniform in the higher smooth norms and include
+all spatial outputs.
+\end{proposition}
+
+\begin{proof}
+By Proposition~\ref{prop:eikonal} and Section~\ref{sec:optical}
+we have the hypotheses of Lemma~\ref{lem:fixed} and
+Proposition~\ref{prop:trace}. This proves the trace assertions.
+
+Fix a sign and set $\eta=\sigma\xi/\lambda$.
+Since $\chi$ is independent of spacetime,
+\begin{equation}\label{eq:signederror}
+ \lambda^{-1}e^{-i\Phi_\sigma}\wave e^{i\Phi_\sigma}
+    =i\sigma\mathcal W(t,x,\eta)-\lambda\mathcal P(t,x,\eta).
+\end{equation}
+Differentiation twice under the integral in \eqref{eq:wave}
+is justified locally by smoothness and $\chi(\cdot/\lambda)
+f_\sigma\in L^1_\xi$, with one-sided limits on the faces.
+
+We apply Corollary~\ref{cor:column} term by term, leaving
+$H_q,a_q^2,h_c,dh_c$ as multipliers on the spatial output.
+For clarity, the bounds in the seminorm \eqref{eq:derivs}
+on the other factors, evaluated at $\eta=\sigma\xi/\lambda$,
+are
+\begin{equation}\label{eq:smoothcolumns}
+\begin{aligned}
+ [\chi Y]_{10}+[\chi V]_{10}+[\chi\mathcal C]_{10}&\lesssim_\chi 1,\qquad
+ [\chi S]_{10}\lesssim_\chi K,\\
+ [\chi\,d\mathcal C]_{10}&\lesssim_\chi E_1,\qquad
+ [\chi\,\partial^2\mathcal C]_{10}\lesssim_\chi M_c E_1 .
+\end{aligned}
+\end{equation}
+Here $\chi$ abbreviates the factor $\chi(\xi/\lambda)$ and
+the first bound is componentwise. Indeed
+$M_c\partial_\xi=\sigma(M_c P_*/\lambda)P_*^{-1}\partial_\eta$
+with bounded coefficient. Use \eqref{eq:flowbounds},
+\eqref{eq:coefficient} and \eqref{eq:dercorrection} on the
+whole enlarged annulus. The same bounds without $\chi$ there
+give the estimates on products by the Leibniz rule, with a
+single cutoff in the resulting column.
+
+For example the middle term of $\mathcal P$ in \eqref{eq:defects}
+costs at most $C_\chi\|h_c\|_\infty(1+\|dh_c\|_\infty)E_1$
+before multiplication by $\lambda$. The last term of
+$\mathcal W$ costs at most $C_\chi\|h_c\|_\infty M_cE_1$.
+Using \eqref{eq:signederror} and adding both signs in the
+Hilbert sum gives
+\begin{equation}\label{eq:instant}
+\begin{aligned}
+ \|\wave\psi_f(t)\|_2
+ &\lesssim_\chi
+ \left[\lambda\left(\alpha_c^2+\frac{\alpha_c E_1}{M_c}
+                +\frac{\alpha_c^2 E_1^2}{M_c^2}\right)
+                     +K+\alpha_c E_1\right]\|f\|_2 .
+\end{aligned}
+\end{equation}
+We used $\alpha_c\lesssim1$. No derivatives fall on the
+multipliers on the output. Spatial restrictions to bounded
+boxes give continuous $L^2$-valued maps of time. Exhaustion
+and \eqref{eq:instant} give strong measurability on the plane.
+
+By \eqref{eq:budgets} and Cauchy--Schwarz,
+\[
+ \int_I\alpha_c^2\,dt\lesssim X_I/M_c,\qquad
+ \int_I\alpha_c E_1\,dt\lesssim X_I,\qquad
+ d_I K\lesssim D_1+D_1^2 .
+\]
+Use $E_1/M_c\lesssim1$ in the last quadratic term of
+\eqref{eq:instant}. Since $1\le\lambda/M_c$ and
+$\lambda^{2/3}/M_c\le2$, integration proves \eqref{eq:wavebound}.
+\end{proof}
+
+\subsection{Dependence on the integral of the slope norm}\label{sec:refined}
+
+\begin{corollary}\label{cor:actual}
+With the same phases and hypotheses we have the more precise
+estimate
+\begin{equation}\label{eq:actual}
+ \|\wave\psi_f\|_{L^1_I L^2_x}
+ \lesssim_\chi
+ \left((M_cd_I\mathcal I(I))^{1/2}
+                 +\frac{\lambda}{M_c}\mathcal I(I)\right)\|f\|_2 .
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Write $X_0=\mathcal I(I)$, $K_0=A_0(t_*)+M_c X_0$,
+$E_0=A_0+K_0$ and $D_B=(M_cd_I X_0)^{1/2}$.
+Our choice of $t_*$ gives $d_I A_0(t_*)^2\le M_c X_0$.
+The proof of \eqref{eq:budgets} gives
+\[
+ \int_I E_0^2\,dt\lesssim M_c X_0,\qquad
+ d_I K_0+\int_I E_0\,dt\lesssim D_B
+\]
+since $D_B\le D_1\lesssim\delta$. If $X_0=0$, then
+$q=0$ and the wave is flat.
+
+Use the coefficient bounds already proved in
+\eqref{eq:coefficient} and commute \eqref{eq:component}
+through order eleven. Every term containing $S$ costs at
+most $C E_1|S|_{11}$ before commutation with $\mathcal T$,
+by \eqref{eq:flowbounds}. The curvature costs $C A_0^2$
+by \eqref{eq:coarse}. Thus \eqref{eq:commutator} gives
+\[
+ |S(t)|_{11}\lesssim A_0(t_*)+
+     \int_{I_t}\big(\Lambda |S|_{11}+A_0^2\big)\,ds .
+\]
+Since $\int_I A_0^2\,dt\le M_c X_0$, Gronwall gives
+$|S(t)|_{11}\lesssim K_0$. Equations \eqref{eq:dc}
+and \eqref{eq:component} now give
+$|d\mathcal C|_{10}+|\partial V|_{10}\lesssim E_0$
+and $|\mathcal T S|_{10}\lesssim E_0^2$.
+
+The derivative of $J$ in \eqref{eq:twoc} requires the separate
+term in \eqref{eq:coarse}. We obtain
+\[
+ |\partial^2\mathcal C|_{10}
+      \lesssim M_c E_0+\varepsilon^2 M_c^{4/3}.
+\]
+This factor occurs only with $h_c$ in $\mathcal W$. Hence
+\eqref{eq:instant} holds with $K_0,E_0$ and one additional
+coefficient $\varepsilon^2 M_c^{1/3}\alpha_c$. Its integral
+is at most
+\[
+ C\varepsilon^2 M_c^{1/3}(d_I X_0/M_c)^{1/2}
+       =C\varepsilon^2 M_c^{-2/3}D_B .
+\]
+The other terms integrate as before with $X_0$ in place of
+$X_I$. This proves \eqref{eq:actual}.
+\end{proof}
+
+\subsection{Subdivision and the next estimate}\label{sec:subdivision}
+On a longer interval $J_0$ with the same slope smallness,
+cutting at successive masses $\delta\lambda^{-1/3}$ of
+$(1+B^2)\,dt$ gives at most
+$1+\delta^{-1}\lambda^{1/3}(|J_0|+\mathcal I(J_0))$ intervals
+satisfying \eqref{eq:slab}. The estimate is independent of
+how many separate concentrations occur. Each interval has its
+own $t_*$. For separate waves with inputs $f_i$ on these
+intervals $I_i$, Cauchy--Schwarz in $i$ and \eqref{eq:actual}
+give
+\[
+ \sum_i\|\wave\psi_{f_i}\|_{L^1_{I_i} L^2_x}
+ \lesssim_\chi
+ \left((M_c|J_0|\mathcal I(J_0))^{1/2}
+       +\frac{\lambda}{M_c}\mathcal I(J_0)\right)\sup_i\|f_i\|_2 .
+\]
+This sum omits any jumps at the cuts. It gives no estimate for
+a product of trace inverses across the subdivision.
+
+We turn to dispersion for the same corrected phase.
+With $s,t\in I$, $x,y\in\mathbb R^2$ and
+$\mathfrak d=|t-s|+|x-y|>0$, the angular estimate we need is
+\begin{equation}\label{eq:stripgoal}
+ \left|\left\{\omega\in\mathbb S^1:
+  |\widetilde u(t,x,\omega)-\widetilde u(s,y,\omega)|
+      \le\nu\right\}\right|
+       \lesssim\min\{1,(\nu/\mathfrak d)^{1/2}\},\qquad \nu\ge\lambda^{-1}.
+\end{equation}
+Here the set is measured in arc length. The
+first angular derivative bounds \eqref{eq:angularfirst} must
+be supplemented by an argument near a double zero.

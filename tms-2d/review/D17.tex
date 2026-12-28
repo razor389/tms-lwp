@@ -1,0 +1,595 @@
+
+\documentclass[11pt,letterpaper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{../../tex/krs}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\newsavebox{\mathbox}
+\newcommand{\fitmath}[2]{\sbox{\mathbox}{$\displaystyle #1$}%
+  \par\medskip\noindent\makebox[\linewidth][c]{%
+  \ifdim\wd\mathbox>.91\linewidth\resizebox{.91\linewidth}{!}{\usebox{\mathbox}}%
+  \else\usebox{\mathbox}\fi}\llap{#2}\par\medskip}
+\emergencystretch=2em
+\begin{document}
+
+\title[The Jacobi equation]{The Jacobi equation on a timelike minimal graph}
+\date{22 December 2026. Research note D17.}
+\begin{abstract}We compare a normal variation with the free scalar wave on the same smooth graph in two space dimensions. Crossing null directions give sharp powers of the interval length. Equation numbers are local to each part.\end{abstract}
+\maketitle
+\section*{D17a $\cdot$ The vertical variation and the Jacobi field}
+\subsection*{1. Statement on a given graph}
+Use the normalized harmonic chart of the conventions at the end. Fix $|p|\le A_1$, $Q_p\ge q_1>0$. Take an exact smooth timelike minimal graph with $q=dF\in C_JH^\infty$ on a closed interval $0<|J|\le1$. Write
+
+\fitmath{\varepsilon_\sigma=\|q(t_*)\|_{H^{1+\sigma}},\qquad
+ \varepsilon=\varepsilon_{1/3}\le c_*}{}
+at either face $t_*$ of $J$. Take $c_*$ sufficiently small. With $a=a_q$, $H=H_q=\mathbf g^{-1}$, $\varrho=\sqrt{|\det\mathbf g|}$ and $\Theta=a\partial q$, set
+
+\fitmath{P_V v=\partial_\alpha(\varrho a^2 H^{\alpha\beta}\partial_\beta v),
+ \qquad w=av,\qquad
+ \mathcal V=\Theta_{\alpha\beta}\Theta^{\alpha\beta}.}{}
+The chart and plane are held fixed. Let $K\subset J$ be a closed subinterval of length $h>0$ and $s_0\in K$. As in D16 use $Z_z=(z,\pi_z)$ with $\pi_z=-\varrho H^{0\beta}\partial_\beta z$, $z[t]=(z,\partial_t z)(t)$ and $\mathcal H^b=H^b\times H^{b-1}$. Write
+
+\fitmath{\begin{aligned}
+ S&=L^{20/3}_K L^5_x,\qquad S_0=L^8_K L^{14/3}_x,\\
+ \mathcal X_K(z)&=\sup_K\|Z_z\|_{\mathcal H^{1/2}}
+       +h^{-1/20}\|z\|_S+h^{-3/56}\|z\|_{S_0}.
+\end{aligned}}{}
+All norms use $dt,dx$ on $K\times\mathbb R^2$, time outermost.
+
+\textbf{Proposition.} For $P_V v=0$, $v[s_0]=D\in\mathcal H^{1/2}$, there is a unique solution with continuous traces at that order. Let $y$ solve $\square_{\mathbf g}y=0$ with $Z_y(s_0)=Z_w(s_0)$. Then
+
+\fitmath{\begin{aligned}
+ \sup_{t\in K}\|v[t]\|_{\mathcal H^{1/2}}+\mathcal X_K(w)
+   &\lesssim\|D\|_{\mathcal H^{1/2}},\\
+ \mathcal X_K(w-y)&\lesssim h^{2\sigma}\varepsilon_\sigma^2
+                  \|D\|_{\mathcal H^{1/2}},
+                  \qquad 1/3\le\sigma\le1/2 .
+\end{aligned}}{(1)}
+Only $\varepsilon$ must be small. Constants and thresholds are uniform in the higher norms, $\sigma$, cutoffs in the data, intervals and both time directions for fixed plane bounds and projection symbols. D17b--d prove (1) using D13 and D16. D17e tests sharpness on exact graphs, D17f the limits of absolute estimates. D17g gives trace bounds for $1/6<b<5/6$. Differentiability of the nonlinear flow is separate.
+
+\subsection*{2. The density in the linearization}
+Let $Z$ be the upward ambient unit vertical and $\nu$ the upward spacelike unit normal. With $E_q=X_*$, $\zeta=\ell+q$ and $U=H\zeta$ the graph identities give
+
+\fitmath{Z=E_q U+a\nu,\qquad 1-\zeta(U)=a^2,\qquad
+ \varrho a=Q_p^{-1/2}.}{}
+Write $D_q$ for ordinary differentiation in the slope. For an arbitrary covector $\eta$ the derivatives of $\mathbf g=m+\ell\otimes q+q\otimes\ell+q\otimes q$ and its inverse are
+
+\fitmath{\begin{aligned}
+ D_q\mathbf g[\eta]&=\zeta\otimes\eta+\eta\otimes\zeta,\\
+ D_q H[\eta]&=-U\otimes H\eta-H\eta\otimes U .
+ \end{aligned}}{}
+The determinant formula and $U=H\zeta$ now give
+
+\fitmath{\begin{aligned}
+ D_q\varrho[\eta]&=\varrho\,\eta(U),
+ & D_q a[\eta]&=-a\,\eta(U),\\
+ D_q U[\eta]&=a^2H\eta-U\eta(U),
+ & D_q(\varrho U)[\eta]&=\varrho a^2H\eta .
+\end{aligned}}{(2)}
+Thus even before imposing minimality, $\partial_\alpha(\varrho U^\alpha)= \varrho a^2 H^{\alpha\beta}\partial_{\alpha\beta}F$. The graph equation sets this to zero. Its linearization in the direction $F+\tau v$ is $P_V v$ by (2).
+
+As a check, differentiate the equation $H^{\alpha\beta}\partial_{\alpha\beta}F=0$ directly. At an exact graph the result is
+
+\fitmath{H^{\alpha\beta}\partial_{\alpha\beta}v
+ -2(H\,dv)^\alpha U^\beta\partial_\alpha q_\beta
+ =\square_{\mathbf g}v+2a^{-1}H(da,dv)
+ =(\varrho a^2)^{-1}P_V v .}{(3)}
+Indeed $da=-a\,(\partial q)U$ by (2) and the coordinates are harmonic at the background. The slope Hessian of $\varrho$ is $\varrho a^2H$. Removing one factor of $a$ inside the divergence changes the first order term even though $\varrho a$ is constant.
+
+\subsection*{3. The signed potential}
+Write $X_\alpha=\partial_\alpha X$. The normal component of $\bar{\mathbf D}_\alpha X_\beta$ is $\Theta_{\alpha\beta}\nu$, so $\bar{\mathbf D}_\alpha\nu=-\Theta_\alpha{}^\beta X_\beta$. Differentiate $Z=X_\beta U^\beta+a\nu$ in the flat ambient space. The two components give
+
+\fitmath{\mathbf D_\alpha U^\beta=a\Theta_\alpha{}^\beta,\qquad
+ \partial_\alpha a=-\Theta_{\alpha\beta}U^\beta .}{(4)}
+The normal component of commuting ambient derivatives on $X_\gamma$ gives $\mathbf D_\alpha\Theta_{\beta\gamma}  =\mathbf D_\beta\Theta_{\alpha\gamma}$. Its contraction vanishes by minimality. Thus
+
+\fitmath{\square_{\mathbf g}a=-(\mathbf D^\alpha\Theta_{\alpha\beta})U^\beta
+             -\Theta_{\alpha\beta}\mathbf D^\alpha U^\beta
+          =-a\mathcal V .}{}
+Use $a^2\,dv=a\,dw-w\,da$. The cross derivatives cancel and yield the operator identity
+
+\fitmath{P_Vv=\varrho(a\square_{\mathbf g}w-w\square_{\mathbf g}a)
+      =\varrho a(\square_{\mathbf g}+\mathcal V)w .}{(5)}
+All coefficients are smooth, hence (5) holds also in distributions. In a null frame $L=T+N$, $\underline L=T-N$ with one section tangent $e_A$ of unit length, the inverse metric has mixed null entries $-1/2$. In particular
+
+\fitmath{\mathcal V=\tfrac12\Theta_{LL}\Theta_{\underline L\underline L}
+       +\tfrac12\Theta_{L\underline L}^2
+       -2\Theta_{LA}\Theta_{\underline L A}+\Theta_{AA}^2 .}{(6)}
+The component inequality $|\mathcal V|\lesssim|\Theta|^2$ in graph coordinates follows from boundedness of $H$. The equation retains (6). No choice of null foliation enters the estimate.
+
+\subsection*{4. Sign checks}
+On the tilted plane $q=0$ the normalized coordinates give $H=m^{-1}$, $\varrho=1$, $a=a_0=Q_p^{-1/2}$ and $P_V=a_0^2\square_m$. For $u=x^1-t$, $\zeta=du$, the future generator is $L'=L=m^{-1}\zeta$. Consider also $F=f(u)$ over this plane. Write
+
+\fitmath{\kappa=m^{-1}(\ell,\zeta),\qquad d=1+\kappa f'>0 .}{}
+The metric formula gives $\mathbf g(m^{-1}\zeta,\cdot)=d\zeta$, hence $H\zeta=d^{-1}m^{-1}\zeta$. For $r=f'\zeta$, $\mathbf g-m=\ell\otimes r+r\otimes(\ell+r)$. The rank two determinant, with dots denoting $m^{-1}$, is
+
+\fitmath{\frac{\det\mathbf g}{\det m}=
+ \det\begin{pmatrix}
+  1+r\cdot\ell&r\cdot r\\
+  (\ell+r)\cdot\ell&1+(\ell+r)\cdot r
+ \end{pmatrix}=d^2 .}{}
+Consequently
+
+\fitmath{\varrho=d,\qquad a=a_0/d,\qquad
+ \Theta=a f''\zeta\otimes\zeta,\qquad \mathcal V=0 .}{}
+The graph is exact since $H(\zeta,\zeta)=0$. The normal factor varies for $\kappa f''\ne0$ even with zero potential. Indeed $\pi_a=-a'(u)$ and (3) gives $P_V t=2aa'(u)$. These are local identity tests. The uncut wave need not have finite slope norm on the entire slice.
+
+Finally set $p=q=0$ at a point, $\zeta_\pm=dx^1\mp dt$. A trace-free Hessian $\zeta_+^{\otimes2}+\iota\zeta_-^{\otimes2}$ for $\iota=\pm1$ gives $\mathcal V=8\iota$ since $m^{-1}(\zeta_+,\zeta_-)=2$. Differentiating $a=(1+m^{-1}(q,q))^{-1/2}$ twice at zero slope gives $\square_{\mathbf g}a=-8\iota$. D17e realizes small multiples of such jets on smooth exact graphs.
+
+\clearpage
+\section*{D17b $\cdot$ Canonical traces and the symplectic pairing}
+\subsection*{1. Change of Cauchy data}
+Keep D17a \S{}1. By D13a (1)--(2) the assumptions of D16a hold on $J$ after choosing $c_*$ small. In particular
+
+\fitmath{\sup_J\big(\|q\|_{H^{4/3}}+
+          \|(\partial q,\Theta)\|_{H^{1/3}}\big)
+       \lesssim\varepsilon,\qquad \mathcal I(J)\lesssim\varepsilon^2 .}{(1)}
+Indeed bounded spatial overlap controls the Sobolev norms by the square sums with the time supremum inside. All time components are included.
+
+Let $g$ be the induced metric on $\Sigma_t$, $\beta^i=g^{ij}\mathbf g_{0j}$, $n^{-2}=-H^{00}$ and $c=n/\sqrt{\det g}$. Here $g^{ij}$ is the spatial inverse. By D16a (3)--(4),
+
+\fitmath{T=n^{-1}(\partial_t-\beta^i\partial_i),\qquad
+ \pi_z=\sqrt{\det g}\,Tz=c^{-1}(\partial_t z-\beta^i\partial_i z).}{}
+Use $Z_v^V=(v,\pi_v^V)$ for the vertical state, with $\pi_v^V=-\varrho a^2 H^{0\beta}\partial_\beta v=a^2\pi_v$. Since $w=av$, the exact change at each slice is
+
+\fitmath{\begin{aligned}
+ \pi_w&=a^{-1}\pi_v^V+v\pi_a,&
+ \pi_v^V&=a\pi_w-w\pi_a,\\
+ \partial_t w&=a\partial_t v+v\partial_t a,&
+ \partial_t v&=a^{-1}\partial_t w-a^{-2}w\partial_t a .
+\end{aligned}}{(2)}
+In particular $\partial_t v=ca^{-2}\pi_v^V+\beta^i\partial_i v$. On the normalized plane $\pi_w=a_0\partial_t v$ and $\pi_v^V=a_0^2\partial_t v$, as required. In general matching the normal data to a free scalar wave requires the $v\pi_a$ term in (2).
+
+We claim, uniformly for $b=0,1/2,1$,
+
+\fitmath{\|v[t]\|_{\mathcal H^b}\simeq\|Z_v^V(t)\|_{\mathcal H^b}
+   \simeq\|Z_w(t)\|_{\mathcal H^b}\simeq\|w[t]\|_{\mathcal H^b}.}{(3)}
+\subsection*{2. Uniform multipliers}
+For each of $a,c$, their reciprocals, $\beta^i$, $\varrho$, $H^{\alpha\beta}$ and fixed products of them, write $A$ for the chosen coefficient. These are smooth functions of $q$ on a uniform small ball, with $a,c$ uniformly positive. By (1), D16b (1) and composition,
+
+\fitmath{\|A\|_\infty\lesssim1,\qquad
+ \sup_J\|\partial_x A\|_3\lesssim\varepsilon,\qquad
+ \partial_\alpha(a^{-1})=-a^{-2}\partial_\alpha a .}{}
+Multiplication by $A$ is bounded on $H^1$ using $H^1\subset L^6$ in the product rule and on $L^2$ directly. For the half order one can sum the two bounds as in D16d \S{}1. The bound from $P_k$ to $P_j$ in $H^{1/2}$ is $C2^{-|j-k|/2}$, including either ball. Duality gives the negative orders. These bounds hold at each time, and continuity follows from the smooth graph hypothesis.
+
+It remains to account for $\partial_t a$ and $\pi_a$. For either of them, say $B_1$, use D17a (4), bounded coefficients and (1) to get $\sup_J(\|B_1\|_2+\|B_1\|_3)\lesssim\varepsilon$. Thus
+
+\fitmath{\begin{aligned}
+ \|B_1 z\|_{H^{-1/2}}&\lesssim\|B_1\|_2\|z\|_4
+                  \lesssim\varepsilon\|z\|_{H^{1/2}},\\
+ \|B_1 z\|_2&\le\|B_1\|_3\|z\|_6
+                  \lesssim\varepsilon\|z\|_{H^1},\\
+ \|B_1 z\|_{H^{-1}}&\lesssim\|B_1\|_3\|z\|_2 .
+\end{aligned}}{(4)}
+The first line uses $H^{1/2}\subset L^4$ also on the test factor. The last follows from the second by duality. Every shift term uses $\partial_i:H^b\to H^{b-1}$ before multiplication. Applying these estimates in both directions of (2) proves (3), preserving continuous traces. Also $\|v\|_R\simeq\|w\|_R$ for $R=S,S_0$, just by the upper and lower bounds on $a$.
+
+\subsection*{3. Pairing, including the time orientation}
+For real states let $\Omega((z,\pi),(r,\eta))=\int(z\eta-\pi r)\,dx$. For two vertical variations $v,r$ on the same graph, the two terms with $\pi_a$ in (2) cancel. Hence
+
+\fitmath{\Omega(Z_{av},Z_{ar})=\Omega(Z_v^V,Z_r^V)
+         =\int_{\Sigma_t}a^2(vTr-rTv)\,d\mu_g .}{(5)}
+The first equality extends from smooth Sobolev data to complementary orders $b,1-b$ in (3). In that case read the last member by duality. For smooth Sobolev solutions D16a (5) and D17a (5) imply
+
+\fitmath{\left.\Omega(Z_v^V,Z_r^V)\right|_s^t
+       =\int_s^t\!\int(rP_Vv-vP_Vr)\,dx\,d\tau.}{(6)}
+Indeed the two signed potential terms cancel. The density is already in $P_V$, since $dV_{\mathbf g}= \varrho\,dt\,dx=n\,dt\,d\mu_g$. For $P_Vv=0$ and $\square_{\mathbf g}y=0$ set $r=y/a$. Then (6) reads
+
+\fitmath{\left.\Omega(Z_w,Z_y)\right|_s^t
+     =-\int_s^t\!\int \varrho\mathcal V w y\,dx\,d\tau .}{(7)}
+Both identities are oriented, without reflecting the graph. Complex estimates follow by separating real and imaginary parts.
+
+For clarity, even the weak formula changes under (2). If only $v\in L^1_K L^2$ is known and $r$ is smooth Sobolev, testing the left side of (5) as a function of time against $\eta\in C_c^\infty(K^\circ)$ gives
+
+\fitmath{\int_K\!\!\int v\big(2\eta\pi_r^V
+   -\eta'\varrho a^2 H^{00}r+2\eta a\pi_a r\big)\,dx\,dt .}{}
+Indeed $\partial_\beta(\varrho a^2H^{0\beta})=-2a\pi_a$ by harmonicity. This is also D16f (4) for $w=av$ and the smooth test $ar$ with no divergence source. The formula pairs only against a smooth state.
+
+\clearpage
+\section*{D17c $\cdot$ Estimating the potential}
+\subsection*{1. Spatial outputs of the second fundamental form}
+Keep D17a \S{}1 with $1/3\le\sigma\le1/2$. Use positive coordinate norms for $\Theta$, including all time entries. For $\lambda=2^j$, $j\ge0$, set
+
+\fitmath{d_j=\lambda^\sigma\sup_J\|P_j\Theta\|_2+
+     h^{-1/12}\lambda^{\sigma-5/6}
+                        \|P_j\Theta\|_{L^4_K L^\infty_x}.}{}
+By D13a (1), $\|d\|_{\ell^2}\lesssim\varepsilon_\sigma$. With $0\le\theta\le1/2$, $r=2/(1-\theta)$, $2\le p\le\infty$ and $1/p\ge\theta/4$, we have
+
+\fitmath{\|P_j\Theta\|_{L^p_K L^r_x}\lesssim d_j
+ \min\left(h^{1/p}\lambda^{\theta-\sigma},
+           h^{1/p-\theta/6}\lambda^{5\theta/6-\sigma}\right).}{(1)}
+The first branch alone holds for every $2\le p\le\infty$ by Bernstein in two space dimensions. Only the second branch requires $1/p\ge\theta/4$. For the second interpolate the two output norms with weight $\theta$ on $L^4_K L^\infty$. Embedding in time costs $h^{1/p-\theta/4}$ and the fourth norm contributes $h^{\theta/12}$. When $\theta=0$ just use the first term. Both estimates include the ball.
+
+For $5\theta/6\le\sigma\le\theta$ use the first bound at $\lambda h\le1$ and the second at $\lambda h>1$. D16b (1)--(2) give
+
+\fitmath{\|\Theta\|_{L^p_K L^r_x}
+       \lesssim h^{1/p+\sigma-\theta}\varepsilon_\sigma .}{(2)}
+Indeed the two remaining factors $(\lambda h)^{\theta-\sigma}$ and $(\lambda h)^{5\theta/6-\sigma}$ are at most one. The square sum follows by applying the spatial inequality before Minkowski in $L^{p/2}$, also for the supremum. No summation in $\ell^1$ is needed at equality. In particular
+
+\fitmath{\|\Theta\|_{L^{10}_K L^{10/3}_x}\lesssim
+          h^{1/30}\varepsilon .}{(3)}
+\subsection*{2. Two spacetime pairs}
+For $R,O$ chosen separately from $S,S_0$ write $R=L^{p_R}_K L^{b_R}_x$ and similarly for $O$. Set $\alpha_R=1/p_R+2/b_R-1/2$, so $\alpha_S=1/20$, $\alpha_{S_0}=3/56$. A prime denotes the dual exponents. The endpoint estimate is
+
+\fitmath{\begin{aligned}
+ h^{1/20}\|\varrho\mathcal V z\|_{S'}
+ &\lesssim h^{1/20+1/2}\|\Theta\|_{L^{10}_K L^{10/3}_x}^2\|z\|_S\\
+ &\lesssim h^{2/3}\varepsilon^2\,h^{-1/20}\|z\|_S .
+\end{aligned}}{(4)}
+Indeed $2(3/10)+1/5=4/5$ in space and $17/20-2/10-3/20=1/2$ in time. We used (3) and $|\varrho\mathcal V|\lesssim|\Theta|^2$. There is no projection on the product. The estimate includes returns to the ball from any combination of high inputs.
+
+More generally take
+
+\fitmath{\theta=1/b_R+1/b_O,\qquad r=2/(1-\theta),\qquad p=4/\theta.}{}
+For $5\theta/6\le\sigma\le\theta$,
+
+\fitmath{h^{\alpha_R}\|\varrho\mathcal V z\|_{R'}
+ \lesssim h^{2\sigma}\varepsilon_\sigma^2 h^{-\alpha_O}\|z\|_O .}{(5)}
+Indeed $2/r+1/b_O=1-1/b_R$ and $\ell=1-1/p_R-1/p_O-2/p\ge0$. The total power from Hölder and (2), with both wave weights, is
+
+\fitmath{\alpha_R+\alpha_O+\ell+2(1/p+\sigma-\theta)=2\sigma .}{}
+Here are the three lower endpoints of this calculation.
+
+\fitmath{\begin{array}{c|ccc}
+ (R,O)&\theta&r&5\theta/6\\ \hline
+ (S,S)&2/5&10/3&1/3\\
+ (S,S_0),\ (S_0,S)&29/70&140/41&29/84\\
+ (S_0,S_0)&3/7&7/2&5/14
+ \end{array}}{}
+For the last line one may lower $p=28/3$ to $8$ in (2). At $\sigma=1/3$ the high power in (1) for that line is $1/42$. The first line avoids this loss and still gives both output norms by the scalar estimate.
+
+\subsection*{3. A bound up to slope order three halves}
+To pass beyond $\sigma=2/5$ in the error estimate, split the second form itself. There is no need to change the wave norms. Write
+
+\fitmath{\Theta_l=\sum_{2^j h\le1}P_j\Theta,\qquad
+ \Theta_u=\Theta-\Theta_l,\qquad
+ M=h^{1/2}\|\Theta_l\|_{L^\infty_K L^4_x}
+      +h^{3/10}\|\Theta_u\|_{L^{10}_K L^{10/3}_x}.}{}
+For the entire range $1/3\le\sigma\le1/2$,
+
+\fitmath{M\lesssim h^\sigma\varepsilon_\sigma .}{(6)}
+Use the first branch of (1) with $\theta=1/2$ on the lower outputs and the second with $\theta=2/5$ on the upper outputs. The weights on $d_j$ after multiplication by the time powers in $M$ are respectively
+
+\fitmath{h^\sigma(\lambda h)^{1/2-\sigma},\qquad
+ h^\sigma(\lambda h)^{1/3-\sigma}.}{}
+Sum squares as in \S{}1.
+
+Define the sum norm of density sources
+
+\fitmath{\|G\|_{\mathcal N_K}
+  =\inf_{G=G_1+G_2}\left(
+  \|G_1\|_{L^1_K L^{4/3}_x}+h^{1/20}\|G_2\|_{S'}\right).}{}
+The point of (6) is the pair of bounds
+
+\fitmath{\|\Theta z\|_{L^2_{t,x}}\lesssim M\mathcal X_K(z),
+ \qquad \|\Theta F_1\|_{\mathcal N_K}
+                      \lesssim M\|F_1\|_{L^2_{t,x}} .}{(7)}
+Here $F_1$ is an arbitrary scalar or array, with products taken componentwise or by bounded contractions. For lower outputs use $\sup_K\|z\|_4\lesssim\mathcal X_K(z)$ and Cauchy--Schwarz in time in the second inequality. For upper outputs the first product gains $h^{1/2-1/10-3/20}h^{1/20}=h^{3/10}$. The second gains $h^{1/20}h^{17/20-1/10-1/2}=h^{3/10}$. The spatial reciprocals are $3/10+1/5=1/2$ and $3/10+1/2=4/5$.
+
+Apply the second estimate to $F_1=\varrho\Theta^{\alpha\beta}z$ and the first to the lower-index tensor. Thus
+
+\fitmath{\|\varrho\mathcal V z\|_{\mathcal N_K}
+      \lesssim M^2\mathcal X_K(z)
+      \lesssim h^{2\sigma}\varepsilon_\sigma^2\mathcal X_K(z) .}{(8)}
+This treats the two cross terms as well as both equal ranges. All raising of indices is outside the spatial projection estimates. Only the undifferentiated metric and density enter the contractions.
+
+\clearpage
+\section*{D17d $\cdot$ Solution, comparison and weak uniqueness}
+\subsection*{1. Free propagation and integrable forcing}
+Keep D17a \S{}1. Write $P=\varrho\square_{\mathbf g}$, $B_{\mathcal V}=\varrho\mathcal V$ and denote by $U(t,s)$ the free scalar propagation on canonical states. In this part $G$ is a density source. Denote by $\mathcal T G$ the scalar height solving $Pz=G$ with zero data at $s_0$. Then
+
+\fitmath{\mathcal X_K(\mathcal T G)\lesssim\|G\|_{\mathcal N_K} .}{(1)}
+For the $S'$ part this is D16a (2). For the other part we can use $L^1_K H^{-1/2}$ by $L^{4/3}\subset H^{-1/2}$. Indeed the state is
+
+\fitmath{Z_{\mathcal T G}(t)=\int_{s_0}^t U(t,r)(0,-G(r))\,dr .}{(2)}
+For smooth sources this follows from D16a (4)--(5). For each $r$ apply D16a (2) to the free state on all of $K$. Restricting the state and its height to the times that use this $r$ decreases each output norm. Minkowski gives (1) for these sources. The backward integral uses the opposite sign. This argument restricts the output after propagation, with no differentiation of a time indicator. Density gives (2) for integrable $H^{-1/2}$ sources with continuous canonical traces.
+
+Both constructions agree in $\mathcal H^0$ by D16d (4), since $S'\subset L^1_KH^{-1}$ by $H^1\subset L^5$. Taking the infimum over decompositions proves (1). In all cases $Z_{\mathcal T G}\in C_K\mathcal H^{1/2}$. An additional density source in $S_0'$ can be included separately at cost $h^{3/56}\|G\|_{S_0'}$ by D16a (2). None of these bounds commutes the source through the metric.
+
+\subsection*{2. Smooth solutions and absorption}
+Start with smooth Sobolev data. By D17a (5) it suffices to solve $(P+B_{\mathcal V})w=0$ with the normal data given by D17b (2). For existence at fixed smoothness adjoin the height row $\partial_t w=(dw)_0$ to the first order system D16a (6). The added source in the top derivative row is $-\mathcal V w/H^{00}$. The symmetrizer there augmented by the identity on the height gives, for each integer $m\ge0$, a positive energy comparable to $\|(dw,w)\|_{H^m}^2$ whose absolute derivative is at most $C_{m,q}$ times the energy. Indeed only bounded coefficients and their derivatives through order $m$ occur in the added products. The constants here can use higher norms.
+
+For the construction smooth the data and regularize the principal part as in D16a \S{}3, keeping these bounded zeroth order rows. The same uniform estimates hold at every order, by the commutator there. The residuals from the principal cutoffs at frequency $R$ tend to zero in $C_KL^2$ at rate $O_q(R^{-1})$ times the uniform $H^2$ bound. The order zero estimate on differences, then interpolation, gives a solution at every smooth order. The exact height and gradient rows in the limit give the required compatibility.
+
+Let $Z_y(t)=U(t,s_0)Z_w(s_0)$. The equation now reads
+
+\fitmath{w=y-\mathcal T(B_{\mathcal V}w).}{(3)}
+Equations (1) and D17c (8) at $\sigma=1/3$ give
+
+\fitmath{\mathcal X_K(w)\le C\|Z_w(s_0)\|_{\mathcal H^{1/2}}
+        +C h^{2/3}\varepsilon^2 \mathcal X_K(w).}{}
+Choose $c_*$ also so that $C c_*^2\le1/2$. Absorb the last term. Reapply (1) and D17c (8) to (3) at the desired $\sigma$ to estimate the difference. D17b (3) now gives D17a (1). The smallness was imposed at the lowest order only. By (4) of D17c one may also use the single source space $S'$ throughout at $\sigma=1/3$.
+
+\subsection*{3. Completion and the uniqueness class}
+Approximate $D$ in $\mathcal H^{1/2}$ by smooth Sobolev data on the same graph. The estimates on differences give convergence in all four continuous trace norms of D17b (3) at $b=1/2$ and in $S,S_0$. The heights in these limits agree in distributions. All equations and the trace transformations pass to the limit, since the background is fixed and smooth. This proves existence with D17a (1). The same argument also estimates the vertical spacetime norms by multiplication by $a^{-1}$.
+
+In fact suppose only
+
+\fitmath{P_V v=0\quad\hbox{in distributions},\qquad
+ v\in L^1_{\rm loc}(K^\circ,L^2_x).}{(4)}
+Then $w=av$ satisfies $Pw=-B_{\mathcal V}w$, and the right side belongs to $L^1_{\rm loc}(K^\circ,L^2_x)$ by smooth Sobolev regularity of this graph. Apply D16f (2), (7) on each compact interior interval. The recovered states agree on overlaps by distributional equality and continuity. From any fixed interior time $s$ we have
+
+\fitmath{Z_w(t)=U(t,s)Z_w(s)+
+         \int_s^t U(t,r)(0,B_{\mathcal V} w(r))\,dr .}{(5)}
+The momentum source is positive in this formula because the right side of the scalar equation has a minus sign.
+
+D16a (7) at order zero gives a uniform bound on compact interior intervals containing $s$ by Gronwall in either direction, with growth at most $C\exp(C\int_K\|B_{\mathcal V}(r)\|_\infty\,dr)$. This is finite on the fixed graph. Thus the integral in (5) has an integrable state input on all of $K$. Strong continuity of $U$ at order zero extends the state to both faces. D17b (3) gives the continuous order-zero vertical traces. Formula (5) now holds from every $s\in K$, by continuity and the composition law.
+
+Apply the same inequality to a difference with zero recovered data at $s_0$. It vanishes. Consequently every solution of (4) with the prescribed recovered data of order one half agrees with the completion above. Only this qualitative uniqueness step uses the possibly large supremum norm of the potential. Neither a rough metric limit nor uniqueness for the nonlinear graph is deduced here.
+
+\clearpage
+\section*{D17e $\cdot$ Sharpness for the signed equation}
+\subsection*{1. A family of exact graphs}
+Fix any plane of D17a, $1/3\le\sigma\le1/2$, and a small $e>0$. For each $0<h\le1$ we will exhibit a smooth exact graph on $[0,h]$ or $[-h,0]$ with $\varepsilon_\sigma\simeq e$ at $t_*=0$. We take $s_0=0$. For data of size comparable to one, both trace components of the difference $w-y$ and both weighted mixed norms in D17a (1) will have size comparable to $e^2h^{2\sigma}$. The examples allow either local sign of $\mathcal V$.
+
+First work on the two unit halves in variables $(\tau,z)$, with spatial position $z$. Take a real $\chi\in C_c^\infty(\mathbb R^2)$ equal to one on $B_2$. For $\iota=\pm1$ set
+
+\fitmath{p_\iota(\tau,z)=
+       \tfrac12\big((z_1-\tau)^2+\iota(z_1+\tau)^2\big),
+ \qquad \delta=e h^\sigma .}{}
+The two summands have distinct null covectors. Prescribe $(f_\delta,\partial_\tau f_\delta)|_0=\delta\chi(p_\iota,\partial_\tau p_\iota)|_0$ as perturbation data for the exact graph over the chosen plane. Write $q_\delta=df_\delta$ in these variables. The height or velocity may vanish identically at zero, but the slope data are nonzero in both cases.
+
+D14b \S{}4 gives the graph on both unit halves. For every fixed integer $m\ge1$,
+
+\fitmath{\sup_{|\tau|\le1}\|q_\delta(\tau)\|_{H^m}\lesssim_m \delta .}{}
+Indeed D13a (1)--(2) ensures the hypotheses of D14c (1) on both halves. Integrating that energy gives the bound from the fixed profiles. The slope equation then gives the same bound for any fixed number of time and space derivatives in $L^\infty$, using higher $m$. In particular $\Theta_\delta=O(\delta)$ and $\partial\Theta_\delta=O(\delta)$, with uniform constants in the unit variables.
+
+\subsection*{2. The leading signed term}
+Use the subscript $\delta$ for coefficients in unit variables. On $B_1$ at $\tau=0$, all mixed and spatial second derivatives of $f_\delta$ agree with those of $\delta\,p_\iota$. The remaining entry satisfies
+
+\fitmath{\partial_{\tau\tau} f_\delta=\delta\,\partial_{\tau\tau}p_\iota+O(\delta^2).}{}
+Indeed $H_\delta=m^{-1}+O(\delta)$, $\square_m p_\iota=0$ and $H_\delta^{00}$ is bounded away from zero. Since $a_\delta=a_0+O(\delta)$ and $\varrho_\delta=1+O(\delta)$, D17a \S{}4 gives
+
+\fitmath{B_\delta=\varrho_\delta\mathcal V_\delta,\qquad
+ B_\delta(\tau,z)=8\iota a_0^2 \delta^2+O\big(\delta^2(\delta+|\tau|)\big)
+                \quad (z\in B_1).}{(1)}
+This uses $\|\partial_\tau B_\delta\|_\infty\lesssim \delta^2$. Globally $\|B_\delta\|_\infty\lesssim \delta^2$. Take $e$ small and then $0<\tau_0<1$ sufficiently small uniformly in the plane bounds. The local signed square has size comparable to $\delta^2$ on $|\tau|\le\tau_0$, $z\in B_1$.
+
+Fix real $b\in C_c^\infty(B_1)$ with $\|b\|_2=1$. Let $W$ solve $(\square_{\mathbf g_\delta}+\mathcal V_\delta)W=0$ and $Y$ solve $\square_{\mathbf g_\delta}Y=0$, both with ordinary data $(b,0)$ at zero. Thus their canonical momenta agree, including the shift. By D17a (1) at unit length and D16a (7),
+
+\fitmath{\sup_{|\tau|\le1}\|W\|_2\lesssim1,\qquad
+ \|Y(\tau)-b\|_2\lesssim|\tau| .}{}
+Put $D=W-Y$. For the one-form $dD$ the source is $(-\mathcal V_\delta W,0)$ and the initial form vanishes. By D08c (1) on the intervening interval,
+
+\fitmath{\|dD(\tau)\|_2+\|\pi_D(\tau)\|_2\lesssim \delta^2|\tau|,
+ \qquad \|D(\tau)\|_2\lesssim \delta^2|\tau|^2 .}{(2)}
+In particular $\|W(\tau)-b\|_2\lesssim|\tau|$.
+
+\subsection*{3. The actual difference from free evolution}
+From (1)--(2) and Cauchy--Schwarz on the full slice,
+
+\fitmath{\int B_\delta W Y\,dz=8\iota a_0^2 \delta^2+
+                           O\big(\delta^2(\delta+|\tau|)\big) .}{}
+Indeed replacing $W,Y$ in turn by $b$ costs at most $C \delta^2|\tau|$. Thus the cutoff region outside $B_1$ causes no uncontrolled contribution. The oriented pairing D17b (7) yields
+
+\fitmath{\Omega(Z_D,Z_Y)(\tau)=-8\iota a_0^2\delta^2\tau+
+                      O\big(\delta^2|\tau|(\delta+|\tau|)\big).}{}
+By D16a (7) the free momentum is bounded in $L^2$. The term with $D\pi_Y$ and the error from $Y-b$ in the other term cost $O(\delta^2|\tau|^2)$ by (2). It follows that
+
+\fitmath{\int\pi_D b\,dz=8\iota a_0^2 \delta^2\tau+
+                      O\big(\delta^2|\tau|(\delta+|\tau|)\big).}{}
+Since $c_\delta=1+O(\delta)$, $\beta_\delta=O(\delta)$ in D16a (4), replacing $\pi_D$ by $\partial_\tau D$ costs at most $C \delta^3|\tau|$. Integration gives
+
+\fitmath{\int D b\,dz=4\iota a_0^2 \delta^2\tau^2+
+                         O\big(\delta^2|\tau|^2(\delta+|\tau|)\big).}{(3)}
+After decreasing $e,\tau_0$ once more, both pairings against $b$ have magnitude at least $c \delta^2$ throughout $\tau_0/2\le|\tau|\le\tau_0$. The second one gives the same lower bound for every fixed spatial $L^r$ norm of $D$ there by Hölder. Also $\int B_\delta W b\,dz$ has size comparable to $\delta^2$ by (1) and the bound on $W-b$.
+
+This calculation compares two evolutions on the same exact metric. Replacing the free wave by a flat wave could introduce a larger error on a tilted graph.
+
+\subsection*{4. Scaling back to the short interval}
+On either half interval of length $h$ take
+
+\fitmath{F_h=h f_\delta(t/h,x/h),\quad
+ (w_h,y_h)=h^{-1/2}(W,Y)(t/h,x/h),\quad v_h=w_h/a_h .}{}
+The slope is $q_\delta(t/h,x/h)$, so the coefficients are unchanged in rescaled variables. Thus $\Theta_h=h^{-1}\Theta_\delta$, $\varrho_h\mathcal V_h=h^{-2}B_\delta$ with the same arguments. These are exact solutions by scaling and D17a (5).
+
+The inhomogeneous norm at zero satisfies $\varepsilon_\sigma\simeq \delta h^{-\sigma}=e$. Indeed its square is $\delta^2 h^{-2\sigma}$ times the squared Fourier norm of the fixed slope profile with weight $(h^2+|\eta|^2)^{1+\sigma}$ in the integral. This last integral is bounded above and below uniformly since the profile is smooth, compactly supported and nonzero. In particular $\varepsilon\lesssim e$. The ordinary normal data $(h^{-1/2}b(x/h),0)$ have size comparable to one at order one half by the same calculation with weight $(h^2+|\eta|^2)^{1/2}$. So do the vertical data by D17b (3).
+
+At $t=h\tau$ in the range of (3), the trace lower bounds follow by testing against $h^{-3/2}b(x/h)$ for the height and $h^{-1/2}b(x/h)$ for the momentum. The latter has bounded $H^{1/2}$ norm. The former has bounded $H^{-1/2}$ norm since
+
+\fitmath{\int(h^2+|\eta|^2)^{-1/2}|\widehat b(\eta)|^2\,d\eta
+        \le\int|\eta|^{-1}|\widehat b(\eta)|^2\,d\eta<\infty .}{}
+The two pairings are invariant under this scaling because the momentum scales by $h^{-3/2}$. The mixed norms scale with $h^{\alpha_R}$ for a height and $h^{-\alpha_R}$ for a density source measured in $R'$, for $R=S,S_0$. Together with D17a (1), this gives
+
+\fitmath{\begin{aligned}
+ \sup_K\|w_h-y_h\|_{H^{1/2}}
+    &\simeq\sup_K\|\pi_{w_h}-\pi_{y_h}\|_{H^{-1/2}}\\
+    &\simeq h^{-\alpha_R}\|w_h-y_h\|_R
+     \simeq \delta^2=e^2 h^{2\sigma}.
+\end{aligned}}{(4)}
+\subsection*{5. Consequences for the source estimates}
+On each unit half, $\Theta_\delta$ has size $O(\delta)$ in $L^\infty_\tau(L^2\cap L^\infty)$ by \S{}1. On the box in (1) its positive component size is at least $c \delta$. Also $\|B_\delta\|_{L^\infty_\tau(L^1\cap L^\infty)}\lesssim \delta^2$. Consequently $B_\delta W$ has size $O(\delta^2)$ in either dual mixed norm by the uniform $L^2$ height bound. The test at the end of \S{}3 gives the lower bound. After scaling,
+
+\fitmath{\|\Theta_h\|_{L^{10}_K L^{10/3}_x}\simeq \delta h^{-3/10},
+ \qquad h^{\alpha_R}\|\varrho_h\mathcal V_h w_h\|_{R'}
+           \simeq \delta^2 .}{(5)}
+At $\sigma=1/3$ these attain D17c (3)--(4). For the sum norm D17c (8), the lower bound follows from (4) and D17d (1). Thus the split there retains the sharp power even when $\sigma>2/5$. At $\sigma=3/8$ the error in D17a (1) has the exact order $h^{3/4}e^2$.
+
+The time exponent cannot exceed one at higher regularity in a uniform estimate of this kind for the trace error. Keep the smooth graph in \S{}2 and $\delta>0$ small fixed. Restrict the waves to intervals of length $h\to0$ from zero, without rescaling them. The pairing against $b$ for $\pi_D$ in \S{}3 has size comparable to $\delta^2 h$ at the opposite face. Every fixed higher data norm is finite and independent of $h$.
+
+These tests concern the dependence on interval length and graph size. They do not rule out propagation at lower data regularity. In particular (4) tests solutions whose spatial and temporal scales are comparable.
+
+\clearpage
+\section*{D17f $\cdot$ The boundary of the absolute product estimate}
+\subsection*{1. Four independent interpolation weights}
+This part tests a deduction from norms. We make no assumption that the dispersive estimates extend below the proved range. On a unit interval consider two second forms and two wave heights with block bounds
+
+\fitmath{\|P_j f\|_{L^\infty L^2}\le\lambda^{-a}c_j,\qquad
+ \|P_j f\|_{L^4 L^\infty}\le\lambda^{5/6-a}c_j,
+ \qquad \lambda=2^j,\quad \|c\|_{\ell^2}\le1 .}{(1)}
+Take $a=\gamma$ for each form and $a=1/2$ for each wave. There is no relation between the four sequences. Pairing a potential with a wave and a dual wave leads to the integral of the product of these four factors.
+
+With weight $\theta_i$ on the second norm of (1), the spatial reciprocal is $(1-\theta_i)/2$ and the block power is $5\theta_i/6-a_i$. In a proof that bounds each factor separately with nonpositive power, the two wave weights are at most $3/5$ and the two form weights at most $6\gamma/5$. Thus spatial Hölder requires
+
+\fitmath{2=\sum_i\theta_i\le6/5+12\gamma/5 .}{(2)}
+Adding spatial Bernstein does not help. Decreasing a spatial reciprocal by $\eta$ costs $2\eta$ in the block power, while increasing the interpolation weight by $2\eta$ costs $5\eta/3$. At equality the four time reciprocals sum to $1/2$, leaving slack in time. The first line of D17c (5) realizes this endpoint.
+
+This calculation concerns one specific proof of a product estimate. We next test even the norm implication itself.
+
+\subsection*{2. Concentration at one frequency}
+Fix a nonzero real Schwartz function $\psi$ with Fourier support in the unit disk. For large dyadic $\lambda$ set
+
+\fitmath{f_a(x)=\lambda^{5/6-a}\psi(\lambda^{5/6}x)e^{i\lambda x^1}}{}
+constant in time. Only a bounded number of comparable annuli meet the support. The spatial $L^2$ and $L^\infty$ sizes are comparable to $\lambda^{-a}$ and $\lambda^{5/6-a}$. Thus (1) holds up to a fixed normalization. These profiles even obey the corresponding short fourth norm bound from D13a since $h^{1/4}\le h^{1/12}$. For the wave the weight $M_j$ of D16b (3) is at least $h^{1/4}$ on every shorter interval. Both branches in its fourth power are at least $h$.
+
+Take $A=f_\gamma$, $z=f_{1/2}$. Then
+
+\fitmath{\int_0^1\!\!\int |A|^2|z|^2\,dx\,dt
+       =\lambda^{2/3-2\gamma}\|\psi\|_4^4.}{(3)}
+Using conjugate factors cancels the carriers, so even the integral of the product realizes (3). Real tests follow by writing each squared modulus as the sum of the two real squares. This excludes any uniform absolute four-factor bound from (1) for $\gamma<1/3$.
+
+One can also test the exact thresholds in D17c (5). Use the same $A$ and $z$, and take $R,O$ as there. Spatial dilation gives
+
+\fitmath{\frac{\||A|^2 z\|_{R'}}{\|z\|_O}
+   \simeq\lambda^{(5/3)(1/b_R+1/b_O)-2\gamma}.}{(4)}
+This includes the time norms because the interval is of unit length. The exponent becomes positive below the corresponding entry of the table. At $\gamma=1/3$, $\|z\|_S\simeq1$, $\|z\|_{S_0}\simeq\lambda^{-1/42}$, and $\||A|^2 z\|_{S_0'}\simeq\lambda^{1/42}$. Thus even using the full pair of wave bounds does not force a uniform $S_0'$ source estimate at this index.
+
+These profiles test (1) alone. No compatibility with the graph or wave equations has been imposed. The obstruction applies to these absolute estimates. Whether the signed equation admits a lower Sobolev threshold requires additional analysis.
+
+\clearpage
+\section*{D17g $\cdot$ Propagation at nearby trace orders}
+\subsection*{1. The extension}
+Keep D17a \S{}1. We allow unequal regularity on the two waves in the duality argument. The resulting interval of trace orders is
+
+\fitmath{1/6<b<5/6 .}{}
+The estimate here concerns spatial blocks. Only at $b=1/2$ do we need the two unweighted spatial exponents of D17a. No endpoint claim is made for this interval.
+
+With $\mu_j=2^j$, let $M_j$ and $\mathcal B_j$ be as in D16b (3). For a state $Z_z=(z,\pi_z)$ put
+
+\fitmath{\begin{aligned}
+ M_j&=\min(h\mu_j^{2/3},\mu_j^{-1/3}+h+\mathcal I(K))^{1/4},\\
+ \mathcal B_j(Z_z;K)
+   &=\sup_K\|P_jZ_z\|_{\mathcal H^{1/2}}
+      +M_j^{-1}\mu_j^{-1/3}\|P_jz\|_{L^4_K L^\infty_x},\\
+ \mathcal Y_{b,K}(z)
+   &=\left(\sum_{j\ge0}\mu_j^{2b-1}\mathcal B_j(Z_z;K)^2\right)^{1/2}.
+\end{aligned}}{(1)}
+For brevity write $\mathcal B_j(z)$ for this block norm on $K$. For $P_V v=0$, $w=av$, $y$ free with $Z_y(s_0)=Z_w(s_0)$, the estimates are
+
+\fitmath{\begin{aligned}
+ \mathcal Y_{b,K}(w)&\lesssim_b \|v[s_0]\|_{\mathcal H^b},\\
+ \mathcal Y_{b,K}(w-y)&\lesssim_b h^{2\sigma}\varepsilon_\sigma^2
+                                           \|v[s_0]\|_{\mathcal H^b},
+ \qquad 1/3\le\sigma\le1/2 .
+\end{aligned}}{(2)}
+The first also controls all four traces in D17b (3) with the time supremum inside the spatial square sum. Constants may depend on $b$. The smallness hypothesis is unchanged.
+
+For free waves D16b (5) gives $\mathcal Y_{b,K}(y)\lesssim_b\|Z_y(s_0)\|_{\mathcal H^b}$. Indeed the kernel $2^{-|i-k|/2}$ acquires the weight $2^{(b-1/2)(i-k)}$ and remains summable for $0<b<1$. The new issue is the product inside the retarded operator.
+
+\subsection*{2. One projected source}
+For $0\le\theta\le1$ write
+
+\fitmath{R_\theta=L^{4/\theta}_K L^{2/(1-\theta)}_x,\qquad
+ A_{\theta,j}=\mu_j^{5\theta/6-1/2}M_j^\theta .}{}
+Use $\infty$ at zero reciprocal and use conjugate exponents in $R_\theta'$ even at the ends. Interpolation on one block gives $\|P_j z\|_{R_\theta}\lesssim A_{\theta,j}\mathcal B_j(z)$. As in D16b this holds for free wave outputs with an enlarged cutoff and the corresponding block norm.
+
+Take smooth Sobolev sources $G_j$ supported in a fixed enlargement of annulus $j$, with a ball when $j=0$. Assume the indicated source norm is finite. For the solution of $Pz=G_j$ with zero data at $s_0$ we claim
+
+\fitmath{\mathcal B_i(\mathcal T G_j)
+   \lesssim 2^{-|i-j|/2}A_{\theta,j}\|G_j\|_{R_\theta'}.}{(3)}
+We give details because neither a spatial square sum in $L^\infty$ nor its dual is available.
+
+For a measurable $A\subset K$, pull the source back to $s_0$ as $D_A=\int_A U(s_0,r)(0,-G_j(r))\,dr$. In the pairing D16c (2), project the free height with a cutoff equal to one on the reflected source support. Use the preceding interpolation and D16b (4) at order $1-d$ on this test. For $d=0,1$ this gives
+
+\fitmath{\|D_A\|_{\mathcal H^d}\lesssim
+     \mu_j^{d-1/2}A_{\theta,j}\|\mathbf1_A G_j\|_{R_\theta'} .}{}
+This uses only Hölder for $L^1,L^\infty$. Propagating at order $d$ to output $i$ costs $\mu_i^{1/2-d}$ by D16b (4). Minimize over $d$ for each pair of indices. This proves the bound in (3) for a fixed integral, with the source restricted to $A$.
+
+\subsection*{3. Time restriction and the two frequency ranges}
+To recover the moving integral use D16c \S{}\S{}2--3 on each side of $s_0$, omitting zero sides. Bisect by the average of normalized length and normalized source mass, here the $p'$ power of the spatial source norm with $1/p'=1-\theta/4$. Use as source the child nearer $s_0$, with negative sign on the backward side, and as target the farther child. The disjoint targets at level $l$ give a maximum for the trace and a fourth sum for the other term. Thus the cost relative to the right side of (3) is $C2^{l(1/4-1/p')}$, summable also for $\theta=0,1$.
+
+The uncounted part at depth $l$ is a partial integral within one remaining interval. Interpolate the last two bounds for $D_A$ by the Fourier Cauchy--Schwarz inequality to get an $\mathcal H^{1/2}$ bound of $C A_{\theta,j}2^{(1-l)/p'}\|G_j\|_{R_\theta'}$ there. D16b (5) carries this to every trace time. This is uniform even at the exterior faces, assigning each division point to the farther child. At fixed output the limit also identifies the spacetime term by Bernstein. This proves (3).
+
+Now $M_j\lesssim h^{1/12}\min(1,(\mu_j h)^{1/6})$ by D16b \S{}4. With $r=\mu_j h$ we have
+
+\fitmath{A_{\theta,j}\lesssim h^{1/2-3\theta/4}F_\theta(r),
+ \qquad
+ F_\theta(r)=
+ \begin{cases}
+ r^{\theta-1/2}&r\le1,\\
+ r^{5\theta/6-1/2}&r>1.
+ \end{cases}}{(4)}
+If $r\ge s>0$ and $0\le\theta\le1/5$, then
+
+\fitmath{F_\theta(r) F_1(s)\le(s/r)^{1/3}.}{(5)}
+For $r\ge1$ use $F_\theta(r)\le r^{-1/3}$ and $F_1(s)\le s^{1/3}$. If $r\le1$ the product is $r^\theta(s/r)^{1/2}$.
+
+\subsection*{4. The potential between two blocks}
+Use D17c \S{}3. Write $B_{\mathcal V}$ as the sum of the four products of $\Theta_l,\Theta_u$ contracted with the bounded coefficients $\varrho H H$. For one such term $C_m$, let $m$ count the upper factors, $0\le m\le2$. Write $m_l=\|\Theta_l\|_{L^\infty L^4}$ and $m_u=\|\Theta_u\|_{L^{10}L^{10/3}}$.
+
+Apply (3) to $G_j=P_j(C_m P_k z)$. This projects the whole product including its density. Choose
+
+\fitmath{(\theta,\eta)=
+ \begin{cases}
+ (m/10,1)&j\ge k,\\
+ (1,m/10)&j<k .
+ \end{cases}}{}
+Hölder gives
+
+\fitmath{\|G_j\|_{R_\theta'}
+ \lesssim h^{3/4-m/8} m_l^{2-m}m_u^m
+                  A_{\eta,k}\mathcal B_k(z).}{(6)}
+Indeed projection has bounded spatial kernel norm. The spatial reciprocals of the two forms sum to $1/2+m/20$. Adding $(1-\eta)/2$ gives $(1+\theta)/2$. The time slack is $1-(\theta+\eta)/4-m/10=3/4-m/8$.
+
+By (4)--(5),
+
+\fitmath{A_{\theta,j}A_{\eta,k}\lesssim
+       h^{1/4-3m/40}2^{-|j-k|/3}.}{}
+Adding the power in (6) yields $1-m/5=(2-m)/2+3m/10$. Thus the coefficient after summing the four products is at most $C M^2$ for $M$ of D17c (6). Sum in $j$ using
+
+\fitmath{\sum_{j\ge0} 2^{-|i-j|/2}2^{-|j-k|/3}
+                       \lesssim 2^{-|i-k|/3} .}{}
+Consequently
+
+\fitmath{\mathcal B_i(\mathcal T(B_{\mathcal V}z))
+       \lesssim M^2\sum_{k\ge0}2^{-|i-k|/3}\mathcal B_k(z).}{(7)}
+The estimates apply first to smooth Sobolev heights, with finite truncations. For those heights the products converge in $L^1_KL^2$ by first increasing the output cutoff and then the input cutoff, since the factors are smooth with bounded derivatives. D16d (4) and fixed-output Bernstein identify the limits. The right side converges by the smooth bounds.
+
+\subsection*{5. Summation, trace maps and completion}
+Multiply (7) by $\mu_i^{b-1/2}$. The new convolution kernel is bounded by $2^{-(1/3-|b-1/2|)|i-k|}$, so Young gives
+
+\fitmath{\mathcal Y_{b,K}(\mathcal T(B_{\mathcal V}z))
+    \lesssim_b M^2\mathcal Y_{b,K}(z)
+    \lesssim_b h^{2\sigma}\varepsilon_\sigma^2\mathcal Y_{b,K}(z).}{(8)}
+At either endpoint of the stated range the actual weighted majorant from (7) is one on a full triangular half of the index pairs. Applied to a sequence constant $N^{-1/2}$ on $N$ consecutive indices, its outputs on that interval have $\ell^2$ norm $\sqrt{(N+1)(2N+1)/6}$. This only rules out the last summation of that majorant.
+
+For smooth solutions the norms in (1) are finite since $M_j\ge h^{1/4}$. Use (8) at $\sigma=1/3$ in D17d (3). On intervals of length at most $h_b>0$ choose $C_b h_b^{2/3}c_*^2\le1/2$ and absorb. Starting at $s_0$ subdivide each side into at most $1+1/h_b$ such pieces. Restart with the terminal normal state on each piece. Its $\mathcal H^b$ norm is controlled by (1) there by bounded overlap. This costs a constant depending only on $b$ and the fixed bounds. Sum the piece estimates by the triangle inequality using $M_j(I)\le M_j(K)$ for $I\subset K$. This gives the first bound of (2) with normal data. For the difference on all of $K$ use (8) once at the desired $\sigma$.
+
+For any of the trace maps and inverse maps in D17b write $A(t)$ for the corresponding matrix of operators. It maps $\mathcal H^d$ to itself for $d=0,1$ by D17b. On a projected input and output, using the better of the two estimates gives
+
+\fitmath{\|P_j A(t)P_k Z\|_{\mathcal H^b}
+  \lesssim\min_{d=0,1}2^{(b-d)(j-k)}\|P_k Z\|_{\mathcal H^b}.}{}
+Thus both conversions hold with the supremum before the square sum for $0<b<1$. This proves (2) with the stated data. Complete by smooth approximation. At every fixed output the spacetime limit is identified by continuous trace convergence and Bernstein. The limiting height has continuous traces in $\mathcal H^b$ and satisfies the equation on the smooth graph. D17d \S{}3 gives uniqueness.
+
+\clearpage
+\section*{Timelike graphs with two spatial variables}
+Work in harmonic graph coordinates. Write $m=\operatorname{diag}(-1,1,1)$, $\bar m=m+dz^2$, $X=(t,x,\phi)$, $Q(p)=1+m^{-1}(p,p)$ and $\mathbf g=m+d\phi\otimes d\phi$. The upward normal is $\nu=Q(d\phi)^{-1/2}(-m^{-1}d\phi,1)$. Use $\mathbf D,\mathbf R$ on spacetime, $g,\nabla,k$ on a slice, $T=-n\mathbf g^{-1}dt$, $n^{-2}=-\mathbf g^{00}$. The second form of the graph is $\Theta=Q(d\phi)^{-1/2}\partial^2\phi$. Greek indices run from $0$ to $2$, spatial indices from $1$ to $2$. The orthonormal frame $e_a$ has $a=0,1,2$ and $e_0$ future pointing. A component norm is positive. The contraction $\Theta_{\alpha\beta}\Theta^{\alpha\beta}$ is signed.
+
+Use $u=x\cdot\omega-t$ in the flat model, $\omega\in\mathbb S^1$. For a future optical function $L'=\mathbf g^{-1}du$, $b^{-1}=-T(u)$, $L=bL'=T+N$. A section has dimension one. Its outgoing second form has zero trace-free part, and the coefficient of $(\operatorname{tr}\chi)^2$ in Raychaudhuri is one. With $\mathbf R(X,Y,U,V)=\mathbf g(X,([\mathbf D_U,\mathbf D_V]-\mathbf D_{[U,V]})Y)$, Gauss gives $\mathbf R_{\alpha\beta\mu\nu}=\Theta_{\alpha\mu}\Theta_{\beta\nu}-\Theta_{\alpha\nu}\Theta_{\beta\mu}$. Keep $\mathbf{Ric}_{LL}=-\mathbf g^{-1}(\Theta(L,\cdot),\Theta(L,\cdot))$ on a minimal graph. The corrected phase $\widetilde u$ need not be optical.
+
+\subsection*{Coordinates near a plane}
+Allow $|p|\le A_1$, $Q_p=Q(p)\ge q_1>0$. Write $\phi=c_0+p\cdot(t,x)+f$. Define $D_p=(I_2+p_{\rm sp}p_{\rm sp}^T)^{1/2}$, $n_p=\sqrt{Q_p}/\det D_p$ and $\beta_p=p_0D_p^{-2}p_{\rm sp}$. Set
+
+\fitmath{y=C(t,x)=(n_pt,D_p(x+\beta_pt)),\quad
+ F=f\circ C^{-1},\quad q=d_yF,\qquad \ell=C^{-T}p .}{}
+Thus $C^TmC=m+p\otimes p$, $\det C=\sqrt{Q_p}$. This preserves the slices. Rename $y=(t,x)$. Here $q$ denotes the \textbf{perturbation slope}. For $p=0$ it is $d\phi$. The ambient unit vertical is $Z$. Suppressing a constant translation, set
+
+\fitmath{X(y)=Ey+ZF(y),\qquad Ey=(C^{-1}y,\ell(y)),\qquad E_v=E+Z\otimes v.}{}
+Taking ambient inner products and resolving $Z$ into its tangent and normal components gives
+
+\fitmath{\begin{aligned}
+ \mathbf g_v &=m+\ell\otimes v+v\otimes\ell+v\otimes v,\quad H_v=\mathbf g_v^{-1},\\
+ U_v &=H_v(\ell+v),\qquad a_v=Q(p+C^Tv)^{-1/2},\\
+ Z&=E_vU_v+a_v\nu_v,\qquad 1-(\ell+v)(U_v)=a_v^2 .
+\end{aligned}}{}
+Here $\nu_v$ is the upward normal at physical slope $p+C^Tv$. Use $\mathbf g=\mathbf g_q$, $\varrho=\sqrt{|\det\mathbf g|}=Q_p^{-1/2}/a_q$, $dV_{\mathbf g}=\varrho\,dt\,dx=n\,dt\,d\mu_g$. Resolving $\partial^2X$ gives $\Theta=a_q\partial q$, $\mathbf\Gamma^\alpha_{\mu\nu}=U_q^\alpha\partial_\mu q_\nu$. Minimality is $H_q^{\mu\nu}\partial_{\mu\nu}F=0$, hence $\square_{\mathbf g}w=H_q^{\mu\nu}\partial_{\mu\nu}w$ for a scalar. Solving for $\partial_t q_{\rm t}$ and using $\partial_t q_i=\partial_i q_{\rm t}$ gives $\partial_t q=J^i(q)\partial_iq$ with analytic coefficients on a uniform small ball. No minimality equation is imposed on a smoothed graph.
+
+\subsection*{Norms}
+Use $s=2+\gamma$ for \textbf{height} regularity. Slope order is $1+\gamma$. Use smooth inhomogeneous spatial blocks $P_j$, $j\ge0$, with the ball at zero and $\mu_j=2^j$, $S_j=\sum_{k\le j}P_k$, $q_j=P_jq$. Take $S_j$ from dilates of a smooth real even cutoff equal to one on the unit ball and zero outside the ball of radius two. Use $S_{-1}=0$. Spatial Fourier transform is unitary. Unless a geometric measure is specified use $dt\,dx$ with time norm outermost and the full spatial plane.
+
+\fitmath{B(t)^2=\sum_{j\ge0}\mu_j\|q_j(t)\|_\infty^2,\qquad
+ \mathcal I(J)=\int_J B(t)^2\,dt,\qquad
+ \varepsilon=\sup_J\|q(t)\|_{H^{1+\gamma}} .}{}
+An upper bound may replace $\varepsilon$. Dependence on the compact plane family, $\gamma$ and fixed smooth cutoffs is allowed. Bounds in D01 must be independent of higher smooth norms, dyadic frequencies, the length of the interval and the trace time.
+
+\end{document}

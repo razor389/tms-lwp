@@ -1,0 +1,131 @@
+\section{Reduction to a finite family of planes}\label{sec:localization}
+
+We reduce Theorem~\ref{thm:main} to
+Propositions~\ref{prop:plane} and~\ref{prop:cone}.
+The lifespan must be independent of the $L^2$ norm of the
+height. To achieve this, we choose the scale before choosing
+the region where the data can be treated as a perturbation
+of the zero plane.
+
+\subsection{Subtracting the tangent plane}\label{sec:tangent}
+For $0<R\le1$ put
+\[
+ U(\sigma,y)=R^{-1}\phi(R\sigma,Ry),\qquad
+ (f,v)=(R^{-1}\phi_0(R\,\cdot),\phi_1(R\,\cdot)).
+\]
+The slope is unchanged at corresponding points. In the weak
+equation the change of variables contributes the common
+factor $R^2$ after rescaling the test. For each fixed $R$
+the change is a homeomorphism of the corresponding data and
+solution spaces. In dimension two,
+\begin{equation}\label{eq:scale}
+ W=(v,\partial_y f)=P(R\,\cdot),\qquad
+ E=\|W\|_{\dot H^{4/3}}=R^{1/3}\|P\|_{\dot H^{4/3}} .
+\end{equation}
+Since $H^{4/3}$ has integrable Fourier transform, $W$ is
+continuous and vanishes at infinity. In particular $q_*\le1$.
+
+Fix $\chi\in C^\infty_c(B(0,4))$ equal to one on $B(0,3)$.
+For a center $a$ and a slope $p$, let
+\[
+ \ell_{a,p}=f(a)+p_0\sigma+p_{\rm sp}\cdot(y-a),\qquad
+ X_{a,p}=\chi(\cdot-a)\big((f,v)-\ell_{a,p}[0]\big).
+\]
+Cutting off the height keeps the spatial gradient exact.
+
+\begin{lemma}\label{lem:tangent}
+There is a constant $C_\chi\ge1$ such that
+\begin{equation}\label{eq:affine}
+   \|X_{a,p}\|_{\cH^{7/3}}\le C_\chi(E+|W(a)-p|).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Changing $p$ costs the norm of a fixed cutoff times an affine
+pair, so it suffices to take $p=W(a)$. Split $(f,v)$ at
+spatial frequency one. The high part has $\cH^{7/3}$ norm
+at most $CE$, since the spatial derivatives of $f$ occur
+in $W$. The same bound holds for its height and slope at $a$
+by Fourier inversion. Multiplication by a translated fixed
+cutoff is bounded on $H^s$, $s\ge0$, by convolution with
+$C_s\langle\xi\rangle^s|\widehat\chi(\xi)|$ and Young's
+inequality. This bound is uniform also for dilations
+$\chi((\cdot-a)/L)$ with $L\ge1$, by change of variables.
+
+For the low part, Cauchy--Schwarz gives, for $j=1,2$,
+\[
+ \|\partial_y^j W_{\rm lo}\|_\infty
+       \lesssim E\left(\int_0^1 r^{2j-8/3+1}\,dr\right)^{1/2}.
+\]
+Both integrals converge. On $B(a,4)$ integrate the first
+derivatives of $W_{\rm lo}$ along segments from $a$.
+This bounds the velocity difference and the gradient of
+the height remainder by $CE$. The height remainder vanishes
+at $a$, so a second integration bounds it as well. The
+displayed estimates now control the cutoff remainders in
+$H^3\times H^2$, as desired.
+\end{proof}
+
+\subsection{Choosing the scale}\label{sec:choice}
+The compact set
+\[
+ \mathcal K=\{p:|p|\le A,\ Q(p)\ge q_*\}
+\]
+contains zero. Choose $\delta>0$ with
+$2A\delta+\delta^2\le q_*/2$. For each $p\in\mathcal K$,
+continuity at zero in Proposition~\ref{prop:plane} and
+$H^{4/3}\subset L^\infty$ give a radius $\epsilon_p>0$
+such that on the open ball of this radius the flow is
+defined and $\|df_p\|_{L^\infty(I\times\mathbb R^2)}\le\delta$.
+Then $Q(p+df_p)\ge q_*/2$.
+
+Take a finite subcover of $\mathcal K$ from the balls
+$B(p,\epsilon_p/(4C_\chi))$, and add the ball at zero.
+Choose $0<c\le1$ so that $C_\chi c^{1/3}$ is less than
+one quarter of the smallest selected $\epsilon_p$.
+This choice depends only on $A,q_*$ and fixed cutoffs.
+With $R=c(1+M)^{-3}$, \eqref{eq:scale} and \eqref{eq:affine}
+give, at every $a$, a selected $p$ for which
+\begin{equation}\label{eq:slack}
+                       \|X_{a,p}\|_{\cH^{7/3}}<\epsilon_p/2 .
+\end{equation}
+
+\subsection{The exterior and the interior}\label{sec:exterior}
+Choose $\eta\in C^\infty_c(B(0,2))$ equal to one on $B(0,1)$.
+By the uniform cutoff bound and density of compactly supported
+smooth data,
+\[
+       X_\infty=(1-\eta(\cdot/L))(f,v)\longrightarrow0
+                          \quad\hbox{in }\cH^{7/3}
+                          \quad\hbox{as }L\to\infty .
+\]
+Fix $L\ge1$ for which the norm is less than $\epsilon_0/2$.
+Use the solution at zero with these data on $|y|>2L+2$.
+Cover $\overline B(0,2L+3)$ by finitely many balls $B(a,1)$.
+On each such ball use $\ell_{a,p}+f_p$ with perturbation
+data $X_{a,p}$ as in \eqref{eq:slack}.
+
+At any point $y$ of an overlap both full solutions have
+data $(f,v)$ on $B(y,3/2)$. Proposition~\ref{prop:cone}
+gives equality on $B(y,1/2)$ throughout $I$, including
+both faces. Thus these restrictions define a solution by
+locality of the weak equation. A smooth spatial partition
+of unity subordinate to this finite cover expresses the
+solution as a finite sum. Its exterior member is one
+outside a compact set and each affine term is multiplied
+by a compactly supported function. The cutoff bound shows
+that $U\in\mathcal X(I)$. Rescaling gives \eqref{eq:solution}.
+For any competitor, apply Proposition~\ref{prop:cone} to
+each physical ball $B(x,2R)$ at time zero. This proves
+uniqueness on $I_R$.
+
+\subsection{Continuity on the same interval}\label{sec:fixed}
+Keep $R,L$, all the balls, the affine functions (including
+their constants) and the partition fixed. For nearby data
+each input changes by a fixed cutoff of the rescaled
+difference. By the strict inequalities above, all inputs
+remain in the chosen domains on one open neighborhood.
+The overlap argument still applies because the same affine
+functions are subtracted and restored. Each term in the
+finite sum is continuous into $\mathcal X(I)$ by
+Proposition~\ref{prop:plane}. This proves the asserted
+continuity and completes the reduction.

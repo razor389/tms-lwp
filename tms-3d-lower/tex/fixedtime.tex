@@ -1,0 +1,629 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{../../tex/krs}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The corrected phase on a graph slice}}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\title{The corrected phase on a graph slice}
+\author{}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove uniform fixed-time bounds for the graph correction
+of a coarse optical function in three space dimensions. A
+deformation of the frequency variable between two spatial
+points moves one derivative onto the comparison multiplier.
+The Jacobian in this identity makes the dependence on the
+averaged gradient of the height tail affine. This works even
+when the correction to the phase is arbitrarily large.
+A discontinuous annular multiplier can fail on exact smooth
+solutions.
+\end{abstract}
+
+\section{The two graphs}\label{sec:ft-chart}
+
+Let $m=\operatorname{diag}(-1,1,1,1)$,
+$Q(P)=1+m^{-1}(P,P)$, $\phi=c_0+p\cdot X+f$,
+$|p|\le A_1$, $Q_p=Q(p)\ge q_1>0$. In the
+\href{frame.tex}{plane chart of the frame estimate, Section 1}
+put $p'=p_{\rm sp}$, $D_p=(I_3+p'p'^T)^{1/2}$ and
+\[
+ (t,x)=C_pX=\left(\frac{\sqrt{Q_p}}{\det D_p}X^0,\,
+               D_p X_{\rm sp}+p_0D_p^{-1}p'X^0\right).
+\]
+Use $F=f\circ C_p^{-1}$, $q=dF$, $\ell=C_p^{-T}p$.
+For a small covector $v$ write
+\begin{equation}\label{eq:ft-chart}
+ \begin{aligned}
+ \bg_v&=m+\ell\otimes v+v\otimes\ell+v\otimes v,& H_v&=\bg_v^{-1},\\
+ U_v&=H_v(\ell+v),& a_v&=Q(p+C_p^Tv)^{-1/2}.
+ \end{aligned}
+\end{equation}
+On a given smooth timelike minimal graph, $\bg=\bg_q$,
+$H_q^{\alpha\beta}\partial_{\alpha\beta}F=0$ and
+$\square_{\bg}=H_q^{\alpha\beta}\partial_{\alpha\beta}$ on
+scalars. Here Greek indices run from zero to three and
+$\partial$ denotes a coordinate derivative. The volume is
+$(a_0/a_q)\,dt\,dx$ with $a_0=Q_p^{-1/2}$. Use positive
+component norms and $dt,dx$ in the estimates.
+
+Take $q\in C(J,H^\infty)$ on a closed interval $0<|J|\le1$,
+with one-sided limits at the faces. Assume
+\begin{equation}\label{eq:ft-size}
+ 2/3\le\gamma\le3/4,\qquad \delta=\gamma-1/2,\qquad
+ E=\sup_J\|q\|_{H^{1+\gamma}}\le\varepsilon .
+\end{equation}
+Put $\mu_l=2^l$, $\mathsf S_l=\chi(D_x/\mu_l)$ for $l\ge0$,
+$D_x=-\mathrm i\partial_x$. Use a smooth real even cutoff
+equal to one on the unit ball and zero outside the ball of
+radius two. Set $\mathsf S_{-1}=0$, $P_l=\mathsf S_l-\mathsf S_{l-1}$.
+
+For a closed $I\subseteq J$ of length $d>0$ take
+\begin{equation}\label{eq:ft-scales}
+ \begin{aligned}
+ M&=2^k\ge1,\quad A=\mathsf S_k F,\quad v=dA,\quad h=F-A,\\
+ \Lambda&=\sum_{l\ge0}\min(M,\mu_l)\|P_l q\|_\infty,\quad
+ \mathcal J=\int_I\Lambda^2/M\,dt,\quad D=\sqrt{Md\mathcal J}\le\eta_0,\\
+ \lambda&=2^j\ge\max(2,M),\quad P_M=1+Md,\quad
+ m_*=\lambda/P_M,\quad M P_M\le C_0\lambda .
+ \end{aligned}
+\end{equation}
+The aperture $\min(1,(\lambda d)^{-1/2})$ gives transverse
+radius $\max(\lambda^{-1},\sqrt{d/\lambda})\lesssim M^{-1}$.
+We use the entire sphere at once. Take $\varepsilon,\eta_0$
+sufficiently small. Constants and thresholds allow the plane
+bounds, $C_0$, cutoffs, fixed annuli and derivative orders.
+They are uniform over the displayed ranges, higher graph norms,
+signs and times including the faces. There is no upper bound
+on $\lambda/M$ and no smallness assumption on
+$(\lambda/M)\mathcal J$.
+
+Use \href{rays.tex}{the coarse graph and null rays, Lemmas 1 and 2}
+with one interior anchor $t_*$ satisfying
+$d\Lambda(t_*)^2\le2M\mathcal J$. Put
+$K=\Lambda(t_*)+M\mathcal J$, $R=\Lambda+K$. In particular
+\begin{equation}\label{eq:ft-input}
+ \begin{aligned}
+ M^2\|h\|_\infty+M\|dh\|_\infty&\lesssim\Lambda,\qquad
+ R/M\lesssim E M^{-\delta},\\
+ dK+\int_I\Lambda\,dt&\lesssim D,\qquad
+ \int_I R^2\,dt\lesssim M\mathcal J .
+ \end{aligned}
+\end{equation}
+Restrictions retain this anchor and the original constants.
+The future optical function $u$ of $\bg_v$ starts at
+$x\cdot\omega$ for $\omega\in\mathbb S^2$. With $T_v$ the
+future unit slice normal, $n_v=(-H_v^{00})^{-1/2}$, set
+\[
+ V=L'_v=H_vdu,\quad b_v^{-1}=-T_vu,\quad
+ L_v=b_vV=T_v+N_v,\quad c=(\ell+v)(V),\quad S=(\bD^v)^2u .
+\]
+Here $N_v$ is the unit section normal in the direction of the
+slice gradient. We have $n_v=1+O(E)$, $b_v=1+O(E+D)$,
+$|V|\lesssim1$ and $|S|\lesssim K$. The sign gives
+$u=x\cdot\omega-(t-t_*)$ in the flat chart.
+
+\subsection{The signed errors}\label{sec:ft-defect}
+
+In physical ambient coordinates with metric $m+dz^2$ let
+$Z$ be the upward vertical unit vector. The tangent map of
+the coarse immersion is
+$\mathcal E_v X'=(C_p^{-1}X',(\ell+v)(X'))$.
+The ambient vector $\mathcal E_v V$ is null and pairs with
+$Z$ by $c$. Since $\mathcal E_q=\mathcal E_v+Z\otimes dh$,
+its covector pulls back on the exact graph to $du+c\,dh$.
+Its pairing with the upward unit normal there is $-a_q Vh$,
+by the vertical projection formula in
+\href{frame.tex}{the frame estimate, Section 1.2}.
+Project off this spacelike normal, then add the missing
+$h\,dc$ in $d\widetilde u$ for $\widetilde u=u+hc$. This gives
+\begin{equation}\label{eq:ft-defect}
+ \begin{aligned}
+ H_q(du+c\,dh,du+c\,dh)&=-a_q^2(Vh)^2,\\
+ H_q(d\widetilde u,d\widetilde u)
+ &=-a_q^2(Vh)^2+2hH_q(du+c\,dh,dc)+h^2H_q(dc,dc),\\
+ \square_{\bg}\widetilde u
+ &=H_q^{\alpha\beta}(S_{\alpha\beta}
+   +2\partial_\alpha h\,\partial_\beta c+h\partial_{\alpha\beta}c).
+ \end{aligned}
+\end{equation}
+In fact $\partial^2u=S+c\,\partial^2 A$ by the connection
+on $\bg_v$. The trace of $c\,\partial^2 F$ vanishes on the
+exact graph. The coarse graph can have nonzero mean curvature.
+
+For $\epsilon=\pm1$, $\rho=|\xi|>0$ put
+\begin{equation}\label{eq:ft-sign}
+ (\Psi,C)=\epsilon\rho(u,c)(t,x,\epsilon\xi/\rho),\qquad
+ \Phi=\Psi+h C .
+\end{equation}
+The phase called $\Phi_\epsilon$ in the ray estimate is
+$\Psi$ here. Both signs of $\Psi$ start at $x\cdot\xi$.
+Keep $hC$ also at $t_*$. At $\omega=\epsilon\xi/\rho$,
+\[
+ H_q(d\Phi,d\Phi)=\rho^2 H_q(d\widetilde u,d\widetilde u),
+ \qquad \square_{\bg}\Phi=\epsilon\rho\,\square_{\bg}\widetilde u .
+\]
+On $q=0$ both errors vanish. For a local parallel test on a
+horizontal plane let $A,h$ both be profiles of $x\cdot\omega-t$.
+The same linear optical function has $c=0$, $S=0$, $Vh=0$.
+Thus both errors again vanish. This test concerns the identities
+and makes no spatial integrability assertion.
+
+\subsection{Scaled derivatives}\label{sec:ft-derivatives}
+
+At each time let $[B]_r$ sum component suprema on the indicated
+domain through total order $r$ in the variables present, using
+\begin{equation}\label{eq:ft-norm}
+ M^{-1}\partial_x,\quad M^{-1}\partial_y,\quad
+ \partial_z,\quad\partial_w,\quad M\partial_\xi .
+\end{equation}
+Here $z,w$ are independent scalars in $[-2,2]$.
+Write $[B]_{r,*}$ when the last derivative is changed to
+$m_*\partial_\xi$. Then $[B]_r\lesssim_r[B]_{r,*}$.
+On fixed compact annuli in $\xi/\lambda$,
+\begin{equation}\label{eq:ft-jets}
+ \begin{aligned}
+ [\partial_\xi\partial_x\Psi-I_3]_{r,*}&\lesssim_r D,&
+ [\partial_\xi C]_{r,*}&\lesssim_r 1,\\
+ [d\Psi-(-\epsilon\rho,\xi)]_{r,*}/\lambda&\lesssim_r E+D,&
+ [C]_{r,*}/\lambda&\lesssim_r1,\\
+ [dC]_{r,*}/\lambda&\lesssim_r R,&
+ [\partial_\xi dC]_{r,*}&\lesssim_r P_M K+\Lambda,\\
+ [\partial^2 C]_{r,*}/\lambda&\lesssim_r M R+E^6 M .
+ \end{aligned}
+\end{equation}
+Indeed use the degree-one extension $\mathcal U$ of $u$ and
+$\mathcal C=(\ell+v)(H_vd\mathcal U)$ at label
+$\eta=\epsilon\xi/\lambda$. In $\epsilon\lambda(\mathcal U,\mathcal C)$
+the first frequency derivative leaves an ordinary label derivative.
+Further scaled derivatives cost $P_M^{-1}\partial_\eta$ up to sign.
+The first line follows from the mixed bounds of the ray lemma.
+Euler's identity gives the spatial part of the second line.
+For the time row use the negative Hamiltonian root
+$\partial_t\mathcal U=\beta_v\cdot\partial_x\mathcal U
+-n_v|\partial_x\mathcal U|_{g_v^{-1}}$, where $\beta_v$ is
+the shift and $g_v$ the slice metric. Its coefficients differ
+from their flat values by $O_r(E)$ with all scaled spatial
+derivatives. The pure spatial bounds in the first line hold
+on all $\xi\ne0$ by homogeneity.
+
+For the remaining lines use
+\href{rays.tex}{the vertical coefficient calculation in Section 3}.
+In $\partial_\alpha c=S_{\alpha U_v}+a_v^2 A_{\alpha V}$
+the first label derivative costs $P_M K$ on $S$ and only
+a constant on $V$. Here $A_{\alpha V}=\partial_{\alpha\beta}A V^\beta$.
+After subtracting $a_v^2 V^0\partial_t^3 A$ from the pure
+time row of $\partial^2 c$, the bound for all rows is $C_r M R$.
+By the sharp cutoff bound of that module, with
+$e^2=\sum_{l>k}\mu_l^{2+2\gamma}\|P_l q\|_2^2$, the additional
+cost beyond $C_r M\Lambda$ in the third time derivative is
+\[
+ C_r|\ell_0|^{(1+\gamma)/(1-\gamma)}
+       e^{2/(1-\gamma)} M^{(3-4\gamma)/(1-\gamma)}
+ \lesssim_r E^6 M .
+\]
+This proves \eqref{eq:ft-jets}. It also gives
+$\|d(hc)\|_{L^\infty_x C^1_\omega}\lesssim\Lambda/M$
+since $P_M K/M\lesssim E+D$ by \eqref{eq:ft-input}.
+In the middle row of \eqref{eq:ft-defect} there is an
+additional cancellation. The projection of $\mathcal E_v V
+=\mathcal E_q V-Z(Vh)$ and $S(V,\cdot)=0$ give
+\begin{equation}\label{eq:ft-contraction}
+ H_q(du+c\,dh)=V-(Vh)U_q,\qquad
+ dc(V)=a_v^2\partial^2 A(V,V).
+\end{equation}
+Thus the three costs involving $h$ in the principal defect
+are bounded by $C|h|\Lambda$, $C|h|\,|dh|R$ and $Ch^2 R^2$.
+Using $R/M\lesssim1$, the absolute bounds on the last two rows of
+\eqref{eq:ft-defect} are, respectively,
+\begin{equation}\label{eq:ft-cost}
+ C\Lambda^2/M^2,\qquad C(K+\Lambda R/M+E^6\Lambda/M).
+\end{equation}
+The same bounds hold after any fixed number of
+$P_M^{-1}$ times angular derivatives, with a corresponding
+constant. Only the coarse factors in these products allow
+additional scaled spatial derivatives.
+
+\section{Operators at fixed time}\label{sec:ft-operators}
+
+Use the unitary Fourier convention with
+$d\xi=\rho^2\,d\rho\,d\omega$. Put
+\begin{equation}\label{eq:ft-tail}
+ \tau=(2\pi)^{-3/2}\int(M+|\zeta|)|\widehat h(\zeta)|\,d\zeta,
+ \qquad z_x=Mh(x)/\tau ,
+\end{equation}
+taking $z_x=0$ if $\tau=0$. Then
+\[
+ M\|h\|_\infty+\|\partial_x h\|_\infty\le\tau\lesssim E M^{-\delta}.
+\]
+Indeed $\widehat h$ vanishes below $M$ and
+$|\zeta||\widehat h|\lesssim|\widehat q_{\rm sp}|$ on its support.
+Cauchy--Schwarz costs at most
+$C(\int_M^\infty r^{-2\gamma}\,dr)^{1/2}\lesssim M^{-\delta}$,
+including $M=1$.
+
+Suppress time and sign. Let $\Phi_s=x\cdot\xi+s(\Phi-x\cdot\xi)$
+for $0\le s\le1$. Only $\Phi_1$ will be used for propagation.
+For smooth amplitudes supported on a fixed compact annulus in
+$\xi/\lambda$, write
+\begin{equation}\label{eq:ft-ops}
+ \begin{aligned}
+ T_s[\sigma]f(x)&=(2\pi)^{-3/2}\int e^{\mathrm i\Phi_s(x,\xi)}
+                   \sigma(x,z_x,\xi)f(\xi)\,d\xi,\\
+ \mathcal K_s[B](x,y)&=(2\pi)^{-3}\int
+   e^{\mathrm i(\Phi_s(x,\xi)-\Phi_s(y,\xi))}
+               B(x,y,z_x,z_y,\xi)\,d\xi .
+ \end{aligned}
+\end{equation}
+Use the same notation for a kernel and its operator. We will
+also specify certain integrable frequency weights directly.
+Take \eqref{eq:ft-norm} before inserting $z_x,z_y$.
+
+\begin{lemma}\label{lem:ft}
+Under \eqref{eq:ft-size} and \eqref{eq:ft-scales}, uniformly
+for $0\le s\le1$,
+\begin{equation}\label{eq:ft-bounds}
+ \begin{aligned}
+ \|T_s[\sigma]\|_{L^2_\xi\to L^2_x}&\lesssim[\sigma]_9,\qquad
+ \|\mathcal K_s[B]\|_{L^2_y\to L^2_x}\lesssim[B]_9,\\
+ \|\mathcal K_s[G(\xi/\lambda)]-G(D_x/\lambda)\|_{2\to2}
+ &\lesssim (D+\tau)\|G\|_{C^{10}} .
+ \end{aligned}
+\end{equation}
+Here $G$ is a smooth profile supported on the fixed annulus.
+All spatial outputs including the ball enter the bounds.
+\end{lemma}
+
+\begin{proof}
+\textbf{The chord.}
+For $x_r=y+r(x-y)$ let $\langle B\rangle=\int_0^1 B(x_r,\xi)\,dr$.
+At independent $w$ and $j'\in\mathbb R^3$ set
+\begin{equation}\label{eq:ft-chord}
+ \begin{aligned}
+ p_c&=\langle\partial_x\Psi-\xi\rangle+
+        (\tau w/M)\langle\partial_x C\rangle+j' C(x,\xi),\\
+ \Xi_s&=\xi+s p_c,\qquad A_s=\partial_\xi\Xi_s,\qquad
+ J_h=\langle\partial_x h\rangle .
+ \end{aligned}
+\end{equation}
+Vectors are columns, $(A_s)_{ij}=\partial_{\xi_j}(\Xi_s)_i$.
+The actual values are $w=z_y$, $j'=J_h$. Inserting
+$h(y)C(x,\xi)$ in the difference yields
+$\Phi_s(x,\xi)-\Phi_s(y,\xi)=(x-y)\cdot\Xi_s$ at those values.
+On every fixed annulus,
+\begin{equation}\label{eq:ft-small}
+ [\partial_\xi p_c]_{9,*}+[p_c/\lambda]_{9,*}
+                       \lesssim D+\tau+|j'|.
+\end{equation}
+Indeed the segment derivatives carry factors $r,1-r$.
+Use the first line of \eqref{eq:ft-jets} with one additional
+scaled spatial derivative for the term in $w$.
+Euler gives $p_c=(\partial_\xi p_c)\xi$ and
+$m_*/\lambda\le1$. The coefficients of $j'$ satisfy the
+same bounds with right side replaced by a constant.
+
+The order zero matrix estimate applies everywhere off zero.
+Choose a small fixed ball of $j'$ and small thresholds so that
+$|J_h|\le\tau$ lies in this ball and
+$\|\partial_\xi p_c\|_{\rm op}\le1/4$ there. Extend $p_c$ by
+zero at zero. Homogeneity gives continuity, and integrating
+on segments split at zero gives the same Lipschitz bound.
+Thus $\xi=\zeta-s p_c(\xi)$ has a unique solution by contraction.
+Off zero $\det A_s>0$ by continuity from $s=0$.
+The chord maps are smooth changes of frequency on the
+punctured space with $|\Xi_s|\simeq|\xi|$.
+
+\textbf{Moving the derivative.}
+Put $J_s=\det A_s$ and $B_s=\operatorname{adj}(A_s)p_c$,
+where the adjugate satisfies $A_s\operatorname{adj}(A_s)=J_s I_3$.
+With $E_s=\exp(\mathrm i(x-y)\cdot\Xi_s)$ one has
+\begin{equation}\label{eq:ft-piola}
+ \partial_s(E_s J_s)=\operatorname{div}_\xi(E_s B_s).
+\end{equation}
+In fact each column of the adjugate has zero divergence.
+It is the cross product of the two other row gradients of
+$\Xi_s$ in cyclic order, so mixed derivatives cancel.
+Consequently $\operatorname{div}_\xi B_s
+=\operatorname{tr}(\operatorname{adj}(A_s)\partial_\xi p_c)
+=\partial_s J_s$. The derivative of the exponential uses
+$A_s B_s=J_s p_c$. Also $J_s$ and every entry of $B_s$
+are affine in $j'$. Indeed $(B_s)_i$ is the determinant
+with column $i$ of $A_s$ replaced by $p_c$.
+In each of these determinants all column increments are
+multiples of the same vector $j'$.
+
+For a smooth annular frequency multiplier $g$ integrate
+\eqref{eq:ft-piola} against $g$ at the actual parameters.
+Integrating first in $s$ up to $s_0$ and by parts in frequency
+gives the kernel identity
+\begin{equation}\label{eq:ft-return}
+ \begin{aligned}
+ \mathcal K_{s_0}[g]-g(D_x)
+ ={}&-\mathcal K_{s_0}[g(J_{s_0}-1)]\\
+    &-\int_0^{s_0}\mathcal K_s[\partial_\xi g\cdot B_s]\,ds .
+ \end{aligned}
+\end{equation}
+Here the brackets include substitutions at both endpoints.
+The same formula holds for $W=(1+|\xi|^2/\lambda^2)^{-2}$.
+Integrate on truncated annuli. Since $|B_s|\lesssim|\xi|$,
+the boundary terms on a sphere of radius $L$ are bounded
+by $C L^3 W(L)$, tending to zero at both ends for each
+$\lambda$. All terms in \eqref{eq:ft-return} converge absolutely
+as frequency integrals, since $|\xi||\partial_\xi W|\lesssim W$.
+This argument avoids taking a derivative of a nonintegrable
+first moment under the integral sign.
+
+\textbf{One cube.}
+Let $Q_0$ have side $M^{-1}$ and
+$S_s=\mathbf1_{Q_0} T_s[\sqrt W]$. First,
+\[
+ H=\sup_{0\le s\le1}\|S_s\|^2
+ \le(2\pi)^{-3}M^{-3}\int W\,d\xi
+ =(\lambda/M)^3/(8\pi)<\infty
+\]
+by the Hilbert--Schmidt bound and polar integration.
+On the square of this cube use representations
+\begin{equation}\label{eq:ft-products}
+ a(x,y,\xi)=\int f_\alpha(x)g_\alpha(y)m_\alpha(\xi)\,d\mu(\alpha),
+ \qquad
+ \int\|f_\alpha\|_\infty\|g_\alpha\|_\infty
+      \|m_\alpha\|_\infty\,d|\mu|(\alpha)\le L .
+\end{equation}
+Bounds add for sums and multiply for products using product
+measures. The compression of $\mathcal K_s[W a]$ has norm at
+most $LH$, since each integrand acts as
+$f_\alpha S_s m_\alpha S_s^* g_\alpha$ with multiplication
+in each slot. Fubini follows on bounded tests by the finite
+volume and integrability of $W$.
+
+Each entry of $\partial_\xi p_c$ at the actual parameters
+admits \eqref{eq:ft-products} with $L\lesssim D+\tau$.
+To see this, expand each coarse coefficient in a Fourier
+series in the scaled spatial variable centered at $Q_0$,
+after multiplying by a smooth cutoff on a larger box.
+Four integrations in a largest frequency coordinate bound
+the coefficient suprema in $\xi\ne0$ by
+$C(1+|n|)^{-4}$ times the supremum through four scaled
+spatial derivatives. This sums over $n\in\mathbb Z^3$.
+The chord stays inside the cube. Each mode at $x_r$ factors
+into modulations at the two endpoints, also under the
+$r$ integral. Use \eqref{eq:ft-jets} for the first two
+averages in \eqref{eq:ft-chord}, keeping $Mh(y)$ outside.
+For the last term expand $\partial_\xi C(x,\xi)$ and use
+\begin{equation}\label{eq:ft-average}
+ J_h=(2\pi)^{-3/2}\int_0^1\!\int
+    \mathrm i\zeta\widehat h(\zeta)
+    e^{\mathrm i r x\cdot\zeta}e^{\mathrm i(1-r)y\cdot\zeta}
+    \,d\zeta\,dr .
+\end{equation}
+The integrated coefficient size is at most $\tau$.
+Euler gives the same representation bound for $p_c/|\xi|$.
+
+Expand the determinants by columns. Both $J_s-1$ and
+\[
+ \frac{\partial_\xi W\cdot B_s}{W}
+ =-\frac{4\xi\cdot B_s}{\lambda^2+|\xi|^2}
+\]
+have bounds $C(D+\tau)$ in \eqref{eq:ft-products}. Indeed
+the first contains a matrix increment in every term, the
+second a column $p_c/|\xi|$ times bounded multipliers.
+Compress \eqref{eq:ft-return} to $Q_0$ and use
+$\|W(D_x)\|\le1$. Since the left kernel before subtraction
+is that of $S_{s_0} S_{s_0}^*$ after compression, we obtain
+\begin{equation}\label{eq:ft-local}
+ H\le1+C(D+\tau)H,\qquad H\le2
+\end{equation}
+for small thresholds. Hence the norm of
+$\mathbf1_{Q_0} T_s[\mathbf1_\Omega(\xi/\lambda)]$ is uniformly
+bounded on every fixed enlarged annulus $\Omega$, by the
+bounded input multiplier $\mathbf1_\Omega(\xi/\lambda) W^{-1/2}$.
+
+\textbf{Separated cubes.}
+Tile space by half-open cubes $Q_i$ with centers $x_i=i/M$,
+$i\in\mathbb Z^3$. For a pair $Q_i,Q_l$ put $R_0=|i-l|$,
+$X=(M(x-x_i),z)$, $Y=(M(y-x_l),w)$. Use a fixed enlargement
+of their ranges with $|z|,|w|\le2$. Before substitution
+the phase difference is
+\[
+ \Omega_s=(1-s)(x-y)\cdot\xi+s(\Psi(x,\xi)-\Psi(y,\xi))
+        +s(\tau/M)(z C(x,\xi)-w C(y,\xi)).
+\]
+For large $R_0$ put $e=(i-l)/R_0$,
+$D_e=M e\cdot\partial_\xi$ and $v_s=D_e\Omega_s/R_0$. Then
+\begin{equation}\label{eq:ft-sep}
+ v_s=1+O(D+(1+\tau)/R_0)\ge1/2,\qquad
+ |\partial_{X,Y}^{\alpha}D_e^a v_s|\lesssim1
+ \quad (|\alpha|\le5,\ 0\le a\le4).
+\end{equation}
+
+For the difference of $\partial_\xi\Psi$ integrate its
+spatial derivative on the chord, with prefactor
+$M(x-y)/R_0$ bounded also under box derivatives.
+The last two terms use $\partial_\xi C$ with factor
+$\tau/R_0$. This proves \eqref{eq:ft-sep} by
+\eqref{eq:ft-jets}. Integrate by parts four times using
+$B\mapsto-D_e(B/(\mathrm i R_0 v_s))$. There are no boundary
+terms by the smooth annular support. For bounded $R_0$
+take zero steps. The resulting amplitude through five box
+derivatives costs $C(1+R_0)^{-4}[B]_9$.
+
+Cut off this amplitude alone in $X,Y$, with fixed smooth
+cutoffs equal to one on the required ranges. Expand it on
+a larger periodic box in the eight variables. With
+$\langle a,b\rangle=(1+|a|^2+|b|^2)^{1/2}$, Parseval gives
+for its Fourier coefficients
+\begin{equation}\label{eq:ft-modes}
+ \sup_\xi\sum_{a,b\in\mathbb Z^4}
+   \langle a,b\rangle^{10}|m_{ab}(\xi)|^2
+ \lesssim (1+R_0)^{-8}[B]_9^2 .
+\end{equation}
+The series converges absolutely and uniformly by Cauchy--Schwarz.
+Substitute $z_x,z_y$ now. Its modes are products of modulations
+of modulus one. For tests $g,f$ supported in $Q_i,Q_l$,
+respectively, the resulting pairing is
+\[
+ \int\sum_{a,b}m_{ab}(\xi)
+                \overline{F_a(\xi)}H_b(\xi)\,d\xi .
+\]
+Here $F_a,H_b$ are the adjoints of the local annular columns
+following \eqref{eq:ft-local}, on $g,f$ multiplied by the
+conjugate first and the second modulations, respectively.
+The sharp input restriction is made after the integrations
+by parts. In particular $\|F_a\|_2\lesssim\|g\|_2$ and
+$\|H_b\|_2\lesssim\|f\|_2$ independently of the modes.
+
+Use \eqref{eq:ft-modes} at fixed $\xi$ and
+$\langle a,b\rangle^{-10}\le\langle a\rangle^{-5}\langle b\rangle^{-5}$.
+Cauchy--Schwarz in the indices, then in $\xi$, bounds the
+pairing by a constant times
+\[
+ \frac{[B]_9}{(1+R_0)^4}
+ \left(\sum_a\langle a\rangle^{-5}\|F_a\|_2^2\right)^{1/2}
+ \left(\sum_b\langle b\rangle^{-5}\|H_b\|_2^2\right)^{1/2}.
+\]
+Each weight sums in four dimensions. The resulting pair
+norm sums on rows and columns in three dimensions.
+Applying discrete Schur to the disjoint cube norms gives
+the paired bound on finite unions. Exhaust the output for
+compactly supported inputs, then extend by density. For
+$T_s[\sigma]$ restrict the output to a finite union before
+taking its product with its adjoint. This column is then
+Hilbert--Schmidt and the paired amplitude is
+$\sigma(x,z,\xi)\overline{\sigma(y,w,\xi)}$ with seminorm
+at most $C[\sigma]_9^2$. Exhaustion proves the column bound.
+
+\textbf{Smooth comparison.}
+Use \eqref{eq:ft-return} with $g=G(\xi/\lambda)$. Before
+substituting $w,j'$, each amplitude on the right has the form
+\begin{equation}\label{eq:ft-affine}
+ A^{(0)}+\sum_{i=1}^3 j'_i A^{(i)},\qquad
+ [A^{(0)}]_9\lesssim (D+\tau)\|G\|_{C^{10}},\qquad
+ [A^{(i)}]_9\lesssim\|G\|_{C^{10}}\quad(i>0).
+\end{equation}
+Indeed the determinant formulas after \eqref{eq:ft-piola}
+give affinity. Use \eqref{eq:ft-small} at $j'=0$ and its
+coefficient bounds, with $\partial_\xi g=\lambda^{-1}
+(\partial G)(\xi/\lambda)$. Each constant term contains
+a small factor. All amplitudes stay on the original annulus.
+Apply the paired bound with $w=z_y$. For the linear terms
+use \eqref{eq:ft-average} on both sides of the resulting
+operator. Each modulation is an isometry on the full
+$L^2$ space. The extra cost is at most $\tau$, even for
+modulations returning to the ball. Fubini on bounded compact
+tests and integration over $0\le s\le s_0$ prove the final
+line of \eqref{eq:ft-bounds}.
+\end{proof}
+
+\section{A discontinuous profile}\label{sec:ft-edge}
+
+For fixed $0<b_0<b_1$ let $G$ be the indicator of
+$b_0\le|\zeta|\le b_1$, and $P=G(D_x/\lambda)$.
+Even compressing to this band, the small comparison error
+in \eqref{eq:ft-bounds} fails. We give an example where
+$P\mathcal K_1[G(\xi/\lambda)]P$ has no uniform positive
+lower bound on the band.
+
+Take $p=(0,A_1,0,0)$, admissible for every nonempty family
+of the stated form, including $A_1=0$. With $M=1$ prescribe
+\begin{equation}\label{eq:ft-data}
+ F(0,x)=\alpha\chi_0(x)(\sin(x_1/2)+\sin(8x_1)),\qquad
+ \partial_t F(0,x)=0 .
+\end{equation}
+Here $\chi_0$ is real Schwartz with value one at zero and
+Fourier support in the ball of radius $1/8$. Take $\alpha>0$
+small. The compatible slope has fixed compact frequency
+support and norm $O(\alpha)$ in $H^{1+\gamma}$. By
+\href{frame.tex}{the series construction in Section 3.1}
+there is a smooth exact graph near zero with $E\lesssim\alpha$
+and $Q(p+C_p^Tq)\ge Q_p/2$. The series argument applies
+also to a singleton plane or $q_1\ge1$. Indeed $H_0=m^{-1}$
+in the plane chart, so the linear matrices are symmetric
+and the nonlinear rational coefficients have uniform
+convergent expansions on a common slope ball by the plane
+bounds. Take $I=J$ centered at zero
+of length $\lambda^{-2}$ for sufficiently large dyadic $\lambda$.
+Continuity and $\Lambda(0)>0$ allow the anchor $t_*=0$.
+All conditions in \eqref{eq:ft-scales} hold, and even
+$(\lambda/M)\mathcal J\to0$ at fixed $\alpha$.
+
+On this slice the low sine term including its envelope is
+$A$, the high one is $h$. The coarse shift is zero and
+$(\ell+v)_0=0$. For both signs the phase becomes
+\[
+ \Phi(0,x,\xi)=\kappa(x)\cdot\xi,\qquad
+ \kappa(x)=x+h(x)W_0(x),\qquad
+ W_0=g_v^{-1}(\ell_{\rm sp}+\partial_x A).
+\]
+The map is a global diffeomorphism by
+$\|D\kappa-I_3\|_\infty\lesssim\alpha$, and $\kappa(0)=0$.
+At zero $W_0$ is a positive multiple of the first coordinate
+vector, including on the horizontal plane. Thus
+\[
+ D\kappa(0)=\operatorname{diag}(1+\nu,1,1),\qquad
+ \nu=8\alpha W_0^1(0)>0 .
+\]
+Let $L_0 w=w\circ\kappa$. Its adjoint is
+$L_0^* w=(w\circ\kappa^{-1})\det D\kappa^{-1}$.
+Both maps are bounded on $L^2_x$ by change of variables,
+and $\mathcal K_1[G(\xi/\lambda)]=L_0 P L_0^*$.
+
+Fix $\alpha$ first. Choose $\zeta_o$ on the positive first
+axis with $b_0<|\zeta_o|<\min(b_1,(1+\nu)b_0)$.
+Then $\zeta_i=D\kappa(0)^{-T}\zeta_o$ has length less than
+$b_0$. For a unit $L^2$ bump $a\in C_c^\infty$ take
+\[
+ w_\lambda=\lambda^{3/4} a(\sqrt\lambda x)
+                          e^{\mathrm i\lambda\zeta_o\cdot x}.
+\]
+Differentiating gives
+\begin{equation}\label{eq:ft-packet}
+ \|(D_x/\lambda-\zeta_o)w_\lambda\|_2+
+ \|(D_x/\lambda-\zeta_i)L_0^* w_\lambda\|_2
+ \lesssim_\alpha\lambda^{-1/2}.
+\end{equation}
+Indeed the bump costs $O_\alpha(\sqrt\lambda)$, the Jacobian
+has bounded first derivatives and the transformed phase gradient
+after division by $\lambda$ differs from $\zeta_i$ by
+$O_\alpha(\lambda^{-1/2})$ on the support.
+By the two positive frequency gaps and Plancherel,
+$\|(1-P)w_\lambda\|_2+\|P L_0^* w_\lambda\|_2=o_\alpha(1)$
+as $\lambda\to\infty$. Hence
+\begin{equation}\label{eq:ft-sharp}
+ \|P L_0^* P w_\lambda\|_2=o_\alpha(1),\qquad
+ \|P L_0 P L_0^* P-P\|_{2\to2}\ge1-o_\alpha(1).
+\end{equation}
+Since $D+\tau\lesssim\alpha$, letting $\alpha$ tend to zero
+after this limit gives the claim. A sharp restriction of
+the input of a bounded column remains bounded. The obstruction
+concerns using that same sharp edge for the comparison.
+
+\section{Further estimates}\label{sec:ft-next}
+
+Let $\vartheta$ be a smooth annular profile. For a constant
+multiple of the exponential the exact wave coefficient is
+\[
+ e^{-\mathrm i\Phi}\square_{\bg}(\lambda^{-1}e^{\mathrm i\Phi})
+ =\lambda^{-1}\big(-H_q(d\Phi,d\Phi)+
+                             \mathrm i\square_{\bg}\Phi\big).
+\]
+An amplitude depending on spacetime multiplies this expression
+and contributes also
+$\lambda^{-1}(2\mathrm i H_q(d\Phi,d\sigma)+\square_{\bg}\sigma)$
+for amplitude $\sigma$. For $\vartheta(\xi/\lambda)$ these
+additional terms vanish. The next wave estimate for
+$\psi=\lambda^{-1}T_1[\vartheta(\xi/\lambda)]f$ is
+\[
+ \|\square_{\bg}\psi\|_{L^1_I L^2_x}
+ \ \stackrel{?}{\lesssim}_{\vartheta}\
+ (D+\mathcal J+(\lambda/M)\mathcal J)\|f\|_{L^2_\xi}.
+\]
+Its proof must take $h,dh,a_q,H_q$ outside the oscillatory
+operator before using \eqref{eq:ft-bounds}. Only after the
+operator estimate can one use the integrated sizes suggested
+by \eqref{eq:ft-cost}. Matching the Cauchy data at an arbitrary
+time, controlling leakage and proving dispersion and one-form
+transfer remain separate steps.
+\end{document}

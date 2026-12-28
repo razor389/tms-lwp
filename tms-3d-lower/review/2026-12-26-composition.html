@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Timelike minimal graphs in three space dimensions · Guide to the proof</title>
+<style>
+:root{--ink:#192632;--green:#075c66;--rule:#c9d5d6;--faint:#eff6f5;--muted:#485864}
+body{background:white;color:var(--ink);margin:0 auto;padding:3rem 5%;max-width:62rem;font:1.13rem/1.52 Georgia,serif}
+h1,h2,h3{line-height:1.16;text-wrap:balance;margin:0 0 .6em}h1{font-size:2.4em;font-weight:400;max-width:20em}
+h2{font-size:1.48em}h3{font-size:1.08em}a{color:var(--green);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover,a:focus-visible{background:#fff0be}a:focus-visible{outline:2px solid var(--ink)}
+nav,footer,.kicker,.meta,.toc,.refs,.num,.strip{font:.84rem/1.6 system-ui,sans-serif;color:var(--muted)}
+.kicker,.num{font-weight:650;letter-spacing:.09em;color:var(--green)}
+.kicker{text-transform:uppercase;border-top:.24rem solid var(--green);padding-top:1.1rem;margin:0 0 1.7em}
+p{margin:.5em 0 1em;max-width:45em}nav,.toc,.strip{display:flex;gap:.44rem 1.2rem;flex-wrap:wrap}
+nav{border-block:1px solid var(--rule);padding:.85rem 0;margin:1.6rem 0}
+.strip{background:var(--faint);border-left:3px solid var(--green);padding:1em 1.2em}
+.strip strong{color:var(--ink)}section{margin:2.5em 0 1.4em;scroll-margin:.7em}
+article{display:grid;grid-template-columns:4rem minmax(0,1fr) minmax(11em,27%);gap:.7rem;border-top:1px solid var(--rule);padding:1.1em 0;break-inside:avoid;scroll-margin:.5em}
+article:target{background:#fff8dd}.toc{gap:.35rem 1rem}.refs a{display:inline-block;margin-right:.5em}.meta{font-size:.78rem;margin-top:.5em}code{font-size:.9em}
+h3 a{color:var(--ink)}footer{border-top:2px solid var(--green);padding:1rem 0}details{margin-top:1em}summary{color:var(--green);cursor:pointer}
+@media(max-width:680px){body{padding:1.4rem 5%;font-size:1.03rem}h1{font-size:1.9em}article{grid-template-columns:2.8rem minmax(0,1fr)}.refs{grid-column:2}h2{font-size:1.36em}}
+@media print{body{font-size:10pt;padding:0}a{color:inherit;text-decoration:none}nav{display:none}h2,h3{break-after:avoid}}
+</style>
+</head>
+<body id="start">
+<header>
+<p class="kicker">Timelike minimal graphs &ensp; / &ensp; Three space dimensions &ensp; / &ensp; 26 December 2026</p>
+<h1>Guide to the direct well-posedness proof</h1>
+<p>Read the <a href="2026-12-26-flow.html#lem:fl-main">physical Cauchy theorem</a> first, or follow the argument from its frame construction. The theorem treats ordinary Sobolev data at height order <i>s</i> &gt; 8/3. At <i>s</i> = 8/3 it requires the <a href="2026-12-26-flow.html#eq:fl-norms">weighted slope trace</a>. The unweighted endpoint remains open.</p>
+<div class="strip"><strong>L36 · Internal review</strong>
+<a href="../work/L36-05-result.md">Composition verdict</a>
+<a href="../work/L36-03-restart.md">Local restart test</a>
+<a href="../work/L36.md">23 source versions</a></div>
+<nav aria-label="Sections">
+<a href="#energy">01 &nbsp;Energy</a><a href="#optics">02 &nbsp;Optics and mass</a>
+<a href="#construction">03 &nbsp;Smooth and rough limits</a><a href="#physical">04 &nbsp;Physical flow</a>
+</nav>
+<p class="meta">Each numbered link opens a lemma in its dated review copy. The links on the right list earlier modules cited in the text, including examples. The source identifier gives the first 12 digits of its SHA-256 hash.</p>
+</header>
+<main>
+<section id="energy">
+<h2>A smooth graph and its energy</h2>
+<p>The frame estimates and the projected current control the supremum of each dyadic block from one time face. The unit ball uses a separate estimate.</p>
+<article id="l13">
+<div class="num">L13</div>
+<div>
+<h3><a href="2026-12-24-frame.html">The full covariant frame</a></h3>
+<div class="toc"><a href="2026-12-24-frame.html#lem:frame">1 &nbsp;Frame and connection increments</a></div>
+</div>
+<div class="refs">Starting estimate<div class="meta"><a href="../tex/frame.tex">TeX</a> <code>B24472725A08</code></div></div>
+</article>
+<article id="l14">
+<div class="num">L14</div>
+<div>
+<h3><a href="2026-12-24-source.html">Differentiated sources</a></h3>
+<div class="toc"><a href="2026-12-24-source.html#lem:src-time">1 &nbsp;Second time derivative</a>
+<a href="2026-12-24-source.html#lem:src-increments">2 &nbsp;Codazzi source increments</a></div>
+</div>
+<div class="refs">Cites &nbsp;<a href="#l13">L13</a><div class="meta"><a href="../tex/source.tex">TeX</a> <code>002E316EA05A</code></div></div>
+</article>
+<article id="l15">
+<div class="num">L15</div>
+<div>
+<h3><a href="2026-12-24-translations.html">Space and time translations</a></h3>
+<div class="toc"><a href="2026-12-24-translations.html#lem:tr-differences">1 &nbsp;Field and source differences</a>
+<a href="2026-12-24-translations.html#lem:tr-weights">2 &nbsp;Weighted summation</a></div>
+</div>
+<div class="refs">Cites &nbsp;<a href="#l13">L13</a> <a href="#l14">L14</a><div class="meta"><a href="../tex/translations.tex">TeX</a> <code>1738BD775796</code></div></div>
+</article>
+<article id="l16">
+<div class="num">L16</div>
+<div>
+<h3><a href="2026-12-25-current.html">The one-form current</a></h3>
+<div class="toc"><a href="2026-12-25-current.html#lem:cur-trace">1 &nbsp;A trace on one face</a>
+<a href="2026-12-25-current.html#lem:cur-app">2 &nbsp;Codazzi and slope energy</a></div>
+</div>
+<div class="refs">Cites &nbsp;<a href="#l13">L13</a> <a href="#l14">L14</a><div class="meta"><a href="../tex/current.tex">TeX</a> <code>726E074326D3</code></div></div>
+</article>
+<article id="l17">
+<div class="num">L17</div>
+<div>
+<h3><a href="2026-12-25-reconstruction.html">Reconstruction</a></h3>
+<div class="toc"><a href="2026-12-25-reconstruction.html#lem:rec">1 &nbsp;Weighted norms and the ball</a></div>
+</div>
+<div class="refs">Cites &nbsp;<a href="#l13">L13</a> <a href="#l16">L16</a><div class="meta"><a href="../tex/reconstruction.tex">TeX</a> <code>A3C6ECB7473C</code></div></div>
+</article>
+<article id="l18">
+<div class="num">L18</div>
+<div>
+<h3><a href="2026-12-25-chords.html">Projected chords</a></h3>
+<div class="toc"><a href="2026-12-25-chords.html#lem:ch-chord">1 &nbsp;Simultaneous derivatives</a>
+<a href="2026-12-25-chords.html#lem:ch-average">2 &nbsp;Averaged energy</a></div>
+</div>
+<div class="refs">Cites &nbsp;<a href="#l13">L13</a> <a href="#l14">L14</a> <a href="#l15">L15</a> <a href="#l16">L16</a> <a href="#l17">L17</a><div class="meta"><a href="../tex/chords.tex">TeX</a> <code>B8FFB05CA7B9</code></div></div>
+</article>
+<article id="l19">
+<div class="num">L19</div>
+<div>
+<h3><a href="2026-12-25-propagation.html">Propagation from one trace</a></h3>
+<div class="toc"><a href="2026-12-25-propagation.html#lem:pr-residual">1 &nbsp;Short time and low output</a>
+<a href="2026-12-25-propagation.html#lem:pr-match">2 &nbsp;Half-interval matching</a>
+<a href="2026-12-25-propagation.html#lem:pr-prop">3 &nbsp;Weighted propagation</a></div>
+</div>
+<div class="refs">Cites &nbsp;<a href="#l13">L13</a> <a href="#l17">L17</a> <a href="#l18">L18</a><div class="meta"><a href="../tex/propagation.tex">TeX</a> <code>38C7D1A39BB5</code></div></div>
+</article>
+</section>
+<section id="optics">
+<h2>From rays to the interval count</h2>
+<p>A single anchor serves both signs and every restriction of a piece. The transfer includes stationary modes and the full output error. The count is optimized separately on each test interval.</p>
+<article id="l20">
+<div class="num">L20</div>
+<div>
+<h3><a href="2026-12-25-rays.html">Coarse metric and rays</a></h3>
+<div class="toc"><a href="2026-12-25-rays.html#lem:ray-cut">1 &nbsp;Cutoff graph</a>
+<a href="2026-12-25-rays.html#lem:ray-family">2 &nbsp;Null ray family</a></div>
+</div>
+<div class="refs">Cites &nbsp;<a href="#l13">L13</a> <a href="#l14">L14</a><div class="meta"><a href="../tex/rays.tex">TeX</a> <code>652A7846F055</code></div></div>
+</article>
+<article id="l21">
+<div class="num">L21</div>
+<div>
+<h3><a href="2026-12-25-fixedtime.html">The corrected phase on a slice</a></h3>
+<div class="toc"><a href="2026-12-25-fixedtime.html#lem:ft">1 &nbsp;Fixed-time operators</a></div>
+</div>
+<div class="refs">Cites &nbsp;<a href="#l13">L13</a> <a href="#l20">L20</a><div class="meta"><a href="../tex/fixedtime.tex">TeX</a> <code>D1B68587F49D</code></div></div>
+</article>
+<article id="l22">
+<div class="num">L22</div>
+<div>
+<h3><a href="2026-12-25-error.html">Wave error and the two Cauchy rows</a></h3>
+<div class="toc"><a href="2026-12-25-error.html#lem:err-rows">1 &nbsp;Matching and leakage</a>
+<a href="2026-12-25-error.html#lem:err-wave">2 &nbsp;Forcing in L¹ L²</a></div>
+</div>
+<div class="refs">Cites &nbsp;<a href="#l13">L13</a> <a href="#l16">L16</a> <a href="#l20">L20</a> <a href="#l21">L21</a><div class="meta"><a href="../tex/error.tex">TeX</a> <code>8433DCA10741</code></div></div>
+</article>
+<article id="l23">
+<div class="num">L23</div>
+<div>
+<h3><a href="2026-12-25-dispersion.html">Angular sublevels and dispersion</a></h3>
+<div class="toc"><a href="2026-12-25-dispersion.html#lem:disp-sub">1 &nbsp;Spherical areas</a>
+<a href="2026-12-25-dispersion.html#lem:disp-obs">2 &nbsp;Scalar observation</a></div>
+</div>
+<div class="refs">Cites &nbsp;<a href="#l13">L13</a> <a href="#l20">L20</a> <a href="#l22">L22</a><div class="meta"><a href="../tex/dispersion.tex">TeX</a> <code>DB6E57711D97</code></div></div>
+</article>
+<article id="l24">
+<div class="num">L24</div>
+<div>
+<h3><a href="2026-12-25-transfer.html">Transfer to projected one-forms</a></h3>
+<div class="toc"><a href="2026-12-25-transfer.html#lem:trf-recovery">1 &nbsp;Local recovery</a>
+<a href="2026-12-25-transfer.html#lem:trf-form">2 &nbsp;General one-form</a>
+<a href="2026-12-25-transfer.html#lem:trf-fields">3 &nbsp;Graph fields and slope</a></div>
+</div>
+<div class="refs">Cites &nbsp;<a href="#l13">L13</a> <a href="#l14">L14</a> <a href="#l15">L15</a> <a href="#l16">L16</a> <a href="#l17">L17</a> <a href="#l18">L18</a> <a href="#l22">L22</a> <a href="#l23">L23</a><div class="meta"><a href="../tex/transfer.tex">TeX</a> <code>CD946C94DD26</code></div></div>
+</article>
+<article id="l25">
+<div class="num">L25</div>
+<div>
+<h3><a href="2026-12-25-counting.html">Counting optical intervals</a></h3>
+<div class="toc"><a href="2026-12-25-counting.html#lem:cnt-number">1 &nbsp;Optimized count</a>
+<a href="2026-12-25-counting.html#lem:cnt-sum">2 &nbsp;Spacetime sums</a>
+<a href="2026-12-25-counting.html#lem:cnt-trace">3 &nbsp;Mass from one trace</a>
+<a href="2026-12-25-counting.html#lem:cnt-chain">4 &nbsp;Restricted endpoint</a></div>
+</div>
+<div class="refs">Cites &nbsp;<a href="#l13">L13</a> <a href="#l19">L19</a> <a href="#l20">L20</a> <a href="#l24">L24</a><div class="meta"><a href="../tex/counting.tex">TeX</a> <code>4B6C648D4DDB</code></div></div>
+</article>
+</section>
+<section id="construction">
+<h2>Construction and stability</h2>
+<p>The integer energy continues the smooth branch. The Jacobi estimate also needs the individual mixed norms for projected fields and for a wave with unrestricted input frequencies.</p>
+<article id="l26">
+<div class="num">L26</div>
+<div>
+<h3><a href="2026-12-25-higher.html">Higher covariant energy</a></h3>
+<div class="toc"><a href="2026-12-25-higher.html#lem:hi-commute">1 &nbsp;Commuted currents</a>
+<a href="2026-12-25-higher.html#lem:hi-compare">2 &nbsp;Order comparison</a>
+<a href="2026-12-25-higher.html#lem:hi-current">3 &nbsp;Integer energy</a>
+<a href="2026-12-25-higher.html#lem:hi-project">4 &nbsp;Projected fields</a>
+<a href="2026-12-25-higher.html#lem:hi-sum">5 &nbsp;Mixed estimates</a></div>
+</div>
+<div class="refs">Cites &nbsp;<a href="#l13">L13</a> <a href="#l16">L16</a> <a href="#l19">L19</a> <a href="#l25">L25</a><div class="meta"><a href="../tex/higher.tex">TeX</a> <code>A0BFF4CCCF0C</code></div></div>
+</article>
+<article id="l27">
+<div class="num">L27</div>
+<div>
+<h3><a href="2026-12-25-construction.html">Smooth construction</a></h3>
+<div class="toc"><a href="2026-12-25-construction.html#lem:sm-flow">1 &nbsp;Truncated flow</a>
+<a href="2026-12-25-construction.html#lem:sm-rates">2 &nbsp;Cutoff rates</a>
+<a href="2026-12-25-construction.html#lem:sm-exact">3 &nbsp;Exact limit</a>
+<a href="2026-12-25-construction.html#lem:sm-common">4 &nbsp;Common interval</a></div>
+</div>
+<div class="refs">Cites &nbsp;<a href="#l13">L13</a> <a href="#l25">L25</a> <a href="#l26">L26</a><div class="meta"><a href="../tex/construction.tex">TeX</a> <code>CF0679C22C1B</code></div></div>
+</article>
+<article id="l28">
+<div class="num">L28</div>
+<div>
+<h3><a href="2026-12-25-jacobi.html">Jacobi forcing</a></h3>
+<div class="toc"><a href="2026-12-25-jacobi.html#lem:jac-product">1 &nbsp;Three input frequencies</a>
+<a href="2026-12-25-jacobi.html#lem:jac-vertical">2 &nbsp;Vertical variation</a>
+<a href="2026-12-25-jacobi.html#lem:jac-energy">3 &nbsp;Forced energy</a></div>
+</div>
+<div class="refs">Cites &nbsp;<a href="#l13">L13</a> <a href="#l16">L16</a> <a href="#l19">L19</a> <a href="#l24">L24</a> <a href="#l25">L25</a> <a href="#l27">L27</a><div class="meta"><a href="../tex/jacobi.tex">TeX</a> <code>6EC8BB96984C</code></div></div>
+</article>
+<article id="l29">
+<div class="num">L29</div>
+<div>
+<h3><a href="2026-12-25-comparison.html">Comparison on one plane</a></h3>
+<div class="toc"><a href="2026-12-25-comparison.html#lem:cmp-energy">1 &nbsp;Energy comparison</a>
+<a href="2026-12-25-comparison.html#lem:cmp-dual">2 &nbsp;Negative norm</a>
+<a href="2026-12-25-comparison.html#lem:cmp-orders">3 &nbsp;Tails in all orders</a></div>
+</div>
+<div class="refs">Cites &nbsp;<a href="#l25">L25</a> <a href="#l27">L27</a> <a href="#l28">L28</a><div class="meta"><a href="../tex/comparison.tex">TeX</a> <code>55FF8359763C</code></div></div>
+</article>
+<article id="l30">
+<div class="num">L30</div>
+<div>
+<h3><a href="2026-12-26-balls.html">Physical balls</a></h3>
+<div class="toc"><a href="2026-12-26-balls.html#lem:ball-cone">1 &nbsp;Cone agreement</a>
+<a href="2026-12-26-balls.html#lem:ball-ext">2 &nbsp;Compatible extension</a>
+<a href="2026-12-26-balls.html#lem:ball-uniform">3 &nbsp;Two-plane comparison</a></div>
+</div>
+<div class="refs">Cites &nbsp;<a href="#l27">L27</a> <a href="#l29">L29</a><div class="meta"><a href="../tex/balls.tex">TeX</a> <code>349BA2C1F077</code></div></div>
+</article>
+<article id="l31">
+<div class="num">L31</div>
+<div>
+<h3><a href="2026-12-26-completion.html">Strong completion</a></h3>
+<div class="toc"><a href="2026-12-26-completion.html#lem:lim-flow">1 &nbsp;Solution map</a>
+<a href="2026-12-26-completion.html#lem:lim-compare">2 &nbsp;Stability</a>
+<a href="2026-12-26-completion.html#lem:lim-short">3 &nbsp;Short intervals</a></div>
+</div>
+<div class="refs">Cites &nbsp;<a href="#l25">L25</a> <a href="#l27">L27</a> <a href="#l29">L29</a> <a href="#l30">L30</a><div class="meta"><a href="../tex/completion.tex">TeX</a> <code>7E3A111AEA50</code></div></div>
+</article>
+</section>
+<section id="physical">
+<h2>Rough uniqueness and physical time</h2>
+<p>Short comparison in a negative norm handles the unweighted competitor. Local solutions agree on cones of physical speed one. The lower regularity determines the common time.</p>
+<article id="l32">
+<div class="num">L32</div>
+<div>
+<h3><a href="2026-12-26-uniqueness.html">Rough paths on one plane</a></h3>
+<div class="toc"><a href="2026-12-26-uniqueness.html#lem:path-trace">1 &nbsp;Traces</a>
+<a href="2026-12-26-uniqueness.html#lem:path-residual">2 &nbsp;Smoothing error</a>
+<a href="2026-12-26-uniqueness.html#lem:path-short">3 &nbsp;Short smooth flow</a>
+<a href="2026-12-26-uniqueness.html#lem:path-target">4 &nbsp;Fixed target</a>
+<a href="2026-12-26-uniqueness.html#lem:path-unique">5 &nbsp;Agreement</a></div>
+</div>
+<div class="refs">Cites &nbsp;<a href="#l19">L19</a> <a href="#l25">L25</a> <a href="#l26">L26</a> <a href="#l27">L27</a> <a href="#l28">L28</a> <a href="#l29">L29</a> <a href="#l31">L31</a><div class="meta"><a href="../tex/uniqueness.tex">TeX</a> <code>6963A4D21C4D</code></div></div>
+</article>
+<article id="l33">
+<div class="num">L33</div>
+<div>
+<h3><a href="2026-12-26-local.html">Local comparison</a></h3>
+<div class="toc"><a href="2026-12-26-local.html#lem:loc-trace">1 &nbsp;Local traces</a>
+<a href="2026-12-26-local.html#lem:loc-ext">2 &nbsp;Rescaled data</a>
+<a href="2026-12-26-local.html#lem:loc-error">3 &nbsp;Local defect</a>
+<a href="2026-12-26-local.html#lem:loc-target">4 &nbsp;Comparison</a>
+<a href="2026-12-26-local.html#lem:loc-reflect">5 &nbsp;Reflection</a>
+<a href="2026-12-26-local.html#lem:loc-short">6 &nbsp;Dual comparison</a>
+<a href="2026-12-26-local.html#lem:loc-unique">7 &nbsp;Cone uniqueness</a></div>
+</div>
+<div class="refs">Cites &nbsp;<a href="#l27">L27</a> <a href="#l30">L30</a> <a href="#l31">L31</a> <a href="#l32">L32</a><div class="meta"><a href="../tex/local.tex">TeX</a> <code>3336B178A42D</code></div></div>
+</article>
+<article id="l34">
+<div class="num">L34</div>
+<div>
+<h3><a href="2026-12-26-assembly.html">Construction in physical coordinates</a></h3>
+<div class="toc"><a href="2026-12-26-assembly.html#lem:asm-main">1 &nbsp;Construction</a>
+<a href="2026-12-26-assembly.html#lem:asm-cells">2 &nbsp;Compatible cells</a>
+<a href="2026-12-26-assembly.html#lem:asm-overlap">3 &nbsp;Overlap</a>
+<a href="2026-12-26-assembly.html#lem:asm-sum">4 &nbsp;Summation</a></div>
+</div>
+<div class="refs">Cites &nbsp;<a href="#l31">L31</a> <a href="#l33">L33</a><div class="meta"><a href="../tex/assembly.tex">TeX</a> <code>A0A8C1491A0F</code></div></div>
+</article>
+<article id="l35">
+<div class="num">L35</div>
+<div>
+<h3><a href="2026-12-26-flow.html">The physical flow</a></h3>
+<div class="toc"><a href="2026-12-26-flow.html#lem:fl-main">1 &nbsp;Cauchy theorem</a>
+<a href="2026-12-26-flow.html#lem:fl-planes">2 &nbsp;Changing planes</a>
+<a href="2026-12-26-flow.html#lem:fl-tail">3 &nbsp;Uniform tails</a></div>
+</div>
+<div class="refs">Cites &nbsp;<a href="#l25">L25</a> <a href="#l29">L29</a> <a href="#l31">L31</a> <a href="#l32">L32</a> <a href="#l33">L33</a> <a href="#l34">L34</a><div class="meta"><a href="../tex/flow.tex">TeX</a> <code>7D2DE3FFE08C</code></div></div>
+</article>
+</section>
+</main>
+<footer>
+<a href="#start">Back to top</a> &ensp; · &ensp; <a href="../notes/notation.md">Conventions</a> &ensp; · &ensp; <a href="README.md">Review notes</a> &ensp; · &ensp; <a href="../notes/dependencies.md">Dependencies</a>
+</footer>
+</body>
+</html>

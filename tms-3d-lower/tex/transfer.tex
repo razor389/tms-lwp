@@ -1,0 +1,816 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{../../tex/krs}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Observation of projected one-forms on one interval}}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\title{Observation of projected one-forms on one interval}
+\author{}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We recover a spatial projection of a one-form from averages
+along projected chords. A conservative time row avoids a
+derivative of the error. Spatial curl supplies a trace for
+comparison with scalar waves. For the actual geometric fields
+we first subtract a low frequency column, which retains
+the localized energy at all the finite time exponents.
+\end{abstract}
+
+\section{The graph and the two estimates}\label{sec:trf-chart}
+
+Work on the original slices in the
+\href{frame.tex}{plane chart of the frame estimate, Section 1}.
+Write $m=\operatorname{diag}(-1,1,1,1)$,
+$Q(P)=1+m^{-1}(P,P)$, $Q_p=Q(p)$ and
+$\phi=c_0+p\cdot X+F(C_pX)$ for a smooth timelike minimal graph.
+Use $|p|\le A_1$, $Q_p\ge q_1>0$, $p'=p_{\rm sp}$,
+$D_p=(I_3+p'p'^T)^{1/2}$ and
+\[
+ (t,x)=C_pX=\left(\frac{\sqrt{Q_p}}{\det D_p}X^0,\,
+                   D_p X_{\rm sp}+p_0D_p^{-1}p'X^0\right).
+\]
+For $\ell=C_p^{-T}p$, $q=dF$ and small covectors $v$ set
+\begin{equation}\label{eq:trf-chart}
+ \begin{aligned}
+ \bg_v&=m+\ell\otimes v+v\otimes\ell+v\otimes v,&
+ H_v&=\bg_v^{-1},\\
+ U_v&=H_v(\ell+v),&
+ a_v&=Q(p+C_p^Tv)^{-1/2}.
+ \end{aligned}
+\end{equation}
+Then $\bg=\bg_q$ has volume $(a_0/a_q)\,dt\,dx$,
+$\square_{\bg}=H_q^{\alpha\beta}\partial_{\alpha\beta}$ on scalars
+and $\square_{\bg}F=0$. Use $dt,dx$ and positive component norms.
+
+Assume $q\in C(J,H^\infty)$, $Q(p+C_p^Tq)\ge Q_p/2$.
+Write $\varrho_v=a_0/a_v$ and
+$\mathcal L G=(f,\Omega)=(\bD^\alpha G_\alpha,dG)$.
+On a closed interval $K\subseteq J$ of positive length use
+\[
+ E_G(K)=\sup_K\|G(t)\|_2,\qquad
+ \mathcal F_G(K)=\|\mathcal L G\|_{L^1_K L^2_x},\qquad
+ \mathcal E_K(G)=E_G(K)+\mathcal F_G(K).
+\]
+Use $D_x=-\mathrm i\partial_x$, $\mu_l=2^l$,
+$\mathsf S_l=\chi(D_x/\mu_l)$ for $l\ge0$, $\mathsf S_{-1}=0$,
+$P_l=\mathsf S_l-\mathsf S_{l-1}$, $q_l=P_lq$, $s_l=\mathsf S_l q$.
+Here $\chi$ is smooth, real and even, one on the unit ball and
+zero outside radius two. Write
+\begin{equation}\label{eq:trf-size}
+ \begin{aligned}
+ E&=\sup_J\|q\|_{H^{1+\gamma}},\qquad
+ 2/3\le\gamma\le3/4,\qquad L_p=|p|+E,\quad \delta_p=L_p E,\\
+ d_l&=\|q_l(t)\|_\infty,\quad
+ \Lambda_i=\sum_{l\ge0}\min(\mu_i,\mu_l)d_l,\quad
+ B^2=\sum_{l\ge0}\mu_l d_l^2,\qquad \mathcal I(K)=\int_K B^2\,dt,\\
+ b_l(K)&=\mu_l\sup_K\|q_l\|_2+
+      \sum_{\alpha=0}^3\sup_K\|\partial_\alpha q_l\|_2,\qquad
+ D_j(K)=\sum_{l\ge0}\min(1,\mu_l/\mu_j)b_l(K).
+ \end{aligned}
+\end{equation}
+
+On closed intervals $I\subseteq J$, $0<d=|I|\le |J|\le1$, impose
+\begin{equation}\label{eq:trf-budget}
+ \begin{aligned}
+ &\lambda=\mu_j\ge\max(2,M),\quad r=1/\lambda,\qquad
+ M=\mu_k\ge1,\quad M(1+Md)\le C_0\lambda,\\
+ &\mathcal J=\int_I\Lambda_k^2/M\,dt,\qquad D=\sqrt{Md\mathcal J},
+ \qquad E,D,(\lambda/M)\mathcal J,\mathcal I(I)\le\eta .
+ \end{aligned}
+\end{equation}
+Write $\Pi=\pi(D_x/\lambda)$ for a fixed smooth symbol supported
+in $1/2\le|\xi|/\lambda\le2$. A symbol argument such as $\pi(\zeta)$
+is dimensionless. For $K\subseteq I$ and any finite positive Borel
+measure $\sigma$ on $K$ with $m_T=\sigma(K)>0$, put
+$m_r=\sup_a\sigma(K\cap[a,a+r])$. Take $2\le p_t<\infty$,
+$1/p_t+1/p_x=1/2$. Define
+\begin{equation}\label{eq:trf-observation}
+ \begin{aligned}
+ \mathcal O_S(V)^2
+ &=2\int_0^\infty y\,\sigma\{t\in S:\|V(t)\|_{p_x}>y\}^{2/p_t}\,dy,\\
+ W_\sigma&=
+ \begin{cases}
+ \lambda^{3/2}\sqrt{m_r\log(1+m_T/m_r)},&p_t=2,\\
+ (\lambda^3 m_r)^{1/p_t},&p_t>2 .
+ \end{cases}
+ \end{aligned}
+\end{equation}
+Here $S\subseteq K$ is measurable. This is the $L^2$ time norm
+at two and is equivalent to the $L^{p_t,2}$ quasi-norm otherwise,
+by splitting into dyadic levels. Both quantities in
+\eqref{eq:trf-observation} vanish for zero measure. Restricting
+the measure can only decrease $W_\sigma$.
+
+Use the frame of \href{frame.tex}{the frame estimate, Lemma 1}.
+Its matrix $e$ has columns $e_a$ and its inverse transpose is
+$e^{-T}$. Put $\Theta=a_q\partial q$, $G_b=\Theta(\cdot,e_b)$,
+$w_{ab}=\Theta(e_a,e_b)$ and
+$V_j=((G_b)_{b=0}^3,w,\Theta,\partial_{t,x}q,\lambda q)$.
+
+We prove the estimates
+\begin{equation}\label{eq:trf-goal}
+ \mathcal O_K(\Pi G)\lesssim W_\sigma\mathcal E_K(G),\qquad
+ \mathcal O_K(\Pi V_j)\lesssim W_\sigma D_j(K)
+\end{equation}
+for locally $C^1$ complex one-forms through the faces with
+$\mathcal E_K(G)<\infty$, allowing arbitrary input frequencies.
+The constants and smallness threshold for $\eta$ allow the
+plane bounds, $C_0$, fixed cutoffs and profiles, and the indicated
+exponents. They are uniform in the two scales, all observation
+measures and closed subintervals, signs, choices at the two
+faces and higher smooth norms.
+
+\section{Local recovery after projection}\label{sec:trf-recovery}
+
+This section requires only small $E$ and $|K|\ge r$.
+Use closed time cells $C_b$ of length $r$ from a uniform grid,
+retaining all cells meeting $K$. Define
+\begin{equation}\label{eq:trf-local}
+ \begin{aligned}
+ W_b&=(C_b+[-4r,4r])\cap K,\quad
+ \bar s\in\operatorname*{arg\,min}_{W_b}\Lambda_j,\quad
+ \omega_{jb}=r\Lambda_j(\bar s),\\
+ \Gamma_x(y)&=r^{-3}(1+|x-y|/r)^{-12},\qquad
+ [g]_x=\int\Gamma_x(y)|g(y)|\,dy,\qquad
+ \mathcal A_r g(x)=[|g|^2]_x^{1/2}.
+ \end{aligned}
+\end{equation}
+The cell index $b$ is unrelated to a frame column.
+Translations by $O(r)$ and convolutions with uniformly
+Schwartz kernels at scale $r$ act boundedly in each local
+mean. Indeed the translated weight costs at most
+$(1+|z|/r)^{12}$ times itself at displacement $z$.
+Since $r\le |W_b|\le9r$, we have even for independent grids
+on a common $K$
+\begin{equation}\label{eq:trf-cells}
+ \sum_{j\ge1:\,2^{-j}\le |K|}\sum_b\omega_{jb}^2
+ \lesssim\sum_j\int_K 2^{-j}\Lambda_j^2\,dt\lesssim\mathcal I(K).
+\end{equation}
+Use bounded overlap at each scale and convolution by
+$2^{-|j-l|/2}$ on $(\sqrt{\mu_l}d_l)_l$ in $\ell^2$.
+
+\subsection{Freezing the entire frame}\label{sec:trf-freeze}
+
+For each $x$ fix $v=s_j(\bar s,x)$ and $A=e^{(j)}(\bar s,x)$.
+We claim for $s\in W_b$, writing $|g|_{x,r}=\mathcal A_r g(x)$,
+\begin{equation}\label{eq:trf-freeze}
+ \begin{aligned}
+ |q(s)-v|_{x,r}+|s_j(s)-v|_{x,r}&\lesssim\omega_{jb},\\
+ |e(s)-A|_{x,r}+|e^{(j)}(s)-A|_{x,r}&\lesssim L_p\omega_{jb}.
+ \end{aligned}
+\end{equation}
+By Bernstein and Cauchy--Schwarz,
+$\sum_l d_l\lesssim E$. At $\bar s$ use the tail
+$\sum_{l>j}d_l\le\omega_{jb}$ and the spatial derivative bound
+$C\Lambda_j(\bar s)$ on $s_j$. For other times take
+$z=q-v$ and
+\[
+ R_v=\varrho_q-\varrho_v-d\varrho_v[z],\qquad
+ \mathfrak h^\alpha=\delta^\alpha_0 R_v-z_0\partial_{q_\alpha}R_v .
+\]
+Then $\partial_\alpha\mathfrak h^\alpha=0$ by closedness and
+the scalar graph equation
+$\partial_\alpha(\partial_{q_\alpha}\varrho_q)=0$.
+Since $d^2\varrho_0=Q_p^{-1}m^{-1}$,
+$\mathfrak h^0=(2Q_p)^{-1}|z|^2+O(E|z|^2)$ and
+$|\mathfrak h^i|\lesssim |z|^2$. Integrate against $\Gamma_x$
+in $dy$ and use $|\partial_y\Gamma_x|\le12\Gamma_x/r$ almost
+everywhere. Spatial cutoff errors vanish by integrability of
+the weight and boundedness of $z$. Gronwall on $W_b$ gives
+the desired bound on $q$ in both directions, hence also on $s_j$
+by convolution preserving constants.
+
+For two slope slices write $\Delta$ for their difference.
+In $X=L^2(\Gamma_x\,dy)$ or in pointwise comparison,
+\begin{equation}\label{eq:trf-telescope}
+ \|\Delta e^{(n)}\|_X\lesssim L_p
+                     \sup_{0\le l\le n}\|\Delta s_l\|_X .
+\end{equation}
+Indeed take $Y_{-1}=I_4$, $R_l=I_4-U_{s_l}\otimes q_l$,
+$Y_l=R_lY_{l-1}$ and
+$e^{(l)}=Y_l(m^{-1}Y_l^T\bg_{s_l}Y_l)^{-1/2}$.
+Products over any consecutive range are bounded since
+$|U_{s_l}|\lesssim L_p$. Expand the difference of products
+with slice one to the left and slice two to the right.
+Differences hitting $U$ cost at most
+$CE\sup_l\|\Delta s_l\|_X$. The others sum to
+$-\sum_l A_l(\Delta s_l-\Delta s_{l-1})$, with
+\[
+ A_l z'=R_n^{(1)}\cdots R_{l+1}^{(1)}
+           (U_{s_l^{(1)}}\otimes z')Y_{l-1}^{(2)} .
+\]
+These matrices acting on covectors cost $O(L_p)$ and their
+successive changes sum in supremum to $O(E)$ by changing
+one factor at a time, with cost $C(d_{l+1}^{(1)}+d_l^{(2)})$.
+Sum by parts and use smoothness of the normalization and
+$|d\bg_v|\lesssim L_p$ for the derivative in the slope.
+
+The bound on $q(s)-v$ gives
+$\sup_x|q(s)-q(\bar s)|_{x,r}\lesssim\omega_{jb}$.
+Thus $\|\Delta s_j\|_\infty\lesssim\omega_{jb}$ by the kernel
+bound. For $l<j$ use $\mathsf S_l\mathsf S_j=\mathsf S_l$.
+For $l>j$ use weighted convolution. Apply \eqref{eq:trf-telescope}
+at $n=j$ and pass also to the limit $n\to\infty$.
+On the slice $\bar s$, the spatial variation of $e^{(j)}$
+costs $C L_p\Lambda_j(\bar s)|y-x|$ by the same formula.
+The remaining tail costs $C L_p\sum_{l>j}d_l(\bar s)$ by
+the product formula. This proves \eqref{eq:trf-freeze}.
+
+\subsection{Averages and the frozen equation}\label{sec:trf-chord}
+
+Use $\mathcal T=\mathcal T_j^\iota$ of
+\href{chords.tex}{the chord estimates, Section 3} on $K$,
+with $\iota=1$ on the earlier closed half $K^+$ and
+$\iota=-1$ on the later closed half $K^-$. Keep both
+choices at the midpoint. At $P=(t,y)$, $h=(\tau,z)$, write
+\[
+ \vartheta=(e^{(j)}(P))^{-1}
+ (h+U_{s_j(P)}(F(P+h)-F(P)-s_j(P)(h)))/r .
+\]
+The kernel relative to $dh$ is
+\begin{equation}\label{eq:trf-kernel}
+ r^{-4}\varrho_q(P+h)
+       (K^\iota(\vartheta)-\alpha(P) K_*^\iota(\vartheta)),
+ \quad
+ (K^\iota,K_*^\iota)(a,z)=\zeta(\iota a)(-\Delta g_*,g_*)(z).
+\end{equation}
+Use the smooth nonnegative unit mass profiles supported in
+$(1/32,1/16)$ and $|z|<1/4$, with $g_*$ even.
+The quotient $\alpha$ makes the kernel integral zero. Its
+denominator is at least $1/2$ by the chord estimates for
+small $E$. The supports lie in
+$|h|<r/3$, $r/64<\iota\tau<r/8$ strictly inside the time slab
+at the input, also for the frozen argument $A^{-1}h/r$.
+
+Put $G_*^\iota=e^{-T}\mathcal T(e^T G)$ and
+$\mathcal H=(-\varrho_q f,\Omega_{0i})$.
+
+\begin{lemma}\label{lem:trf-recovery}
+For $t\in C_b\cap K^\iota$ and every $x$ a spatial matrix
+multiplier $\mathcal B_x$ frozen at $v,A$ satisfies at $x$
+\begin{equation}\label{eq:trf-recovery}
+ \begin{aligned}
+ |\Pi G(t)-\mathcal B_x\Pi G_*^\iota(t)|
+ &\lesssim L_p\omega_{jb}\left(\mathcal A_r G(t)
+       +r^{-1}\int_{W_b}\mathcal A_r G(s)\,ds\right)\\
+ &\quad+\int_{W_b}\mathcal A_r(\Pi\mathcal H(s))\,ds .
+ \end{aligned}
+\end{equation}
+Its kernel is bounded by $C_N r^{-3}(1+|\cdot|/r)^{-N}$
+for every fixed $N$.
+\end{lemma}
+
+\begin{proof}
+\textbf{Kernel comparison.}
+Use \eqref{eq:trf-freeze} at each intermediate time and
+integrate along the straight segment. For each fixed allowed
+$h$ this bounds the height remainder in $\vartheta$ by
+$Cr\omega_{jb}$ in $|\cdot|_{x,r}$ in $y$. Thus
+\[
+ |\vartheta-A^{-1}h/r|_{x,r}
+       +|\varrho_q(P+h)-\varrho_v|_{x,r}
+         \lesssim L_p\omega_{jb}.
+\]
+Here the slope derivative of $\varrho$ costs $O(L_p)$.
+The frozen kernel
+$L_A(h)=r^{-4}K^\iota(A^{-1}h/r)/\det A$ has zero integral
+and its reference with $K_*^\iota$ has integral one since
+$\det A=1/\varrho_v$. Integrating the kernel differences
+with the quotient term omitted gives
+$|\alpha|_{x,r}\lesssim L_p\omega_{jb}$ by Minkowski and
+the denominator bound. Insert the quotient and multiply
+by $e(P)^{-T}e(P+h)^T$. By \eqref{eq:trf-freeze}, bounded
+translations and the uniform coefficient bounds, the kernel
+for $G_*^\iota$ differs from $L_A(h)I_4$ by at most
+$Cr^{-4}L_p\omega_{jb}$ in the same mean. The estimate also
+holds for the scalar kernel \eqref{eq:trf-kernel} by itself.
+
+Apply Cauchy--Schwarz in $y$ before integrating in $h$.
+Project in $y$ with $A$ still fixed. For $U=\Pi G$ this gives
+\begin{equation}\label{eq:trf-average}
+ \left[\Pi G_*^\iota(t)-\int L_A(h)U(t+\tau,\cdot+z)\,dh\right]_x
+ \lesssim L_p\omega_{jb}r^{-1}\int_{W_b}\mathcal A_r G(s)(x)\,ds .
+\end{equation}
+
+\textbf{Time density.}
+For covectors $W$ put
+\[
+ D^0(v)W=(-\varrho_v H_v^{0\beta}W_\beta,W_i),\qquad
+ D^l(v)W=(-\varrho_v H_v^{l\beta}W_\beta,-\delta_i^l W_0)
+ \quad(1\le l\le3).
+\]
+The equation is $\partial_\alpha(D^\alpha(q)G)=\mathcal H$
+by the graph divergence and coordinate curls.
+Write $D^\alpha=D^\alpha(v)$ when frozen and put
+\[
+ R^\alpha=\Pi((D^\alpha(q)-D^\alpha)G),\qquad
+ Z=U+(D^0)^{-1}R^0 .
+\]
+Then
+\begin{equation}\label{eq:trf-conservative}
+ D^0\partial_t Z+D^l\partial_l Z
+   =\Pi\mathcal H+\partial_l\big(D^l(Z-U)-R^l\big).
+\end{equation}
+No derivative in time of the error is needed.
+The fields are continuous in $L^2_x$ by the
+\href{current.tex}{one-form current, Lemma 1} for $G$
+and smooth bounded coefficients. One can first test with
+compact cutoffs in space and then pass to Schwartz tests
+by the $L^2$ bounds. The projected density is absolutely
+continuous in $L^2$ by \eqref{eq:trf-conservative} and
+compact spatial frequency support.
+
+Since the slope derivatives of $D^\alpha(v)$ are $O(L_p)$,
+$[R^\alpha(s)]_x\lesssim L_p\omega_{jb}\mathcal A_r G(s)(x)$.
+For $|\tau|\le r$ the group $\mathcal U(\tau)$ with symbol
+$\exp(-\mathrm i\tau(D^0)^{-1}D^l\xi_l)$ has a uniformly
+Schwartz kernel at scale $r$ after a smooth annular enlargement.
+For one $r\partial_x$ multiply the symbol first by
+$\mathrm i r\xi$ and integrate by parts in $r\xi$ as before.
+Integrate \eqref{eq:trf-conservative} from
+$t$ to $s=t+\tau$ on the allowed support, restoring $U$
+at both ends. Then $[U(s)-\mathcal U(\tau)U(t)]_x$ is bounded
+by the right side of \eqref{eq:trf-recovery} plus
+$C L_p\omega_{jb}\mathcal A_r G(s)(x)$.
+In \eqref{eq:trf-average} this last term is averaged in $s$
+at cost $C/r$ in the integral.
+
+\textbf{All four modes.}
+The operator left on $U(t)$ has symbol at $\xi' = r\xi$
+\begin{equation}\label{eq:trf-inverse}
+ \int\frac{K^\iota(A^{-1}(a,z'))}{\det A}
+ e^{\mathrm i z'\cdot\xi'}
+ \exp(-\mathrm i a(D^0)^{-1}D^l\xi'_l)\,da\,dz'.
+\end{equation}
+At $A=I_4$, $v=0$ the matrix $(D^0)^{-1}D^l\xi'_l$
+is real symmetric with eigenvalues $\pm|\xi'|,0,0$.
+For $1/4\le|\xi'|\le3$ the spatial factor is at least
+$|\xi'|^2\cos(3/4)$, and the real part of each time factor
+is at least $\cos(3/16)$ by the supports and unit integrals.
+The inverse persists by smallness and smooth dependence,
+with every fixed derivative bounded. Cut off this inverse
+smoothly in that annulus, keeping it on $\operatorname{supp}\pi$,
+to obtain $\mathcal B_x$. Its evaluation at $x$ is bounded by
+$C[\cdot]_x$ on the errors. This proves \eqref{eq:trf-recovery}.
+\end{proof}
+
+The kernel majorant bounds variable evaluation
+$g\mapsto(\mathcal B_x g)(x)$ on every spatial $L^z$,
+$1\le z\le\infty$. For $2\le z\le\infty$ write
+$\theta_z=3(1/2-1/z)$. Convolution on $|g|^2$ gives
+\begin{equation}\label{eq:trf-means}
+ \|\mathcal A_r g\|_z\lesssim
+             \min(\lambda^{\theta_z}\|g\|_2,\|g\|_z).
+\end{equation}
+Even the normalized errors in \eqref{eq:trf-recovery},
+taking $\lambda^{-\theta_z}$ times the cell supremum of
+the spatial $L^z$ norm on each half, have square sum over
+cells and scales bounded by
+$C(L_p^2\mathcal I(K)E_G(K)^2+\mathcal F_G(K)^2)$.
+Use \eqref{eq:trf-cells} for the first term and sum the
+source integrals by overlap, then take $\ell^2$ over $j$
+inside the time integral by Minkowski and spatial Plancherel.
+This uses one common $K,G$ and fixed $\pi$.
+
+\section{From a trace to observation}\label{sec:trf-transfer}
+
+\begin{lemma}\label{lem:trf-form}
+Under \eqref{eq:trf-budget} the first estimate of
+\eqref{eq:trf-goal} holds.
+\end{lemma}
+
+\begin{proof}
+For fixed graph, $I,\lambda,\Pi,p_t$, let $\mathfrak S$
+be the supremum of the first ratio in \eqref{eq:trf-goal}
+over all $K,G,\sigma$ with positive denominator. It is finite
+before absorption. Indeed Bernstein costs $C\lambda^{3/p_t}$
+and $m_T/m_r\le1+|I|/r$. The squared observation in
+\eqref{eq:trf-observation} is subadditive on covers by
+$2/p_t\le1$, even for atoms on common faces. For sums of
+two fields take levels $y/2$ on each.
+
+\textbf{One piece.}
+Take a positive length subinterval $P\subseteq K$ and use its
+two halves. Fix band ratios $0<a<1/4$, $b'>4$.
+If $a\lambda |P|<1$, Bernstein for the original form costs
+at most $C_a W_\sigma E_G(P)$ on either half since the
+restricted mass ratio is at most $1+1/a$ whenever defined.
+Otherwise construct $G_*^\iota$ on $P^\iota$ at scale $r$
+with $P$ in place of $K$. Suppress the sign in $G_*$.
+By \eqref{eq:trf-recovery} and \eqref{eq:trf-means},
+\begin{equation}\label{eq:trf-onepiece}
+ \mathcal O_{P^\iota}(\Pi G)\lesssim
+ \mathcal O_{P^\iota}(\Pi G_*)+
+ W_\sigma\big(L_p\sqrt{\mathcal I(P)}E_G(P)+\mathcal F_G(P)\big).
+\end{equation}
+Indeed each cell costs at most $m_r^{1/p_t}$ times the
+spatial error supremum. Sum squares with \eqref{eq:trf-cells}
+and use bounded overlap for the integrals. The same proof
+applies if the observation on a piece has zero mass.
+
+We need
+\begin{equation}\label{eq:trf-averageenergy}
+ E_{G_*}(P^\iota)\lesssim E_G(P),\qquad
+ \mathcal F_{G_*}(P^\iota)\lesssim
+                 \mathcal F_G(P)+\mathcal I(P) E_G(P).
+\end{equation}
+For $g_a=G(e_a)$ the trace $m^{ca}e_c g_a$ differs from
+$f$ by $m^{ca}G(\bD_{e_c}e_a)$ and
+$e_cg_a-e_ag_c=\Omega(e_c,e_a)+G([e_c,e_a])$.
+Use the full bound $|\bD e|\lesssim B^2$ on the input and
+again when reassembling at the output. The
+\href{chords.tex}{kernel and commutator bounds in the proof of Lemma 2}
+give $Cr^{-4}$ on the averaging kernel and
+\[
+ C r^{-4}\left(B(t)^2+B(t+\tau)^2+
+        r^{-1}\int_{P\cap[t-r,t+r]}B^2\right)
+\]
+on the kernel of $[e_c,\mathcal T]$, on $|h|<r/3$ in graph
+volume, including the input divergence. Take the spatial norm
+at each displacement and integrate in $t$ before integrating
+the displacement. Translation and Fubini give
+\eqref{eq:trf-averageenergy}. The averages are locally $C^1$
+up to both faces of the chosen half by the support margins.
+
+Let $\mathsf P$ be the sharp spatial projection onto
+$a\lambda\le|\xi|\le b'\lambda$. Pointwise in time,
+\begin{equation}\label{eq:trf-band}
+ \|(1-\mathsf P)G_*\|_2\lesssim
+       (a^2+(b')^{-2}+\delta_p)E_G(P).
+\end{equation}
+Indeed replace \eqref{eq:trf-kernel} with both frame factors
+by $r^{-4}K^\iota(h/r) I_4$ at cost $C\delta_p E_G(P)$.
+Use $|\vartheta-h/r|\lesssim\delta_p$ on the supports,
+$|e-I_4|+|\varrho_q-1|\lesssim\delta_p$ and the zero flat
+integral to bound the quotient as well. At fixed time shift
+the flat spatial factor vanishes quadratically at zero and
+decays rapidly. Integrate the resulting bound over the shifts.
+This covers the entire spatial complement, including the ball.
+
+\textbf{The launch.}
+Choose $s\in P^\iota$ with spatial curl norm at most
+$4\mathcal F_{G_*}(P^\iota)/|P|$ by averaging. If this integral
+is zero, local continuity suffices at every time. Take
+$w_1=\mathsf P G_{*,0}(s)$ and $\partial_x w_0$ the longitudinal
+projection of $\mathsf P G_{*,{\rm sp}}(s)$. Then
+\begin{equation}\label{eq:trf-curl}
+ \begin{aligned}
+ \|\mathsf P G_{*,{\rm sp}}(s)-\partial_x w_0\|_2
+ &\le 4(a\lambda |P|)^{-1}\mathcal F_{G_*}(P^\iota),\\
+ \|(\lambda w_0,w_1)\|_2&\lesssim a^{-1}E_G(P).
+ \end{aligned}
+\end{equation}
+Use $|\xi|^2|z^\perp|^2=\sum_{i<l}|\xi_i z_l-\xi_l z_i|^2$,
+including both transverse components. Only the second line
+requires a band-dependent constant once $a\lambda|P|\ge1$.
+
+Use the original interior anchor $t_*\in I^\circ$ with
+$d\Lambda_k(t_*)^2\le2M\mathcal J$.
+Write $A_{\rm c}=\mathsf S_kF$, $v_{\rm c}=dA_{\rm c}$.
+For the future phase on $\bg_{v_{\rm c}}$ use
+$u(t_*)=x\cdot\omega$, $L'=H_{v_{\rm c}}du$,
+$bL'=T_{v_{\rm c}}+N_{v_{\rm c}}$, $b^{-1}=-T_{v_{\rm c}}u$ and
+$\widetilde u=u+(F-A_{\rm c})(\ell+v_{\rm c})(L')$.
+The aperture is $\min(1,(\lambda d)^{-1/2})$ and the
+transverse scale is $\max(\lambda^{-1},\sqrt{d/\lambda})$.
+Take the unitary transform with $d\xi=\rho^2d\rho\,d\omega$.
+For a smooth real radial annular plateau $\vartheta_0$ equal to one
+through the data band use
+\[
+ \psi=\frac{(2\pi)^{-3/2}}{\lambda}
+ \sum_{\epsilon=\pm1}\int e^{\mathrm i\epsilon\rho
+       \widetilde u(t,x,\epsilon\xi/\rho)}
+       \vartheta_0(\xi/\lambda) f_{s,\epsilon}(\xi)\,d\xi .
+\]
+
+The \href{error.tex}{Cauchy and wave estimates, Lemmas 1 and 2}
+apply with $\eta_*=C_{\vartheta_0}(E+D)\le a^2$ for sufficiently
+small $\eta$. On the sharp band let
+$d_s=(\lambda w_0,\mathrm i w_1)$ and
+$D_{\rm band}=\operatorname{diag}(1,|D_x|/\lambda)$.
+The minimum norm labels have $L^2_\xi$ norm at most
+$a^{-1}\|(\lambda w_0,w_1)\|_2$, matching the two projected
+data rows at $s$ with the full gradient in the band. The norm
+of the full gradient error there, including the complement,
+is at most $\eta_*\|D_{\rm band}^{-2}d_s\|_2$. Hence
+\begin{equation}\label{eq:trf-comparison}
+ \begin{aligned}
+ \|d\psi(s)-(w_1,\partial_xw_0)\|_2+
+ \|\square_{\bg}\psi\|_{L^1_I L^2_x}
+ &\lesssim_{\rm band}(E+D+(\lambda/M)\mathcal J)E_G(P),\\
+ \mathcal O_{P^\iota}(\Pi d\psi)&\lesssim_{\rm band} W_\sigma E_G(P).
+ \end{aligned}
+\end{equation}
+Here the second line follows from
+\href{dispersion.tex}{the observation estimate, Lemma 2}
+at full aperture, bounded spatial projection and finite
+summation. The sharp projection was on the data only.
+
+The gradient is locally $C^1$ by smoothness and compact
+label support, with bounded $L^2$ norm on $I$. For
+$R=G_*-d\psi$ one has $\mathcal L R=\mathcal L G_*-
+(\square_{\bg}\psi,0)$. Apply the one-form current from $s$
+in both directions, with factor $e^{C\mathcal I(I)}$ bounded
+uniformly. By \eqref{eq:trf-averageenergy} through
+\eqref{eq:trf-comparison},
+\begin{equation}\label{eq:trf-residual}
+ \begin{aligned}
+ \mathcal E_{P^\iota}(R)&\le C\mathcal F_G(P)+\beta_* E_G(P),\\
+ \beta_*&=C(a^2+(b')^{-2}+\delta_p+\mathcal I(I))
+    +C_{\rm band}(E+D+(\lambda/M)\mathcal J).
+ \end{aligned}
+\end{equation}
+The first $C$ is independent of the band. This follows from
+the first line of \eqref{eq:trf-curl} before using the lift.
+Enlarge the constants if necessary, always keeping the source
+coefficient independent of the band.
+
+\textbf{Absorption.}
+By \eqref{eq:trf-onepiece} and the definition of $\mathfrak S$
+applied on the half to $R$,
+\[
+ \mathcal O_{P^\iota}(\Pi G)\le W_\sigma
+ \big(C_{\rm band}\mathcal E_K(G)+C\mathfrak S
+       (\mathcal F_G(P)+\beta_* E_G(K))\big).
+\]
+This includes the short case. Cut $K$ into $N$ pieces of equal
+source integral by continuity, or equal lengths if the total is
+zero. Sum the squares on their closed halves and take the
+supremum to obtain
+\begin{equation}\label{eq:trf-absorb}
+ \mathfrak S\le C_{\rm band}\sqrt{2N}
+       +C\big(\sqrt{2/N}+\sqrt{2N}\,\beta_*\big)\mathfrak S .
+\end{equation}
+Choose $N$ large, then $a$ small and $b'$ large, and finally
+$\eta$ sufficiently small for this fixed band, including the
+lift threshold, so the coefficient is below $1/2$.
+This proves the estimate.
+\end{proof}
+
+The argument isolates the use of the forcing budget. If only
+$E,D,\mathcal I(I)$ are small and
+$(E M^{1/2-\gamma})^2(\lambda/M)\mathcal J$ stays bounded,
+the observation and launch estimates still apply.
+A separate estimate
+$\|\square_{\bg}\psi\|_{L^1_I L^2_x}\le
+\delta_*\|(\lambda w_0,w_1)\|_2$ on all the required lifts
+would replace the last forcing contribution to $\beta_*$
+by $C\delta_*/a$. This is a conditional implication with
+$\delta_*$ chosen small after the band.
+
+\section{The geometric columns and the slope}\label{sec:trf-fields}
+
+\begin{lemma}\label{lem:trf-fields}
+Under \eqref{eq:trf-budget} the second estimate of
+\eqref{eq:trf-goal} holds, with the same time Lorentz
+exponent for all $p_t>2$ in its range.
+\end{lemma}
+
+\begin{proof}
+Write $D_j=D_j(K)$. The full energy of $G_b$ in the first
+estimate need not give $D_j$. We recover the scalar frame
+entries with a low part subtracted before using that estimate
+on the averaged columns.
+
+\textbf{Slice and translation bounds.}
+The \href{translations.tex}{increment estimates in Section 1 and Lemma 1}
+give $w=\sum_l W_l$ and $\varrho_q\mathcal S=\sum_l F_l$ with
+\begin{equation}\label{eq:trf-increments}
+ \begin{aligned}
+ \|W_l\|_2+\mu_l^{-1}\|\partial_{t,x}W_l\|_2&\lesssim b_l(K),\\
+ \|F_l\|_2+\mu_l^{-1}\|\partial_x F_l\|_2&\lesssim B(t)^2 b_l(K).
+ \end{aligned}
+\end{equation}
+Here for a column $w_a=w_{ab}$ the source is
+\[
+ \mathcal S=(m^{ca}e_c w_a,e_c w_a-e_a w_c)
+        =(m^{ca}M_{ca,b},M_{ca,b}-M_{ac,b}),\qquad
+ M_{ca,b}=\Theta(\bD_{e_c}e_a,e_b)+\Theta(e_a,\bD_{e_c}e_b).
+\]
+This uses the densitized choice in the
+\href{source.tex}{Codazzi source estimates, Sections 1 and 3}.
+Both differentiated slots are essential. The increments are
+those of the reconstructed fields, with no support assumption.
+Using one inverted spatial derivative on the output for $l\le j$
+and absolute summation for $l>j$ gives
+\begin{equation}\label{eq:trf-output}
+ \|\Pi w(t)\|_2\lesssim D_j,\qquad
+ \|\Pi(\varrho_q\mathcal S)(t)\|_2\lesssim B(t)^2 D_j .
+\end{equation}
+
+At fixed $t$ take $w^0=\mathsf S_{j-4}w(t)$ if $j\ge4$,
+zero otherwise. It is held constant in time. For $s\in K$,
+$|s-t|\le r$,
+\begin{equation}\label{eq:trf-subtract}
+ \|w(s)-w^0\|_2+r\|\partial_x w^0\|_2\lesssim D_j .
+\end{equation}
+Indeed each time difference in \eqref{eq:trf-increments} costs
+$C\min(1,r\mu_l)b_l(K)$. The same minimum bounds the spatial
+high pass and the scaled derivative of the low pass by their
+symbols, allowing a fixed factor for the gap of four.
+For $j<4$ use $\min(1,r\mu_l)\ge1/8$.
+
+Apart from $\lambda q$, all entries of $V_j$ are of the form
+$C(q,e)w$ with smooth coefficient near $(0,I_4)$, including
+$G_b=e^{-T}w_{\cdot b}$, $\Theta=e^{-T}we^{-1}$ and
+$\partial q=a_q^{-1}\Theta$. They are also of the form
+$\mathsf F(q,e)\partial_x q$ by the solved time row.
+For these coefficients the
+\href{reconstruction.tex}{coefficient increment proof in Section 2}
+gives, for $j\ge4$,
+\begin{equation}\label{eq:trf-tails}
+ \begin{aligned}
+ \|\partial_x C\|_3+\|\partial_x\mathsf F\|_3&\lesssim 1,\\
+ \|(1-\mathsf S_{j-4}) C\|_2
+ &\lesssim L_p\sum_l\min(1,(r\mu_l)^2)\|q_l\|_2
+ \lesssim L_p r D_j .
+ \end{aligned}
+\end{equation}
+Indeed the increments along $(s_l,e^{(l)})$ have two scaled
+spatial derivatives bounded in $L^2$ by $C' L_p\|q_l\|_2$
+including order zero, since the slope derivative at fixed
+frame costs $O(L_p)$. Apply the high pass to the increments,
+discarding the constant. For the first line the first
+derivative in $L^3$ costs $C'\mu_l^{3/2}\|q_l\|_2$
+by the same increment bound and spatial embedding at scale
+$\mu_l$, summable for $\gamma>1/2$.
+
+In particular $\|\Pi V_j(t)\|_2\lesssim D_j$ on any length.
+On $\mathsf F\partial_x s_j$ invert a derivative on the output
+and use
+\[
+ \|\partial_x(\mathsf F\partial_x s_j)\|_2
+ \lesssim\|\partial_x^2s_j\|_2+
+       \|\partial_x\mathsf F\|_3\|\partial_xs_j\|_6
+ \lesssim\sum_{l\le j}\mu_l b_l(K)
+\]
+by Bernstein. Use the absolute $L^2$ sum on higher inputs,
+including all high returns. For $\lambda\Pi q$ contract the
+projected spatial derivatives with
+$-\mathrm i\xi'_i/|\xi'|^2$ at $\xi'=\xi/\lambda$ using
+a smooth annular enlargement. This also works in every
+spatial $L^z$, $2\le z\le\infty$. Hence $|K|<r$ follows
+by Bernstein and $m_T=m_r$.
+
+\textbf{Conservative recovery of a column.}
+Let $|K|\ge r$ and $t\in K^\iota\cap C_b$ with the grid of
+Section 2. For this calculation write $w$ for one column,
+using $b$ only for the cell. Define the matrices
+\[
+ C^\alpha(q,e)W=\varrho_q
+       (-m^{ca}e_c^\alpha W_a,\ e_0^\alpha W_i-e_i^\alpha W_0).
+\]
+Their coordinate divergence has size $O(B^2)$ since
+$\partial_\alpha(\varrho_q e_c^\alpha)
+=\varrho_q\operatorname{div}_{\bg} e_c$.
+For $g=w-w^0$ and $\mathcal S'$ given by negating the trace
+and keeping the $0i$ curls of $\mathcal S$,
+\begin{equation}\label{eq:trf-w}
+ \partial_\alpha(C^\alpha g)
+ =\varrho_q\mathcal S'+(\partial_\alpha C^\alpha)g-
+                      C^l\partial_l w^0 .
+\end{equation}
+This subtraction before the divergence avoids any frequency
+estimate on the connection multiplied by the undifferentiated
+low column.
+
+Repeat the proof of Lemma 1 with $C^\alpha(v,A)$ frozen
+and input $g$. The $C^\alpha$ variation in the local mean
+costs $O(L_p\omega_{jb})$ by \eqref{eq:trf-freeze}, and at
+$(0,I_4)$ the matrices are exactly the flat ones in
+\eqref{eq:trf-inverse}. The first two terms in
+\eqref{eq:trf-w} after projection have $L^2$ cost
+$C B(s)^2 D_j$ by \eqref{eq:trf-output} and
+\eqref{eq:trf-subtract} for $|s-t|\le r$. For the last term
+$\Pi(C^l(v,A)\partial_l w^0)=0$ by support. The remaining
+product, convolved with the enlarged projected group, costs
+at most
+\[
+ C L_p\omega_{jb}\mathcal A_r(\partial_x w^0)(x)
+\]
+in $[\cdot]_x$ by Cauchy--Schwarz, with integration time
+at most $r$. Only times $|s-t|\le r$ are needed throughout
+the proof of \eqref{eq:trf-recovery}.
+
+For the average now use the scalar kernel. Since both kernels
+have zero integral, the error on $w^0$ in passing to $L_A$
+uses only $w^0(y+z)-w^0(y)$ in \eqref{eq:trf-average}.
+Its local mean of order two is at most
+$Cr\mathcal A_r(\partial_x w^0)(x)$ by integration along
+the segment and translation. The frozen convolution of
+$w^0$ vanishes after projection. We may therefore use
+$\Pi\mathcal T w$ for the observation of the average,
+with the same additional error as for the last term in
+\eqref{eq:trf-w} after integration.
+By \eqref{eq:trf-means} and \eqref{eq:trf-subtract}, for
+$2\le z\le\infty$,
+\begin{equation}\label{eq:trf-gain}
+ \|\Pi w(t)\|_z\lesssim \|\Pi\mathcal T w(t)\|_z+
+ \lambda^{\theta_z}\big(L_p\omega_{jb}
+                  +\mathcal I(W_b)\big)D_j .
+\end{equation}
+
+For the column with frame index $a'$ write
+$G_{a',*}=e^{-T}\mathcal T w_{\cdot a'}$. By
+\href{chords.tex}{the chord estimates, Lemma 2},
+\[
+ \mathcal E_{K^\iota}(G_{a',*})
+ \lesssim (1+\mathcal I(K))D_j .
+\]
+In projecting $e^T G_{a',*}$ freeze $e$ at $A$ inside the
+convolution. Its main term is bounded pointwise by
+$C|\Pi G_{a',*}|$ and the error by
+$C L_p\omega_{jb}\mathcal A_r G_{a',*}$ from
+\eqref{eq:trf-freeze}. Thus the averaged term in
+\eqref{eq:trf-gain} can be replaced by
+$\sum_{a'}\|\Pi G_{a',*}(t)\|_z$ at the same cost.
+
+\textbf{Outside coefficients.}
+Return to the full matrix $w$. Freeze each coefficient $C$
+of $C(q,e)w$ at $v,A$ inside the projection.
+On $w(t)-w^0$ the error again costs
+$C' L_p\omega_{jb}\lambda^{\theta_z}D_j$ in $L^z$.
+For $j\ge4$, the product $(\mathsf S_{j-4} C)w^0$ has
+frequency at most $\lambda/4$. For its complement we need
+\begin{equation}\label{eq:trf-low}
+ \|w^0\|_\infty\lesssim r^{-1}\omega_{jb}.
+\end{equation}
+Use $w=\mathsf F\partial_x(q-v)$ at fixed $x$, with
+$v$ constant in the integration variable. Integrate by
+parts in the low convolution with kernel $k$. The two
+kernel costs are
+\[
+ \|\Gamma_x^{-1/2}\partial_x k(x-\cdot)\|_2+
+ \|\Gamma_x^{-1/2} k(x-\cdot)\|_6\lesssim r^{-1}.
+\]
+Pair with the first line of \eqref{eq:trf-freeze} and
+use $\|\partial_x\mathsf F\|_3\lesssim1$ on the second
+term. This proves \eqref{eq:trf-low} uniformly in $x$.
+
+Equations \eqref{eq:trf-tails}, \eqref{eq:trf-low} and
+Bernstein on the output bound the remaining term by
+$C' L_p\omega_{jb}\lambda^{\theta_z}D_j$.
+Use the spatial inversion above for the slope.
+Thus \eqref{eq:trf-gain} with the projected averaged columns
+holds for all of $\Pi V_j$ on the left.
+Apply Lemma 2 on the two halves to $G_{a',*}$ and use the
+cell cover for the errors, with $z=p_x$, $\theta_z=3/p_t$.
+The $\omega_{jb}$ have bounded square sum and the
+$\mathcal I(W_b)$ even have bounded sum by overlap.
+This proves the second estimate of \eqref{eq:trf-goal}.
+\end{proof}
+
+Estimating the entire low input in the cell supremum
+by spatial Bernstein would give
+$\sum_{l\le j}\mu_l^{\theta_z}b_l(K)$.
+When $p_t>3$ the comparison with
+$\lambda^{\theta_z}D_j$ loses
+$(\lambda/\mu_l)^{1-\theta_z}$ on a low block.
+The subtraction in \eqref{eq:trf-subtract} avoids that loss.
+
+\section{Tests and the next sum}\label{sec:trf-next}
+
+On the plane with $K=I=[0,1]$, $M=1$, take
+$G=(0,\lambda^{3/2}g(\lambda x))$ with $g$ a Schwartz
+divergence-free vector in the annulus with nonzero projection.
+Project a fixed vector off the radial direction on a small
+frequency patch where $\pi$ is nonzero. The divergence and
+temporal curls vanish. Dropping the spatial curls would
+bound an $L^2_tL^\infty_x$ norm of order $\lambda^{3/2}$
+by $C\lambda\sqrt{\log(1+\lambda)}$. The spatial curls
+cost order $\lambda$ in $L^1_tL^2_x$. A smooth time cutoff
+equal to one through $r/4$ and zero from $r/2$ gives total
+source cost $O(1)$, but retains transverse energy of order
+one at the initial face even after the earlier half average,
+by the flat spatial factor in \eqref{eq:trf-inverse}.
+A prescribed face need not give \eqref{eq:trf-curl}.
+
+For one sample per closed cell of length $r$ the sum of
+unit masses has $m_r\le3$ even counting repeated endpoints.
+For the spatial ball $P_0$ use Bernstein directly at unit
+scale with $E_G(K)$ or $D_0(K)$ including the undifferentiated
+slope. This costs $C m_T^{1/p_t}$ by the solved row and
+absolute summation. For ordinary time on a measurable subset
+of $K$ of length $d'$ the factors in \eqref{eq:trf-goal}
+are bounded by
+\[
+ C\lambda\sqrt{\log(1+\lambda d')},\qquad
+ C_{p_t}\lambda^{2/p_t}\min(1,(\lambda d')^{1/p_t})
+\]
+respectively at two and above two, by $m_r\le\min(d',r)$.
+In particular for $\Pi=P_j$,
+\begin{equation}\label{eq:trf-slope}
+ \lambda\|P_j q\|_{L^2_K L^\infty_x}^2
+ \lesssim \lambda\log(1+\lambda |K|)D_j(K)^2 .
+\end{equation}
+To improve a mass bootstrap on $J$ one must now count
+intervals satisfying \eqref{eq:trf-budget} at each $j$
+and estimate the positive sum of \eqref{eq:trf-slope}
+on the same graph. The cell sum \eqref{eq:trf-cells}
+controls recovery errors on a common interval only.
+
+\end{document}

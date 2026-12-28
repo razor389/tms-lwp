@@ -1,0 +1,719 @@
+\section{Derivatives of the two masses}\label{sec:masses}
+
+We prove \eqref{eq:thinnext} and a bound by $B(t)^2$
+uniform in the thickness. The latter uses a range of
+spatial frequencies. Its length determines the cost of
+summing the time derivatives over all chord scales.
+
+Use the smooth graph of Section~\ref{sec:reconstruction}
+and the profiles of \eqref{eq:thinkernels}. Thus $E\le e_*$,
+$\mathcal I(J)\le1$, $0<|J|\le1$. For $j\ge1$ put
+$r=r_j=2^{-j}$, $0<\eta<1/16$, $d=\eta r$, and assume
+\begin{equation}\label{eq:masshyp}
+ 8d\le |J|,\qquad E(|\ell_0|+E)\le c\eta
+\end{equation}
+as in Proposition~\ref{prop:thincover}. Fix $P=(t,x)$,
+$t\in J^\iota$, using both signs separately at the
+midpoint. For $k\ge j$ and $C_0\ge2$ define
+\begin{equation}\label{eq:massband}
+\begin{aligned}
+ W_k&=J\cap[t-C_0r_k,t+C_0r_k],\qquad
+ \underline\Lambda_k=\min_{\sigma\in W_k}\Lambda_k(\sigma),\\
+ j_+&=j+\lfloor\log_2(1/\eta)\rfloor-1,\qquad
+ \mathcal U_j=\sum_{k=j}^{j_+}r_k\underline\Lambda_k^2 .
+\end{aligned}
+\end{equation}
+Here $W_j=W_t$ of Section~\ref{sec:thinvolume} and
+$2d\le r_{j_+}<4d$. The minima are taken separately.
+
+\begin{proposition}\label{prop:mass}
+For $c=0,1,2$ set
+\[
+ M_{c,j}=|e_c m_{\psi_0}|+|e_c m_\psi|+|e_c\alpha|,
+ \qquad \alpha=m_\psi/m_{\psi_0}.
+\]
+Uniformly up to both faces, for $i=1,2$,
+\begin{equation}\label{eq:massmain}
+\begin{aligned}
+ M_{i,j}&\lesssim r\underline\Lambda_j^2,\\
+ M_{0,j}&\lesssim\min\{\eta^{-1}r\underline\Lambda_j^2,
+                                      \mathcal U_j\},\\
+ \mathcal U_j&\lesssim\min_{s\in J,\ |s-t|\le3d}B(s)^2 .
+\end{aligned}
+\end{equation}
+The bounds also hold for the corresponding coordinate
+derivatives. Constants depend only on the plane bounds,
+$C_0$ and the fixed cutoffs and profiles.
+\end{proposition}
+
+\subsection{The moving projection}\label{sec:masscolumn}
+
+Take $f=\psi_0$ or $\psi$. Use $R=(s,y)$, $v=s_j(P)$,
+$\widehat e=e^{(j)}(P)$ and $\zeta=q(R)-v$. With $Y=e_c(P)$
+set
+\[
+ A=\mathsf A_j(Y),\qquad
+ C_c=a_v^2m^{-1}\widehat e^T(\partial_Ys_j)^T .
+\]
+We first differentiate at fixed $R$. By \eqref{eq:movingprojection}
+and \eqref{eq:thinresolve},
+\begin{equation}\label{eq:masscolumn}
+ H_c:=e_c^P(r\vartheta)
+    =-\pi_P\bar e_c(P)-rA\vartheta+C_c\epsilon_F .
+\end{equation}
+In particular $H_c=-\mathbf u_c+O(E^2 r^{2/3})$ on the
+box by the proof of \eqref{eq:thinends}, where $\mathbf u_c$
+is the $c$-th coordinate column. The support is compact
+locally in $P$ and strictly inside the faces in $R$ by
+\eqref{eq:thinsupport}. Differentiation at a face in $P$
+is one-sided. Changing variables only after differentiation
+gives
+\begin{equation}\label{eq:massdifferentiate}
+ e_c m_f=r^{-1}\int
+           \partial_\vartheta K_f\, H_c\,\mathfrak J\,d\vartheta .
+\end{equation}
+This uses $dV_{\bg}(R)=\varrho(R)\,ds\,dy=n\,ds\,d\mu_g$
+once, through \eqref{eq:thinvolume}.
+
+Against density one the constant column integrates to
+zero. The term with $A$ gives $(\tr A)\int K_f=0$ by
+$A^Tm+m A=0$. As
+\[
+ \partial_\vartheta\epsilon_F
+    =r\,\frac{\zeta\widehat e}{1+\zeta(U_v)},
+ \qquad \widehat e m^{-1}\widehat e^T=H_v ,
+\]
+integration by parts leaves exactly
+\begin{equation}\label{eq:massunit}
+ -a_v^2\int K_f\,\frac{H_v(\zeta,\partial_Ys_j)}
+                           {1+\zeta(U_v)}\,d\vartheta .
+\end{equation}
+Its absolute value is at most $C r\underline\Lambda_j^2$.
+Indeed \eqref{eq:nearby} gives $|\partial_Ys_j|\lesssim
+\underline\Lambda_j$. By \eqref{eq:thinvolumeint} and
+Cauchy--Schwarz on the box,
+$\int|\zeta|\,d\vartheta\lesssim\eta r\underline\Lambda_j$.
+
+\subsection{The time derivative of the profile}\label{sec:massdefect}
+
+Against $\mathfrak J-1$ use \eqref{eq:thinvolumeint}
+with the bounds
+\[
+ \|\partial_{\vartheta^0}K_f\|_\infty\lesssim\eta^{-2},
+ \qquad \|\partial_{\vartheta_{\rm sp}}K_f\|_\infty
+      \lesssim\eta^{-1}.
+\]
+This gives $C\eta^{-1}r\underline\Lambda_j^2$ for the
+whole term. Since $E^2\lesssim\eta$, replacing $H_c$ by
+$-\mathbf u_c$ costs only $C r\underline\Lambda_j^2$.
+The spatial columns therefore satisfy the first line of
+\eqref{eq:massmain}. For $c=0$ we must still estimate
+\[
+ -r^{-1}\int\partial_{\vartheta^0}K_f
+                   (\mathfrak J-1)\,d\vartheta .
+\]
+
+At fixed $P$ define the affine functions of a slope $w$
+\[
+ D(w)=\widehat e^{-1}(\mathbf u_0+U_v(w-v)_0),\qquad
+ \mathcal V(w)=\varrho_v(1+(w-v)(U_v)).
+\]
+At $w=q(R)$ these are $r\partial_s\vartheta$ and
+$\det(r\partial_R\vartheta)$ respectively. On the small
+slope ball $D^0,\mathcal V$ are bounded away from zero. Put
+\begin{equation}\label{eq:massfunction}
+ G(w)=\frac{\varrho_w-\mathcal V(w)}{D^0(w)},\qquad
+ |G(w)|\lesssim|w-v|^2,\qquad |G'(w)|\lesssim|w-v|.
+\end{equation}
+Indeed $\varrho_w/\mathcal V(w)$ obeys \eqref{eq:thinvolume}
+with $w$ in place of $q(R)$. All fixed derivatives of
+$G$ are uniformly bounded.
+
+Use $D^0\partial_{\vartheta^0}K_f=
+ r\partial_s K_f-D_{\rm sp}\cdot\partial_{\vartheta_{\rm sp}}K_f$
+at the true slope. The spatial term again costs
+$C r\underline\Lambda_j^2$. As $\mathcal V(q)(\mathfrak J-1)=\varrho_q-\mathcal V(q)$,
+we obtain with $K=\eta K_f(\vartheta(P,R))$
+\begin{equation}\label{eq:masstemporal}
+ e_0 m_f=-\frac1{d r^2}\int
+      (\partial_s K)G(q(s,y))\,ds\,dy+O(r\underline\Lambda_j^2).
+\end{equation}
+
+\subsection{The spatial cutoffs on a thin time interval}\label{sec:masscutoffs}
+
+All integrands in \eqref{eq:masstemporal} are supported
+in $|s-t|\le3d$, $|y-x|\le r$. Write $K=k(\iota\vartheta^0/\eta)
+f(\vartheta_{\rm sp})$. By \eqref{eq:thinrow} and
+\eqref{eq:thinvolume},
+\[
+ |r\partial_y\vartheta^0|\lesssim
+ E(|\ell_0|+E)\lesssim\eta .
+\]
+Indeed the time row of $\widehat e^{-1}$ differs from
+$dt$ by $O(E(|\ell_0|+E))$, and
+$|(\widehat e^{-1}U_v)^0|\lesssim|\ell_0|+E$.
+Consequently
+\begin{equation}\label{eq:massK}
+ |K|+r|\partial_y K|+d|\partial_s K|\lesssim1.
+\end{equation}
+The first two bounds hold when either profile factor
+is replaced by any fixed derivative in its own variables.
+
+For $j\le k\le j_+$ take $\sigma_k\in W_k$ realizing
+$\underline\Lambda_k$. Then $|s-\sigma_k|\le 2C_0r_k$.
+The quantities $\underline\Lambda_k$ are nondecreasing
+since the windows shrink and $\Lambda_k$ increases at
+each fixed time. By \eqref{eq:nearby} at $k,k-1$,
+\begin{equation}\label{eq:masscutoffs}
+ \|\partial s_k(s)\|_\infty+\|\partial q_k(s)\|_\infty+
+        \mu_k\|q_k(s)\|_\infty\lesssim\underline\Lambda_k .
+\end{equation}
+Here $\partial$ includes time. In particular the time
+derivatives use the exact equation before projection,
+including the coefficient term in the proof of
+\eqref{eq:nearby} for high inputs with low output.
+
+On the spatial ball of integration this implies
+\begin{equation}\label{eq:massv}
+ |s_k(s,y)-v|\lesssim r\underline\Lambda_k .
+\end{equation}
+First integrate $\partial s_j$ on the segment from $P$.
+Then use $\sum_{j<l\le k}r_l\underline\Lambda_l
+\lesssim r\underline\Lambda_k$. We will use this estimate
+with a different cutoff for each differentiated annulus.
+
+\subsection{The retained slopes}\label{sec:massretained}
+
+First replace $G(q)$ in \eqref{eq:masstemporal} by
+$G(s_{j_+})$. Integrate by parts in $s$, without a boundary
+term by \eqref{eq:thinsupport}. The derivative now falls
+on $G(s_{j_+})$. We claim
+\begin{equation}\label{eq:massretained}
+ r^{-2}\left|\int K\,\partial_s G(s_{j_+})\,dy\right|
+             \lesssim\mathcal U_j
+\end{equation}
+on each slice of the box. The factor $d^{-1}$ remaining
+in \eqref{eq:masstemporal} is paid by the time length.
+
+The cost of $\partial_s G(s_j)$ is at most
+$C r\underline\Lambda_j^2$ by \eqref{eq:massfunction}
+and \eqref{eq:massv}. For $j<k\le j_+$ subtract two
+successive levels,
+\begin{equation}\label{eq:massdifference}
+\begin{aligned}
+ \partial_s\big(G(s_k)-G(s_{k-1})\big)
+     &=(G'(s_k)-G'(s_{k-1}))\partial_s s_k\\
+     &\quad+G'(s_{k-1})\partial_s q_k .
+\end{aligned}
+\end{equation}
+The first product costs $C r_k\underline\Lambda_k^2$
+pointwise. In the second one the differentiated block
+is spatially annular. Write
+\[
+ \partial_s q_k=\partial_{y^i}V_k^i,\qquad
+ \|V_k\|_\infty\lesssim r_k\underline\Lambda_k .
+\]
+Indeed $\partial_i\Delta_x^{-1}$ with a smooth enlarged
+annular cutoff has kernel of $L^1$ norm $O(r_k)$.
+By \eqref{eq:massK}--\eqref{eq:massv},
+\[
+ |\partial_y(K G'(s_{k-1}))|
+       \lesssim r^{-1}|s_{k-1}-v|+|\partial_y s_{k-1}|
+       \lesssim\underline\Lambda_k .
+\]
+Integration by parts in space now gives the same cost
+after division by $r^2$. Summing proves \eqref{eq:massretained}.
+Estimating the last time derivative directly against
+$G'(s_{j_+})$ would pair the largest frequency with the
+entire variation over the spatial ball.
+
+\subsection{The slope above the time scale}\label{sec:masshigh}
+
+Put $b=r_{j_+}$, $\lambda_*=\underline\Lambda_{j_+}$,
+$w=s_{j_+}$ and $h_q=q-w$. We need a bound on balls
+of radius $r$ for $|s-t|\le3d$. For any field $V$ put
+\[
+ [V]_r=\sup_{x_0\in\mathbb R^2}
+            \left(r^{-2}\int_{|y-x_0|\le r}|V(s,y)|^2dy\right)^{1/2}.
+\]
+Then for a spatial array $V$ we have
+\begin{equation}\label{eq:masshigh}
+ h_q=\partial_{y^i}V^i,\qquad
+ [h_q]_r\lesssim b\lambda_*,\qquad
+ [V]_r\lesssim b^2\lambda_* .
+\end{equation}
+
+Indeed take $q_*=q(\sigma_{j_+},x_0)$ in
+\eqref{eq:localvariation} at scale $b$. It gives
+\[
+ \left(b^{-2}\int_{|y-x_0|\le b}|q(s,y)-q_*|^2\,dy\right)^{1/2}
+          \lesssim b\lambda_* .
+\]
+Convolution with the kernel of $\mathsf S_{j_+}$ gives
+$|w(s,x_0)-q_*|\lesssim b\lambda_*$
+by the same weighted estimate. On the ball of radius
+$b$ use also $\|\partial_y w(s)\|_\infty\lesssim\lambda_*$
+by \eqref{eq:masscutoffs}. This proves the bound for
+$h_q$ with $b$ instead of $r$. Cover a ball of radius $r$
+by $O((r/b)^2)$ of these balls and sum squares.
+
+The spatial Fourier support of $h_q$ lies in
+$|\xi|\ge b^{-1}$. On this set invert the divergence
+as above, with a smooth cutoff below $(2b)^{-1}$.
+The kernel has $L^1$ norm at most $C b$ by summing
+the annular bounds in a geometric series. Since
+$[\,\cdot\,]_r$ takes the supremum over all centers,
+Minkowski gives the last estimate in \eqref{eq:masshigh}.
+We do not need a bound on the supremum norm of the
+high tail in terms of $b\lambda_*$.
+
+\subsection{The linear term in the high tail}\label{sec:masslinear}
+
+The remaining integral in \eqref{eq:masstemporal}
+contains the difference
+\[
+ G(q)-G(w)=G'(w)h_q+O(|h_q|^2).
+\]
+By \eqref{eq:massK} and \eqref{eq:masshigh} the quadratic
+remainder costs $C d^{-1}b^2\lambda_*^2\lesssim b\lambda_*^2$.
+For the linear term the derivative of the profile needs
+more care. With $k',\partial f$ evaluated at the same
+arguments as $k,f$, put
+\begin{equation}\label{eq:massfreeze}
+ \mathcal P(w)=\iota k'f D^0(w)
+                  +\eta k\,\partial f\cdot D_{\rm sp}(w).
+\end{equation}
+Thus $d\partial_s K=\mathcal P(q)$.
+Replace $\mathcal P(q)$ by $\mathcal P(w)$ only in the
+linear term, keeping the actual $\vartheta(P,R)$ in
+every profile. The error contains a second factor of
+$h_q$ because $D$ is affine, giving the same bound.
+
+By \eqref{eq:massK}, \eqref{eq:masscutoffs} and
+\eqref{eq:massv},
+\[
+\begin{aligned}
+ |\partial_y\mathcal P(w)|&\lesssim r^{-1}+\lambda_* ,\\
+ |\partial_y(\mathcal P(w)G'(w))|
+      &\lesssim (r^{-1}+\lambda_*)|w-v|+\lambda_*
+       \lesssim\lambda_* .
+\end{aligned}
+\]
+For the last step use $|w-v|\lesssim\min(E,r\lambda_*)$.
+With \eqref{eq:masshigh}, spatial integration by parts
+on each slice gives
+\[
+ \frac1{d r^2}\left|\int\mathcal P(w)G'(w)h_q\,dy\right|
+          \lesssim d^{-1}\lambda_*[V]_r\lesssim b\lambda_*^2 .
+\]
+Taking the remaining time integral with factor $d^{-1}$
+proves the desired bound by $\mathcal U_j$, since
+$b\lambda_*^2$ is its last summand. Replacing $D(q)$
+before the time integration by parts on the retained
+slopes would have changed the exact derivative used
+in Section~\ref{sec:massretained}.
+
+\subsection{The sum over chord scales}\label{sec:masssum}
+
+By \eqref{eq:thinmasses},
+\[
+ e_c\alpha=\frac{e_cm_\psi-\alpha e_cm_{\psi_0}}{m_{\psi_0}},
+       \qquad m_{\psi_0}\ge1/2 .
+\]
+This transfers both estimates to the quotient. For
+$|\sigma-t|\le3d$, $\sigma\in J$, every window in
+\eqref{eq:massband} contains $\sigma$. Hence
+\[
+ \mathcal U_j\le\sum_{k\ge0}r_k\Lambda_k(\sigma)^2
+        \lesssim B(\sigma)^2
+\]
+by the summable kernel of \eqref{eq:blocktime}.
+
+For the coordinate derivatives let $j$ tend to infinity
+in the time row estimate \eqref{eq:thinrow} for the frame.
+Since $e$ and $e^{-1}$ are bounded,
+$|dt\,(e^{-1}-I_3)|\lesssim E(|\ell_0|+E)\lesssim\eta$.
+Thus $\partial_i$ has coefficient $O(\eta)$ along $e_0$.
+The first line of \eqref{eq:massmain} follows for
+$\partial_i$ using the bound with $\eta^{-1}$ in the
+second. Both bounds for $\partial_t$ follow since
+$\mathcal U_j$ includes $r\underline\Lambda_j^2$.
+This finishes the proof of Proposition~\ref{prop:mass}.
+
+At fixed $\eta$ denote by $\mathcal A$ the set of $j\ge1$
+satisfying \eqref{eq:masshyp}. Then
+\begin{equation}\label{eq:masssum}
+\begin{aligned}
+ \sum_{j\in\mathcal A}\sup_x M_{i,j}(t,x)
+        &\lesssim B(t)^2,\qquad i=1,2,\\
+ \sum_{j\in\mathcal A}\sup_x M_{0,j}(t,x)
+        &\lesssim (1+\log(1/\eta))B(t)^2 .
+\end{aligned}
+\end{equation}
+Indeed take $\sigma=t$ before summing. Each $k$ occurs
+for at most $\lfloor\log_2(1/\eta)\rfloor$ indices $j$
+in \eqref{eq:massband}. We will show that the logarithm
+in \eqref{eq:masssum} is necessary even at a single
+spatial point.
+
+\subsection{A comparison with one fixed slice}\label{sec:massslice}
+
+The integral in \eqref{eq:masstemporal} gives a second
+estimate in terms of ordinary Sobolev norms. It will
+be useful to retain a local derivative of the slope.
+For any $\sigma\in J$ with $|\sigma-t|\le3d$ we claim
+\begin{equation}\label{eq:massslice}
+ M_{0,j}(t,x)\lesssim
+ r\Lambda_j(\sigma)^2+
+ \Lambda_j(\sigma)\|\partial_x q(\sigma)\|_{L^2(B_{C r}(x))}.
+\end{equation}
+Here and below $B_R(x)$ denotes a spatial ball.
+
+For every $s$ in the time support we have
+$|s-\sigma|\le6d$. We first prove
+\begin{equation}\label{eq:massballs}
+ \|q(s)-q(\sigma)\|_{L^2(B_r(x))}
+       \lesssim d\|\partial_x q(\sigma)\|_{L^2(B_{C r}(x))}.
+\end{equation}
+Cover $B_r(x)$ by balls of radius $d$ centered on a grid
+of spacing $d$. On each ball use \eqref{eq:ballcompare}
+with the constant covector equal to the mean of $q(\sigma)$
+on the concentric ball of radius $C_1 d$. This is an
+admissible small slope. Take $C_1$ large enough for the
+enlargement in \eqref{eq:ballcompare}. The triangle
+inequality and spatial Poincaré on that larger ball give
+the desired factor $d$. Sum squares using bounded overlap
+of the enlarged balls.
+
+At each $y$ we have $\int_J\partial_s K\,ds=0$ by the
+support condition. Subtract $G(q(\sigma,y))$ in
+\eqref{eq:masstemporal}. By the slice estimate in the
+proof of \eqref{eq:thinvolumeint},
+\[
+ \|q(s)-v\|_{L^2(B_r(x))}+\|q(\sigma)-v\|_{L^2(B_r(x))}
+           \lesssim r^2\Lambda_j(\sigma).
+\]
+Multiply by \eqref{eq:massballs} to bound the spatial
+$L^1$ norm of the difference of $G$ by \eqref{eq:massfunction}.
+The factor $d$ pays for $\partial_s K$ in \eqref{eq:massK}.
+This gives \eqref{eq:massslice} for both masses and hence
+for their quotient.
+
+\subsection{A weighted sum in Sobolev norms}\label{sec:masssobolev}
+
+\begin{corollary}\label{cor:masssobolev}
+For every $0<\gamma<1$ and $c=0,1,2$,
+\begin{equation}\label{eq:masssobolev}
+ \sum_{j\in\mathcal A} r_j^{1-2\gamma}
+                   \sup_x M_{c,j}(t,x)
+       \lesssim_\gamma \|q(t)\|_{H^{1+\gamma}}^2 .
+\end{equation}
+In particular the weight is $r_j^{1/3}$ at $\gamma=1/3$.
+The unweighted estimate at $\gamma=1/2$ uses a stronger
+slice norm.
+\end{corollary}
+
+\begin{proof}
+Take $\sigma=t$ in \eqref{eq:massslice}. For
+$\mu_l=2^l$ put $a_l=\mu_l^{1+\gamma}\|q_l(t)\|_2$.
+Spatial Bernstein gives
+\[
+ \mu_l\|q_l(t)\|_\infty\lesssim \mu_l^2\|q_l(t)\|_2,
+ \qquad \|\partial_x q_l(t)\|_2\lesssim\mu_l\|q_l(t)\|_2 .
+\]
+For $l\le j$ use the area of the ball and the supremum
+bound for the spatial derivative, including $l=0$. For
+$l>j$ use the derivative in $L^2$ on the whole slice.
+The same two powers bound $r_j\Lambda_j(t)$ by its
+definition. Thus
+\begin{equation}\label{eq:masssobkernel}
+\begin{aligned}
+ &r_j^{-\gamma}\left(r_j\Lambda_j(t)+
+      \sup_x\|\partial_x q(t)\|_{L^2(B_{C r_j}(x))}\right)\\
+ &\qquad\lesssim
+ \sum_{l\le j}2^{-(1-\gamma)(j-l)}a_l+
+ \sum_{l>j}2^{-\gamma(l-j)}a_l .
+\end{aligned}
+\end{equation}
+The right side has square sum bounded by
+$C_\gamma\|q(t)\|_{H^{1+\gamma}}^2$ by discrete Young
+and finite overlap. The square on the left dominates
+the required summand up to a constant, by
+\eqref{eq:massslice} and the first line of
+\eqref{eq:massmain}.
+\end{proof}
+
+The sum is taken on a single slice. No propagation of
+a square sum of time suprema enters the estimate.
+
+\subsection{The leading term on exact graphs}\label{sec:massleading}
+
+For the tests take real compatible $L^2$ initial slopes of
+compact Fourier support, multiplied by $a>0$. Fix the
+data profile and its bandwidth $\lambda_0$ first.
+Take $a$ small and use Section~\ref{sec:reconrealize}
+on $|s|\le(\log 2)/(2\lambda_0)$. On this interval
+\[
+ q=a q^{\rm lin}+O(a^2)\qquad\hbox{in }C^1_s H^4_y
+\]
+by the homogeneous series \eqref{eq:reconseries}, with
+$q^{\rm lin}$ the flat solution at unit amplitude. Each
+fixed higher spatial order follows as well. Error constants
+may depend on the fixed bandwidth and data profile.
+Indeed the series converges absolutely at a fixed small
+amplitude $a_*>0$. For $0<a<a_*$ the terms of degree
+$n\ge2$ acquire the factors $(a/a_*)^n$.
+We can decrease $a$ further to meet \eqref{eq:masshyp}
+and the smooth graph hypotheses, including $Q\ge Q_p/2$.
+
+Suppose the linear slope has frequency support in
+$|\xi|>2/r$. For $P=(0,x)$ in either half put
+\[
+ Q_{\rm lin}=\tfrac12 m^{-1}(q^{\rm lin},q^{\rm lin}).
+\]
+We claim for either profile
+\begin{equation}\label{eq:massleading}
+ e_c m_f(P)=\frac{a^2}{Q_p}\int k(b)f(z)
+       \partial_c Q_{\rm lin}(\iota d b,x+r z)\,db\,dz+O(a^3).
+\end{equation}
+Here $r,\eta$ are fixed before $a$ is sent to zero.
+
+Indeed write $m_f=\int K_f\mathfrak J\,d\vartheta$.
+All partial slopes through $j$ are $O(a^2)$ with first
+derivatives, since flat evolution preserves the support.
+At fixed $\vartheta$ the inverse satisfies
+$R=P+r\vartheta+O(a)$ with first derivatives in $P$,
+by \eqref{eq:thinresolve} and \eqref{eq:thinvolume}.
+The frame is $I_3+O(a)$ by \eqref{eq:fullframe}.
+Thus \eqref{eq:thinvolume} gives in $C^1_P$
+\[
+ \mathfrak J=1+a^2 Q_p^{-1}Q_{\rm lin}(P+r\vartheta)+O(a^3).
+\]
+This proves \eqref{eq:massleading} for both signs by
+$\vartheta=(\iota\eta b,z)$. Since $m_\psi=O(a^2)$
+and $m_{\psi_0}=1+O(a^2)$, the leading term for
+$e_c\alpha$ is the one for $e_c m_\psi$.
+
+\subsection{A single carrier}\label{sec:masscarrier}
+
+Fix $r$ and let $M$ be large and dyadic, $\lambda=M/r$,
+$\eta=c_0/M$ and $J=[-4d,4d]$. Take $c_0>0$ sufficiently
+small for the construction of Section~\ref{sec:massleading}
+with bandwidth $2\lambda$. Let $g$ be real Schwartz
+with $g(0)=1$ and smooth even nonnegative Fourier transform
+supported in the unit ball. Use
+\begin{equation}\label{eq:masscarrier}
+ F(0,x)=0,\qquad q_{\rm t}(0,x)=a g(x/r)\cos(\lambda x^1).
+\end{equation}
+Use both profiles at $P=(0,0)$ and both signs. Write
+$\beta=\iota c_0 b$, $X_1=Mz^1$. At $(\iota d b,rz)$
+the flat evolution gives
+\[
+\begin{aligned}
+ q^{\rm lin}
+   &=g(z)(\cos\beta\cos X_1,-\sin\beta\sin X_1,0)+O(M^{-1}),\\
+ \lambda^{-1}\partial_s q^{\rm lin}
+   &=g(z)(-\sin\beta\cos X_1,-\cos\beta\sin X_1,0)+O(M^{-1}).
+\end{aligned}
+\]
+Indeed on the two translates of the Fourier support,
+$|\xi|/\lambda=1+O(M^{-1})$ and $\xi/|\xi|$ differs by
+$O(M^{-1})$ from the corresponding signed unit direction.
+Use the multipliers $\cos(s|\xi|)$ and
+$i\xi\sin(s|\xi|)/|\xi|$ on the velocity, then Fourier
+inversion with a uniform $L^1$ bound on its transform.
+
+The two squares of the oscillatory factors add in
+$\partial_s Q_{\rm lin}$. Hence
+\begin{equation}\label{eq:masscarriermoment}
+ \lim_{a\to0}\frac{e_0 m_f(P)}{a^2\lambda}
+ =\frac{\iota}{2Q_p}\int k(b)\sin(2c_0 b)\,db
+                     \int f g^2+O(M^{-1}).
+\end{equation}
+The time integral is positive and independent of $M$.
+Both spatial integrals are positive by the argument
+of Section~\ref{sec:thinmasslower}, now with
+$\widehat{g^2}$ supported in the ball of radius two.
+
+\subsection{Sharpness at a fixed scale}\label{sec:masspowers}
+
+In \eqref{eq:masscarrier} only a bounded number of blocks
+near $\lambda$ occur at time zero. Their supremum norms
+sum to at least $a$ and at most $C a$. Thus
+\[
+ B(0)^2\simeq a^2\lambda,\qquad
+ r\Lambda_j(0)^2\simeq a^2/r .
+\]
+For every sufficiently large $M$ choose $a$ small
+enough for \eqref{eq:masscarriermoment} to give
+\begin{equation}\label{eq:masspowers}
+ \min\{|e_0 m_{\psi_0}|,|e_0 m_\psi|,|e_0\alpha|\}(P)
+       \gtrsim a^2\lambda
+       \simeq\eta^{-1}r\Lambda_j(0)^2 .
+\end{equation}
+This proves necessity of $\eta^{-1}$ in
+\eqref{eq:thinnext}, since $\underline\Lambda_j\le\Lambda_j(0)$.
+The same graphs attain the bound by $B(0)^2$. Fixing
+one such $M$ and varying $r$, the leading coefficient
+in \eqref{eq:masscarriermoment} is independent of $r$
+by flat scaling. Since
+$\|q(0)\|_{H^{1+\gamma}}^2\simeq_M a^2r^{-2\gamma}$,
+the time derivative already forces the weight in
+\eqref{eq:masssobolev} at a single scale.
+
+For the spatial directions take \eqref{eq:thinscaledata}
+on $J=[-4d,4d]$ with amplitude $a$ free. Write $g$ for its fixed
+envelope, so $2<|\xi|<3$ on its Fourier support.
+At $P=(0,r z_0)$, first let $a\to0$ and then
+$\eta\to0$. Formula \eqref{eq:massleading} gives
+\[
+ \lim_{\eta\to0}\lim_{a\to0}\frac{r e_i m_f(P)}{a^2}
+    =-\frac1{2Q_p}\partial_{z_0^i}
+            \int f(z)g(z+z_0)^2\,dz .
+\]
+Both convolutions have negative definite Hessian at
+zero. Indeed the Fourier transform of $\psi_0$ is
+positive for $|\xi|\le6$ by $\cos(3/2)>0$, and the
+transform of $\psi$ has the additional factor $|\xi|^2$.
+The transform of $g^2$ is nonnegative and positive on
+an open set. The gradients vanish at zero by evenness.
+Choose a direction outside the kernels of the four
+Hessian rows, then $z_0$ small and nonzero on this ray.
+For small fixed $\eta$ and then small $a$, each
+spatial derivative of each mass and the quotient
+is of order $a^2/r$. This attains the spatial bound in
+\eqref{eq:massmain}. The same scaling argument forces
+the weight in \eqref{eq:masssobolev} in these directions too.
+
+\subsection{Many radii at one point}\label{sec:massradii}
+
+\begin{proposition}\label{prop:masslog}
+On every allowed plane there are smooth graphs for
+arbitrarily small $\eta$ attaining the logarithm in
+\eqref{eq:masssum}. More precisely, at the same point
+$P=(0,0)$, for both signs simultaneously,
+\begin{equation}\label{eq:masslog}
+ \sum_{j\in\mathcal A}
+   \min\{|e_0m_{\psi_0}|,|e_0m_\psi|,|e_0\alpha|\}(P)
+       \gtrsim \log(1/\eta) B(0)^2>0 .
+\end{equation}
+\end{proposition}
+
+Fix $r_*=1/2$, take $M=2^N$ large, $\lambda=M/r_*$,
+$\eta=c_0/M$ and $J=[-4\eta r_*,4\eta r_*]$.
+The two signs at zero use separate profiles.
+Select the scales
+\[
+ \mathcal D=\{j=1+nL_0:n\ge0,\ j\le N-C_1\}
+\]
+with $L_0,C_1$ large fixed integers. All are eligible
+once the amplitude is small. For $g$ of
+Section~\ref{sec:masscarrier} take
+\[
+ b(z)=z^1g(\epsilon z),\qquad
+ A(x)=\sum_{j\in\mathcal D} b(x/r_j).
+\]
+Choose $\epsilon>0$ small so $\int\psi_0 b^2>0$ and
+$\int\psi b^2<0$. Indeed $b^2$ tends to $(z^1)^2$
+in $C^2$ on the spatial box, with Laplacian two in
+the limit.
+
+Since $|b(z)|\lesssim\min(|z|,|z|^{-3})$, the geometric
+sums give $\|A\|_\infty\lesssim1$. For $j\in\mathcal D$
+and $|z|\le1/4$, the larger radii in $A(r_j z)$ cost
+$O(2^{-L_0})$ in supremum norm. The smaller radii
+cost $O(2^{-2L_0})$ in $L^1_z$ by scaling. Thus for
+both profiles
+\begin{equation}\label{eq:massradii}
+ \int f(z) A(r_j z)^2\,dz=\int f b^2+O(2^{-L_0}) .
+\end{equation}
+In particular the numerator of the quotient can detect
+every selected radius despite $\int\psi=0$.
+
+\subsection{The signed density of a standing wave}\label{sec:massstanding}
+
+With $V(x)=A(x)\cos(\lambda x^1)$ prescribe
+\begin{equation}\label{eq:massstanding}
+ F(0,x)=a\lambda^{-1}V(x),\qquad q_{\rm t}(0,x)=aV(x).
+\end{equation}
+The support of $\widehat A$ lies in the ball of radius
+$2^{-C_1}\lambda$. Thus the data occupy a bounded number
+of blocks near $\lambda$ and $B(0)^2\lesssim a^2\lambda$
+by Bernstein. For every selected $j$ the linear support
+lies in $|\xi|>2/r_j$.
+
+At zero the flat equation gives exactly
+\[
+\begin{aligned}
+ \partial_s Q_{\rm lin}(0,x)
+  &=\lambda^{-1}(|\partial_x V|^2-V\Delta_x V)\\
+  &=\lambda A^2+
+     \lambda^{-1}\cos^2(\lambda x^1)
+             (|\partial_x A|^2-A\Delta_x A).
+\end{aligned}
+\]
+The last term costs $C2^{-2C_1}\lambda$. For
+$|s|\le4c_0/\lambda$ the time derivative changes by
+at most $C c_0\lambda$. Indeed the flat slope stays in
+the same annulus. Its initial supremum norm is bounded.
+The first order system and Bernstein bound its time
+derivative by $C\lambda$ times its supremum norm. Gronwall
+and the system then give bounds $C,C\lambda,C\lambda^2$
+through two time derivatives, uniformly for $c_0\le1$.
+
+Apply \eqref{eq:massleading} and \eqref{eq:massradii}.
+At every selected radius and for either sign,
+\[
+ \lim_{a\to0}\frac{e_0 m_f(P)}{a^2\lambda}
+    = Q_p^{-1}\int f b^2+O(2^{-L_0}+2^{-2C_1}+c_0).
+\]
+Choose $L_0,C_1$ large and $c_0$ small, also ensuring
+existence by Section~\ref{sec:massleading} at bandwidth
+$2\lambda$. For each large $N$ then take $a$ small
+enough for all selected radii, signs, profiles and the
+quotient. Each absolute derivative costs at least
+$c' a^2\lambda$. The number of selected indices is
+comparable to $N$, proving Proposition~\ref{prop:masslog}.
+
+\subsection{The normalized commutator to be estimated}\label{sec:massnext}
+
+For the use of these bounds in the Codazzi equations
+return to \eqref{eq:masshyp} and the operator
+$\mathcal T=B_\psi-\alpha B_{\psi_0}$. In the notation of
+Section~\ref{sec:thinaverage} write
+\[
+ Z^\iota(P,R)=\mathcal K_\psi(P,R)
+                   -\alpha(P)\mathcal K_{\psi_0}(P,R).
+\]
+The mass derivative in $(e_c^P+e_c^R)Z^\iota$ contributes
+$-(e_c\alpha)\mathcal K_{\psi_0}$. Proposition~\ref{prop:mass}
+gives, for either half,
+\begin{equation}\label{eq:masspiece}
+ |(e_c\alpha)\mathcal K_{\psi_0}(P,R)|
+       \lesssim B(t)^2\beta_{d,r}(R-P),
+\end{equation}
+where $h=(\tau,z)=R-P$ and
+\[
+ \beta_{d,r}(h)=(d r^2)^{-1}\mathbf 1_{
+       \{d/2\le\iota\tau\le3d,\ |z|\le r\}} .
+\]
+There is no extra inverse thickness in \eqref{eq:masspiece}.
+
+We next need the entire kernel of $[e_c,\mathcal T]$
+relative to $dV_{\bg}(R)$, including the divergence from
+integration by parts. The estimate to prove, with
+$s=t+\tau$, is
+\begin{equation}\label{eq:massnext}
+\begin{aligned}
+ \mathcal C_c^\iota
+   &=(e_c^P+e_c^R)Z^\iota+(\Div_{\bg}e_c)(R)Z^\iota,\\
+ |\mathcal C_c^\iota(P,R)|
+   &\lesssim \beta_{d,r}(h)
+       \left(B(t)^2+B(s)^2+\eta^{-1}\min_{[t,s]_*} B^2\right),\\
+ \int \mathcal C_c^\iota(P,R)\,dV_{\bg}(R)&=0 .
+\end{aligned}
+\end{equation}
+The last term inside the parentheses is suggested by
+\eqref{eq:thinsegment}. A lower bound on the absolute
+kernel would still leave open cancellation after
+integration against a field.

@@ -1,0 +1,489 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{../../tex/krs}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={One-form energy from a single slice of a timelike minimal graph}}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\title{One-form energy from a single slice of a timelike minimal graph}
+\author{}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A locally continuously differentiable one-form with integrable
+divergence and curl in spatial $L^2$ needs only one finite
+energy trace. A contracting spatial cutoff gives a bound up to
+both time faces and strong continuity follows from the exact
+mass identity. We compute the sharp error in replacing this
+mass by the squared norm of the frame components. Applying
+the estimate to the four columns of the second fundamental
+form controls one derivative of the slope. A separate conserved
+density controls the slope itself.
+\end{abstract}
+
+\section{The normalized graph}\label{sec:cur-graph}
+
+Write $X=(\tau,z)$, $m=\operatorname{diag}(-1,1,1,1)$ and
+$Q(P)=1+m^{-1}(P,P)$. Let $\phi=c_0+p\cdot X+f$ solve
+\[
+ \partial_{X^\alpha}
+    (Q(d_X\phi)^{-1/2}m^{\alpha\beta}\partial_{X^\beta}\phi)=0,
+ \qquad Q(d_X\phi)>0 .
+\]
+Take $|p|\le A_1$, $Q_p=Q(p)\ge q_1>0$. For $p'=p_{\rm sp}$
+use the chart of the \href{frame.tex}{frame estimate, Section 1},
+\[
+ D_p=(I_3+p'p'^T)^{1/2},\quad
+ (t,x)=C_pX=\left(\frac{\sqrt{Q_p}}{\det D_p}\tau,\,
+               D_p z+p_0 D_p^{-1}p'\tau\right).
+\]
+The time slices keep their orientation. Put $F=f\circ C_p^{-1}$,
+$q=dF$, $\ell=C_p^{-T}p$, $P(v)=p+C_p^Tv$ and
+\begin{equation}\label{eq:cur-chart}
+ \begin{aligned}
+ \bg_v&=m+\ell\otimes v+v\otimes\ell+v\otimes v,& H_v&=\bg_v^{-1},\\
+ U_v&=H_v(\ell+v),& a_v&=Q(P(v))^{-1/2},\\
+ \varrho_v&=Q_p^{-1/2}/a_v,& \bg&=\bg_q .
+ \end{aligned}
+\end{equation}
+Use $H=H_q$, $\varrho=\varrho_q$ and the connection $\bD$ of
+$\bg$. With upward graph normal and future unit slice normal,
+\begin{equation}\label{eq:cur-slices}
+ \begin{gathered}
+ \Theta_{\alpha\beta}=a_q\partial_\alpha q_\beta,\qquad
+ H^{\alpha\beta}\partial_\alpha q_\beta=0,\qquad dq=0,\\
+ T=-nH\,dt,\qquad n=(-H^{00})^{-1/2},\qquad
+ \partial_t=nT+\beta_{\rm sh},\\
+ dV_{\bg}=\varrho\,dt\,dx=n\,dt\,d\mu_g,\qquad
+ d\mu_g=\sqrt{\det g}\,dx .
+ \end{gathered}
+\end{equation}
+Here $g$ is the induced metric on $\Sigma_t$. Greek coordinate
+indices and frame indices $a,b,c$ run from zero to three.
+Spatial indices run from one to three. We write $q_{\rm t},q_{\rm sp}$
+for the time and spatial parts of $q$. Use positive component
+norms and $dx,dt$ unless a metric or measure is displayed.
+
+Assume throughout a smooth exact graph on a closed interval
+$0<|J|\le1$, $q\in C(J,H^\infty(\mathbb R^3))$ and
+\[
+ 2/3\le\gamma\le3/4,\quad
+ E=\sup_{t\in J}\|q(t)\|_{H^{1+\gamma}}\le\varepsilon,\quad
+ \delta_p=E(|p|+E).
+\]
+Let $\chi$ be smooth, real, even, one on the unit ball and zero
+outside the ball of radius two. Put $\mu_j=2^j$ for $j\ge0$,
+$\mathsf S_j=\chi(-\mathrm i\partial_x/\mu_j)$,
+$\mathsf S_{-1}=0$, $P_j=\mathsf S_j-\mathsf S_{j-1}$,
+$s_j=\mathsf S_jq$, $q_j=P_jq$, and
+\[
+ B(t)^2=\sum_{j\ge0}\mu_j\|q_j(t)\|_\infty^2,\qquad
+ \mathcal I(I)=\int_I B(t)^2\,dt .
+\]
+The threshold and estimate constants use only $A_1,q_1,\chi$.
+In particular $Q(P(q))\ge Q_p/2$ and $-H^{00}\ge1/2$.
+Smoothness gives $\mathcal I(J)<\infty$ with no prescribed size.
+
+\subsection{The full frame}\label{sec:cur-frame}
+Use \href{frame.tex}{Lemma 1 of the frame estimate and (2.5)}.
+Starting with $Y_{-1}=I_4$, take
+\begin{equation}\label{eq:cur-frame}
+ \begin{aligned}
+ Y_j&=(I_4-U_{s_j}\otimes q_j)Y_{j-1},\\
+ e&=\lim_{j\to\infty}Y_j(m^{-1}Y_j^T\bg_{s_j}Y_j)^{-1/2},\\
+ \|\bD e(t)\|_\infty&\lesssim B(t)^2,\qquad
+ \sum_{j\ge0}\|q_j(t)\|_\infty\lesssim E .
+ \end{aligned}
+\end{equation}
+The series at the identity defines the inverse square root.
+The orthonormal frame $e$ is smooth up to the faces, $e_0$ is
+future, and the derivative estimate covers all slots.
+
+Write $\ell^\sharp=m^{-1}\ell$. Since $|\ell|\lesssim |p|$ and
+$U_{s_j}=\ell^\sharp+O(E)$, the sum of the deviations of the
+factors from the identity is $O(\delta_p)$. Products of at least
+two deviations contribute $O(\delta_p^2)$ in total. Thus
+$Y_j=I_4-\ell^\sharp\otimes s_j+O(E^2)$, uniformly in $j$.
+The two linear terms cancel those of $\bg_{s_j}$ in the Gram
+matrix. Consequently
+\begin{equation}\label{eq:cur-first}
+ \begin{gathered}
+ e=I_4-\ell^\sharp\otimes q+O(E^2),\qquad
+ \varrho=1+m^{-1}(\ell,q)+O(E^2),\\
+ |e-I_4|+|\bg-m|+|H-m^{-1}|+|n-1|+|\beta_{\rm sh}|
+ \lesssim\delta_p .
+ \end{gathered}
+\end{equation}
+The density expansion follows by differentiating
+$\varrho=\sqrt{-\det\bg}$. The second line also gives uniform
+equivalence of the coordinate and frame component norms.
+
+\section{A single finite trace}\label{sec:cur-trace}
+
+For a real coordinate one-form $G$ put $z_a=G(e_a)$,
+$\widehat G=(z_a)_a$, $G^\alpha=H^{\alpha\beta}G_\beta$ and
+\begin{equation}\label{eq:cur-current}
+ \begin{aligned}
+ \mathcal L G&=(f_G,K)=(\bD^\alpha G_\alpha,dG),\\
+ S_{\alpha\beta}&=G_\alpha G_\beta-\tfrac12\bg_{\alpha\beta}H(G,G),
+ &\mathfrak j^\alpha&=-S^\alpha{}_\beta e_0^\beta,\\
+ \mathcal M(t)&=2\int_{\Sigma_t} S(T,e_0)\,d\mu_g .
+ \end{aligned}
+\end{equation}
+For complex forms use the real and imaginary parts separately.
+For a finite array sum the stresses and masses, put the Euclidean
+array norm inside the space and time norms and use the same symbols.
+
+\begin{lemma}\label{lem:cur-trace}
+Suppose $G$ is locally $C^1$ on $J\times\mathbb R^3$, with
+derivatives up to the faces from within $J$. Assume only
+$G(s)\in L^2_x$ at one $s\in J$ and $\mathcal L G\in L^1_J L^2_x$.
+Then $G\in C(J,L^2_x)$ and
+\begin{equation}\label{eq:cur-energy}
+ \sup_J\|G(t)\|_2\lesssim e^{C\mathcal I(J)}
+      \big(\|G(s)\|_2+\|\mathcal L G\|_{L^1_J L^2_x}\big).
+\end{equation}
+The mass and its square root are absolutely continuous. For
+all $t\in J$ in the first line and almost every $t$ in the second,
+\begin{equation}\label{eq:cur-comparison}
+ \begin{aligned}
+ \big|\sqrt{\mathcal M(t)}-\|\widehat G(t)\|_2\big|
+  &\lesssim\delta_p\|G(t)\|_2,\\
+ \big|\partial_t\sqrt{\mathcal M(t)+\zeta^2}\big|
+  &\lesssim B(t)^2\|G(t)\|_2+\|\mathcal L G(t)\|_2,
+       \qquad \zeta\ge0 .
+ \end{aligned}
+\end{equation}
+In particular for either order of $t,t'$ and the closed interval
+$I$ between them,
+\begin{equation}\label{eq:cur-one}
+ \begin{aligned}
+ \|\widehat G(t)\|_2\le{}&\|\widehat G(t')\|_2
+  +C(\delta_p+\mathcal I(I))\sup_I\|G\|_2\\
+  &+C\|\mathcal L G\|_{L^1_I L^2_x}.
+ \end{aligned}
+\end{equation}
+The bounds are independent of the number of columns.
+\end{lemma}
+
+\begin{proof}
+\textbf{Signed identities.}
+Metric compatibility subtracts $G^\alpha\bD_\beta G_\alpha$
+when the trace term is differentiated. Torsion freeness gives
+$K_{\alpha\beta}=\partial_\alpha G_\beta-\partial_\beta G_\alpha$.
+For one real column this yields
+\begin{equation}\label{eq:cur-div}
+ \begin{aligned}
+ \bD^\alpha S_{\alpha\beta}&=f_G G_\beta+G^\alpha K_{\alpha\beta},\\
+ \varrho^{-1}\partial_\alpha(\varrho\mathfrak j^\alpha)
+ &=-z_0 f_G-G^\alpha e_0^\beta K_{\alpha\beta}
+         -S^\alpha{}_\beta\bD_\alpha e_0^\beta .
+ \end{aligned}
+\end{equation}
+Set $d=2\varrho\mathfrak j^0$, $V=2\varrho\mathfrak j^{\rm sp}$
+in coordinates and $D=2\partial_\alpha(\varrho\mathfrak j^\alpha)$.
+By \eqref{eq:cur-frame} and Cauchy--Schwarz in the array,
+\begin{equation}\label{eq:cur-balance}
+ \partial_t d+\partial_i V^i=D,\qquad
+ |D|\lesssim B^2|G|^2+|G||\mathcal L G| .
+\end{equation}
+Here $n\mathfrak j^0=-\bg(T,\mathfrak j)=S(T,e_0)$, so
+$d\,dx=2S(T,e_0)\,d\mu_g$. Integrating the divergence gives
+the upper face with sign $+$ and the lower face with sign $-$.
+For a traversal $t=s+\sigma r$, $r\ge0$, $\sigma=\pm1$, the
+upper integral minus the lower is $\sigma$ times the change
+from the initial to the terminal integral in traversal order.
+
+\textbf{The density and speed.}
+In a slice orthonormal basis $E_i$ write $e_0=\tau_* T+v E_1$,
+$v\ge0$, $\tau_*=\sqrt{1+v^2}$. With $h=G(T)$, $h_i=G(E_i)$,
+\[
+ 2S(T,e_0)=\tfrac12(\tau_*+v)(h+h_1)^2
+     +\tfrac12(\tau_*-v)(h-h_1)^2+\tau_*\sum_{i=2}^3(h_i)^2 .
+\]
+Thus $d\simeq|G|^2$. In the original frame $e$,
+\[
+ 2\mathfrak j=|z|^2 e_0-2z_0\sum_{i=1}^3 z_i e_i .
+\]
+This is future causal or zero since $2|z_0||z_{\rm sp}|\le|z|^2$.
+The same holds for the sum. Writing $\mathfrak j=S(T,e_0)T+W$
+gives $W$ spatial with $|W|_g\le S(T,e_0)$. Including the shift,
+\begin{equation}\label{eq:cur-speed}
+ |V|\le (|\beta_{\rm sh}|+n\|g^{-1}\|_{\rm op}^{1/2})d
+       \le(1+C\delta_p)d\le 2d .
+\end{equation}
+Use \eqref{eq:cur-first} in the time component, with the
+following expansion per real column,
+\begin{equation}\label{eq:cur-linear}
+ \begin{aligned}
+ d&=\varrho\left(e_0^0|z|^2-2z_0\sum_{i=1}^3e_i^0 z_i\right),\\
+ d-|z|^2&=(\ell_{\rm sp}\cdot q_{\rm sp})|z|^2
+       -2\ell_0 z_0\,q_{\rm sp}\cdot z_{\rm sp}+O(E^2)|z|^2 .
+ \end{aligned}
+\end{equation}
+In particular $|d-|\widehat G|^2|\lesssim\delta_p |G|^2$.
+
+\textbf{A priori finiteness.}
+Use a smooth nonincreasing function $\vartheta$ equal to one on
+$(-\infty,0]$ and zero on $[1,\infty)$. For $R>3$ take
+$\eta=\vartheta(|x|-R+2r)$, smooth even at the origin since
+$0\le r\le1$. Let $M_R(r)=\int\eta(r,x)d(s+\sigma r,x)\,dx$.
+Differentiating a compact integral gives
+\begin{equation}\label{eq:cur-moving}
+ M_R'=\int\sigma\eta D\,dx+
+   \int\vartheta'(|x|-R+2r)
+       \left(2d+\sigma\frac{x}{|x|}\cdot V\right)dx
+ \le\int\eta |D|\,dx
+\end{equation}
+by \eqref{eq:cur-speed} in either direction. By
+\eqref{eq:cur-balance} the last expression costs at most
+$CB^2 M_R+C\sqrt{M_R}\|\mathcal L G\|_2$. Hence, for $\zeta>0$,
+\[
+ \partial_r\sqrt{M_R+\zeta^2}\le
+ CB^2\sqrt{M_R+\zeta^2}+C\|\mathcal L G\|_2 .
+\]
+Apply the integrating factor for $CB^2$ along the traversal.
+Let $\zeta$ decrease to zero, then let $R$ increase to infinity
+by monotone convergence. Since $M_R(0)\lesssim\|G(s)\|_2^2$,
+this proves \eqref{eq:cur-energy} at every time. A fixed cutoff
+with gradient of size $1/R$ would at this stage require control
+of the energy in its exterior annulus.
+
+\textbf{Passing to the whole slice.}
+Now $D,V$ are absolutely integrable in space and time.
+With a fixed spatial cutoff equal to one on $|x|\le R$ and
+vanishing on $|x|\ge2R$, the gradient term costs at most
+$CR^{-1}\int_J\|G\|_2^2\,dt$. Passing to the limit gives
+\begin{equation}\label{eq:cur-global}
+ \mathcal M(t)-\mathcal M(t')=\int_{t'}^t\int_{\mathbb R^3}
+                  D(\tau,x)\,dx\,d\tau .
+\end{equation}
+Thus $\mathcal M$ is absolutely continuous. The first line of
+\eqref{eq:cur-comparison} follows by integrating
+\eqref{eq:cur-linear} and dividing by the sum of the norms
+when positive. For $\zeta>0$ the second line follows from
+\eqref{eq:cur-global}, \eqref{eq:cur-balance} and
+$\sqrt{\mathcal M+\zeta^2}\gtrsim\|G\|_2$. Integrate the
+absolute derivative bound between arbitrary times before taking
+$\zeta\downarrow0$. The same integrable majorant bounds the
+increments of $\sqrt{\mathcal M}$ by its integral. This proves
+absolute continuity and the derivative estimate also at $\zeta=0$,
+without dividing by zero mass. Comparing the two ends then gives
+\eqref{eq:cur-one} with coefficient one on the initial norm.
+
+\textbf{Strong continuity.}
+For compactly supported tests the pairing with $G(t)$ is
+continuous by local continuity. Approximation in $L^2$ and
+\eqref{eq:cur-energy} give weak continuity. For fixed $t'$ take
+a ball on which the integral of $d(t')$ misses arbitrarily little
+of the total. The integral on that ball is continuous, as is the
+total by \eqref{eq:cur-global}. Hence the $L^2$ tail of $G(t)$
+is uniformly small near $t'$ by coercivity. On the ball local
+continuity gives norm convergence of the difference. This proves
+strong continuity, including at both faces.
+\end{proof}
+
+\section{The four columns and the slope}\label{sec:cur-app}
+
+Let $G^{(b)}=\Theta(\cdot,e_b)$, $0\le b\le3$, and let
+$w_{ab}=G^{(b)}(e_a)$. Define a scalar function and a coordinate
+current density by
+\begin{equation}\label{eq:cur-action}
+ R(v)=\varrho_v-1-m^{-1}(\ell,v),\qquad
+ \mathfrak h^\alpha=\delta^\alpha_0 R(q)
+                         -q_{\rm t} R_{v_\alpha}(q) .
+\end{equation}
+
+\begin{lemma}\label{lem:cur-app}
+For every $s\in J$,
+\begin{equation}\label{eq:cur-slope}
+ \begin{aligned}
+ \sup_J\|w(t)\|_2&\lesssim e^{C\mathcal I(J)}\|\partial_xq(s)\|_2,\\
+ \sup_J\|q(t)\|_2&\le(1+C\delta_p)\|q(s)\|_2 .
+ \end{aligned}
+\end{equation}
+The second estimate follows from conservation of
+$\int_{\mathbb R^3}\mathfrak h^0\,dx$.
+\end{lemma}
+
+\begin{proof}
+\textbf{Codazzi columns.}
+By the \href{source.tex}{source estimate, Section 1.2 and (1.6)},
+$\bD\Theta$ is fully symmetric by the flat ambient Codazzi
+identity. Its trace vanishes by the minimal equation and
+metric compatibility. Hence
+\begin{equation}\label{eq:cur-codazzi}
+ \begin{aligned}
+ f_{G^{(b)}}&=H^{\alpha\beta}\Theta(\partial_\beta,\bD_\alpha e_b),\\
+ (dG^{(b)})_{\alpha\beta}
+   &=\Theta(\partial_\beta,\bD_\alpha e_b)
+      -\Theta(\partial_\alpha,\bD_\beta e_b).
+ \end{aligned}
+\end{equation}
+Indeed the covariant derivative of $G^{(b)}$ differentiates
+$\Theta$ and the column $e_b$. In the frame this gives
+\[
+ \begin{aligned}
+ f_{G^{(b)}}&=m^{ca}\big(e_c w_{ab}-G^{(b)}(\bD_{e_c}e_a)\big),\\
+ dG^{(b)}(e_c,e_a)&=e_c w_{ab}-e_a w_{cb}
+                             -G^{(b)}([e_c,e_a]).
+ \end{aligned}
+\]
+The scalar derivative $e_c w_{ab}$ contains the two terms
+$\Theta(\bD_{e_c}e_a,e_b)$ and $\Theta(e_a,\bD_{e_c}e_b)$
+in addition to the differentiated tensor. The first term
+cancels in the trace against the displayed connection and in
+the curl against the bracket by zero torsion. The full
+derivative in \eqref{eq:cur-frame} controls the other slot.
+
+The mixed rows $\partial_t q_i^{\rm sp}=\partial_i q_{\rm t}$
+and the trace in \eqref{eq:cur-slices} give
+\[
+ \partial_t q_{\rm t}
+ =-\frac{2H^{0i}\partial_i q_{\rm t}
+                      +H^{ij}\partial_i q_j^{\rm sp}}{H^{00}} .
+\]
+Pointwise $|w|\simeq|\Theta|\simeq|\partial_xq|$ and
+$|(\mathcal L G^{(b)})_b|\lesssim B^2|w|$. Thus the hypotheses
+of Lemma 1 hold by the given graph regularity. Sum the four
+masses first. For their sum $\mathcal M_*$, \eqref{eq:cur-global}
+and \eqref{eq:cur-balance} give
+$|\mathcal M_*'|\lesssim B^2\mathcal M_*$ almost everywhere.
+Integrating once in either direction proves the first line
+of \eqref{eq:cur-slope}.
+
+\textbf{The undifferentiated slope.}
+Put $c=Q_p^{-1}$, $A(v)=1+m^{-1}(\ell,v)$. Inverting
+$C_p^Tm C_p=m+p\otimes p$ gives $m^{-1}(\ell,\ell)=1-c$.
+For clarity the two-column determinant update in
+\eqref{eq:cur-chart} gives
+\[
+ \varrho_v^2=A(v)(1+m^{-1}(\ell+v,v))
+             -m^{-1}(v,v)m^{-1}(\ell+v,\ell)
+       =A(v)^2+c\,m^{-1}(v,v).
+\]
+Thus, with $\ell^\alpha=(\ell^\sharp)^\alpha$,
+\begin{equation}\label{eq:cur-R}
+ R(v)=\frac{c\,m^{-1}(v,v)}{\varrho_v+A(v)},\qquad
+ R_{v_\alpha}(v)=
+ \frac{c\,m^{\alpha\beta}v_\beta-\ell^\alpha R(v)}{\varrho_v} .
+\end{equation}
+On the other hand, differentiating the definition in physical
+variables gives
+\[
+ R_{v_\alpha}(q)=
+ \frac{(C_p m^{-1}P(q))^\alpha}{\sqrt{Q_p}\sqrt{Q(P(q))}}
+      -\ell^\alpha .
+\]
+The divergence of this vector in $(t,x)$ vanishes by the
+physical equation, since $C_p$ is constant and converts the
+divergence back to $X$. Hence
+\begin{equation}\label{eq:cur-conserve}
+ \partial_\alpha\mathfrak h^\alpha
+ =R_{v_\alpha}(q)(\partial_t q_\alpha-\partial_\alpha q_{\rm t})=0 .
+\end{equation}
+This identity uses $dt\,dx$. Equivalently the geometric current
+$\varrho^{-1}\mathfrak h$ has upper face density
+$-\bg(T,\varrho^{-1}\mathfrak h)\,d\mu_g=\mathfrak h^0\,dx$.
+
+Inserting \eqref{eq:cur-R}, writing $A=A(q)$, yields
+\begin{equation}\label{eq:cur-positive}
+ \begin{aligned}
+ \mathfrak h^0&=
+ \frac{c\big((\varrho+\ell^0 q_{\rm t})|q_{\rm sp}|^2+
+           (1+\ell_{\rm sp}\cdot q_{\rm sp})q_{\rm t}^2\big)}
+      {\varrho(\varrho+A)},\\
+ \big|\mathfrak h^0-\tfrac c2|q|^2\big|&\lesssim \delta_p |q|^2,
+ \qquad |\mathfrak h^{\rm sp}|\lesssim |q|^2 .
+ \end{aligned}
+\end{equation}
+Indeed $|\ell||q|+|A-1|+|\varrho-1|\lesssim\delta_p$ and
+$c$ is uniformly positive. Using the same fixed spatial
+cutoff as for \eqref{eq:cur-global}, the boundary cost is
+$O(R_*^{-1}\int_J\|q\|_2^2\,dt)$ at radius $R_*$. It tends to
+zero by the assumed regularity. Conservation and
+\eqref{eq:cur-positive} prove the second line of \eqref{eq:cur-slope}.
+\end{proof}
+
+\section{Two exact tests}\label{sec:cur-tests}
+
+Use the \href{frame.tex}{construction in Section 3.1 of the frame estimate}
+with Fourier radius one. For the compatible smooth data below
+with slope norm comparable to $\alpha\ll1$ in $H^{1+\gamma}$
+it gives a smooth exact graph on $J=[0,(\log 2)/2]$ with
+$E\simeq\alpha$ and all fixed higher slope norms $O(\alpha)$,
+by the support and series bounds there. Those bounds use
+only the common coefficient ball in \eqref{eq:cur-chart} and
+the symmetric flat linearization at $q=0$, so apply on every
+admissible plane.
+
+\subsection{Sharpness with varying tilt}\label{sec:cur-tilt}
+Let $\omega$ be the direction of $\ell_{\rm sp}$ when nonzero,
+any unit vector otherwise. Choose a real Schwartz function
+$\psi$ with Fourier support inside the unit ball and
+$\partial_x\psi(0)=\omega$. One may take $\psi(x)=(x\cdot\omega)
+\psi_*(x)$ with $\psi_*$ radial, real and Schwartz, equal to
+one at zero, with the indicated support. Set
+$F(0)=\alpha\psi$, $\partial_t F(0)=0$. On this slice write
+$v=\alpha\partial_x\psi$, so $q=(0,v)$. Only the ball block
+is present. Then $Y=I_4-U_q\otimes q$ in \eqref{eq:cur-frame}
+and
+\[
+ Y^T\bg Y=m-a_q^2 q\otimes q,\qquad
+ U_q^0=-\ell_0 A/\varrho^2,\qquad A=1+\ell_{\rm sp}\cdot v .
+\]
+The first follows by expanding and using
+$1-(\ell+q)(U_q)=a_q^2$ from the
+\href{frame.tex}{vertical projection (1.4)}. The second follows
+from $U_q^\alpha=\partial_{w_\alpha}\log\varrho_w|_{w=q}$
+by differentiating the metric determinant. Since
+$1-a_q^2|v|^2=A^2/\varrho^2$, the normalization multiplies the
+direction of $v$ by $\varrho/A$ and fixes the time direction.
+Thus $e_0=\partial_t$ and $e_i^0=\ell_0 v_i/\varrho$.
+
+Choose $\epsilon_*\in\{-1,1\}$ with $\epsilon_*\ell_0=|\ell_0|$.
+Take a real smooth $L^2$ unit function $a$ supported on a
+small fixed ball where $\omega\cdot v\ge\alpha/2$ and prescribe
+$\widehat G=a(1,-\epsilon_*\omega)/\sqrt2$ throughout $J$.
+Then $G=(e^T)^{-1}\widehat G$ is smooth and spatially compact,
+so satisfies Lemma 1. At the initial slice the exact first
+line of \eqref{eq:cur-linear} gives
+\begin{equation}\label{eq:cur-sharp}
+ d-|\widehat G|^2=
+ \left((|\ell_{\rm sp}|+|\ell_0|)\omega\cdot v+
+                  \frac{c|v|^2}{\varrho+A}\right)a^2 .
+\end{equation}
+Since $|\ell|\simeq |p|$, the norm difference in
+\eqref{eq:cur-comparison} is bounded below by a fixed multiple
+of $\delta_p\|G(0)\|_2$. This includes $p=0$.
+
+\subsection{The ball cannot be discarded}\label{sec:cur-ball}
+For a real Schwartz function $\psi$ of unit $L^2$ norm with
+Fourier support inside the unit ball, take
+\[
+ F(0)=0,\qquad \partial_t F(0,x)=\alpha r^{3/2}\psi(rx),
+                  \qquad 0<r<1 .
+\]
+Then $P_0q(0)=q(0)$ with norm $\alpha$ and
+$\|\partial_x q(0)\|_2\lesssim\alpha r$. The common higher
+bounds imply $\mathcal I(J)\lesssim\alpha^2$ by spatial
+Bernstein and summation. Thus \eqref{eq:cur-slope} gives
+$\sup_J\|\partial_{t,x}q\|_2\lesssim\alpha r$.
+Even this supremum cannot bound $\|P_0q(0)\|_2$ uniformly.
+The conserved density bounds $\sup_J\|P_0q\|_2$ by
+$C\|q(s)\|_2$, through the entire slope.
+
+\begin{remark}\label{rem:cur-next}
+The estimates above precede spatial projection. For propagation
+one still has to control
+\[
+ \left(\sum_{j\ge0}\mu_j^{2\gamma}
+            \sup_{t\in J}\|P_jw(t)\|_2^2\right)^{1/2}.
+\]
+This requires a commutation estimate and a return from frame
+components to the slope. No estimate of the integrated cost
+from initial data is assumed or proved here.
+\end{remark}
+\end{document}

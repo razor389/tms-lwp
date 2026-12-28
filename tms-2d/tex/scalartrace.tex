@@ -1,0 +1,395 @@
+\section{From a one-form to scalar data}\label{sec:scalartrace}
+
+We prove \eqref{eq:projtracenext} at every trace time and
+match the longitudinal part of the trace by a comparison
+wave. The trace may be taken at a face. The initial slice
+for the optical functions will remain fixed on $I$.
+
+Keep \eqref{eq:framehyp}, the intervals, tests and form of
+Section~\ref{sec:projection}. In particular
+$r=\lambda^{-1}=2^{-j}\le c_*|J|$, $j\ge1$.
+Use either closed half $J'$ with its sign $\iota$ and put
+$K_*=K_{I_3}$, $G_*=G_{K_*}$. At $s\in J'$ set
+\begin{equation}\label{eq:tracewindow}
+\begin{aligned}
+ D_s&=\{l:cr/2\le\iota(l-s)\le C_0r\},\qquad
+ E_r(s)=r^{-1}\int_{D_s}\|G(l)\|_2\,dl,\\
+ \vartheta_j(s)&=\|(A_j^{-1})^0{}_{\rm sp}(s)\|_\infty,\qquad
+ \gamma_j(s)=\vartheta_j(s)^2+L_p\mathfrak m_j(s).
+\end{aligned}
+\end{equation}
+Here $\vartheta_j$ measures the spatial part of the time
+row of the inverse partial frame. Use $c,C_0$ as in
+Section~\ref{sec:scalarcomm}, decreasing $c$ and increasing
+$C_0$ if needed before fixing $c_*$. Thus $D_s\subset J$,
+including for either choice at the midpoint.
+Recall $L_p=|p|+\varepsilon$ and
+$\mathfrak m_j(s)=r\min_{l\in W}\Lambda_j(l)$, where
+$W=J\cap[s-C_0r,s+C_0r]$. By \eqref{eq:projvariation}
+and \eqref{eq:blocksum},
+\[
+ \vartheta_j(s)\lesssim L_p\varepsilon,\qquad
+ \mathfrak m_j(s)\lesssim\varepsilon r^{1/3}.
+\]
+
+\begin{proposition}[Trace at an arbitrary time]\label{prop:scalartrace}
+Let $\Pi$ and $\mathbb P_\perp$ be as in
+\eqref{eq:projtracenext} and write $H=G_*(s)$. Then
+\begin{equation}\label{eq:tracelocal}
+\begin{aligned}
+ \|(1-\Pi)H\|_2
+   &\lesssim_\psi(\gamma_j(s)+a_0^2+A_0^{-2}) E_r(s),\\
+ \|\mathbb P_\perp H_{\rm sp}\|_2
+   &\lesssim_\psi\gamma_j(s) E_r(s)+
+             \int_{D_s}\|(dG)_{12}(l)\|_2\,dl .
+\end{aligned}
+\end{equation}
+In addition, for $m=1,2$,
+\begin{equation}\label{eq:tracenegative}
+ \|(r|D_x|)^{-m}\Pi H\|_2
+   \lesssim_\psi (1+a_0^{-m}\gamma_j(s)) E_r(s).
+\end{equation}
+The constants are independent of both band edges, the
+scale, the intervals, the trace and higher norms of the
+graph. There is no restriction on the input frequencies.
+\end{proposition}
+
+Since $E_r(s)\lesssim E_G$, \eqref{eq:tracelocal} implies
+\eqref{eq:projtracenext}. For $p=0$ the geometric coefficient
+is bounded by $C(\varepsilon^4+\varepsilon^2 r^{1/3})$.
+We first compare the actual average with one in which the
+metric and frame are frozen at the partial slope. This
+retains the quadratic dependence on the time row.
+
+\subsection{Freezing the frame at the center}\label{sec:tracefreeze}
+
+Write $P=(s,x)$, $R=P+h$, $h=r(\sigma,z)$ and
+$l=s+r\sigma$. Put $v=s_j(P)$, $A=A_j(P)$ and
+$B_x=A^{-1}$ at this fixed time. In $d\sigma\,dz$ the
+matrix kernel taking $G(R)$ to $H(x)$ is
+\begin{equation}\label{eq:tracekernel}
+\begin{aligned}
+ &\big(K_*(\theta)-\alpha(P)\kappa_0(\theta)\big)
+                   \varrho(R)e(P)^{-T}e(R)^T,\\
+ &\theta=B_x(h+U_v\epsilon_F)/r,\qquad
+ \alpha=m_{K_*}/m_{\kappa_0}.
+\end{aligned}
+\end{equation}
+This follows from \eqref{eq:chordresolve} and
+\eqref{eq:zerokernel}. There is just one volume density,
+at the input. We compare with the scalar kernel
+\begin{equation}\label{eq:tracetangent}
+\begin{aligned}
+ L_x(\sigma,z)&=\varrho_v K_*(B_x(\sigma,z)),\\
+ T_\sigma g(x)&=\int L_x(\sigma,z)g(x+rz)\,dz,\qquad
+ Y(s)=\int T_\sigma G(s+r\sigma)\,d\sigma .
+\end{aligned}
+\end{equation}
+Here $\varrho_v=\det B_x$. By Section~\ref{sec:chordmeasure}
+and closeness of $A$ to $I_3$, the supports in both
+formulas lie in $|h|\le C_0r$ with $l\in D_s$. This
+includes the reference profile and all the spatial and
+parameter derivatives of the frozen kernel.
+
+We claim
+\begin{equation}\label{eq:tracefreeze}
+ \|H-Y(s)\|_2\lesssim_\psi L_p\mathfrak m_j(s) E_r(s).
+\end{equation}
+Write $\mu=\mathfrak m_j(s)$ and take $t_1\in W$ attaining
+the minimum of $\Lambda_j$. For a square $Q$ of side $r$
+use the normalized norm $[\,\cdot\,]_Q$ of Section~\ref{sec:reclocal}.
+Fix $|h|\le C_0r$ with $s+h^0\in J$, allowing $h=0$. Then
+\begin{equation}\label{eq:tracecoeff}
+\begin{aligned}
+ [q(R)-v]_Q+[\epsilon_F/r]_Q+
+            \sup_{k\ge j}[s_k(R)-v]_Q &\lesssim\mu,\\
+ [e(R)-A]_Q+[\varrho(R)-\varrho_v]_Q &\lesssim L_p\mu .
+\end{aligned}
+\end{equation}
+
+For the first line apply \eqref{eq:localvariation} at
+$t_1$ with comparison slope $q(t_1,x_Q)$ at the center
+of $Q$. Every time on the segment from $P$ to $R$ lies
+within $2C_0r$ of $t_1$. The bound is $Cr\Lambda_j(t_1)$.
+As in the proof of \eqref{eq:reclocal}, the cutoffs
+$\mathsf S_k$, $k\ge j$, preserve this bound in the
+weighted norm, and the weight dominates a multiple of
+$r^{-2}$ on the translated squares. This also applies to
+$v$ at $P$. Integrate $(q-v)(h)$ on the segment for the
+height error. The density bound follows from
+$D_v\log\varrho_v=U_v$ and $|U_v|\lesssim L_p$ throughout
+the ball of radius $C\varepsilon$.
+
+For the frame, the proof of \eqref{eq:projvariation}
+bounds the full first derivative of $e^{(j)}$ all along
+this segment by $C L_p\Lambda_j(t_1)$. Indeed
+\eqref{eq:nearby} applies at every level through $j$
+with this same comparison time. It remains to pass from
+$e^{(j)}(R)$ to $e(R)$. At $R$, by
+\eqref{eq:projectstep}, \eqref{eq:gramframe} and
+\eqref{eq:frameincrement},
+\[
+ e^{(k)}-e^{(k-1)}=-\mathsf B_k(w_k)+O(|w_k|^2),
+ \qquad
+ \mathsf B_k(w)=(U_{s_k}\otimes w)e^{(k-1)} .
+\]
+The coefficients satisfy
+\[
+ \sup_{k>j}\|\mathsf B_k\|_\infty\lesssim L_p,\qquad
+ \sum_{k>j}\|\mathsf B_{k+1}-\mathsf B_k\|_\infty
+     \lesssim\sum_{k\ge j} d_k(l)\lesssim\varepsilon .
+\]
+Sum by parts using $w_k=(s_k-v)-(s_{k-1}-v)$. Each end
+term in a finite sum costs $C L_p\mu$ in the normalized
+norm and the differences cost $C\varepsilon\mu$ in total.
+The quadratic terms cost at most
+$C\sum_{k>j}d_k(l)[w_k]_Q\lesssim\varepsilon\mu$.
+Taking the frame limit proves \eqref{eq:tracecoeff}.
+The bound at $h=0$ also controls $[e(P)^{-T}-A^{-T}]_Q$.
+
+The scalar kernel $L_x$ has zero total mass since
+$\int K_*=0$. Before the mass subtraction, the scalar
+difference $\varrho(R)K_*(\theta)-L_x(\sigma,z)$ has
+normalized norm at most $C_\psi L_p\mu$ by
+\eqref{eq:tracecoeff} and the mean value theorem.
+Integration over the common bounded box gives the same
+bound for $[m_{K_*}]_Q$ and hence for $[\alpha]_Q$ since
+$m_{\kappa_0}\ge1/2$. Now use
+$A^{-T}A^T=I_3$ and \eqref{eq:tracecoeff}. The matrix
+difference between \eqref{eq:tracekernel} and $L_x I_3$
+has this bound at every fixed displacement. Apply
+\eqref{eq:recoperator} at each $\sigma$ with $y=rz$,
+then integrate in $d\sigma=dl/r$ to obtain
+\eqref{eq:tracefreeze}.
+
+\subsection{Output frequencies and the spatial curl}\label{sec:tracecurl}
+
+Fix $s$ and abbreviate $\vartheta=\vartheta_j(s)$ and
+$\gamma=\gamma_j(s)$. Uniformly in $\sigma,x$,
+\begin{equation}\label{eq:tracemoments}
+\begin{aligned}
+ \left|\int L_x(\sigma,z)\,dz\right|&\lesssim_\psi\vartheta^2,
+ &\left|\int z L_x(\sigma,z)\,dz\right|&\lesssim_\psi\vartheta,\\
+ r|\partial_x L_x(\sigma,z)|&\lesssim_\psi L_p\mu,
+ &|\partial_z^\alpha L_x(\sigma,z)|&\lesssim_{\psi,\alpha}1 .
+\end{aligned}
+\end{equation}
+For the first row write $B_x(\sigma,z)=(b_0\sigma+\ell_x z,
+\mathbf d_x\sigma+\mathsf R_x z)$ in block form. Change spatial variables
+to $w=\mathbf d_x\sigma+\mathsf R_x z$. The time argument of $K_*$
+becomes a constant plus $\ell_x(\mathsf R_x)^{-1}w$, where
+$|\ell_x|\le\vartheta$. Taylor expand in this last term
+through degree one for the mass and degree zero for the
+first moment. All polynomial terms integrate to zero by
+\eqref{eq:frozenslicemoments} at $A=I_3$, also for the
+time derivative. All remainders are integrated on bounded
+spatial sets. The second row follows from
+\eqref{eq:projvariation} and $\varrho_v=\det B_x$.
+
+For a spatial test column $V$, the adjoint in coordinate
+measure is
+\[
+ T_\sigma^* V(y)=\int \overline{L_{y-rz}(\sigma,z)}
+                                      V(y-rz)\,dz .
+\]
+Replacing $L_{y-rz}$ by $L_y$ has $L^2$ cost at most
+$C_\psi L_p\mu\|V\|_2$ by \eqref{eq:tracemoments}.
+Taylor expansion of $V$ now gives
+\begin{equation}\label{eq:traceadjoint}
+ \|T_\sigma^* V\|_2\lesssim_\psi
+  \gamma\|V\|_2+\vartheta r\|\partial_x V\|_2
+                   +r^2\|\partial_x^2 V\|_2 .
+\end{equation}
+For the first order version replace the last two terms
+by $r\|\partial_x V\|_2$. These estimates follow by
+translation in each integral remainder.
+
+On the ball $r|\xi|<a_0$ the right side of
+\eqref{eq:traceadjoint} is at most
+$C_\psi(\gamma+a_0^2)\|V\|_2$. On $r|\xi|>A_0$ write
+$V=-r^2\Delta_x V_1$ with $\|V_1\|_2\le A_0^{-2}\|V\|_2$.
+After the replacement in the adjoint, integrate by parts
+twice in $z$ onto $L_y$. The cost is
+$C_\psi(L_p\mu+A_0^{-2})\|V\|_2$ including the replacement.
+This calculation follows by density for general $L^2$
+tests in the two regions. Duality, time integration and
+\eqref{eq:tracefreeze} give the first line of
+\eqref{eq:tracelocal}.
+
+For \eqref{eq:tracenegative} test against
+$V=(r|D_x|)^{-m}\Pi V_0$. Use the first order version
+for $m=1$ and \eqref{eq:traceadjoint} for $m=2$.
+The second order bound has coefficient
+$\gamma a_0^{-2}+\vartheta a_0^{-1}+1
+\lesssim 1+\gamma a_0^{-2}$ on $\|V_0\|_2$.
+For the error in \eqref{eq:tracefreeze} use
+$\|V\|_2\le a_0^{-m}\|V_0\|_2$. This proves both estimates.
+
+It remains to bound the transverse part before any band
+restriction. For almost every $l\in J$ decompose
+$G_{\rm sp}(l)=\partial_x f+V$ with
+$V=\mathbb P_\perp G_{\rm sp}(l)$. Then
+\[
+ \|\partial_x V\|_2=\|(dG)_{12}(l)\|_2,\qquad
+ \|\partial_x f\|_2\le\|G(l)\|_2 .
+\]
+Indeed $|\xi|^2|\widehat V|^2
+=|\xi_1\widehat G_2-\xi_2\widehat G_1|^2$.
+Put $\Delta_z f(x)=f(x+rz)-f(x)$.
+In $T_\sigma G_{\rm sp}(l)$ the term with no increment
+costs $C_\psi\vartheta^2\|G(l)\|_2$ by the mass bound.
+The integral of $\Delta_z V$ costs
+$C_\psi r\|(dG)_{12}(l)\|_2$. For the other increment use
+\[
+ \int L_x\,\Delta_z\partial_x f\,dz
+   =\partial_x\int L_x\,\Delta_z f\,dz
+       -\int(\partial_x L_x)\Delta_z f\,dz .
+\]
+The first term is killed by $\mathbb P_\perp$. The second
+costs at most $C_\psi L_p\mu\|G(l)\|_2$ since
+$\|\Delta_z f\|_2\le r|z|\|\partial_x f\|_2$.
+To justify the potential first restrict to $|\xi|>\eta$
+in the longitudinal part, then pass to the limit as
+$\eta$ decreases to zero using the increment bound.
+
+For every fixed $s$, the affine map $\sigma\mapsto s+r\sigma$
+pulls the exceptional times back to a null set. The factor
+$r$ on the curl cancels in $d\sigma=dl/r$. By
+Proposition~\ref{prop:formenergy} the input itself has
+continuous $L^2$ traces. Thus the integral estimate holds
+at this $s$, including the faces. Using \eqref{eq:tracefreeze}
+proves the second line of \eqref{eq:tracelocal} and finishes
+the proof of Proposition~\ref{prop:scalartrace}.
+
+\subsection{Matching the signed waves}\label{sec:tracematch}
+
+Now impose \eqref{eq:slab} on $I$. For $H=G_*(s)$ prescribe
+scalar data on the band by
+\begin{equation}\label{eq:tracepair}
+\begin{aligned}
+ w_1&=\Pi H_0,\qquad
+ \widehat w_0(\xi)=-i\mathbf1_{\rm band}(\xi)
+                   \frac{\xi^i\widehat H_i(\xi)}{|\xi|^2},\\
+ \partial_x w_0&=\Pi(I_2-\mathbb P_\perp)H_{\rm sp},\qquad
+ d_s=(\lambda w_0,iw_1).
+\end{aligned}
+\end{equation}
+The initial velocity is in the coordinate time direction.
+For $D_0=\operatorname{diag}(1,r|D_x|)$ on the band,
+\eqref{eq:tracenegative} gives
+\begin{equation}\label{eq:tracedatacost}
+ \|d_s\|_2+\|(2D_0^2)^{-1}d_s\|_2
+ \lesssim_\psi (1+a_0^{-2}\gamma_j(s)) E_r(s).
+\end{equation}
+Indeed $\lambda w_0$ costs one inverse power of $r|D_x|$
+on the spatial entries and the inverted velocity costs
+two on the time entry. The unweighted trace has norm
+at most $C_\psi E_r(s)$ by \eqref{eq:tracekernel}.
+
+Fix the test and its time cutoff from Section~\ref{sec:frozen}
+first. After choosing the band, take a smooth real radial
+frequency cutoff $\chi$ equal to one on the rescaled band
+and supported in an annulus as in Section~\ref{sec:inputs}.
+This $\chi$ in \eqref{eq:wave} is independent of the time
+cutoff. Constants denoted by $C_{\rm band}$ may depend
+on the band, $\chi$ and the earlier fixed choices.
+Only now take $\varepsilon,\delta$ sufficiently small.
+
+\begin{proposition}[Scalar comparison]\label{prop:tracematch}
+At any $s\in J'$ there is an input $f=(f_+,f_-)$ for
+\eqref{eq:wave} on $I$ such that
+\begin{equation}\label{eq:tracematch}
+\begin{aligned}
+ \Pi\mathcal A_s f&=d_s,\qquad
+ \Pi\,d\psi_f(s)=(w_1,\partial_x w_0),\\
+ \|f\|_2&\lesssim_\psi E_r(s),\\
+ \|(1-\Pi)\mathcal B_s f\|_2
+     &\le C_{\rm band}(\varepsilon+\delta) E_r(s),\\
+ \|\wave\psi_f\|_{L^1_I L^2_x}
+     &\le C_{\rm band}\delta E_r(s).
+\end{aligned}
+\end{equation}
+The input bound has a constant independent of the band
+after the smallness thresholds are imposed. The last
+line includes all spatial outputs on the full interval.
+\end{proposition}
+
+\begin{proof}
+Use the single $t_*$ in Section~\ref{sec:anchor}, with
+$B(t_*)^2\le\mathcal I(I)/|I|$, for both signs and every
+choice of $s$. The background cutoff is
+$M_c=2^{\lfloor 2j/3\rfloor}$. The aperture
+$\min(1,(\lambda |I|)^{-1/2})$ and radius
+$\max(r,\sqrt{r|I|})\lesssim M_c^{-1}$ refer to the
+original slab. The phases of Proposition~\ref{prop:wave}
+are $\Phi_\sigma=\sigma\lambda\mathcal F(t,x,\sigma\xi/\lambda)$
+for $\sigma=\pm1$. In the flat case the phase is
+$x\cdot\xi-\sigma(t-t_*)|\xi|$. The velocity row of
+$\mathcal A_s$ is $i\partial_t\psi_f$, giving
+$\sigma|\xi|/\lambda$ in this case. This accounts for
+the factor $i$ on $w_1$ in \eqref{eq:tracepair}.
+
+On the Hilbert space of band data put
+\[
+ \mathcal P_s=\Pi\mathcal A_s\mathcal A_s^*\Pi,\qquad
+ \mathcal D=2D_0^2 .
+\]
+By \eqref{eq:tracematrix} on $I$,
+$\|\mathcal P_s-\mathcal D\|\le C_{\rm band}(\varepsilon+\delta)$.
+Take $\varepsilon,\delta$ small enough for
+$\sup_{J'}\gamma_j\le a_0^2$ and
+$\|\mathcal D^{-1}(\mathcal P_s-\mathcal D)\|\le1/2$,
+uniformly in $j,s$. This is possible by \eqref{eq:tracewindow}
+and $\|\mathcal D^{-1}\|\le(2a_0^2)^{-1}$.
+Set
+\[
+ g_s=\mathcal P_s^{-1}d_s,\qquad f=\mathcal A_s^* g_s .
+\]
+The Neumann series to the left of $\mathcal D^{-1}d_s$
+gives $\|g_s\|_2\le2\|\mathcal D^{-1}d_s\|_2$.
+In particular \eqref{eq:tracedatacost} and
+$\|f\|_2^2=\langle\mathcal P_s g_s,g_s\rangle$
+prove the input bound. Exact matching of the first two
+rows follows from the choice of $g_s$. The spatial rows
+follow by commuting $\Pi$ with $\partial_x$.
+
+The multiplier $\mathcal M(D_x/\lambda)$ of
+\eqref{eq:tracematrix} preserves the band. Hence
+\[
+ (1-\Pi)\mathcal B_s f=(1-\Pi)
+   \big(\mathcal B_s\mathcal A_s^*-\mathcal M(D_x/\lambda)\big)g_s .
+\]
+This proves the third line. Apply \eqref{eq:wavebound} to
+this same $f$ for the last line. The refinement
+\eqref{eq:actual} applies as well.
+\end{proof}
+
+In particular the full error in $d\psi_f(s)$ relative to
+$(w_1,\partial_x w_0)$ is bounded by the third line of
+\eqref{eq:tracematch}. For the difference $R_*=G_*-d\psi_f$
+we have, by \eqref{eq:tracelocal},
+\begin{equation}\label{eq:traceresidual}
+\begin{aligned}
+ \|R_*(s)\|_2
+ &\le C_\psi\big((a_0^2+A_0^{-2})E_G+
+                      \|(dG)_{12}\|_{L^1_J L^2_x}\big)\\
+ &\quad+C_{\rm band}(\varepsilon+\delta)E_G .
+\end{aligned}
+\end{equation}
+Here we used $\gamma_j(s)\lesssim L_p\varepsilon$.
+In particular the coefficient of the curl is independent
+of the band.
+
+The next step is to propagate this error on $J'$.
+With the same order of choices the required estimate is
+\begin{equation}\label{eq:traceenergygoal}
+\begin{aligned}
+ \mathcal E_{J'}(R_*)
+ &\le C_\psi\big((a_0^2+A_0^{-2})E_G+\mathcal F_G\big)\\
+ &\quad+C_{\rm band}(\varepsilon+\delta)E_G .
+\end{aligned}
+\end{equation}
+The source on the right need not be small compared to
+$E_G$. To obtain a uniform bound on $\mathfrak S$ one
+must control its contribution after summing fourth powers
+on a subdivision.

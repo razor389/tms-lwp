@@ -1,0 +1,481 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{../../tex/krs}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Translations of the Codazzi fields and their sources}}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\title{Translations of the Codazzi fields and their sources}
+\author{}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We bound spacetime differences of the frame components of the
+second fundamental form and their contracted sources on a smooth
+timelike minimal graph. A fixed displacement allows one to place
+all the source factors on the same time slice before summing in
+frequency. We determine the sharp power of the displacement in a
+family of weighted estimates and test both limiting weights on
+exact graphs.
+\end{abstract}
+
+\section{Fields on the original slices}\label{sec:tr-graph}
+
+Use the \href{frame.tex}{frame estimate, (1.1)--(1.6) and Lemma 1}
+and the \href{source.tex}{source estimate, Section 1 and Lemma 2}.
+We recall the hypotheses and conventions used here.
+Let $m=\operatorname{diag}(-1,1,1,1)$, $Q(P)=1+m^{-1}(P,P)$.
+Take a smooth timelike minimal graph $\phi=c_0+p\cdot X+f$
+in physical coordinates $X$, with $|p|\le A_1$,
+$Q_p=Q(p)\ge q_1>0$. In the slice-preserving plane chart
+$(t,x)=C_p X$ put $F=f\circ C_p^{-1}$, $q=dF$,
+$\ell=C_p^{-T}p$. Write
+\[
+ \begin{aligned}
+ \bg_v&=m+\ell\otimes v+v\otimes\ell+v\otimes v,\qquad
+ H_v=\bg_v^{-1},\qquad U_v=H_v(\ell+v),\\
+ a_v&=Q(p+C_p^Tv)^{-1/2},\qquad
+ \varrho_v=Q_p^{-1/2}/a_v,\qquad \bg=\bg_q .
+ \end{aligned}
+\]
+Use the upward normal, $\Theta=a_q\partial q$, and
+$dV_{\bg}=\varrho_q\,dt\,dx=n\,dt\,d\mu_g$. All norms below
+use positive component lengths and $dx,dt$.
+By minimality and closure,
+\begin{equation}\label{eq:tr-solved}
+ H_q^{\alpha\beta}\partial_\alpha q_\beta=0,\qquad
+ \partial_t q=A^i(q)\partial_i q
+\end{equation}
+with the smooth matrices of \href{source.tex}{the source estimate, (1.2)}.
+Here $\alpha,\beta=0,\ldots,3$ and $i=1,2,3$.
+On a closed interval $J$ with $0<|J|\le1$ assume
+\[
+ q\in C(J,H^\infty(\mathbb R^3)),\qquad
+ E_t=\|q(t)\|_{H^{1+\gamma}},\qquad
+ \sup_J E_t\le\varepsilon,\qquad 2/3\le\gamma\le3/4 .
+\]
+Take $\varepsilon$ as in the two preceding estimates, so
+$Q(p+C_p^Tv)\ge Q_p/2$ at all slopes used here.
+Use increasing time for derivatives with one-sided limits
+at both faces. The constants below use only $A_1,q_1$, the
+fixed cutoff and the parameters indicated as subscripts.
+No smallness of the integrated mass is required.
+
+For $l\ge0$ put $\mu_l=2^l$, $\mathsf S_l=\chi(-\mathrm i
+\partial_x/\mu_l)$, $\mathsf S_{-1}=0$, $P_l=\mathsf S_l-\mathsf S_{l-1}$,
+$s_l=\mathsf S_l q$, $q_l=P_lq$. Take $\chi$ smooth, real,
+even, one on the unit ball and zero outside the ball of radius
+two. The index zero includes the ball. Write
+\begin{equation}\label{eq:tr-sizes}
+ \begin{aligned}
+ \alpha_l&=\mu_l\|q_l\|_2,&
+ \beta_l&=\alpha_l+\sum_{\alpha=0}^3\|\partial_\alpha q_l\|_2,\\
+ B^2&=\sum_{k\ge0}\mu_k\|q_k\|_\infty^2,&
+ \Lambda_l&=\sum_{k\ge0}\min(\mu_k,\mu_l)\|q_k\|_\infty .
+ \end{aligned}
+\end{equation}
+For an array $V$ let
+$[V]_{l,p'}=\|V\|_{p'}+\mu_l^{-1}\sum_{\alpha=0}^3
+\|\partial_\alpha V\|_{p'}$ on a slice, with superscript $x$
+when only the three spatial derivatives enter.
+
+Use $Y_{-1}=I_4$, $Y_l=(I_4-U_{s_l}\otimes q_l)Y_{l-1}$,
+$G_l=Y_l^T\bg_{s_l}Y_l$, $e^{(l)}=Y_l(m^{-1}G_l)^{-1/2}$
+with the branch at $I_4$. The limiting frame $e$ is
+orthonormal for $\bg$. For $a,b,c=0,\ldots,3$ set
+\begin{equation}\label{eq:tr-fields}
+ \begin{aligned}
+ w_{ab}&=\Theta(e_a,e_b),&
+ w^{[l]}_{ab}&=\Theta^{[l]}(e^{(l)}_a,e^{(l)}_b),\\
+ \Theta^{[l]}_{i\beta}&=a_{s_l}\partial_i(s_l)_\beta,&
+ \Theta^{[l]}_{0\beta}&=a_{s_l}(A^i(s_l)\partial_i s_l)_\beta .
+ \end{aligned}
+\end{equation}
+For each $b$ use the trace and curl
+\[
+ \mathcal S=(m^{ca}e_c w_{ab},\,e_c w_{ab}-e_a w_{cb}),
+ \qquad F_{\rm src}=\mathcal S\quad\text{or}\quad
+                   F_{\rm src}=\varrho_q\mathcal S .
+\]
+Let $\Delta_l$ denote the difference at indices $l$ and $l-1$
+of each array. Set $w^{[-1]}=0$ and both source approximants
+equal to zero at index $-1$. For the sources take the
+approximants following \href{source.tex}{the source formula (1.7)}.
+The density is inserted before differencing and the connection
+uses the actual $\partial_t s_l=\mathsf S_l\partial_t q$.
+The solved row in \eqref{eq:tr-fields} is used in the form.
+The source estimate (3.2) gives
+\begin{equation}\label{eq:tr-source}
+ [\Delta_l F_{\rm src}]^x_{l,2}\lesssim B^2\alpha_l,\qquad
+ [\Delta_l F_{\rm src}]_{l,2}\lesssim B^2\beta_l .
+\end{equation}
+The increments sum to $F_{\rm src}$ through one derivative
+in $C(J,L^2)$.
+
+\section{Fixed displacements}\label{sec:tr-differences}
+
+On each closed subinterval $I\subseteq J$ of positive length and for
+nonnegative sequences $v$ put
+\begin{equation}\label{eq:tr-budget}
+ \begin{aligned}
+ b_l(I)&=\mu_l\sup_I\|q_l\|_2+\sum_{\alpha=0}^3
+                \sup_I\|\partial_\alpha q_l\|_2,\qquad
+ \mathcal I(I)=\int_I B^2\,dt,\\
+ d_v(a)&=\sum_{l\ge0}\min(1,a\mu_l)v_l,\qquad 0<a\le1 .
+ \end{aligned}
+\end{equation}
+Here $a$ as a length is independent of the frame indices.
+Write $h=(\tau,z)$, $I_\tau=I\cap(I-\tau)$,
+$\delta_h V(t,x)=V(t+\tau,x+z)-V(t,x)$. Empty intersections
+cost zero. Fix $C_0>0$.
+
+\begin{lemma}\label{lem:tr-differences}
+For every $l\ge0$ and $t\in J$,
+\begin{equation}\label{eq:tr-increment}
+ [\Delta_l w]^x_{l,2}\lesssim\alpha_l,\qquad
+ [\Delta_l w]_{l,2}\lesssim\beta_l .
+\end{equation}
+The field and either source satisfy
+\begin{equation}\label{eq:tr-difference}
+ \begin{aligned}
+ \sup_{|h|\le C_0a}\sup_{t\in I_\tau}\|\delta_h w(t)\|_2
+ &\lesssim_{C_0} d_{b(I)}(a),\\
+ \mathcal D_I(a):=\sup_{|h|\le C_0a}
+     \int_{I_\tau}\|\delta_h F_{\rm src}(t)\|_2\,dt
+ &\lesssim_{C_0}\int_I B^2d_{\beta(t)}(a)\,dt\\
+ &\le \mathcal I(I)d_{b(I)}(a).
+ \end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The two arrays
+\[
+ w^{[l]},\qquad V_l=A^i(s_l)\partial_i s_l,\qquad V_{-1}=0
+\]
+each have the form $C_l^i\partial_i s_l$ with
+$C_l^i=C^i(s_l,Y_l)$ smooth near $(0,I_4)$. Set $M=\mu_l$
+and write $r_l=\alpha_l$ for spatial brackets or $r_l=\beta_l$
+for full brackets. For $k=l,l-1$ the bounds in
+\href{source.tex}{the source estimate, (2.4) and (3.6)} give
+\begin{equation}\label{eq:tr-pair}
+ \begin{aligned}
+ [s_k]_{l,\infty}+[Y_k]_{l,\infty}&\lesssim 1,\qquad
+ [\partial_xs_k]_{l,\infty}\lesssim\Lambda_l\lesssim M E_t,\\
+ [q_l]_{l,2}&\lesssim r_l/M,\qquad
+ [\partial_xq_l]_{l,2}\lesssim r_l .
+ \end{aligned}
+\end{equation}
+Here and below the brackets correspond to the chosen $r_l$.
+Spatial Bernstein applies even to $\partial_t q_l$.
+By the product rule in the bracket,
+$[\Delta_lY]_{l,2}\lesssim r_l/M$ from
+$\Delta_lY=-(U_{s_l}\otimes q_l)Y_{l-1}$.
+Integration of $dC^i$ on the line between consecutive arguments
+gives $[\Delta_l C^i]_{l,2}\lesssim r_l/M$ by \eqref{eq:tr-pair}.
+Now use
+\[
+ \Delta_l(C^i\partial_i s)=C_l^i\partial_i q_l+
+                           (\Delta_l C^i)\partial_i s_{l-1}.
+\]
+The cost is $Cr_l(1+\Lambda_l/M)$, proving \eqref{eq:tr-increment}
+and the same estimates for $V_l-V_{l-1}$. On the fixed smooth
+graph $\beta_l$ decays rapidly in $\mu_l$, uniformly in time
+by \eqref{eq:tr-solved}. Thus the increments converge absolutely
+through one derivative in $C(J,L^2)$. The limits are $w$ and
+$\partial_t q$ by frame convergence and \eqref{eq:tr-solved}.
+In general $V_l$ differs from $\partial_t s_l$.
+
+Fix $|h|\le C_0a$. For $a\mu_l\le1$ apply to each increment $U$
+the identity
+\begin{equation}\label{eq:tr-path}
+ \delta_h U(t,x)=\int_0^1
+   (\tau\partial_t+z\cdot\partial_x)U(t+s\tau,x+sz)\,ds .
+\end{equation}
+For $a\mu_l>1$ bound both values. Spatial translations are
+isometries in $L^2$. For either sign of $\tau$ and $0\le s\le1$,
+$I_\tau+s\tau\subseteq I$ by convexity. Thus each field
+increment costs at most $C_{C_0}\min(1,a\mu_l)b_l(I)$ uniformly
+on $I_\tau$. For the source first integrate its $L^2$ cost in
+$t$ over $I_\tau$. The substitution $t'=t+s\tau$ has Jacobian
+one, including at $s=0,1$. By \eqref{eq:tr-source} the cost is
+at most
+\[
+ C_{C_0}\min(1,a\mu_l)\int_I B(t')^2\beta_l(t')\,dt' .
+\]
+Sum in $l$ and take the supremum over $h$ to obtain
+\eqref{eq:tr-difference}.
+\end{proof}
+
+\textbf{The order for averages.}
+For instance let $K(t,x,h)$ vanish unless $|h|\le C_0a$
+and $t\in I_\tau$, and satisfy $|K|\le a^{-4}$. Then
+\begin{equation}\label{eq:tr-average}
+ \left\|\int K(t,x,h)\delta_h F_{\rm src}(t,x)\,dh
+       \right\|_{L^1_I L^2_x}\lesssim_{C_0}\mathcal D_I(a).
+\end{equation}
+Use Minkowski at fixed $h$ before paying for the four-dimensional
+volume. For $\delta_h w$ allow an additional factor
+\[
+ B(t)^2+B(t+\tau)^2+
+          a^{-1}\int_{I\cap[t-a,t+a]}B(t')^2\,dt'
+\]
+in the kernel bound. Its time integral at fixed $h$ is at
+most $4\mathcal I(I)$ by translation and Fubini. Thus the cost
+for $w$ is $C_{C_0}\mathcal I(I)d_{b(I)}(a)$.
+These implications suffice for such kernels once their bounds
+and the subtraction of constants are justified separately.
+
+\section{Two weight restrictions}\label{sec:tr-weights}
+
+Fix positive weights $\omega_j\le1$ satisfying
+\begin{equation}\label{eq:tr-gap}
+ \begin{aligned}
+ \omega_j/\omega_l&\le 2^{\nu_+(j-l)_++\nu_-(l-j)_+},
+       \qquad \nu_\pm\ge0,\\
+ \sigma&=1-\gamma-\nu_+,\qquad r=\gamma-\nu_-,\qquad
+ \kappa=\min(\sigma,r)>0 .
+ \end{aligned}
+\end{equation}
+Write $\|v\|_{\gamma,\omega}=\|(\omega_j\mu_j^\gamma v_j)_j\|_{\ell^2}$
+and $E_{\gamma,\omega}(t)=\|\alpha(t)\|_{\gamma,\omega}$.
+The weights can approach zero.
+
+\begin{lemma}\label{lem:tr-weights}
+For $0<\theta\le1$ and $v_l\ge0$,
+\begin{equation}\label{eq:tr-kernel}
+ \|(d_v(\theta/\mu_j))_j\|_{\gamma,\omega}
+ \lesssim(\theta/\sigma+\theta^r/r)\|v\|_{\gamma,\omega}.
+\end{equation}
+On each slice and each interval as above,
+\begin{equation}\label{eq:tr-weighted}
+ \begin{aligned}
+ \|\beta(t)\|_{\gamma,\omega}
+   +\|(\|P_jw(t)\|_2)_j\|_{\gamma,\omega}
+      &\lesssim_\kappa E_{\gamma,\omega}(t),\\
+ \|(\|P_j F_{\rm src}(t)\|_2)_j\|_{\gamma,\omega}
+      &\lesssim_\kappa B(t)^2 E_{\gamma,\omega}(t),\\
+ \|(\mathcal D_I(\theta/\mu_j))_j\|_{\gamma,\omega}
+      &\lesssim_{\kappa,C_0}\theta^r
+           \int_I B^2 E_{\gamma,\omega}(t)\,dt .
+ \end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Conjugate the positive matrix in \eqref{eq:tr-kernel} by
+$\omega_j\mu_j^\gamma$. At $n=l-j$ its entries are bounded by
+\begin{equation}\label{eq:tr-diagonals}
+ k_n=
+ \begin{cases}
+  \theta 2^{\sigma n},& n\le0,\\
+  \min(1,\theta 2^n)2^{-rn},&n>0 .
+ \end{cases}
+\end{equation}
+The first sum costs $C\theta/\sigma$. Split the other at
+$\log_2(1/\theta)$. The growing part costs $C\theta^r$
+since $1-r\ge1/4$, and the tail costs $C\theta^r/r$.
+Extend the input by zero to negative indices and sum the
+shift norms to get \eqref{eq:tr-kernel}.
+
+For any increment $U_l$ with $[U_l]^x_{l,2}\le u_l$,
+\begin{equation}\label{eq:tr-output}
+ \|P_j U_l\|_2\lesssim\min(1,\mu_l/\mu_j)u_l .
+\end{equation}
+For $j\le l$ use the value, including at $j=0$.
+For $j>l$ the annular support of the output multiplier gives
+$\|P_j U_l\|_2\lesssim\mu_j^{-1}\|\partial_x U_l\|_2$
+by Plancherel. This allows both arbitrarily low and arbitrarily
+high outputs from a given input step. Apply \eqref{eq:tr-output}
+to $V_l-V_{l-1}$, $\Delta_l w$ and $\Delta_l F_{\rm src}$ using
+\eqref{eq:tr-increment}, its proof and \eqref{eq:tr-source}. Thus
+\[
+ \begin{aligned}
+ \beta_j(t)+\|P_jw(t)\|_2&\lesssim d_{\alpha(t)}(1/\mu_j),\\
+ \|P_jF_{\rm src}(t)\|_2&\lesssim B^2 d_{\alpha(t)}(1/\mu_j).
+ \end{aligned}
+\]
+In the first line $\partial_t q_j=P_j\lim_l V_l$ and the
+spatial rows cost $C\alpha_j$ by Bernstein. Take $\theta=1$
+in \eqref{eq:tr-kernel}. Finally \eqref{eq:tr-difference}
+and Minkowski give
+\[
+ \|(\mathcal D_I(\theta/\mu_j))_j\|_{\gamma,\omega}
+ \lesssim_{C_0}
+ \int_I B^2\|(d_{\beta(t)}(\theta/\mu_j))_j\|_{\gamma,\omega}\,dt .
+\]
+Apply \eqref{eq:tr-kernel} inside the integral followed by
+the first line of \eqref{eq:tr-weighted}.
+\end{proof}
+
+For unit weights $E_{\gamma,\omega}(t)\simeq E_t$ by finite
+overlap and the partition of unity. To estimate the field in
+\eqref{eq:tr-difference} one can also apply \eqref{eq:tr-kernel}
+to $b(I)$, leaving $\|b(I)\|_{\gamma,\omega}$ on the right.
+A supremum of slice norms cannot control this by a rearrangement
+alone. Indeed $N$ weighted entries of height one supported
+on disjoint time intervals have slice norm at most one and
+norm of the separate suprema $\sqrt N$. Propagation on a graph
+requires an additional argument.
+
+\section{Sharpness of the displacement estimate}\label{sec:tr-sharp}
+
+\subsection{The positive matrix}\label{sec:tr-sequences}
+
+The uniform operator norm in \eqref{eq:tr-kernel}, taking the
+supremum over allowed weights, is comparable to
+$\theta/\sigma+\theta^r/r$. For the first term take
+$\omega_j=2^{-\nu_+(N-j)_+}$ and restrict to $0\le l\le j\le N$.
+Here the first bound in \eqref{eq:tr-diagonals} is attained.
+Take the conjugated input equal to one on $[0,N]$ and zero
+elsewhere. The last half of the output interval sees at least
+the first $\lfloor N/2\rfloor$ terms of the geometric sum.
+For the second term use $\omega_j=2^{-\nu_- j}$, the same input,
+and the first half of the output interval. This attains the
+other half of the kernel, up to truncation. Let $N$ grow.
+Already the tail beyond $\log_2(1/\theta)$ contributes at
+least $c\theta^r/r$. With either gap zero the corresponding
+partial sums are unbounded. These are numerical tests.
+
+\subsection{A nonzero source on an exact graph}\label{sec:tr-test}
+
+We now test the last line of \eqref{eq:tr-weighted} itself.
+Fix an admissible plane. For $M=2^N$, $N\ge1$, use
+\begin{equation}\label{eq:tr-data}
+ F(0)=0,\qquad \partial_tF(0,x)=A V(Mx),\qquad
+ A=\eta M^{1/2-\gamma}.
+\end{equation}
+Take $V$ real Schwartz supported in Fourier space strictly
+between radii one and two. The face has $H^{1+\gamma}$ slope
+size $O_V(\eta)$. For $\eta>0$ sufficiently small the
+\href{frame.tex}{frame estimate, Section 3.1} realizes these
+data on a smooth exact graph with either choice of time face.
+Only arbitrarily short intervals adjacent to zero are needed.
+
+Use $y=Mx$, $Z=\chi(-\mathrm i\partial_y)V$, and write
+$V_{N-1}=0$, $V_N=Z$, $V_{N+1}=V$. The two possible nonzero
+blocks are $A(V_l-V_{l-1})\,dt$ for $l=N,N+1$.
+At the face $\partial_t q_{\rm sp}=AM\partial_y V$ and
+$\partial_t q_{\rm t}=O_V(A^2M)$ by \eqref{eq:tr-solved}.
+In particular the leading spatial part of $\partial_t s_l$
+is $AM\partial_y V_l$. Put $a_0=Q_p^{-1/2}$.
+
+Here is the connection calculation. For a coordinate direction
+$\alpha$ let $D_{\alpha,l}=\partial_\alpha Y_l+
+(U_{s_l}\otimes\partial_\alpha s_l)Y_l$ and
+$K_\alpha=\bD_\alpha e$. In
+\href{frame.tex}{the frame identities (2.8) and (2.10)}
+each new term of the recurrence contains $q_l$. Consequently
+even the time derivative has only two contributing steps at
+this face. With $D_\alpha$ the limit and $v^\sharp=m^{-1}v$,
+\begin{equation}\label{eq:tr-skew}
+ \begin{aligned}
+ D_\alpha
+ &=a_0^2\sum_{l=N}^{N+1}
+   \big(q_l^\sharp\otimes\partial_\alpha s_{l-1}
+       -(\partial_\alpha s_l)^\sharp\otimes q_l\big)
+   +O_V(A^3 M),\\
+ K_\alpha
+ &=\tfrac12(D_\alpha-m^{-1}D_\alpha^T m)+O_V(A^3 M).
+ \end{aligned}
+\end{equation}
+Indeed the two transition matrices and $Y_l$ are $I_4+O_V(A)$
+and all coefficient errors of size $O_V(A)$ multiply terms
+of size $O_V(A^2 M)$. The derivative of the normalizing matrix
+at $G=m$ sends $H$ to $-m^{-1}H/2$. This gives the second
+line by metric compatibility. All errors here are in supremum
+norm.
+
+For $\alpha=i$ the leading terms in the first line of
+\eqref{eq:tr-skew} are multiples of $(dt)^\sharp\otimes dt$,
+so $K_i=O_V(A^3 M)$. For the time direction,
+\[
+ (K_0)^i{}_0
+ =-\tfrac12 a_0^2 A^2 M
+ \sum_{l=N}^{N+1}(V_l-V_{l-1})\partial_{y_i}(V_l+V_{l-1})
+       +O_V(A^3 M).
+\]
+Both summands inside each derivative have the same sign
+because $(dt)^\sharp=-\partial_t$. Since $e=I_4+O_V(A)$,
+$\bD_{e_c}e=K_c+O_V(A^3M)$. In the signed trace for column
+zero the leading term is $-2\Theta(\bD_{e_0}e_0,e_0)$ by
+\href{source.tex}{the source identity (1.6)}.
+Using $\Theta_{i0}=a_0 AM\partial_{y_i}V+O_V(A^2M)$ and
+$\varrho_q=1+O_V(A)$ gives for either choice of source
+\begin{equation}\label{eq:tr-trace}
+ \begin{aligned}
+ (F_{\rm src})_{\mathrm{trace},0}(0,x)
+     &=a_0^3 A^3 M^2 H(Mx)+O_V(A^4M^2),\\
+ H&=\partial_y V\cdot
+     (V\partial_y V+V\partial_y Z-Z\partial_y V).
+ \end{aligned}
+\end{equation}
+Choose $V(y)=\psi(\epsilon y)\cos(3y_1/2)$ with real
+Schwartz $\psi$, compactly supported Fourier transform
+and $\psi(0)=1$. As $\epsilon$ decreases to zero,
+$V,Z$ converge locally through one derivative to
+$v=\cos(3y_1/2)$ and $\chi(3\mathbf e_1/2)v$ respectively,
+by Fourier inversion on the two translated supports and
+evenness of $\chi$. Hence $H$ tends locally to
+$v|\partial_y v|^2$. Fix $\epsilon$ small so the support
+condition holds and $H$ is nonzero.
+
+For fixed $0<|\zeta|\le C_0$ the Schwartz function $H$
+differs from its translate by $\zeta$ on a bounded open set.
+Restrict to a smaller set of positive volume and take $\eta$
+sufficiently small. Equations \eqref{eq:tr-sizes} and
+\eqref{eq:tr-trace} give
+\begin{equation}\label{eq:tr-ratio}
+ \begin{aligned}
+ \|\delta_{(0,\zeta/M)} F_{\rm src}(0)\|_2
+       &\gtrsim A^3 M^{1/2},\\
+ B(0)^2 E_{\gamma,\omega}(0)
+       &\lesssim A^3 M^{1/2}\omega_N M^\gamma .
+ \end{aligned}
+\end{equation}
+In the first line the volume costs $M^{-3/2}$ after the
+square root. In the second, $B(0)^2\lesssim A^2M$ and only
+the two adjacent blocks enter. The constants in these tests
+can depend on the fixed profiles and shift.
+
+\subsection{The power and the two ends}\label{sec:tr-ends}
+
+A uniform estimate for the integrated differences implies
+the corresponding face bound for every finite set of output
+indices with a fixed allowed spatial shift at each index.
+Indeed restrict the left side to those tests, divide by
+$|I|$ and shrink $I$ to the face. All integrands are continuous
+by smoothness and rapid block decay. This passage requires
+no uniform lower bound on the lengths used.
+
+First let $\omega_j=2^{-\nu_-j}$. For $\theta=M^{-1}$ the
+single index $j=0$ permits the shift in \eqref{eq:tr-ratio}.
+The ratio is at least $cM^{-r}=c\theta^r$. Thus the power in
+\eqref{eq:tr-weighted} is best possible uniformly over the
+weights. At $r=0$ take $\theta=1$. All indices $0\le j\le N$
+permit the same shift and each has weight
+$\omega_j\mu_j^\gamma=1$. The ratio grows at least as
+$\sqrt{N+1}$.
+
+For $\sigma=0$ keep one such graph fixed. The source at the
+face has a nonzero derivative in some spatial direction
+$\mathbf e_i$ by \eqref{eq:tr-ratio}. For all sufficiently
+large $j$ the difference with shift $c2^{-j}\mathbf e_i$
+has $L^2$ norm at least $c'2^{-j}$ by convergence of the
+difference quotient, with fixed $0<c\le C_0$. Take $\theta=1$
+and $\omega_j=2^{-(1-\gamma)(L-j)_+}$. For $j\le L$,
+$\omega_j\mu_j^\gamma=2^{-(1-\gamma)L}2^j$.
+Each of these large indices through $L$ therefore gives a
+lower bound $c'2^{-(1-\gamma)L}$, whereas the right side at
+the face has size $O(2^{-(1-\gamma)L})$ by the fixed input
+support. This rules out a uniform constant as $L$ grows.
+
+These failures concern the integrated differences at zero gaps.
+They give no failure of the projected slice estimates there.
+All the estimates above concern a given smooth graph. The growth
+of the separate frequency suprema and the control of
+$\mathcal I(I)$ from a Cauchy trace remain separate questions.
+
+\end{document}

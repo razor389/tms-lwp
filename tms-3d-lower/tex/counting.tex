@@ -1,0 +1,713 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{../../tex/krs}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Counting optical intervals and controlling the slope}}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\title{Counting optical intervals and controlling the slope}
+\author{}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We choose a spatial cutoff separately at each output
+frequency. At most two outputs use any one interior crossing
+of the length and wave error budgets. This gives a sequence
+estimate for the counts and controls the positive spacetime
+sum from a single trace. At optical weight one half the
+argument uses the unweighted slope in $H^{s-1}$ for every
+$8/3<s\le11/4$. At equality we give a sufficient additional
+condition and test what the counting argument alone can prove.
+\end{abstract}
+
+\section{One graph and either face}\label{sec:cnt-graph}
+
+In physical coordinates $X'=(\tau,z)$ use
+$m=\operatorname{diag}(-1,1,1,1)$, $Q(P)=1+m^{-1}(P,P)$,
+$\phi=c_0+p\cdot X'+f$ with $|p|\le A_1$, $Q_p=Q(p)\ge q_1>0$.
+Assume a smooth solution of
+\[
+ \partial_{X'^\alpha}
+ \big(Q(d_{X'}\phi)^{-1/2}m^{\alpha\beta}\partial_{X'^\beta}\phi\big)
+ =0,\qquad Q(d_{X'}\phi)>0 .
+\]
+Use the \href{frame.tex}{plane chart of the frame estimate, Section 1}.
+For $p'=p_{\rm sp}$, $D_p=(I_3+p'p'^T)^{1/2}$ put
+\begin{equation}\label{eq:cnt-chart}
+ \begin{aligned}
+ (t,x)=C_p X'&=\left(\frac{\sqrt{Q_p}}{\det D_p}\tau,\,
+                    D_p z+p_0D_p^{-1}p'\tau\right),\\
+ F&=f\circ C_p^{-1},\qquad q=dF,\qquad \ell=C_p^{-T}p,\\
+ \bg_v&=m+\ell\otimes v+v\otimes\ell+v\otimes v,\qquad
+ H_v=\bg_v^{-1},\qquad a_v=Q(p+C_p^Tv)^{-1/2}.
+ \end{aligned}
+\end{equation}
+Here $v$ is a slope perturbation. At $v=q$ use $\bg,\bD$ and
+the upward second form $\Theta=a_q\partial q$, with
+$H_q^{\alpha\beta}\partial_\alpha q_\beta=0$.
+On the original slices $T=-nH_qdt$, $n=(-H_q^{00})^{-1/2}$,
+$\partial_t=nT+\beta_{\rm sh}$ and
+$dV_{\bg}=(a_0/a_q)\,dt\,dx=n\,dt\,d\mu_g$.
+All estimates below use $dt,dx$ and positive component norms.
+
+Assume $q\in C(J,H^\infty(\mathbb R^3))$ on a closed
+interval $0<|J|\le1$. Let
+\begin{equation}\label{eq:cnt-scales}
+ \begin{gathered}
+ 2/3\le\gamma\le3/4,\quad s=2+\gamma,\quad
+ E=\sup_J\|q(t)\|_{H^{1+\gamma}},\\
+ 1/2\le\sigma<1,\qquad
+ \beta=\frac1{1+\sigma},\quad \alpha=2\beta-1,\quad
+ \gamma_\sigma=\sigma+\frac\alpha2,\quad
+ r_\sigma=\frac2{1-\beta}.
+ \end{gathered}
+\end{equation}
+Use $D_x=-\mathrm i\partial_x$, $\mu_l=2^l$ for $l\ge0$,
+$\mathsf S_l=\chi(D_x/\mu_l)$, $\mathsf S_{-1}=0$,
+$P_l=\mathsf S_l-\mathsf S_{l-1}$, $q_l=P_lq$.
+Take $\chi$ smooth, real and even, one on the unit ball,
+zero outside the ball of radius two. Include $P_0$ in sums.
+Use the orthonormal columns $e_a$ of
+\href{frame.tex}{the frame estimate, Lemma 1}, with future $e_0$,
+and write $w_{ab}=\Theta(e_a,e_b)$. On any closed
+$K\subseteq J$ with $h=|K|>0$ put
+\begin{equation}\label{eq:cnt-sizes}
+ \begin{aligned}
+ d_l(t)&=\|q_l(t)\|_\infty,\qquad
+ B_\sigma^2=\sum_l\mu_l^{2\sigma}d_l^2,\qquad
+ X=\mathcal I_\sigma(K)=\int_K B_\sigma^2\,dt,\\
+ b_l(K)&=\mu_l\sup_K\|q_l\|_2+
+                \sum_{a=0}^3\sup_K\|\partial_a q_l\|_2,\\
+ H_\gamma(K)&=\|(\mu_l^\gamma b_l(K))_l\|_{\ell^2},\qquad
+ W_\gamma(K)=\|(\mu_l^\gamma\sup_K\|P_l w\|_2)_l\|_{\ell^2},\\
+ D_j(K)&=\sum_l\min(1,\mu_l/\mu_j)b_l(K),\qquad
+ c_j=c_j(K)=\mu_j^\gamma D_j(K).
+ \end{aligned}
+\end{equation}
+Write $B=B_{1/2}$ and $\mathcal I=\mathcal I_{1/2}$.
+We always have $\mathcal I(K)\le X$.
+
+Our aim for $\gamma\ge\gamma_\sigma$ is control from either
+face $t_0$ of $J$. Write
+\begin{equation}\label{eq:cnt-data}
+ \begin{aligned}
+ e_{\rm in}&=\|q(t_0)\|_{H^{1+\gamma}},\qquad
+ a_l^0=\mu_l^{1+\gamma}\|q_l(t_0)\|_2,\\
+ \Delta&=\gamma-\gamma_\sigma,\quad
+ \rho_*=2(\gamma-\sigma)=\alpha+2\Delta,\qquad
+ Z_{\rm in}=\|(\sqrt{1+l}\,\mu_l^{-\Delta}a_l^0)_l\|_{\ell^{r_\sigma}} .
+ \end{aligned}
+\end{equation}
+For $\Delta>0$ and sufficiently small $e_{\rm in}$ we will prove
+\begin{equation}\label{eq:cnt-goal}
+ H_\gamma(J)+W_\gamma(J)\lesssim e_{\rm in},\qquad
+ \mathcal I_\sigma(K)\lesssim_\Delta h^{\rho_*}e_{\rm in}^2 .
+\end{equation}
+At $\Delta=0$ we will allow a term $C h Z_{\rm in}^{r_\sigma}$
+in the mass bound and assume smallness also of $Z_{\rm in}$.
+At $\sigma=1/2$ one has $\alpha=1/3$, $\gamma_\sigma=2/3$
+and $r_\sigma=6$.
+
+Constants may depend on the admissible plane bounds, fixed cutoffs
+and profiles, $\sigma$ and displayed exponents. We specify dependence
+on a positive gap separately. With $\gamma\ge\gamma_\sigma$ the
+parameters $\sigma$ lie in $[1/2,(1+\sqrt{17})/8]$ by solving
+$\gamma_\sigma\le3/4$. There the constants below can be uniform
+in $\sigma,\gamma$ apart from indicated gap losses. They are
+independent of frequencies, truncations, interval lengths, choice
+of face, higher norms and the particular smooth graph.
+
+\section{The additive budgets and their crossings}\label{sec:cnt-cuts}
+
+For now take $E\le\varepsilon$ sufficiently small. The chart
+and its inverse are uniformly bounded. Bernstein gives
+$\sum_l d_l\lesssim E$ by Cauchy--Schwarz since
+$\gamma-1/2\ge1/6$. Thus $Q(p+C_p^Tq)\ge3Q_p/4$ and
+$-H_q^{00}\ge1/2$. Fix $j\ge1$, $\lambda=\mu_j$ and one
+$0\le k\le j$, $M=\mu_k$. Here $k$ indexes a spatial cutoff.
+For $I\subseteq K$ define
+\begin{equation}\label{eq:cnt-budgets}
+ \begin{aligned}
+ \Lambda_k&=\sum_l\min(M,\mu_l)d_l,\qquad
+ \mathcal J_k(I)=\int_I\Lambda_k^2/M\,dt,\quad
+ A_k(I)=M^{2\sigma-1}\mathcal J_k(I),\\
+ U_k(I)&=M^2|I|/\lambda,\qquad
+ V_k^{\rm cost}(I)=(\lambda/M)\mathcal J_k(I),\qquad
+ D^2=M|I|\mathcal J_k(I).
+ \end{aligned}
+\end{equation}
+Indeed $D^2=U_k(I)V_k^{\rm cost}(I)$. Cut from either face at
+increments $c_*>0$ of $U_k+V_k^{\rm cost}+\mathcal I$ with
+a possible last remainder. This measure has continuous strictly
+increasing accumulation. On each closed piece of positive length
+$d$, with $c_*\le1$,
+\[
+ M(1+Md)/\lambda=M/\lambda+U_k(I)\le2,\qquad
+ D,V_k^{\rm cost}(I),\mathcal I(I)\le c_* .
+\]
+Choose $c_*,\varepsilon$ to meet the smallness thresholds of
+\href{transfer.tex}{the transfer estimate, Section 1 and Lemmas 2 and 3}
+for the profiles and exponents under use.
+
+For completeness, each piece has an interior $t_*$ with
+$d\Lambda_k(t_*)^2\le2M\mathcal J_k(I)$ by averaging, also
+when the integral vanishes. Take $v=d\mathsf S_kF$,
+$u(t_*,x,\omega)=x\cdot\omega$ on $\bg_v$ with future
+$L'_v=H_vdu$, $b_v L'_v=T_v+N_v$, $b_v^{-1}=-T_vu$.
+The \href{rays.tex}{ray estimates, Lemma 2 and Section 3}
+give $b_v=1+O(E+D)$ and $n_v=1+O(E)$.
+For $\xi$ with $\rho=|\xi|\simeq\lambda$ and
+$\omega=\epsilon\xi/\rho$ use both signs of
+\[
+ \epsilon\rho\big(u+(F-\mathsf S_k F)(\ell+v)(L'_v)\big),
+ \qquad d\xi=\rho^2d\rho\,d\omega .
+\]
+Keep the anchor on restrictions. The aperture
+$\min(1,(\lambda d)^{-1/2})$ corresponds to radius
+$\max(\lambda^{-1},\sqrt{d/\lambda})\lesssim M^{-1}$.
+The transfer estimate already includes the angular sum,
+leakage outside the matching band, and both stationary modes.
+Only observations of the original fields are added across pieces.
+
+\begin{lemma}\label{lem:cnt-number}
+The indicated cuts with arbitrary fixed index $k$ give
+\begin{equation}\label{eq:cnt-fixed}
+ N_{j,k}\le1+c_*^{-1}\big(\mathcal I(K)+M^2h/\lambda+
+                          \lambda M^{-2\sigma} A_k(K)\big).
+\end{equation}
+For $k=\lfloor\beta j\rfloor$ this costs
+$C(1+\lambda^\alpha(h+X))$. If $X\le1$, a choice $k=k(j,K)$
+with $N_j=N_{j,k}$ gives simultaneously
+\begin{equation}\label{eq:cnt-opt}
+ N_j\lesssim1+\lambda^\alpha R_j,\qquad
+ R_j\ge0,\qquad \|R\|_{\ell^{1/\beta}}\lesssim h^{1-\beta}X^\beta.
+\end{equation}
+In particular $N_j\lesssim 1+(\lambda h)^\alpha$.
+\end{lemma}
+
+\begin{proof}
+The increments give \eqref{eq:cnt-fixed} without a restriction
+on how often $B$ concentrates. For $x_l=\mu_l^\sigma d_l$,
+\begin{equation}\label{eq:cnt-convolution}
+ M^{\sigma-1}\Lambda_k=
+ \sum_{l\le k}2^{-(1-\sigma)(k-l)}x_l+
+ \sum_{l>k}2^{-\sigma(l-k)}x_l .
+\end{equation}
+Square summation by discrete Young at each time and integration
+give $\sum_k A_k(K)\lesssim X$. The constant here can degenerate
+as $\sigma$ tends to one. Since $1-2\sigma\beta=2\beta-1$,
+this proves the fixed rule.
+
+If $X=0$, take $k=0$, $R_j=0$. Otherwise every $\mathcal J_k(K)$
+is positive. For fixed $j$ the ratio of the two variable costs is
+\begin{equation}\label{eq:cnt-cross}
+ F_{jk}=\frac{2^{3k-2j}h}{\mathcal J_k(K)},\qquad
+ 4\le F_{j,k+1}/F_{jk}\le16 .
+\end{equation}
+Indeed $\Lambda_k\le\Lambda_{k+1}\le2\Lambda_k$.
+If $F_{j0}>1$, take $k=0$, so both costs are at most
+$h/\lambda$. If $F_{jj}\le1$, take $k=j$, and both are at
+most $\mathcal J_j(K)\le A_j(K)\lesssim X$. Use $R_j=0$
+in both cases.
+
+Otherwise take the last $k$ with $F_{jk}\le1$. Then
+$1/16<F_{jk}\le1$. For each $k$ this occurs at most twice
+since $F_{j+1,k}=F_{jk}/4$. Both costs are bounded by a
+constant times
+\[
+ U_k(K)^{1-\beta} V_k^{\rm cost}(K)^\beta
+ =\lambda^\alpha h^{1-\beta} A_k(K)^\beta
+\]
+by $2(1-\beta)-2\sigma\beta=0$. Take $R_j=h^{1-\beta}A_k(K)^\beta$.
+The multiplicity bound now gives
+$\sum_j R_j^{1/\beta}\le2 h^{(1-\beta)/\beta}\sum_k A_k(K)$.
+Finally $1-\beta\ge\alpha$ for $\sigma\ge1/2$.
+\end{proof}
+
+\section{Observations and the positive sum}\label{sec:cnt-observe}
+
+At each $j\ge1$ let $\Pi=\pi(D_x/\lambda)$ with a fixed smooth
+profile supported on $1/2\le|\xi|/\lambda\le2$. This includes
+$P_j$. Use either of the following pairs $(Y,L_K)$,
+\begin{equation}\label{eq:cnt-fields}
+ \begin{aligned}
+ &V_j=\big((\Theta(\cdot,e_a))_{a=0}^3,w,\Theta,\partial q,\lambda q\big),
+        &&L_K=D_j(K),\\
+ &G,\qquad
+ &&L_K=\sup_K\|G\|_2+\|(\bD^\alpha G_\alpha,dG)\|_{L^1_K L^2_x}.
+ \end{aligned}
+\end{equation}
+Here $\partial=\partial_{t,x}$ and $G$ is any complex locally
+$C^1$ one-form through both faces with finite right norm,
+without an input frequency restriction.
+
+\begin{lemma}\label{lem:cnt-sum}
+Suppose $E\le\varepsilon$. For any such partition of $K$
+into $N$ admissible pieces at $j$, put $n_*=\min(N,\lambda h)$.
+Then for $2<p_t<\infty$, $1/p_t+1/p_x=1/2$,
+\begin{equation}\label{eq:cnt-times}
+ \begin{aligned}
+ \|\Pi Y\|_{L^2_K L^\infty_x}&\lesssim
+    \lambda\sqrt{N\log(1+\lambda h/N)}\, L_K,\\
+ \|\Pi Y\|_{L^{p_t}_K L^{p_x}_x}
+ &\lesssim \lambda^{2/p_t}n_*^{1/p_t} L_K,\\
+ \|\Pi Y\|_{L^{p_t,2}_K L^{p_x}_x}
+ &\lesssim \lambda^{2/p_t}n_*^{1/p_t} L_K
+    \min\{N,1+\log(\lambda h/n_*)\}^{1/2-1/p_t}.
+ \end{aligned}
+\end{equation}
+The unit ball costs $C h^{1/p_t}L_K$ including $p_t=2$,
+with $\lambda=1$ and $j=0$ in \eqref{eq:cnt-fields}.
+If also $X\le1$ and $\gamma\ge\gamma_\sigma$ then
+\begin{equation}\label{eq:cnt-positive}
+ \begin{aligned}
+ z_j&=\sqrt{1+j}\,\mu_j^{-\Delta}c_j,\\
+ X&\lesssim h^{\rho_*} H_\gamma(K)^2+
+              h^{1-\beta}X^\beta\|z\|_{\ell^{r_\sigma}}^2,\\
+ X&\lesssim h^{\rho_*} H_\gamma(K)^2+h\|z\|_{\ell^{r_\sigma}}^{r_\sigma}.
+ \end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+On each piece $I$ the
+\href{transfer.tex}{transfer estimate, Lemmas 2 and 3 and Section 5},
+with Lebesgue time, gives the first and third bounds of
+\eqref{eq:cnt-times} with $N=1$, $d=|I|$ in place of $h$
+and $L_I\le L_K$. The Lorentz norm here is the square root of
+\[
+ 2\int_0^\infty y\,|\{t\in I:\|\Pi Y(t)\|_{p_x}>y\}|^{2/p_t}\,dy .
+\]
+It controls the ordinary norm by summing over dyadic levels
+and using $\ell^2\subset\ell^{p_t}$. Equivalently, by layer cake
+its square is $(2/p_t)\int_0^d (s'^{1/p_t}f^*(s'))^2\,ds'/s'$
+for $f^*$ the decreasing rearrangement of the spatial norm.
+On the ball use the fixed-scale estimate of the same Section 5.
+
+Sum squares at two and use concavity of the logarithm.
+Above two sum ordinary $p_t$ powers and use
+$\sum_I\min(1,\lambda d)\le n_*$. The shared faces have
+zero Lebesgue measure. If $\lambda h\le N$, the spatial
+supremum in time is bounded by $C\lambda^{3/p_t}L_K$
+by the slice estimate in Section 4 of the transfer proof
+and Bernstein, giving the third line directly.
+Otherwise the Lorentz squares add as an upper bound by
+subadditivity of the power $2/p_t$, giving the factor
+$N^{1/2-1/p_t}$. Alternatively split the rearrangement integral
+for all of $K$ at $N/\lambda$. On the first part use the
+same supremum, on the rest apply Hölder in $ds'/s'$ with
+the ordinary $p_t$ estimate. This gives the logarithmic factor.
+
+Divide the last row of $P_j V_j$ by $\lambda$ before squaring
+the first estimate. For the cuts of \eqref{eq:cnt-opt} this gives
+\begin{equation}\label{eq:cnt-block}
+ X_j=\lambda^{2\sigma}\|q_j\|_{L^2_K L^\infty_x}^2
+ \lesssim\lambda^{-\rho_*} c_j^2 N_j\log(1+\lambda h/N_j).
+\end{equation}
+The ball contributes $X_0\lesssim h b_0(K)^2$.
+The kernel for $c_j$ on $\mu_l^\gamma b_l(K)$ equals
+\begin{equation}\label{eq:cnt-envelope}
+ \begin{cases}
+ 2^{-(1-\gamma)(j-l)}, & l\le j,\\
+ 2^{-\gamma(l-j)}, & l>j .
+ \end{cases}
+ \qquad
+ \|c\|_{\ell^2}\lesssim H_\gamma(K).
+\end{equation}
+Both tails are summable after the time suprema.
+
+Use $\log(1+\lambda h/N_j)\le\log(1+\lambda h)$.
+For the constant in \eqref{eq:cnt-opt} use
+$\lambda^{-\rho_*}\log(1+\lambda h)\lesssim h^{\rho_*}$
+since $0<\rho_*<1$ uniformly in the indicated range.
+For the excess count use $\log(1+\lambda h)\lesssim1+j$
+and $\alpha-\rho_*=-2\Delta$. Thus
+\[
+ X=\sum_{j\ge0}X_j\lesssim
+ h^{\rho_*} H_\gamma(K)^2+\sum_{j\ge1}R_j z_j^2 .
+\]
+Apply \eqref{eq:cnt-opt} with $\beta+2/r_\sigma=1$.
+Absorb $X/2$ by Young's inequality for products.
+\end{proof}
+
+\subsection{Finite time exponents}\label{sec:cnt-finite}
+
+Under $E\le\varepsilon$ and $X\le1$ the ordinary estimate and
+the last assertion of Lemma 1 give
+\begin{equation}\label{eq:cnt-finite}
+ \|\Pi V_j\|_{L^{p_t}_K L^{p_x}_x}\lesssim
+ h^{\alpha/p_t}\min(1,(\lambda h)^{(1-\alpha)/p_t})
+       \lambda^{(2+\alpha)/p_t-\gamma}c_j .
+\end{equation}
+This also holds for $G$ with $\lambda^{-\gamma}c_j$ replaced
+by its norm in \eqref{eq:cnt-fields}. For the fixed fields
+$w,\Theta,\Theta(\cdot,e_a),\partial q$ and
+$\gamma\ge(2+\alpha)/p_t$ the entire field has ordinary mixed
+norm at most $C h^{\alpha/p_t} H_\gamma(K)$. At strict
+inequality absolute summation suffices with a gap cost.
+For equality we give the square summation argument.
+
+For $2\le z'<\infty$ and $Z\in L^{z'}$,
+\begin{equation}\label{eq:cnt-spatial}
+ \|Z\|_{z'}^2\lesssim_{z'}\sum_j\|P_j Z\|_{z'}^2.
+\end{equation}
+Telescope $\int|\mathsf S_jZ|^{z'}$ from the ball.
+Taylor expand at $\mathsf S_{j-1}Z$ in real components.
+The integrated remainder costs
+$C\|Z\|_{z'}^{z'-2}\|P_j Z\|_{z'}^2$ by Hölder and bounded
+convolution, with the same estimate for the ball.
+In the linear term write $P_j Z$ as $\lambda^{-1}$ times
+a divergence of smooth multipliers on $P_j Z$, using
+$-\mathrm i\zeta/|\zeta|^2$ with an enlarged annular cutoff,
+$\zeta=\xi/\lambda$. Integration by parts gives cost
+\[
+ C\|Z\|_{z'}^{z'-2}\|P_jZ\|_{z'}\sum_{l<j}2^{l-j}\|P_l Z\|_{z'} .
+\]
+Use discrete Young and divide when the norm is positive.
+One may approximate in $L^{z'}$ by smooth compact functions
+for any finite telescoping sum and then use
+$\mathsf S_j Z\to Z$ in $L^{z'}$. This proves
+\eqref{eq:cnt-spatial}. Apply it with $z'=p_x$ at each time
+and use the triangle inequality in $L^{p_t/2}_K$ and
+\eqref{eq:cnt-envelope}. The fields have the required spatial
+integrability by smoothness of the slope and bounded coefficients.
+At $\gamma=2/3$, $\sigma=1/2$, $p_t=3$, the power in
+\eqref{eq:cnt-finite} is $1/9$. This estimate alone does
+not give a uniform $L^3_K L^6_x$ bound there.
+
+\section{Return to the initial trace}\label{sec:cnt-return}
+
+\begin{lemma}\label{lem:cnt-trace}
+Let $\gamma\ge\gamma_\sigma$ and use \eqref{eq:cnt-data}.
+There is a uniform $c>0$ with the following properties.
+For $\Delta>0$ assume $e_{\rm in}\le c\sqrt{\Delta}$.
+At equality assume $e_{\rm in}+Z_{\rm in}\le c$.
+Then $Q(p+C_p^Tq)\ge3Q_p/4$ on $J$ and
+\begin{equation}\label{eq:cnt-trace}
+ \begin{aligned}
+ E+H_\gamma(J)+W_\gamma(J)&\lesssim e_{\rm in},\\
+ \mathcal I_\sigma(K)&\lesssim h^{\rho_*}e_{\rm in}^2+
+                          h Z_{\rm in}^{r_\sigma}
+ \end{aligned}
+\end{equation}
+for every $K$ as above. If $\Delta>0$ one can replace the
+last term by
+\begin{equation}\label{eq:cnt-gap}
+ C\Delta^{-1/(1-\beta)}
+               h^{1+2\Delta/(1-\beta)}e_{\rm in}^{r_\sigma}.
+\end{equation}
+This proves \eqref{eq:cnt-goal}, with uniform constant in
+its second estimate when $e_{\rm in}\le c\Delta^{1/(2\beta)}$.
+\end{lemma}
+
+\begin{proof}
+First suppose $E\le\varepsilon$ and $\mathcal I_\sigma(J)\le1$.
+Take $\varepsilon$ sufficiently small for the earlier lemmas
+and \href{propagation.tex}{the propagation estimate, Lemma 3}
+with weight margin at least $1/8$. Use the unit weights
+and then $\omega_l=2^{-|l-j|/8}$ separately for each $j$.
+Indeed $1-\gamma-1/8\ge1/8$ and $\gamma-1/8\ge1/8$.
+The exponential in propagation stays bounded since
+$\mathcal I(J)\le1$. It follows for either face that
+\begin{equation}\label{eq:cnt-prop}
+ \begin{aligned}
+ E&\lesssim H_\gamma(J)\lesssim H_\gamma(J)+W_\gamma(J)
+                   \lesssim e_{\rm in},\\
+ c_j(K)^2&\lesssim\sum_l 2^{-|l-j|/4}(a_l^0)^2 .
+ \end{aligned}
+\end{equation}
+For the first line use the slope term in $b_l$ and spatial
+Plancherel with finite overlap and sum one, including the ball.
+For the second, apply Cauchy--Schwarz to the kernel in
+\eqref{eq:cnt-envelope} divided by $\omega_l$, with the
+weight on $b_l(J)\ge b_l(K)$. Its squared row sum is uniformly
+bounded. This is also the envelope estimate in
+\href{propagation.tex}{Section 6 of the propagation proof}.
+
+As $\Delta\le1/12$,
+\[
+ \frac{(1+j)\mu_j^{-2\Delta}}{(1+l)\mu_l^{-2\Delta}}
+ \,2^{-|l-j|/4}
+ \le (1+|l-j|)2^{-|l-j|/12}.
+\]
+Apply discrete Young in $\ell^{r_\sigma/2}$ to the second
+line of \eqref{eq:cnt-prop} after weighting. We obtain
+$\|z\|_{\ell^{r_\sigma}}\lesssim Z_{\rm in}$, which proves
+\eqref{eq:cnt-trace} under the temporary assumptions by
+\eqref{eq:cnt-positive}.
+
+For a strict gap return to the sum with $R_j$ before replacing
+the logarithm by $C(1+j)$. Since $0<2\Delta\le1/6$,
+\[
+ \sup_{\lambda\ge1}\lambda^{-2\Delta}\log(1+\lambda h)
+ \le C\Delta^{-1} h^{2\Delta}.
+\]
+Use $\log(1+y)\le y$ below one and integrate $s'^{2\Delta-1}$
+from one to $y$ above one. By \eqref{eq:cnt-opt} and
+$\|c\|_{\ell^{r_\sigma}}\le\|c\|_{\ell^2}$ we obtain
+\begin{equation}\label{eq:cnt-preabsorb}
+ X\le C h^{\rho_*}e_{\rm in}^2+
+       C\Delta^{-1} h^{1-\beta+2\Delta}X^\beta e_{\rm in}^2 .
+\end{equation}
+Young's inequality gives \eqref{eq:cnt-gap}. The exponent
+of $h$ there exceeds $\rho_*$. The coefficient divided by
+$e_{\rm in}^2$ for positive data is bounded by
+$C(e_{\rm in}^{2\beta}/\Delta)^{1/(1-\beta)}$. This proves
+the asserted gap dependence.
+
+\textbf{Continuity.}
+Exhaust $J$ by intervals starting at $t_0$ in the chosen
+direction. Apply the temporary argument on each interval on
+which both thresholds hold, first taking $K$ to be that
+interval. With $e_{\rm in}\le c\sqrt{\Delta}$ the bound
+in \eqref{eq:cnt-gap} is at most $C c^{r_\sigma}$
+since $r_\sigma/2=1/(1-\beta)$. At equality use
+\eqref{eq:cnt-trace} instead. Choose $c$ so the resulting
+mass is at most $1/2$ and the slope bound is at most
+$\varepsilon/2$. On the initial singleton the quantities are
+$e_{\rm in}$ and zero. Both are continuous in the moving face,
+by slope continuity and uniform convergence of the mass
+integrand from smooth Sobolev bounds and Bernstein. These
+higher bounds do not enter the choice of $c$. Neither threshold
+can be reached for the first time. This proves the estimates
+on $J$ and hence for every $K$ by the preceding argument,
+without a new trace assumption on $K$.
+\end{proof}
+
+\section{Which traces require more information?}\label{sec:cnt-traces}
+
+At equality the condition in Lemma 3 is weaker than a
+weighted square sum with the factor $1+l$ inside that sum.
+For the latter one can also apply propagation directly with
+$\omega_l=((8+\min(l,L))/(8+L))^{1/2}$. The forward step
+is at most $\sqrt{9/8}<2^{1/8}$, so the margin is at least
+$1/8$. Multiply back by $\sqrt{8+L}$ and take the monotone limit.
+The two sequence conditions differ already on
+$a_l^0=(1+l)^{-3/4}$ since $r_\sigma>4$.
+
+Here is a separate unweighted consequence at $\gamma=\gamma_\sigma$.
+Write $r_j'=1+j$ and
+\begin{equation}\label{eq:cnt-shift}
+ \begin{aligned}
+ A_k(K)&\lesssim\sum_l2^{-(1-\sigma)|k-l|}X_l,\\
+ X_j&\lesssim_A c_j^2\left(
+  (r_j')^{1-2A}+
+  (r_j')^{1+2\sigma A}\sum_l2^{-(1-\sigma)|k-l|}X_l\right),\\
+ k&=\max(0,\lfloor\beta j-A\log_2 r_j'\rfloor),\qquad A>0 .
+ \end{aligned}
+\end{equation}
+As before assume $E\le\varepsilon$, $\mathcal I_\sigma(J)\le1$.
+The first inequality is weighted Cauchy--Schwarz in
+\eqref{eq:cnt-convolution}. To see the second use the partition
+\eqref{eq:cnt-fixed} in the first line of \eqref{eq:cnt-times}
+and put $z'=M/\lambda^\beta$. The costs after multiplication
+by $\lambda^{-\alpha}$ are bounded by a constant times
+$\lambda^{-\alpha}+h(z')^2+(z')^{-2\sigma}A_k(K)$.
+Outside a finite range $z'\simeq(r_j')^{-A}$.
+On the clipped range use $N\log(1+\lambda h/N)\le\lambda h$.
+At $\sigma=1/2$ these are precisely the powers $1-2A,1+A$.
+Keeping one fixed shift through two further substitutions,
+the product of the two large factors and the terminal small
+factor has net power $2(1+A)+1-2A=3$ along comparable indices.
+We use the crossing at each step instead.
+
+\begin{lemma}\label{lem:cnt-chain}
+Let $\gamma=\gamma_\sigma$. For integers $d_*,m_*\ge1$ put
+\begin{equation}\label{eq:cnt-depth}
+ a=1/\beta,\qquad B_0'=0,\qquad B_{i+1}'=a(1+B_i'),\qquad
+ p_i'=(1+B_i')/2,\qquad
+ C_*= (d_*+1)a^{2d_*}+m_*a^{d_*}.
+\end{equation}
+There is a uniform constant $C_1$ with the following property.
+Test for $d_*$ indices $n_i\ge m_*$ on the initial face with
+\begin{equation}\label{eq:cnt-chain}
+ \begin{aligned}
+ a_{n_i}^0&\ge[2a^i(1+n_i)]^{-p_i'}
+                   &&(1\le i\le d_*),\\
+ \tfrac12&\le n_{i+1}/n_i\le\tfrac45,\quad
+ |n_{i+1}-\beta n_i|\le C_1 a^{i+1}\log_2(2+n_i)
+                   &&(1\le i<d_*).
+ \end{aligned}
+\end{equation}
+If there is no such list and $e_{\rm in}\le c/\sqrt{C_*}$
+for a uniform small $c$, then on the given graph
+\begin{equation}\label{eq:cnt-sparse}
+ H_\gamma(J)+W_\gamma(J)\lesssim e_{\rm in},\qquad
+ X_j\lesssim C_* h^\alpha c_j^2,\qquad
+ X\lesssim C_* h^\alpha e_{\rm in}^2 .
+\end{equation}
+The constants are independent of $d_*,m_*$.
+\end{lemma}
+
+\begin{proof}
+Work under the two temporary hypotheses of Lemma 3.
+Choose the data small enough so $c_l\le1$ by
+\eqref{eq:cnt-prop}. Set $Y_l=h^{-\alpha}X_l$ and
+$g_*(y)=y^{-\alpha}\log(1+y)$. For every $l\ge1$,
+\begin{equation}\label{eq:cnt-step}
+ Y_l\lesssim c_l^2\left(g_*(2^lh)+
+        (1+l)h^{1-\beta-\alpha} A_k(K)^\beta\right),
+\end{equation}
+where the second term occurs only at an interior crossing
+in the proof of Lemma 1. Use \eqref{eq:cnt-block}.
+Thus $Y_l\lesssim(1+l)c_l^2$, including the ball.
+For $R=1+j$ and $k\le j$ the first line of \eqref{eq:cnt-shift}
+now gives $A_k(K)\lesssim h^\alpha R$. Hence
+$Y_j\le C c_j^2$ if $h\le R^{-8}$, since
+$1+\beta-8(1-\beta)(1-\alpha)\le0$.
+
+Take $R\ge C_2 C_*$ for a sufficiently large uniform $C_2$
+and suppose $Y_j>L c_j^2$ for a large fixed $L$.
+Thus $h>R^{-8}$. Starting with $j_0=j$, we construct
+$j_i$ with $X_{j_i}\ge L R^{-B_i'}$ for $1\le i\le d_*$.
+We maintain $|j_i-\beta^i j|\lesssim a^i\log_2 R$.
+Indeed $1+B_i'\lesssim a^i$, and $R/(a^{2d_*}\log_2 R)$
+can be made uniformly large by increasing $C_2$. This follows
+at the lower bound $C_2(d_*+1)a^{2d_*}$ and then by monotonicity.
+Consequently, whenever $j_i\ge\beta^i j/2$,
+\[
+ g_*(2^{j_i}h)\le R^{-B_i'}
+\]
+by the exponential decay at large $j_i$ and $h>R^{-8}$.
+
+At $i=0$ use the assumed ratio. At $i\ge1$ use
+$Y_{j_i}\ge X_{j_i}\ge L R^{-B_i'}$ and $c_{j_i}\le1$.
+For $i<d_*$ equation \eqref{eq:cnt-step} forces a crossing
+with
+\[
+ A_k(K)\ge c' L^a R^{-B_{i+1}'},\qquad
+ |k-\beta j_i|\lesssim a^{i+1}\log_2 R .
+\]
+Here $1+j_i\le 2R$ and
+$F_{j_i k}=2^{2ak-2j_i}h/A_k(K)\in(1/16,1]$.
+For the location use also $A_k(K)\lesssim1$.
+In \eqref{eq:cnt-shift} the contribution outside
+$|l-k|\le B_{i+1}'\log_2 R/(1-\sigma)$ costs
+$O(R^{-B_{i+1}'})$ since $\sum_l X_l\le1$.
+Summability of the kernel inside gives the desired
+$X_{j_{i+1}}$ by choosing $L$ large, since $a\ge3/2$.
+This gives $|j_{i+1}-\beta j_i|\lesssim a^{i+1}\log_2 R$
+with a uniform constant.
+Summing the errors with factors $\beta^{i-l}$ for steps
+ending at $l\le i$ proves the claimed location at level $i$.
+The same choice of $C_2$ therefore suffices at every step.
+
+We have $c_{j_i}^2\gtrsim L R^{-2p_i'}$ for $i\ge1$.
+Use \eqref{eq:cnt-prop} within $8p_i'\log_2 R$ of $j_i$.
+The rest of the weighted sum costs $O(R^{-2p_i'})$ by
+$\|a^0\|_{\ell^2}\lesssim1$. Thus some $n_i$ in that window
+has $a_{n_i}^0\ge R^{-p_i'}$. In particular
+$|n_i-\beta^i j|\lesssim a^i\log_2 R$. Increase $C_2$ so this
+error is at most $\beta^i j/20$. Then $n_i\ge m_*$,
+$2a^i(1+n_i)\ge R$, $\log_2 R\lesssim\log_2(2+n_i)$ and
+the ratios lie in $[1/2,4/5]$. This proves \eqref{eq:cnt-chain},
+a contradiction.
+
+For smaller $R$ use the crude $Y_j\lesssim R c_j^2$.
+Sum with \eqref{eq:cnt-envelope} and use \eqref{eq:cnt-prop}.
+Choosing $e_{\rm in}\le c/\sqrt{C_*}$ improves both bootstrap
+bounds as in Lemma 3. The condition on the single initial face
+is unchanged throughout this argument.
+\end{proof}
+
+For example, suppose the nonzero $a_l^0$ are covered by $N$
+index intervals of diameter at most $w_*$ and the ball range
+$[0,w_*]$. Take $d_*=N+1$ and $m_*>5(w_*+1)$. No interval
+can contain two successive indices of \eqref{eq:cnt-chain}
+or any two of them, since each gap exceeds $w_*$.
+This works with arbitrary annulus locations and separation.
+No support restriction at positive time was used.
+
+\section{A numerical test and the remaining questions}\label{sec:cnt-test}
+
+Consider just the scalar length and wave budgets, the positive
+slope estimates \eqref{eq:cnt-block} and the envelope.
+Fix $\sigma$ with $\gamma_\sigma\le3/4$.
+We test at $\Delta=0$ and, if $\gamma_\sigma<3/4$, also
+at a sequence of positive gaps. Let $a=1/\beta$.
+Choose $L\ge2$, $0<\delta<1/4$, and define
+\begin{equation}\label{eq:cnt-numbers}
+ S_i=\delta\,64^{i-L},\quad n_1=0,\quad
+ n_{i+1}=\left\lceil a n_i+\tfrac12\log_2(1/S_i)\right\rceil
+ \quad(1\le i<L),\qquad R=1+n_L ,
+\end{equation}
+using the same formula for $S_L$. Let $\Delta=0$ or $1/R$
+when allowed. On a unit interval take the following constant
+nonnegative numbers, zero at other indices,
+\[
+ \mu_{n_i}^{2\sigma}d_{n_i}^2=S_i,\qquad
+ (\mu_{n_i}^{\gamma} b_{n_i})^2=(a_{n_i}^0)^2=
+                   S_i^{1-\beta}/(1+n_i).
+\]
+Thus $X_{n_i}(I)=|I|S_i$ for every restriction. Define $A_k,c_j$
+by the same formulas with these numbers. The envelope in
+\eqref{eq:cnt-prop} holds by \eqref{eq:cnt-envelope} and
+Cauchy--Schwarz. The ball satisfies $d_0\le b_0$.
+The scalar Bernstein test $d_l\lesssim\mu_l^{1/2}b_l$
+holds since $1/2+\sigma-\gamma$ is bounded below by a
+positive constant.
+
+Take $j=n_i$ for $i>1$ and $P=\mu_{n_{i-1}}$.
+For $M\ge P$ the length restriction gives $d\lesssim\lambda/P^2$.
+For $M<P$ the preceding input contributes at least
+$M P^{-\sigma}\sqrt{S_{i-1}}$ to $\Lambda_k$, so the wave
+budget gives $d\lesssim P^{2\sigma}/(\lambda S_{i-1})$.
+Since $P^2\simeq\lambda^{2\beta}S_{i-1}^\beta$, in either case
+$d\le C\lambda^{-\alpha}S_{i-1}^{-\beta}$. The function
+$d/\log(1+\lambda d)$ increases. At this upper length
+the logarithm is at least $c'(1+j)$, so on every admissible piece
+\begin{equation}\label{eq:cnt-numeric-test}
+ \frac{d S_i}{\log(1+\lambda d)}
+ \lesssim \lambda^{-\alpha}\frac{S_i^{1-\beta}}{1+j}
+ \lesssim\lambda^{-\rho_*} c_j^2 .
+\end{equation}
+We used $S_i/S_{i-1}=64$ and $2^{2j\Delta}\le4$.
+This even permits changing $M$ between pieces. Adding gives the
+numerical version of \eqref{eq:cnt-block} for every such partition.
+
+For $L$ large,
+\begin{equation}\label{eq:cnt-numeric-size}
+ X\simeq\delta,\qquad
+ H_\gamma^2=\sum_l(a_l^0)^2\simeq\delta^{1-\beta}/R,\qquad
+ Z_{\rm in}^{r_\sigma}\simeq\delta .
+\end{equation}
+For the middle comparison take $\delta$ fixed or
+$\delta=L^{-1}a^{-vL}$ with fixed $v\ge0$.
+Indeed $1+n_i\simeq_v L a^{i-2}$ for $i\ge2$, by iterating
+\eqref{eq:cnt-numbers}. The first increment is comparable to
+$L$ and every later additive increment is $O_v(L)$.
+Thus the sum from $i=2$ is controlled by its last term
+since $a/64^{1-\beta}<1$. The initial contribution has ratio
+at most $C_v L (a/64^{1-\beta})^{L-1}$ to the last.
+The third comparison follows from $(1-\beta)r_\sigma/2=1$.
+
+At $\Delta=0$ take $\delta$ small and fixed. The unweighted
+square sum tends to zero while the mass stays comparable to
+$\delta$. For positive gaps take any $\kappa'<1/(2\beta)$.
+Choose $0<v<1/\beta$ so
+$2\kappa'<1+v(1-\beta)$. With the varying choice of $\delta$
+and $\Delta=1/R$, we get
+\[
+ H_\gamma=o(\Delta^{\kappa'}),\qquad
+ X/H_\gamma^2\simeq R\delta^\beta\longrightarrow\infty .
+\]
+Thus the gap power for a uniform quadratic estimate is sharp
+for these scalar tests. They prescribe no Cauchy evolution
+and give no lower bound on the norm of a graph solution.
+
+This completes the mass estimate for the strict range on a
+given graph. The unweighted question on that same graph at
+$\sigma=1/2$, $\gamma=2/3$ is whether
+\[
+ \sum_{j\ge0}\mu_j\|P_jq\|_{L^2_J L^\infty_x}^2
+       \lesssim H_{2/3}(J)^2
+\]
+under the two temporary bounds without a restriction on
+\eqref{eq:cnt-chain}. The estimates here leave it open.
+For the strict result the next step is to propagate higher
+derivatives under the lower bounds above. Construction and
+comparison of different graphs require additional arguments.
+
+\end{document}

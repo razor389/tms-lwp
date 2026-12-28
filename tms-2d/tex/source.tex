@@ -1,0 +1,601 @@
+\section{Increments of the Codazzi source}\label{sec:src}
+
+Work on the smooth exact graph of Section~\ref{sec:reconstruction}
+with the same $J,E,\mathcal I(J)$ and the norms
+\eqref{eq:reconnorm}. We prove \eqref{eq:reconnext}
+and determine when the estimate can use just the
+slope block at the current index. Put
+\[
+ \kappa=\ell_0=\frac{p_0}{\sqrt{Q_p}\sqrt{1+|p_{\rm sp}|^2}} .
+\]
+This follows from \eqref{eq:chart}. The time component
+of the tilt governs the extra term.
+
+Use the approximants $F_l$ of Section~\ref{sec:reconinverse}
+for $F_{\rm src}=\mathcal S$ or $F_{\rm src}=\varrho\mathcal S$.
+Write
+$\Theta^{[l]}$ for the solved expression there,
+$w^{[l]}_{ab}=\Theta^{[l]}(e_a^{(l)},e_b^{(l)})$ and
+$\Delta_l V=V_l-V_{l-1}$ for an increment, with
+$F_{-1}=\Theta^{[-1]}=w^{[-1]}=0$. Thus $\Delta_l F$
+denotes $F_l-F_{l-1}$ for the chosen source. The height
+itself is denoted by $F$. On a slice $t\in J$ put
+\begin{equation}\label{eq:srcnorm}
+\begin{aligned}
+ [V]_{l,r}&=\|V(t)\|_r+\mu_l^{-1}
+              \sum_{\alpha=0}^2\|\partial_\alpha V(t)\|_r,\\
+ b_l&=\mu_l^{-\sigma}h_l,\qquad
+ \mathcal T_j=\sum_{m>j}\mu_m^2\|q_m(t)\|_2^2 .
+\end{aligned}
+\end{equation}
+Write $[V]^x_{l,r}$ when only spatial derivatives are
+included. Use $dx$, positive component norms and one-sided
+derivatives at the faces. The numbers $b_l$ use all of $J$.
+Recall $B_{\le l}^2=\sum_{k\le l}\mu_k\|q_k(t)\|_\infty^2$.
+
+\begin{proposition}\label{prop:srcinc}
+For $l\ge0$, $1/3\le\sigma\le7/8$, uniformly in the plane,
+$t,J$ and all higher norms,
+\begin{equation}\label{eq:srcbasic}
+ [\Delta_l w^{[\cdot]}]_{l,2}\lesssim b_l,\qquad
+ [\Delta_l F]^x_{l,2}\lesssim B^2 b_l .
+\end{equation}
+The full derivative satisfies both estimates
+\begin{equation}\label{eq:srcmain}
+\begin{aligned}
+ [\Delta_l F]_{l,2}&\lesssim B^2 b_l+
+                    |\kappa| B_{\le l}^2\mathcal T_l,\\
+ [\Delta_l F]_{l,2}&\lesssim b_l
+          \big(B^2+\mu_l^{-3/2}B_{\le l}|\kappa|^5 E^6\big).
+\end{aligned}
+\end{equation}
+For any $j\ge l$ with $|\kappa| E\mu_j^{1/6}\le\mu_l^{1/2}$
+one can replace $\mathcal T_l$ by $\mathcal T_j$ and $E^6$
+by $E_{>j}^6$ as defined in \eqref{eq:srcsplit}.
+\end{proposition}
+
+For $p_0=0$ the spatial bound thus extends to the time
+derivative. We will test both costs in \eqref{eq:srcmain}
+at every cutoff, including the ball.
+
+\subsection{The two differentiated slots}\label{sec:srcslots}
+
+Fix a frame index $b$ and write $w_a=w_{ab}$.
+In $e_c w_a$ the term $(\bD_{e_c}\Theta)(e_a,e_b)$
+is symmetric in $c,a$ by Codazzi and has zero $m^{ca}$
+trace by minimality and \eqref{eq:gauss}. Hence
+$\mathcal S=(m^{ca}e_c w_a,e_c w_a-e_a w_c)$ is the
+trace and difference in $c,a$ of
+\begin{equation}\label{eq:srcslots}
+ \Theta(\bD_{e_c}e_a,e_b)+\Theta(e_a,\bD_{e_c}e_b).
+\end{equation}
+This involves the full covariant derivative in each slot.
+
+For $v=s_k$, recall the arrays $Y_k,D_{\alpha,k}$
+of Section~\ref{sec:projectionframe}. Put
+$D_k=(D_{\alpha,k})_{\alpha=0}^2$ and
+$C(G)=(m^{-1}G)^{-1/2}$. The Gram normalization
+\eqref{eq:gramframe} gives the matrix of columns
+\begin{equation}\label{eq:srck}
+\begin{aligned}
+ K_{\alpha,k}&=\bD^v_\alpha e^{(k)}
+   =D_{\alpha,k} C_k+Y_k\,dC_{\mathsf G_k}[\partial_\alpha\mathsf G_k],\\
+ \partial_\alpha\mathsf G_k&=D_{\alpha,k}^T\bg_vY_k+
+                       Y_k^T\bg_vD_{\alpha,k}.
+\end{aligned}
+\end{equation}
+This is linear in $D_{\alpha,k}$ with smooth coefficients
+in $s_k,Y_k$. In particular it retains the actual
+$\partial_t s_k=\mathsf S_k\partial_tq$.
+
+Use \eqref{eq:solved} in $\Theta=a_q\partial q$ before
+substituting $s_k$. Thus, for smooth matrices $\mathsf J^i$
+and a smooth family of bilinear maps $\mathfrak A$,
+\begin{equation}\label{eq:srcapprox}
+ \Theta^{[k]}=\mathsf J^i(s_k)\partial_i s_k,\qquad
+ F_k=\mathfrak A(s_k,Y_k)[D_k,\Theta^{[k]}].
+\end{equation}
+Here $\mathfrak A$ takes the contractions in \eqref{eq:srcslots}
+using \eqref{eq:srck}, with the chosen factor $1$ or
+$\varrho_v=Q_p^{-1/2}/a_v$. In graph coordinates
+$\varrho_q\,dt\,dx=n\,dt\,d\mu_g$. The density goes into
+the coefficient before differencing.
+
+The two uses of the time row are distinct. The cutoffs
+preserve the exact differential, so the connection is
+that of $\bg_v$. The solved form at this same cutoff
+need not be its second fundamental form. As $k$ tends
+to infinity the two forms agree in the limit. Smooth
+convergence in Section~\ref{sec:gramframe} and convergence
+of the differentiated slopes in every spatial Sobolev
+norm give $w^{[k]}\to w$ and $F_k$ tending to the chosen
+source, also in $C(J,L^2)$ with every fixed derivative.
+
+\subsection{Two high frequencies returning below the cutoff}\label{sec:srcsplit}
+
+Fix $l$, $\mu=\mu_l$. Choose any $j\ge l$ with
+\begin{equation}\label{eq:srcsplit}
+ |\kappa| E\mu_j^{1/6}\le\mu^{1/2},\qquad
+ E_{>j}^2=\sum_{m>j}\mu_m^{8/3}\|q_m(t)\|_2^2 .
+\end{equation}
+In particular $j=l$ is allowed for small $e_*$.
+We separate a part of $\partial_t^2s_k$ using the same
+$j$ for all $0\le k\le l$. Write $z=\partial_x q_{\rm t}$,
+$W_{ih}=\partial_i\partial_h F$ and set
+\[
+ \mathcal Q(q)=(\tr W)^2-|z|^2,\qquad
+ G_k=-4\kappa\,\mathsf S_k\mathcal Q(q-s_j)\,dt,\quad G_{-1}=0 .
+\]
+Here $\mathcal Q$ uses only spatial derivatives of its
+argument. By \eqref{eq:solved},
+$\partial_t q_{\rm t}=\tr W+O(|q|\,|\partial_x q|)$.
+Thus \eqref{eq:twicetime} and \eqref{eq:tiltterm} give
+\[
+ \partial_t^2 s_k=-4\kappa\,\mathsf S_k\mathcal Q(q)\,dt
+                         +O_{L^\infty}(\mu_k^{3/2}B).
+\]
+Indeed both spatial divergences cost $C\mu_k\Lambda_k$
+by Section~\ref{sec:cutoffrates}. The cubic remainder
+costs $C\min(B,E)E^2\mu_k^{4/3}$ by \eqref{eq:localmean}.
+
+Order the two input indices $n\le m$. In the difference
+from the retained product we have $n\le j$. Put the
+lower derivative in $L^\infty$ and the other in $L^2$.
+The $L^2$ kernel norm of $\mathsf S_k$ gives a cost
+\[
+ C|\kappa|\mu_k\sum_{n\le j}\mu_n^{1/2} B
+       \sum_{m\ge n} E\mu_m^{-1/3}
+ \lesssim |\kappa|\mu_k B E\mu_j^{1/6}
+ \le \mu_k\mu^{1/2} B
+\]
+up to a fixed constant. Other second derivatives have
+a spatial index, so \eqref{eq:blocktime} and Bernstein
+apply. With $\delta_{\alpha0}$ the Kronecker symbol,
+\begin{equation}\label{eq:srcreg}
+ \|\partial_{\alpha\beta}s_k-
+    \delta_{\alpha0}\delta_{\beta0}G_k\|_\infty
+      \lesssim\mu_k\mu^{1/2}B .
+\end{equation}
+Finally
+\begin{equation}\label{eq:srchigh}
+ \|G_k\|_2\lesssim |\kappa|\mu_k\mathcal T_j
+\end{equation}
+by $L^1$ to $L^2$ on the output and finite overlap on
+the inputs. Both kernel estimates include $k=0$.
+
+\subsection{Differentiation of the recurrence}\label{sec:srcreg}
+
+Keep the notation of Section~\ref{sec:cutoffrates}, with
+$d_k=\|q_k\|_\infty$. Put
+\[
+ L_k=\min(\mu_k^{1/2}B,E\mu_k^{2/3}),\qquad
+ \Lambda_l^x=\sum_{k\le l}\mu_kd_k\lesssim
+      \min(L_l,\mu^{1/2}B_{\le l}).
+\]
+For $k=l,l-1$, the bounds in \eqref{eq:framejets} and
+spatial Bernstein, also on $\partial_t s_k$, give
+$[\partial_x s_k]_{l,\infty}\lesssim L_l$.
+Smooth coefficients of $(s_k,Y_k)$ are bounded in
+$[\,\cdot\,]_{l,\infty}$. Their increments cost
+$C b_l/\mu$ in $[\,\cdot\,]_{l,2}$ by \eqref{eq:projectstep}
+and the mean value formula, since $[q_l]_{l,2}\le b_l/\mu$.
+Using $L_l\le E\mu$ in \eqref{eq:srcapprox} yields
+\begin{equation}\label{eq:srcform}
+\begin{aligned}
+ [\Theta^{[k]}]_{l,\infty}&\lesssim L_l,\qquad
+ \|\Theta^{[k]}\|_\infty\lesssim\Lambda_l^x,\\
+ [\Delta_l\Theta^{[\cdot]}]_{l,2}
+      +[\Delta_l w^{[\cdot]}]_{l,2}&\lesssim b_l .
+\end{aligned}
+\end{equation}
+
+In differentiating \eqref{eq:framerecurrence}, first
+omit just the $G_k$ terms in \eqref{eq:srcreg}. Denote
+these estimates by a prime on the scaled norm, leaving
+values and spatial derivatives unchanged. This is a
+linear splitting of the second derivatives of $s_k$.
+We have $\|D_k\|_\infty\lesssim\min(B^2,E L_k)$ by
+\eqref{eq:partialconnection}. At each $k\le l$, after
+the transition $P\partial D_{k-1}$ the remaining terms
+are bounded in $L^\infty$ by
+\[
+ C\big(L_k\|D_{k-1}\|_\infty+L_k^2+
+                      d_k\mu_k\mu^{1/2}B\big).
+\]
+Indeed $\|\partial q_k\|_\infty\lesssim L_k$ and every
+second derivative retains $q_k$. The transition products
+are bounded. Since $\sum_{k\le l}L_k^2\lesssim L_l^2$
+and $\Lambda_l^x\lesssim L_l$, the sum after scaling costs
+\[
+ C\mu^{-1}(L_l^2+\Lambda_l^x\mu^{1/2}B)
+       \lesssim \min(B^2,E\mu^{1/2}B).
+\]
+Together with the bounds on the values this gives
+\begin{equation}\label{eq:srcconn}
+\begin{aligned}
+ [D_l]'_{l,\infty}+[D_{l-1}]'_{l,\infty}
+   &\lesssim\min(B^2,E\mu^{1/2}B),\\
+ [\Delta_l D]'_{l,2}&\lesssim (b_l/\mu)\mu^{1/2}B .
+\end{aligned}
+\end{equation}
+For the last line subtract $D_{l-1}$ in the recurrence
+and put $q_l$ in scaled $L^2$. The remaining differentiated
+factors $D_{l-1},\partial s_l,\partial s_{l-1}$ cost
+$C\mu^{1/2}B$ in the primed supremum norm.
+
+\subsection{The contribution of the time row}\label{sec:srcrow}
+
+Telescope the coefficient, connection and form in
+\eqref{eq:srcapprox}. By \eqref{eq:srcform} and
+\eqref{eq:srcconn} their costs in order are
+\begin{equation}\label{eq:srcproduct}
+ [\Delta_l F]'_{l,2}
+ \lesssim b_l\big(\mu^{-1}B^2 L_l+
+            \mu^{-1}\mu^{1/2}B L_l+B^2\big)
+ \lesssim b_l B^2 .
+\end{equation}
+This proves \eqref{eq:srcbasic}. To restore the omitted
+terms write $\mathcal H_k$ for the contribution to
+$\partial_t D_{0,k}$, with $\mathcal H_{-1}=0$. At
+level $k$ put $v=s_k$, $v_-=s_{k-1}$ and $Y_-=Y_{k-1}$.
+By \eqref{eq:framerecurrence},
+\begin{equation}\label{eq:srcreturn}
+\begin{aligned}
+ \mathcal H_k={}&(I_3-U_v\otimes q_k)\mathcal H_{k-1}\\
+ &+\big(a_{v_-}^2(H_v q_k)\otimes G_{k-1}
+              -a_v^2(H_v G_k)\otimes q_k\big)Y_- .
+\end{aligned}
+\end{equation}
+In $\mathfrak A_k=\mathfrak A(s_k,Y_k)$ insert
+$\mathcal H_k$ in the time row of $D_k$ with zero
+spatial rows. The omitted part of $\partial_t F_k$ is
+exactly $\mathfrak A_k[\mathcal H_k,\Theta^{[k]}]$.
+The solved form and the coefficient need only first
+time derivatives of the cutoffs.
+
+For $k\le l$ the product bound and \eqref{eq:srchigh}
+give
+\[
+ \|\mathcal H_k\|_2\lesssim
+       |\kappa|\Lambda_l^x\mathcal T_j,\qquad
+ \|\Delta_l\mathcal H\|_2\lesssim
+       |\kappa|\mu d_l\mathcal T_j .
+\]
+For the second inequality use the last step of the
+recurrence and $\Lambda_l^x\lesssim\mu$.
+By \eqref{eq:projectstep} and spatial Bernstein,
+\[
+ \|\Delta_l\mathfrak A\|_\infty\lesssim d_l,\qquad
+ \|\Delta_l\Theta^{[\cdot]}\|_\infty\lesssim\mu d_l .
+\]
+Thus in the increment, with the factor $\mu^{-1}$,
+the three costs are bounded by
+\[
+ C|\kappa|\mathcal T_j
+ \big(\mu^{-1}d_l(\Lambda_l^x)^2+
+             d_l\Lambda_l^x+\Lambda_l^x d_l\big).
+\]
+Together with \eqref{eq:srcproduct} this proves
+\begin{equation}\label{eq:srctail}
+ [\Delta_l F]_{l,2}\lesssim B^2 b_l+
+                    |\kappa|d_l\Lambda_l^x\mathcal T_j .
+\end{equation}
+Since $d_l\Lambda_l^x\lesssim B_{\le l}^2$, this gives
+the first line of \eqref{eq:srcmain} and \eqref{eq:reconnext}.
+
+\subsection{An estimate with a single block}\label{sec:srcsingle}
+
+We estimate the same terms with $q_l$ in $L^2$. Put
+$R_{k,j}=(\mu_k E_{>j})^{6/5}B^{4/5}$. We claim
+\begin{equation}\label{eq:srcmean}
+ \|G_k\|_\infty\lesssim |\kappa|R_{k,j}.
+\end{equation}
+In the weighted $L^2$ norm of \eqref{eq:localmean} with
+$M_c=\mu_k$, an input $\partial_x q_m$, $m>j$, costs
+at most
+\[
+ C\min(\mu_m^{1/2}B,\ \mu_k E_{>j}\mu_m^{-1/3}).
+\]
+Use respectively the integral and the supremum of the
+translated weight. Split the geometric sums at
+$\mu_m=(\mu_k E_{>j}/B)^{6/5}$, allowing an empty lower
+range. Squaring gives \eqref{eq:srcmean} by domination of
+the absolute kernel. If either norm vanishes then $G_k=0$.
+
+By \eqref{eq:srcreturn}, for $k\le l$,
+\begin{equation}\label{eq:srcgeometric}
+\begin{aligned}
+ \|\mathcal H_k\|_\infty
+   &\lesssim |\kappa|\sum_{i\le l}d_i R_{i,j}
+    \lesssim |\kappa| R_{l,j}\min(E,\mu^{-1/2}B_{\le l}),\\
+ \|\Delta_l\mathcal H\|_2
+   &\lesssim |\kappa| R_{l,j}\,b_l/\mu .
+\end{aligned}
+\end{equation}
+Indeed $\sum d_i\lesssim E$. The other bound follows
+from $d_i\le\mu_i^{-1/2}B_{\le l}$ for $i\le l$ and the
+summable weight $2^{-7(l-i)/10}$. For the increment
+put $q_l$ in $L^2$ and use the first bound on
+$\mathcal H_{l-1}$.
+
+For the coefficient and form differences use respectively
+$C b_l/\mu$ and $C b_l$ in $L^2$, with the first line
+of \eqref{eq:srcgeometric}. For the connection difference
+use the second line and $\|\Theta^{[l]}\|_\infty\lesssim
+\mu^{1/2}B_{\le l}$. Restoring $\mu^{-1}$ gives
+\begin{equation}\label{eq:srcinterpolate}
+ [\Delta_l F]_{l,2}\lesssim b_l\big(B^2+
+          |\kappa|\mu^{-3/2} B_{\le l} R_{l,j}\big).
+\end{equation}
+Since
+\[
+ |\kappa|\mu^{-3/2}R_{l,j}
+    = B^{4/5}\big(\mu^{-3/2}|\kappa|^5 E_{>j}^6\big)^{1/5},
+\]
+weighted arithmetic-geometric mean proves the second
+line of \eqref{eq:srcmain} even with $E_{>j}$ in place
+of $E$. Finite overlap gives $E_{>j}\lesssim E$.
+This completes Proposition~\ref{prop:srcinc}.
+
+\subsection{Testing the two costs}\label{sec:srctest}
+
+The pointwise bound $\|\partial_t^2s_k\|_\infty
+\lesssim\mu_k^{3/2}B$ fails by \eqref{eq:timejet}.
+It remains to see whether the offending term survives
+the Gram normalization, the contraction and the difference
+of consecutive levels.
+
+\begin{proposition}\label{prop:srcsharp}
+Fix $C\ge1$. Suppose either bound
+\begin{equation}\label{eq:srctrial}
+\begin{aligned}
+ [\Delta_l F]_{l,2}
+   &\le C B^2\big(b_l+\Psi(p,\mu,E)\mathcal T_l\big),\\
+ [\Delta_l F]_{l,2}
+   &\le C b_l\big(B^2+B\Phi(p,\mu,E)\big)
+\end{aligned}
+\end{equation}
+holds on the class of Proposition~\ref{prop:srcinc} for
+a nonnegative function $\Psi$ or $\Phi$, respectively.
+For every admissible plane, $\mu=2^l$ with $l\ge0$
+and sufficiently small $\varepsilon>0$, the corresponding
+necessary condition is
+\begin{equation}\label{eq:srccost}
+ \Psi(p,\mu,\varepsilon)\gtrsim_C|\kappa|,\qquad
+ \Phi(p,\mu,\varepsilon)\gtrsim_C
+             \mu^{-3/2}|\kappa|^5\varepsilon^6 .
+\end{equation}
+This holds for either density, even testing only the
+divergence in column one at a time face.
+\end{proposition}
+
+Take $\kappa\ne0$. We will prescribe $E=\varepsilon$
+exactly. Use real Schwartz functions of $y\in\mathbb R^2$.
+Choose $r_0>1$ close to one and an even $f$ with $f(0)=1$,
+nonnegative Fourier transform supported sufficiently near
+zero in $|\xi|<1/8$. Put
+\[
+ \psi_*(y)=f(y)(\sin(r_0y^1)-\cos(r_0y^1)),\qquad
+ \widehat\psi=\widehat{\psi_*}/\chi_0
+\]
+on the support, extending by zero. We choose the bumps
+inside $1<|\xi|<2$ where $\chi_0>1/2$, possible by
+continuity. Then $\mathsf S_l$ applied to $\psi(\mu x)$
+gives $\psi_*(\mu x)$ and all preceding cutoffs vanish.
+We use the profile
+\begin{equation}\label{eq:srcprofile}
+ \mathcal P(y)=\sum_i\partial_i\psi_*\,\partial_{i1}\psi_*
+                       +\partial_1\psi_*\,\Delta_y\psi_* .
+\end{equation}
+Since $\partial_y f(0)=0$ and the Hessian of $f$ at zero
+is negative semidefinite, $\mathcal P(0)\ge2r_0^3$.
+Here $\Delta_y$ denotes the flat spatial Laplacian.
+
+\subsection{Height and velocity at separated frequencies}\label{sec:srcdata}
+
+Fix $\mu$, and take $M\gg1$, $0<\alpha\mu^{1/3}\ll1$.
+Write $y=\mu x$ and put
+\begin{equation}\label{eq:srcdata}
+\begin{aligned}
+ d&=\alpha M^{-4/3},\quad A=\alpha M^{-5/6},\quad
+       \mathfrak h=2\kappa d^2 M^2,\\
+ F(0,x)&=\mu^{-1} A\psi(y),\qquad
+ q_{\rm t}(0,x)=d f(y)\cos(M y^1).
+\end{aligned}
+\end{equation}
+The slope is supported in frequency below $2\mu M$.
+By scaling in two dimensions and finite overlap,
+\begin{equation}\label{eq:srcscale}
+\begin{aligned}
+ \|q(0)\|_{H^{4/3}}&\simeq\mu^{1/3}\alpha,\qquad
+ \|q(0)\|_2\simeq\mu^{-1}A,\\
+ B(0)&\simeq B_{\le l}(0)\simeq\mu^{1/2}A,\qquad
+ \mathcal T_l(0)\simeq\alpha^2 M^{-2/3}.
+\end{aligned}
+\end{equation}
+Indeed the two velocity bumps have size $d$ and
+$M^{1/2}d=A$. The $l$th slope block on the face is
+$A\zeta(y)$ with $\zeta=(0,\partial_y\psi_*)$.
+Only boundedly many levels meet either band. All velocity
+frequencies lie above the support of $\mathsf S_l$.
+
+Apply Section~\ref{sec:reconrealize} with frequency $2\mu M$.
+On either half of $|t|\le c/(2\mu M)$ we have
+\[
+ E\simeq\mu^{1/3}\alpha,\qquad
+ \mathcal I(J)\lesssim\alpha^2 M^{-2/3},\qquad b_l\simeq A .
+\]
+For the last bound, the separate mass of $q$ in
+Section~\ref{sec:reconenergy} gives
+$\sup_J\|q\|_2\lesssim A/\mu$. In \eqref{eq:solved}
+differentiate the output for the constant matrix and
+use the $L^1$ to $L^2$ projection on the remainder. Thus
+\[
+ \|P_l\partial_t q\|_2\lesssim
+ \mu\|q\|_2+\mu\|q\|_2\|\partial_x q\|_2\lesssim A .
+\]
+Spatial Bernstein and the trace of $q_l$ give the claim,
+including the separate suprema over the whole interval.
+
+At fixed $\mu,M$ the series \eqref{eq:reconseries} is
+continuous in $\alpha$ in $C(J,H^{4/3})$ by uniform
+convergence, including at zero. Thus for small
+$\varepsilon$ we can arrange $E=\varepsilon$ with
+$\alpha\simeq\varepsilon\mu^{-1/3}$ by the intermediate
+value theorem. All comparison constants are uniform.
+
+\subsection{The second time derivative in the frame}\label{sec:srcjet}
+
+All quantities below are evaluated at $t=0$ with errors
+uniform in $x$. For $k=l$ and also $k=l-1$ if $l\ge1$,
+\begin{equation}\label{eq:srcjet}
+ \partial_t^2s_k=\mu^2\big(\mathfrak h f(y)^2\,dt+O(A)\big).
+\end{equation}
+Indeed the divergence and cubic errors in the proof of
+\eqref{eq:srcreg} cost $C\mu^{3/2}B(0)\lesssim\mu^2 A$.
+The spatial Hessian of $F$ costs $C\mu A$. For the
+remaining term $4\kappa|z|^2$ we have at both cutoffs
+\[
+ \mathsf S_k |z|^2=
+    \tfrac12\mu^2 d^2(M^2 f^2+|\partial_y f|^2).
+\]
+The mixed sine and cosine term has zero mean and the
+doubled harmonics lie outside the cutoff. The mean terms
+pass unchanged by the support of $\widehat f$. This
+recovers the sign in \eqref{eq:timejet} also at mixed tilt.
+
+At $k<l$, $s_k=q_k=0$ on the face, so $Y_k=I_3$ and
+$D_k=0$. In the time derivative of the recurrence at
+these levels every second derivative still has a zero
+factor $q_k$. The remaining sum costs
+$C\sum_{k<l} L_k^2\lesssim\mu^2 A^2$ by \eqref{eq:srcscale}.
+At $l$, $s_l=q_l=A\zeta$ and $|\partial s_l|\lesssim\mu A$.
+Put $a_*=Q_p^{-1/2}$, $\zeta^\sharp=m^{-1}\zeta$
+and $\iota_l=\mathbf 1_{\{l\ge1\}}$.
+By \eqref{eq:framerecurrence} and \eqref{eq:srcjet},
+\begin{equation}\label{eq:srcboost}
+\begin{aligned}
+ \mu^{-2}\partial_t D_{0,l}
+   ={}&a_*^2 A\mathfrak h f^2
+       \big(\iota_l\zeta^\sharp\otimes dt+
+                  \partial_t\otimes\zeta\big)+O(A^2).
+\end{aligned}
+\end{equation}
+The first term comes from $\partial_t^2 s_{l-1}$, absent
+at the ball. The second uses $m^{-1}dt=-\partial_t$.
+Replacing the smooth coefficients by their plane values
+costs $O(A^2|\mathfrak h|)$, with $|\mathfrak h|\lesssim1$.
+All products of first derivatives cost $O(\mu^2 A^2)$
+before division. For a spatial row the mixed derivatives
+are $O(\mu^2 A)$ by Bernstein. Thus
+$\partial_t D_{i,l}=O(\mu^2 A^2)$.
+
+\subsection{The Lorentzian skew part and the divergence}\label{sec:srcdiv}
+
+At $v=0$, $Y=I_3$ the linear map in \eqref{eq:srck} is
+\[
+ M\longmapsto M-\tfrac12 m^{-1}(M^T m+m M)
+     =\tfrac12(M-m^{-1}M^T m)
+\]
+by the first term of the binomial series in
+\eqref{eq:gramframe}. The two mixed entries in
+\eqref{eq:srcboost} add in this skew part. With
+$\mathfrak c_l=(1+\iota_l)/2$ we get
+\begin{equation}\label{eq:srcskew}
+\begin{aligned}
+ \mu^{-2}\partial_t K_{0,l}
+    & =\mathfrak c_l a_*^2 A\mathfrak h f^2
+       (\partial_t\otimes\zeta+\zeta^\sharp\otimes dt)+O(A^2),\\
+ \mu^{-2}\partial_t K_{i,l}&=O(A^2).
+\end{aligned}
+\end{equation}
+Indeed $D_l,K_{\alpha,l}=O(\mu A^2)$ by
+\eqref{eq:partialconnection} and \eqref{eq:srck}.
+The coefficient derivatives are $O(\mu A)$ by
+\eqref{eq:framejets}. The undifferentiated coefficients
+differ from their plane values by $O(A)$. Multiplying
+this difference by the leading term in \eqref{eq:srcboost}
+costs $O(A^2|\mathfrak h|)$.
+
+For the solved form and the frame we have
+\[
+ \Theta^{[l]}=a_*\mu A
+   \begin{pmatrix}\Delta_y\psi_*&0\\0&\partial_y^2\psi_*\end{pmatrix}
+            +O(\mu A^2),\quad
+ \partial_t\Theta^{[l]}=O(\mu^2 A),\quad e^{(l)}=I_3+O(A).
+\]
+The time derivative uses \eqref{eq:srcform}. It does
+not involve \eqref{eq:srcjet}. In the divergence for
+$b=1$ the leading term has $c=a=0$, with $m^{00}=-1$.
+The derivative on the first slot yields
+$\sum_i\partial_i\psi_*\,\partial_{i1}\psi_*$, and on
+the second $\partial_1\psi_*\,\Delta_y\psi_*$. Since
+$D_{l-1}=\Theta^{[l-1]}=0$ on the face, the preceding
+source has zero first derivative. Therefore
+\begin{equation}\label{eq:srcdiv}
+ \mu^{-3}(\partial_t\Delta_l F)_{{\rm div},1}
+    =-\mathfrak c_l a_*^3 A^2\mathfrak h f^2\mathcal P+O(A^3).
+\end{equation}
+The density $\varrho_{s_l}=1+O(A)$ has derivative
+$O(\mu A)$, so \eqref{eq:srcdiv} holds with either choice.
+The factor $\mathfrak c_l$ is $1/2$ on the ball and $1$ on every
+higher annulus.
+
+\subsection{The necessary frequency range}\label{sec:srcscale}
+
+For a large fixed $\Lambda$ take
+\begin{equation}\label{eq:srcfrequency}
+ M=\Lambda\mu^2 (|\kappa|\varepsilon)^{-6}.
+\end{equation}
+Choose $\alpha$ for $E=\varepsilon$ as above. Then
+\[
+ A\simeq\Lambda^{-5/6}\mu^{-2}|\kappa|^5\varepsilon^6,\qquad
+ |\mathfrak h|\simeq\Lambda^{-2/3}\mu^{-2}|\kappa|^5\varepsilon^6 .
+\]
+Thus $|\mathfrak h|/A\simeq\Lambda^{1/6}$ uniformly
+even as the time tilt tends to zero. On a fixed ball
+in $y$, $f^2\mathcal P$ is bounded below by a positive
+constant by \eqref{eq:srcprofile}. Taking $\Lambda$
+sufficiently large and using $dx=\mu^{-2}dy$ gives
+\begin{equation}\label{eq:srclower}
+ \mu^{-1}\|(\partial_t\Delta_l F)_{{\rm div},1}(0)\|_2
+    \gtrsim\mu A^2|\mathfrak h| .
+\end{equation}
+
+By \eqref{eq:srcscale}, $B^2 b_l\simeq\mu A^3$ on
+this face. Choose $\Lambda$ once more in terms of the
+constant $C$ in \eqref{eq:srctrial} so this term times
+$C$ is less than half the lower bound. Since
+$\mathcal T_l\simeq|\mathfrak h|/|\kappa|$, the remaining
+terms require, respectively,
+\[
+ \Psi\gtrsim_C|\kappa|,\qquad
+ \Phi\gtrsim_C\mu^{1/2}|\mathfrak h| .
+\]
+This proves \eqref{eq:srccost} and Proposition~\ref{prop:srcsharp}.
+In particular, for any fixed nonzero time tilt even the
+ball rules out $\Phi=o(E^6)$.
+
+When $|\kappa|E>0$, the largest $\mu_j$ allowed by
+\eqref{eq:srcsplit} is comparable to $\mu^3/(|\kappa|E)^6$.
+Conversely, if $\mu_j\ge 2\mu M$ then
+$\mathcal T_j=E_{>j}=0$ on the face, by the input support
+in \eqref{eq:srcdata}. For either replacement in
+Proposition~\ref{prop:srcinc} to hold uniformly with
+constant $C$, a choice of $j$ depending only on $p,\mu,E$
+must therefore satisfy
+\[
+ \mu_j<2\Lambda(C)\,\mu^3/(|\kappa|E)^6 .
+\]
+For zero time tilt there is no restriction.
+
+This obstruction concerns the chosen increments. To
+estimate translations of the full source, one must still
+sum over $l$. For a fixed displacement $(\tau,z)$ of
+length at most $a\le1$ and any interval $I\subset J$,
+the next estimate to prove is
+\begin{equation}\label{eq:srcnext}
+ \int_{I\cap(I-\tau)}
+ \|F_{\rm src}(t+\tau,\cdot+z)-F_{\rm src}(t)\|_2\,dt
+ \lesssim\mathcal I(I)\sum_{l\ge0}\min(1,a\mu_l)b_l .
+\end{equation}

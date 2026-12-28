@@ -1,0 +1,892 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{../../tex/krs}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Uniqueness from the time flux and a fixed target}}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\title{Uniqueness from the time flux and a fixed target}
+\author{}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We compare a distributional slope with the continuous
+extension of the smooth flow at a fixed plane. We recover
+the time derivative from a signed flux and estimate the
+error of spatial smoothing in two norms. At height order
+$8/3$ we use weighted data for construction. The competing
+solution can be continuous in the unweighted slope space.
+A comparison one order lower keeps enough of the low
+frequencies close to the constructed solution for a sequence
+of short restarts.
+\end{abstract}
+
+\section{Plane and solution classes}\label{sec:path-plane}
+
+Use physical coordinates $X=(\tau,z)$, $m=\operatorname{diag}(-1,1,1,1)$,
+$Q(P)=1+m^{-1}(P,P)$ and a fixed covector $p=(p_0,p')$,
+$|p|\le A_1$, $Q_p=Q(p)\ge q_1>0$. As in
+\href{completion.tex}{strong completion, Section 1}, put
+\begin{equation}\label{eq:path-chart}
+ \begin{aligned}
+ D_p&=(I_3+p'p'^T)^{1/2},\quad n_p=\sqrt{Q_p}/\det D_p,\quad
+ \beta_p=p_0D_p^{-2}p',\\
+ y&=C_p X=(t,x)=(n_p\tau,D_p(z+\beta_p\tau)),\\
+ \phi&=c_0+p\cdot X+F(y),\qquad w=dF,\quad P_w=p+C_p^Tw .
+ \end{aligned}
+\end{equation}
+Write $\ell=C_p^{-T}p$, $a_w=Q(P_w)^{-1/2}$,
+$\bg_w=m+\ell\otimes w+w\otimes\ell+w\otimes w$,
+$H_w=\bg_w^{-1}=C_p(m+P_w\otimes P_w)^{-1}C_p^T$.
+Use $T=-nH_wdt$, $n=(-H_w^{00})^{-1/2}$,
+$\partial_t=nT+n^2H_w^{0i}\partial_i$ and
+$dV_{\bg_w}=n\,dt\,d\mu_g=\sqrt{Q(P_w)/Q_p}\,dt\,dx$.
+Norms use positive component lengths and $dt,dx$.
+The chart preserves slices.
+
+A solution slope satisfies on the open time interval
+\begin{equation}\label{eq:path-flux}
+ dw=0,\qquad \partial_\alpha\mathcal P^\alpha(w)=0,\qquad
+ \mathcal P(w)=C_p a_w m^{-1}P_w
+\end{equation}
+in distributions. The chart Jacobian is constant. Assume
+$Q(P_w)>0$ and local integrability of the flux. A compatible
+trace $v=(v_{\rm t},v_{\rm sp})$ has spatial curl zero.
+Write
+\begin{equation}\label{eq:path-system}
+ \mathcal F(w)=\mathsf A^i(w)\partial_i w,\qquad
+ \mathsf A^i(w)=
+ \begin{pmatrix}
+ -2H_w^{0i}/H_w^{00}&-H_w^{ij}/H_w^{00}\\
+ \delta_l^i&0
+ \end{pmatrix}.
+\end{equation}
+The lower rows are indexed by $l=1,2,3$. In a fixed
+small convex ball, $Q(P_w)\ge3Q_p/4$, $-H_w^{00}\ge1/2$
+and $|d\mathsf A^i_w|\lesssim |p|+|w|$ by differentiating
+the inverse metric. Higher state derivatives of fixed
+order are bounded there.
+
+Use the spatial multipliers $\mathsf S_j=\chi(-\mathrm i\partial_x/\mu_j)$,
+$\mu_j=2^j$, $j\ge0$, $\mathsf S_{-1}=0$,
+$P_j=\mathsf S_j-\mathsf S_{j-1}$ with $\chi$ smooth,
+real, even, one on the unit ball and zero outside radius two.
+Include $P_0$. For $2/3\le\gamma\le3/4$ set
+\begin{equation}\label{eq:path-data}
+ \begin{aligned}
+ &r=1+\gamma,\quad \Delta=\gamma-2/3,\quad
+ e(v)=\|v\|_{H^r},\qquad d_l^b(v)=\mu_l^b\|P_l v\|_2,\\
+ &Z(v)=\|(\sqrt{1+l}\,d_l^{5/3}(v))_l\|_{\ell^6},\qquad
+ B_\gamma(v)=
+ \begin{cases}
+ e(v)/\sqrt{\Delta}&\Delta>0,\\
+ e(v)+Z(v)&\Delta=0 .
+ \end{cases}
+ \end{aligned}
+\end{equation}
+For a sufficiently small fixed $c$ and compatible $v$ with
+$B_\gamma(v)\le c$, let $q(t)=\mathcal U(t)v$ on $I=[-1,1]$
+be the slope of \href{completion.tex}{strong completion,
+Lemmas 1 and 2}, taken at order $r$. We use
+\begin{equation}\label{eq:path-input}
+ \begin{aligned}
+ \sup_I e(q)&\lesssim e(v),\qquad
+ \sup_I B_\gamma(q)\lesssim B_\gamma(v),\\
+ \sup_I\|q^1-q^0\|_2&\lesssim\|v^1-v^0\|_2 .
+ \end{aligned}
+\end{equation}
+Higher orders there give the same map by common smooth
+approximation. Throughout, smooth traces have slopes in
+$H^\infty$, the intersection of all nonnegative integer
+Sobolev spaces. They give smooth solutions by
+\href{construction.tex}{smooth construction, Lemmas 3 and 4}.
+All small constants below are uniform in the plane family,
+$\gamma$, the time direction and the frequency cutoffs.
+They may depend on the fixed multiplier profiles.
+
+We will prove that any other solution of \eqref{eq:path-flux}
+in $C(I,H^r)$ with the same initial trace agrees throughout
+$I$. At $\gamma=2/3$ only the constructed solution uses
+the weight. For the short comparison we will also allow
+a small essential supremum in $H^r$, without assuming any
+time regularity or spacetime estimate.
+
+\section{Recovering the time row}\label{sec:path-traces}
+
+\begin{lemma}\label{lem:path-trace}
+Let $J$ be a nondegenerate compact interval. Suppose
+$w\in L^\infty(J,H^r)$ solves \eqref{eq:path-flux} and
+$Q(P_w)\ge q_*>0$ almost everywhere. There is a unique
+representative continuous in $L^2$ on $J$. It is weakly
+continuous in $H^r$, takes values with
+$\|w(t)\|_{H^r}\le E=\operatorname{ess\,sup}_J e(w)$ and satisfies
+\begin{equation}\label{eq:path-time}
+ \begin{aligned}
+ &w\in C(J,H^b)\cap C^1(J,H^{b-1})\quad(3/2<b<r),\\
+ &\partial_t w=\mathcal F(w),\qquad
+   \sup_J\|\partial_t w\|_{H^{r-1}}\le C(E,q_*) E .
+ \end{aligned}
+\end{equation}
+In particular $w$ is Lipschitz in $H^{r-1}$. For
+$w\in C(J,H^r)$ the first line holds at $b=r$ as well.
+Conversely, for compatible slices in the indicated class
+the solved system implies \eqref{eq:path-flux}.
+\end{lemma}
+
+\begin{proof}
+Use $d\mathcal P_w=a_w H_w$, by differentiation.
+The subtracted flux $\mathcal P(w)-\mathcal P(0)$ is
+bounded in $H^1$ uniformly in time. For the spatial
+chain rule, extend the coefficient smoothly away from the
+compact range with the stated margin and the origin, then
+approximate the arguments in $H^1$ and uniformly in space.
+The flux and mixed curl therefore give
+\begin{equation}\label{eq:path-triangle}
+ G(w)=(\mathcal P^0(w)-\mathcal P^0(0),w_{\rm sp}),\qquad
+ \partial_tG(w)=(-\partial_i\mathcal P^i(w),\partial_x w_{\rm t})
+                    \in L^\infty(J,L^2).
+\end{equation}
+Integrating the right side gives a Lipschitz representative
+of $G(w)$ in $L^2$ including the faces. Indeed the difference
+has zero distributional derivative against every spatial
+test and is a constant in $L^2$.
+
+Here $\mathcal P^0=-n_p\pi$ with $\pi=P_{w,0}/\sqrt{Q(P_w)}$.
+For $P'=p'+D_p^T w_{\rm sp}$ recover
+\begin{equation}\label{eq:path-inverse}
+ P_{w,0}=\frac{\pi\sqrt{1+|P'|^2}}{\sqrt{1+\pi^2}},
+ \qquad
+ w_{\rm t}=n_p^{-1}(P_{w,0}-p_0-\beta_p\cdot D_p^T w_{\rm sp}).
+\end{equation}
+The inverse is Lipschitz on the bounded range by the
+displayed formula. Thus $w$ has Lipschitz $L^2$ traces on
+a set of full measure and extends uniquely to $J$. Spatial
+frequency truncation and passage to the limit retain the
+$H^r$ bound at every time. This and $L^2$ continuity give
+weak continuity at the top order by approximation of tests
+and strong continuity below it by interpolation. Taking
+$b>3/2$ gives uniform spatial convergence as time varies
+and retains the margin. The spatial curl vanishes on all
+slices by continuity.
+
+Now the right side of \eqref{eq:path-triangle} is continuous
+in $L^2$. For nearby times average $dG$ along the segment
+of the two values. Uniform closeness preserves half the
+margin. The spatial rows are the identity in the spatial
+block with zero first column. The first diagonal entry is
+the average of
+\[
+ a_w H_w^{00}=-n_p^2(1+|P'|^2)Q(P_w)^{-3/2},
+\]
+uniformly negative. Its triangular matrix inverse converges
+in $L^\infty_x$ to $(dG_w)^{-1}$. Apply it to the difference
+quotient of $G$ to obtain the $C^1(J,L^2)$ assertion with
+one-sided derivatives at the faces. The mixed curl gives
+$\partial_t w_i=\partial_i w_{\rm t}$ and adds the second
+copy of $H_w^{0i}\partial_i w_{\rm t}$ in the first row of
+\eqref{eq:path-system}. Reversing the calculation proves
+the converse, using uniform continuity in space for the
+time chain rule.
+
+For completeness let $s_l=\mathsf S_l w$. Extend the
+coefficients smoothly as above for the intermediate values.
+For spatial derivative orders $i=0,2$ the product rule gives
+\[
+ \|\partial_x^i(\mathcal F(s_l)-\mathcal F(s_{l-1}))\|_2
+       \lesssim_{E,q_*}\mu_l^{1+i}\|P_lw\|_2 .
+\]
+Use the mean value formula in the state, placing the one
+block in $L^2$ and paying $C E\mu_l^k$ in $L^\infty$ for
+each order $k$ derivative of a truncation. As in
+\href{completion.tex}{Section 2.1 of strong completion},
+projection at $j$ with output weight $\mu_j^{b-1}$
+therefore costs
+\begin{equation}\label{eq:path-output}
+ C(E,q_*)d_l^b(w)
+ \begin{cases}
+ 2^{-(3-b)(j-l)} & j>l,\\
+ 2^{-(b-1)(l-j)} & j\le l .
+ \end{cases}
+\end{equation}
+Use the second line also at $j=0$. The series tends to
+$\mathcal F(w)$ in $L^2$. Summation in $\ell^2$ at $b=r$
+gives the uniform bound on each slice. Time integration
+on finite frequencies and exhaustion give Lipschitz
+continuity in $H^{r-1}$. At each $b$ with strong continuity
+in $H^b$, compactness of the set of slices gives uniform
+$\ell^2$ tails in \eqref{eq:path-output}. Finite output
+blocks of $\mathcal F(w)$ are continuous by its $L^2$
+continuity. Integration now gives the stated $C^1$ result.
+\end{proof}
+
+\section{Two norms of the cutoff error}\label{sec:path-error}
+
+Use $\|V\|_{\dot H^{-1}}=\||\xi|^{-1}\widehat V\|_2$ for
+the unitary spatial transform. We use
+$\|V\|_{\dot H^{-1}}\lesssim\|V\|_{6/5}$ by duality from
+\href{jacobi.tex}{the Jacobi estimate, Lemma 1} and
+\href{comparison.tex}{smooth comparison, Section 3}.
+For small $E$, put
+\begin{equation}\label{eq:path-sequence}
+ \alpha=\gamma-1/2,\qquad \sigma=2\gamma-1/2,\qquad
+ D_j(w)=\sum_{k\ge0}2^{-|j-k|/8}d_k^r(w).
+\end{equation}
+Here $D_j$ denotes a slice envelope used only in this section
+and the sharpness test.
+
+\begin{lemma}\label{lem:path-residual}
+Let $w$ be the representative of Lemma 1 with $E$
+sufficiently small. For $z_j=\mathsf S_j w$ one has
+$z_j\in C^1(J,H^\infty)$, and
+$f_j=\partial_t z_j-\mathcal F(z_j)$ has only its time
+row nonzero. On every slice,
+\begin{equation}\label{eq:path-residual}
+ \begin{aligned}
+ \|f_j\|_2&\lesssim (|p|+E)\mu_j^{-\sigma}D_j(w)^2,\\
+ \|f_j\|_{\dot H^{-1}}&\lesssim (|p|+E)\mu_j^{-11/6}E^2 .
+ \end{aligned}
+\end{equation}
+The residual is continuous in both norms. Each of the two
+summands
+\begin{equation}\label{eq:path-two}
+ f_j=[\mathsf S_j,\mathsf A^i(w)]\partial_i w+
+           (\mathsf A^i(w)-\mathsf A^i(z_j))\partial_i z_j
+\end{equation}
+satisfies the first estimate. At equality $\Delta=0$,
+$D_j(w)\lesssim\min(E,Z(w)/\sqrt{1+j})$ when $Z(w)$
+is finite.
+\end{lemma}
+
+\begin{proof}
+Smoothness in space and the time row follow from Lemma 1
+and commutation with the fixed cutoff. Work at one time.
+Write $\mu=\mu_j$, $z=z_j$, $w_y=w(x-y)$,
+$\delta_y=w_y-z(x)$, $L_y=1+\mu|y|$. For $K$ the
+Schwartz convolution kernel of $\mathsf S_0$ use
+$\langle b\rangle=\int\mu^3 K(\mu y)b(y)\,dy$, so that
+$\langle\delta_y\rangle=0$. Spatial derivatives act on $x$.
+Bernstein and the translation bound on a block give
+\begin{equation}\label{eq:path-increments}
+ \begin{aligned}
+ \|\delta_y\|_\infty&\lesssim L_y\mu^{-\alpha}D_j(w),\\
+ \|\delta_y\|_6+\|\partial_x\delta_y\|_2
+                  &\lesssim L_y\mu^{-\gamma}D_j(w),\\
+ \|\partial_x w\|_3&\lesssim E .
+ \end{aligned}
+\end{equation}
+Indeed the first two bounds sum
+$C L_y\min(1,2^{k-j})\mu_k^{-b} d_k^r(w)$ with
+$b=\alpha,\gamma$ respectively. Use the first kernel
+moment also for $w-z$. Both $b,1-b$ are at least $1/6$.
+The last bound sums $C\mu_k^{-\alpha}d_k^r(w)$.
+In particular the supremum in time will come after the sum.
+
+Expand the coefficient about $z(x)$, writing
+$B_i=\langle\delta_y\otimes\partial_i\delta_y\rangle$.
+Contraction in the two state slots gives
+\begin{equation}\label{eq:path-covariance}
+ \begin{aligned}
+ f_j&=d\mathsf A^i_z[B_i]+R,\qquad
+ B_i=\mathsf S_j(w\otimes\partial_i w)-z\otimes\partial_i z,\\
+ |R|&\lesssim\int\mu^3|K(\mu y)|\,|\delta_y|^2
+                                   |\partial_x w_y|\,dy .
+ \end{aligned}
+\end{equation}
+The constant term cancels exactly and the first differential
+annihilates the term with $\langle\delta_y\rangle$.
+Thus $\|B_i\|_2\lesssim\mu^{-\sigma}D_j(w)^2$ by
+\eqref{eq:path-increments}. For $R$ use spatial
+$\infty,6,3$ to get the same bound times $E$.
+Also $\|w-z\|_2\lesssim\mu^{-r}D_j(w)$ by the high
+tail and $\|\partial_x z\|_\infty\lesssim
+\mu^{3/2-\gamma}D_j(w)$ by summing up to $j+2$.
+Their product gives exactly $\mu^{-\sigma}D_j(w)^2$.
+Apply the state derivative bound to the second term of
+\eqref{eq:path-two} and subtract to control the first.
+No logarithm appears at $\sigma=1$. The assertion about
+$Z$ follows from $(1+j)/(1+k)\le1+|j-k|$.
+
+\textbf{Return to low output.}
+For the second estimate it suffices to use order $5/3$.
+The same translation sum with $b=5/3-3/4=11/12$ gives
+$\|\delta_y\|_4\lesssim L_y\mu^{-11/12}E$.
+Use $4,4,3$ in \eqref{eq:path-covariance} to get
+$\|R\|_{6/5}\lesssim\mu^{-11/6}E^3$.
+The coefficient $d\mathsf A^i_z$ multiplies $\dot H^{-1}$
+with cost $C(|p|+E)$ by the product rule on $\dot H^1$,
+since its spatial gradient has $L^3$ norm at most $CE$.
+The high output of $B_i$ at $|\xi|>\mu/4$ costs
+$4\mu^{-1}\|B_i\|_2$ in $\dot H^{-1}$.
+
+Below $\mu/4$ the symbol on input frequencies $\eta,\xi-\eta$
+is, apart from differentiation,
+\[
+ 1-\chi(\eta/\mu)\chi((\xi-\eta)/\mu).
+\]
+It vanishes unless both input radii exceed $\mu/2$.
+Indeed if either is at most $\mu/2$ the other is at most
+$3\mu/4$. Replace both copies of $w$ by the sharp high
+part above $\mu/2$ in the expression for $B_i$ before
+restricting output. This high part has $L^3$ norm at most
+$C\mu^{-7/6}E$ and gradient $L^2$ norm at most
+$C\mu^{-2/3}E$ by summing the high blocks, using Bernstein
+after the sharp cut on each Fourier support. Their product
+costs $C\mu^{-11/6}E^2$ in $L^{6/5}$, with or without
+the smooth cutoffs. Restrict the result in $\dot H^{-1}$
+only. This includes $j=0$ and opposite frequencies returning
+arbitrarily close to zero.
+
+Finally
+\begin{equation}\label{eq:path-negative}
+ \mathcal F(w)=\partial_i(\mathsf A^i(0)w)
+       +(\mathsf A^i(w)-\mathsf A^i(0))\partial_i w .
+\end{equation}
+The product is continuous in $L^1\cap L^2$ by Lemma 1
+and uniform spatial convergence. This embeds in $\dot H^{-1}$
+by splitting at one and using local integrability of
+$|\xi|^{-2}$. Thus $\mathcal F(w)$ and $\mathcal F(z_j)$
+are continuous in $\dot H^{-1}$. Their cutoff difference
+is continuous there and in $L^2$. In particular $w(t)-w(s)$
+is continuous in the negative norm by integration, even
+when neither value has finite norm there.
+\end{proof}
+
+\section{Size of the error on smooth graphs}\label{sec:path-sharp}
+
+For small smooth traces satisfying the construction
+threshold, take their solutions $w$ on $I$. On bounded
+balls with $e(w(0))\le e_*$ and, at equality, $Z(w(0))\le z_*$
+where $z_*\ge e_*$, Lemma 2 and \eqref{eq:path-input} give
+\begin{equation}\label{eq:path-sharp}
+ \sup_I\|f_j\|_2\lesssim
+ (|p|+e_*)\mu_j^{-\sigma}b_j^2,\qquad
+ b_j=\begin{cases}
+ e_* &\Delta>0,\\
+ \min(e_*,z_*/\sqrt{1+j}) &\Delta=0 .
+ \end{cases}
+\end{equation}
+Here $e_*\le c\sqrt\Delta$ in the strict case and $z_*\le c/2$
+at equality. The order is attained already at time zero.
+On a compact family of traces in the stated topology,
+$\sup_I\|f_j\|_2=o(\mu_j^{-\sigma})$ with the additional
+factor $(1+j)^{-1}$ at weighted equality. Indeed the set
+of all slices is compact by strong completion. Apply the
+uniform tail estimate in the definition of $D_j$, also
+after multiplication by $\sqrt{1+j}$ in the weighted case.
+
+\textbf{Exact lower bounds.}
+For $v=(a_1,W)$ with $W$ a spatial gradient and
+$d=(d_0,d')$ a constant covector put
+\begin{equation}\label{eq:path-symbol}
+ \mathcal B_d(v)=
+ 2d_0(W\cdot\partial_x a_1-a_1\operatorname{div}_x W)
+                  +d'\cdot\partial_x(a_1^2-|W|^2).
+\end{equation}
+Differentiating \eqref{eq:path-system} at zero gives
+$\mathcal B_\ell(v)$ for the time row of
+$d\mathsf A^i_0[v]\partial_i v$. Indeed
+$dH^{00}_0[v]=-2\ell_0a_1$,
+$dH^{0i}_0[v]=\ell_0 W_i+a_1\ell_i$ and
+$dH^{il}_0[v]=-\ell_iW_l-\ell_lW_i$.
+At $\ell=0$ the time row of $\mathsf A^i(v)$ is
+\[
+ \left(\frac{2a_1 W_i}{1+|W|^2},
+ \quad\frac{(1+|W|^2-a_1^2)\delta_{il}-W_iW_l}{1+|W|^2}\right).
+\]
+Its differential at $v_*=(a_0,0)$ gives $\mathcal B_{v_*}$.
+The mixed difference in $\ell,v_*$ costs $O(|a_0||\ell|)$
+by smoothness for bounded $\ell$ and small $a_0$. Thus
+\begin{equation}\label{eq:path-tilt}
+ (d\mathsf A^i_{v_*}[v]\partial_i v)_{\rm t}
+   =\mathcal B_{\ell+v_*}(v)
+      +O(|a_0||\ell|\,|v|\,|\partial_x v|).
+\end{equation}
+Take $V=(G,\partial_x G)$ for a nonzero real Schwartz $G$
+with Fourier support in $3<|\xi|<4$. Then
+\[
+ \|\mathsf S_0\mathcal B_d(V)\|_2\gtrsim |d|.
+\]
+Indeed the profile has integral $4d_0\|\partial_x G\|_2^2$.
+When $d_0=0$, the transform of $G^2-|\partial_xG|^2$
+is nonzero near zero. Thus the map is injective, giving
+the bound by compactness.
+
+Let $\eta$ be real Schwartz with $\eta(0)=1$ and Fourier
+support in the unit ball. At $\mu=\mu_j$ choose three
+compatible traces
+\begin{equation}\label{eq:path-pulse}
+ \begin{aligned}
+ v^0&=(a_0\eta(\rho x),0),\quad |a_0|=c_0' e_*,
+                     \quad a_0\ell_0\ge0,\\
+ v^\pm&=v^0\pm h,\qquad h=A V(\mu x),\qquad
+ A=c_1 b_j\mu^{-\alpha}.
+ \end{aligned}
+\end{equation}
+Take $\rho,c_0',c_1$ small in this order.
+The two heights are $\pm A G(\mu x)/\mu$ up to constants.
+The high part costs $O(c_1 b_j)$ in $H^r$ and, at equality,
+$O(c_1\sqrt{1+j}\,b_j)$ in $Z$. The low part costs
+$O_\rho(c_0'e_*)$ in either norm. Thus the three exact
+smooth graphs exist on $I$ with the prescribed bounds.
+All three truncations equal $v^0$. Denote the initial
+residual by $f_j[v]$. Taking a central difference gives
+\begin{equation}\label{eq:path-central}
+ \begin{aligned}
+ &(f_j[v^+]+f_j[v^-])/2-f_j[v^0]\\
+ &\quad=\mathsf S_j(d\mathsf A^i_{v_*}[h]\partial_i h)
+       +O_{L^2}\big(A^2\mu^{-1/2}(|a_0|\rho/\mu+A)\big).
+ \end{aligned}
+\end{equation}
+The linear terms cancel. Bound the Taylor errors by
+$C|h|^2(|\partial_x v^0|+|\partial_x h|)$ and the freezing
+error by $C|a_0|\rho|x|\,|h|\,|\partial_x h|$ before
+projection. Since $|\ell+v_*|\gtrsim |p|+|a_0|$, the
+profile bound and \eqref{eq:path-tilt} give the matching
+lower order in \eqref{eq:path-sharp} for at least one of
+the three solutions. This includes the purely temporal
+tilt. At the horizontal plane the low velocity makes
+the cubic size visible. Multiplying $A$ by any positive
+sequence tending to zero gives compact traces after
+including the limit, so there is no universal additional
+decay rate on compact families.
+
+\section{A smooth flow on short intervals}\label{sec:path-interval}
+
+Here we use slope order $r=5/3$. The negative norm in
+Lemma 2 will let us control a little more than two thirds
+of the input indices of a truncated competitor. Fix numbers
+\begin{equation}\label{eq:path-gap}
+ \frac{16}{9}<\theta<\frac{11}{6},\qquad
+ \frac23<a<a'<\frac{3\theta}{8},\qquad
+ 1<b<\frac{3a}{2}.
+\end{equation}
+Constants may depend on these fixed choices. For integer
+$j\ge1$ set $h_j=(1+j)^{-1}$ and
+\begin{equation}\label{eq:path-window}
+ \begin{aligned}
+ \omega_{jl}&=\max\big(1,\sqrt{1+l}\,2^{-(l-aj)_+/32},
+                                      2^{(l-j)_+/32}\big),\\
+ R_j(v)&=\|v\|_{H^{5/3}}+\sup_{l\ge0}\omega_{jl}d_l^{5/3}(v).
+ \end{aligned}
+\end{equation}
+Here $x_+=\max(x,0)$. The upper weight controls returns beyond
+the cutoff under exact smooth evolution.
+
+\begin{lemma}\label{lem:path-short}
+There are $c_*,C_*>0$ independent of $j$ such that
+compatible smooth traces $v$ with $R_j(v)\le c_*$
+give a unique smooth solution $q$ on $[-h_j,h_j]$
+in the small slope ball. There
+\begin{equation}\label{eq:path-flow}
+ \sup R_j(q(t))\le C_*R_j(v),\qquad
+ \sup\|q^1(t)-q^0(t)\|_{\mathcal H}
+       \le C_*\|v^1-v^0\|_{\mathcal H}
+\end{equation}
+for $\mathcal H=L^2,\dot H^{-1}$, assuming finiteness on
+the initial difference. The second estimate uses two such
+traces. No initial $Z$ bound is required.
+\end{lemma}
+
+\begin{proof}
+\textbf{Propagation before the mass estimate.}
+Take a smooth branch from zero by
+\href{construction.tex}{smooth construction, Lemma 3}.
+For each existing segment $K$ from zero of length
+$h\le h_j$ assume temporarily
+$\sup_K e(q)\le\varepsilon$ and
+$X=\sum_{l\ge0}X_l\le1$, with
+\begin{equation}\label{eq:path-mass}
+ X_l=\mu_l\|P_lq\|_{L^2_KL^\infty_x}^2,\quad
+ \Lambda_k=\sum_n\min(\mu_k,\mu_n)\|P_nq(t)\|_\infty,\quad
+ \mathcal J_k=\int_K\Lambda_k^2/\mu_k\,dt .
+\end{equation}
+Here $\varepsilon$ is a fixed small constant. Let
+\[
+ B_n=\mu_n\sup_K\|P_nq\|_2+
+                  \sum_\alpha\sup_K\|P_n\partial_\alpha q\|_2,\qquad
+ c_l=\mu_l^{2/3}\sum_n\min(1,\mu_n/\mu_l) B_n .
+\]
+Use only the temporary propagation step of
+\href{counting.tex}{the counting estimate, proof of Lemma 3}
+at its mass exponent $1/2$, namely the application of
+\href{propagation.tex}{dyadic propagation, Lemma 3} with
+weights $1$ and $2^{-|n-l|/8}$. Thus
+\begin{equation}\label{eq:path-envelope}
+ \begin{aligned}
+ &\|(\mu_n^{2/3} B_n)_n\|_{\ell^2}\lesssim e(v),\qquad
+ \sup_K d_l^{5/3}(q)\le c_l,\\
+ &c_l^2\lesssim\sum_n2^{-|l-n|/4}d_n^{5/3}(v)^2,\qquad
+ \|c\|_{\ell^2}\lesssim e(v).
+ \end{aligned}
+\end{equation}
+The last norm refers to the sequence $(c_l)_l$.
+In particular $\sup_l\omega_{jl}c_l\lesssim R_j(v)$ since
+$\omega_{jl}/\omega_{jn}\le\sqrt{1+|l-n|}\,2^{|l-n|/32}$.
+The weight $\omega_{jl}$ is applied after the envelope
+estimate. We did not use it as a propagation weight.
+
+\textbf{Fixed counts at the lower indices.}
+For $k_l=\lfloor 2l/3\rfloor$, the convolution for $\Lambda$
+and Cauchy--Schwarz give
+\begin{equation}\label{eq:path-convolution}
+ \mathcal J_{k_l}\lesssim
+          \sum_n2^{-|n-k_l|/2}X_n .
+\end{equation}
+Indeed the unsquared kernel on $\sqrt{\mu_n}\|P_nq(t)\|_\infty$
+is $2^{-|n-k_l|/2}$. By
+\href{counting.tex}{the counting estimate, Lemmas 1 and 2}
+the number of pieces at $l\ge1$ is at most
+$C(1+\mu_l^{1/3}(h+\mathcal J_{k_l}))$.
+On those pieces use the projected slope estimate for
+$\mu_l q$, including both signs and the angular sum.
+Its squared observation divided by $\mu_l$ costs
+$C\mu_l^{-1/3} c_l^2$ times the count and
+$\log(1+\mu_l h)$, using the latter as an upper bound.
+With Bernstein at zero we obtain on all indices
+\begin{equation}\label{eq:path-count}
+ X_l\lesssim c_l^2(1+l)
+              (\mu_l^{-1/3}+h+\mathcal J_{k_l}).
+\end{equation}
+
+Put $Y=\max_{0\le l\le aj}(1+l)X_l$. For $l\le bj$,
+$k_l\le 2bj/3<aj$. Hence
+\begin{equation}\label{eq:path-low}
+ \mathcal J_{k_l}
+ \lesssim Y/(1+l)+2^{-(a-2b/3)j/2}X .
+\end{equation}
+Use $1+l\lesssim(1+n)(1+|n-k_l|)$ on the first part of
+\eqref{eq:path-convolution} and the full mass for $n>aj$.
+Since $(1+l)h\lesssim1$ there, it follows that
+\[
+ X_l\lesssim c_l^2(1+Y)\quad(l\le bj),\qquad
+ Y\lesssim R_j(v)^2(1+Y).
+\]
+Absorb for small $R_j(v)$. For $l>bj$ use
+$\mathcal J_{k_l}\lesssim X\le1$ and
+$c_l^2\lesssim 2^{-(l-j)/16}R_j(v)^2$ directly in
+\eqref{eq:path-count}. The sum of
+$(1+l)2^{-(l-j)/16}$ there is uniformly bounded because
+$b>1$. Altogether,
+\begin{equation}\label{eq:path-improve}
+ \sup_K R_j(q(t))\lesssim R_j(v),\qquad X\lesssim R_j(v)^2 .
+\end{equation}
+Choose the trace radius so that both temporary bounds
+improve by at least a factor of two. Continuity on smooth
+branches follows from a high Sobolev bound on each existing
+compact interval. The timelike margin follows from the
+small slope ball. The integer estimates of
+\href{higher.tex}{higher energy, Section 1 and Lemma 3} apply on
+every such segment, with uniform bounds at each order.
+In particular the $H^3$ bound and
+\href{construction.tex}{smooth construction, Lemma 3}
+continue the branch through any earlier end, on either
+side of zero, just as in the proof of Lemma 4 there.
+
+\textbf{Uniform comparison.}
+We detail the use of \href{comparison.tex}{smooth comparison,
+Sections 2 and 3}, since its original trace assumption
+is different. Join any two traces by a line segment in the
+convex ball of $R_j$. Every intermediate smooth solution
+has the same bounds \eqref{eq:path-envelope},
+\eqref{eq:path-improve} and the integer estimates.
+They give all hypotheses of
+\href{jacobi.tex}{the vertical estimate following Lemma 3}
+on either half. In particular $\Theta=a_q\partial q$ and
+$\mathcal I(K)=X\le1$, with the sum of weighted block
+suprema controlled by \eqref{eq:path-envelope}.
+
+Take a parameter increment $\delta$ along this segment,
+background $q$ and height increment $v'$ with $h'=dv'$.
+For $A_q=a_qH_q$, $L_q v'=\partial_\alpha
+(A_q^{\alpha\beta}\partial_\beta v')$ one has
+\begin{equation}\label{eq:path-pair}
+ \begin{aligned}
+ \sup_K(\|h'\|_{H^2}+\|\partial_t h'\|_2)&\le C_{\rm pair}\delta,\\
+ \|L_q v'\|_{L^1_K L^2}+\|L_q v'\|_{L^1_K L^{6/5}}
+                                      &\le C_{\rm pair}\delta^2 .
+ \end{aligned}
+\end{equation}
+Indeed the preliminary symmetric estimate of Section 2 there
+uses just the small state ball and a uniform $H^5$ bound
+on this segment. The latter may depend on the fixed pair
+and $j$. The second line uses the divergence of the Taylor
+remainder of $\mathcal P$, bounded by
+$C(|h'||\partial h'|+|h'|^2|\partial q|)$ in the small ball.
+Use $L^3_x$ or $L^\infty_x$ on one undifferentiated factor.
+Subtract a constant for the $L^6$ height representative.
+The vertical estimate gives
+$\sup_K\|h'\|_2\le C\|h'(0)\|_2+C_{\rm pair}\delta^2$.
+Sum over an equal mesh and send the mesh to zero.
+
+For the dual estimate first reduce the trace radius by
+a fixed factor for one restart of every background in the
+segment. This is possible by \eqref{eq:path-improve}.
+At $s_0\in K$ prescribe smooth compactly supported test
+height $f$ and momentum $g_*$, where
+$\pi_q(v')=-A_q^{0\beta}\partial_\beta v'$.
+The required test velocity is
+$-(g_*+A_q^{0i}\partial_i f)/A_q^{00}$.
+Add a small multiple $\eta$ of these data at $s_0$.
+For each fixed test and $j$ the added slope has finite
+$R_j$. Thus the perturbed solution exists back to zero.
+Smooth uniqueness identifies the unperturbed restart.
+
+Let $W$ denote the height difference divided by $\eta$,
+with $W(s_0)=f$, $\pi_q(W)(s_0)=g_*$. Put
+$N=\|\partial_x f\|_2+\|g_*\|_2$. On the joining interval,
+the just proved comparison gives $\sup\|dW\|_2\lesssim N$
+and \eqref{eq:path-pair} on a fixed test segment gives
+$\|L_q W\|_{L^1 L^{6/5}}\to0$. If $h'(0)\in\dot H^{-1}$,
+choose the primitive $v'(0)\in L^2$. Both heights stay
+in $H^1$ by integration. As in Section 3 there,
+\[
+ \|h'(t)\|_{\dot H^{-1}}\simeq
+   \|v'(t)\|_2+\|\pi_q(v')(t)\|_{\dot H^{-1}} .
+\]
+This uses the $L^\infty$ and gradient $L^3$ bounds for
+$A_q$ and $1/A_q^{00}$ as multipliers on $\dot H^1$.
+The current $W A_qdv'-v'A_qdW$ has integrable spatial
+components on the joining interval. Its divergence gives
+\begin{equation}\label{eq:path-symplectic}
+ \left[\int(v'\pi_q(W)-W\pi_q(v'))\,dx\right]_0^{s_0}
+   =\int_0^{s_0}\int(W L_qv'-v'L_q W)\,dx\,dt .
+\end{equation}
+The initial pairing costs $CN\|h'(0)\|_{\dot H^{-1}}$.
+Use the $L^6$ height bounds in the bulk, then send $\eta$
+to zero for fixed increment and tests. The terminal pairing
+against $g_*,f$ costs at most
+$N(C\|h'(0)\|_{\dot H^{-1}}+C_{\rm pair}\delta^2)$.
+Take the two suprema separately and sum the increments
+in the slope norm before passing to zero mesh. This proves
+\eqref{eq:path-flow}. Only the preliminary constants
+depended on higher norms. The surviving constants are
+independent of $j$.
+\end{proof}
+
+\section{One target and two paths}\label{sec:path-target}
+
+Let $(R,H)$ denote either $(B_\gamma,1)$ or $(R_j,h_j)$.
+For smooth traces write $\mathcal U(t)$ for the unique
+smooth slope flow wherever constructed. In both cases it
+is defined for $|t|\le H$ on a fixed small $R$ ball,
+propagates $R$ up to a uniform factor, and is Lipschitz
+for differences in $L^2$ and $\dot H^{-1}$. For $B_\gamma$
+these facts are \eqref{eq:path-input} and
+\href{completion.tex}{strong completion, Lemma 2}.
+
+\begin{lemma}\label{lem:path-target}
+There is a fixed $c_1'>0$ with the following property.
+On a closed interval $K$ of length at most $H$ let
+$z\in C^1(K,H^\infty)$ have compatible spatial rows on
+each slice and $\sup_K R(z)\le c_1'$. Put
+$f_z=\partial_t z-\mathcal F(z)$. Then for $t_0,t\in K$,
+\begin{equation}\label{eq:path-fixed}
+ \|z(t)-\mathcal U(t-t_0)z(t_0)\|_{\mathcal H}
+ \le C\int_{[t_0,t]_*}\|f_z(s)\|_{\mathcal H}\,ds .
+\end{equation}
+Here $[t_0,t]_*$ is the unoriented segment with positive
+measure, $\mathcal H=L^2$ or $\dot H^{-1}$, and the latter
+assumes $f_z$ continuous there. Mixed curls need not vanish
+for the path. Their errors enter the lower rows of $f_z$.
+\end{lemma}
+
+\begin{proof}
+Take $c_1'$ small enough for one smooth restart in the
+comparison estimate. For $s$ on this segment define
+$Y(s)=\mathcal U(t-s)z(s)$. When $s+d$ is also on it,
+smooth uniqueness gives
+\[
+ Y(s)=\mathcal U(t-s-d)\mathcal U(d)z(s).
+\]
+Both solutions from $s+d$ to $t$ in this identity exist
+on the common interval, even when $d$ points away from
+$t$. All three durations have size at most $H$.
+By comparison on the remaining interval,
+\begin{equation}\label{eq:path-increment}
+ \begin{aligned}
+ \|Y(s+d)-Y(s)\|_{\mathcal H}
+ &\le C\|z(s+d)-\mathcal U(d)z(s)\|_{\mathcal H}\\
+ &\le C|d|\|f_z(s)\|_{\mathcal H}+o_s(|d|).
+ \end{aligned}
+\end{equation}
+The second bound differentiates the path and one smooth
+solution at its initial time. In the negative norm use
+\eqref{eq:path-negative} on both curves and integrate from
+their common value. No separate negative norm of that value
+is required. This also proves continuity of the differences
+with one-sided limits at the ends.
+
+If $t\ne t_0$ write $s=t_0+\epsilon b'$,
+$\epsilon=\operatorname{sgn}(t-t_0)$, $0\le b'\le |t-t_0|$.
+For $\eta>0$ subtract
+$C\int_{[t_0,s]_*}\|f_z\|_{\mathcal H}+\eta b'$
+from $\|Y(s)-Y(t_0)\|_{\mathcal H}$. The resulting
+continuous function of $b'$ has upper right derivative
+at most $-\eta$ before the last point. A positive final
+value would force a minimum before that point, which is
+impossible. Let $\eta$ decrease to zero. This proves
+\eqref{eq:path-fixed} in both directions and the case
+$t=t_0$ is immediate. In particular the constant appears
+only once. No remainder has to be uniform over a family
+of paths.
+\end{proof}
+
+\textbf{The direct application.}
+If $\sup_J B_\gamma(w)$ is sufficiently small and $|J|\le1$,
+take $z=\mathsf S_j w$ with $(R,H)=(B_\gamma,1)$. An
+essential bound suffices by Lemma 1 and continuity of
+finite sums. The multiplier costs at most $\|\chi\|_\infty$
+in these trace norms. Lemmas 2 and 4 give
+\begin{equation}\label{eq:path-direct}
+ \|z(t)-\mathcal U(t-t_0)z(t_0)\|_2
+     \lesssim |t-t_0|(|p|+E)E^2\mu_j^{-\sigma}.
+\end{equation}
+Take the time comparison limit at fixed $j$, then let
+$j$ grow. Convergence of the initial cutoff in $H^r$ and
+in $Z$ when required follows by dominated convergence on
+that one trace. By \eqref{eq:path-input} this yields
+$w(t)=\mathcal U(t-t_0)w(t_0)$ on $J$ from either face or
+an interior time. Thus the top time regularity, including
+strong continuity in the weighted topology at equality,
+follows in this class.
+
+\section{Unweighted competitors}\label{sec:path-unique}
+
+\begin{lemma}\label{lem:path-unique}
+Suppose two solution slopes $q,w$ of \eqref{eq:path-flux}
+on a compact interval $J$ share a trace at $t_0\in J$,
+using Lemma 1. There is an absolute smallness threshold
+depending only on the stated fixed parameters such that
+$q=w$ throughout $J$ if
+\begin{equation}\label{eq:path-weak}
+ \sup_J\big(\|q\|_{H^{5/3}}+\|w\|_{H^{5/3}}\big)
+   +\sup_{t\in J,l\ge0}\sqrt{1+l}\,d_l^{5/3}(q(t))
+                   \le\epsilon_* .
+\end{equation}
+Essential bounds suffice. In particular for every
+$2/3\le\gamma\le3/4$ the solution $q$ of
+\eqref{eq:path-input}, for sufficiently small $c$, is unique
+among timelike solution slopes in $C(I,H^{5/3})$ with
+the same initial trace. No smallness away from times of
+agreement is imposed on such competitors.
+\end{lemma}
+
+\begin{proof}
+\textbf{Recovering the lower frequencies of a restart.}
+Smallness gives the margin of Lemma 1 at $r=5/3$, including
+for essential bounds. Put
+\begin{equation}\label{eq:path-distance}
+ D(t)=\|w(t)-q(t)\|_{\dot H^{-1}},\qquad
+ z_j=\mathsf S_j w,\quad y_j=\mathsf S_j q .
+\end{equation}
+The common trace and \eqref{eq:path-negative} give finiteness
+and continuity of $D$. Fix a large $j$. On any segment
+where $D(t)\le\mu_j^{-\theta}$,
+\begin{equation}\label{eq:path-recover}
+ \sqrt{1+l}\,d_l^{5/3}(w(t)-q(t))
+    \lesssim\sqrt{1+j}\,2^{(8a'/3-\theta)j}
+                              \qquad (0\le l\le a'j).
+\end{equation}
+Indeed $\|P_l(w-q)\|_2\lesssim\mu_lD$ including the
+ball. The right side tends to zero by \eqref{eq:path-gap}.
+For $l>a'j$, the middle weight of \eqref{eq:path-window}
+is uniformly bounded by exponential decay past $aj$.
+The last weight is bounded on all blocks meeting either
+cutoff, since $l\le j+2$ there. Thus
+\begin{equation}\label{eq:path-admit}
+ R_j(z_j(t))+R_j(y_j(t))
+  \lesssim\epsilon_*+\sqrt{1+j}\,2^{(8a'/3-\theta)j}.
+\end{equation}
+Choose $\epsilon_*$ small and then $j$ large enough for
+Lemma 4 on every subsegment of length at most $h_j$.
+
+\textbf{Number of restarts.}
+For such a subsegment from $s$ to $t$ use Lemma 4 on
+each truncated path with $(R,H)=(R_j,h_j)$. Both
+defects are continuous in $\dot H^{-1}$ by Lemma 2.
+Use Lemma 3 to compare the two exact smooth solutions
+starting at $s$. The difference of their traces costs
+at most $\|\chi\|_\infty D(s)$ in the negative norm.
+The two discarded tails at $t$ cost at most
+$C\epsilon_*\mu_j^{-8/3}$ there by high frequency support.
+Consequently, with a fixed $C_0\ge2$,
+\begin{equation}\label{eq:path-step}
+ D(t)\le C_0 D(s)+C_0\big(\mu_j^{-8/3}
+                      +|t-s|\mu_j^{-11/6}\big).
+\end{equation}
+This uses the negative estimate on the full error before
+projection to any observation band.
+
+Start at a time of agreement and in either direction
+take duration at most $\tau_*>0$ with
+$\tau_*\log_2 C_0<11/6-\theta$. As long as
+$D\le\mu_j^{-\theta}$, every intervening point can be
+reached in at most $1+(1+j)\tau_*$ steps. Thus
+\begin{equation}\label{eq:path-close}
+ D(t)\le 4 C_0^{1+(1+j)\tau_*}\mu_j^{-11/6}
+             =o(\mu_j^{-\theta}) .
+\end{equation}
+For every sufficiently large $j$ this strictly improves
+the bound by a factor of two, excluding a first exit by
+continuity. Let $j$ tend to infinity on this fixed interval.
+The distance vanishes there. Repeat from the new time of
+agreement to exhaust $J$. No limit of flows with a
+frequency dependent initial datum was used in this last
+step.
+
+\textbf{Continuation of equality with the constructed graph.}
+At $\Delta=0$, \eqref{eq:path-input} controls the first
+slope in \eqref{eq:path-weak} since $\ell^6$ controls
+the supremum. At positive gap use
+\[
+ \sup_l\sqrt{1+l}\,d_l^{5/3}(q)
+     \lesssim\Delta^{-1/2}\|q\|_{H^r}.
+\]
+Reduce the original trace threshold so that these
+bounds and the unweighted norm of $q$ leave room in
+\eqref{eq:path-weak}. For a continuous competitor the
+agreement set in $I$ is closed in $L^2$. At each of its
+points take a relative closed neighborhood on which
+$\|w\|_{H^{5/3}}$ remains sufficiently small by continuity.
+The preceding argument applies there, also at the two
+outer faces. The set is relatively open and contains zero.
+This proves uniqueness. Equal slopes fix the height up
+to one spacetime constant by curl and integration. An
+equal height trace fixes the constant.
+\end{proof}
+
+With a uniform timelike margin an essentially bounded
+competitor of any order $1+\gamma'>5/3$ has a continuous
+representative in $H^{5/3}$ by Lemma 1, decreasing the order
+if necessary. For $L^\infty(I,H^{5/3})$ with the margin,
+local essential smallness of the unweighted norm near
+times of agreement suffices. Weak continuity alone does
+not imply that smallness.
+
+\section{The remaining localization}\label{sec:path-next}
+
+A high annulus with $H^{5/3}$ size $(1+j)^{-1/4}$
+has unbounded $\sqrt{1+j}\,d_j^{5/3}$ if the block
+captures a fixed fraction. Such compatible velocities
+converge to zero in $H^{5/3}$. Thus one cannot assume
+the reference bound in \eqref{eq:path-weak} for arbitrary
+unweighted data. We have proved no new existence assertion
+at that order.
+
+For large physical data a first local test concerns the
+cutoff at a new tangent plane. With $\chi_*$ a fixed
+smooth compact spatial cutoff and $V\in H^r$, test
+\[
+ \|\chi_*(\cdot)(V(z_*+R\,\cdot)-V(z_*))\|_{H^r}
+      \stackrel{?}{\lesssim} R^{r-3/2}\|V\|_{H^r},
+       \qquad 0<R\le1 .
+\]
+One needs a compatible height and velocity extension, a
+comparison at the fixed physical target on shrinking balls
+and control when the plane varies between launches.
+The negative norm argument in Section 7 is global in space.
+Its use on a cone would require further estimates.
+
+\end{document}

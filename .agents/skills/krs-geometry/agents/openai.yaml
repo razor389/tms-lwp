@@ -1,0 +1,4 @@
+interface:
+  display_name: "KRS Geometry"
+  short_description: "Check null frames, Codazzi currents and flux signs"
+  default_prompt: "Use $krs-geometry to derive the optical flux density and check the flat normalization."

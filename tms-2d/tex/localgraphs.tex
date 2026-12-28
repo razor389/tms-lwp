@@ -1,0 +1,807 @@
+\section{Local graphs and their domains of dependence}\label{sec:localgraphs}
+
+We prove \eqref{eq:lcnext} and the comparison assertion
+of Theorem~\ref{thm:cauchy}. We then use the causal past
+of just one local graph. All times are physical.
+
+On a relatively open subset of a closed time slab
+times $\mathbb R^2$, assume \eqref{eq:phtdata} with
+$\gamma=1/3$ locally, up to either time face. Call
+such a $\phi$ a local solution. Use the canonical
+$C^1$ representative of Section~\ref{sec:phtfaces}.
+Put $P=d\phi$. A strict point means $Q(P)>0$.
+
+\begin{theorem}[Local representation]\label{thm:lg}
+Fix a compact set in this domain. Cover it with
+finitely many cylinders with room as specified below.
+Write $M_{\rm loc}$ for a common bound on the localized
+slopes in $L^\infty_t H^{4/3}_x$. At a center $(a,y)$
+in the compact set let $p=P(a,y)$ and take $G$ from
+\eqref{eq:lcextend}. For every sufficiently small
+$R>0$, uniformly in the centers,
+\begin{equation}\label{eq:lgextension}
+        \sup_s\|G[s]\|_{\cH^{7/3}}\lesssim R^{1/3}M_{\rm loc}.
+\end{equation}
+Here $|s|\le1$ with $a+Rs$ in the slab. If
+$|p|\le A_1$, $Q(p)\ge q_1>0$, then for $R$ small
+also in terms of $M_{\rm loc},A_1,q_1$,
+\begin{equation}\label{eq:lgidentify}
+      G[s]=\mathcal P_s^p G[0]\qquad\text{on }B_{4-|s|}.
+\end{equation}
+Throughout the strict set, locally up to the faces,
+\begin{equation}\label{eq:lgtop}
+        \phi\in C^j_t H_x^{7/3-j},\qquad j=0,1,2 .
+\end{equation}
+\end{theorem}
+
+The estimate \eqref{eq:lgextension} uses no lower
+bound on $Q$. The identification uses a strict plane.
+
+\subsection{Subtracting a plane on one slice}\label{sec:lgslice}
+
+For a spatial ball $B$ and $1/3\le\gamma\le3/8$ put
+\begin{equation}\label{eq:lgseminorm}
+\begin{aligned}
+ [U]_{\gamma,B}^2
+   &=\int_B\int_B\frac{|U(z)-U(w)|^2}{|z-w|^{2+2\gamma}}\,dz\,dw,\\
+ D_\gamma(W)^2
+   &=\|\partial_z W\|_{L^2(B_6)}^2+
+                       [\partial_z W]_{\gamma,B_6}^2 .
+\end{aligned}
+\end{equation}
+The balls $B_j$ are centered at zero. Take an ordinary
+pair $(f,v)$ on $B_6$ with $W=(v,\partial_z f)$ and
+finite $D_\gamma(W)$, locally of class $\cH^{2+\gamma}$.
+Fix $\chi\in C_c^\infty(B_5)$ equal to one on $B_4$,
+let $p=W(0)$, and take $h=f(0)$. Write
+\begin{equation}\label{eq:lgcut}
+ \mathcal D(f,v)=
+   \big(\chi(f-h-p_{\rm sp}\cdot z),\,\chi(v-p_0)\big)
+\end{equation}
+with zero extension. We claim
+\begin{equation}\label{eq:lgslice}
+ \|\mathcal D(f,v)\|_{\cH^{2+\gamma}}
+           +\|W-p\|_{L^\infty(B_5)}\lesssim D_\gamma(W).
+\end{equation}
+One may also take $h=\int\eta f$ for a fixed smooth
+even probability density $\eta$ compactly supported
+in $B_1$. In both cases the map on pairs is linear.
+
+Both terms in $D_\gamma$ matter. For affine height
+and constant velocity the extension vanishes. For
+$f=0$, $v=z^1$ the fractional term alone vanishes
+but the extended velocity equals $z^1$ on $B_4$.
+A bound by that term would miss a full derivative
+of the slope at low frequency.
+
+\subsection{The derivative of the height cutoff}\label{sec:lgproduct}
+
+For $\zeta\in C_c^\infty(B_6)$,
+\begin{equation}\label{eq:lgproduct}
+ \|\zeta U\|_{H^\gamma}\lesssim_\zeta
+                  \|U\|_{L^2(B_6)}+[U]_{\gamma,B_6}.
+\end{equation}
+Indeed on $B_6^2$ difference the product. The cutoff
+increment costs $C\min(1,|z-w|)$, square integrable
+against $|z-w|^{-2-2\gamma}\,d(z-w)$. For the exterior
+pairs use the separation of the support from the
+complement of $B_6$. On the whole plane Plancherel
+identifies the difference integral with the squared
+homogeneous norm times
+\[
+        \int_{\mathbb R^2}
+           \frac{|e^{i z^1}-1|^2}{|z|^{2+2\gamma}}\,dz
+\]
+by rotation and scaling. It is bounded above and
+below by positive constants in the indicated range.
+
+Subtract the mean $\bar W$ on $B_{11/2}$ and choose
+$\zeta=1$ near $\overline B_5$ supported in $B_{11/2}$.
+By Poincaré the $H^1$ norm of $W-\bar W$ on this
+ball is controlled by $D_\gamma(W)$. Apply
+\eqref{eq:lgproduct} to $\zeta\partial_z W$. The term
+$(\partial_z\zeta)(W-\bar W)$ is bounded even in $H^1$.
+Thus $\zeta(W-\bar W)$ is controlled in $H^{1+\gamma}$.
+Embedding gives the supremum bound and permits
+replacement of $\bar W$ by $p$.
+
+For $F=f-h-p_{\rm sp}\cdot z$ integrate $\partial_z F$
+on radii to control $F$ on $B_5$. For the averaged
+choice use $\int\eta z=0$. Now $(\partial_z\chi)F$
+is controlled in $H^2$ by the local $L^2$ bounds on
+$F,\partial_z F,\partial_z^2 F$. The other term
+$\chi\partial_z F$ is controlled in $H^{1+\gamma}$,
+as is the velocity. This proves \eqref{eq:lgslice}.
+
+\subsection{The homogeneous bound on a ball}\label{sec:lgscale}
+
+For $U\in H^{1+\gamma}(\mathbb R^2)$ put
+$U_R(z)=U(y+Rz)$ and $B=B(y,6R)$. Then
+\begin{equation}\label{eq:lgscale}
+\begin{aligned}
+ D_\gamma(U_R)^2
+    &=\|\partial_x U\|_{L^2(B)}^2+
+                       R^{2\gamma}[\partial_x U]_{\gamma,B}^2,\\
+ D_\gamma(U_R)&\lesssim R^\gamma\|U\|_{\dot H^{1+\gamma}} .
+\end{aligned}
+\end{equation}
+The first line is a change of variables. The fractional
+term in the second line follows from the global
+difference identity of Section~\ref{sec:lgproduct}.
+Also $\|U_R\|_{\dot H^{1+\gamma}}=
+R^\gamma\|U\|_{\dot H^{1+\gamma}}$.
+
+Above unit frequency the last norm controls the
+global $L^2$ norm of the derivative of $U_R$.
+On the low ball Fourier inversion and Cauchy--Schwarz
+give
+\[
+ \|\partial_z\mathbf1_{|D|\le1} U_R\|_\infty
+ \le (2\pi)^{-1}
+   \left(\int_0^1\int_{\mathbb S^1}
+                   \rho^{1-2\gamma}\,d\omega\,d\rho\right)^{1/2}
+                            \|U_R\|_{\dot H^{1+\gamma}} .
+\]
+Take $L^2$ on $B_6$ here. The split is on the rescaled
+spatial input, at $1/R$ in physical frequencies. It
+does not bound the global low derivative in $L^2$ by
+the homogeneous norm. All constants are uniform
+in $y,R>0$ and the stated range of $\gamma$.
+
+For a local slope use a fixed spatial localization
+equal to the slope on $B$. Only for this localization
+do we need the global Fourier transform.
+
+\subsection{Following the height at the center}\label{sec:lgtime}
+
+Take a finite cover of the compact set by relative
+cylinders inside larger cylinders in the domain.
+Use intermediate cylinders so that for some $R_0>0$
+the whole available segment with spatial radius
+$6R$ fits in one intermediate cylinder for each
+center and $0<R\le R_0$. This follows by shrinking
+a finite cover with room. We take $R_0\le1$.
+On each larger cylinder take the two spatial cutoffs
+of \eqref{eq:phtbound}, both one on the intermediate
+cylinder. Use the outer cutoff for $M_{\rm loc}$.
+The top slope bound holds on every slice by weak
+continuity.
+
+Write
+\begin{equation}\label{eq:lgcenter}
+\begin{aligned}
+ f_s(z)&=R^{-1}\big(\phi(a+Rs,y+Rz)-\phi(a,y)\big),\\
+ W_s&=(\partial_s f_s,\partial_z f_s)=P(a+Rs,y+Rz),
+       \qquad p(s)=W_s(0).
+\end{aligned}
+\end{equation}
+Here $p=p(0)$ and $p_0$ denotes its physical time
+component. By \eqref{eq:phtbound},
+\begin{equation}\label{eq:lgdrift}
+\begin{aligned}
+ |p(s)-p|&\lesssim M_{\rm loc}R^{1/3}|s|^{1/3},\\
+ |f_s(0)-p_0s|
+ &=\left|\int_0^s (p(\sigma)-p)_0\,d\sigma\right|
+      \lesssim M_{\rm loc}R^{1/3}|s|^{4/3}.
+\end{aligned}
+\end{equation}
+The two changes of center in \eqref{eq:lgcut} cost
+at most a constant times the sum on the left. Apply
+\eqref{eq:lgslice} at $s$ and then \eqref{eq:lgscale}.
+This proves \eqref{eq:lgextension}. With only a time
+modulus $\omega$ for the slope the same substitutions
+cost $C\omega(R)$, as in \eqref{eq:lcnext}.
+
+\subsection{An estimate using just local variation}\label{sec:lgmean}
+
+There is a stronger form which does not need the
+larger spatial cutoff. Put $D_s=D_{1/3}(W_s)$ in
+\eqref{eq:lgcenter} and let $I_s$ be the closed interval
+with endpoints $0,s$. Then
+\begin{equation}\label{eq:lgmean}
+ \|G[s]\|_{\cH^{7/3}}\lesssim
+              D_s+D_0+\int_{I_s}D_\sigma\,d\sigma .
+\end{equation}
+In particular one can use the supremum in time of a
+purely spatial quantity on $B(y,6R)$, with the two
+weights in \eqref{eq:lgscale}.
+
+Indeed \eqref{eq:phtsolved} implies almost everywhere
+\[
+           |\partial_s W_s|\lesssim|\partial_z W_s|.
+\]
+Both derivatives acquire the same factor $R$. In the
+notation of \eqref{eq:phtdef}, $v^2\le A$ gives
+$|v||z|/A\le1$, $Q/A\le1$ and $|z|^2/A\le1$.
+No inverse power of $Q$ occurs. For the probability
+density $\eta$ in Section~\ref{sec:lgslice}, set
+$m(s)=\int\eta W_s$. Its distributional derivative
+has size at most $CD_s$, and its continuous traces
+fix the primitive through the time faces. By
+\eqref{eq:lgslice}, $|p(s)-m(s)|\lesssim D_s$.
+Consequently
+\[
+     |p(s)-p|\lesssim D_s+D_0+\int_{I_s}D_\sigma\,d\sigma .
+\]
+Integrating the time component once more costs
+$C(|s|D_0+\int_{I_s}D_\sigma\,d\sigma)$ since $|s|\le1$.
+Apply \eqref{eq:lgslice} as in Section~\ref{sec:lgtime}.
+This proves \eqref{eq:lgmean} for both signs, including
+when the slope at other points meets $Q=0$.
+
+\subsection{The scaled equation and its ordinary traces}\label{sec:lgequation}
+
+In the notation of \eqref{eq:lgcenter},
+\begin{equation}\label{eq:lgpair}
+ G[s]=\big(\chi(f_s-p_0s-p_{\rm sp}\cdot z),
+                  \chi(\partial_s f_s-p_0)\big).
+\end{equation}
+For each fixed $R$ these are bounded linear operations
+on the localized ordinary traces followed by subtraction
+of smooth terms. The constants $p,\phi(a,y)$ are fixed
+for this evolution. Thus $G[s]$ is weakly continuous
+in $\cH^{7/3}$ and strongly continuous at all lower
+orders on the available closed interval containing
+zero. This uses Theorem~\ref{thm:pht} also if zero
+is a face. The second entry is the distributional
+derivative in $s$ of the first.
+
+On $B_4$, $p+dG=W_s$, where $d$ now differentiates
+in $(s,z)$. For a smooth test $\zeta$ supported
+compactly in the interior of the scaled time interval
+times $B_4$, put
+$\zeta_R(t,x)=\zeta((t-a)/R,(x-y)/R)$. Then
+\begin{equation}\label{eq:lgweak}
+\begin{aligned}
+ 0&=\int\mathcal J^\alpha(P)\partial_\alpha\zeta_R\,dt\,dx\\
+  &=R^2\int\mathcal J^\alpha(p+dG)\partial_\alpha\zeta\,ds\,dz .
+\end{aligned}
+\end{equation}
+The volume factor is $R^3$ and the test derivative
+costs $R^{-1}$. This is the physical current of
+\eqref{eq:graph}. No equation has been used on the
+support of $\partial_z\chi$ for the extended graph.
+
+\subsection{Recovery of the top order}\label{sec:lgrecover}
+
+Take the thresholds of Theorems~\ref{thm:pf} and
+\ref{thm:lc} with $K_*d_0<c_0/2$, $K_*c_0<c_*$ as
+in Sections~\ref{sec:pfrestart} and~\ref{sec:interior}.
+With $C$ large enough for \eqref{eq:lgextension}
+and one spatial derivative, take
+\begin{equation}\label{eq:lgradius}
+ 0<R\le\min\left(R_0,
+        \left(\frac{d_0}{2C(1+M_{\rm loc})}\right)^3\right).
+\end{equation}
+Then $\sup_s\|dG(s)\|_{H^{4/3}}\le d_0/2$. At a
+strict center with the prescribed plane bounds apply
+\eqref{eq:lcball} from zero with $\rho=4$, $b=\tau=1$,
+$Y=G[0]$ and zero source, separately on each available
+side. The right side vanishes. This gives
+\eqref{eq:lgidentify} up to the terminal slices.
+
+The full height on $B(y,3R)$ thus equals
+\begin{equation}\label{eq:lgfull}
+ \phi(a,y)+R\big(p_0s+p_{\rm sp}\cdot z+F(s,z)\big),
+ \qquad F[s]=\mathcal P_s^p G[0],
+\end{equation}
+at $(a+Rs,y+Rz)$. The velocity agrees as well.
+The identities hold pointwise for heights and full
+slopes by continuity. Undo the scaling for fixed $R$
+and use \eqref{eq:pflow} on any smaller ball. A compact
+spatial cutoff on a strict slice can be partitioned
+among finitely many such balls on a common time
+neighborhood. This proves \eqref{eq:lgtop} and
+Theorem~\ref{thm:lg}. The example in
+Proposition~\ref{prop:phtweak} with $m_0=5$ prevents
+the same strong continuity assertion at all contacts.
+
+\subsection{Sharpness of the power of the radius}\label{sec:lgsharp}
+
+Fix a nonzero $\zeta\in C_c^\infty(B_3\setminus
+\overline B_1)$. For $0<R\le1$ use Theorem~\ref{thm:pf}
+at the zero plane with data
+\begin{equation}\label{eq:lgsharp}
+     \phi_R[0]=\big(0,\epsilon R^{1/3}\zeta(x/R)\big).
+\end{equation}
+The initial velocity has $L^2$ norm
+$\epsilon R^{4/3}\|\zeta\|_2$ and homogeneous
+$H^{4/3}$ norm $\epsilon\|\zeta\|_{\dot H^{4/3}}$.
+Take fixed $\epsilon>0$ sufficiently small. The
+resulting exact strict graphs on $[-1,1]$ have
+$\sup_t\|d\phi_R(t)\|_{H^{4/3}}\lesssim\epsilon$
+by \eqref{eq:pflow}. Thus $M_{\rm loc}\lesssim\epsilon$
+with the same cover for the entire family.
+
+At the origin the initial height and slope vanish.
+The scaled velocity in \eqref{eq:lgpair} at $s=0$
+is exactly $\epsilon R^{1/3}\zeta(z)$, since the
+cutoff is one on its support. Hence
+\[
+       \|G[0]\|_{\cH^{7/3}}
+                =\epsilon R^{1/3}\|\zeta\|_{H^{4/3}} .
+\]
+The power in \eqref{eq:lgextension} is optimal
+uniformly on bounded families even for smooth
+solutions with a common positive timelike margin.
+
+For comparison a single fixed global slope $U$
+in $H^{4/3}$ has $\sup_y D_{1/3}(U(y+R\,\cdot))=
+o(R^{1/3})$. Approximate in the homogeneous norm
+by a smooth function with bounded derivatives, for
+which the left side is $O(R)$, then use
+\eqref{eq:lgscale} on the difference. The uniform
+test does not decide the lifespan for fixed data.
+
+\subsection{Comparison on shrinking balls}\label{sec:lgball}
+
+Write $t_l=t_0+\iota l$, $\iota=\pm1$. Take two local
+solutions $\phi,\widetilde\phi$ with equal ordinary
+pairs on $B(x_*,r)$ at $t_0$. Fix $0<d<r$.
+
+\begin{theorem}[Comparison on a cone]\label{thm:lgball}
+For each $d<r'<r$ suppose the solutions are defined
+on a common relative neighborhood of
+\begin{equation}\label{eq:lgcone}
+       0\le l\le d,\qquad |x-x_*|\le r'-l ,
+\end{equation}
+with $\phi$ strict on this compact set. Then the
+heights and full slopes agree on $B(x_*,r-l)$ at
+$t_l$ for $0\le l\le d$.
+\end{theorem}
+
+Fix $r'$ and choose plane bounds from $\phi$ on
+\eqref{eq:lgcone}. Use \eqref{eq:lgradius} for both
+solutions with the same $R$. To advance from $l$ to
+$l+h\le d$, $0<h\le R$, assume agreement on the open
+ball of radius $r'-l$. For $y$ in the open ball of
+radius $r'-l-h$, continuity of the ordinary pairs
+and spatial differentiation give the same height
+and full slope at $(t_l,y)$. Thus the second center
+is strict as well. Choose
+\begin{equation}\label{eq:lginside}
+      h<\rho R<\min(4R,r'-l-|y-x_*|).
+\end{equation}
+The two extensions from this center have identical
+affine parts and equal initial pairs on $B_\rho$.
+Apply \eqref{eq:lcball} to both with the first extended
+initial pair as $Y$, $b=\tau=1$, up to elapsed time
+$h/R$. This gives agreement near $y$ at the new time.
+
+Partition up to any requested time, including $d$,
+with at most $1+d/R$ equal steps. Only $\rho$ in
+\eqref{eq:lginside} depends on the distance to the
+side. Let $r'\uparrow r$. This proves
+Theorem~\ref{thm:lgball}.
+
+\subsection{Sharp speed and the need for a common domain}\label{sec:lgtests}
+
+For $x_*=0$ compare the zero solution with
+\begin{equation}\label{eq:lgnullex}
+      \widetilde\phi(t,x)=
+            \epsilon F\big(x^1+\iota(t-t_0)-r\big),
+\end{equation}
+where $F$ is smooth, vanishes on the negative half
+line and is positive just to the right of zero. The
+argument has null differential for $m$ and is affine,
+so $Q=1$ and the divergence vanishes identically.
+The ordinary pairs agree initially on $B_r$. At each
+$0<l<r$ the height is nonzero arbitrarily close to
+the sphere of radius $r-l$ on its outer side.
+Thus speed one cannot be reduced for the local class.
+
+Even for smooth solutions, neighborhoods just of the
+initial ball and the final tip need not suffice.
+Use $0\le t\le1$, $0<\delta<1/4$ and remove the
+closed set
+\[
+             t=1/2,\qquad |t-x^1-1|\le\delta .
+\]
+Choose $F\in C_c^\infty(1-\delta,1+\delta)$ with
+$F(1)\ne0$. Set the second solution equal to zero
+below the removed slice, and to $F(t-x^1)$ above.
+On the part of the slice still in the domain both
+formulas vanish locally. This is a smooth exact
+solution there by the same null computation.
+Its entire initial pair vanishes but its height at
+$(1,0)$ is nonzero.
+
+The first example tests a uniform speed in physical
+coordinates. On a fixed strict graph the base of the
+causal past can be much smaller than a Euclidean
+ball and need not contain its center.
+
+\subsection{The causal past of a local graph}\label{sec:lgpast}
+
+Let $\mathscr O$ be the common relatively open domain
+in elapsed coordinates $0\le l\le d$, $d>0$, with
+$t_l=t_0+\iota l$. Fix $(d,x_*)\in\mathscr O$. For
+the first solution $\phi$ put
+\begin{equation}\label{eq:lgpast}
+\begin{aligned}
+ K_l&=\{\gamma(l):\gamma(d)=x_*,\
+         (s,\gamma(s))\in\mathscr O\quad(l\le s\le d),\\
+ &\hspace{10mm}
+   s\mapsto(\gamma(s),\phi(t_s,\gamma(s)))
+                    \text{ is }1\text{-Lipschitz on }[l,d]\},\\
+ \mathcal K&=\{(l,x):0\le l\le d,\ x\in K_l\}.
+\end{aligned}
+\end{equation}
+Include all partial paths and $K_d=\{x_*\}$. We
+assume $\mathcal K$ compact in $\mathscr O$. It suffices
+that $\mathscr O$ contain the closed backward Euclidean
+cone. Indeed all paths stay there. Extend spatial
+paths constantly to earlier times, pass to a uniformly
+convergent subsequence and take the lift on the limiting
+interval. Its Lipschitz bound is preserved by continuity.
+
+\begin{theorem}[Comparison on one closed base]\label{thm:lgpast}
+Suppose $\phi$ is strict on $\mathcal K$. If
+$\phi[t_0]=\widetilde\phi[t_0]$ almost everywhere
+on $K_0$ for spatial Lebesgue measure, then the
+heights and full slopes agree on $\mathcal K$.
+\end{theorem}
+
+This extends Corollary~\ref{cor:lcclosed} to two local
+solutions. The base is determined by $\phi$ even if
+the second graph has contacts. We use the strictness
+of the first only along the past, with the resulting
+room supplied by continuity on compact sets.
+
+\subsection{Choosing a common strict center}\label{sec:lgfoot}
+
+Choose the plane bounds of $\phi$ on $\mathcal K$
+and take $R$ in \eqref{eq:lgradius} for both graphs
+over this compact set. Consider $(l+h,x)\in\mathcal K$,
+$0\le l<l+h\le d$. Put $P_*=P(t_{l+h},x)$ and
+$\beta_*=\beta(P_*)$ as in \eqref{eq:pcspeed}.
+For some uniform $m_*>0$ and all sufficiently small
+$0<h\le R$, the straight segments of elapsed velocity
+in $B(-\iota\beta_*,m_*)$ ending at $x$ are strictly
+timelike. Indeed at the central velocity
+\begin{equation}\label{eq:lgmargin}
+ |V|^2+(\iota v_*+z_*\cdot V)^2
+        =1-n(P_*)^2,\qquad P_*=(v_*,z_*).
+\end{equation}
+Use \eqref{eq:pcellipse}, compactness and continuity
+of $P$ on a neighborhood. The velocities have norm
+at most one and the segments stay in that neighborhood.
+By concatenation,
+\begin{equation}\label{eq:lgfoot}
+      B(\xi,m_* h)\subset K_l,\qquad
+                       \xi=x+\iota h\beta_* .
+\end{equation}
+Thus agreement almost everywhere on $K_l$ yields
+pointwise agreement of heights and full slopes at
+$(t_l,\xi)$, by continuity and spatial differentiation.
+
+The spatial point $x$ itself can be a wrong choice.
+On $\phi=2(t+x^1)$, $Q=1$, and the first velocity
+component for $\iota=1$ satisfies
+$(V^1)^2+4(1+V^1)^2\le1$, hence
+$-1\le V^1\le-3/5$. The vertical coordinate line
+through the tip is then spacelike.
+
+\subsection{Comparison in a short causal past}\label{sec:lgshort}
+
+Apply Theorem~\ref{thm:lg} at the earlier center
+$(t_l,\xi)$ of \eqref{eq:lgfoot}. For the first graph
+this is possible independently of any agreement.
+Let $B(l,h,x)$ denote the closed initial base for
+the resulting constructed graph ending at $x$ at
+$t_{l+h}$, in the original spatial units.
+
+The change of scale multiplies time, spatial
+displacements and height differences by the same
+factor. Thus the Lipschitz condition on the full
+lift in \eqref{eq:pfbase} is unchanged. At elapsed
+time $u\in[0,h]$ from the earlier center, any path
+to the tip satisfies
+\begin{equation}\label{eq:lgshort}
+     |\gamma(l+u)-\xi|\le h-u+|x-\xi|
+                         \le 2h-u<4R-u .
+\end{equation}
+It stays where the first graph agrees with its
+constructed representative by \eqref{eq:lgidentify}.
+Consequently every such path is an actual path of
+$\phi$, and conversely every actual path on this step
+is one for the constructed graph. Concatenation
+gives $B(l,h,x)\subset K_l$.
+
+Under the agreement hypothesis at time $t_l$, use
+\eqref{eq:lgfoot} for the second solution and represent
+it at the same center. The constructed data agree
+almost everywhere on the indicated closed base.
+Apply Theorem~\ref{thm:pfbase} at length $h/R>0$ and
+return to physical units. The heights and slopes
+agree at $(t_{l+h},x)$. The step length was chosen
+uniformly for the compact past. Induction on partitions
+ending at any positive time proves agreement there.
+At time zero follow each path from its start and use
+continuity. This proves Theorem~\ref{thm:lgpast}.
+
+\subsection{A path in the closure of disagreement}\label{sec:lgdifference}
+
+Let $\mathscr E$ be the set in $\mathscr O$ where the
+heights or full slopes differ. Under the domain and
+strictness assumptions of Theorem~\ref{thm:lgpast}, if
+$(d,x_*)\in\mathscr E$, a causal path to this tip can
+be chosen in $\mathcal K\cap\overline{\mathscr E}$.
+
+In fact for a sufficiently short step to any
+$(l+h,x)\in\mathcal K\cap\mathscr E$, the ordinary
+pairs differ on a set of positive spatial measure
+in $B(l,h,x)$. Otherwise the earlier ball in
+\eqref{eq:lgfoot}, which lies also in $B(l,h,x)$ by
+\eqref{eq:lgshort}, gives the same strict center.
+The short comparison would give agreement at the tip.
+Choose an earlier discrepancy in the base and join
+it by an actual causal path. Iterate backwards on
+a partition. The paths take values in $\mathcal K$
+and the discrepancy holds at every node.
+
+Let the mesh tend to zero. The spatial curves have
+a uniformly convergent subsequence by their speed
+bound. Its limit has a $1$-Lipschitz lift by continuity
+of the height. Approximating each time by nodes puts
+the entire limiting curve in the relative closure
+of $\mathscr E$. This conclusion does not require
+pointwise disagreement along the limiting path.
+
+The same compactness will allow us to follow a loss
+of higher Sobolev regularity. We first record the
+comparison on moving spatial regions, where the
+equation need only hold near the closed region.
+
+\subsection{A boundary moving at characteristic speed}\label{sec:lgside}
+
+Take the smooth bounded regions $\Omega_l$ and
+signed inward speed $c$ of Section~\ref{sec:physicalcones}
+for $0\le l\le d$. Assume both local solutions are
+defined near the closed tube with $\phi$ strict there.
+
+\begin{corollary}[Moving regions for local solutions]\label{cor:lgside}
+If the ordinary pairs agree on $\Omega_0$ and
+\begin{equation}\label{eq:lgside}
+              c\ge c_\iota(P,\omega)
+\end{equation}
+on the side, the heights and full slopes agree on
+the closed tube.
+\end{corollary}
+
+Assume agreement on $\Omega_l$. Take the uniform
+short step of Section~\ref{sec:lgfoot} to $x\in\Omega_{l+h}$.
+The straight segments stay inside, including their
+starts. Indeed for inward positive signed spatial
+distance $\rho$ to the side, $\partial_l\rho=-c$ and
+$\partial_x\rho=-\omega$ there. At any fixed strict
+timelike margin the derivative along admissible paths
+is uniformly negative in a collar by \eqref{eq:lgside}
+and \eqref{eq:pcellipse}, as in Section~\ref{sec:pfside}.
+This prevents entry from the exterior or the boundary.
+
+Thus $\xi\in\Omega_l$. Differentiate the common height
+there to get the same strict center for both local
+representations. For any causal path to the tip on
+the first constructed graph use the displacement in
+Section~\ref{sec:lcopen} at scale $R$, keeping its
+start and duration. Its new tip is still in
+$\Omega_{l+h}$ for small displacement. The displaced
+path stays in the representation region by the speed
+bound and \eqref{eq:lgshort} with an arbitrarily small
+extra distance. It has strict margin on $\phi$.
+The collar argument puts its unchanged start in
+$\Omega_l$. Apply Theorem~\ref{thm:pfbase}, iterate
+and use continuity on the boundary. This proves
+Corollary~\ref{cor:lgside}.
+
+\subsection{Higher regularity at a point}\label{sec:lgregular}
+
+Fix any finite $\sigma\ge7/3$. On the strict region
+of a local solution call a point regular at order
+$\sigma$ if on some relative cylinder about it
+\begin{equation}\label{eq:lgregular}
+       \phi\in C^j_t H_x^{\sigma-j}\quad
+       \text{locally in space},\qquad j=0,1,2 .
+\end{equation}
+This is equivalent to $\phi[a]$ belonging to
+$\cH^\sigma$ locally in space at the point $(a,y)$
+on that single slice. Necessity follows by restriction.
+For sufficiency choose $R$ even smaller in
+\eqref{eq:lgradius} so the initial extension
+\eqref{eq:lgpair} belongs to $\cH^\sigma$. Its smallness
+is required only in slope at order $4/3$. Use
+\eqref{eq:lgidentify} and Theorem~\ref{thm:pf} at
+order $\sigma$. The flow at the higher order equals
+the earlier one by uniqueness in $C_t\cH^{7/3}$.
+
+Let $\mathscr S_\sigma$ be the relatively closed set
+of failures of \eqref{eq:lgregular} in the strict
+region. Use \eqref{eq:lgpast} for $\phi$ alone.
+
+\begin{theorem}[Propagation of higher regularity]\label{thm:lgregular}
+Suppose $\mathcal K$ is compact in the domain and
+$\phi$ is strict there. If $(d,x_*)\in\mathscr S_\sigma$
+in elapsed coordinates, there is a causal path from
+time zero to this tip lying in $\mathscr S_\sigma$
+throughout. In particular, initial regularity of
+the pair in a neighborhood of $K_0$ gives regularity
+at the tip.
+\end{theorem}
+
+The path assertion concerns spatial Sobolev regularity.
+It gives no assertion about directions in the
+wave front set or propagation along a null geodesic.
+
+\subsection{Keeping the short time step independent of higher norms}\label{sec:lgsmooth}
+
+Use the uniform short step of Sections~\ref{sec:lgfoot}
+and~\ref{sec:lgshort} with just the first graph. Suppose
+the earlier pair is regular at every point of the
+closed base $B(l,h,x)$. In the scaled coordinates of
+the representation centered at $(t_l,\xi)$ let
+$X=G[0]$. The scaled base is compactly contained in
+$B_4$ by \eqref{eq:lgshort}. On an open neighborhood
+of it $X$ belongs locally to $\cH^\sigma$.
+
+Take $\eta$ smooth, supported compactly there and
+equal to one on an open set $U$ containing the base.
+Using the low frequency projections of
+Section~\ref{sec:scales} on both entries, put
+\begin{equation}\label{eq:lgsmooth}
+        Y_j=\eta X+(1-\eta)\mathsf S_j X .
+\end{equation}
+Then $Y_j\in\cH^\sigma$ and $Y_j\to X$ in $\cH^{7/3}$
+for fixed $\eta$. Take $j$ large enough for the strict
+slack in \eqref{eq:pfdata}. Derivatives of $\eta$ can
+be large. They affect the choice of $j$ only.
+
+For nearby tips on the same slice the bases on the
+first constructed graph remain in $U$. Otherwise take
+a uniformly converging subsequence of paths as in
+Section~\ref{sec:lgpast}. Its limit starts in the closed
+set $U^c$, contradicting the base inclusion. Apply
+Theorem~\ref{thm:pfbase} with the first graph fixed.
+On a spatial neighborhood of the tip its pair agrees
+with the one from $Y_j$, which belongs to $\cH^\sigma$
+by Theorem~\ref{thm:pf}. Use \eqref{eq:lgshort} and
+the single slice criterion of Section~\ref{sec:lgregular}
+to get regularity of $\phi$ at the tip.
+
+\subsection{A causal curve of singular points}\label{sec:lgcurve}
+
+At a tip in $\mathscr S_\sigma$ the preceding argument
+puts at least one point of the earlier closed base
+in $\mathscr S_\sigma$. The statement holds with one
+upper bound on the step length throughout $\mathcal K$.
+In particular it is independent of the size of the
+neighborhood where the earlier data might have
+extra derivatives.
+
+Choose a sequence of partitions of $[0,d]$ with mesh
+tending to zero below this bound. Starting at the
+final singular point, choose a preceding one at
+each node in the corresponding closed base. Join
+these points by the causal segments on $\phi$ from
+Section~\ref{sec:lgshort}. The resulting paths take
+values in $\mathcal K$ by concatenation and have
+speed at most one also after lifting.
+
+Take a uniformly convergent subsequence as in
+Section~\ref{sec:lgdifference}. For each $l$ a sequence
+of adjacent nodes converges to $l$, with spatial
+points tending to the limiting path at $l$.
+Since $\mathscr S_\sigma\cap\mathcal K$ is compact,
+the path belongs to $\mathscr S_\sigma$ everywhere.
+This proves Theorem~\ref{thm:lgregular}. Applying the
+same argument to each intermediate tip gives
+\begin{equation}\label{eq:lgprop}
+ \phi[t_0]\in\cH^\sigma_{\rm loc}\text{ near }K_0
+    \quad\Longrightarrow\quad
+      \mathcal K\cap\mathscr S_\sigma=\varnothing .
+\end{equation}
+Indeed the earlier past of such a tip is contained
+in $\mathcal K$ by concatenation and compact by
+the path argument. The proof uses no estimate of
+the high norm of the solution outside the past
+and no uniqueness of causal curves.
+
+\subsection{A neighborhood determined by one slice}\label{sec:lgoneslice}
+
+The comparison step \eqref{eq:lgradius} used both
+solutions over a time interval. The size of a region
+of strict evolution can now be specified from one
+initial slice alone. Take $R>0$ and ordinary data
+$(f_0,f_1)\in\cH^{7/3}_{\rm loc}$ on $B(y,6R)$.
+Write $P_a=(f_1,\partial_x f_0)$, $p=P_a(y)$,
+$|p|\le A_1$, $Q(p)\ge q_1>0$, and
+\begin{equation}\label{eq:lgoneslice}
+       D=D_{1/3}(P_a(y+R\,\cdot)).
+\end{equation}
+
+\begin{corollary}[Exclusion of contact]\label{cor:lgclear}
+For $D\le\delta(A_1,q_1)$ sufficiently small there
+is a strict solution with these data on $B(y,4R)$
+at $a$, defined for $|t-a|\le R$. On
+\begin{equation}\label{eq:lgclear}
+       |t-a|\le R,\qquad |x-y|<4R-|t-a|
+\end{equation}
+it satisfies $Q(d\phi)\ge Q(p)/2$. Every local solution
+with the same data agrees there on each available
+part for which the cone hypothesis of
+Theorem~\ref{thm:lgball} holds.
+\end{corollary}
+
+Apply \eqref{eq:lgslice} to $f(z)=R^{-1}f_0(y+Rz)$,
+$v(z)=f_1(y+Rz)$. Take $\delta$ so that the extended
+data belong to $\mathcal U_{7/3}^p$. Use
+Theorem~\ref{thm:pf} in \eqref{eq:lgfull} with
+$f_0(y)$ as central height. This gives the asserted
+solution. Use it first in Theorem~\ref{thm:lgball}.
+No prior margin or size bound for the other solution
+enters $\delta$. This proves Corollary~\ref{cor:lgclear}.
+
+\subsection{Local size of the slope before contact}\label{sec:lgcost}
+
+For the solution in Corollary~\ref{cor:lgclear} write
+$F$ for the scaled perturbation in \eqref{eq:lgfull}.
+For the global extension,
+\begin{equation}\label{eq:lgbound}
+ \sup_{|s|\le1}\sum_{j=0}^2
+       \|\partial_s^j F(s)\|_{H^{7/3-j}}\lesssim D .
+\end{equation}
+Indeed \eqref{eq:pflow} gives all terms except the
+low height, for which one integrates the velocity
+from the localized data. By equality in the open
+cone the corresponding local estimates hold there
+for every competitor, for example after multiplication
+by any fixed cutoff in $B_3$ in the scaled variables.
+
+Consequently, if a local solution with the specified
+initial center has a contact in \eqref{eq:lgclear}
+with the requisite domain up to that time, then
+\begin{equation}\label{eq:lgcost}
+\begin{aligned}
+ \|\partial_x P_a\|_{L^2(B)}^2+
+       R^{2/3}[\partial_x P_a]_{1/3,B}^2&>\delta^2,\qquad B=B(y,6R),\\
+             \|U\|_{\dot H^{4/3}}&\gtrsim \delta R^{-1/3}
+\end{aligned}
+\end{equation}
+for every global $H^{4/3}$ slope $U$ agreeing with $P_a$
+on $B$. Use the contrapositive of the corollary and
+\eqref{eq:lgscale}. The center bounds must be retained.
+In particular \eqref{eq:lgcost} does not imply divergence
+of the Sobolev norm as a center approaches contact with
+$Q(p)$ tending to zero.
+
+\subsection{The next step on the whole initial slice}\label{sec:lgnext}
+
+Consider the data of Theorem~\ref{thm:cauchy}. In units
+of length $R$ put $f(z)=R^{-1}\phi_0(Rz)$,
+$v(z)=\phi_1(Rz)$ and $W=(v,\partial_z f)=P(Rz)$
+on the plane. With $i\in\mathbb Z^2$ set
+\begin{equation}\label{eq:lglattice}
+      D_i=\mathcal D(f(i+\cdot),v(i+\cdot)),
+                 \qquad p_i=W(i)
+\end{equation}
+using the averaged height in \eqref{eq:lgcut}. By
+\eqref{eq:lgslice} and \eqref{eq:lgscale} one has
+$\sup_i\|D_i\|_{\cH^{7/3}}\lesssim R^{1/3}M$.
+This bound permits construction in each ball at the
+scale of \eqref{eq:regularity}. It cannot be summed
+as a constant over all centers.
+
+For all real $s\ge7/3$ the next estimate to test is
+\begin{equation}\label{eq:lgnext}
+ \sum_{i\in\mathbb Z^2}\|D_i\|_{\cH^s}^2
+ \simeq_s \|\partial_x P\|_2^2+
+                  R^{2(s-2)}\|P\|_{\dot H^{s-1}}^2 .
+\end{equation}
+At $s=7/3$ the upper bound follows already by summing
+\eqref{eq:lgslice}. Every point and every ordered pair
+of points belong to at most a bounded number of the
+balls or their Cartesian squares. The reverse bound
+must also account for distant pairs. Reconstruction
+will require the affine parts as well as $D_i$.
+Assembly on the whole plane and continuity for
+general data remain to be proved in the manuscript.

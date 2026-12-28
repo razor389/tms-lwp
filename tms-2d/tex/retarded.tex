@@ -1,0 +1,621 @@
+\section{The retarded estimate and completion}\label{sec:retarded}
+
+Keep the assumptions of Section~\ref{sec:canonical}. Work
+on a given smooth exact graph in \eqref{eq:chart} under
+\eqref{eq:framehyp}, $|p|\le A_1$, $Q_p\ge q_1>0$,
+$0<|J|\le1$, $\mathcal I(J)\le1$. Fix a closed subinterval
+$K\subset J$, $h=|K|>0$, and $s\in K$. Use $dt\,dx$.
+Let $R,O$ independently denote either of the spaces
+$S,S_0$ in \eqref{eq:cpspaces}. More generally we allow
+any fixed pairs in \eqref{eq:cpregion}. For $R=L^m_K L^b_x$,
+\[
+ R'=L^{m'}_K L^{b'}_x,\qquad
+ \alpha_R=1/m+2/b-1/2 .
+\]
+Use the same convention for $O$. Put
+\begin{equation}\label{eq:rtfourth}
+ \mathcal W_K(z)=
+ \left(\sum_{j\ge0}2^{-2j/3}\|P_jz\|_{L^4_K L^\infty_x}^2\right)^{1/2}.
+\end{equation}
+
+\begin{theorem}[Scalar equation with a density source]\label{thm:rt}
+For $D\in\cH^{1/2}$ and $G\in R'$ there is a unique solution
+\begin{equation}\label{eq:rtproblem}
+ \varrho\wave z=G,\qquad Z_z(s)=D,\qquad
+ Z_z\in C(K,\cH^{1/2}) .
+\end{equation}
+In either time direction,
+\begin{equation}\label{eq:rtbound}
+\begin{aligned}
+ &\sup_K\|Z_z(t)\|_{\cH^{1/2}}+h^{-1/12}\mathcal W_K(z)
+                  +h^{-\alpha_O}\|z\|_O\\
+ &\hspace{14mm}\lesssim \|D\|_{\cH^{1/2}}
+                           +h^{\alpha_R}\|G\|_{R'} .
+\end{aligned}
+\end{equation}
+For zero data all three powers on the source are sharp
+on each graph, uniformly in $s$.
+\end{theorem}
+
+Constants may depend on the exponents and fixed chart
+bounds and cutoffs. They are uniform in the higher graph
+norms. The source in \eqref{eq:rtproblem} includes the
+volume density before any spatial projection.
+
+\subsection{A family of source intervals}\label{sec:rtfamily}
+
+For a subinterval $E$ of $K$ define a state at time $t$ by
+\begin{equation}\label{eq:rtfamily}
+ F_E(t)=U(t,s)D_E(G)=\int_E U(t,l)(0,-G(l))\,dl .
+\end{equation}
+By \eqref{eq:cpfixed} and composition it is independent
+of $s$. The integral exists in $\cH^0$, and the pairing
+there identifies a state of order $1/2$. Indeed
+$\Omega(F_E(t),Y)=\int_E\!\int G\,\mathcal P U(l,t)Y\,dx\,dl$,
+where $\mathcal P$ takes the height. By \eqref{eq:cpmixed},
+\begin{equation}\label{eq:rtlocal}
+ \sup_{t\in J}\|F_E(t)\|_{\cH^{1/2}}\lesssim
+       |E|^{\alpha_R}\|\mathbf1_E G\|_{R'} .
+\end{equation}
+The trace time in that free estimate may be outside $E$.
+The family is additive over adjacent intervals, with
+point intervals assigned zero. It is continuous in both
+endpoints uniformly in $t$ by absolute continuity of
+the source integral. Each $F_E$ is continuous in $t$.
+
+For $G_k=P_kG$ write $F_{E,k}$ for the analogous family,
+and let
+\[
+ g_k=\|G_k\|_{R'},\qquad
+ C_{jk}=2^{-|j-k|/2}A_{R,k}(K),\qquad \lambda=2^j .
+\]
+The fixed-set estimate \eqref{eq:cpwhole} gives
+\begin{equation}\label{eq:rtfixed}
+ \mathcal B_j(F_{E,k};K)\lesssim C_{jk}\|\mathbf1_E G_k\|_{R'} .
+\end{equation}
+For the larger range of pairs the proof is unchanged.
+Test the enlarged output at $k$ by \eqref{eq:cpholder}
+at order $1-d$, propagate at order $d$ by \eqref{eq:cpblock}
+and minimize over $d=0,1$. This includes both signs and
+the balls at $j=0$ or $k=0$.
+
+\subsection{Variation in the source interval}\label{sec:rtvariation}
+
+For an additive family $f_E(t)$ in a normed space $X$
+put, for $1\le v<\infty$,
+\begin{equation}\label{eq:rtvariation}
+ V_X^v(f)(t)=\sup_{\mathcal E}
+       \left(\sum_{E\in\mathcal E}\|f_E(t)\|_X^v\right)^{1/v},
+\end{equation}
+over finite families of subintervals of $K$ with disjoint
+interiors. This is the variation of the primitive in
+the source time at fixed observation time. For continuous
+dependence on the source endpoints, subdivision points in
+a countable dense set including both faces suffice.
+
+For the state in \eqref{eq:rtfixed} one can sum disjoint
+source masses directly. For the height the supremum
+must be taken before integrating in $t$. We claim
+\begin{equation}\label{eq:rtvarblock}
+\begin{aligned}
+ \sup_K V_{\cH^{1/2}}^{m'}(P_j F_{\cdot,k})
+       &\lesssim C_{jk}g_k,\\
+ \lambda^{-1/3} M_j(K)^{-1}
+ \|V_{L^\infty_x}^v(P_j\mathcal P F_{\cdot,k})\|_{L^4_K}
+       &\lesssim_v C_{jk}g_k,\qquad v>m'.
+\end{aligned}
+\end{equation}
+Here and below a dot in the interval slot means the
+family indexed by $E$. The first line follows by raising
+the energy term of \eqref{eq:rtfixed} to the power $m'$
+and summing. For the second line each projected height
+is continuous in the source endpoints in $L^\infty_x$
+by \eqref{eq:rtlocal} and Bernstein. It suffices to
+consider $m'<v\le4$ by monotonicity.
+
+A single fixed-set bound permits no direct exchange of
+the supremum with $L^4_K$. For example $N$ disjoint
+time indicators of length $1/N$, each multiplied by
+$N^{1/4}$, have unit fourth norm but their maximum
+has norm $N^{1/4}$. We use additivity in $E$ and the
+size of the restricted source.
+
+\subsection{Division by the source mass}\label{sec:rtdivide}
+
+If $g_k=0$ both inequalities are immediate. Otherwise
+divide $K$ successively into halves for the probability
+measure
+\begin{equation}\label{eq:rtmass}
+ d\nu_k(l)=\tfrac12\big(h^{-1}
+       +g_k^{-m'}\|G_k(l)\|_{b'}^{m'}\big)\,dl .
+\end{equation}
+Its primitive is strictly increasing even in gaps.
+Give each division point to the right child and retain
+the final face. Endpoints have zero mass. The $2^n$
+cells $\mathcal D_n$ of generation $n$ satisfy
+\begin{equation}\label{eq:rtcell}
+ |I|\le 2^{1-n}h,\qquad
+ \|\mathbf1_I G_k\|_{R'}\le 2^{(1-n)/m'}g_k .
+\end{equation}
+
+Decompose each $E$ into maximal contained cells up to
+null endpoints. There are at most two at each generation.
+Indeed each parent of such a cell straddles an endpoint
+and cannot supply both children. The root is allowed.
+Through depth $N$ the remainder lies in at most two
+boundary cells at that depth. Its projected state costs
+$O(C_{jk}2^{-N/m'}g_k)$ uniformly in $t$ by
+\eqref{eq:rtfixed}. At fixed output, Bernstein gives
+convergence also in the height norm $L^\infty_x$.
+
+Set $f_E=P_j\mathcal P F_{E,k}$. For each finite
+$\mathcal E$ the chosen cells of different members
+are disjoint. Take the triangle inequality over
+generations in $\ell^v(\mathcal E)$ and bound the
+sum of at most two terms within each member. Passing
+to the limit for this finite list and then taking
+the supremum gives
+\begin{equation}\label{eq:rtcover}
+ V_X^v(f)(t)\le2\sum_{n\ge0}
+       \left(\sum_{I\in\mathcal D_n}\|f_I(t)\|_X^v\right)^{1/v},
+ \qquad X=L^\infty_x .
+\end{equation}
+No uniform bound on the number of intervals in
+$\mathcal E$ is needed.
+
+\subsection{Taking the moving interval}\label{sec:rtmoving}
+
+Take $L^4_K$ in \eqref{eq:rtcover}. For $v\le4$
+Minkowski in $L^{4/v}_K$ moves the fourth norm inside
+the cell sum. By \eqref{eq:rtfixed} and \eqref{eq:rtcell}
+the weighted cost of generation $n$ is at most
+\begin{equation}\label{eq:rtlevel}
+ C C_{jk}g_k\,2^{n(1/v-1/m')} .
+\end{equation}
+This is summable for $v>m'$, proving \eqref{eq:rtvarblock}.
+For a single interval take $v=4$. In particular the
+two decays are $2^{-3n/5}$ and $2^{-5n/8}$ for $S,S_0$.
+Taking $v=2$ allows square sums over arbitrary disjoint
+source intervals at each $t$.
+
+Put $E_t=[\min(s,t),\max(s,t)]$, $\epsilon_t=\operatorname{sgn}(t-s)$
+and use the state
+\begin{equation}\label{eq:rtoriented}
+ \mathcal T_sG(t)=\epsilon_t F_{E_t}(t)
+       =\int_s^t U(t,l)(0,-G(l))\,dl .
+\end{equation}
+The minus in the momentum row comes from \eqref{eq:cprows}.
+The orientation contributes one more minus for $t<s$.
+This formula includes both outer faces and vanishes at
+$s$, including when one side has length zero.
+Using just the interval $E_t$ in \eqref{eq:rtvarblock}
+at each observation time gives
+\begin{equation}\label{eq:rtone}
+ \mathcal B_j(\mathcal T_sG_k;K)\lesssim
+            2^{-|j-k|/2}A_{R,k}(K)g_k .
+\end{equation}
+The output projection acts after propagation. Its norm
+uses the same $M_j(K)$ on every generation.
+
+\subsection{The two frequency sums}\label{sec:rtsums}
+
+Define the candidate state by
+$Z(t)=U(t,s)D+\mathcal T_sG(t)$, and set
+$a_k=\|P_k D\|_{\cH^{1/2}}$. We obtain
+\begin{equation}\label{eq:rtblocks}
+ \mathcal B_j(Z;K)\lesssim\sum_{k\ge0}2^{-|j-k|/2}
+                     \big(a_k+A_{R,k}(K)g_k\big).
+\end{equation}
+Indeed \eqref{eq:cpenvelope} treats the data. For the
+source, sum \eqref{eq:rtone} on a finite list. The
+spatial partial sums of $G$ converge in $R'$ by density
+and the approximate identity, since both exponents are
+finite. By \eqref{eq:rtlocal} the corresponding states
+converge uniformly in $\cH^{1/2}$. This identifies the
+limit at each fixed output also in $L^4_K L^\infty_x$
+by Bernstein. Thus \eqref{eq:cpnext} holds.
+
+Plancherel with bounded overlap and \eqref{eq:cpsum}
+give $\|a\|_{\ell^2}\lesssim\|D\|_{\cH^{1/2}}$ and
+$\|g\|_{\ell^2}\lesssim\|G\|_{R'}$. By geometric
+convolution and \eqref{eq:cptimeA},
+\begin{equation}\label{eq:rtsums}
+\begin{aligned}
+ \|(\mathcal B_j(Z;K))_j\|_{\ell^2}
+     &\lesssim \|a\|_{\ell^2}
+                   +\|(A_{R,k}(K)g_k)_k\|_{\ell^2}\\
+     &\lesssim \|D\|_{\cH^{1/2}}+h^{\alpha_R}\|G\|_{R'} .
+\end{aligned}
+\end{equation}
+The same estimates on omitted lists show convergence
+in the square sum. The trace supremum and the fourth
+norm are both inside it. For $R=S_0$ and zero data
+there is even an $\ell^1_j$ bound with the same right
+side, by Cauchy--Schwarz in $k$ and the two strict
+powers in Section~\ref{sec:cptime}.
+
+\subsection{Mixed norms and continuity}\label{sec:rtmixed}
+
+At a fixed time use spatial reconstruction with bounded
+overlap in both Sobolev norms. For the weighted fourth
+norm use $M_j(K)\lesssim h^{1/12}$ from \eqref{eq:cptime}.
+Finally \eqref{eq:cpholder}, \eqref{eq:cptimeA} and
+\eqref{eq:cpsum} give for the height $z=\mathcal P Z$
+\begin{equation}\label{eq:rtmixed}
+ \|z\|_O\lesssim\left(\sum_j\|P_jz\|_O^2\right)^{1/2}
+       \lesssim h^{\alpha_O}\|(\mathcal B_j(Z;K))_j\|_{\ell^2}.
+\end{equation}
+Together with \eqref{eq:rtsums} this gives \eqref{eq:rtbound}
+for the candidate state. For zero data the powers on the
+source are
+\begin{equation}\label{eq:rtpowers}
+ \begin{array}{c|cc}
+      &S'&S_0'\\ \hline
+  C(K,\cH^{1/2})&1/20&3/56\\
+  \mathcal W_K&2/15&23/168\\
+  S&1/10&29/280\\
+  S_0&29/280&3/28
+ \end{array}
+\end{equation}
+Linearity allows sums of sources with their respective
+powers, taking the infimum over the decompositions.
+
+The candidate has the form $Z(t)=U(t,s)(D+W(t))$
+with $W(t)=\epsilon_t D_{E_t}(G)$. For $r<t$,
+\begin{equation}\label{eq:rtincrements}
+ W(t)-W(r)=D_{[r,t]}(G),\qquad
+ \|W(t)-W(r)\|_{\cH^{1/2}}
+     \lesssim |t-r|^{\alpha_R}\|\mathbf1_{[r,t]}G\|_{R'} .
+\end{equation}
+Additivity gives this also across $s$. Strong continuity
+of $U$ now gives $Z\in C(K,\cH^{1/2})$ through both faces.
+
+\subsection{The equation and the recovered traces}\label{sec:rtweak}
+
+For smooth Sobolev data and smooth compactly supported
+density, Section~\ref{sec:cpidentify} gives a smooth solution
+after adding a free wave to prescribe the data at $s$.
+Pair it against a free wave with arbitrary smooth terminal
+data. Integrating \eqref{eq:cpcurrent} from $s$ to $t$
+gives exactly \eqref{eq:rtoriented} for the difference
+from $U(t,s)D$, by \eqref{eq:cpdual}.
+
+Now approximate in $\cH^{1/2}\times R'$. On differences
+\eqref{eq:rtsums} and \eqref{eq:rtmixed} give convergence
+in all the asserted norms. The two rows of \eqref{eq:cprows}
+pass to distributions by \eqref{eq:cpmult} and
+$G\in L^{m'}_K H^{-1}$, since $H^1\subset L^b$ for the
+indicated $b$. In particular
+\begin{equation}\label{eq:rtderivatives}
+ \partial_t z\in C(K,H^{-1/2}),\qquad
+ \partial_t\pi_z\in L^{m'}_K H^{-3/2}.
+\end{equation}
+The first row identifies the momentum. For smooth tests
+$\psi$ of bounded spatial support up to the faces we have
+\[
+ \int_K\!\int\big(G\psi+
+    \mathsf a^{\alpha\beta}\partial_\beta z\,\partial_\alpha\psi\big)
+          \,dx\,dt=-[\langle\pi_z,\psi\rangle]_{\partial K}
+\]
+in spatial duality, taking the right value minus the left
+inside the brackets.
+
+For any distributional solution on $K^\circ$ with height
+in $L^1_tL^2_x$ on just one interior interval of positive
+length, subtract the height of $\mathcal T_sG$.
+Theorem~\ref{thm:cptrace} at order zero recovers continuous
+canonical traces on all of $K$ for the free difference.
+Consequently the original solution has traces in
+$C(K,\cH^0)$. If one recovered pair is of order $1/2$,
+free propagation from that time gives the solution above.
+This proves existence and uniqueness in Theorem~\ref{thm:rt}.
+
+\subsection{Sharp variation of the state}\label{sec:rtstate}
+
+For $R=L^m_K L^b_x$ define
+\begin{equation}\label{eq:rtindex}
+ \frac1{v_R}=\frac1{m'}+\alpha_R=\frac12+\frac2b .
+\end{equation}
+Thus $1\le v_R<m'$, with $v_S=10/9$ and $v_{S_0}=14/13$.
+The improvement over $m'$ here uses the length of each
+source interval and concerns the full state.
+
+\begin{proposition}[Variation at a fixed observation time]\label{prop:rtstate}
+For every $t\in J$ and $v\ge v_R$,
+\begin{equation}\label{eq:rtstate}
+ \sup_{\|G\|_{R'}\le1} V_{\cH^{1/2}}^v(F)(t)
+                  \simeq h^{\alpha_R}.
+\end{equation}
+For $1\le v<v_R$ the supremum is infinite.
+\end{proposition}
+
+Indeed for any subinterval $E$ of positive length
+\begin{equation}\label{eq:rtexact}
+ \sup_{\|G\|_{R'}\le1}\|F_E(t)\|_{\cH^{1/2}}
+  =\sup_{\|Y\|_{\cH^{1/2}}\le1}\|\mathcal P U(\cdot,t)Y\|_{R(E)}
+  \simeq |E|^{\alpha_R}.
+\end{equation}
+This follows by \eqref{eq:cptest}, the pairing after
+\eqref{eq:rtfamily}, mixed norm duality and
+Theorem~\ref{thm:cpmixed}. Use the Euclidean pair norm.
+Apply \eqref{eq:rtlocal} to disjoint intervals and use
+Hölder with \eqref{eq:rtindex} and $\sum_E |E|\le h$.
+This gives the upper bound at $v_R$. The single interval
+$K$ gives the lower bound for all larger $v$ as well.
+
+Divide $K$ into $N$ equal parts. On each choose a smooth
+density supported in its interior, of norm $N^{-1/m'}$,
+attaining at least half the corresponding norm ratio in
+\eqref{eq:rtexact} by density. Their sum has norm one.
+The variation is at least $c h^{\alpha_R}N^{1/v-1/v_R}$,
+proving Proposition~\ref{prop:rtstate}.
+
+\subsection{The local weight on the source}\label{sec:rtimprove}
+
+The exponent $v_R$ is also admissible inside the fourth
+norm if we keep the time power $h^{\alpha_R}$ in place
+of the finer weight $A_{R,k}(K)$. In fact
+\begin{equation}\label{eq:rtendblock}
+ \frac{\lambda^{-1/3}}{M_j(K)}
+ \|V^{v_R}_{L^\infty_x}(P_j\mathcal P F_{\cdot,k})\|_{L^4_K}
+   \lesssim 2^{-|j-k|/2}h^{\alpha_R}g_k .
+\end{equation}
+The substitution of $|I|^{\alpha_R}$ in the fixed-set
+argument by itself would give exponent
+$1/v_R-1/m'-\alpha_R=0$ in the generation sum. We use
+a more precise estimate on each source cell $I$,
+\begin{equation}\label{eq:rtseparate}
+ \mathcal B_j(F_{I,k};K)
+   \lesssim 2^{-|j-k|/2}A_{R,k}(I)\|\mathbf1_I G_k\|_{R'} .
+\end{equation}
+Indeed use the free test in \eqref{eq:cpfixedk} on $I$,
+with trace time anywhere in $J$, and propagate the
+resulting data on $K$ by Proposition~\ref{prop:cpblock}.
+
+Set $\mu=2^k$, $a=4/m$, $\sigma=1/2-2/b$ and
+$L=h2^{-n}$. Write $\alpha=\alpha_R=a/4-\sigma$.
+For $I\in\mathcal D_n$,
+\begin{equation}\label{eq:rtbranches}
+ \frac{A_{R,k}(I)}{L^\alpha}\lesssim
+ \begin{cases}
+  (\mu L)^\sigma,&\mu L\le1,\\
+  (\mu L)^{-\alpha}
+      +L^{a/12}(\mu L)^{\sigma-a/6},&\mu L>1 .
+ \end{cases}
+\end{equation}
+In \eqref{eq:cpM} use $|I|\le 2L$ and
+$\mathcal I(I)\lesssim L^{2/3}$ by \eqref{eq:ibdata}.
+The first branch gives $\mu^\sigma L^{a/4}$ for the
+weight in \eqref{eq:cpholder}. The other gives
+$C(\mu^{-\alpha}+\mu^{\sigma-a/6}L^{a/6})$.
+This proves \eqref{eq:rtbranches}.
+
+\subsection{Summation at the variation exponent}\label{sec:rtend}
+
+Apply \eqref{eq:rtcover} with $v=v_R$, using
+\eqref{eq:rtseparate} and \eqref{eq:rtcell} as in
+\eqref{eq:rtlevel}. Since $2^{n(1/v_R-1/m')}L^\alpha
+=h^\alpha$, after extracting the right side of
+\eqref{eq:rtendblock} the generation cost is bounded
+by the right side of \eqref{eq:rtbranches}. For $b>4$
+the low branch sums since $\sigma>0$. In the high branch
+sum the first term backwards from $\mu L\simeq1$
+using $\alpha>0$. The second is bounded by $L^{a/12}$
+since $\sigma\le a/6$. Its sum is bounded even at $R=S$.
+
+When $b=4$, $v_R=1$ and $\sigma=0$. Integrate the
+response to each source time $l$ directly. For $d=0,1$,
+Bernstein on the input gives
+\[
+ \|(0,G_k(l))\|_{\cH^d}
+   \lesssim\mu^{d-1}\|G_k(l)\|_2
+   \lesssim\mu^{d-1/2}\|G_k(l)\|_{4/3}.
+\]
+Apply \eqref{eq:cpblock} with trace at $l$ and minimize
+over $d$. At each $t$ total variation is bounded by
+the integral of the projected impulse norms, by
+disjointness. Minkowski and time Hölder give
+\eqref{eq:rtendblock} with $h^{1/m}=h^\alpha$.
+
+By the triangle inequality, convolution in $j-k$ and
+\eqref{eq:cpsum} we have proved
+\begin{equation}\label{eq:rtimprove}
+ \left(\sum_{j\ge0}
+   \frac{2^{-2j/3}}{M_j(K)^2}
+   \|V^{v_R}_{L^\infty_x}(P_j\mathcal P F)\|_{L^4_K}^2
+                                           \right)^{1/2}
+       \lesssim h^{\alpha_R}\|G\|_{R'} .
+\end{equation}
+Use finite input sums first. Uniform convergence in the
+interval endpoints at each fixed output follows from
+\eqref{eq:rtlocal} and Bernstein. Take finite families
+in \eqref{eq:rtvariation}, then use lower semicontinuity
+and Fatou. Sharpness of $v_R$ in \eqref{eq:rtimprove}
+for $b>4$ remains open here.
+
+\subsection{Traces at the length of the interval}\label{sec:rtscaled}
+
+For the particular solution the norm at the interval
+scale also has the full gain
+\begin{equation}\label{eq:rtscaled}
+ \sup_K\|\mathcal T_sG(t)\|_{\cH_h^{1/2}}
+           \lesssim h^{\alpha_R}\|G\|_{R'} .
+\end{equation}
+The two entries change in opposite directions in
+\eqref{eq:cpweights}. To prove \eqref{eq:rtscaled},
+first take arbitrary data $Y$ at $r\in K$ and show
+\[
+ \|\mathcal P U(\cdot,r)Y\|_R
+       \lesssim h^{\alpha_R}\|Y\|_{\cH_h^{1/2}} .
+\]
+Split both entries at $|\xi|=h^{-1}$. For the high part
+the scaled and ordinary weights are comparable, so use
+\eqref{eq:cpmixed}. For the low input $Y_0$,
+$\|Y_0\|_{\cH_h^1}\lesssim h^{-1/2}\|Y_0\|_{\cH_h^{1/2}}$.
+Propagate by \eqref{eq:cpenergy} at order one. Dilation
+of $H^1\subset L^b$ in two dimensions gives
+\[
+ \|y\|_b\lesssim h^{2/b}\|y\|_{H_h^1}.
+\]
+Taking $L^m_K$ yields the power $1/m+2/b-1/2$.
+No frequency support is required on the propagated wave.
+Use this estimate in the pairing for $F_{E_t}(t)$ and
+apply \eqref{eq:cptest} at scale $h$ to get \eqref{eq:rtscaled}.
+
+In particular a distributional solution with
+$z\in L^1_K H^{1/2}$ satisfies
+\begin{equation}\label{eq:rtfromheight}
+ \sup_K\|Z_z(t)\|_{\cH_h^{1/2}}\lesssim
+ h^{-1}\|z\|_{L^1_K H_h^{1/2}}+h^{\alpha_R}\|G\|_{R'} .
+\end{equation}
+Subtract the particular solution and apply
+\eqref{eq:cptrace} at order $1/2$ to the free difference.
+
+\subsection{A divergence source and its momentum}\label{sec:rtdiv}
+
+For clarity consider also the trace problem
+\[
+ \varrho\wave z=G_0+\partial_\alpha J^\alpha,\qquad
+ \Pi=\pi_z+J^0 .
+\]
+Here $J^\alpha$ are density components. For $0\le\theta\le1$
+assume $z,J^\alpha\in L^1_K H_h^\theta$ and
+$G_0\in L^1_K H_h^{\theta-1}$. Then $(z,\Pi)$ is continuous
+on $K$ in $\cH_h^\theta$ and
+\begin{equation}\label{eq:rtdiv}
+\begin{aligned}
+ \sup_K\|(z,\Pi)(t)\|_{\cH_h^\theta}
+ &\lesssim h^{-1}\|z\|_{L^1_K H_h^\theta}
+        +\|G_0\|_{L^1_K H_h^{\theta-1}}\\
+ &\quad+\sum_\alpha\|J^\alpha\|_{L^1_K H_h^\theta}.
+\end{aligned}
+\end{equation}
+
+In fact substituting $\pi_z=\Pi-J^0$ into \eqref{eq:cprows}
+gives the free system on $(z,\Pi)$ with additive source
+\begin{equation}\label{eq:rtadjust}
+ \big(-cJ^0,-G_0-\partial_i(J^i+\beta^i J^0)\big) .
+\end{equation}
+Its $L^1_K\cH_h^\theta$ norm is bounded by the source
+terms in \eqref{eq:rtdiv}, by \eqref{eq:cpmult}. Integrate
+this pair against $U(t,l)$ from $s$ to $t$.
+By \eqref{eq:cpenergy} the result satisfies the same
+bound in $C(K,\cH_h^\theta)$. Differentiating the integral
+in $\cH_h^{\theta-1}$ gives the stated system in distributions
+by \eqref{eq:cpvelocity} and Fubini. Thus the first entry
+has the required scalar source. Subtract and apply
+\eqref{eq:cptrace} to obtain \eqref{eq:rtdiv}.
+
+Already on the plane take $z=(t-t_*)_+\psi(x)$,
+$\psi\in C_c^\infty$ nonzero, with $t_*$ interior.
+Then $G_0=\Delta_x z$, $J^0=-\mathbf1_{t>t_*}\psi$,
+$J^i=0$. The adjusted momentum vanishes while $\pi_z$
+jumps.
+
+\subsection{A compact source on each graph}\label{sec:rtsharp}
+
+Choose either side of $s$ in $K$ of positive length
+$H$, with sign $\iota=1$ forward and $-1$ backward.
+Take a dyadic $\lambda=2^j$ with $2\le\lambda H<4$.
+Fix real nonzero $\chi\in C_c^\infty((0,1))$ and
+$\psi\in C_c^\infty(\mathbb R^2)$ with $P(D_x)\psi\ne0$
+for the annular symbol in \eqref{eq:cpinvert}. Set
+\begin{equation}\label{eq:rtpulse}
+\begin{aligned}
+ z(t,x)&=\lambda^{1/2}\chi(\iota\lambda(t-s))\psi(\lambda x),\\
+ G&=\varrho\wave z=\mathsf a^{\alpha\beta}\partial_{\alpha\beta}z .
+\end{aligned}
+\end{equation}
+This is exact on each graph by harmonicity. Both traces
+at $s$ vanish. The source is smooth with compact support
+in the chosen side. The coefficients are bounded and no
+derivative of them enters, so
+\[
+ \|G\|_{R'}\lesssim \lambda^{5/2-1/m'-2/b'}
+                      =\lambda^{\alpha_R}.
+\]
+On this side the three output sizes are
+\begin{equation}\label{eq:rtsizes}
+\begin{aligned}
+ \sup\|P_j z(t)\|_{H^{1/2}}&\simeq1,\\
+ \lambda^{-1/3}\|P_j z\|_{L^4 L^\infty_x}
+       &\simeq\lambda^{-1/12},\\
+ \|P_j z\|_O&\simeq\lambda^{-\alpha_O}.
+\end{aligned}
+\end{equation}
+Indeed projection replaces $\psi$ by $P(D_x)\psi$.
+The mixed norms use the time restriction to this side.
+For arbitrary $s$ choose the longer side, so
+$\lambda h\simeq1$. Since $P_j$ has uniformly bounded
+kernel norm in $L^1$, \eqref{eq:rtsizes} proves all the
+sharpness assertions of Theorem~\ref{thm:rt}.
+In particular $\|G\|_{R'}\simeq h^{-\alpha_R}$ by the
+upper energy estimate.
+
+\subsection{Coincident input and output scales}\label{sec:rtdiagonal}
+
+The same powers persist if we project the density
+at $j$ before solving and the height at $j$ afterwards.
+Keep the longer side in \eqref{eq:rtpulse}. Denote
+by $w$ the height of $\mathcal T_s(P_jG)$ and set
+$e=w-P_j z$. Both entries of $Z_e(s)$ vanish since
+$z$ is zero near $s$. Harmonicity gives
+\begin{equation}\label{eq:rtcomm}
+ \varrho\wave e
+     =[P_j,\mathsf a^{\alpha\beta}-m^{\alpha\beta}]
+                    \partial_{\alpha\beta}z .
+\end{equation}
+Here $m^{\alpha\beta}$ is the constant inverse Minkowski
+metric in the normalized chart. By \eqref{eq:plane},
+\eqref{eq:normalized} and \eqref{eq:framehyp},
+$\|\mathsf a-m^{-1}\|_\infty\lesssim\varepsilon$.
+Bound the two terms separately in $R'$ by the spatial
+kernel bound and the dilation of $\partial^2 z$.
+The source in \eqref{eq:rtcomm} therefore costs at most
+$C\varepsilon\lambda^{\alpha_R}$.
+
+By \eqref{eq:rtbound} the three sizes in
+\eqref{eq:rtsizes} for $P_j e$ are bounded by a constant
+times $\varepsilon$ times the indicated powers. Here
+$\|P_j e\|_O\lesssim\|e\|_O$. On the other hand $P_j^2 z$
+has exactly the orders in \eqref{eq:rtsizes} since
+$P(D_x)^2\psi\ne0$. Thus $P_j w=P_j^2 z+P_j e$
+gives the same lower bounds for sufficiently small
+$\varepsilon$. This uses the commutator only on the
+explicit smooth test. It leaves open the optimal
+decay for separated input and output frequencies
+in \eqref{eq:rtblocks}.
+
+\subsection{The next equation for a variation}\label{sec:rtnext}
+
+The estimates above concern scalar waves on a given
+smooth graph. For a vertical variation $v$ with the
+plane and chart fixed, put $a=a_q$, $w=av$ and
+$\mathcal V=\Theta_{\alpha\beta}\Theta^{\alpha\beta}$,
+raising indices with $H_q$. The next identity to prove is
+\begin{equation}\label{eq:rtnext}
+ \partial_\alpha(\varrho a^2 H_q^{\alpha\beta}
+                   \partial_\beta v)
+       =\varrho a(\wave+\mathcal V)(av).
+\end{equation}
+One must identify the left side with the linearized
+graph operator and check the sign on the right.
+For zero left side the proposed density source for
+$w$ is $-\varrho\mathcal V w$.
+
+Let $E=\|q(t_*)\|_{H^{4/3}}$ at either face of $J$.
+For use with \eqref{eq:rtbound} define
+\[
+ \mathcal X_K(w)=\sup_K\|Z_w(t)\|_{\cH^{1/2}}
+       +h^{-1/20}\|w\|_S+h^{-3/56}\|w\|_{S_0}.
+\]
+The next estimate to seek is
+\begin{equation}\label{eq:rtpotential}
+ h^{1/20}\|\varrho\mathcal Vw\|_{S'}
+          \lesssim h^{2/3} E^2\mathcal X_K(w).
+\end{equation}
+The contraction in $\mathcal V$ is signed.
+The change from vertical to normal data also requires
+multipliers involving $\partial_t a$ and the shift.
+The present completion keeps the background fixed
+throughout.

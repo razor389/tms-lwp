@@ -1,0 +1,4 @@
+interface:
+  display_name: "PDE Source Audit"
+  short_description: "Check theorem versions, gauges and hypotheses"
+  default_prompt: "Use $tms-sources to check the precise source statement behind the active claim."

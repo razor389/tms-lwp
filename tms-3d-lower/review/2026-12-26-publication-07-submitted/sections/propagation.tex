@@ -1,0 +1,652 @@
+\section{Propagation from one time slice}\label{sec:propagation}
+
+The objective is now to bound all the separate frequency suprema
+by the data on a single face. At a spatial scale $a$ we shall
+measure differences of the entries of $w$ by an average over a
+spacetime region of diameter $O(a)$. We choose the region in the
+tangent plane of a smoothed graph. This makes the average commute
+with the frame up to an error controlled by the same quantity
+$B^2$ as in the basic energy estimate. A comparison with flat
+evolution for time $O(a)$ will then recover a spatial annulus.
+
+Throughout this section take a smooth exact graph on a closed
+interval $J$, $0<|J|\le1$, in the chart \eqref{eq:chart}, with
+\eqref{eq:smooth-class}. Use the positive gaps in
+\eqref{eq:weight-gaps}, their minimum $\kappa$ and the norms
+of Sections~\ref{sec:sources} and~\ref{sec:reconstruction}.
+For a closed subinterval $I$ put
+\begin{equation}\label{eq:propagation-norms}
+ \begin{aligned}
+ \mathfrak D_j(I)&=\mathfrak d_{1/\mu_j}(b(I))
+   =\sum_{l\ge0}\min(1,\mu_l/\mu_j)b_l(I),\\
+ H_{\gamma,\omega}(I)&=\|b(I)\|_{\gamma,\omega},\qquad
+ W_{\gamma,\omega}(I)=\|w\|_{X_{\gamma,\omega}(I)} .
+ \end{aligned}
+\end{equation}
+Only the first quantity will enter the estimates at a single scale.
+Constants are uniform in $J$, the admissible planes, frequencies,
+weights and higher norms, with dependence on $A_1,q_1$ and the
+fixed profiles understood.
+
+\begin{proposition}\label{prop:propagation}
+For either face $t_*$ of $J$,
+\begin{equation}\label{eq:before-partition}
+ W_{\gamma,\omega}(J)
+ \le C E_{\gamma,\omega}(t_*)+
+ \frac{C}{\kappa}\big(\delta_p+\mathcal I(q,J)\big)H_{\gamma,\omega}(J).
+\end{equation}
+If $\varepsilon$ in \eqref{eq:smooth-class} is sufficiently small
+depending also on $\kappa$, then
+\begin{equation}\label{eq:propagation}
+ H_{\gamma,\omega}(J)+W_{\gamma,\omega}(J)
+ \le C\exp\big(C\mathcal I(q,J)/\kappa\big)E_{\gamma,\omega}(t_*) .
+\end{equation}
+No smallness of $\mathcal I(q,J)$ is assumed.
+\end{proposition}
+
+\subsection{The projection of a spacetime chord}\label{subsec:chord}
+
+Fix $j\ge0$ and $a=\mu_j^{-1}$. For $y=(t,x)$ and $y'=(t',x')$
+in the slab set $h=y'-y=(\tau,z)$, $v=s_j(y)$ and
+$e_*=e^{(j)}(y)$. Define
+\begin{equation}\label{eq:chord}
+ \epsilon_F=F(y')-F(y)-v(h),\qquad
+ a\theta_j(y,y')=e_*^{-1}(h+U_v\epsilon_F).
+\end{equation}
+The height correction is required because we project the
+difference of the two points of the immersion. It will cancel
+a term linear in the variation of the normal.
+
+\begin{lemma}\label{lem:chord}
+One has $|a\theta_j-h|\lesssim\delta_p|h|$. For $|h|\le R_0a$
+and each of the four columns,
+\begin{equation}\label{eq:simultaneous}
+ |(e_c^y+e_c^{y'})\theta_j|
+ \lesssim_{R_0} B(t)^2+B(t')^2+
+                    a^{-1}\mathcal I(q,[t,t']_*) .
+\end{equation}
+Here $[t,t']_*$ is the interval between the two times. Its
+mass is zero for $t=t'$. The derivatives use the full frame at
+each point and one-sided coordinate derivatives at the faces.
+The estimate allows $a>|J|$.
+\end{lemma}
+
+\begin{proof}
+The first estimate follows from $|\epsilon_F|\lesssim E|h|$
+by integration on the segment, $|U_v|\lesssim |p|+E$
+and \eqref{eq:frame-first}. For the second, write
+\[
+ \mathcal X(y)=(C_p^{-1}y,c_0+\ell(y)+F(y)),\qquad
+ \mathcal B_l=\mathcal E_{s_l} e^{(l)},\qquad
+ \mathcal B=\mathcal E_q e
+\]
+for the immersion and the ambient frames of
+Section~\ref{sec:geometry}. Put
+$\mathcal P_y=m^{-1}\mathcal B_j(y)^T\bar m$.
+This map extracts the signed tangent components,
+$\mathcal P_y\mathcal E_v=e_*^{-1}$ and
+$\mathcal P_y\nu_v=0$. With $\Delta\mathcal X=\mathcal X(y')-\mathcal X(y)$
+we have by \eqref{eq:vertical}
+\begin{equation}\label{eq:projected-variation}
+ \begin{aligned}
+ \Delta\mathcal X&=\mathcal E_v h+Z\epsilon_F,\qquad
+ \bar m(\nu_v,\Delta\mathcal X)=a_v\epsilon_F,\\
+ a\theta_j&=\mathcal P_y\Delta\mathcal X,\\
+ a(e_c^y+e_c^{y'})\theta_j
+  &=(e_c\mathcal P)_y\Delta\mathcal X+
+      \mathcal P_y(\mathcal B(y')-\mathcal B(y))_c .
+ \end{aligned}
+\end{equation}
+The last index selects a column. Here $d\mathcal X=\mathcal E_q$
+at both ends, even though the projection uses the coarse slope.
+
+Join $y$ first to $(t,x')$ on the slice, then to $y'$ at fixed
+$x'$. For this path with unsigned coordinate length element
+$ds$ set
+\[
+ S=\sqrt a\,(B(t)+B(t'))+\mathcal I(q,[t,t']_*)^{1/2}.
+\]
+On every slice,
+\[
+ \sum_{l>j}d_l\le\sqrt a B,\qquad
+ \|\partial_{t,x}s_j\|_\infty\lesssim a^{-1/2} B .
+\]
+The first bound is Cauchy--Schwarz and the second follows from
+\eqref{eq:frame-control} and \eqref{eq:cutoff-sums}.
+Thus, allowing dependence on $R_0$,
+\begin{equation}\label{eq:chord-path}
+ \int_{\rm path}|\partial s_j|\,ds\lesssim S,\qquad
+ \int_{\rm path} B^2\,ds\lesssim S^2,\qquad
+ |\epsilon_F|\lesssim a S .
+\end{equation}
+Indeed on the time segment use Cauchy--Schwarz with
+$|\tau|\le R_0a$. Along the path $|s_j-v|\lesssim S$ and the
+integral of $|q-s_j|$ is bounded by $C a S$. Integrating $q-v$
+gives the last estimate, without taking a supremum of $B$ at
+intermediate times.
+
+For any coordinate derivative, \eqref{eq:vertical} and
+\eqref{eq:connection} give
+\begin{equation}\label{eq:tangent-derivative}
+ \partial\mathcal B_j
+  =\mathcal E_{s_j}\bD^{s_j}_\partial e^{(j)}
+   +a_{s_j}\nu_{s_j}\big((\partial s_j)^T e^{(j)}\big).
+\end{equation}
+In the moving projection term of \eqref{eq:projected-variation},
+the two terms on the right cost at most
+\[
+ C B(t)^2|h|+C a^{-1/2}B(t)|\epsilon_F|\lesssim S^2.
+\]
+The normal component pairs only with the height error.
+To compare the two values of $\mathcal B_j$ now keep $\mathcal P_y$
+fixed. Along the path $|\mathcal P_y\nu_{s_j}|\lesssim|s_j-v|
+\lesssim S$. Integration of \eqref{eq:tangent-derivative} therefore gives
+\[
+ |\mathcal P_y(\mathcal B_j(y')-\mathcal B_j(y))|
+ \lesssim\int_{\rm path}(B^2+S|\partial s_j|)\,ds\lesssim S^2 .
+\]
+
+It remains to compare with the full frame at each end.
+Set $V_l=\mathcal E_{s_l}Y_l$, $\eta_l=q_l^T Y_{l-1}$
+in row notation and $C_l=(m^{-1}G_l)^{-1/2}$ as in \eqref{eq:frame}.
+The projection step gives
+\begin{equation}\label{eq:chord-tails}
+ \begin{aligned}
+ V_l-V_{l-1}&=a_{s_l}\nu_{s_l}\eta_l,\\
+ G_l-G_{l-1}&=-a_{s_l}^2\eta_l^T\eta_l,\\
+ \mathcal B_l-\mathcal B_{l-1}
+ &=a_{s_l}\nu_{s_l}(\eta_l C_l)+V_{l-1}(C_l-C_{l-1}).
+ \end{aligned}
+\end{equation}
+In fact $\mathcal E_{s_l}-\mathcal E_{s_{l-1}}=Z\otimes q_l$,
+and the $U_{s_l}$ term cancels by \eqref{eq:vertical}.
+The normal removed from $V_{l-1}$ is spacelike and orthogonal
+to $V_l$, giving the negative sign in the Gram difference.
+Thus $|C_l-C_{l-1}|\lesssim d_l^2$ by smoothness of the
+normalization. For $y_0\in\{y,y'\}$ of time $t_0$ and $l>j$,
+\[
+ |\mathcal P_y\nu_{s_l(y_0)}|
+ \lesssim |s_j(y_0)-v|+\sum_{i>j}d_i(t_0)\lesssim S .
+\]
+The projected tail at either end is bounded by
+$C\sum_{l>j}(S d_l(t_0)+d_l(t_0)^2)\lesssim S^2$.
+This accounts for all terms in \eqref{eq:projected-variation}.
+Divide by $a$ to conclude.
+\end{proof}
+
+\subsection{A kernel of mean zero in graph volume}\label{subsec:average}
+
+We use this chord for $j\ge1$ and $a\le|J|$. Denote the first
+and second closed halves of $J$ by $J^+$ and $J^-$ and use
+$\iota=+1,-1$ respectively. At the midpoint we keep both choices.
+A small displacement in the indicated time direction keeps the
+second point strictly inside $J$. This allows integration by
+parts there without any extension of the solution.
+
+Choose nonnegative smooth functions $\zeta,g_*$ of integral one
+supported compactly in $(1/32,1/16)$ and $|z|<1/4$ respectively,
+with $g_*$ even. Put $\psi=-\Delta_x g_*$ and define
+\begin{equation}\label{eq:average-profiles}
+ \begin{aligned}
+ K^\iota(\theta)&=\zeta(\iota\theta^0)\psi(\theta_{\rm sp}),&
+ K_*^\iota(\theta)&=\zeta(\iota\theta^0)g_*(\theta_{\rm sp}),\\
+ Z_1(y,y')&=a^{-4} K^\iota(\theta_j(y,y')),&
+ Z_0(y,y')&=a^{-4} K_*^\iota(\theta_j(y,y')) .
+ \end{aligned}
+\end{equation}
+For $t\in J^\iota$, integrate in $y'$ over the original slab
+with $dV_{\bg}(y')=\varrho(y')\,dt'\,dx'$. Set
+\begin{equation}\label{eq:graph-average}
+ \begin{aligned}
+ \mathcal N_i(y)&=\int Z_i(y,y')\,dV_{\bg}(y')\quad(i=0,1),&
+ \alpha(y)&=\mathcal N_1(y)/\mathcal N_0(y),\\
+ \mathcal K&=Z_1-\alpha(y)Z_0,&
+ \mathcal T f(y)&=\int\mathcal K(y,y')f(y')\,dV_{\bg}(y').
+ \end{aligned}
+\end{equation}
+We write $\mathcal T=\mathcal T_j^\iota$ and let $\mathcal T^0$
+denote the flat average with kernel $a^{-4}K^\iota(h/a)$
+in $dt'\,dx'$. For later use put
+\[
+ A_a(t)=a^{-1}\mathcal I(q,[t,t+\iota a/8]_*) .
+\]
+
+\begin{lemma}\label{lem:average-kernel}
+The kernels in \eqref{eq:average-profiles}, the flat kernel
+and their first derivatives are supported where
+\begin{equation}\label{eq:average-support}
+ |h|<a/3,\qquad a/64<\iota\tau<a/8 .
+\end{equation}
+One has $\mathcal N_0\ge1/2$ and
+\begin{equation}\label{eq:average-normalization}
+ |\mathcal N_1|+|\mathcal N_0-1|+|\alpha|
+ \lesssim\min\{E^2,a(B(t)^2+A_a(t))\}.
+\end{equation}
+Both $\mathcal T$ and $[e_c,\mathcal T]$ annihilate constants.
+In graph volume the kernel of the latter is
+\begin{equation}\label{eq:average-commutator}
+ \mathfrak C_c\mathcal K
+  =(e_c^y+e_c^{y'})\mathcal K+
+           (\operatorname{div}_{\bg}e_c)(y')\mathcal K .
+\end{equation}
+On the same support,
+\begin{equation}\label{eq:average-majorants}
+ \begin{aligned}
+ |\mathcal K|&\lesssim a^{-4},\qquad
+ |\varrho(y')\mathcal K-a^{-4}K^\iota(h/a)|\lesssim\delta_p a^{-4},\\
+ |\mathfrak C_c\mathcal K|&\lesssim
+ a^{-4}\big(B(t)^2+B(t')^2+A_a(t)\big).
+ \end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+On the profile supports $|\theta|<\sqrt{17}/16$ and
+$1/32<\iota\theta^0<1/16$. Lemma~\ref{lem:chord} gives
+\eqref{eq:average-support} for small $\varepsilon$, even at the
+midpoint when $a=|J|$. For fixed $y$ the map $y'\mapsto\theta_j$
+is injective since $U_v\epsilon_F$ is Lipschitz in $h$ with
+constant $O(\delta_p)$. Its image contains the profile supports.
+Indeed $h\mapsto a e_*\theta-U_v\epsilon_F(y,y+h)$ is a
+contraction on the closed region specified by the weak versions
+of \eqref{eq:average-support}. It maps into that region since it
+differs from $a\theta$ by at most $C\delta_p a$.
+
+For the change of variables put $\xi=q(y')-v$ and
+$d=1+\xi(U_v)>1/2$. Then
+\begin{equation}\label{eq:chord-volume}
+ \begin{aligned}
+ a\partial_{y'}\theta_j&=e_*^{-1}(I_4+U_v\otimes\xi),&
+ dV_{\bg}(y')&=a^4 J_*\,d\theta_j,\\
+ J_*&=\frac{\varrho(y')}{\varrho_v d},&
+ J_*^2&=1+\frac{a_v^2 H_v(\xi,\xi)}{d^2}.
+ \end{aligned}
+\end{equation}
+In fact $\det e_*=\varrho_v^{-1}$ by orientation and
+orthonormality. The rank one determinant gives the Jacobian.
+For the last equality set $D=I_4+U_v\otimes\xi$. The tangent
+map at $y'$ is $\mathcal E_v D+a_v\nu_v\otimes\xi$.
+Thus $\bg_{q(y')}=D^T\bg_vD+a_v^2\xi\otimes\xi$.
+Take determinants using $D^{-T}\xi=\xi/d$.
+The contraction in \eqref{eq:chord-volume} is Lorentzian.
+In particular $|J_*-1|\lesssim|\xi|^2$.
+
+The two profiles have integrals zero and one. Since $|\xi|\lesssim E$,
+the first bound in \eqref{eq:average-normalization} follows,
+including the lower bound for $\mathcal N_0$. Alternatively
+\eqref{eq:chord-path} and the slope tail at $y'$ give
+$|\xi|^2\lesssim a(B(t)^2+B(t')^2+A_a(t))$.
+Use the bounded determinant to integrate this in
+$a^{-4}dt'\,dx'$. The term $aB(t')^2$ costs at most $C a A_a(t)$.
+This proves \eqref{eq:average-normalization}. The first line of
+\eqref{eq:average-majorants} follows from \eqref{eq:frame-first},
+the Lipschitz bound for $K^\iota$ and $E^2\le\delta_p$.
+The normalization gives $\mathcal T1=0$.
+
+The adjoint of $e_c$ in graph volume is
+$-e_c-\operatorname{div}_{\bg}e_c$ with
+$\operatorname{div}_{\bg}e_c=\varrho^{-1}
+\partial_\beta(\varrho e_c^\beta)$. The divergence is bounded
+by $C B^2$ by \eqref{eq:frame-control}. Integration by parts at
+$y'$ gives \eqref{eq:average-commutator} since the input support
+avoids the two faces. This kernel has zero integral since
+$[e_c,\mathcal T]1=0$. By \eqref{eq:simultaneous} the last
+bound of \eqref{eq:average-majorants} holds for each
+$\mathfrak C_c Z_i$. Integrating gives
+\[
+ |e_c\mathcal N_i|
+   =\left|\int\mathfrak C_c Z_i\,dV_{\bg}(y')\right|
+   \lesssim B(t)^2+A_a(t),\qquad i=0,1.
+\]
+Thus the same bound holds for $e_c\alpha$ by the quotient
+rule. Including the term $-(e_c\alpha) Z_0$ proves the
+commutator estimate.
+\end{proof}
+
+\subsection{Energy of the averaged columns}\label{subsec:averaged-columns}
+
+For $t\in J^\iota$ put $V^\iota=\mathcal T_j^\iota w$, and
+form covectors $\widetilde G_b$ by
+$\widetilde G_b(e_c)=V^\iota_{cb}$. We need a local version
+of the equation for these covectors as well as the change of
+their energy. The local estimate will also enter the spacetime
+bounds for projected one-forms.
+
+\begin{lemma}\label{lem:averaged-columns}
+Let $j\ge1$ and $a\le|J|$. For any closed interval
+$I\subseteq J^\iota$ of positive length
+put $I'=I+\iota[0,a/8]\subseteq J$. Then, with $D=\mathfrak D_j(I')$,
+\begin{equation}\label{eq:average-current}
+ \begin{aligned}
+ \sup_I\|V^\iota\|_2&\lesssim D,\qquad
+ \sup_I\|V^\iota-\mathcal T^0 w\|_2\lesssim\delta_p D,\\
+ \sum_b\|\mathfrak L\widetilde G_b\|_{L^1_I L^2_x}
+   &\lesssim\mathcal I(q,I')D,\\
+ \big|\|V^\iota(t)\|_2-\|V^\iota(s)\|_2\big|
+   &\lesssim\big(\delta_p+\mathcal I(q,I')\big)D
+                  \qquad(s,t\in I).
+ \end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use the scalar array $\mathcal S$ of \eqref{eq:scalar-system}
+without a density factor, since the density is already in the
+integral. For any fixed displacement in \eqref{eq:average-support},
+$I\subseteq I'\cap(I'-\tau)$. By \eqref{eq:displacements},
+\[
+ \sup_I\|\delta_h w\|_2\lesssim D,\qquad
+ \int_I\|\delta_h\mathcal S\|_2\,dt\lesssim\mathcal I(q,I')D .
+\]
+At the same fixed $h$, the integrals over $I$ of $B(t)^2$,
+$B(t+\tau)^2$ and $A_a(t)$ are bounded respectively by
+$\mathcal I(q,I')$ times $1,1,1/8$, by translation and Fubini.
+
+Each kernel in \eqref{eq:average-majorants} has zero integral
+in its indicated measure, including the difference kernel in
+coordinate volume. Subtract the input value at $y$, set
+$y'=y+h$, and take the spatial norm at fixed $h$. For the
+commutator use the uniform field difference against the three
+integrable coefficients. For the source integrate first in time
+at fixed displacement. In each case integration in $h$ over a set
+of volume $O(a^4)$ cancels $a^{-4}$. This gives the first line of
+\eqref{eq:average-current} and
+\begin{equation}\label{eq:average-source}
+ \|\mathcal T\mathcal S\|_{L^1_I L^2_x}
+ +\sum_c\|[e_c,\mathcal T]w\|_{L^1_I L^2_x}
+ \lesssim\mathcal I(q,I')D .
+\end{equation}
+
+To use the energy estimate restore the covector in the first
+slot. Suppressing $\iota$, we have
+\begin{equation}\label{eq:average-coframe}
+ \begin{aligned}
+ \bD^\alpha\widetilde G_{b,\alpha}
+ &=m^{cd}\big(e_c V_{db}-\widetilde G_b(\bD_{e_c}e_d)\big),\\
+ d\widetilde G_b(e_c,e_d)
+ &=e_c V_{db}-e_d V_{cb}-\widetilde G_b([e_c,e_d]).
+ \end{aligned}
+\end{equation}
+The derivatives of the entries in these combinations are
+controlled by \eqref{eq:average-source}. The remaining terms
+cost $C B(t)^2D$ in $L^2_x$ by zero torsion and
+\eqref{eq:frame-control}. This proves the second line of
+\eqref{eq:average-current}. The covectors are locally smooth
+up to the faces of the half interval by the support margins
+and have $\sup_I\|\widetilde G\|_2\lesssim D$.
+Apply \eqref{eq:unit} to the array in both time orders.
+Since $\widehat{\widetilde G}=V$, this gives the last line
+with coefficient one on the starting norm.
+\end{proof}
+
+\subsection{A flat evolution for one spatial scale}\label{subsec:flat-comparison}
+
+We next replace the time shifts in $\mathcal T^0$ by a group
+acting on a single slice. An error proportional to $\mu_j$
+is permissible here since the time separation is at most
+$a=\mu_j^{-1}$. In obtaining this error one must still control
+the return of much higher inputs to the scale of observation.
+
+On each column define
+\[
+ \mathsf D(z_0,z_{\rm sp})=
+        (\operatorname{div}_x z_{\rm sp},\partial_x z_0).
+\]
+The symbol is $\mathrm i A(\xi)$ in the convention with
+exponential $e^{-\mathrm i x\cdot\xi}$, where
+\[
+ A(\xi)=
+ \begin{pmatrix}
+ 0&\xi^T\\ \xi&0_{3\times3}
+ \end{pmatrix}.
+\]
+Hence $e^{t\mathsf D}$ is unitary in $L^2$. Put
+$\psi_a(x)=a^{-3}\psi(x/a)$.
+
+\begin{lemma}\label{lem:short-comparison}
+Let $\Pi_j$ be $P_j$ or convolution by $\psi_a$. For all
+$j\ge0$ and $s,t\in J$,
+\begin{equation}\label{eq:short-comparison}
+ \begin{aligned}
+ \|\Pi_j(\partial_t-\mathsf D)w(t)\|_2
+    &\lesssim \delta_p\mu_j\mathfrak D_j(J),\\
+ \|\Pi_j w(t)-e^{(t-s)\mathsf D}\Pi_j w(s)\|_2
+    &\lesssim \delta_p\mu_j|t-s|\mathfrak D_j(J).
+ \end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use the forward map of \eqref{eq:reconstruction-maps} to define
+the array $W^0=a_0^{-1}\mathsf F(0,I_4)\partial_xq$.
+Its entries coincide with $\partial q$ except that
+$W^0_{00}=\operatorname{div}_x q_{\rm sp}$. Put
+$\rho=\partial_t q_{\rm t}-\operatorname{div}_x q_{\rm sp}$.
+Closedness of $q$ gives
+\begin{equation}\label{eq:flat-rows}
+ (\partial_t-\mathsf D)W^0=
+ \begin{pmatrix}
+ 0&(\partial_x\rho)^T\\
+ \partial_x\rho&0_{3\times3}
+ \end{pmatrix}.
+\end{equation}
+Indeed $\partial_t q_{\rm sp}=\partial_x q_{\rm t}$ cancels
+the diagonal blocks and
+$\Delta_x q_{\rm sp}=\partial_x\operatorname{div}_x q_{\rm sp}$
+gives the upper mixed entries.
+
+Both $w-a_0 W^0$ and $\rho$ are of the form $C\partial_xq$,
+with coefficient differences from the values at $(0,I_4)$.
+They satisfy
+\begin{equation}\label{eq:flat-coefficients}
+ \|C\|_\infty+\sum_{\alpha=0}^3\|\partial_\alpha C\|_3
+ \lesssim\delta_p .
+\end{equation}
+In fact for $\rho$ use the time equation in \eqref{eq:solved},
+including the shift term. The slope differentials of $H_q$
+and $a_q$ cost $O(|p|+E)$ by \eqref{eq:coefficients} and
+$d\log a_q[h]=-h(U_q)$. We have $\|\partial_{t,x} q\|_3\lesssim E$
+by the proof of Proposition~\ref{prop:frame}, and
+\eqref{eq:frame-first} controls $e-I_4$ and all first derivatives
+of $e$. These estimates give \eqref{eq:flat-coefficients}
+also at zero tilt.
+
+For each spatial $i$ and any coordinate derivative, we claim
+\begin{equation}\label{eq:move-derivative}
+ \|\Pi_j\partial_\alpha(C\partial_i q_l)(t)\|_2
+ \lesssim \delta_p\min(\mu_j,\mu_l)b_l(J) .
+\end{equation}
+For $l\le j$ use the product rule, boundedness of $\Pi_j$
+on $L^2$, and
+\[
+ \|\partial_i q_l\|_6+\|\partial_i\partial_\alpha q_l\|_2
+       \lesssim\mu_l b_l(J)
+\]
+by spatial Bernstein. For $l>j$ write
+\[
+ \partial_\alpha(C\partial_i q_l)
+  =\partial_i(C\partial_\alpha q_l)
+    +(\partial_\alpha C)\partial_i q_l
+    -(\partial_i C)\partial_\alpha q_l .
+\]
+The first term puts the spatial derivative on the output
+kernel, with $L^1$ cost $O(\mu_j)$. The other products have
+$L^{6/5}$ norm at most $C\delta_p b_l(J)$ and the kernel
+has $L^{3/2}$ norm $O(\mu_j)$. This proves
+\eqref{eq:move-derivative} also for $\alpha=0$.
+Sum over $l$ and apply \eqref{eq:flat-rows}. This gives
+the residual in \eqref{eq:short-comparison}. The series
+converge with the indicated derivatives on the fixed smooth
+graph. Since the group commutes with $\Pi_j$, integration
+in either time direction proves the second estimate.
+\end{proof}
+
+\subsection{Matching the two halves}\label{subsec:matching}
+
+For $j\ge1$, $a\le |J|$, define spatial operators
+\begin{equation}\label{eq:flat-tests}
+ \mathsf A_j^\iota z
+    =\int\zeta(s)e^{\iota a s\mathsf D}(\psi_a*z)\,ds .
+\end{equation}
+On $J^\iota$, evenness of $\psi$ and the substitution
+$t'=t+\iota a s$ with positive measure $a\,ds$ give
+\[
+ \mathcal T^0 w(t)=\int\zeta(s)\,\psi_a*w(t+\iota a s)\,ds .
+\]
+Combining \eqref{eq:average-current} and \eqref{eq:short-comparison}
+with $\mu_j a s\le1/16$ on the support yields
+\begin{equation}\label{eq:flat-match}
+ \sup_{J^\iota}\|V^\iota(t)-\mathsf A_j^\iota w(t)\|_2
+     \lesssim\delta_p\mathfrak D_j(J) .
+\end{equation}
+
+The two flat tests have the same norm on each input. To see
+this, at $\xi\ne0$ let $\pi_\sigma$ be the orthogonal projection
+onto $2^{-1/2}(1,\sigma\xi/|\xi|)$, $\sigma=\pm1$, and $\pi_0$
+the projection onto the two transverse modes $(0,v)$ with
+$\xi\cdot v=0$. These are the eigenspaces of $A(\xi)$ with
+eigenvalues $\sigma|\xi|$ and zero. Put
+\[
+ p_*(\eta)=|\eta|^2\int g_*(z)e^{-\mathrm i z\cdot\eta}\,dz,\qquad
+ Z_*(v_0)=\int\zeta(s)e^{\mathrm i v_0 s}\,ds .
+\]
+With $b_*=a|\xi|$, the multiplier in \eqref{eq:flat-tests} is
+\begin{equation}\label{eq:flat-symbol}
+ p_*(a\xi)\left(\pi_0+
+          \sum_{\sigma=\pm1}Z_*(\iota\sigma b_*)\pi_\sigma\right).
+\end{equation}
+At zero the multiplier vanishes. Reversing $\iota$ conjugates
+each scalar factor on the orthogonal subspaces. For
+$1/2\le b_*\le2$, positivity, evenness of $g_*$ and the
+support restrictions give
+\[
+ p_*(a\xi)\ge b_*^2\cos(1/2),\qquad
+ \operatorname{Re}Z_*(\pm b_*)\ge\cos(1/8).
+\]
+Thus Plancherel gives, for every spatial $L^2$ array $z$,
+\begin{equation}\label{eq:annulus-test}
+ \|P_j z\|_2\lesssim
+    \|\mathsf A_j^+ z\|_2=\|\mathsf A_j^- z\|_2 .
+\end{equation}
+
+It follows that $M_j(t)=\|\mathsf A_j^+ w(t)\|_2$ satisfies
+\begin{equation}\label{eq:midpoint}
+ |M_j(t)-M_j(s)|\lesssim
+     \big(\delta_p+\mathcal I(q,J)\big)\mathfrak D_j(J)
+                 \qquad(s,t\in J).
+\end{equation}
+Indeed on either half replace the two norms in the last line
+of \eqref{eq:average-current} by $M_j$ using \eqref{eq:flat-match}
+and \eqref{eq:annulus-test}. For different halves add the
+estimates through the common value of $M_j$ at the midpoint.
+The two graph averages there need not agree. The exact norm
+identity permits the comparison with coefficient one before
+the annulus is recovered.
+
+\subsection{The weighted estimate}\label{subsec:energy-partition}
+
+We finish the proof of Proposition~\ref{prop:propagation}.
+
+\begin{proof}
+Use $\mathsf A_j=\mathsf A_j^+$ when $j\ge1$ and $a\le|J|$, and
+$\mathsf A_j=P_j$ otherwise. In the first case use \eqref{eq:midpoint}
+and \eqref{eq:annulus-test}. In the second case $\mu_j|J|\le1$,
+so apply \eqref{eq:short-comparison} directly. This treats the
+ball, which the mean-zero kernel would miss at the origin.
+In both cases we obtain
+\begin{equation}\label{eq:one-scale}
+ \sup_J\|P_j w(t)\|_2\lesssim
+ \|\mathsf A_j w(t_*)\|_2+\big(\delta_p+\mathcal I(q,J)\big)\mathfrak D_j(J) .
+\end{equation}
+
+First sum the data terms. Write $\varpi_j=\omega_j\mu_j^\gamma$
+temporarily. When $\mathsf A_j=\mathsf A_j^+$, the input need not be
+in the $j$th annulus. We have $|Z_*|\le1$ and
+$|p_*(\eta)|\lesssim\min(|\eta|^2,|\eta|^{-2})$ for $\eta\ne0$
+by integration by parts. Thus
+\begin{equation}\label{eq:initial-leakage}
+ \varpi_j\|\mathsf A_j^+P_l z\|_2
+ \lesssim\varpi_l\|P_l z\|_2
+ \begin{cases}
+  2^{-(2-\gamma-\nu_+)(j-l)},&l\le j,\\
+  2^{-(2+\gamma-\nu_-)(l-j)},&l>j .
+ \end{cases}
+\end{equation}
+For the input ball only the upper bound $|\xi|\le2$ is used.
+Both exponents are bounded below uniformly even as a gap
+approaches zero. Expand $w(t_*)$ into its blocks and sum the
+two tails by convolution. Together with the terms $\mathsf A_j=P_j$
+this costs at most $C W_{\gamma,\omega}(\{t_*\})$, bounded by
+$C E_{\gamma,\omega}(t_*)$ by \eqref{eq:reconstruction} on
+one slice. In the error term \eqref{eq:displacement-sum} with
+$\theta=1$ gives
+\[
+ \|(\mathfrak D_j(J))_j\|_{\gamma,\omega}
+      \lesssim\kappa^{-1}H_{\gamma,\omega}(J).
+\]
+These sums come after the individual time suprema. This proves
+\eqref{eq:before-partition}.
+
+Now let $A(I)=H_{\gamma,\omega}(I)+W_{\gamma,\omega}(I)$.
+By \eqref{eq:reconstruction} and \eqref{eq:before-partition},
+on each positive length subinterval $I$ with starting face $s$
+we have, for a uniform $C_{\rm en}\ge1$,
+\[
+ A(I)\le C_{\rm en} E_{\gamma,\omega}(s)+
+          C_{\rm en}\kappa^{-1}\big(\delta_p+\mathcal I(q,I)\big)A(I).
+\]
+Choose $\varepsilon$ so that
+$(A_1+\varepsilon)\varepsilon\le\kappa/(4C_{\rm en})$.
+In the direction from $t_*$ divide $J$ into consecutive
+closed pieces $I_d$ of mass at most $\kappa/(4C_{\rm en})$.
+Use full mass increments until the last piece, including a
+possible terminal plateau in the preceding piece. By continuity
+of the cumulative integral the number of pieces is at most
+$1+4C_{\rm en}\mathcal I(q,J)/\kappa$, with one piece for zero mass.
+The partition is common to every frequency. Use the same
+weights but choose the halves and the operators $\mathsf A_j$ anew
+on each piece.
+
+With consecutive faces $t_d,t_{d+1}$ we can absorb to obtain
+\[
+ E_{\gamma,\omega}(t_{d+1})\le H_{\gamma,\omega}(I_d)
+ \le A(I_d)\le2 C_{\rm en} E_{\gamma,\omega}(t_d).
+\]
+Indeed the first term in $b_l(I_d)$ controls the outgoing
+slice at each $l$. By the triangle inequality for the block
+norms $A(J)\le\sum_d A(I_d)$. The resulting geometric sum
+gives \eqref{eq:propagation}.
+\end{proof}
+
+For a center $j$ take $\omega_l=2^{-|j-l|/8}$. Then
+$\kappa\ge1/8$ and we obtain the envelope \eqref{eq:envelope-outline}
+in the form
+\begin{equation}\label{eq:propagated-envelope}
+ \mu_j^\gamma\left(b_j(J)+\sup_J\|P_jw\|_2+\mathfrak D_j(J)\right)
+   \lesssim e^{C\mathcal I(q,J)} C_j .
+\end{equation}
+For the last term use \eqref{eq:displacement-sum} and
+$\omega_j=1$. In particular this proves the claimed envelope
+for the slope under the temporary bound of the introduction.
+
+We record also a change of order useful in comparing smooth
+solutions. For each fixed $0<\sigma<1$, with $\varepsilon$
+now allowed to depend on $\sigma$, we have
+\begin{equation}\label{eq:order-change}
+ H_{\sigma,1}(J)+W_{\sigma,1}(J)
+ \lesssim_\sigma e^{C_\sigma\mathcal I(q,J)}
+                  \|q(t_*)\|_{H^{1+\sigma}} .
+\end{equation}
+Here only the exponent in the two norms of
+\eqref{eq:propagation-norms} changes. If $\sigma\le\gamma$
+use $\omega_l=2^{(\sigma-\gamma)l}$. Otherwise take
+$\omega_l=2^{(\sigma-\gamma)(\min(l,K)-K)}$, multiply
+\eqref{eq:propagation} by $2^{(\sigma-\gamma)K}$ and let
+$K\to\infty$ by monotone convergence. In both cases
+$\nu_\pm=(\pm(\sigma-\gamma))_+$ give
+$\kappa\ge\min(\sigma,1-\sigma,1/4)$.
+Use the spatial square function equivalence on the initial slice.
+
+The energy partition depends on the actual integral of $B^2$.
+To bound this integral itself we turn to the propagation of waves
+on short intervals.

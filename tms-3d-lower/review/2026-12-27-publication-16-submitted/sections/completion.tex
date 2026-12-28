@@ -1,0 +1,369 @@
+\section{Physical cones and strong limits}\label{sec:completion}
+
+The solutions used on overlapping balls will be perturbations
+of different planes. Their slope difference can have infinite
+global energy. We first localize the comparison of
+Section~\ref{sec:comparison} on the original slices, where a
+single cone works for both graphs. We then complete the
+construction by controlling frequency tails of the differentiated
+solution and of its spacetime norms.
+
+Throughout this section $I=[-1,1]$, $5/3<r\le7/4$,
+$\Delta=r-5/3$ and $\rho=2r-3$. Small constants in the trace
+bounds can be chosen using only $A_1,q_1$ and the fixed profiles.
+A compatible slope trace consists of a velocity and the spatial
+gradient of an initial height.
+
+\subsection{Comparison on physical balls}\label{subsec:balls}
+
+\begin{proposition}\label{prop:balls}
+Let $|p^i|\le A_1$, $Q(p^i)\ge q_1>0$ for $i=0,1$. Consider
+the smooth solutions $\phi^i=c_i+p^i\cdot X+f^i$ obtained from
+Proposition~\ref{prop:smooth} with compatible physical traces
+\[
+ d_X f^i(0)\in H^\infty,\qquad
+ \|d_X f^i(0)\|_{H^r}\le c\sqrt\Delta .
+\]
+For $c$ sufficiently small, any $\tau_0,\tau\in I$ and any
+$B_R=B(z_*,R)$ with $d_*=|\tau-\tau_0|<R$, the full difference
+$W=\phi^1-\phi^0$ satisfies
+\begin{equation}\label{eq:balls}
+ \begin{aligned}
+ \|d_XW(\tau)\|_{L^2(B_{R-d_*})}
+    &\lesssim\|d_XW(\tau_0)\|_{L^2(B_R)},\\
+ \|W(\tau)-W(\tau_0)\|_{L^2(B_{R-d_*})}
+    &\lesssim d_*\|d_XW(\tau_0)\|_{L^2(B_R)} .
+ \end{aligned}
+\end{equation}
+The constants are uniform in the balls, times and higher norms.
+\end{proposition}
+
+\begin{proof}
+\textbf{Agreement on a cone.}
+First take any two $C^2$ timelike solutions on the closed
+shrinking cone with slices $B_{R-h}$ at $\tau_0+\epsilon h$,
+$0\le h\le d_*$, $\epsilon=\pm1$. Write $P^i=d_X\phi^i$,
+$H_i=(m+P^i\otimes P^i)^{-1}$, $\bg=H_0^{-1}$, $Q=Q(P^0)$.
+In harmonic graph coordinates
+\[
+ \begin{aligned}
+ \wave W&=(H_0-H_1)^{\alpha\beta}
+               \partial_{X^\alpha}\partial_{X^\beta}\phi^1,\\
+ H_0-H_1&=H_0(d_XW\otimes P^1+P^0\otimes d_XW)H_1 .
+ \end{aligned}
+\]
+Use \eqref{eq:stress} with $G=d_XW$ and $T=-nH_0d\tau$
+in place of $e_0$. By \eqref{eq:physical-geometry}
+the time density is
+$\sqrt Q\,\mathfrak j^0dz=S(T,T)d\mu_g\simeq |G|^2 dz$.
+Indeed twice $S(T,T)$ is the sum of the squares in a slice
+orthonormal frame completed by $T$. Moreover
+$|\bD T|\lesssim|\partial_XP^0|$ by differentiating the
+metric and normal. Thus \eqref{eq:divergence} gives
+\[
+ |\partial_{X^\alpha}(\sqrt Q\,\mathfrak j^\alpha)|
+ \lesssim (|\partial_X P^0|+|\partial_X P^1|)|G|^2 .
+\]
+Here constants can depend on slope bounds and margins on the cone.
+
+Put $s_z=|z-z_*|$, $\omega=\partial_z s_z$ on the side.
+Differentiating the integral of the time density with respect
+to $h$ gives the integral of $\epsilon$ times the signed
+divergence above, minus the Euclidean surface integral of
+$\sqrt Q\,\alpha(\mathfrak j)$, $\alpha=d\tau+\epsilon ds_z$.
+For the shift $\beta$ in \eqref{eq:physical-geometry} put
+\[
+ A=\alpha(T)=(1-\epsilon\beta\cdot\omega)/n,\qquad
+ D=|\nabla s_z|_g,\qquad N=-\epsilon\nabla s_z/D .
+\]
+We have $|\beta|<1$ by timelikeness, so $A>0$. Since
+$-H_0\alpha=A T+D N$, the inverse metric formula gives
+$A^2-D^2=Q^{-1}(P^0_{\rm t}-\epsilon (P^0)'\cdot\omega)^2$.
+With $L=T+N$, $\underline L=T-N$ and $E_i$ an orthonormal
+basis of the section tangent plane,
+\begin{equation}\label{eq:cone-side}
+ \alpha(\mathfrak j)=S(T,A T+D N)
+  =\tfrac{A+D}4|LW|^2+\tfrac{A-D}4|\underline L W|^2
+       +\tfrac A2\sum_{i=1}^2|E_iW|^2\ge0 .
+\end{equation}
+In particular no transversal control is needed when $A=D$.
+Gronwall's inequality now gives agreement of the slopes on
+the cone if they agree on its base. The heights then differ by
+one constant. We use this implication only for zero initial
+difference of slopes, since the exponent involves the Hessians.
+
+\textbf{Extension of one increment.}
+For a smooth height and velocity $(V,w)$ on a neighborhood of
+$\overline B_R$ and $\eta>0$ there are smooth compactly supported
+$(V_*,w_*)$ agreeing on $B_R$ up to one height constant, with
+\begin{equation}\label{eq:ball-extension}
+ \|(\partial_z V_*,w_*)\|_2
+ \le C\|(\partial_z V,w)\|_{L^2(B_R)}+\eta .
+\end{equation}
+Subtract the volume mean to obtain $v$. Then
+$\|v\|_{L^2(B_R)}\lesssim R\|\partial_zV\|_{L^2(B_R)}$.
+Indeed, average the squared difference over pairs in the ball
+and use Cauchy--Schwarz on the joining segments. At each segment
+parameter change the endpoint with coefficient at least $1/2$
+to the point on the segment, at inverse Jacobian cost at most eight.
+
+For $R<s_z<3R/2$ reflect $v$ at radius $R$, writing
+$v_{\rm ref}(z)=v(z_*+(2R-s_z)\omega)$. The absolute radial
+stretch is one and the angular stretches lie between $1/3$ and
+one. Multiply by a smooth radial cutoff equal to one through
+$5R/4$ and zero near $3R/2$, with derivative $O(1/R)$.
+By the preceding bound the gradient cost outside the ball is
+at most $C\|\partial_zV\|_{L^2(B_R)}$. Near the seam add on
+the outside $\zeta((s_z-R)/\delta)(v-v_{\rm ref})$, with
+$\zeta$ smooth, one near zero and zero past one, $0<\delta<R/4$.
+This joins smoothly to $v$ inside. Extend $w$ outside with
+the same collar cutoff. For the fixed data and ball,
+$v-v_{\rm ref}=O(\delta)$ and both gradients and $w$ are
+bounded on the collar. Hence the added gradient and velocity
+costs tend to zero in $L^2$ as $\delta\downarrow0$.
+This proves \eqref{eq:ball-extension} with an absolute $C$.
+
+\textbf{Comparison along the segment of data.}
+For a reference plane with $|p|\le A_1$, $Q_p\ge q_1/2$
+apply \eqref{eq:chart} from a physical face $\sigma$ using
+$\tau-\sigma$ as time. In particular the normalized velocity
+of the perturbation is
+$n_p^{-1}(\partial_\tau f-\beta_p\cdot\partial_z f)$.
+By the coordinate bounds at the end of
+Section~\ref{sec:comparison}, a physical perturbation trace
+of $H^r$ norm at most $c_*\sqrt\Delta$ for a uniform $c_*>0$
+allows construction and the first line of \eqref{eq:comparison}
+at this plane for $|\tau-\sigma|\le1$. Here $n_p\le1$.
+Choose $c$ in the proposition so that \eqref{eq:smooth-bounds}
+and Sobolev embedding give
+\[
+ \sup_{\sigma\in I}
+ \big(\|d_X f^i(\sigma)\|_{H^r}+\|d_X f^i(\sigma)\|_\infty\big)
+ \le C_0 c\sqrt\Delta\le c_*\sqrt\Delta/2 .
+\]
+The constants are uniform since $r$ stays in $[5/3,7/4]$.
+
+Write $b_*=|p^1-p^0|$. If $b_*\ge\sqrt{2q_1}$, decrease
+$c$ so that $b_*/2\le|d_XW|\le3b_*/2$ everywhere. Comparing
+the two volumes proves the first estimate. Otherwise the
+segment $p_\theta=(1-\theta)p^0+\theta p^1$ satisfies
+\[
+ Q(p_\theta)=(1-\theta)Q(p^0)+\theta Q(p^1)
+  -\theta(1-\theta)m^{-1}(p^1-p^0,p^1-p^0)
+ \ge q_1-b_*^2/4\ge q_1/2 .
+\]
+For $d_*\le1$, interpolate the full physical height and velocity
+at $\sigma=\tau_0$ along this segment. The perturbation slopes
+are convex combinations, so at most half of the allowed norm
+is used. Denote the corresponding smooth solutions by
+$\phi_\theta$, $0\le\theta\le1$. At the endpoints these coincide
+with the given solutions on the common time interval by cone
+agreement on arbitrary balls.
+
+Apply \eqref{eq:ball-extension} to $(W,\partial_\tau W)(\sigma)$.
+Fix the extension and choose $M$ a positive integer so large
+that $\|(\partial_z V_*,w_*)\|_{H^r}/M\le c_*\sqrt\Delta/2$.
+At $\theta=l/M$, $0\le l<M$, add $(V_*,w_*)/M$ to the data
+on the same plane $p_\theta$. By cone agreement the resulting
+solution has the slope of $\phi_{\theta+1/M}$ on the shrinking
+balls. Comparison with $\phi_\theta$ at the common plane gives
+\[
+ \|d_X(\phi_{\theta+1/M}-\phi_\theta)(\tau)\|_{L^2(B_{R-d_*})}
+ \lesssim M^{-1}\|(\partial_z V_*,w_*)\|_2 .
+\]
+Summing and sending $\eta$ to zero proves the first line
+of \eqref{eq:balls}. For $1<d_*\le2$ restart the estimate
+at the midpoint with radius $R-d_*/2$. Integrating the
+velocity difference on the final ball proves the second line.
+\end{proof}
+
+\subsection{Completion at one plane}\label{subsec:strong}
+
+Return to the normalized chart \eqref{eq:chart} at $p$.
+For closed intervals $K\subseteq I$ of length $h>0$ put
+\begin{equation}\label{eq:observation}
+ \mathcal M_\rho(q)=\sup_K h^{-\rho/2}\mathcal I(q,K)^{1/2}.
+\end{equation}
+The supremum permits an observation interval shrinking with
+the scale of approximation.
+
+\begin{proposition}\label{prop:completion}
+Fix $p$ in the original plane family and $5/3<a<\infty$.
+Let $r=\min(a,7/4)$ and let
+\[
+ v=(F_1,\partial_xF_0)\in H^a,\qquad
+ e=\|v\|_{H^r}\le c\sqrt\Delta
+\]
+be real compatible data. For one sufficiently small $c$ the
+smooth slope map extends uniquely by continuity in $H^a$ to
+these data. The result is $q=dF$ with $q(0)=v$,
+$Q(P(q))\ge3Q_p/4$ and
+\begin{equation}\label{eq:strong}
+ \begin{aligned}
+ q&\in C(I,H^a)\cap C^1(I,H^{a-1}),\\
+ \|q\|_{X_b(I)}+\|\partial_{t,x}q\|_{X_{b-1}(I)}
+   &\lesssim_b\|v\|_{H^b}\qquad(b=r,a),\\
+ \mathcal I(q,K)&\lesssim h^\rho e^2+
+                         \Delta^{-3}h^{1+6\Delta}e^6 .
+ \end{aligned}
+\end{equation}
+Here $\phi=c_0+p\cdot X+F(C_p X)$ solves \eqref{eq:graph}
+in distributions on the corresponding slab. There is continuity
+in the displayed path and derivative norms and in
+\eqref{eq:observation}. When $P_0F_0\in L^2$, including this
+block in the initial topology gives continuity also in
+\begin{equation}\label{eq:strong-height}
+ F\in C(I,H^{a+1})\cap C^1(I,H^a),\qquad
+ \|F\|_{X_{a+1}(I)}\lesssim_a\|P_0 F_0\|_2+\|v\|_{H^a}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We show that Cauchy sequences of smooth traces give Cauchy
+sequences in all the indicated norms. Such traces are dense
+even at the threshold. Apply a single smooth compactly supported
+real even multiplier $\eta(\xi/N)$, $0\le\eta\le1$, equal to
+one near zero, to all four rows of $v$. This preserves the
+gradient condition and converges strongly by dominated
+convergence. The initial height has a $C^1$ representative
+modulo a constant, since its continuous gradient can be
+mollified and integrated along segments from the origin,
+with local uniform convergence of the primitives and gradients.
+The gradient is bounded, so the same cutoff acts on the
+height of at most linear growth and preserves convergence
+of its prescribed ball. Contractivity is used here because
+the profile in \eqref{eq:blocks} need not be contractive.
+
+\textbf{Tails including the time derivative.}
+For a smooth trace and its solution write
+$d_j^b(q)=\mu_j^b\sup_I\|P_jq\|_2$.
+For $b=r,a$, \eqref{eq:real-orders} and \eqref{eq:real-tail}
+give the $X_b$ bound and uniformly vanishing $\ell^2$ tails
+of $d^b(q)$ on a Cauchy family. Indeed the trace tails are
+uniformly small by comparison with one member of the sequence
+and the finitely many earlier ones. We can take $k=2$ for $b=r$,
+giving uniform constants at the lower order.
+
+For \eqref{eq:solved} set $\mathcal F(w)=A^i(w)\partial_i w$,
+$s_l=\mathsf S_l q$, $s_{-1}=0$. All the $s_l$ and the
+segments between them lie in the fixed coefficient ball
+of Section~\ref{sec:geometry}, by the kernel bound and
+\eqref{eq:smooth-bounds} with $c$ small independently of $a$.
+For an integer $k>b$, $0\le u\le k$ integral,
+\[
+ \sup_I\|\partial_x^u(\mathcal F(s_l)-\mathcal F(s_{l-1}))\|_2
+ \lesssim_k\mu_l^{1+u}\sup_I\|P_lq\|_2 .
+\]
+Indeed the terms before differentiation are
+$A^i(s_l)\partial_i P_lq$ and the averaged differential of
+$A^i$ applied to $P_lq$, times $\partial_i s_{l-1}$.
+Place the distinguished block with its derivatives in $L^2$.
+Each truncated factor differentiated $v'$ times costs at most
+$C_{v'}\mu_l^{v'}\|q\|_\infty$ in $L^\infty$.
+Telescope from zero, using $u=k$ and annular inversion for
+$j>l$, and $u=0$ otherwise. This gives
+\begin{equation}\label{eq:strong-time}
+ d_j^{b-1}(\partial_t q)\lesssim_k
+ \sum_{l<j}2^{-(k+1-b)(j-l)}d_l^b(q)
+ +\sum_{l\ge j}2^{-(b-1)(l-j)}d_l^b(q).
+\end{equation}
+The series converges for the smooth solutions. Both kernels
+are summable, including returns to $j=0$. Splitting the inputs
+at $J_0/2$ for outputs $j\ge J_0$ gives uniform tails as
+$J_0\to\infty$. The spatial rows use the block support directly.
+
+With brackets denoting differences, \eqref{eq:comparison}
+gives $\sup_I\|[q]\|_2\lesssim\|[v]\|_2$. This controls every
+finite set of slope blocks. Together with the tails it gives
+the Cauchy property in $X_a$ and hence in $C(I,H^a)$ by
+bounded overlap. In particular $[q]$ tends to zero uniformly.
+By \eqref{eq:solved}, $\|[\partial_t q]\|_2$ is bounded by
+a constant times
+$\|\partial_x[q]\|_2+\|[q]\|_\infty\|\partial_x q^0\|_2$
+for the two solutions $q^0,q^1$. Thus the time derivatives
+are Cauchy on finite sets of blocks as well. This proves
+convergence of the full derivatives in $X_{a-1}$ and
+$C(I,H^{a-1})$. Here and below the block limits agree with
+the blocks of the $C(I,L^2)$ limits by continuity of each
+projection. Uniform tails pass to the limit by finite summation.
+
+\textbf{Observations on short intervals.}
+For $K$ in either half of $I$, use the trace at zero for the
+whole half in \eqref{eq:count-tail}, retaining $h^\rho$ in
+the proof of \eqref{eq:mass-tail}. By \eqref{eq:count-result}
+the mass is at most one there upon decreasing $c$, since
+$\Delta^{-3}e^6\le c^6$. Thus for $J_0\ge1$
+\begin{equation}\label{eq:strong-tail}
+ h^{-\rho}\sum_{j\ge J_0}\mu_j\|P_jq\|_{L^2_K L^\infty_x}^2
+ \lesssim (1+\Delta^{-1})
+ \sum_{l\ge0} 2^{-\max(J_0-l,0)/4}\mu_l^{2r}\|P_l v\|_2^2 .
+\end{equation}
+For crossing intervals split at zero and use each part's
+length bounded by $h$. The last line of \eqref{eq:strong}
+follows for smooth solutions by the same split. At fixed
+$\Delta>0$ the tails in \eqref{eq:strong-tail} vanish uniformly
+on the Cauchy family and hence also for differences.
+For the low outputs Bernstein gives
+\[
+ h^{-\rho}\sum_{j<J_0}\mu_j\|P_j[q]\|_{L^2_KL^\infty_x}^2
+ \lesssim h^{1-\rho}\mu_{J_0}^4\|[v]\|_2^2 .
+\]
+Take $J_0$ large first. This proves convergence in
+$\mathcal M_\rho$ since $0<h\le2$ and $\rho\le1/2$.
+
+\textbf{Identification of the limit.}
+The limits preserve the estimates, the trace and the pointwise
+margin. The derivatives pass in distributions, so $q$ has the
+asserted time regularity and $dq=0$. Also the flux differences
+$\mathcal P(q)-\mathcal P(0)$ of Section~\ref{sec:comparison}
+converge in $C(I,L^2)$ by smoothness on the coefficient ball.
+Thus $\partial_\alpha\mathcal P^\alpha(q)=0$, which transforms
+back to \eqref{eq:graph} by the constant chart. Set
+\[
+ F(t)=F_0+\int_0^t q_{\rm t}(s)\,ds .
+\]
+The mixed curl gives $\partial_xF=q^{\rm sp}$.
+Integration on the ball $P_0$ and inversion of the spatial
+gradient on each annulus prove \eqref{eq:strong-height} and
+the corresponding convergence, including continuity in time
+by uniform tails. Density and interleaving approximations give
+independence of the approximating sequence. Continuity of
+the extension follows by approximating each member of any
+convergent data sequence with errors tending to zero in both
+the data and solution norms.
+\end{proof}
+
+\subsection{Comparisons for the limits}\label{subsec:limit-comparison}
+
+Both lines of \eqref{eq:comparison} persist for the extended
+solutions. For the second use the same contractive multiplier
+on both traces. If the initial difference is in $\dot H^{-1}$,
+its approximations converge in that space by dominated
+convergence. At every time restrict the output Fourier weight
+to $|\xi|\ge\delta$ before passing to the limit in $L^2$,
+then let $\delta\downarrow0$. This gives the uniform estimate.
+
+The coordinate transfer at the end of
+Section~\ref{sec:comparison} applies also to the limits,
+including the full derivative by the chain rule and
+\eqref{eq:observation} since the interval lengths differ
+by the bounded factor $n_p$ with bounded inverse.
+In particular take two compatible physical perturbation
+traces in $H^a$, $r=\min(a,7/4)$, with possibly different
+planes as in Proposition~\ref{prop:balls}, and the same small
+physical $H^r$ bounds, decreasing $c$ once for the transfer.
+Then \eqref{eq:balls} holds for their solutions. Indeed smooth
+each perturbation in physical coordinates, leaving its plane
+unchanged. Convergence of the normalized traces in $H^a$
+gives convergence of the physical slopes uniformly in time
+in $L^2$ after subtraction of the respective planes. On a
+fixed ball add back the affine differences. The height
+increments converge there by integration of the velocities.
+Thus equality of slope data on a ball propagates on the cone,
+with the height constant fixed by the initial heights.
+
+This identifies solutions obtained by smooth approximation
+where their data agree. To include an arbitrary distributional
+competitor from Theorem~\ref{thm:flow} we still need a local
+estimate for the error made by evolving a smoothing of its
+trace.

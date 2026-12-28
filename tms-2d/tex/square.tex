@@ -1,0 +1,532 @@
+\section{Square summation of the localized data}\label{sec:square}
+
+We prove \eqref{eq:lgnext}. The affine part carries
+the low frequencies of the data. Removing it leaves
+a square sum equivalent to a norm of one spatial
+derivative of the slope.
+
+Take $R>0$, $(\phi_0,\phi_1)\in\cH^s$ on $\mathbb R^2$
+and set
+\begin{equation}\label{eq:sqdata}
+\begin{aligned}
+ P&=(\phi_1,\partial_x\phi_0),\qquad W=P(R\,\cdot),\\
+ f(z)&=R^{-1}\phi_0(Rz),\qquad v(z)=\phi_1(Rz),\\
+ T_i f(z)&=f(i+z),\qquad i\in\mathbb Z^2 .
+\end{aligned}
+\end{equation}
+Use $\chi,\eta$ of Section~\ref{sec:lgslice}, with
+$\eta$ even of mass one. Write
+\[
+ h_i=\int\eta T_i f,\qquad p_i=W(i),\qquad
+                 \bar p_i=\int\eta T_i W .
+\]
+Here $p_i$ requires $s>2$. For $D_i$ of \eqref{eq:lglattice}
+subtract the height $h_i$ and the slope $p_i$.
+
+\begin{theorem}[Square sum]\label{thm:sq}
+For every real $s>2$, uniformly in $R$,
+\begin{equation}\label{eq:sqmain}
+\begin{aligned}
+ \sum_i\|D_i\|_{\cH^s}^2
+    &\simeq_s\|\partial_z W\|_{H^{s-2}}^2\\
+    &\simeq_s\|\partial_x P\|_2^2+
+                    R^{2(s-2)}\|P\|_{\dot H^{s-1}}^2 .
+\end{aligned}
+\end{equation}
+Replacing $p_i$ by $\bar p_i$ gives both bounds also
+at $s=2$. With point samples the upper estimate fails
+there even on smooth data.
+\end{theorem}
+
+The operators on data are linear, so the bounds apply
+also to differences. The extension in the range of
+$s$ here concerns only localization.
+
+\subsection{Changing the affine part}\label{sec:sqaffine}
+
+For real $s$ let
+\begin{equation}\label{eq:sqweight}
+ \mathcal K_s(R,P)^2
+  =\int |\xi|^2(1+R^2|\xi|^2)^{s-2}|\widehat P(\xi)|^2\,d\xi .
+\end{equation}
+Spatial Plancherel in two dimensions gives exactly
+$\mathcal K_s(R,P)=\|\partial_z W\|_{H^{s-2}}$.
+For $s\ge2$ compare separately on $R|\xi|\le1$ and
+$R|\xi|>1$ to obtain the second equivalence in
+\eqref{eq:sqmain}.
+
+For arbitrary constants $c_i$ and covectors $a_i$ put
+\begin{equation}\label{eq:sqremainders}
+ B_i(c_i,a_i)=
+ \left(\chi(T_i f-c_i-a_{i,{\rm sp}}\cdot z),
+                   \chi(T_i v-a_{i,0})\right).
+\end{equation}
+Thus $D_i=B_i(h_i,p_i)$. Denote $B_i(h_i,\bar p_i)$
+by $\bar D_i$. The useful general estimate is
+\begin{equation}\label{eq:sqchoice}
+\begin{aligned}
+ \sum_i\|B_i(c_i,a_i)\|_{\cH^s}^2
+   \simeq_s\ &\mathcal K_s(R,P)^2\\
+       &+\sum_i\big(|c_i-h_i|^2+|a_i-\bar p_i|^2\big).
+\end{aligned}
+\end{equation}
+It holds for every real $s$, allowing infinite sums.
+At negative orders the averages are distributional
+pairings. We first prove the upper bound for
+$\bar D_i$. The extra terms on the right then suffice
+by the triangle inequality on fixed smooth profiles.
+
+All constants here may depend on the cutoffs. In
+\eqref{eq:sqchoice} they are bounded on compact
+intervals of $s$, including across the integers.
+
+\subsection{Localization and synthesis}\label{sec:sqmaps}
+
+For $\zeta\in C_c^\infty(\mathbb R^2)$ write
+\begin{equation}\label{eq:sqmaps}
+ (L_\zeta F)_i=\zeta T_i F,\qquad
+ S_\zeta A(y)=\sum_i\zeta(y-i) A_i(y-i).
+\end{equation}
+The maps $L_\zeta:H_\tau^b\to\ell^2 H_\tau^b$ and
+$S_\zeta:\ell^2 H_\tau^b\to H_\tau^b$ are bounded
+uniformly for $0<\tau\le1$ and bounded real orders
+$b$. Here $\Lambda_\tau(\xi)=(\tau^{-2}+|\xi|^2)^{1/2}$
+as in \eqref{eq:cpweights}.
+
+Indeed for Schwartz $F$ and spatial output $\xi$,
+\[
+ \widehat{(L_\zeta F)_j}(\xi)
+   =(2\pi)^{-1}\int e^{\mathrm i j\cdot\nu}
+          \widehat\zeta(\xi-\nu)\widehat F(\nu)\,d\nu .
+\]
+Use $\mathcal B=[-\pi,\pi)^2$ and $\nu_k=\nu+2\pi k$.
+By Fourier series Plancherel on $\mathcal B$,
+\begin{equation}\label{eq:sqperiod}
+ \sum_j|\widehat{(L_\zeta F)_j}(\xi)|^2
+   =\int_{\mathcal B}
+      \left|\sum_k\widehat\zeta(\xi-\nu_k)\widehat F(\nu_k)\right|^2 d\nu .
+\end{equation}
+For the output weight use
+$\Lambda_\tau(\xi)^b/\Lambda_\tau(\nu_k)^b
+ \le (1+|\xi-\nu_k|)^{|b|}$. Set
+$A(w)=(1+|w|)^{|b|}|\widehat\zeta(w)|$.
+Its integral and all translated lattice sums are
+uniformly bounded. Cauchy--Schwarz in $k$ bounds
+the weighted right side by
+\[
+ C\int_{\mathbb R^2} A(\xi-\nu)
+          \Lambda_\tau(\nu)^{2b}|\widehat F(\nu)|^2\,d\nu .
+\]
+Integrate in $\xi$ and use density. Duality with
+$L_{\bar\zeta}$ at order $-b$ gives synthesis.
+
+\subsection{The partition and the high input}\label{sec:sqhigh}
+
+Choose $\lambda$ supported compactly in $B_2$ with
+$\sum_i\lambda(y-i)=1$. For example divide a
+nonnegative smooth bump positive on $\overline B_1$ by
+the sum of its translates. If $\zeta=1$ near
+$\operatorname{supp}\lambda$, then
+\begin{equation}\label{eq:sqpartition}
+       S_\lambda L_\zeta F=F,\qquad
+       \|F\|_{H_\tau^b}\simeq_b\|L_\zeta F\|_{\ell^2 H_\tau^b}.
+\end{equation}
+These identities follow first for smooth inputs
+and then in distributions. The series of synthesized
+terms converges in norm by the bound on every tail.
+
+Split the data in \eqref{eq:sqdata} by the rescaled
+spatial input projection $\mathsf S_0$ of
+Section~\ref{sec:scales} and its complement. Write
+$<$ and $>$ for the two inputs. On $|\xi|\ge1$
+in rescaled units,
+\begin{equation}\label{eq:sqhigh}
+       \|(f_>,v_>)\|_{\cH^s}+\|W_>\|_{H^{s-1}}
+                      \lesssim_s\mathcal K_s(R,P).
+\end{equation}
+Indeed the gradient recovers the height at a cost
+$|\xi|^{-1}$ and $|\xi|^2\langle\xi\rangle^{2s-4}$
+is comparable to $\langle\xi\rangle^{2s-2}$ there.
+
+Apply \eqref{eq:sqmaps} to these inputs with $\chi$.
+The averages are obtained by pairing the localized
+fields with $\eta$ since $\chi=1$ there. Their
+$\ell^2$ norms obey the same bound by duality in
+each cell. Thus the square sum of the high input
+contributions to $\bar D_i$ is bounded by
+$C_s\mathcal K_s(R,P)^2$. No projection on the
+localized output is imposed.
+
+\subsection{Subtracting the low input before summation}\label{sec:sqlow}
+
+Use the notation
+\[
+ w_i=T_i W_<-\int\eta T_i W_<,\qquad
+ g_i=T_i f_<-\int\eta T_i f_<-
+                        \left(\int\eta T_i W_<\right)_{\rm sp}\cdot z .
+\]
+Their $\eta$-means vanish by evenness and
+$\partial_z g_i=(w_i)_{\rm sp}$. Thus
+\begin{equation}\label{eq:sqlow}
+ \|g_i\|_{H^1(B_6)}+\|w_i\|_{L^2(B_6)}
+               \lesssim\|T_i\partial_z W_<\|_{L^2(B_6)} .
+\end{equation}
+For each Poincaré inequality first subtract the ball
+mean. Its difference from the weighted mean is
+bounded by the resulting $L^2$ norm times $\|\eta\|_2$.
+
+Take an integer $k\ge\max(2,s)$. By the product rule
+\[
+ \|(\chi g_i,\chi(w_i)_0)\|_{\cH^k}
+ \lesssim_k\sum_{j=1}^{k-1}\|T_i\partial_z^j W_<\|_{L^2(B_6)} .
+\]
+In particular a derivative on the height cutoff can
+leave $g_i$ itself or just its gradient, both covered
+by \eqref{eq:sqlow}. Squaring and summing costs at most
+$C_k\|\partial_z W_<\|_2^2$ by finite overlap and the
+upper frequency bound two. This is controlled by
+$C_{k,s}\mathcal K_s(R,P)^2$ even if $s<2$. Take a
+single $k$ on a compact range of orders. This proves
+the upper bound in \eqref{eq:sqchoice}.
+
+Bounding the localized low inputs before subtracting
+the affine terms would introduce the global norms of
+the undifferentiated low height and slope. Neither
+is available in \eqref{eq:sqweight}.
+
+\subsection{Recovering the derivative on the inner balls}\label{sec:sqreverse}
+
+Write $B_i=(B_{i,0},B_{i,1})$ for \eqref{eq:sqremainders}.
+On $B_4$, in local coordinates,
+\begin{equation}\label{eq:sqreverse}
+    (\partial_z B_{i,1},\partial_z^2 B_{i,0})
+                        =T_i\partial_z W .
+\end{equation}
+Apply $S_\lambda$ to the left side on the whole plane.
+This recovers $\partial_z W$ in $H^{s-2}$ whenever
+the square sum is finite. Also
+\[
+ \int\eta B_{i,0}=h_i-c_i,\qquad
+ \int\eta(B_{i,1},\partial_z B_{i,0})=\bar p_i-a_i .
+\]
+The two functionals are bounded at every fixed real
+$s$ with constants locally uniform in $s$. This proves
+the reverse estimate in \eqref{eq:sqchoice}.
+
+To see where the distant pairs enter, let
+$s-2=m+\theta$, $m\ge0$ integral, $0<\theta<1$, and
+$H=\partial_z^{m+1}W$. In the difference integral
+of $H$, any pair at distance at most one lies in a
+common $B(i,4)$ by choosing a nearest lattice point
+to the first member. The near integral is therefore
+bounded by the sum of the global difference integrals
+of the $m$-th derivatives on the left of
+\eqref{eq:sqreverse}. For the rest use
+\[
+ \iint_{|z-w|>1}
+       \frac{|H(z)-H(w)|^2}{|z-w|^{2+2\theta}}\,dz\,dw
+          \le\frac{4\pi}{\theta}\|H\|_2^2 .
+\]
+The $L^2$ term is already recovered on the inner balls.
+There is no difference integral at integer orders.
+The synthesis proof above stays uniform as the order
+approaches an integer.
+
+\subsection{An estimate on each patch}\label{sec:sqlocal}
+
+Fix $\zeta\in C_c^\infty(B_6)$ equal to one near
+$\overline B_{11/2}$ and $\rho\in C_c^\infty(B_4)$.
+For $s>2$ put $d_i=\|D_i\|_{\cH^s}$. Then
+\begin{equation}\label{eq:sqlocal}
+ \|\rho T_i\partial_z W\|_{H^{s-2}}\lesssim_s d_i
+             \lesssim_s\|\zeta T_i\partial_z W\|_{H^{s-2}} .
+\end{equation}
+The first bound is \eqref{eq:sqreverse}. For the second,
+first use the mean slope. Take $B=B_{11/2}$,
+$\theta\in C_c^\infty(B)$ and any smooth cutoff $\psi$
+equal to one near its support. For $b\ge0$,
+\[
+ \|\theta H\|_{H^{1+b}}\lesssim_{b,\theta}
+       \|H\|_{L^2(B)}+\|\psi\partial_z H\|_{H^b}.
+\]
+Differentiate the product. Multiplication by a fixed
+smooth cutoff is bounded by \eqref{eq:sqmaps}. For
+$(\partial_z\theta)H$ use the $H^1$ bound when $b\le1$,
+and descend by one order otherwise. This terminates
+with constants uniform for bounded $b$. Choose
+$\chi_1$ supported in $B$, one near $\operatorname{supp}\chi$.
+For $T_i W-\bar p_i$ take $(\theta,\psi)=(\chi_1,\zeta)$
+at $b=s-2$. For the height remainder use $(\chi,\chi_1)$
+at $b=s-1$. Poincaré as in \eqref{eq:sqlow} controls
+both $L^2$ terms. This bounds $\bar D_i$.
+
+To change the slope, the pair
+$(\bar D_{i,1},\partial_z\bar D_{i,0})$ at zero equals
+$p_i-\bar p_i$. For $a=s-2>0$, Fourier inversion gives
+\[
+      |H(0)|\le(4\pi a)^{-1/2}\|H\|_{H^{1+a}}
+\]
+since $\int\langle\xi\rangle^{-2-2a}\,d\xi=\pi/a$.
+This proves \eqref{eq:sqlocal}. Sum by \eqref{eq:sqmaps}
+to obtain \eqref{eq:sqmain}.
+
+\subsection{The cost of sampling a point}\label{sec:sqcost}
+
+The loss as $s\downarrow2$ can be measured exactly
+for the change of slope. For $0<a\le1$ let $C(a)$
+be the best constant, on the rescaled plane, in
+\begin{equation}\label{eq:sqcost}
+     \sum_i|p_i-\bar p_i|^2
+            \le C(a)\|\partial_z W\|_{H^a}^2 .
+\end{equation}
+Then
+\begin{equation}\label{eq:sqleading}
+                  C(a)=\frac1{4\pi a}+O(1).
+\end{equation}
+For the upper bound put
+$m(\nu)=1-\int\eta(z)e^{\mathrm i z\cdot\nu}\,dz$.
+By the Fourier series calculation in \eqref{eq:sqperiod},
+\[
+ \sum_i|p_i-\bar p_i|^2
+    =\int_{\mathcal B}\left|\sum_k m(\nu_k)
+                           \widehat W(\nu_k)\right|^2d\nu .
+\]
+Start on Schwartz inputs and pass by density. Weighted
+Cauchy--Schwarz bounds $C(a)$ by the supremum in
+$\nu\in\mathcal B$ of
+\[
+       \sum_k\frac{|m(\nu_k)|^2}
+                    {|\nu_k|^2\langle\nu_k\rangle^{2a}} .
+\]
+At zero the summand is removable by evenness and
+unit mass. For $|\nu_k|\ge10$ it differs from
+$|\nu_k|^{-2-2a}$ by $O(|\nu_k|^{-4})$. Replacing
+the latter by its average on $\nu_k+\mathcal B$
+costs $O(|\nu_k|^{-3})$ by differentiation, uniformly
+in $a$. Both errors are summable uniformly in the
+translate. Thus the sum is
+\[
+       (2\pi)^{-2}\int_{|w|>1}|w|^{-2-2a}\,dw+O(1)
+              =\frac1{4\pi a}+O(1).
+\]
+
+\subsection{The endpoint and a test at bounded frequency}\label{sec:sqend}
+
+For the reverse bound in \eqref{eq:sqleading} take
+$f=0$, $\widehat v(\xi)=\langle\xi\rangle^{-2-2a}$.
+Then $v(0)=1/(2a)$, $\|v\|_{H^{1+a}}^2=\pi/a$
+and $\|v\|_2\lesssim1$. The average at zero costs
+$O(1)$. The single term there proves the lower
+bound since $\|\partial_z v\|_{H^a}^2\le\pi/a$.
+In particular the optimal upper constant in the
+first equivalence in \eqref{eq:sqmain} has order
+$(s-2)^{-1}$ by \eqref{eq:sqchoice}.
+
+At $s=2$ restrict the spatial input to $|\xi|\le N$,
+$N\ge 2$. The best squared constant for the change
+of slope is now
+\begin{equation}\label{eq:sqlog}
+            C_N=\frac{\log N}{2\pi}+O(1).
+\end{equation}
+Indeed truncate the preceding lattice sum at
+$|\nu_k|\le N$ with $a=0$. The cells crossing the
+outer circle cost $O(1)$ in total by the bounded
+width of that annulus. For the lower bound choose
+$f=0$ and
+$\widehat v(\xi)=|\xi|^{-2}\mathbf1_{1\le|\xi|\le N}$.
+This gives $v(0)=\log N$, $\|\partial_z v\|_2^2
+=2\pi\log N$, $\|v\|_2\lesssim1$.
+
+Consequently the point version fails at $s=2$ by
+\eqref{eq:sqchoice}, proving the last assertion of
+Theorem~\ref{thm:sq}. These band limited data are
+smooth. Multiplication by a small multiple of
+$(\log N)^{-1}$ keeps a positive timelike margin
+since $|v(z)|\le v(0)$. The obstruction is to this
+choice of plane. It gives no threshold for the
+nonlinear Cauchy problem.
+
+\subsection{The two powers in the square sum}\label{sec:sqtests}
+
+Both terms on the last line of \eqref{eq:sqmain}
+are necessary. The tests can use fixed smooth
+strict data at varying $R$.
+
+For small $R$ take $\phi_1=0$ and a compactly
+supported $\phi_0$ equal on $B_1$ to
+$1+\alpha x^1+\beta|x|^2$, with fixed
+$0<\beta<\alpha/2$. For $Ri\in B_{1/2}$ and
+$R<1/10$ the height entry of $D_i$ is exactly
+\begin{equation}\label{eq:sqslow}
+       \beta R\chi(z)\left(|z|^2-\int |w|^2\eta(w)\,dw\right).
+\end{equation}
+Here the constant and linear terms have canceled.
+There are at least $cR^{-2}$ such centers, giving
+a fixed positive lower bound on the square sum.
+Yet $R^{2(s-2)}\|P\|_{\dot H^{s-1}}^2$ tends to zero
+for fixed $s>2$. The same data give a lower bound
+of order $R^{-4}$ for $\sum_i |h_i|^2$ and of order
+$R^{-2}$ for $\sum_i |p_i|^2$, using a smaller
+fixed ball if necessary.
+
+Conversely take $\phi_0=0$ and a nonzero smooth
+velocity supported compactly in $B((1,0),1/8)$
+with supremum below $1/2$. For large $R$ all lattice
+samples of $P(R\,\cdot)$ vanish. Nevertheless
+\[
+       \|D_{0,1}\|_{\dot H^{s-1}}
+               =R^{s-2}\|\phi_1\|_{\dot H^{s-1}} ,
+\]
+whereas $\|\partial_x P\|_2$ stays fixed. Equivalently,
+at unit scale one can concentrate the velocity away
+from all lattice points. Multiplying a test by a
+scalar to make the perturbation small preserves the
+ratio of the two costs.
+
+\subsection{Bounds for the affine samples}\label{sec:sqsamples}
+
+For $r=s-1>1$ we have
+\begin{equation}\label{eq:sqsamples}
+\begin{aligned}
+ \|h\|_{\ell^2}&\lesssim R^{-2}\|\phi_0\|_2,\\
+ \|p\|_{\ell^2}&\lesssim_s R^{-1}\|P\|_2+
+               \|P\|_2^{1-1/r}\|P\|_{\dot H^r}^{1/r} .
+\end{aligned}
+\end{equation}
+The height estimate is Jensen's inequality and finite
+overlap, with $\|f\|_2=R^{-2}\|\phi_0\|_2$. For the
+slope use the periodic sum in Section~\ref{sec:sqcost}
+with multiplier one. For $L\ge1$,
+\[
+       \sup_{\nu\in\mathcal B}
+                 \sum_k\langle\nu_k/L\rangle^{-2r}
+                      \lesssim_r L^2 .
+\]
+Indeed count $O(L^2)$ points up to radius $L$ and
+$O(2^{2j}L^2)$ up to $2^j L$, then sum since $r>1$.
+Cauchy--Schwarz in the translated lattice gives
+\begin{equation}\label{eq:sqopt}
+ \|p\|_{\ell^2}\lesssim_r L\|W\|_2+
+                              L^{1-r}\|W\|_{\dot H^r}.
+\end{equation}
+For nonzero $W$ take the larger of one and
+$(\|W\|_{\dot H^r}/\|W\|_2)^{1/r}$. The second term
+of \eqref{eq:sqsamples} has no power of $R$ since
+$\|W\|_2=R^{-1}\|P\|_2$ and
+$\|W\|_{\dot H^r}=R^{r-1}\|P\|_{\dot H^r}$.
+A fixed smooth velocity bump nonzero at the origin
+keeps the central sample nonzero as $R\to\infty$.
+Thus the first term alone would not suffice.
+
+\subsection{Reconstruction of the full pair}\label{sec:sqreconstruct}
+
+Restore the affine pieces. For every $s>2$,
+\begin{equation}\label{eq:sqreconstruct}
+\begin{aligned}
+ &\sum_i\big(\|D_i\|_{\cH^s}^2+|h_i|^2+|p_i|^2\big)\\
+ &\qquad\simeq_s\|(f,v)\|_{\cH^s}^2\\
+ &\qquad\simeq_s R^{-4}\|\phi_0\|_2^2+R^{-2}\|P\|_2^2
+                    +R^{2(s-2)}\|P\|_{\dot H^{s-1}}^2 .
+\end{aligned}
+\end{equation}
+The last equivalence follows by separating the height
+in $L^2$ and the slope in $H^{s-1}$, then scaling.
+For the upper bound use \eqref{eq:sqopt} at $L=1$
+and Theorem~\ref{thm:sq}. For the reverse bound set
+\[
+ A_i(z)=\big(\chi(z)(h_i+p_{i,{\rm sp}}\cdot z),
+                                      \chi(z)p_{i,0}\big).
+\]
+With $S_\lambda$ acting on both entries,
+\[
+                (f,v)=S_\lambda\big((D_i+A_i)_i\big)
+\]
+by \eqref{eq:sqpartition}. The fixed profiles in $A_i$
+cost at most $C_s(|h_i|+|p_i|)$ in $\cH^s$. This
+proves the equivalence.
+
+The constants are uniform in $R$. In particular at
+fixed $R$ strong convergence of the physical data
+is equivalent to convergence of all three arrays in
+their respective square sum norms. No smallness is
+needed for this conclusion. The low norms on the last
+line are needed here even though they were absent
+in \eqref{eq:sqmain}.
+
+\subsection{Time continuity and the order of summation}\label{sec:sqtime}
+
+Let $I=[-1,1]$. Synthesis at order $b$ gives
+\begin{equation}\label{eq:sqtime}
+ \|S_\lambda A\|_{C(I,H^b)}
+     \lesssim_b \|A\|_{C(I,\ell^2 H^b)}
+     \le\left(\sum_i\|A_i\|_{C(I,H^b)}^2\right)^{1/2}
+\end{equation}
+when the entries are continuous and the right side
+is finite. The tails tend to zero uniformly in time,
+so the sum is continuous. If just the middle norm is
+given, compactness of the image in $\ell^2 H^b$ also
+gives uniform tails by finite approximation. The first
+inequality holds in either case.
+
+The localization estimate gives the middle norm from
+$C(I,H^b)$. One cannot in general infer the last norm.
+Take a nonzero smooth bump supported in $B_{1/4}$.
+At centers $i_j=(10j,0)$ use its translates multiplied
+by smooth time pulses of maximum $j^{-1/2}$ supported
+in the disjoint intervals $(2^{-j-1},2^{-j})$,
+$j\ge1$. The sum is continuous in $H^b$ even at time
+zero by the decay of the maxima. Localization by
+$\chi$ gives a divergent sum of squares of the time
+suprema at the indicated centers.
+
+For $s\ge7/3$ use the norm
+\begin{equation}\label{eq:sqpath}
+ \|F\|_{X^s}=\sum_{j=0}^2
+          \|\partial_\sigma^j F\|_{C(I,H^{s-j})}
+\end{equation}
+on paths in the indicated spaces, with $\sigma$ the
+rescaled time. Applying \eqref{eq:sqtime} to each
+time derivative gives a bounded map
+$S_\lambda:\ell^2 X^s\to X^s$. The derivatives are
+identified first for finite sums, then in distributions
+on the open interval with continuous traces at both
+faces.
+
+\subsection{Return to physical units}\label{sec:squnits}
+
+Write $\sigma=t/R$, $z=x/R$ and $\phi(t,x)=R U(\sigma,z)$.
+For each $0\le j\le2$,
+\begin{equation}\label{eq:squnits}
+\begin{aligned}
+ \partial_t^j\phi(t,x)
+    &=R^{1-j}\partial_\sigma^j U(\sigma,z),\\
+ \|\partial_t^j\phi(t)\|_{H^{s-j}}
+    &=R^{2-j}\|\langle D_z/R\rangle^{s-j}
+                           \partial_\sigma^j U(\sigma)\|_2,\\
+ \|\langle R D_x\rangle^{s-j}\partial_t^j\phi(t)\|_2
+    &=R^{2-j}\|\partial_\sigma^j U(\sigma)\|_{H^{s-j}} .
+\end{aligned}
+\end{equation}
+These identities follow by spatial Fourier change
+of variables and hold also at $\sigma=\pm1$. For
+the ordinary norm the upper factor multiplying the
+unit $H^{s-j}$ norm is $R^{2-j}\max(1,R^{j-s})$
+when $s\ge2$.
+
+In particular the two time derivatives are the
+ordinary derivatives on the graph, with no change
+of time direction. The full second derivative of
+$\phi$ at scale $R$ satisfies
+\begin{equation}\label{eq:sqhessian}
+ \|\langle R D_x\rangle^{s-2}\partial d\phi(t)\|_2
+     =\|\partial dU(\sigma)\|_{H^{s-2}},
+\end{equation}
+where $\partial d$ includes all time and space entries
+in the respective coordinates and uses the positive
+component norm. For increments of $d\phi$ the factor
+on returning to physical $L^2$ is $R$.
+
+We now apply these results to the small solutions
+of Theorem~\ref{thm:pf}. The square sum with the time
+supremum inside will follow directly from their
+individual estimates.

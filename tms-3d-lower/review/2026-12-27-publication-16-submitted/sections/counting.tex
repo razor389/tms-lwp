@@ -1,0 +1,390 @@
+\section{The optical partition and the spacetime bound}\label{sec:counting}
+
+We now close the estimates on a given smooth solution. Each
+frequency will have its own partition. The first two costs in
+\eqref{eq:budget-outline} have opposite dependence on the
+smoothing frequency. Balancing them gives more than a bound
+on the number of intervals at a single frequency. The excess
+over a constant count can be summed in frequency against the
+propagated envelope.
+
+Use the chart \eqref{eq:chart} on a closed interval $J$ of
+normalized time, $0<|J|\le1$. Let $q=dF\in C(J,H^\infty)$
+be the slope of the perturbation of the plane on a smooth
+exact timelike graph. Here $E$ denotes the supremum in
+\eqref{eq:smooth-class} without an initial smallness assumption
+on that supremum. Choose either face $t_0$ of $J$. Put
+\[
+ \begin{gathered}
+ 5/3\le r=1+\gamma\le7/4,\quad
+ \Delta=r-5/3,\qquad \rho=2r-3=1/3+2\Delta,\\
+ e_{\rm in}=\|q(t_0)\|_{H^r},\qquad
+ H_\gamma=H_{\gamma,1},\quad W_\gamma=W_{\gamma,1}
+ \end{gathered}
+\]
+in the notation of \eqref{eq:propagation-norms}. For each
+closed subinterval $K\subseteq J$ of length $d>0$ write
+\begin{equation}\label{eq:count-mass}
+ X_j=\mu_j\|q_j\|_{L^2_KL^\infty_x}^2,\qquad
+ X=\mathcal I(q,K)=\sum_{j\ge0}X_j,\qquad
+ c_j(K)=\mu_j^\gamma\mathfrak D_j(K).
+\end{equation}
+Uniform constants allow the plane bounds $A_1,q_1$ and the
+fixed cutoffs. We give explicitly the dependence on $\Delta$.
+
+\begin{proposition}\label{prop:improvement}
+There is a uniform $c>0$ such that if $\Delta>0$ and
+$e_{\rm in}\le c\sqrt\Delta$, then $Q(p+C_p^Tq)\ge3Q_p/4$
+on $J$ and
+\begin{equation}\label{eq:count-result}
+ \begin{aligned}
+ E+H_\gamma(J)+W_\gamma(J)&\lesssim e_{\rm in},\\
+ \mathcal I(q,K)&\lesssim d^\rho e_{\rm in}^2+
+                 \Delta^{-3}d^{1+6\Delta} e_{\rm in}^6 .
+ \end{aligned}
+\end{equation}
+In particular, if $e_{\rm in}\le c\Delta^{3/4}$ then
+$\mathcal I(q,K)\lesssim d^\rho e_{\rm in}^2$ uniformly.
+All these estimates use the same trace at $t_0$ for every $K$.
+\end{proposition}
+
+\subsection{Counting optical intervals}\label{subsec:count-pieces}
+
+Begin with the temporary assumptions
+\begin{equation}\label{eq:count-temporary}
+ E=\sup_J\|q(t)\|_{H^r}\le\varepsilon,\qquad
+ \mathcal I(q,J)\le1 .
+\end{equation}
+We allow $\Delta=0$ under these assumptions. Fix a finite set
+of exponents $2\le p_t<\infty$ including two, with
+$1/p_t+1/p_x=1/2$, and a finite set of smooth output profiles
+as in Proposition~\ref{prop:transfer}, including that of $P_j$.
+In the applications it suffices to take
+\[
+ 1/p_t\in\{1/2,1/3\}\cup\{i/28:i=7,8,9,11,12,13\}.
+\]
+For the intermediate estimates we allow dependence on these
+fixed choices. The displayed list and the block
+profile alone suffice for Proposition~\ref{prop:improvement}.
+
+For $j\ge1$ and $0\le k\le j$ set $\lambda=2^j$, $M=2^k$.
+For each interval $I\subseteq K$ define
+\begin{equation}\label{eq:count-charge}
+ \begin{aligned}
+ U(I)&=M^2|I|/\lambda,\qquad
+ \mathcal V(I)=(\lambda/M)\mathcal J_k(I),\\
+ U(I)+\mathcal V(I)+\mathcal I(q,I)
+ &=\int_I\left(\frac{M^2}{\lambda}
+   +\frac{\lambda}{M^2}\Lambda_k^2+B^2\right)\,dt .
+ \end{aligned}
+\end{equation}
+Fix $C_0=2$ in \eqref{eq:op-scales} and $C_1=1$ in
+\eqref{eq:disp-budget}. These two constants are local to the
+optical estimates and distinct from the first two entries of
+\eqref{eq:envelope-outline}. Choose $\varepsilon$ and a positive
+constant $\eta_c\le1$ small enough for
+Proposition~\ref{prop:transfer} with the fixed choices above.
+Also require $\varepsilon$ small enough for
+\eqref{eq:propagation} with gaps at least $1/8$ and for the
+margin $Q(p+C_p^Tq)\ge3Q_p/4$. The latter follows from the
+uniform ball following \eqref{eq:coefficients} and Sobolev
+embedding at order $5/3$.
+
+Starting at either end of $K$, cut at successive increments
+$\eta_c$ of the integral in \eqref{eq:count-charge}, keeping a
+last shorter increment if necessary. The cumulative integral is
+continuous and strictly increasing in the length traversed.
+On each closed piece $I$ we have
+\[
+ D^2=M|I|\mathcal J_k(I)=U(I)\mathcal V(I),\qquad
+ \frac{M(1+M|I|)}{\lambda}=\frac M\lambda+U(I)\le2 .
+\]
+Thus both \eqref{eq:op-scales} and \eqref{eq:transfer-budget}
+hold, including when $M=1$ or $M=\lambda$. On each such piece
+choose the single interior time of \eqref{eq:common-time}
+for all directions and both signs, retaining it on restrictions.
+Write $N_{j,k}$ for the number of pieces.
+
+\begin{lemma}\label{lem:count}
+For each $k$ as above,
+\begin{equation}\label{eq:count-fixed}
+ \begin{aligned}
+ N_{j,k}&\le 1+\eta_c^{-1}\big(X+U(K)+\mathcal V(K)\big),\\
+ N_{j,k_j}&\lesssim 1+\lambda^{1/3}(d+\mathcal J_{k_j}(K)),
+        \qquad k_j=\lfloor 2j/3\rfloor .
+ \end{aligned}
+\end{equation}
+There is a choice $k=k(j,K)$ for which $N_j=N_{j,k}$ satisfies
+\begin{equation}\label{eq:count-opt}
+ N_j\lesssim1+\lambda^{1/3}R_j,\qquad R_j\ge0,\qquad
+ \|R\|_{\ell^{3/2}}\lesssim d^{1/3}X^{2/3}.
+\end{equation}
+In particular $N_j\lesssim1+(\lambda d)^{1/3}$.
+\end{lemma}
+
+\begin{proof}
+The full increments give the first bound. For $k=k_j$ we have
+$\lambda^{2/3}/2<M\le\lambda^{2/3}$. Use $X\le1$ to get the
+second. Recall that $\sum_k\mathcal J_k(K)\lesssim X$ by
+\eqref{eq:coarse-sum}. We shall also use
+\begin{equation}\label{eq:count-local-mass}
+ \mathcal J_k(K)\lesssim\sum_{l\ge0}2^{-|k-l|/2}X_l ,
+\end{equation}
+which follows by weighted Cauchy--Schwarz in the convolution
+for $M^{-1/2}\Lambda_k$ in the proof of \eqref{eq:coarse-sum}.
+
+If $X=0$, take $k=0$ and $R_j=0$. Otherwise all the
+$\mathcal J_k(K)$ are positive. Set
+\[
+ A_k=\frac{2^{3k}d}{\mathcal J_k(K)} .
+\]
+Since $\Lambda_k\le\Lambda_{k+1}\le2\Lambda_k$, we have
+$4\le A_{k+1}/A_k\le16$. The ratio $U(K)/\mathcal V(K)$
+is $A_k/4^j$. If $A_0>4^j$, choose $k=0$, so both costs
+are at most $d/\lambda$. If $A_j\le4^j$, choose $k=j$,
+so both are at most $\mathcal J_j(K)\lesssim X$. Use $R_j=0$
+in either case.
+
+In the remaining case take the unique $0\le k<j$ with
+$A_k\le4^j<A_{k+1}$. The two costs are comparable, with
+\[
+ U(K)^{1/3}\mathcal V(K)^{2/3}
+ =\lambda^{1/3}d^{1/3}\mathcal J_k(K)^{2/3}.
+\]
+Take $R_j=d^{1/3}\mathcal J_k(K)^{2/3}$. For fixed $k$
+the half-open interval $[A_k,A_{k+1})$ contains at most
+two powers of four. Hence
+\[
+ \sum_{j\ge1}R_j^{3/2}\le2 d^{1/2}\sum_{k\ge0}\mathcal J_k(K)
+ \lesssim d^{1/2}X .
+\]
+This proves \eqref{eq:count-opt}, and $X\le1$ gives the
+last assertion.
+\end{proof}
+
+\subsection{Observations on the partition}\label{subsec:count-observe}
+
+We sum estimates of the original fields. Nothing needs to be
+identified between the optical functions on consecutive pieces.
+
+\begin{lemma}\label{lem:count-observe}
+Under \eqref{eq:count-temporary} use any of the partitions
+above with $N=N_{j,k}$ pieces, $j\ge1$. Take
+\[
+ (Y,L_K)=(V_j,\mathfrak D_j(K))\quad\text{or}\quad
+ (Y,L_K)=(G,\mathcal E_K(G))
+\]
+as in Proposition~\ref{prop:transfer}, allowing all input
+frequencies in $G$. On any measurable $S'\subseteq K$,
+$d'=|S'|$, we have
+\begin{equation}\label{eq:count-observe}
+ \begin{aligned}
+ \|\Pi Y\|_{L^2_{S'}L^\infty_x}
+    &\lesssim \lambda\sqrt{N\log(1+\lambda d'/N)}\,L_K,\\
+ \|\Pi Y\|_{L^{p_t}_{S'}L^{p_x}_x}
+    &\lesssim \lambda^{2/p_t}
+        \min(N,\lambda d')^{1/p_t} L_K,\qquad p_t>2 .
+ \end{aligned}
+\end{equation}
+In particular for $a=1/p_t<1/2$ put
+\begin{equation}\label{eq:count-finite}
+ \mathcal W_j(a,d)=\mu_j^{7a/3}d^{a/3}\min(1,(\mu_j d)^{2a/3}).
+\end{equation}
+Then $\|P_jY\|_{L^{p_t}_K L^{p_x}_x}\lesssim \mathcal W_j(a,d)L_K$
+also for $j=0$, with $V_0$ as in Section~\ref{sec:transfer}.
+\end{lemma}
+
+\begin{proof}
+Use \eqref{eq:transfer-goal} on each piece $I$ with observation
+set $I\cap S'$. We have $L_I\le L_K$ in both cases. The
+lengths $d_I'=|I\cap S'|$ sum to $d'$, since shared endpoints
+are null sets. Sum squares at two and use concavity of the
+logarithm. Above two sum $p_t$-th powers and use
+$\sum_I\min(1,\lambda d_I')\le\min(N,\lambda d')$.
+For $S'=K$ use the optimized partition. If $\lambda d\ge1$
+use $N_j\lesssim(\lambda d)^{1/3}$, and otherwise use the
+length bound. This gives the factor in \eqref{eq:count-finite}.
+At the ball
+$\mathcal W_0(a,d)=d^a$ so the final estimate of
+Section~\ref{sec:transfer} suffices.
+\end{proof}
+
+For later use, the block coefficients satisfy
+\begin{equation}\label{eq:count-envelope}
+ \begin{gathered}
+ \|c(K)\|_{\ell^2}\lesssim H_\gamma(K),\qquad
+ c_j(K)\le c_j(J)\lesssim C_j,\\
+ E+H_\gamma(J)+W_\gamma(J)+\|C\|_{\ell^2}\lesssim e_{\rm in}.
+ \end{gathered}
+\end{equation}
+Here $C_j$ is \eqref{eq:envelope-outline} at $t_0$.
+The first bound follows by convolution of $(\mu_l^\gamma b_l(K))_l$
+with coefficients $2^{-(1-\gamma)(j-l)}$ for $l\le j$
+and $2^{-\gamma(l-j)}$ for $l>j$. For the others use
+\eqref{eq:propagation} with unit weights and
+\eqref{eq:propagated-envelope}. Both gaps in
+\eqref{eq:weight-gaps} are at least $1/8$ and the exponential
+is bounded.
+Plancherel with finite overlap and the partition of unity
+give $E\lesssim H_\gamma(J)$ and the square sum of the initial
+blocks. For $C_j^2$ there is also a summable convolution.
+The suprema in $b_l$ have thus been taken before summing.
+In particular \eqref{eq:count-envelope} requires no additional
+trace weight even at $r=5/3$.
+
+For a fixed component $Z$ of $w,\Theta,\Theta(\cdot,e_b)$ or
+$\partial_{t,x}q$, it follows that
+\begin{equation}\label{eq:count-full}
+ \|Z\|_{L^{p_t}_K L^{p_x}_x}
+ \lesssim d^{a/3} H_\gamma(K),\qquad
+ 0<a=1/p_t<1/2,\quad 7a/3\le\gamma .
+\end{equation}
+Indeed the $j$th projection costs at most
+$C d^{a/3}\mu_j^{7a/3-\gamma}c_j(K)$. At equality one needs
+square summation. We give the short argument to specify the
+order of the norms. For any $2\le z<\infty$ and $Z\in L^z$,
+\[
+ \|Z\|_z^2\lesssim_z\sum_{j\ge0}\|P_j Z\|_z^2 .
+\]
+For a smooth compactly supported field telescope
+$\int|\mathsf S_j Z|^z\,dx$ from the ball. Expand at
+$\mathsf S_{j-1}Z$ in real components. The second order
+remainder is bounded in integral by
+$C_z\|Z\|_z^{z-2}\|P_j Z\|_z^2$ by Hölder and the uniform
+convolution bound. This also bounds the initial ball term.
+In the linear term write $P_jZ$ as $\mu_j^{-1}$ times
+a spatial divergence of bounded convolutions of $P_jZ$,
+using the symbol $-\mathrm i\eta/|\eta|^2$ with a smooth
+annular enlargement at $\eta=\xi/\mu_j$. Integration by parts
+and Bernstein bound this term by
+\[
+ C_z\|Z\|_z^{z-2}\|P_jZ\|_z
+        \sum_{l<j}2^{l-j}\|P_l Z\|_z .
+\]
+Sum by discrete convolution. Pass by density at a finite
+upper index, then let it tend to infinity using convergence
+of the low passes in $L^z$. Division for nonzero $Z$ proves
+the inequality. On the smooth graph the fixed fields belong
+to $L^{p_x}$ on every slice by bounded coefficients and
+Sobolev embedding. Apply the inequality with $z=p_x$ and
+take the triangle inequality in $L^{p_t/2}_K$. This proves
+\eqref{eq:count-full}. For example at $\gamma=2/3$ this
+includes $a=8/28$. At $a=1/3$ the block bound still costs
+$\mu_j^{1/9}$ at that regularity.
+
+\subsection{The sum over frequencies}\label{subsec:count-sum}
+
+For every $j\ge1$, the last entry of $V_j$ in
+\eqref{eq:count-observe} with $S'=K$ gives
+\begin{equation}\label{eq:count-block}
+ X_j\lesssim\lambda^{-\rho}c_j(K)^2 N
+                    \log(1+\lambda d/N).
+\end{equation}
+Indeed one squares the estimate and divides by $\lambda$,
+and $1-2\gamma=-\rho$. The ball satisfies
+$X_0\lesssim d b_0(K)^2$.
+Together with \eqref{eq:count-envelope} and the optimized
+partition this proves \eqref{eq:count-outline}. The fixed rule
+will also be useful. At $\Delta=0$, \eqref{eq:count-fixed}
+and $\log(1+\lambda d)\lesssim1+j$ give for every $j\ge0$
+\begin{equation}\label{eq:count-rough}
+ X_j\lesssim (1+j)c_j(K)^2
+          \big(\mu_j^{-1/3}+d+\mathcal J_{\lfloor2j/3\rfloor}(K)\big).
+\end{equation}
+For $j=0$ use $b_0(K)\le c_0(K)$ and $d\le1$.
+
+To sum \eqref{eq:count-block} use $N=N_j$ in
+\eqref{eq:count-opt}. For the constant in that estimate use
+$\lambda^{-\rho}\log(1+\lambda d)\lesssim d^\rho$ uniformly
+for $1/3\le\rho\le1/2$. In the remaining term the power is
+$1/3-\rho=-2\Delta$. Thus on any set $\mathcal A$ of output
+indices, including possibly zero,
+\begin{equation}\label{eq:count-split}
+ \begin{aligned}
+ \sum_{j\in\mathcal A}X_j
+ &\lesssim d^\rho\sum_{j\in\mathcal A}C_j^2\\
+ &\quad+\sum_{\substack{j\in\mathcal A\\j\ge1}}
+  R_j\mu_j^{-2\Delta}\log(1+\mu_j d) C_j^2 .
+ \end{aligned}
+\end{equation}
+Here the positive quantity that controls the sequence $R$
+is still the full $X$ on $K$.
+
+For $\Delta>0$,
+\[
+ \sup_{\lambda\ge1}\lambda^{-2\Delta}\log(1+\lambda d)
+ \lesssim \Delta^{-1}d^{2\Delta}.
+\]
+Use $\log(1+y)\le y$ for $y\le1$, and for $y>1$ bound
+$\log y$ by the integral of $s^{2\Delta-1}$ from $1$ to $y$.
+Pairing $\ell^{3/2}$ with $\ell^3$ in \eqref{eq:count-split}
+gives
+\begin{equation}\label{eq:count-tail}
+ \sum_{j\in\mathcal A}X_j\lesssim d^\rho
+ \left(\|C\|_{\ell^2(\mathcal A)}^2+
+       \Delta^{-1}X^{2/3}\|C\|_{\ell^6(\mathcal A)}^2\right).
+\end{equation}
+For all indices together use $\|C\|_{\ell^6}\le\|C\|_{\ell^2}$
+and \eqref{eq:count-envelope}. The second term now costs at most
+$X/2+C'\Delta^{-3}d^{3\rho} e_{\rm in}^6$ by Young's inequality.
+Since $3\rho=1+6\Delta$, this proves \eqref{eq:count-result}
+under \eqref{eq:count-temporary}.
+
+\textbf{The weight at equality.}
+For $\Delta=0$ the logarithm in the excess count can instead
+be bounded by $C'(1+j)$. Thus the same pairing gives
+\[
+ X\lesssim d^{1/3}e_{\rm in}^2+
+ d^{1/3} X^{2/3}\|(\sqrt{1+j}\,C_j)_j\|_{\ell^6}^2 .
+\]
+To relate this weight to the trace, in the whole range
+$0\le\Delta\le1/12$ put
+$z_j=\sqrt{1+j}\,\mu_j^{-\Delta} C_j$. Then
+\begin{equation}\label{eq:count-weight}
+ z_j^2\le\sum_{l\ge0}(1+|j-l|)2^{-|j-l|/12}
+          (1+l)\mu_l^{10/3}\|P_lq(t_0)\|_2^2 .
+\end{equation}
+Indeed $(1+j)/(1+l)\le1+|j-l|$ and
+$1/4-2\Delta\ge1/12$. Convolution on $\ell^3$ bounds
+$\|z\|_{\ell^6}$ by a constant times
+$\|(\sqrt{1+l}\,\mu_l^{5/3}\|P_lq(t_0)\|_2)_l\|_{\ell^6}$.
+For positive $\Delta$ this last norm is at most
+$C'\Delta^{-1/2}e_{\rm in}$ by the supremum of
+$\sqrt{1+l}\,\mu_l^{-\Delta}$. For $\Delta=0$ smallness of the weighted norm is an
+additional condition if one wants to use the preceding mass
+estimate to close the argument. The estimates
+\eqref{eq:count-local-mass} and \eqref{eq:count-rough}
+under the temporary bounds remain available without it.
+
+\subsection{Improvement from either face}\label{subsec:count-improve}
+
+\begin{proof}
+We finish the proof of Proposition~\ref{prop:improvement}.
+Take $\Delta>0$ and $e_{\rm in}\le c\sqrt\Delta$. Consider
+successively longer intervals in $J$ starting at $t_0$,
+increasing time from the left face or decreasing time from
+the right face. The supremum of the $H^r$ norm and the mass
+are continuous in the moving end. Indeed the former uses
+continuity of $q$, and the series for $B^2$ converges uniformly
+by Bernstein and any uniform spatial Sobolev bound of order
+greater than two on this smooth graph.
+No such higher bound enters a threshold.
+
+The two quantities start at $e_{\rm in}$ and zero.
+Whenever \eqref{eq:count-temporary} holds on the current
+interval of positive length, apply the preceding estimates
+with both $J$ and $K$ replaced by that interval. We obtain
+\[
+ E\le C'c\sqrt{\Delta},\qquad
+ X\le C'(c^2\Delta+c^6) .
+\]
+Choose $c$ last so these bounds are at most $\varepsilon/2$
+and $1/2$ respectively, with $e_{\rm in}\le\varepsilon/2$.
+A first contact with either temporary threshold is impossible.
+This gives the required margin and both bounds on $J$.
+Now use \eqref{eq:count-temporary} on the whole of $J$ to
+obtain \eqref{eq:count-result} for every $K$, keeping $t_0$
+in the envelope. Finally for $e_{\rm in}\le c\Delta^{3/4}$
+the factor $\Delta^{-3}d^{2\rho} e_{\rm in}^4$ is uniformly
+bounded. This gives the quadratic conclusion.
+\end{proof}

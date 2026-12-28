@@ -1,0 +1,56 @@
+\subsection{Time traces before smoothing}\label{subsec:trace}
+
+The equation is posed in divergence form even for the roughest
+solutions in our uniqueness assertion. At this stage one cannot
+apply the chain rule to the time derivative of the slope.
+
+\begin{lemma}\label{lem:trace}
+On a physical cylinder suppose that \eqref{eq:graph} holds in
+distributions, the timelike margin is locally positive uniformly,
+and $P\in L^\infty_{\tau,\mathrm{loc}} H^{r}_{z,\mathrm{loc}}$
+for $5/3\le r\le7/4$, including the bounds up to any included
+time faces. Then $\phi$ has a $C^1$ representative and $P$ is
+locally weakly continuous into $H^r$, strongly continuous into
+$H^\sigma$ for $\sigma<r$, and continuously differentiable into
+$L^2$ locally in space. The solved equations \eqref{eq:solved}
+hold with $q=P$ in physical coordinates, using the physical
+inverse metric. The assertions include one-sided traces.
+\end{lemma}
+
+\begin{proof}
+Work first on a smaller cylinder and put $P=(v,w')$,
+$\pi=-v/\sqrt Q$. By spatial Sobolev embedding the slopes have
+bounded range separated from $Q=0$. The spatial chain rule
+holds by approximation in $H^1$ and uniformly in space on
+almost every slice, extending the coefficient functions smoothly
+off this range. The divergence equation and equality of the
+mixed derivatives give
+\[
+ \partial_\tau(\pi,w')
+   =(-\operatorname{div}_z(w'/\sqrt Q),\partial_z v)
+       \in L^\infty_\tau L^2_z .
+\]
+Time integration gives Lipschitz $L^2$ representatives. The inverse
+$v=-\pi\sqrt{1+|w'|^2}/\sqrt{1+\pi^2}$ is Lipschitz on bounded
+sets. Consequently $P$ has continuous local $L^2$ traces even at
+the faces. The bounds after a smaller cutoff persist at every
+time by weak compactness, and the uniqueness of the $L^2$ limit
+gives weak continuity in $H^r$. Interpolation gives strong
+continuity below $r$, hence joint continuity and the pointwise
+margin by choosing $\sigma>3/2$.
+
+The right hand side is now continuous into local $L^2$ by
+continuity of the coefficients and the spatial derivatives in
+$L^\infty$ and $L^2$, respectively. The difference quotient of
+the inverse map uses its differential averaged along the segment
+between neighboring states. Uniform convergence of this differential
+and $L^2$ convergence of the quotients give $\partial_\tau P$ in
+$C L^2$ locally. We can therefore expand the divergence equation.
+The two mixed Hessian entries agree, giving exactly the physical
+form of \eqref{eq:solved}. Finally, interior mollifications of the
+height converge locally uniformly in their gradients. Fixing their
+additive constants by a compactly supported smooth average of mass
+one gives local $C^1$ convergence on convex subcylinders. The
+distribution fixes these constants and continuity of the gradient
+gives the extension to the faces.
+\end{proof}

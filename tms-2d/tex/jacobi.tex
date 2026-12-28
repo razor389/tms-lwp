@@ -1,0 +1,766 @@
+\section{The normal Jacobi equation}\label{sec:jacobi}
+
+We prove \eqref{eq:rtnext} and \eqref{eq:rtpotential}.
+Fix the chart \eqref{eq:chart}, $|p|\le A_1$, $Q_p\ge q_1>0$.
+Let $F$ be a smooth exact timelike minimal graph with
+$q=dF\in C(J,H^\infty)$ on a closed interval $0<|J|\le1$.
+At either face $t_*$ put
+\[
+ E_\sigma=\|q(t_*)\|_{H^{1+\sigma}},\qquad E=E_{1/3}.
+\]
+Write $a=a_q$, $H=H_q$, $\mathcal V=\Theta_{\alpha\beta}
+\Theta^{\alpha\beta}$ and
+\begin{equation}\label{eq:jvertical}
+ P_Vv=\partial_\alpha(\varrho a^2 H^{\alpha\beta}
+                  \partial_\beta v),\qquad w=av .
+\end{equation}
+For $K\subset J$ closed of length $h>0$ use
+$\mathcal X_K$ of Section~\ref{sec:rtnext} and
+$\mathcal W_K$ of \eqref{eq:rtfourth}. Set
+$\mathcal A_K(z)=\mathcal X_K(z)+h^{-1/12}\mathcal W_K(z)$.
+
+\begin{theorem}[Jacobi fields on a smooth graph]\label{thm:jacobi}
+For $E$ sufficiently small, $s\in K$ and $D\in\cH^{1/2}$
+there is a unique distributional solution of $P_Vv=0$
+with $v[t]=(v,\partial_t v)(t)$ continuous in $\cH^{1/2}$
+and $v[s]=D$. Let $\wave y=0$ with $Z_y(s)=Z_w(s)$.
+For $1/3\le\sigma\le1/2$,
+\begin{equation}\label{eq:jbound}
+\begin{aligned}
+ \sup_K\|v[t]\|_{\cH^{1/2}}+\mathcal A_K(w)
+            &\lesssim\|D\|_{\cH^{1/2}},\\
+ \mathcal A_K(w-y)&\lesssim h^{2\sigma}E_\sigma^2
+                              \|D\|_{\cH^{1/2}} .
+\end{aligned}
+\end{equation}
+The error power is sharp uniformly over these graphs.
+\end{theorem}
+
+All intervals are connected. Constants use only the plane
+bounds and fixed cutoffs and profiles. Use $dt\,dx$ with
+time outermost. The free comparison uses the same metric.
+
+\subsection{Variation of the graph current}\label{sec:jcurrent}
+
+In the normalized chart put $a_*=Q_p^{-1/2}$.
+By \eqref{eq:plane} and \eqref{eq:normalized},
+\[
+ \varrho=a_*/a=n\sqrt{\det g},\qquad
+ U_q=H(\ell+q),\qquad 1-(\ell+q)(U_q)=a^2 .
+\]
+Keep $C_p$ fixed. In a covector direction $\eta$ the
+derivative of $\bg_q$ is
+$\eta\otimes(\ell+q)+(\ell+q)\otimes\eta$.
+Taking half its trace and differentiating the inverse
+give
+\begin{equation}\label{eq:jdiff}
+\begin{aligned}
+ D\log\varrho[\eta]&=\eta(U_q),\qquad Da[\eta]=-a\eta(U_q),\\
+ DH[\eta]&=-H\eta\otimes U_q-U_q\otimes H\eta,\\
+ DU_q[\eta]&=a^2H\eta-U_q\eta(U_q).
+\end{aligned}
+\end{equation}
+The last term cancels the derivative of the density.
+Thus the current of \eqref{eq:graph} in this chart has
+derivative
+\begin{equation}\label{eq:jhessian}
+ D(\varrho U_q)[\eta]
+   =(\det C_p)^{-1}C_p D\mathcal J(p+C_p^Tq) C_p^T\eta
+   =\varrho a^2 H\eta .
+\end{equation}
+The divergence is $\varrho a^2 H^{\alpha\beta}
+\partial_\alpha q_\beta$. Varying $F$ by $v$ gives
+precisely $P_Vv$.
+
+As a check, on the minimal graph the variation of the
+factor $\varrho a^2$ in the last divergence formula drops
+out. Contracting $DH[dv]$ with the symmetric $\partial q$
+and using $da=-a(\partial q)U_q$ yields
+\[
+ (\varrho a^2)^{-1}P_Vv=\wave v+2a^{-1}H(da,dv).
+\]
+Here the coordinates are harmonic for the background.
+
+\subsection{The sign of the potential}\label{sec:jsign}
+
+The ambient vertical field $Z$ is parallel.
+Differentiate $Z=X_*U_q+a\nu$ of Section~\ref{sec:plane}.
+Since the tangential part of $\partial_\alpha\nu$ is
+$-\Theta_\alpha{}^\beta\partial_\beta X$, the tangential
+and normal equations are
+\begin{equation}\label{eq:jnormal}
+ \bD_\alpha U_q^\beta=a\Theta_\alpha{}^\beta,\qquad
+ \partial_\alpha a=-\Theta_{\alpha\beta}U_q^\beta .
+\end{equation}
+Contracted Codazzi in \eqref{eq:gauss} gives
+$\bD^\alpha\Theta_{\alpha\beta}=\partial_\beta
+\tr_{\bg}\Theta=0$. Consequently
+\begin{equation}\label{eq:ja}
+ \wave a=-\Theta_{\alpha\beta}\bD^\alpha U_q^\beta
+          =-a\mathcal V .
+\end{equation}
+With $w=av$ we have $a^2dv=a\,dw-w\,da$.
+Using \eqref{eq:cpdensity}, the cross derivatives cancel
+under the divergence, so
+\begin{equation}\label{eq:jidentity}
+ P_Vv=\varrho(a\wave w-w\wave a)
+             =\varrho a(\wave+\mathcal V)w .
+\end{equation}
+This holds also for distributions on the smooth graph.
+
+For a null frame $L=T+N$, $\underline L=T-N$ with unit
+section tangent $e_A$, the inverse mixed entry is $-1/2$.
+Thus, with one angular index,
+\begin{equation}\label{eq:jnull}
+\begin{aligned}
+ \mathcal V={}&\tfrac12\Theta_{LL}\Theta_{\underline L\underline L}
+       +\tfrac12\Theta_{L\underline L}^2\\
+       &-2\Theta_{LA}\Theta_{\underline L A}+\Theta_{AA}^2 .
+\end{aligned}
+\end{equation}
+In estimating this signed expression we can bound the
+absolute products of coordinate components since $H$ is
+bounded. No curvature component has been set to zero.
+
+\subsection{A tilted null wave}\label{sec:jtilt}
+
+On the plane $q=0$, $\varrho=1$, $a=a_*$ and
+$P_V=a_*^2\square_m$. For a local test take
+\[
+ u=x^1-t,\quad \zeta=du,\quad F=f(u),\quad
+ \kappa=m^{-1}(\ell,\zeta),\quad d=1+\kappa f'>0
+\]
+with small $f'$. We have
+$\bg_q(m^{-1}\zeta,\cdot)=d\zeta$.
+Indeed $q=f'\zeta$ and $m^{-1}(\zeta,\zeta)=0$.
+The change of metric in \eqref{eq:plane} is
+$\ell\otimes q+q\otimes(\ell+q)$. Taking the determinant
+relative to $m$ reduces it to
+\[
+ \det\begin{pmatrix}
+ d&0\\ m^{-1}(\ell+q,\ell)&d
+ \end{pmatrix}=d^2 .
+\]
+Here one can exchange the two rectangular factors in
+$\det(I+AB)$ by eliminating either block in the matrix
+with diagonal $I,I$ and off-diagonal $A,-B$.
+
+It follows that $L'=Hdu=d^{-1}(\partial_t+\partial_1)$
+is future null, $b=d/n$ and $L=bL'=T+N$.
+The graph is minimal and
+\begin{equation}\label{eq:jtilt}
+ \varrho=d,\qquad a=a_*/d,\qquad
+ \Theta=a f''\zeta\otimes\zeta,\qquad \mathcal V=0 .
+\end{equation}
+Yet $\pi_a=-\varrho H(dt,da)=-a'(u)$, nonzero for
+$\kappa f''\ne0$. Even the coordinate $t$, a free wave,
+satisfies $P_V t=2aa'(u)$. This example only tests local
+identities. Its slope need not be square integrable.
+
+\subsection{The two momenta}\label{sec:jmomenta}
+
+Let $c=n^2/\varrho$. From \eqref{eq:cpshift} we have
+\[
+ \pi_z=-\varrho H(dt,dz)=c^{-1}(z_t-\beta^i\partial_i z)
+              =\sqrt{\det g}\,Tz .
+\]
+Use the vertical state $Z_v^V=(v,\pi_v^V)$ with
+$\pi_v^V=a^2\pi_v$. Then
+\begin{equation}\label{eq:jmomenta}
+\begin{aligned}
+ \pi_w&=a^{-1}\pi_v^V+v\pi_a,&
+ \pi_v^V&=a\pi_w-w\pi_a,\\
+ w_t&=av_t+v a_t,& v_t&=a^{-1}w_t-a^{-2}w a_t,\\
+ w_t&=c\pi_w+\beta^i\partial_i w,&
+ v_t&=ca^{-2}\pi_v^V+\beta^i\partial_i v .
+\end{aligned}
+\end{equation}
+In particular the correction for $v=1$ in
+\eqref{eq:jtilt} survives even when $\mathcal V$ vanishes.
+
+The terms with $\pi_a$ cancel in the alternating pairing
+of Section~\ref{sec:cpdual}. For smooth Sobolev functions,
+\begin{equation}\label{eq:jsymplectic}
+\begin{aligned}
+ \Omega(Z_{av},Z_{ar})&=\Omega(Z_v^V,Z_r^V)
+             =\int_{\Sigma_t}a^2(vTr-rTv)\,d\mu_g,\\
+ \partial_t\Omega(Z_v^V,Z_r^V)&=\int (rP_Vv-vP_Vr)\,dx .
+\end{aligned}
+\end{equation}
+Indeed use \eqref{eq:cpcurrent} and \eqref{eq:jidentity}
+in the first pairing. The two potential terms cancel.
+When $P_Vv=0$ and $\wave y=0$, just one term remains,
+\[
+ \partial_t\Omega(Z_w,Z_y)=-\int\varrho\mathcal V w y\,dx .
+\]
+
+\subsection{Multipliers on the time faces}\label{sec:jtraces}
+
+By Theorem~\ref{thm:ibdata}, $Q\ge Q_p/2$ and
+\begin{equation}\label{eq:jsmall}
+ \sup_J\big(\|q\|_{H^{4/3}}+
+        \|(\partial q,\Theta)\|_{H^{1/3}}\big)
+       +\mathcal I(J)^{1/2}\lesssim E .
+\end{equation}
+In particular \eqref{eq:framehyp} and the assumptions of
+Section~\ref{sec:retarded} hold for small $E$.
+For every fixed smooth coefficient $A(q)$ on this ball,
+$\|A(q)-A(0)\|_\infty+\|\partial A(q)\|_3\lesssim_A E$,
+including the time derivative. Indeed use Bernstein,
+\eqref{eq:cpsquare} and $H^{1/3}\subset L^3$.
+
+For $0<\tau\le1$ use \eqref{eq:cpweights}.
+Dilation of $H^1\subset L^6$ gives
+$\|f\|_6\lesssim\tau^{1/3}\|f\|_{H_\tau^1}$.
+By the product rule, interpolation as in \eqref{eq:cpinf}
+and duality, $A(q)$ is a bounded multiplier on
+$H_\tau^\alpha$ for $|\alpha|\le1$. For $B$ equal to
+$\pi_a$, $a_t$ or $\partial_t(a^{-1})$ we have
+\begin{equation}\label{eq:jmult}
+ \|B f\|_{H_\tau^{\theta-1}}
+       \lesssim \tau^{1/3} E\|f\|_{H_\tau^\theta},
+                  \qquad 0\le\theta\le1 .
+\end{equation}
+Use $L^3\cdot L^6\subset L^2$ in space at order one, take
+the dual at zero, then interpolate $\Lambda_\tau^{-1}B$
+between these two orders.
+
+Thus by \eqref{eq:jmomenta} the four data $v[t],Z_v^V(t)$,
+$w[t],Z_w(t)$ have equivalent $\cH_\tau^\theta$ norms,
+including orders zero, one half and one. The maps vary
+continuously in $t$ on this smooth graph. The first
+identity of \eqref{eq:jsymplectic} extends to orders
+$\theta,1-\theta$ by \eqref{eq:cptest} and density.
+
+\subsection{The second form in mixed norms}\label{sec:jform}
+
+Take $2/5\le\eta\le1/2$ and put
+$p_\eta=4/\eta$, $r_\eta=2/(1-\eta)$. We claim
+\begin{equation}\label{eq:jform}
+ \|\Theta\|_{L^{p_\eta}_K L^{r_\eta}_x}
+   \lesssim h^{1/p_\eta+\min(\sigma,\eta)-\eta} E_\sigma,
+              \qquad \sigma\ge5\eta/6
+\end{equation}
+in the range of Theorem~\ref{thm:jacobi}. It suffices to use
+finitely many $\eta$ below. For $\lambda=2^j$, $j\ge0$, set
+\[
+ d_j=\lambda^\sigma\sup_J\|P_j\Theta\|_2+
+    h^{-1/12}\lambda^{\sigma-5/6}
+                  \|P_j\Theta\|_{L^4_K L^\infty_x}.
+\]
+By \eqref{eq:ibdata}, \eqref{eq:reconnorm} and
+Section~\ref{sec:cgnext}, $\|d\|_{\ell^2}\lesssim E_\sigma$
+for the full coordinate tensor. Bernstein from $L^2$
+and interpolation with weight $\eta$ on the fourth norm
+give, respectively,
+\begin{equation}\label{eq:jformblock}
+ \|P_j\Theta\|_{L^{p_\eta}_K L^{r_\eta}_x}
+ \lesssim d_j\min\big(h^{1/p_\eta}\lambda^{\eta-\sigma},
+              h^{\eta/12}\lambda^{5\eta/6-\sigma}\big).
+\end{equation}
+For $\lambda h\le1$ use the first term, keeping
+$\lambda\ge1$. Above that split the second exponent
+of $\lambda$ is nonpositive. Both bounds give the
+power in \eqref{eq:jform}. Use \eqref{eq:cpsquare}
+and \eqref{eq:cpsum} to sum squares, including the ball.
+In particular at $\eta=2/5$, $\sigma=1/3$ there is no
+loss in the high sum and
+\begin{equation}\label{eq:jcritical}
+ \|\Theta\|_{L^{10}_K L^{10/3}_x}\lesssim h^{1/30} E .
+\end{equation}
+
+\subsection{A source estimate for each pair}\label{sec:jsource}
+
+Allow $R,O$ independently in
+$\{S,S_0,R_4\}$, where $S,S_0$ are given in
+\eqref{eq:cpspaces} and $R_4=L^8_K L^4_x$.
+All satisfy \eqref{eq:cpregion}. Write
+$R=L^{m_R}_K L^{b_R}_x$,
+$\alpha_R=1/m_R+2/b_R-1/2$, and likewise for $O$.
+Set $B=\varrho\mathcal V$ and
+$\eta=1/b_R+1/b_O$. Then
+\begin{equation}\label{eq:jsource}
+ h^{\alpha_R}\|Bz\|_{R'}
+  \lesssim h^{2\min(\sigma,\eta)}E_\sigma^2
+                          h^{-\alpha_O}\|z\|_O,
+                  \qquad \sigma\ge5\eta/6 .
+\end{equation}
+Indeed $2/r_\eta+1/b_O=1-1/b_R$ and the unused time
+reciprocal is
+\[
+ l=1-1/m_R-1/m_O-\eta/2\ge0 .
+\]
+Apply Hölder to the two second forms and $z$, using
+the bounded coefficients $\varrho,H$ from
+\eqref{eq:jsmall}. By \eqref{eq:jform} the exponent is
+\[
+ \alpha_R+\alpha_O+l+
+       2(1/p_\eta+\min(\sigma,\eta)-\eta)=2\min(\sigma,\eta).
+\]
+There is no output projection on the product. This
+includes all returns to low frequency and either sign
+in \eqref{eq:jnull}.
+
+For $R=O=S=L^{20/3}_K L^5_x$ the spatial reciprocals
+are $3/10,3/10,1/5$ and $l=1/2$. At $\sigma=1/3$
+the gain is
+\[
+ 1/20+1/2+2/30+1/20=2/3 .
+\]
+This proves \eqref{eq:rtpotential} using just the $S$
+term of $\mathcal X_K$.
+
+\subsection{Choice of the source space}\label{sec:jpairs}
+
+Here are the thresholds in \eqref{eq:jsource}. Interchanging
+the spaces leaves the two numbers unchanged.
+\begin{equation}\label{eq:jtable}
+ \begin{array}{c|cc}
+ (R,O)&\eta&5\eta/6\\ \hline
+ (S,S)&2/5&1/3\\
+ (S,S_0)&29/70&29/84\\
+ (S_0,S_0)&3/7&5/14\\
+ (S,R_4)&9/20&3/8\\
+ (S_0,R_4)&13/28&65/168\\
+ (R_4,R_4)&1/2&5/12
+ \end{array}
+\end{equation}
+For $R_4$ we have $\alpha_{R_4}=1/8$ and
+\[
+ h^{-1/8}\|z\|_{R_4}\lesssim\sup_K\|z\|_{H^{1/2}}
+\]
+by \eqref{eq:cpsquare} and Bernstein. Consequently
+$h^{-\alpha_O}\|z\|_O\lesssim\mathcal X_K(z)$ in each case.
+
+For $1/3\le\sigma\le2/5$ use $(S,S)$. On
+$[3/8,9/20]$ use $(S,R_4)$ and on $[5/12,1/2]$
+use $(R_4,R_4)$. These intervals overlap and on each
+$\min(\sigma,\eta)=\sigma$. Thus at every order we have
+a single choice of $R$ such that
+\begin{equation}\label{eq:jchoose}
+ h^{\alpha_R}\|Bz\|_{R'}\lesssim
+                   h^{2\sigma} E_\sigma^2\mathcal X_K(z).
+\end{equation}
+The second output $S_0$ in \eqref{eq:rtbound} has the
+same normalized gain as $S$ for this choice of source.
+Using $S_0$ for both factors of the duality argument
+already requires $5/14$ in this calculation.
+
+\subsection{The boundary for absolute products}\label{sec:jabsolute}
+
+On a unit interval consider four independent factors
+with bounds
+\begin{equation}\label{eq:jmodel}
+ \lambda^d\|P_j f\|_{L^\infty L^2}+
+ \lambda^{d-5/6}\|P_j f\|_{L^4 L^\infty}\le c_j,\qquad
+ \|c\|_{\ell^2}\le1 .
+\end{equation}
+Take $d=\gamma$ on the two forms and $d=1/2$ on the two
+waves. Interpolation with weight $\theta_i$ on the second
+term gives spatial reciprocal $(1-\theta_i)/2$ at cost
+$\lambda^{5\theta_i/6-d_i}$. Spatial Hölder with each
+cost bounded requires $2=\sum_i\theta_i\le
+12\gamma/5+6/5$. Bernstein costs another $2r$ in the
+power to decrease a reciprocal by $r$, against $5r/3$
+by interpolation.
+
+In fact for large dyadic $\lambda$ take a nonzero real
+Schwartz function $\psi$ with unit ball Fourier support and
+\[
+ f_d=\lambda^{5/6-d}\psi(\lambda^{5/6}x)e^{i\lambda x^1},
+                 \qquad A=f_\gamma,\quad z=f_{1/2}.
+\]
+These stationary functions satisfy \eqref{eq:jmodel} up
+to fixed constants on boundedly many neighboring annuli.
+Dilation gives
+\begin{equation}\label{eq:jtest}
+ \int |A|^2|z|^2\,dt\,dx=\lambda^{2/3-2\gamma}\|\psi\|_4^4,
+ \qquad
+ \frac{\||A|^2z\|_{R'}}{\|z\|_O}
+      \simeq\lambda^{5\eta/3-2\gamma}.
+\end{equation}
+The carriers cancel against their conjugates. Real tests
+follow by expansion into real and imaginary parts.
+At $\gamma=1/3$, $\|z\|_S\simeq1$ and
+$\|z\|_{S_0}\simeq\lambda^{-1/42}$, yet
+$\||A|^2z\|_{S_0'}\simeq\lambda^{1/42}$. This tests the
+implication from norms alone. The factors have no imposed
+wave equation or compatibility.
+
+\subsection{Smooth construction on the fixed graph}\label{sec:jconstruct}
+
+Put $P=\varrho\wave$. For smooth Sobolev data and
+smooth Sobolev forcing solve
+\begin{equation}\label{eq:jforced}
+ (P+B)w=G,\qquad B=\varrho\mathcal V .
+\end{equation}
+Use the system of Section~\ref{sec:exactconstruction}
+for a vector $U$ with data $dw(s)$ and adjoin the row
+$\partial_t w=U_0$. Add
+\[
+             (G/\varrho-\mathcal V w)/H^{00}
+\]
+in the equation for $U_0$.
+The symmetrizer \eqref{eq:exactsym} gains a diagonal
+entry one. If $N_m$ denotes the $H^m$ norm of $(w,U)$,
+the differentiated energy, equivalent to $N_m^2$, has
+absolute derivative bounded by
+\begin{equation}\label{eq:jsmooth}
+ C_m(q) N_m\big(N_m+\|G\|_{H^m}\big)
+\end{equation}
+for every integer $m\ge0$. The extra terms use only
+bounded coefficient derivatives through order $m$.
+
+Precisely, in \eqref{eq:exactregularize} put $J_R$ on
+the input and output of the new matrix of order zero,
+and on the forcing. The same bound holds uniformly in
+$R$ by the $H^m$ cutoff bound. Removing these cutoffs
+costs $O_{m,q}(R^{-1})$ in $H^m$ for bounded $N_{m+1}$
+and $H^{m+1}$ forcing. For the principal part use the
+bound one order higher still. In the difference equation
+replace $\|G\|_{H^m}$ in \eqref{eq:jsmooth} by the full
+vector residual norm in $H^m$, by Cauchy--Schwarz in all
+rows. This gives convergence in $C(K,H^m)$ for every $m$.
+In the limit $\partial_t(U_i-\partial_i w)=0$ and these
+differences vanish at $s$. Thus $U=dw$. The same energy
+proves smooth uniqueness in either direction. Constants
+here may depend on higher smooth norms.
+
+\subsection{Uniform half-order bounds}\label{sec:jpropagate}
+
+Take smooth $D$ and use \eqref{eq:jmomenta} at $s$.
+Solve \eqref{eq:jforced} with $G=0$ and set $v=w/a$.
+By \eqref{eq:jidentity} this gives the vertical solution.
+Writing $U(t,s)$ for free propagation, \eqref{eq:cprows}
+gives
+\begin{equation}\label{eq:jduhamel}
+ Z_w(t)=U(t,s)Z_w(s)+\int_s^t U(t,l)(0,Bw(l))\,dl .
+\end{equation}
+The source in \eqref{eq:rtproblem} is $-Bw$.
+The sign in the momentum row is positive, with the
+integral oriented also when $t<s$.
+
+Apply Theorem~\ref{thm:rt} to $w$ in each of the two
+output spaces with $R=S$. By \eqref{eq:rtpotential}
+and the trace equivalences of Section~\ref{sec:jtraces},
+\[
+ \mathcal A_K(w)\le C\|D\|_{\cH^{1/2}}
+                         +C h^{2/3}E^2\mathcal A_K(w).
+\]
+Choose the threshold so that $CE^2\le1/2$. Absorption
+and the inverse data map give the first estimate of
+\eqref{eq:jbound}. For $w-y$ the data are zero.
+Apply \eqref{eq:rtbound} again with \eqref{eq:jchoose}
+to obtain
+\[
+ \mathcal A_K(w-y)\lesssim h^{2\sigma} E_\sigma^2
+                                  \mathcal X_K(w).
+\]
+No smallness at the higher order is needed. By
+\eqref{eq:rtsums} the bounds for $w$ and $w-y$ hold
+also with $\mathcal A_K$ replaced on the left by
+\begin{equation}\label{eq:jsquare}
+ \left(\sum_{j\ge0}\mathcal B_j(Z;K)^2\right)^{1/2}
+\end{equation}
+at the corresponding state, with $\mathcal B_j$ of
+\eqref{eq:cpB}. This last assertion concerns normal states.
+
+\subsection{Completion and recovery of the data}\label{sec:jcomplete}
+
+Approximate $D$ in $\cH^{1/2}$ by smooth Sobolev data.
+The bounds on differences give continuous limiting
+states, both mixed norms and convergence in the block
+norm \eqref{eq:jsquare}. Each limit agrees in distributions
+with the one obtained from the continuous state. All
+identities with smooth coefficients pass to the limit,
+including \eqref{eq:jduhamel} since $B$ is bounded on the
+fixed smooth graph. Thus the limiting velocity is the
+distributional time derivative. Equations \eqref{eq:jbound}
+hold by continuity.
+
+For uniqueness we first recover order zero. Suppose $w$
+solves $(P+B)w=0$ distributionally in the interior and
+belongs to $L^1(I,L^2_x)$ on some closed interior
+subinterval $I$ of positive length. In \eqref{eq:rtdiv}
+on $I$ use $\theta=0$, $G_0=-Bw\in L^1(I,L^2_x)$ and
+zero divergence source. This yields a continuous state
+of order zero. Subtract the particular integral of
+\eqref{eq:jduhamel} from any $r\in I^\circ$ and apply
+Theorem~\ref{thm:cptrace} to the free difference. This
+proves \eqref{eq:jduhamel} on $I$ with $s=r$.
+
+Extend that integral equation to $K$ from $Z_w(r)$.
+By \eqref{eq:cpenergy} at order zero and scale one,
+the $k$-fold integral operator on $C(K,\cH^0)$ has norm
+at most
+\[
+ (C\|B\|_\infty h)^k/k! .
+\]
+Indeed the ordered integration region has that factorial
+in its volume on either side of $r$. This gives existence
+and uniqueness in this space, with graph dependent cost.
+The resulting height satisfies the equation by
+\eqref{eq:cprows} and agrees with $w$ on $I^\circ$.
+
+\subsection{Uniqueness beyond the observed interval}\label{sec:junique}
+
+Let $d$ be the difference of the distributional height
+and the extension. It vanishes on the open strip
+$I^\circ\times\mathbb R^2$. For $\psi$ smooth compactly
+supported in $K^\circ\times\mathbb R^2$ strictly later
+than $r$, solve $(P+B)z=\psi$ with zero future data by
+Section~\ref{sec:jconstruct}. The solution vanishes near
+the future face and has bounded spatial support.
+
+Indeed the exterior energy argument of \eqref{eq:formtails}
+applies also to the enlarged system. Add $|z|^2$ to
+the time density for $dz$, with zero spatial flux.
+Outside a ball containing the support of the forcing the
+additional divergence terms are bounded by a smooth
+graph constant times $|z|^2+|dz|^2$. The expanding boundary
+in the direction of evolution has the same favorable
+sign. Exhaust space and apply Gronwall from the zero
+face, reversing time here.
+
+Choose a time cutoff $\chi$ which rises from zero to
+one inside $I^\circ$ before $r$. Then $\chi z$ is an
+admissible compact test. Formal symmetry with respect
+to $dt\,dx$ gives
+\begin{equation}\label{eq:junique}
+ 0=\langle d,(P+B)(\chi z)\rangle
+   =\langle d,\psi\rangle+\langle d,[P,\chi]z\rangle
+   =\langle d,\psi\rangle .
+\end{equation}
+Use zero past data for earlier tests. Together with the
+zero strip this gives $d=0$ throughout the interior.
+Thus even one such observation gives a unique continuous
+order zero state up to both faces. If the recovered data
+at $s$ have order one half, uniqueness for the integral
+equation identifies the height with the completion.
+For a vertical solution apply this proof to $av$.
+
+\subsection{The interval scale}\label{sec:jscaled}
+
+Let $\mathcal X_{K,h}$ denote $\mathcal X_K$ with just
+the state norm changed to $\cH_h^{1/2}$. The same proof
+gives
+\begin{equation}\label{eq:jscaled}
+\begin{aligned}
+ \mathcal X_{K,h}(w)&\lesssim\|Z_w(s)\|_{\cH_h^{1/2}},\\
+ \mathcal X_{K,h}(w-y)&\lesssim h^{2\sigma} E_\sigma^2
+                                    \|Z_w(s)\|_{\cH_h^{1/2}} .
+\end{aligned}
+\end{equation}
+In fact the free terms use \eqref{eq:cpenergy} and the
+free mixed bounds of Section~\ref{sec:rtscaled}. For
+the particular integral use \eqref{eq:rtscaled} for its
+state and \eqref{eq:rtbound} with zero data for its mixed
+norms. Both \eqref{eq:rtpotential} and \eqref{eq:jchoose}
+hold with $\mathcal X_{K,h}$ because the height weight
+increases. Absorb first at $1/3$ as before.
+
+In particular if a distributional Jacobi field has just
+$w\in L^1_K H^{1/2}$, then
+\begin{equation}\label{eq:jobserve}
+ \mathcal X_{K,h}(w)\lesssim h^{-1}\|w\|_{L^1_K H_h^{1/2}} .
+\end{equation}
+First use \eqref{eq:rtdiv} on $K$ with $G_0=-Bw$ to get
+a state of order one half qualitatively. Uniqueness and
+\eqref{eq:jscaled} now give finite mixed norms. Apply
+\eqref{eq:rtfromheight} to the same source with $R=S$.
+The extra term is bounded by $C h^{2/3} E^2$ times the
+state supremum by \eqref{eq:jscaled}. Decrease the original
+threshold once to absorb this term. This estimate uses
+the two opposite weights in \eqref{eq:cpweights}.
+
+\subsection{Two crossing null profiles}\label{sec:jcross}
+
+Fix any allowed plane. In unit variables $(\tau,X)$ take
+$\iota=\pm1$, $\zeta_\pm=dX^1\mp d\tau$ and
+\[
+ p_\iota=\tfrac12\big((X^1-\tau)^2+\iota(X^1+\tau)^2\big).
+\]
+Multiply the data of $p_\iota$ at zero by $\delta\chi(X)$
+where $\chi$ is smooth compactly supported and one on
+the ball of radius two. For $0<\delta\ll1$ let $f_\delta$
+be the exact solution of Theorem~\ref{thm:sgexist} on
+$[-1,1]$ and use subscript $\delta$ for its coefficients.
+
+By \eqref{eq:sgbounds} and \eqref{eq:he} on each half,
+$df_\delta$ is $O_m(\delta)$ in every fixed spatial
+$H^m$. Repeated use of \eqref{eq:solved} gives the same
+for fixed time derivatives. Sobolev embedding then
+bounds the required coefficient derivatives uniformly.
+In particular $\Theta_\delta=O(\delta)$ and
+$B_\delta=\varrho_\delta\mathcal V_\delta=O(\delta^2)$
+also with fixed derivatives.
+
+At zero on the unit ball, the spatial and mixed entries
+of the Hessian are prescribed. The time-time entry is
+determined by $H_\delta=m^{-1}+O(\delta)$ and minimality.
+Since the model Hessian has zero flat trace,
+\begin{equation}\label{eq:jjet}
+\begin{aligned}
+ \partial df_\delta
+   &=\delta(\zeta_+^{\otimes2}+\iota\zeta_-^{\otimes2})
+                   +O(\delta^2),\\
+ \mathcal V_\delta&=8\iota a_*^2\delta^2+O(\delta^3).
+\end{aligned}
+\end{equation}
+The two diagonal contractions vanish at leading order,
+while $m^{-1}(\zeta_+,\zeta_-)=2$. Thus the two choices
+give opposite signs on genuine minimal graphs.
+
+\subsection{Separation of the two waves}\label{sec:jexpand}
+
+Let $b_0$ be a fixed nonnegative smooth bump supported
+well inside the unit ball, positive near zero. Let $W,Y$
+solve the normal Jacobi and free equations respectively on
+this graph with ordinary data $(b_0,0)$ at zero.
+For $D_\delta=W-Y$ we have
+\[
+ P_\delta D_\delta=-B_\delta W,\qquad D_\delta[0]=0 .
+\]
+By \eqref{eq:jsmooth} at each fixed order the two waves
+have bounded smooth norms and $D_\delta$ has size
+$O(\delta^2)$ in the same norms. Indeed the source is of
+this size in every fixed spatial Sobolev norm. Solve for
+the two time derivatives in the equation and differentiate
+to include all fixed time derivatives. All constants are
+uniform in $\delta$ by Section~\ref{sec:jcross}.
+
+At zero the only surviving second derivative in the
+equation is $\partial_\tau^2 D_\delta$. Hence
+\begin{equation}\label{eq:jjetwave}
+ \partial_\tau^2 D_\delta=n_\delta^2\mathcal V_\delta b_0,
+ \qquad \partial_\tau\pi_{D_\delta}=B_\delta b_0 .
+\end{equation}
+Here $n_\delta,\varrho_\delta=1+O(\delta)$.
+Taylor expansion using \eqref{eq:jjet} gives uniformly in $X$
+\begin{equation}\label{eq:jexpansion}
+\begin{aligned}
+ D_\delta&=\delta^2\tau^2
+       \big(4\iota a_*^2 b_0+O(\delta+|\tau|)\big),\\
+ \pi_{D_\delta}&=\delta^2\tau
+       \big(8\iota a_*^2 b_0+O(\delta+|\tau|)\big).
+\end{aligned}
+\end{equation}
+The leading coefficients vanish outside the support of
+$b_0$. Pairing either line with $b_0$ gives magnitude
+at least $c_1\delta^2$ on $c_0/2\le|\tau|\le c_0$ for
+fixed sufficiently small $0<c_0<1/2$, then small $\delta$.
+
+\subsection{Rescaling the graph and the traces}\label{sec:jrescale}
+
+Take $J=K$, arbitrary $0<h\le1$, $s\in K$, and let
+$\delta=e h^\sigma$ for small $e>0$. Write
+$(\tau,X)=((t-s)/h,x/h)$. Set
+\begin{equation}\label{eq:jrescale}
+\begin{aligned}
+ F_h(t,x)&=h f_\delta(\tau,X),\\
+ (w_h,y_h)(t,x)&=h^{-1/2}(W,Y)(\tau,X),\qquad
+ v_h=w_h/a_h .
+\end{aligned}
+\end{equation}
+The slope is unchanged in unit variables, the second
+form gains $h^{-1}$ and the potential gains $h^{-2}$.
+These are exact solutions in the original normalized
+chart. At $s$, Plancherel gives
+$\|dF_h(s)\|_{H^{1+\sigma}}\simeq\delta h^{-\sigma}=e$
+since both initial profiles for the slope are fixed
+up to amplitude and at least one is nonzero. The norm of
+order $4/3$ is $O(e)$ throughout by \eqref{eq:ibdata}
+on the two sides. Applying that estimate first from $s$
+and then from either face back to $s$ gives $E_\sigma\simeq e$.
+
+Set $b_h=h^{-1/2}b_0(x/h)$, $\widetilde b_h=h^{-3/2}b_0(x/h)$.
+Then $\|b_h\|_{H^{1/2}}\simeq1$ and
+\[
+ \|\widetilde b_h\|_{H^{-1/2}}^2\le
+       \int |\xi|^{-1}|\widehat b_0(\xi)|^2\,d\xi<\infty .
+\]
+In particular $\|v_h[s]\|_{\cH^{1/2}}\simeq1$ by
+Section~\ref{sec:jtraces}. Test $w_h-y_h$ against
+$\widetilde b_h$ and its momentum against $b_h$.
+The latter momentum carries the factor $h^{-3/2}$.
+Both integrals equal the unit pairings of
+\eqref{eq:jexpansion}. On the longer side of $s$ both
+trace errors therefore attain order $\delta^2$.
+
+\subsection{Sharpness of the time powers}\label{sec:jsharp}
+
+On the same time range and a fixed ball in unit variables
+both $|D_\delta|$ and $|B_\delta W|$ are bounded below by
+$c\delta^2$, using \eqref{eq:jjet} and the derivative bounds.
+Thus for $R=S,S_0$,
+\begin{equation}\label{eq:jsharp}
+\begin{aligned}
+ h^{-\alpha_R}\|w_h-y_h\|_R&\gtrsim\delta^2,\\
+ h^{\alpha_R}\|B_h w_h\|_{R'}&\gtrsim\delta^2,\qquad
+ \|\Theta_h\|_{L^{10}_K L^{10/3}_x}
+          \gtrsim\delta h^{-3/10}.
+\end{aligned}
+\end{equation}
+The density source carries $h^{-5/2}$. At $\sigma=1/3$
+the last lower bound is $e h^{1/30}$.
+
+For the fourth norm take $j\ge1$ with
+$1\le 2^jh\le2$. In unit variables the projection is
+$P(D_X/(2^jh))$ for the annular symbol in \eqref{eq:cpinvert}.
+Its action on $b_0$ has supremum bounded below uniformly
+on this compact range. Indeed choose the support of
+$b_0$ small enough that its Fourier transform has positive
+real part on the union of the annuli, then use continuity.
+The kernel has bounded $L^1$ norm. Decreasing $c_0,e$
+in \eqref{eq:jexpansion} therefore gives
+\[
+ 2^{-j/3}\|P_j(w_h-y_h)\|_{L^4_K L^\infty_x}
+       \gtrsim h^{1/3+1/4-1/2}\delta^2=h^{1/12}\delta^2 .
+\]
+This proves sharpness in Theorem~\ref{thm:jacobi} since
+$\delta^2=e^2 h^{2\sigma}$. Even with fixed smooth graph
+and data, restricting \eqref{eq:jjetwave} to short times
+without dilation precludes a power above one for the
+momentum. These calculations leave the minimum regularity
+for well-posedness open.
+
+\subsection{Varying the background}\label{sec:jnext}
+
+The error in \eqref{eq:jbound} gains $h^{2/3}$ at height
+order $7/3$ and $h^{3/4}$ at $19/8$. A comparison of two
+nonlinear solutions still requires varying the graph.
+
+Keep the same plane and let $D,\widetilde D$ belong to
+every $\cH^m$, $m\ge1$ integral, with
+$\|(D_1,\partial_x D_0)\|_{H^{4/3}}$ and the corresponding
+norm of $\widetilde D$ sufficiently small.
+For $0\le\theta\le1$ take
+\[
+ D_\theta=\widetilde D+\theta(D-\widetilde D)
+\]
+and let $F_\theta$ solve the graph equation of
+Theorem~\ref{thm:sgexist} on $[-1,1]$ with these data.
+Take $v_\theta$ to solve \eqref{eq:jvertical} with zero
+right hand side on this graph and data $D-\widetilde D$.
+The first estimate to prove for $\theta,\theta+\eta\in[0,1]$,
+$\eta\ne0$, is
+\begin{equation}\label{eq:jnext}
+ \sup_{|t|\le1}\left\|
+ \frac{F_{\theta+\eta}[t]-F_\theta[t]}{\eta}
+       -v_\theta[t]\right\|_{\cH^m}
+        \le C_m(D,\widetilde D)|\eta| .
+\end{equation}
+The constant may use higher norms here. To integrate
+the variation one needs the vertical data all along
+the segment. Each normal conversion in \eqref{eq:jmomenta}
+depends on $\theta$.
+
+For $\Delta F=F_1-F_0$ and $K\subset[-1,1]$ of length
+$0<h\le1$ the desired uniform consequence is
+\begin{equation}\label{eq:jsegment}
+\begin{aligned}
+ &\sup_{|t|\le1}\|\Delta F[t]\|_{\cH^{1/2}}
+       +h^{-1/20}\|\Delta F\|_S+h^{-3/56}\|\Delta F\|_{S_0}\\
+ &\hspace{15mm}\lesssim\|D-\widetilde D\|_{\cH^{1/2}} .
+\end{aligned}
+\end{equation}

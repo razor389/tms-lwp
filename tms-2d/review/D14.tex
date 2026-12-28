@@ -1,0 +1,392 @@
+
+\documentclass[11pt,letterpaper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{../../tex/krs}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\newsavebox{\mathbox}
+\newcommand{\fitmath}[2]{\sbox{\mathbox}{$\displaystyle #1$}%
+  \par\medskip\noindent\makebox[\linewidth][c]{%
+  \ifdim\wd\mathbox>.91\linewidth\resizebox{.91\linewidth}{!}{\usebox{\mathbox}}%
+  \else\usebox{\mathbox}\fi}\llap{#2}\par\medskip}
+\emergencystretch=2em
+\begin{document}
+
+\title[Smooth solutions and covariant energies]{A common lifespan and covariant energies for smooth timelike minimal graphs}
+\date{22 December 2026. Research note D14.}
+\begin{abstract}In two space dimensions we construct smooth solutions near a plane on a common interval, assuming D13. Parts D14a–b use the coordinate energy. Commuting Codazzi in D14c gives a second proof with linear bounds at all higher integer orders. Equation numbers are local to each part.\end{abstract}
+\maketitle
+\section*{D14a $\cdot$ A common interval for smooth graphs}
+\subsection*{1. Statement}
+Use the normalized harmonic chart of the conventions at the end. Fix $|p|\le A_1$, $Q_p\ge q_1>0$ and smooth $F_0$ with
+
+\fitmath{q^{\rm in}=(F_1,\partial_x F_0)\in H^\infty(\mathbb R^2),
+ \qquad E_{\sigma,0}=\|q^{\rm in}\|_{H^{1+\sigma}} .}{}
+Fix the constant of $F_0$. Use $dx$ for spatial norms.
+
+\textbf{Proposition.} Assume D13a (1) and D13c (4) on existing smooth solutions. If $E_{1/3,0}\le c$, there is a smooth solution of $H_q^{\alpha\beta}\partial_{\alpha\beta}F=0$ with $(F,\partial_t F)|_0=(F_0,F_1)$ on $[-1,1]$ and
+
+\fitmath{q=dF\in C([-1,1],H^\infty),\qquad
+ Q(p+C^Tq)\ge Q_p/2 .}{(1)}
+It is unique in the smooth Sobolev class in the coefficient ball of \S{}2. Here $c$ depends only on the plane bounds and fixed cutoffs.
+
+Write $w_{ab}=\Theta(e_a,e_b)$ in the D08a frame and $V=(w,\Theta,\partial q)$. For either closed half $J$ and every closed $K\subset J$ of length $h>0$, use the norms
+
+\fitmath{\begin{aligned}
+ \|f\|_{X_a(J)}^2&=\sum_{j\ge0}\mu_j^{2a}
+                      \sup_{t\in J}\|P_j f(t)\|_2^2,\\
+ \|f\|_{Y_a(K)}^2&=\sum_{j\ge0}\mu_j^{2a}
+                         \|P_j f\|_{L^4_K L^\infty_x}^2 .
+\end{aligned}}{}
+Then uniformly for $1/3\le\sigma\le7/8$,
+
+\fitmath{\begin{aligned}
+ \|q\|_{X_{1+\sigma}(J)}+\|V\|_{X_\sigma(J)}
+     &\lesssim E_{\sigma,0},\\
+ \|q\|_{Y_{\sigma+1/6}(K)}+\|V\|_{Y_{\sigma-5/6}(K)}
+     &\lesssim h^{1/12} E_{\sigma,0}.
+\end{aligned}}{(2)}
+If $F_0\in L^2$, also
+
+\fitmath{\|F\|_{X_{2+\sigma}(J)}+
+ h^{-1/12}\|F\|_{Y_{\sigma+7/6}(K)}
+ \lesssim \|F_0\|_2+E_{\sigma,0}.}{(3)}
+\subsection*{2. The solved system}
+For a column $v=(v_{\rm t},v_1,v_2)$ set
+
+\fitmath{\begin{aligned}
+ H_v&=(m+\ell\otimes v+v\otimes\ell+v\otimes v)^{-1},\\
+ \mathsf A^i(v)&=
+ \begin{pmatrix}
+  -2H_v^{0i}/H_v^{00}&-H_v^{ij}/H_v^{00}\\
+  \delta_k^i&0
+ \end{pmatrix},\qquad
+ \mathsf S(v)=\operatorname{diag}(-H_v^{00},(H_v^{kj})_{k,j=1,2}),\\
+ \mathsf B^i(v)&=\mathsf S(v)\mathsf A^i(v)=
+   \begin{pmatrix}2H_v^{0i}&H_v^{ij}\\H_v^{ki}&0\end{pmatrix}.
+\end{aligned}}{(4)}
+The spatial block belongs to the spacetime inverse. For $v=dF$ the equation $\partial_t v=\mathsf A^i(v)\partial_i v$ has the minimal graph equation as its first row. The other rows read $\partial_t v_i=\partial_i v_{\rm t}$ and preserve exactness from compatible initial data.
+
+At zero, $H_0=m^{-1}$. By compactness take $d_*>0$ so that $|v|\le d_*$ implies $\tfrac12 I_3\le\mathsf S\le2I_3$ and $Q(p+C^Tv)\ge Q_p/2$ with smooth coefficients on a neighborhood. Differentiating the inverse gives
+
+\fitmath{D_v H_v[z]=-H_v\big((\ell+v)\otimes z+
+                           z\otimes(\ell+v)\big)H_v .}{}
+Thus the first derivatives in $v$ of all three matrices in (4) are $O(|\ell+v|)$. Higher derivatives are bounded at each fixed order.
+
+\subsection*{3. Energy with two smoothing operators}
+Use $J_R=\chi(D_x/R)$, $R\ge1$, with $\chi$ real, smooth, even, one on the unit ball and zero outside the ball of radius two. Take $J=J_R$ or $I$ in this section. For a smooth Sobolev solution in the coefficient ball put
+
+\fitmath{\begin{aligned}
+ \partial_t v&=J\big(\mathsf A^i(v)\partial_i Jv\big),\\
+ \mathcal H_m(v)&=\sum_{|\alpha|\le m}
+  \langle\partial_x^\alpha v,\mathsf S(v)\partial_x^\alpha v\rangle,
+ \qquad \langle f,g\rangle=\int f^Tg\,dx .
+\end{aligned}}{}
+Here $m$ as a subscript is a nonnegative integer. Write $\Delta=|p|+\|v\|_\infty$ and $U=\|\partial_x v\|_\infty$. We claim uniformly in $R$,
+
+\fitmath{|\mathcal H_m'(v)|\lesssim_m \Delta U\,\mathcal H_m(v).}{(5)}
+Indeed $\|\partial_t v\|_\infty\lesssim U$ by the kernel bounds, hence $\|\partial_t\mathsf S\|_\infty+ \|\partial_i\mathsf B^i\|_\infty\lesssim\Delta U$. Let $f=\partial_x^\alpha v$ and $r_\alpha=[\partial_x^\alpha,\mathsf A^i(v)]\partial_i Jv$. By self-adjointness of $J$ and symmetry of $\mathsf B^i$,
+
+\fitmath{\begin{aligned}
+ \frac d{dt}\langle f,\mathsf S f\rangle
+ &=\langle f,\mathsf S_t f\rangle-
+   \langle Jf,(\partial_i\mathsf B^i)Jf\rangle\\
+ &\quad+2\langle[J,\mathsf S]f,\mathsf A^i\partial_i Jf\rangle
+       +2\langle J(\mathsf S f),r_\alpha\rangle .
+\end{aligned}}{(6)}
+For $J_R$ the kernel of the commutator has the factor $\mathsf S(x-z)-\mathsf S(x)$ of size $O(|z|\Delta U)$. The first absolute moment of the convolution kernel is $O(R^{-1})$. This cancels the $O(R)$ cost of $\partial_i J_R$ on $L^2$, including the entire low output of the product. For $J=I$ this commutator is zero.
+
+\subsection*{4. Products at the top order}
+For an array $f$, an integer $k\ge1$ and $0\le j\le k$ set $Z_j=\|\partial_x^j f\|_{2k/j}$, with $Z_0=\|f\|_\infty$. Then
+
+\fitmath{Z_j\lesssim_k Z_0^{1-j/k}Z_k^{j/k}.}{(7)}
+For $0<j<k$ integrate one derivative by parts in $\int|W|^r$ with $W=\partial_x^j f$, $r=2k/j$. The derivative of $|W|^{r-2}W$ costs at most $(r-1)|W|^{r-2}|\partial_x W|$. Hölder gives $Z_j^2\le C_k Z_{j-1}Z_{j+1}$. Apply discrete convexity to $\log Z_j-\tfrac12 j(k-j)\log C_k$. The zero case is immediate. The proof for compact support extends by spatial cutoffs to smooth Sobolev arrays, subtracting the constant part of a coefficient first.
+
+Write $l=|\alpha|\ge1$. In $\partial_x^l \mathsf A^i$ a product of $b$ differentiated slopes of orders $l_i\ge1$, $\sum l_i=l$, is bounded in $L^2$ by $C_l\|v\|_\infty^{b-1}\|\partial_x^l v\|_2$ by (7) with exponents $2l/l_i$. At $b=1$ the first coefficient derivative supplies $\Delta$, and at $b\ge2$ the product does. Hence $\|\partial_x^l\mathsf A^i\|_2\lesssim_l \Delta\|\partial_x^l v\|_2$.
+
+For $l>1$ and $1\le a\le l$ derivatives on the matrix, let $\theta=(a-1)/(l-1)$ and $M_l=\|\partial_x^l v\|_2$. Use (7) on the first derivatives of the matrix and of $Jv$. This gives
+
+\fitmath{\begin{aligned}
+ \|\partial_x^a\mathsf A^i\|_{2/\theta}
+ \|\partial_x^{l+1-a}Jv\|_{2/(1-\theta)}
+ &\lesssim_l (\Delta U)^{1-\theta}(\Delta M_l)^\theta
+                   U^\theta M_l^{1-\theta}\\
+ &=\Delta U M_l .
+\end{aligned}}{}
+The extreme exponents are $2,\infty$. At $l=1$ use $\|\partial_x\mathsf A^i\|_\infty\|\partial_x Jv\|_2$, and $r_0=0$. Thus (6) proves (5) even for the sum over each single derivative order. This includes all terms with several large input frequencies.
+
+\clearpage
+\section*{D14b $\cdot$ The local limit and continuation}
+\subsection*{1. A local interval for arbitrary smooth data in the ball}
+For this step assume only $\|q^{\rm in}\|_\infty\le d_*/2$ in addition to smooth Sobolev regularity and compatibility. Set $M=1+\|q^{\rm in}\|_{H^3}$. Start D14a \S{}3 with $J=J_R$ and $v_R(0)=J_R q^{\rm in}$. Fourier Cauchy--Schwarz in dimension two gives
+
+\fitmath{\|\partial_x v\|_\infty\lesssim\|v\|_{H^3},\qquad
+ \|(I-J_R)q^{\rm in}\|_\infty\lesssim R^{-2}M .}{}
+Take $R$ large enough that $\|v_R(0)\|_\infty\le5d_*/8$. Positivity of the smoothing kernel is unnecessary.
+
+On $\|v\|_{H^3}\le A$ in the coefficient ball the smoothed vector field is bounded by $C R^3 A$ and Lipschitz with constant $C R^3(1+A)$ in $H^3$. Indeed the outer $J_R$ maps $L^2$ to $H^3$ at cost $C R^3$. For the product difference use the $L^\infty$ difference of the coefficients and $\|\partial_x J_Rv\|_2\lesssim A$ on one term, and a single derivative of the difference in $L^2$ on the other. On a closed ball of continuous $H^3$ paths about the initial value, with radius small enough to stay in the coefficient ball, time integration times these two bounds gives a self-map and contraction for sufficiently short time. This also gives restart for fixed $R$ under uniform norm and interior bounds. The support stays in $|\xi|\le2R$ by the integral equation.
+
+Bootstrap $\|v_R\|_{H^3}\le C_0 M$ and $\|v_R\|_\infty\le7d_*/8$. D14a (5) and the equation give
+
+\fitmath{\|v_R(t)\|_{H^3}\le CM e^{C C_0 M |t|},\qquad
+ \|v_R(t)-v_R(0)\|_\infty\le C C_0 M |t|.}{}
+Choose $C_0>4C$, then $c_*$ small to improve these two bootstrap bounds to $C_0 M/2$ and $3d_*/4$ on $I_*=[-c_*/M,c_*/M]$. Continuity and restart cover $I_*$. Since $\int_{I_*}\|\partial_xv_R\|_\infty\,dt\lesssim1$, D14a (5) now implies for all integers $m\ge0$,
+
+\fitmath{\sup_{I_*}\|v_R\|_{H^m}\lesssim_m\|q^{\rm in}\|_{H^m}.}{(1)}
+\subsection*{2. The constraint and the residual}
+The spatial curl stays zero. The other rows of $dv_R$ as a spacetime one-form need not vanish, since
+
+\fitmath{\partial_t(v_R)_i=\partial_i J_R^2(v_R)_{\rm t}.}{(2)}
+In particular D13 cannot be invoked here. For the exact system the residual of $v=v_R$ is
+
+\fitmath{\begin{aligned}
+ f_R&=\partial_t v-\mathsf A^i(v)\partial_i v\\
+    &=(J_R-I)(\mathsf A^i(v)\partial_i J_Rv)
+                      +\mathsf A^i(v)\partial_i(J_R-I)v,\\
+ \|f_R\|_{C_{I_*}L^2}&\le C(M)R^{-2}.
+\end{aligned}}{(3)}
+Indeed the cutoff error from $H^2$ to $L^2$ costs $O(R^{-2})$. Two derivatives on the coefficient in the first product use $L^2$ against $\partial_i J_Rv$ in $L^\infty$. With one derivative on the coefficient use $L^\infty$ against $L^2$. The other terms use (1) directly.
+
+For $v,v'$ two such solutions, regularized or exact, with residuals $f,f'$, let $z=v-v'$, $U(v)=\|\partial_xv\|_\infty$ in this proof, and $D_v(z)=\langle z,\mathsf S(v)z\rangle^{1/2}$. Subtraction and the order zero calculation in D14a (6) with principal part $\mathsf A^i(v)\partial_i z$ give almost everywhere in time
+
+\fitmath{|\partial_t D_v(z)|\lesssim (U(v)+U(v'))\|z\|_2+\|f-f'\|_2.}{(4)}
+Here $\|\partial_t v\|_\infty\lesssim U(v)$ holds in both systems and the coefficient difference times $\partial_i v'$ costs $C U(v')\|z\|_2$. Regularize the square root at zero. Equations (3)--(4) imply the Cauchy property in $C_{I_*}L^2$.
+
+\subsection*{3. Comparison below both cutoffs}
+One can recover the factor lost to the derivative in (3). For $r=\min(R,R')$ put $P=\chi(2D_x/r)$ and now let
+
+\fitmath{z=P(v_R-v_{R'}),\qquad W=J_Rv_R-J_{R'}v_{R'} .}{}
+As $PJ_R=PJ_{R'}=P$, we have $PW=z$, $z(0)=0$ and
+
+\fitmath{\begin{aligned}
+ \partial_t z={}&\mathsf A^i(v_R)\partial_i z+
+    [P,\mathsf A^i(v_R)]\partial_i W\\
+   &+P\big((\mathsf A^i(v_R)-\mathsf A^i(v_{R'}))
+                                   \partial_i J_{R'}v_{R'}\big).
+\end{aligned}}{(5)}
+Integrating by parts in the kernel gives $\|[P,A]\partial_i W\|_2\lesssim\|\partial_x A\|_\infty\|W\|_2$ since $\|K_r\|_1+\||x|\partial_x K_r\|_1\lesssim1$ for the kernel of $P$. The last term costs $C U(v_{R'})\|v_R-v_{R'}\|_2$. Either $W$ or $v_R-v_{R'}$ has $L^2$ norm at most $\|z\|_2+C_m r^{-m}\|q^{\rm in}\|_{H^m}$ by (1) applied above $r/2$. Thus the order zero energy for (5) and the integral bound on both $U$'s give the same tail bound for $z$. Interpolating with (1) gives
+
+\fitmath{\|v_R-v_{R'}\|_{C_{I_*}H^a}
+ \lesssim_m r^{a-m}\|q^{\rm in}\|_{H^m},
+ \qquad 0\le a\le m .}{(6)}
+Use $m>a$ for convergence. D14d tests both powers.
+
+\subsection*{4. Reconstruction and restart}
+The limit $q$ lies in $C_{I_*}H^m$ at every order. Pass to the time integral of the equation by (3) and strong convergence one or more orders higher. The limit has data $q^{\rm in}$ and satisfies $\partial_t q=\mathsf A^i(q)\partial_i q$. All spatial derivatives of the right side are continuous into $L^2$ by the product rule, using two extra orders for $L^\infty$. Repeated time differentiation gives smoothness. Define
+
+\fitmath{F(t,x)=F_0(x)+\int_0^t q_{\rm t}(s,x)\,ds .}{}
+The exact lower rows give $\partial_i F=q_i$, and the first row yields minimality. Uniform convergence preserves the interior bound and the timelike margin. For exact solutions (4) proves uniqueness from any common slice in the smooth Sobolev class in the ball. The prescribed height fixes the constant.
+
+Consider a compact existing interval $J$ from zero of length at most one, in either direction. By D13a (1) and spatial Sobolev embedding,
+
+\fitmath{\sup_J\|q\|_\infty\lesssim\sup_J\|q\|_{H^{4/3}}
+ \lesssim E_{1/3,0}.}{}
+Take $c$ small enough that this is at most $d_*/2$, including at time zero for the first construction. D13c (4) gives $\int_J\|\partial q\|_\infty\,dt\lesssim |J|^{7/8} E_{7/8,0}$. Thus D14a (5) gives
+
+\fitmath{\sup_J\|q\|_{H^3}\le C\|q^{\rm in}\|_{H^3}
+       \exp(C E_{7/8,0})=:M_* .}{(7)}
+For these fixed smooth data $M_*$ is finite independently of $J$. If either maximal time in the ball had distance at most one from zero, take an interior time within $c_*/(2(1+M_*))$ of it. Restart \S{}1 there with the exact compatible data, pass to the limit and use uniqueness on the overlap. This extends across the proposed endpoint, including equality at distance one. Only the individual restart radius uses the higher norms.
+
+On each closed half D13a (1) now gives D14a (2). Inverting the spatial derivatives on each annulus gives a multiplier of kernel norm $O(\mu_j^{-1})$ from $P_j q_{\rm sp}$ to $P_j F$, by a smooth auxiliary cutoff. On the ball integrate $q_{\rm t}$ from zero in $L^2$, then apply Bernstein with time factor $h^{1/4}\le h^{1/12}$. This proves D14a (3). No uniform comparison of distinct smooth data on $[-1,1]$ follows from the constants of (4).
+
+\clearpage
+\section*{D14c $\cdot$ Covariant energies of every integer order}
+\subsection*{1. Commuting before taking frame components}
+Let $q$ be the slope of an existing smooth solution in D14a on a compact interval $J$. In this part assume only $E=\sup_J\|q\|_{H^{4/3}}\le e_*$ for a fixed small $e_*$. Set $B^2=\sum_{j\ge0}\mu_j\|P_j q\|_\infty^2$. We use D08a (1) on each slice. The orthonormal frame $e$, with $e_0$ future, satisfies
+
+\fitmath{|e-I_3|\lesssim E,\qquad \|\mathbf D e\|_\infty\lesssim B^2.}{}
+These estimates in D08a are independent of the time budget. Equivalently apply them on sufficiently short subintervals with the same frame built on each slice.
+
+\textbf{Proposition.} For every integer $m\ge1$ there is an energy on the exact graph with
+
+\fitmath{\mathcal E_m(t)\simeq_m\|q(t)\|_{H^m}^2,\qquad
+ |\mathcal E_m'(t)|\lesssim_m B(t)^2\mathcal E_m(t).}{(1)}
+The choice of $e_*$ is independent of $m$. The constants may depend on the plane bounds, cutoffs and $m$.
+
+Put $r=m-1$, $W=\mathbf D^r\Theta$ with all ordered derivative slots. Retain the first slot of $\Theta$ as a one-form and contract all the others with frame vectors. In components,
+
+\fitmath{(G_{I,b})_\nu=W_{\alpha_1\ldots\alpha_r\nu\beta}
+       e_{i_1}^{\alpha_1}\cdots e_{i_r}^{\alpha_r}e_b^\beta,
+ \qquad I\in\{0,1,2\}^r,\quad b=0,1,2.}{}
+All array sizes below are positive. In particular $\sum_{I,b}|G_{I,b}|^2\simeq_m|W|^2$ by invertibility of the frame. With $\mathcal L G=(\mathbf D^\nu G_\nu,dG)$, we claim
+
+\fitmath{\sum_{I,b}|\mathcal L G_{I,b}|
+ \lesssim_m B^2|W|+
+    \sum_{i+j+k=r-1}|\mathbf D^i\Theta|\,
+                   |\mathbf D^j\Theta|\,|\mathbf D^k\Theta| .}{(2)}
+The sum is empty at $r=0$.
+
+Indeed $\mathbf D_\mu\Theta_{\nu\beta}$ is symmetric in all three slots by Codazzi in the flat ambient metric. Its trace vanishes by minimality. In the trace in $\mu,\nu$ and the difference in $\mu,\nu$ of $\mathbf D_\mu W_{\alpha_1\ldots\alpha_r\nu\beta}$, move $\mathbf D_\mu$ past all $r$ derivatives. The term with no commutation error is zero since $\mathbf D H_q=0$. At a point in a parallel frame the commutator acts on every covariant slot, including the derivative slots. Successive uses of the product rule therefore give contractions of $\mathbf D^a\mathbf R$ and $\mathbf D^b\Theta$ with $a+b=r-1$. Gauss gives the sum in (2). Differentiating the contracting frame vectors gives the first term, including the skew connection. No second derivative of the frame occurs.
+
+For example at $r=1$, with the curvature convention at the end, the divergence before frame contraction is
+
+\fitmath{\begin{aligned}
+ \mathbf D^\nu\mathbf D_\alpha\Theta_{\nu\beta}
+ &=-H_q^{\mu\nu}\big(\mathbf R^\sigma{}_{\nu\mu\alpha}\Theta_{\sigma\beta}
+          +\mathbf R^\sigma{}_{\beta\mu\alpha}\Theta_{\nu\sigma}\big)\\
+ &=-(\Theta_{\rho\sigma}\Theta^{\rho\sigma})\Theta_{\alpha\beta}.
+\end{aligned}}{(3)}
+Indeed the two matrix cubes cancel after inserting $\mathbf R_{\gamma\nu\mu\alpha} =\Theta_{\gamma\mu}\Theta_{\nu\alpha} -\Theta_{\gamma\alpha}\Theta_{\nu\mu}$ and using zero trace. The scalar in parentheses is signed.
+
+\subsection*{2. A slice estimate for the cubic terms}
+After solving time derivatives, every entry of $\mathbf D^i\Theta$ is a finite sum of expressions
+
+\fitmath{A(q)\prod_{\nu=1}^s\partial_x^{a_\nu}q,\qquad
+ a_\nu\ge1,\qquad \sum_\nu a_\nu=i+1 .}{(4)}
+Here and below an array denotes any required component and $A$ is smooth and bounded on the ball. Indeed $\Theta=a_q\partial q$ and the coordinate connection is $\mathbf\Gamma^\alpha_{\mu\nu}=U_q^\alpha\partial_\mu q_\nu$. A coordinate derivative raises the total order by one. For time use $\partial_t q=\mathsf A^j(q)\partial_j q$, commuting through all spatial derivatives and applying the product rule. A connection term inserts another first derivative. This proves (4) by induction.
+
+The cubic terms of (2) now have $s\ge3$ factors with $\sum a_\nu=m+1$. For any such product,
+
+\fitmath{\left\|\prod_{\nu=1}^s\partial_x^{a_\nu}q\right\|_2
+ \lesssim_m B^2\|q\|_{H^m}.}{(5)}
+To see the summation, write
+
+\fitmath{d_j=\|q_j\|_\infty,\quad c_j=\mu_j^{1/2}d_j,\quad
+ h_j=\mu_j^m\|q_j\|_2,\qquad
+ (K_\eta f)_l=\sum_{j\le l}2^{-\eta(l-j)}f_j .}{}
+Here $d_j\lesssim E\mu_j^{-1/3}$ by spatial Bernstein, $\|c\|_{\ell^2}=B$, and $\|h\|_{\ell^2}\simeq_m\|q\|_{H^m}$ by bounded overlap and the partition of unity.
+
+Expand only the differentiated factors. Order the inputs so the first has largest frequency $\lambda=\mu_l$, breaking ties in a fixed order. Estimate that factor in $L^2$, all others in $L^\infty$, and take out $c_j$ on the second and third. Since $\sum a_\nu-1=m$, the absolute sum is bounded, up to finitely many permutations, by
+
+\fitmath{C_m\sum_l h_l
+ (K_{a_2-1/2}c)_l(K_{a_3-1/2}c)_l
+ \prod_{\nu=4}^s(K_{a_\nu}d)_l .}{}
+The last factors are bounded by $C E$ and the two kernels acting on $c$ are summable. Taking $h$ in $\ell^\infty$ and both convolutions in $\ell^2$ proves (5). The estimate includes comparable large inputs, the unit ball and arbitrary low returns. There is no output orthogonality assumption.
+
+\subsection*{3. Recovering the spatial derivatives}
+Equation (4) at order $r$ controls $W$ from above in $L^2$ by $C_m\|q\|_{H^m}$. In fact the terms with at least two factors have the better bound
+
+\fitmath{\left\|\prod_{\nu=1}^s\partial_x^{a_\nu}q\right\|_2
+ \lesssim_m E\,\|q\|_{H^{m-1/6}},
+ \qquad s\ge2,\quad \sum_\nu a_\nu=m.}{(6)}
+With the largest input as above, each remaining factor contributes $(K_{a_\nu}d)_l\lesssim_m E\mu_l^{-1/3}$ since $a_\nu\ge1$. Sum $C_m E\sum_l\mu_l^{m-1/3}\|q_l\|_2$ by Cauchy--Schwarz.
+
+For the converse take all derivative slots and the first $\Theta$ slot spatial, leaving $\beta$ arbitrary. Then
+
+\fitmath{W_{i_1\ldots i_r j\beta}
+ =a_q\partial_{i_1}\cdots\partial_{i_r}\partial_j q_\beta
+         +\mathcal R_{i_1\ldots i_r j\beta}.}{(7)}
+Every derivative of $a_q$ and every connection insertion gives at least two factors as in (6), even when a time index is generated by the connection. Since $a_q$ is bounded away from zero, (7) controls all top spatial derivatives up to this remainder. For $m\ge2$ interpolate $\|q\|_{H^{m-1/6}}$ between $L^2$ and $H^m$, absorbing half the top norm and paying $C_m\|q\|_2$. At $m=1$ there is no remainder. Consequently
+
+\fitmath{\|q\|_2+\|W\|_2\simeq_m\|q\|_{H^m}.}{(8)}
+No reduction of the smallness threshold with $m$ is needed.
+
+\subsection*{4. The current and the higher norms}
+Take the family of one-forms $\mathcal G_m$ consisting of $q$ and all $G_{I,b}$ in \S{}1. As in D11a \S{}4, $\mathcal Lq=0$ by exactness and $\square_{\mathbf g}F=0$. Use the stress tensor and future current
+
+\fitmath{S[G]=G\otimes G-\tfrac12\mathbf g\,H_q(G,G),\qquad
+ \mathfrak j^\alpha[G]=-S[G]^\alpha{}_\beta e_0^\beta,\qquad
+ \mathcal E_m=\sum_{G\in\mathcal G_m}
+             \int_{\Sigma_t} S[G] (T,e_0)\,d\mu_g .}{}
+Here $T^\flat=-n\,dt$ and $dV_{\mathbf g}=\varrho\,dt\,dx=n\,dt\,d\mu_g$. By D08c (2)--(3),
+
+\fitmath{\begin{aligned}
+ \varrho\mathfrak j^0[G]&=\sqrt{\det g}\,S[G] (T,e_0)
+                                   \simeq |G|^2,\\
+ |\partial_\alpha(\varrho\mathfrak j^\alpha[G])|
+ &\lesssim\varrho\big(|\mathcal L G|\,|G|+B^2|G|^2\big).
+\end{aligned}}{}
+Integrate from the earlier face to the later one with spatial exhaustion. The boundary error at radius $R$ is at most $C_m R^{-1}|J|\sup_J\|q\|_{H^m}^2$ by (8). Equations (2), (5) and (8) give $\sum_{\mathcal G_m}\|\mathcal LG\|_2\lesssim_m  B^2\|q\|_{H^m}$. Substituting in the current proves (1). Indeed (4) and the solved system give $W\in C^1_JL^2$. Smooth Sobolev regularity makes the frame products and their first derivatives converge uniformly by the summable tails of $q_j,\partial q_j$ in D08a \S{}\S{}3--4. Thus $e\in C^1_JL^\infty$ and $B^2$ is continuous. The derivative bound holds at every time, one-sided at the faces.
+
+In particular for any $t_0\in J$,
+
+\fitmath{\sup_J\|q\|_{H^m}\le C_m
+ \exp\left(C_m\int_J B^2\,dt\right)\|q(t_0)\|_{H^m}.}{(9)}
+Apply D13a (1)--(2) on each existing interval of length at most one from the initial slice. Decrease $c$ in D14a once to ensure $E\le e_*$. Since $\mathcal I(J)\lesssim |J|^{2/3}E_{1/3,0}^2$, at $m=3$ we may take $M_*=C_3\|q^{\rm in}\|_{H^3}$ in the restart of D14b \S{}4. This proof dispenses with D13c (4). At every integer $m\ge1$ we obtain on the common interval
+
+\fitmath{\sup_{[-1,1]}\|q(t)\|_{H^m}\lesssim_m\|q^{\rm in}\|_{H^m}.}{(10)}
+This is a supremum of Sobolev norms. The stronger order of summation in $X_m$ would require another argument. The entire proof of (1) uses an exact graph.
+
+\clearpage
+\section*{D14d $\cdot$ Tests on the initial slice}
+\subsection*{1. Sharp powers of the smoothing scale}
+All data below are compatible, smooth and small in the $H^{4/3}$ slope norm. For these slice calculations the local construction of D14b \S{}\S{}1--4 suffices. The timelike margin and smoothness hold on a neighborhood of zero. We need no estimate on the length of that neighborhood.
+
+For the residual in D14b (3), let $F_0=0$ and take
+
+\fitmath{F_1=R^{-3}\psi(x)\cos(\kappa R x_1),\qquad
+                 \chi(\kappa e_1)=1/2,\qquad 1<\kappa<2 ,}{}
+where $e_1$ here is the first Euclidean coordinate vector. Such a $\kappa$ exists by continuity. Take a fixed nonzero real Schwartz function $\psi$ supported in a small ball in Fourier space. The $H^3$ slope norm is bounded. At zero, D14b (2) gives the first spatial residual
+
+\fitmath{\partial_1(J_R^2-I)J_R F_1 .}{}
+On both Fourier translates the absolute multiplier is bounded below by $cR$ for large $R$, by evenness and continuity. Its $L^2$ output is at least $c_\psi R^{-2}$. This also shows the failure of exactness at finite $R$.
+
+For D14b (6) take instead $\kappa=3$, amplitude $R^{-m}$ with integer $m\ge3$, and compare $R$ with $4R$ at time zero. One initial cutoff kills both translates, the other keeps them. The $H^a$ difference is comparable to $R^{a-m}$ for $0\le a\le m$, with bounded $H^m$ data. These are tests on bounded families. For one fixed smooth datum arbitrary powers follow by raising the order in D14b (6).
+
+\subsection*{2. A tilted plane and the coordinate energy}
+Can one replace $\Delta U$ in D14a (5) by $B^2$ on exact graphs? Fix a permitted purely temporal tilt $\ell=(\ell_0,0,0)$, $\ell_0\ne0$, for instance from $p=(p_0,0,0)$ with $0<|p_0|<1$. In the normalized chart write $q=(v,r)$ with $v$ scalar. At $q=0$ the expansions of D14a (4) give
+
+\fitmath{\begin{aligned}
+ \mathsf S&=I_3+\operatorname{diag}(2\ell_0 v,0,0)+O(|q|^2),\\
+ \partial_t v&=\operatorname{div}r+
+    2\ell_0(r\cdot\partial_x v-v\operatorname{div}r)
+                   +O(|q|^2|\partial_x q|),\qquad
+ \partial_t r=\partial_x v .
+\end{aligned}}{(1)}
+Indeed $H_q^{0i}=\ell_0 r_i+O(|q|^2)$ and the spatial block has no linear variation.
+
+Let $\lambda\to\infty$, $A=\epsilon\lambda^{-1/3}$ and $y=\lambda x$. Choose real smooth compactly supported profiles $\tau,\psi$ with $\psi=y_1^2/2$ on a neighborhood of $\operatorname{supp}\tau$. Take
+
+\fitmath{F_1=A\tau(y),\qquad F_0=A\lambda^{-1}\psi(y) .}{}
+The slope has $H^{4/3}$ norm $O(\epsilon)$ by scaling. For any fixed integer $m\ge1$ we find
+
+\fitmath{\frac{\mathcal H_m'(0)}{A^3\lambda^{2m-1}}
+ =4\ell_0\sum_{|\alpha|=m}(\alpha_1-1)
+                      \|\partial_y^\alpha\tau\|_2^2
+       +O_m(A+\lambda^{-2}).}{(2)}
+Here the constants may depend on the fixed profiles and tilt. The quadratic part integrates to zero by symmetry of the constant system. To compute the cubic part at order $m$, write $f=\partial_y^\alpha\tau$. On this support $\partial_y\psi=(y_1,0)$ and $\Delta_y\psi=1$, so the term with $\partial_y^\alpha\Delta_y\psi$ vanishes. Differentiating the quadratic term in (1) gives
+
+\fitmath{4\ell_0\int f\big(y_1\partial_1 f+(\alpha_1-1)f\big)\,dy .}{}
+Integration of the transport term gives $-2\ell_0\|f\|_2^2$, canceled by $\partial_t\mathsf S$. The cubic terms vanish away from the support of $\tau$. The factor $\lambda^{2m-1}$ comes from $2m+1$ derivatives and $dx=\lambda^{-2}dy$. Lower orders lose at least two powers of $\lambda$. The Taylor remainder costs one more $A$ by smoothness on fixed compact profiles. This proves (2).
+
+Choose $\tau=\tau_1(y_1)\tau_2(y_2/d)$ with both factors nonzero and $d>0$ sufficiently small for this $m$. The $\alpha_1=0$ term dominates as $d$ decreases. Now fix $d$. As $\mathcal H_m(0)\simeq_m A^2\lambda^{2m-2}$, this gives
+
+\fitmath{\frac{|\mathcal H_m'(0)|}{\mathcal H_m(0)}
+     \simeq_m A\lambda,\qquad B(0)^2\lesssim A^2\lambda .}{(3)}
+The latter follows by summing $\|P_j q\|_\infty\lesssim A\min(1,\lambda/\mu_j)$. Thus the replacement fails for the coordinate energy, even at an exact smooth slice. This test concerns an instantaneous derivative and gives no obstruction to D14c.
+
+\subsection*{3. The curvature term at the first commutation}
+Now take $p=0$, $F_1=0$ and $F_0=A\lambda^{-1}\psi(\lambda x)$ with $\psi$ smooth, compactly supported and equal to $|y|^2/2$ on the unit disk. At the origin $q=0$ and, writing $h=A\lambda$ here, minimality gives $\Theta=\operatorname{diag}(2h,h,h)$. Thus $\Theta_{\rho\sigma}\Theta^{\rho\sigma}=6h^2$. D14c (3) gives $-6h^3$ in the $(1,1)$ entry.
+
+For a direct sign check use Codazzi to write that entry as $\mathbf D^\nu\mathbf D_\nu\Theta_{11}$. At the origin $H_q=m^{-1}$, $\partial H_q=0$ and $\partial_{11}H_q^{\mu\nu}=-2h^2\delta_1^\mu\delta_1^\nu$. Twice differentiating minimality gives $m^{\mu\nu}\partial_{\mu\nu}\partial_{11}F=2h^3$. Also $m^{\mu\nu}\partial_{\mu\nu}a_q=-6h^2$, with $\partial a_q=0$. The ordinary wave operator on $\Theta_{11}$ therefore gives $-4h^3$. The coordinate connection vanishes at this point, but $\partial_\mu\mathbf\Gamma^\sigma_{\nu 1}  =\Theta_\mu{}^\sigma\Theta_{\nu 1}$. Each covariant slot subtracts $h^3$, giving $-6h^3$ as claimed.
+
+On $|x|\le\lambda^{-1}$ the spatial Hessian is still $h I_2$, the mixed entries vanish and $|q|\lesssim A$. The solved time row and $a_q=1+O(A^2)$ therefore give the same lower bound in absolute value up to a fixed factor. It follows that
+
+\fitmath{\|(\Theta_{\rho\sigma}\Theta^{\rho\sigma})\Theta\|_2
+   \gtrsim A^3\lambda^2,\qquad
+ B^2\|q\|_{H^2}\lesssim A^3\lambda^2 .}{(4)}
+Thus the cubic source before frame contraction attains the order of D14c (5) at $m=2$. This says nothing about cancellation after pairing with the energy current or about a necessary regularity for well-posedness.
+
+\clearpage
+\section*{Timelike graphs with two spatial variables}
+Work in harmonic graph coordinates. Write $m=\operatorname{diag}(-1,1,1)$, $\bar m=m+dz^2$, $X=(t,x,\phi)$, $Q(p)=1+m^{-1}(p,p)$ and $\mathbf g=m+d\phi\otimes d\phi$. The upward normal is $\nu=Q(d\phi)^{-1/2}(-m^{-1}d\phi,1)$. Use $\mathbf D,\mathbf R$ on spacetime, $g,\nabla,k$ on a slice, $T=-n\mathbf g^{-1}dt$, $n^{-2}=-\mathbf g^{00}$. The second form of the graph is $\Theta=Q(d\phi)^{-1/2}\partial^2\phi$. Greek indices run from $0$ to $2$, spatial indices from $1$ to $2$. The orthonormal frame $e_a$ has $a=0,1,2$ and $e_0$ future pointing. A component norm is positive. The contraction $\Theta_{\alpha\beta}\Theta^{\alpha\beta}$ is signed.
+
+Use $u=x\cdot\omega-t$ in the flat model, $\omega\in\mathbb S^1$. For a future optical function $L'=\mathbf g^{-1}du$, $b^{-1}=-T(u)$, $L=bL'=T+N$. A section has dimension one. Its outgoing second form has zero trace-free part, and the coefficient of $(\operatorname{tr}\chi)^2$ in Raychaudhuri is one. With $\mathbf R(X,Y,U,V)=\mathbf g(X,([\mathbf D_U,\mathbf D_V]-\mathbf D_{[U,V]})Y)$, Gauss gives $\mathbf R_{\alpha\beta\mu\nu}=\Theta_{\alpha\mu}\Theta_{\beta\nu}-\Theta_{\alpha\nu}\Theta_{\beta\mu}$. Keep $\mathbf{Ric}_{LL}=-\mathbf g^{-1}(\Theta(L,\cdot),\Theta(L,\cdot))$ on a minimal graph. The corrected phase $\widetilde u$ need not be optical.
+
+\subsection*{Coordinates near a plane}
+Allow $|p|\le A_1$, $Q_p=Q(p)\ge q_1>0$. Write $\phi=c_0+p\cdot(t,x)+f$. Define $D_p=(I_2+p_{\rm sp}p_{\rm sp}^T)^{1/2}$, $n_p=\sqrt{Q_p}/\det D_p$ and $\beta_p=p_0D_p^{-2}p_{\rm sp}$. Set
+
+\fitmath{y=C(t,x)=(n_pt,D_p(x+\beta_pt)),\quad
+ F=f\circ C^{-1},\quad q=d_yF,\qquad \ell=C^{-T}p .}{}
+Thus $C^TmC=m+p\otimes p$, $\det C=\sqrt{Q_p}$. This preserves the slices. Rename $y=(t,x)$. Here $q$ denotes the \textbf{perturbation slope}. For $p=0$ it is $d\phi$. The ambient unit vertical is $Z$. Suppressing a constant translation, set
+
+\fitmath{X(y)=Ey+ZF(y),\qquad Ey=(C^{-1}y,\ell(y)),\qquad E_v=E+Z\otimes v.}{}
+Taking ambient inner products and resolving $Z$ into its tangent and normal components gives
+
+\fitmath{\begin{aligned}
+ \mathbf g_v &=m+\ell\otimes v+v\otimes\ell+v\otimes v,\quad H_v=\mathbf g_v^{-1},\\
+ U_v &=H_v(\ell+v),\qquad a_v=Q(p+C^Tv)^{-1/2},\\
+ Z&=E_vU_v+a_v\nu_v,\qquad 1-(\ell+v)(U_v)=a_v^2 .
+\end{aligned}}{}
+Here $\nu_v$ is the upward normal at physical slope $p+C^Tv$. Use $\mathbf g=\mathbf g_q$, $\varrho=\sqrt{|\det\mathbf g|}=Q_p^{-1/2}/a_q$, $dV_{\mathbf g}=\varrho\,dt\,dx=n\,dt\,d\mu_g$. Resolving $\partial^2X$ gives $\Theta=a_q\partial q$, $\mathbf\Gamma^\alpha_{\mu\nu}=U_q^\alpha\partial_\mu q_\nu$. Minimality is $H_q^{\mu\nu}\partial_{\mu\nu}F=0$, hence $\square_{\mathbf g}w=H_q^{\mu\nu}\partial_{\mu\nu}w$ for a scalar. Solving for $\partial_t q_{\rm t}$ and using $\partial_t q_i=\partial_i q_{\rm t}$ gives $\partial_t q=J^i(q)\partial_iq$ with analytic coefficients on a uniform small ball. No minimality equation is imposed on a smoothed graph.
+
+\subsection*{Norms}
+Use $s=2+\gamma$ for \textbf{height} regularity. Slope order is $1+\gamma$. Use smooth inhomogeneous spatial blocks $P_j$, $j\ge0$, with the ball at zero and $\mu_j=2^j$, $S_j=\sum_{k\le j}P_k$, $q_j=P_jq$. Take $S_j$ from dilates of a smooth real even cutoff equal to one on the unit ball and zero outside the ball of radius two. Use $S_{-1}=0$. Spatial Fourier transform is unitary. Unless a geometric measure is specified use $dt\,dx$ with time norm outermost and the full spatial plane.
+
+\fitmath{B(t)^2=\sum_{j\ge0}\mu_j\|q_j(t)\|_\infty^2,\qquad
+ \mathcal I(J)=\int_J B(t)^2\,dt,\qquad
+ \varepsilon=\sup_J\|q(t)\|_{H^{1+\gamma}} .}{}
+An upper bound may replace $\varepsilon$. Dependence on the compact plane family, $\gamma$ and fixed smooth cutoffs is allowed. Bounds in D01 must be independent of higher smooth norms, dyadic frequencies, the length of the interval and the trace time.
+
+\end{document}

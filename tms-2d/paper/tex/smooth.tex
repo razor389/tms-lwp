@@ -1,0 +1,231 @@
+\section{Smooth solutions on a common interval}\label{sec:smooth}
+
+We establish the last ingredient for the construction.
+For a normalized pair $D=(F_0,F_1)$ write
+$q[D]=(F_1,\partial_x F_0)$.
+
+\begin{proposition}[Smooth construction]\label{prop:smooth}
+For smooth Sobolev
+pairs with $\|q[D]\|_{H^{4/3}}$ sufficiently small there
+is a smooth Sobolev timelike solution $F$ in the normalized
+coordinates on $I=[-1,1]$ with $F[0]=D$, and
+\begin{equation}\label{eq:high}
+       \sup_I\|dF(t)\|_{H^3}\lesssim\|q[D]\|_{H^3}.
+\end{equation}
+\end{proposition}
+
+The local construction uses the symmetric system for the
+slope. The time it gives can shrink as the smooth norms grow.
+For continuation we use the covariant equations for the
+second form, whose commutators are cubic. Only the energy
+part of Section~\ref{sec:requirements} is used in addition
+to the slope assertion.
+
+\subsection{A local solution in coordinates}\label{sec:regularize}
+In \eqref{eq:solved} write $H_v$ for the inverse metric
+at slope $v$. The matrices and a symmetrizer are
+\[
+ A^i(v)=\begin{pmatrix}
+  -2H_v^{0i}/H_v^{00}&-H_v^{ij}/H_v^{00}\\
+  \delta_k^i&0
+ \end{pmatrix},
+ \qquad \mathsf S(v)=
+       \operatorname{diag}(-H_v^{00},(H_v^{kj})_{k,j=1,2}).
+\]
+Indeed $\mathsf S A^i$ is symmetric. Choose $d_*>0$ so that
+on $|v|\le d_*$ the metric is timelike,
+$\tfrac12 I_3\le\mathsf S\le2I_3$ and all coefficient
+derivatives of fixed order are bounded.
+
+Fix initial slope $v^0=q[D]$ with
+$\|v^0\|_\infty\le d_*/4$. For large dyadic $L$ take
+$J_L=\chi_0(D_x/L)$ and solve
+\begin{equation}\label{eq:regularize}
+  \partial_t v=J_L(A^i(v)\partial_i J_Lv),\qquad v(0)=J_L v^0 .
+\end{equation}
+The right side preserves Fourier support in $|\xi|\le2L$
+and is locally Lipschitz in $L^2$ on this closed frequency
+subspace while $\|v\|_\infty<d_*$. This follows from
+Bernstein and the bounded coefficient derivatives. Time
+integration is thus a contraction on a sufficiently short
+closed ball of continuous paths about the datum. The same
+argument restarts at fixed $L$ given an $L^2$ bound and
+a strict distance from the boundary. The initial suprema
+are below $d_*/2$ for large $L$ by Fourier convergence.
+
+For integers $m\ge3$ sum
+$\int f^T\mathsf S(v)f\,dx$ over $f=\partial_x^\alpha v$,
+$|\alpha|\le m$, to obtain $E_m\simeq\|v\|_{H^m}^2$.
+As long as $\|v\|_{H^3}\le K$,
+\begin{equation}\label{eq:localenergy}
+               |E_m'|\le C_{m,K} E_m
+\end{equation}
+uniformly in $L$. Indeed $\|\partial_x v\|_\infty+
+\|\partial_t v\|_\infty\lesssim K$ by Fourier inversion,
+the kernel bound and \eqref{eq:regularize}. In the principal
+term move the outer self-adjoint cutoff through $\mathsf S$.
+Integration by parts in the symmetric term with $J_L f$
+costs $C K\|f\|_2^2$. The remaining pairing is
+\[
+   2\int ([J_L,\mathsf S]f)^T A^i\partial_i J_L f\,dx .
+\]
+The first absolute kernel moment gives
+$\|[J_L,\mathsf S]f\|_2\lesssim L^{-1}K\|f\|_2$,
+which pays for the factor $L$ from the derivative.
+
+When a spatial derivative hits a coefficient, the inner
+product rule gives a bounded coefficient times $l\ge2$
+differentiated factors of $v$ or $J_Lv$, of orders at
+least one and total at most $m+1$. Their product costs
+$C_{m,K}\|v\|_{H^m}$ in $L^2$. To verify this, partition
+the absolute Fourier convolution by the largest frequency.
+Move all powers above one from the smaller frequencies
+to the largest. Its exponent is at most $m$, so it takes
+the $L^2$ norm, while each other factor costs at most
+$\||\xi|\widehat v\|_1\lesssim\|v\|_{H^3}$ by
+Cauchy--Schwarz. Young's inequality proves the claim
+and finishes \eqref{eq:localenergy}.
+
+Take $K=C_*(1+\|v^0\|_{H^3})$, with $C_*$ larger than
+twice the ratio of the upper and lower equivalence constants
+for $E_3^{1/2}$ and $\|v\|_{H^3}$. The estimate at $m=3$
+and the bound for $\partial_t v$ keep the norm strictly
+below $K$ and the supremum below $3d_*/4$ for a common
+positive time in both directions depending only on $K$
+and the chart. All higher norms stay bounded on this
+interval for the given smooth datum.
+
+\subsection{Removing the cutoff}\label{sec:exact}
+The residual $\partial_t v-A^i(v)\partial_i v$ tends
+uniformly to zero in $L^2$. Indeed applying $J_L-1$ to
+$A^i(v)\partial_i J_Lv$ costs $C L^{-1}$ times its bounded
+$H^1$ norm. The inner difference costs $C L^{-1}\|v\|_{H^2}$.
+For two approximate solutions take the difference equation
+with the first principal matrix. The coefficient difference
+multiplied by the second gradient costs at most $CK$ times
+the $L^2$ difference. The order-zero symmetric energy, now
+without cutoffs, gives convergence in $C_tL^2$ by integration
+from the convergent data. It gives uniqueness for the exact
+system by the same argument.
+
+Interpolation with the uniform higher estimates gives
+convergence in every $C_t H^m_x$. The limit $q$ solves
+\eqref{eq:solved} in distributions and hence is smooth
+Sobolev by time integration and repeated differentiation.
+Define $F(t)=F_0+\int_0^t q_{\rm t}(s)\,ds$. Since the spatial rows now give
+$\partial_t q_{{\rm sp},i}=\partial_i q_{\rm t}$, we have
+$q=dF$. At finite cutoff those rows contain $J_L^2$.
+All geometric estimates below apply to the exact limit.
+
+\subsection{Products at order three}\label{sec:products}
+On a fixed slice set $N_3=\|q(t)\|_{H^3}$ and
+$\varepsilon=\sup_J\|q(t)\|_{H^{4/3}}$. Consider a product
+of $l\ge2$ spatial derivatives of $q$, with respective
+orders $r_i\ge1$ and total $m$. We need only
+\begin{equation}\label{eq:products}
+ \left\|\prod_{i=1}^l\partial_x^{r_i}q\right\|_2
+ \lesssim
+ \begin{cases}
+   \varepsilon^{l-1}N_3,&m=3,\\
+   B(t)^2\varepsilon^{l-3}N_3,&m=4,\ l\ge3 .
+ \end{cases}
+\end{equation}
+Here each derivative can act on any component.
+Expand into spatial blocks, assigning one largest index
+$k$ to $L^2$ and all the others $j_i\le k$ to $L^\infty$.
+Put $d_j=\|q_j(t)\|_\infty$,
+$h_k=\mu_k^3\|q_k(t)\|_2$. For $m=3$ each smaller factor
+contributes $2^{-r_i(k-j_i)}d_{j_i}$ beside $h_k$.
+For $m=4$ choose two smaller factors and replace each
+such expression by
+$2^{-(r_i-1/2)(k-j_i)}\mu_{j_i}^{1/2}d_{j_i}$.
+These replacements supply the extra power $\mu_k$.
+
+Each sum over a smaller index is a one-sided convolution
+with a summable kernel, bounded in $\ell^2_k$ by
+$C\varepsilon$ or $CB(t)$ respectively. Pair one of
+these sequences with $h$ by Cauchy--Schwarz and bound the
+others in the supremum norm. This proves \eqref{eq:products}
+including the ball and ties for the largest frequency.
+
+\subsection{Commuting twice}\label{sec:commute}
+For $V=\bD^2\Theta$ keep the two derivative slots first.
+The trace and curl in the first slot of $\Theta$ satisfy
+\begin{equation}\label{eq:commute}
+ \left|\bD^\nu V_{\alpha\beta\nu\gamma}\right|
+ +\left|\bD_\mu V_{\alpha\beta\nu\gamma}
+        -\bD_\nu V_{\alpha\beta\mu\gamma}\right|
+       \lesssim |\Theta|^2|\bD\Theta| .
+\end{equation}
+Indeed the tangential part of the immersion commutation
+in Section~\ref{sec:normal} gives, with curvature
+$[\bD_\mu,\bD_\nu]$ acting on vectors,
+\[
+ \bR_{\alpha\beta\mu\nu}
+  =\Theta_{\alpha\mu}\Theta_{\beta\nu}
+    -\Theta_{\alpha\nu}\Theta_{\beta\mu}.
+\]
+A commutator on a covariant tensor acts by minus the
+curvature on each slot, by duality and the product rule.
+Move the divergence or each curl derivative past the
+two derivatives. The term with no commutator vanishes
+by contracted Codazzi or Codazzi. The first commutation
+gives curvature acting on all three slots of $\bD\Theta$,
+the second a derivative of curvature times $\Theta$ or
+curvature times $\bD\Theta$. Gauss gives \eqref{eq:commute}.
+
+To evaluate these expressions on a slice, each time
+derivative of $q$ is replaced by \eqref{eq:solved}.
+Inductively a derivative of total order $k$ is a sum of
+products of positive spatial derivative orders totaling
+$k$, with smooth bounded coefficients of $q$. Indeed a
+time derivative on a factor of order $r$ gives the spatial
+product rule on $\partial_x^r(A^i(q)\partial_i q)$.
+The connection has order one in this counting.
+Thus $\Theta$ has order one and $\bD\Theta$ order two,
+so \eqref{eq:products} bounds the right side of
+\eqref{eq:commute} in $L^2$ by $CB(t)^2N_3$.
+
+Similarly $\|V\|_2\lesssim N_3$. Conversely for spatial
+$i,j,k$ and any $\gamma$,
+\[
+ V_{ijk\gamma}=a\,\partial_i\partial_j\partial_k q_\gamma
+                 +\text{products with at least two factors}.
+\]
+These products have order three and cost $C\varepsilon N_3$
+in $L^2$. Since $a$ is bounded away from zero, absorption
+and the Fourier norm equivalence give
+\begin{equation}\label{eq:recover3}
+            N_3\simeq\|q(t)\|_2+\|V(t)\|_2 .
+\end{equation}
+
+\subsection{Continuation}\label{sec:continue}
+Use the frame of Lemma~\ref{lem:frame} and take the one-forms
+\[
+           G_\nu=V_{\alpha\beta\nu\gamma}
+                              e_a^\alpha e_b^\beta e_c^\gamma
+\]
+for all frame indices. Their combined $L^2$ norm is
+equivalent to $\|V\|_2$. By \eqref{eq:commute} and the
+full covariant bound \eqref{eq:frame}, their divergences
+and curls cost $CB(t)^2N_3$ in $L^2$, including the terms
+where a derivative hits any frame column.
+
+On any closed subinterval $J$ from zero of length at most
+one, Proposition~\ref{prop:slope} gives
+$\varepsilon+\mathcal I(J)^{1/2}\lesssim\|q[D]\|_{H^{4/3}}$.
+Also $\mathcal L q=0$ by exactness and minimality.
+Apply the energy inequality \eqref{eq:formenergy} to $q$
+and to each $G$, and use \eqref{eq:recover3} to obtain
+\[
+     \sup_J N_3\le C N_3(0)+C\mathcal I(J)\sup_J N_3 .
+\]
+Choose the initial threshold so the last coefficient is
+at most $1/2$, the recovery error is absorbable and
+$\|q\|_{\infty,\infty}\le d_*/4$. We can restart the
+local construction from every such trace for a time
+bounded below in terms of $N_3(0)$ and the chart. Exact
+smooth uniqueness on the overlap gives the extension.
+Starting within this time of any putative last existence
+time at or before the unit face reaches beyond it. This
+works in both directions and proves \eqref{eq:high}.

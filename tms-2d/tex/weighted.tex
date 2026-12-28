@@ -1,0 +1,730 @@
+\section{Sharp dependence on the trace order}\label{sec:weighted}
+
+We prove \eqref{eq:obnext}. We give a bound uniform
+also as $a$ approaches one, with the loss displayed.
+Write $X=dw$, $X_0=dw(0)$ with $w=U-\widetilde U$ on
+the unit slab $I$. For $0<\nu\le1$ let
+\[
+    \|F\|_{\alpha,\nu}=\|(\nu^2+|D_y|^2)^{\alpha/2}F\|_2 .
+\]
+For $0\le b\le1/4$ put $a=1-b$ and set
+\begin{equation}\label{eq:wtloss}
+ \mathcal L_b(\nu)^2=1+\int_\nu^1 r^{2b-1}\,dr
+  =\begin{cases}
+    1+(1-\nu^{2b})/(2b),&b>0,\\
+    1+\log(1/\nu),&b=0 .
+   \end{cases}
+\end{equation}
+
+\begin{theorem}[Ordinary comparison]\label{thm:wt}
+Under the data hypotheses of Theorem~\ref{thm:ob},
+\begin{equation}\label{eq:wtmain}
+   \sup_I\|X(\sigma)\|_{-a,\nu}
+          \lesssim \mathcal L_b(\nu)\|X_0\|_{-a,\nu}.
+\end{equation}
+Consequently for $0<R\le1$,
+\begin{equation}\label{eq:wtphys}
+   \sup_{I_R}\|\Delta\phi[t]\|_{\cH^b}
+         \lesssim \mathcal L_b(R)\|\Delta D\|_{\cH^b}.
+\end{equation}
+Both factors have optimal order jointly in $b$
+and the scale, already for fixed $A=1$, $q_*=1/2$.
+\end{theorem}
+
+All constants below are uniform in these orders and
+scales, with the dependencies of Theorem~\ref{thm:gc}.
+For $0<b\le1/4$ the best bound uniform over the
+scales thus costs order $b^{-1/2}$. Together with
+Theorem~\ref{thm:ob} this gives ordinary stability
+at every fixed $0<b\le1$.
+
+\subsection{Uniformity of the estimate at unit scale}\label{sec:wtunit}
+
+First we check that \eqref{eq:gcmain} has a common
+constant on $0\le b\le1$. Only the comparison on
+a common plane in \eqref{eq:gclocal} needs attention.
+The smooth tests, cutoff maps of \eqref{eq:sqmaps},
+low Poincaré estimate and high input comparison in
+\eqref{eq:gccentered} have uniform bounds there.
+
+For a pair $D'$ use the interpolating quantity
+\[
+ K_t(D')^2=\int \min(1,t^2\langle\xi\rangle^2)
+   \left(|\widehat D'_0|^2+
+             \langle\xi\rangle^{-2}|\widehat D'_1|^2\right)d\xi ,
+                  \qquad t>0 .
+\]
+For $X_i,Y_i$ in \eqref{eq:gccommon} take an intermediate
+pair equal in Fourier variables to $X_i$ where
+$t\langle\xi\rangle\le1$ and to $Y_i$ elsewhere.
+Its size in \eqref{eq:pfdata} is at most the sum
+of their sizes, less than $c_0/2$. On either time
+half apply \eqref{eq:pfscaled} at order zero to the
+high input difference and at order one to the low
+input difference, taking $\tau=1$. Since $K_t$ is
+bounded by the order zero norm and by $t$ times
+the order one norm, this yields
+\[
+ K_t(F_X[\sigma]-F_Y[\sigma])\lesssim K_t(X_i-Y_i).
+\]
+For $0<b<1$ integrate the squares against
+$t^{-2b}dt/t$. The same factor
+$1/(2b)+1/(2-2b)$ multiplies the squared Hilbert
+pair norm at order $b$ on each side. It cancels.
+The sum norm differs by at most $\sqrt2$.
+This argument at each time uses no linearity of
+the flow. In particular
+\begin{equation}\label{eq:wtunit}
+             \sup_I\|X\|_{H^{-a}}\lesssim\|X_0\|_{H^{-a}} .
+\end{equation}
+
+\subsection{Height and momentum}\label{sec:wtcanonical}
+
+Use $Y,G^j$ of \eqref{eq:obstate}. Write
+\begin{equation}\label{eq:wtsystem}
+ Y=A_0 X,\quad G^j=A_j X,\quad X=B Y,\qquad
+               \partial_\sigma Y=\partial_jG^j .
+\end{equation}
+The matrices are those of Section~\ref{sec:obstate},
+with $A_0$ giving the state and $A_j$ the flux.
+By \eqref{eq:obmult}, \eqref{eq:obcoeff} and
+\eqref{eq:wtunit}, uniformly for $0\le a\le1$,
+\begin{equation}\label{eq:wtsource}
+       \sup_I\|(X,Y,G)\|_{H^{-a}}
+                      \lesssim\|X_0\|_{H^{-a}}
+                      \lesssim\|Y(0)\|_{H^{-a}} .
+\end{equation}
+The multiplier constants are uniform by interpolation
+of the two fixed endpoints.
+
+\begin{proposition}[Canonical comparison]\label{prop:wtcanonical}
+Under the data hypotheses of Theorem~\ref{thm:ob},
+for $0\le b\le1$, $a=1-b$ and $0<\nu\le1$,
+\begin{equation}\label{eq:wtcanonical}
+ \sup_I\big(\|w\|_{b,\nu}+\|Y\|_{-a,\nu}\big)
+           \lesssim \|g\|_{b,\nu}+\|Y(0)\|_{-a,\nu}.
+\end{equation}
+\end{proposition}
+
+On $|\xi|\le1$ integrate \eqref{eq:wtsystem} from
+zero and use $|\xi|(\nu^2+|\xi|^2)^{-a/2}\le1$.
+On the complement use \eqref{eq:wtsource} directly.
+For the height use $\|w-g\|_{H^b}\lesssim\|X_0\|_{H^{-a}}$
+from \eqref{eq:gcmain} and Section~\ref{sec:wtunit}.
+This proves \eqref{eq:wtcanonical}. With $\nu=R\le1$
+it gives uniform physical comparison of the height
+and $\pi(d\phi)$ even at $b=0$, since the gradient
+entry of $Y$ is controlled by the height.
+The dilation factor for both entries is $R^{1+a}$.
+
+\subsection{A low output bound for the increment}\label{sec:wtcoarse}
+
+For ordinary velocities we need an auxiliary estimate
+at two different orders. For any spatial Schwartz test $H$,
+\begin{equation}\label{eq:wtcoarse}
+\begin{aligned}
+ &|\langle X(\sigma)-X_0,H\rangle|\\
+ &\qquad\lesssim \|X_0\|_{H^{-1}}
+     \left(\|H\|_{\dot H^{3/4}}+\|\partial_y H\|_2\right).
+\end{aligned}
+\end{equation}
+To see the low output bound let $Z$ have spatial
+Fourier support in $|\xi|\le2$. Put
+$H'=B(\sigma)^T Z$, $H'_1=(B(\sigma)-B(0))^T Z$.
+By \eqref{eq:obtests} at $a=3/4$,
+\[
+    \|\partial_y H'\|_2+\|H'_1\|_{H^1}
+                   \lesssim\|Z\|_{\dot H^{3/4}} .
+\]
+In \eqref{eq:obsplit} use exponent one on the
+left, which is allowed by its Fourier proof.
+The high part of $H'$ and the derivative of its
+low part are then bounded in $H^1$. Apply
+\eqref{eq:obsubtract} and \eqref{eq:oblow} with
+the source bound \eqref{eq:wtsource} at order $-1$.
+This costs $C\|X_0\|_{H^{-1}}\|Z\|_{\dot H^{3/4}}$.
+
+Take $Z=\mathsf S_0 H$. On the complementary test
+use \eqref{eq:wtsource} at both times and
+$\|(1-\mathsf S_0)H\|_{H^1}\lesssim\|\partial_y H\|_2$.
+This proves \eqref{eq:wtcoarse}, also for $H\in H^1$
+by density. Invoking \eqref{eq:obgain} at $a=3/4$
+instead would charge the high input at $-3/4$.
+That cost is unavailable uniformly at order $-1$.
+
+\subsection{Spatial differences of the coefficients}\label{sec:wtdiff}
+
+Write $\delta_z F(y)=F(y+z)-F(y)$.
+For any of the smooth matrices $C$ in
+\eqref{eq:wtsystem}, uniformly on $I$,
+\begin{equation}\label{eq:wtdiff}
+ \|\delta_z C\|_8+\|\delta_z\partial C\|_2
+                                    \lesssim |z|^{1/3}.
+\end{equation}
+Indeed $\|\delta_z C\|_{8/3}\lesssim|z|$ by
+\eqref{eq:obcoeff}. Interpolate with $L^\infty$.
+The same estimate applies to the first derivatives
+of the matrix functions with respect to their
+slope arguments. By Theorem~\ref{thm:lb} and
+Plancherel,
+\[
+       \|\delta_z\partial V\|_2
+          \lesssim |z|^{1/3}\|\partial V\|_{\dot H^{1/3}}
+          \lesssim |z|^{1/3}
+\]
+on either graph. Difference the chain rule for $C$.
+For the term where the difference falls on the
+coefficient use $1/8+3/8=1/2$ with \eqref{eq:obprop}.
+This proves \eqref{eq:wtdiff} for both spatial and
+time derivatives.
+
+Split $B=B_<+B_>$ by $B_<=\mathsf S_0 B$.
+The high coefficient satisfies
+\begin{equation}\label{eq:wthigh}
+           \|B_>\|_{H^1}+\|B_>\|_\infty\lesssim1 .
+\end{equation}
+In fact $1-\mathsf S_0$ applied to $\partial_y B$
+is an average of differences against the Schwartz
+kernel of $\mathsf S_0$, which has mass one.
+Use \eqref{eq:wtdiff} and the finite absolute
+$1/3$ moment of the kernel. The support away from
+zero gives the $L^2$ bound. Boundedness follows
+from convolution. The constant part of $B$ is
+removed by this projection.
+
+\subsection{A time increment or a spatial derivative}\label{sec:wtcoeff}
+
+Consider either of the following products, with
+$\sigma,\tau\in I$,
+\begin{equation}\label{eq:wtproducts}
+\begin{aligned}
+ C_*&=(B_<(\sigma)-B_<(0))A_0(0),\\
+ C_*&=(\partial_j B_<(\sigma))A_j(\tau)
+                       \quad\text{for a fixed }j.
+\end{aligned}
+\end{equation}
+We have
+\begin{equation}\label{eq:wtcoeff}
+\begin{aligned}
+ \|C_*\|_{8/3}+\|C_*\|_\infty+\|\partial_y C_*\|_2
+                                   &\lesssim1,\\
+                \|\delta_z C_*\|_2 &\lesssim |z|^{1/3}.
+\end{aligned}
+\end{equation}
+
+Write the first factor in either product as
+$K=\mathsf S_0 D$, where $D=B(\sigma)-B(0)$
+or $\partial_j B(\sigma)$. Then $\|D\|_{8/3}\lesssim1$
+and $\|\delta_z D\|_2\lesssim |z|^{1/3}$ by
+\eqref{eq:obcoeff} and \eqref{eq:wtdiff}, using
+integration of $\partial_\sigma B$ for the time
+increment. Hence $K$ has both bounds. Convolution
+also controls $K$ in $L^\infty$ and $L^8$.
+For the $L^2$ bound on $\partial_y K$, the kernel
+of $\partial_y\mathsf S_0$ has integral zero.
+Use the difference bound for $D$ once again.
+
+The remaining factor $A_j$ or $A_0$ is bounded.
+For its spatial derivative pair $L^{8/3}$ with
+$K$ in $L^8$. For its spatial difference use
+\eqref{eq:wtdiff} and $K$ in $L^{8/3}$. This proves
+\eqref{eq:wtcoeff}. The argument did not require
+a uniform $L^2$ norm of $K$ at low frequencies.
+
+\subsection{The product with a low frequency test}\label{sec:wttest}
+
+For the rest of the argument let $3/4\le a\le1$
+and let $Z$ be a Schwartz test with Fourier support
+in $|\xi|\le2$. Put
+\[
+        N(Z)=\|Z\|_{a,\nu}+\|Z\|_\infty .
+\]
+For either product of \eqref{eq:wtproducts} and
+$F=C_*^T Z$ we claim
+\begin{equation}\label{eq:wttest}
+ \|F\|_{a,\nu}+\|F\|_{\dot H^{3/4}}+
+                    \|\partial_y F\|_2\lesssim N(Z).
+\end{equation}
+On the low ball $\|\partial_y Z\|_2\lesssim\|Z\|_{a,\nu}$.
+Therefore $\|\partial_y F\|_2\lesssim N(Z)$ by
+\eqref{eq:wtcoeff}. For the homogeneous $3/4$ norm
+estimate the spatial differences. If $|z|\le1$ the
+derivative gives $\|\delta_z F\|_2\lesssim |z|N(Z)$.
+For larger distances,
+\[
+\begin{aligned}
+ \|\delta_z F\|_2
+ &\le\|\delta_z C_*\|_2\|Z\|_\infty
+                       +\|C_*\|_{8/3}\|\delta_z Z\|_8\\
+ &\lesssim (|z|^{1/3}+|z|^{1/4})N(Z).
+\end{aligned}
+\]
+For the last term interpolate $\|\delta_z Z\|_2
+\le |z|\|\partial_y Z\|_2$ with the supremum bound.
+The squared estimates are integrable against
+$|z|^{-2-3/2}dz$ at both ends. The Plancherel
+identity of Section~\ref{sec:lgproduct} applies
+by the same calculation at exponent $3/4$.
+
+Finally $\nu^a\|F\|_2\lesssim\nu^a\|Z\|_2$ and
+$|\xi|^a\le|\xi|^{3/4}+|\xi|$. This proves
+\eqref{eq:wttest} without a factor singular at $a=1$.
+
+\subsection{Retaining the input weight}\label{sec:wtpair}
+
+Let $E=\|X_0\|_{-a,\nu}$. At any time $\tau\in I$
+we now have
+\begin{equation}\label{eq:wtpair}
+              |\langle X(\tau),C_*^T Z\rangle|
+                         \lesssim E N(Z) .
+\end{equation}
+Pair $X_0$ in the weighted norm using
+$\|C_*^TZ\|_{a,\nu}$. Pair $X(\tau)-X_0$ by
+\eqref{eq:wtcoarse} with the other two norms
+in \eqref{eq:wttest}, since $\|X_0\|_{H^{-1}}\le E$.
+This costs only the initial norm. In particular
+the right side of \eqref{eq:wtpair} contains no
+unknown weighted norm at an intermediate time.
+
+For fixed $\sigma$ use the exact decomposition
+\begin{equation}\label{eq:wtfaces}
+\begin{aligned}
+ X(\sigma)-X_0
+   &= B_>(\sigma)Y(\sigma)-B_>(0)Y(0)\\
+   &\quad+(B_<(\sigma)-B_<(0))A_0(0)X_0\\
+   &\quad+B_<(\sigma)(Y(\sigma)-Y(0)).
+\end{aligned}
+\end{equation}
+This follows by adding and subtracting
+$B_<(\sigma)Y(0)$. Here the matrices act on the
+actual state differences. We have used no identity
+on arbitrary covectors between the forward and
+inverse divided differences.
+
+Pair the first line with $Z$. At either face,
+\[
+             \|B_>^T Z\|_{H^1}\lesssim N(Z)
+\]
+by \eqref{eq:wthigh} and the product rule. Use
+\eqref{eq:wtsource} at $a=1$. For the second line
+apply \eqref{eq:wtpair} at time zero with the first
+product in \eqref{eq:wtproducts}. Both costs are
+bounded by $C E N(Z)$.
+
+\subsection{The term with the conservation law}\label{sec:wtdiv}
+
+For the last line of \eqref{eq:wtfaces}, keep
+$B_<(\sigma)$ fixed and use \eqref{eq:wtsystem}.
+With summation over spatial $j$ the pairing is
+\begin{equation}\label{eq:wtdiv}
+\begin{aligned}
+ &\langle Y(\sigma)-Y(0),B_<(\sigma)^T Z\rangle\\
+ &=-\int_0^\sigma
+       \langle G^j(\tau), B_<(\sigma)^T\partial_j Z\rangle\,d\tau\\
+ &\quad-\int_0^\sigma
+       \langle X(\tau),A_j(\tau)^T(\partial_jB_<(\sigma))^TZ
+                                                  \rangle\,d\tau .
+\end{aligned}
+\end{equation}
+The test is Schwartz since all derivatives of
+the smoothed matrix are bounded. The interior
+conservation law and continuous traces give the
+formula through either face as in \eqref{eq:oblow}.
+
+For the first integral use \eqref{eq:wtsource} at
+$a=1$ and
+\[
+   \|B_<(\sigma)^T\partial_j Z\|_{H^1}
+          \lesssim\|\partial_y Z\|_{H^1}\lesssim\|Z\|_{a,\nu}.
+\]
+For the second use \eqref{eq:wtpair} with the second
+product in \eqref{eq:wtproducts}. The oriented
+interval has length at most one. We have proved
+\begin{equation}\label{eq:wtdual}
+    |\langle X(\sigma)-X_0,Z\rangle|
+                  \lesssim E\left(\|Z\|_{a,\nu}+\|Z\|_\infty\right).
+\end{equation}
+Only the conversion to the ordinary variables has
+required the supremum term. The next step measures
+its exact cost.
+
+\subsection{The radial integral and physical units}\label{sec:wtrecover}
+
+Fourier inversion and Cauchy--Schwarz give
+\begin{equation}\label{eq:wtradial}
+ \|Z\|_\infty\lesssim
+ \left(\int_0^2 \frac{r\,dr}{(\nu^2+r^2)^a}\right)^{1/2}
+                                      \|Z\|_{a,\nu}.
+\end{equation}
+Below $\nu$ the integral costs at most $\nu^{2b}/2$.
+Above $\nu$ compare with $r^{2b-1}$. Thus the
+factor is bounded by $C\mathcal L_b(\nu)$.
+Take $Z=\mathsf S_0^* Z_0$ with $Z_0$ an arbitrary
+Schwartz test in \eqref{eq:wtdual}. Duality and
+addition of the initial low term give the desired
+bound for $\mathsf S_0 X(\sigma)$. On the complementary
+output use \eqref{eq:wtunit} and equivalence of
+the two weights for $|\xi|\ge1$. This proves
+\eqref{eq:wtmain}.
+
+For $\nu=R\le1$ use the identity following
+\eqref{eq:obweight}. Equivalently the full physical
+pair satisfies
+\begin{equation}\label{eq:wtscale}
+ \|\Delta\phi[R\sigma]\|_{\cH^b}
+   =R^{1+a}\big(\|w(\sigma)\|_{b,R}
+              +\|\partial_\sigma w(\sigma)\|_{-a,R}\big).
+\end{equation}
+The height increment in this formula is controlled
+by \eqref{eq:gcmain} since
+\[
+    \|w(\sigma)-g\|_{b,R}\le\|w(\sigma)-g\|_{H^b}
+             \lesssim\|X_0\|_{H^{-a}}\le E .
+\]
+Only the ordinary velocity can incur the loss.
+This proves \eqref{eq:wtphys}. The argument uses the
+same $c(A,q_*)$ as Proposition~\ref{prop:stability}.
+
+\subsection{Sharpness in both parameters}\label{sec:wtsharp}
+
+Use the fixed compact pair \eqref{eq:obzero}. The
+initial slope difference consists of derivatives
+of compact smooth functions, so
+\[
+         \sup_{3/4\le a\le1,\ 0<\nu\le1}\|X_0\|_{-a,\nu}
+                          <\infty .
+\]
+At the fixed time $\sigma_*$ in
+Section~\ref{sec:obzero} the Fourier transform
+of the velocity difference has modulus bounded
+below by a positive constant on $|\xi|<\delta$
+for some fixed $0<\delta<1$. Hence
+\begin{equation}\label{eq:wtlower}
+ \|\partial_\sigma w(\sigma_*)\|_{-a,\nu}^2
+      \gtrsim \int_0^\delta\frac{r\,dr}{(\nu^2+r^2)^a}
+      \gtrsim_\delta \mathcal L_b(\nu)^2 .
+\end{equation}
+Indeed dilation to $[0,1]$ gives at least $\delta^2$
+times the integral over that interval with the same
+weight. The latter controls a fixed positive constant
+and the integral from $\nu$ to one in \eqref{eq:wtloss}.
+All comparisons are uniform through $a=1$.
+
+Take $M\ge1$ and $R=c(1+M)^{-3}$ with the size
+choices of Section~\ref{sec:oblog}. The initial
+height is bounded in $\|\cdot\|_{b,R}$ uniformly.
+Use \eqref{eq:wtscale} on both time faces to obtain
+the same lower bound for the ratio of the ordinary
+pair norms after taking square roots. For the bounded
+range $0\le M<1$ the factor stays bounded, and
+evaluation at time zero suffices on every nontrivial
+data class. This proves the sharpness assertion of
+Theorem~\ref{thm:wt}.
+
+\subsection{The homogeneous limit and the endpoint}\label{sec:wtlimit}
+
+For $b>0$ the limit of \eqref{eq:wtloss} as
+$\nu\downarrow0$ is $1+1/(2b)$ for the square.
+Thus \eqref{eq:wtmain} implies, by monotone convergence
+when the right side is finite,
+\begin{equation}\label{eq:wthom}
+       \sup_I\|X(\sigma)\|_{\dot H^{-a}}
+                    \lesssim b^{-1/2}\|X_0\|_{\dot H^{-a}},
+                      \qquad 0<b\le1/4 .
+\end{equation}
+This order in $b$ is optimal by \eqref{eq:wtlower}.
+At $b=0$ the same example has an infinite homogeneous
+output norm and finite input. At $\nu=1$ the estimate
+is uniform even for $b=0$. The transition between
+the two regimes is described by
+\[
+       \mathcal L_b(\nu)^2\simeq
+                1+\min\{b^{-1},\log(1/\nu)\}
+\]
+with $b^{-1}=+\infty$ at zero. Use
+$1-e^{-x}\simeq\min(1,x)$ for $x\ge0$.
+
+There is also a uniform bound at $a=1$ with a
+weaker low frequency sum. For any smooth spatial
+annular projections $\dot P_j$ at $2^j$, $j\le0$,
+supported where $2^{j-1}\le|\xi|\le2^{j+1}$,
+\begin{equation}\label{eq:wtweak}
+ \sup_{j\le0}\sup_I 2^{-j}\|\dot P_j(X(\sigma)-X_0)\|_2
+                          \lesssim\|X_0\|_{\dot H^{-1}} .
+\end{equation}
+Indeed take $Z=\dot P_j^* Z_0$ in \eqref{eq:wtdual},
+let $\nu\downarrow0$ and use Bernstein. The constant
+includes the uniform symbol bound. For the standard
+dilates of a nonzero symbol the example in
+\eqref{eq:wtlower} rules out every finite sequence
+exponent in place of the supremum.
+
+\subsection{The low velocity as a sum of two terms}\label{sec:wtdecomp}
+
+The dual estimate yields a spatial form of the
+endpoint. In fact for the whole range $0\le b\le1/4$
+and every $\sigma$ one can write
+\begin{equation}\label{eq:wtdecomp}
+\begin{aligned}
+ \partial_\sigma w(\sigma)-v_*&=F_\sigma+G_\sigma,\\
+ \|F_\sigma\|_{-a,\nu}+\|G_\sigma\|_1
+                           &\lesssim\|X_0\|_{-a,\nu},\\
+           \operatorname{supp}\widehat G_\sigma
+                             &\subset\{|\xi|\le2\}.
+\end{aligned}
+\end{equation}
+Here $0<\nu\le1$. This is a statement at each time,
+without a claim of continuous dependence of the
+decomposition. For the spatial rows the first norm
+alone suffices by the height increment bound.
+
+For the low velocity apply \eqref{eq:wtdual} on
+tests $\mathsf S_0^* Z_0$ in the velocity slot.
+Regard the pairing on such tests $Z$ as a functional
+on the diagonal $(Z,Z)$ in the sum norm of
+$H^a_\nu\times C_0(\mathbb R^2)$, using the weight
+$\|\cdot\|_{a,\nu}$ in the first space and continuous
+functions vanishing at infinity in the second.
+Hahn--Banach and duality give a distribution of
+norm at most $C E$ in $\|\cdot\|_{-a,\nu}$ and a
+finite measure of total variation at most $C E$.
+Their sum agrees with the pairing on those tests.
+Applying $\mathsf S_0$ gives exactly the low output.
+Convolution with its integrable kernel takes the
+measure to the stated $L^1$ term. Add the complementary
+output to the first term by \eqref{eq:wtunit}.
+This proves \eqref{eq:wtdecomp}.
+
+\subsection{The oscillating disk with the input weight}\label{sec:wtdisk}
+
+We check the full velocity increment for
+\eqref{eq:obdisk}, taking $\chi_*$ radial. Keep
+$0<d_*<v_0$ sufficiently small and fixed. Set
+$\mu=\ell^{-3/4}$, $L_*=\mu\ell$ and
+$D_*=\partial_\sigma w(1)-v_*$. As $\ell$ increases,
+uniformly for $3/4\le a\le1$, $0<\nu\le1$,
+\begin{equation}\label{eq:wtdisk}
+\begin{aligned}
+ \|X_0\|_{-a,\nu}
+      &\simeq d_*\ell(\nu+\mu)^{-a},\\
+ \|D_*\|_{-a,\nu}
+      &\simeq \mu\ell(\nu+\ell^{-1})^{-a}
+                          \mathcal L_b(\min(1,\nu\ell)).
+\end{aligned}
+\end{equation}
+The constants may depend on the fixed amplitudes
+and the cutoff.
+
+The input lower bound was proved in
+Section~\ref{sec:obend}. On $|\xi|\ge\mu/2$
+the upper bound follows from the $L^2$ estimate.
+In the remaining ball, modulation and evenness give
+for every $N$,
+\[
+      |\widehat X_0(\xi)|\lesssim_N
+           d_*\ell^2(\ell|\xi|) L_*^{-N}.
+\]
+In fact the velocity transform is a difference of
+translates of $\widehat\chi_*$ centered at
+$\pm L_*(1,0)$ in the variable $\ell\xi$. It vanishes
+at zero. Use the derivative on the segment from
+zero and rapid decay. The gradient of the height
+also has the factor $\xi/\mu$ multiplying the
+velocity transform. Since
+\[
+ \int_0^{\mu/2}\frac{r^3\,dr}{(\nu^2+r^2)^a}
+                      \lesssim\mu^4(\nu+\mu)^{-2a},
+\]
+taking $N\ge2$ suffices even at $a=1$.
+
+\subsection{The mean on the entire support}\label{sec:wtcollar}
+
+By comparison with zero, $D_*$ is supported in
+$B_{3\ell}$ for large $\ell$. For $y=\ell x$ there,
+use the argument of Section~\ref{sec:obexact} with
+the additional factor $\chi_*(x+z/L_*)$ on the
+initial pairs in the variables $(\tau,z)$.
+Explicitly the first localized pair is
+\[
+ \chi(z)\chi_*(x+z/L_*)
+ \big(d_*\sin(\vartheta+z^1),\,v_0+d_*\sin(\vartheta+z^1)\big),
+ \qquad\vartheta=\mu y^1 ,
+\]
+and the second uses $d_*=0$. Use the zero plane.
+The parameters $|x|\le3$, phase on the circle and
+$0\le L_*^{-1}\le1$ give compact families in $\cH^4$.
+Theorem~\ref{thm:pf} applies for sufficiently small
+fixed amplitudes. Both full pairs agree with the
+rescaled data on $B_2$.
+
+At $L_*^{-1}=0$ the acceleration difference at
+the center is \eqref{eq:obaccel} with amplitudes
+$\chi_*(x)v_0$ and $\chi_*(x)d_*$. Denote it by
+$A_x(\vartheta)$. Uniform continuity of the
+accelerations in the parameters and in time,
+with Theorem~\ref{thm:lgball} up to $\tau=\mu$, gives
+\[
+       D_*(\ell x)=\mu\big(A_x(L_* x^1)+o(1)\big)
+\]
+uniformly on the disk. Thus $\|D_*\|_\infty\lesssim\mu$
+and by \eqref{eq:obmean}
+\begin{equation}\label{eq:wtmean}
+  \frac1{\mu\ell^2}\int D_*\,dy
+    \longrightarrow \int
+       \frac{2v_0d_*^2\chi_*^3}{\sqrt{1+d_*^2\chi_*^2}}\,dx>0 .
+\end{equation}
+For the averaging, the zero mean part in phase has
+a smooth periodic primitive compactly supported in
+$x$. Integrating its total $x^1$ derivative leaves
+an error $O(L_*^{-1})$.
+
+\subsection{Three ranges of the scale}\label{sec:wtranges}
+
+The first absolute moment of $D_*$ is $O(\mu\ell^3)$.
+By \eqref{eq:wtmean},
+$|\widehat D_*|\simeq\mu\ell^2$ on $|\xi|\le c_1/\ell$
+for fixed small $c_1>0$. The upper bound holds
+everywhere. The contribution of $|\xi|\le1/\ell$
+to the squared norm is therefore comparable to
+\[
+       \mu^2\ell^{2+2a}
+            \int_0^1\frac{r\,dr}{((\nu\ell)^2+r^2)^a}.
+\]
+The smaller ball suffices for the lower bound by
+the dilation used in \eqref{eq:wtlower}. For
+$\nu\ell\le1$ use the integral bounds following
+\eqref{eq:wtradial} and in \eqref{eq:wtlower},
+with scale $\nu\ell$. For $\nu\ell\ge1$ the
+integral is comparable to $(\nu\ell)^{-2a}$.
+Above $\ell^{-1}$ use $\|D_*\|_2\lesssim\mu\ell$.
+This proves \eqref{eq:wtdisk}.
+
+Dividing the two norms gives, up to fixed factors,
+\begin{equation}\label{eq:wtranges}
+ \begin{cases}
+ \ell^{(a-3)/4}\mathcal L_b(\nu\ell),&0<\nu\le\ell^{-1},\\
+ \mu^{1+a}\nu^{-a},&\ell^{-1}\le\nu\le\mu,\\
+ \mu,&\mu\le\nu\le1 .
+ \end{cases}
+\end{equation}
+The test on a single dilated ball in
+Section~\ref{sec:obend} misses the radial factor
+in the first range. For fixed $a<1$ even that
+factor stays bounded. At $a=1$ it records the
+nonzero mean at frequencies below the inverse
+radius.
+
+\subsection{Conversion on one time slice}\label{sec:wtconvert}
+
+The canonical comparison \eqref{eq:wtcanonical}
+alone does not imply Theorem~\ref{thm:wt} by
+conversion on the initial and final slices.
+
+\begin{proposition}[Cost of conversion]\label{prop:wtconvert}
+At any fixed $\sigma$ under the hypotheses of
+Theorem~\ref{thm:ob}, for $0\le a\le1$,
+\begin{equation}\label{eq:wtconvert}
+\begin{aligned}
+ \|Y\|_{-a,\nu}&\lesssim\nu^{-a/4}\|X\|_{-a,\nu},\\
+ \|X\|_{-a,\nu}&\lesssim\nu^{-a/4}\|Y\|_{-a,\nu}.
+\end{aligned}
+\end{equation}
+Both powers are optimal at the initial time, even
+with zero initial heights.
+\end{proposition}
+
+Let $C$ be either conversion matrix. Multiplication
+by its transpose on $L^2$ has uniformly bounded norm.
+At order one,
+\[
+ \|C^T Z\|_{1,\nu}\lesssim
+  \|Z\|_{1,\nu}+\|\partial_y C\|_{8/3}\|Z\|_8
+                       \lesssim\nu^{-1/4}\|Z\|_{1,\nu}.
+\]
+Indeed \eqref{eq:obcoeff} controls the derivative.
+Use $\dot H^{3/4}\subset L^8$ and
+$r^{3/4}\le\nu^{-1/4}(\nu^2+r^2)^{1/2}$.
+Interpolation of the weighted Hilbert spaces and
+duality give \eqref{eq:wtconvert}. Equivalently,
+interpolate the two bounds by conjugating the linear
+map with $(\nu^2+|D_y|^2)^{z/2}$ and its inverse
+on the strip $0\le\Re z\le1$. Imaginary powers are
+unitary. This gives a constant uniform through
+both endpoints.
+
+\subsection{A test by two spatial harmonics}\label{sec:wtharmonics}
+
+Take $\nu=\ell^{-1}$, $\mu=\ell^{-3/4}$ and
+$e=\eta(y/\ell)$ with $\eta$ the density used in
+Section~\ref{sec:square}. Use the two profiles
+\[
+ z=\epsilon e(\cos(\mu y^1)+\cos(2\mu y^1)),\qquad
+ \widetilde z=\epsilon e\cos(\mu y^1).
+\]
+For the first bound in \eqref{eq:wtconvert} prescribe
+these velocities. For the second prescribe them
+as momenta. With zero spatial slopes the conversions
+are $F_\pm(z)=z/\sqrt{1\mp z^2}$, respectively.
+All velocities have small supremum and small
+$\dot H^{4/3}$ norm uniformly. Indeed their
+$L^2$ and $\dot H^2$ norms are $O(\epsilon\ell)$
+and $O(\epsilon\ell\mu^2)$ by differentiation.
+Interpolate and use $\ell\mu^{4/3}=1$.
+
+The input difference costs $O(\epsilon\ell\mu^{-a})$
+in $\|\cdot\|_{-a,\nu}$. Outside $|\xi|\le\mu$
+use $L^2$. Inside use rapid decay of the two
+modulated transforms to absorb $(\ell\mu)^a$.
+For the output,
+\begin{equation}\label{eq:wtharmonics}
+ \ell^{-2}\langle F_\pm(z)-F_\pm(\widetilde z),e\rangle
+    =\pm\frac38\epsilon^3\int\eta^4
+                    +O(\epsilon^5)+o_{\ell\to\infty}(1).
+\end{equation}
+Only the cubic with two first harmonics contributes
+through degree three, since the mean of
+$\cos^2 t\cos(2t)$ is $1/4$. The other oscillatory
+integrals vanish by dilation. Fix $\epsilon$ small.
+As $\|e\|_{a,\nu}\simeq\ell^{1-a}$, the ratio is
+at least $c\epsilon^2(\ell\mu)^a=c\epsilon^2\nu^{-a/4}$.
+This proves Proposition~\ref{prop:wtconvert}.
+
+\subsection{Which second data propagate at order zero?}\label{sec:wtnext}
+
+The mean of the ordinary velocity accounts for the
+failure at $b=0$. The conservation
+law for the momentum gives \eqref{eq:wtcanonical}
+without a loss. This suggests a question about
+the choice of the second datum in the same graph
+coordinates.
+
+For $V=dU$ near zero write $p=V_{\rm sp}$ and
+$\pi=\pi(V)$. Let $F(\pi,p)$ be smooth near zero,
+$F(0,0)=0$, $F_\pi(0,0)\ne0$. For two graphs put
+$\Delta F=F(\pi,p)-F(\widetilde\pi,\widetilde p)$.
+The estimate to test is
+\begin{equation}\label{eq:wtnext}
+\begin{aligned}
+ &\sup_I\big(\|w(\sigma)\|_2+
+                         \|\Delta F(\sigma)\|_{-1,\nu}\big)\\
+ &\qquad\lesssim_F
+            \|g\|_2+\|\Delta F(0)\|_{-1,\nu},
+                            \qquad 0<\nu\le1 .
+\end{aligned}
+\end{equation}
+Require the estimate for all sufficiently small
+smooth compactly supported initial pairs in the
+unit variables, with no dependence on their support.
+
+For such a comparison, zero initial integral of
+$\Delta F$ necessarily implies zero integral at
+every later time. This follows by the same test at
+frequency zero as in Section~\ref{sec:oblog}.
+A sufficient condition to examine is the existence
+of smooth fluxes $G^j(\pi,p)$ such that
+\[
+       \partial_\sigma F=\partial_j G^j
+\]
+on every smooth small graph. It remains to determine
+whether this condition is also necessary and to
+identify the corresponding functions of the slope.

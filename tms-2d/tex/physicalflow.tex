@@ -1,0 +1,1129 @@
+\section{The small flow in physical coordinates}\label{sec:physicalflow}
+
+We prove \eqref{eq:pcnext}. We then determine a domain
+of dependence for two constructed solutions using the
+continuous slope of the first. The solutions can
+have different plane centers.
+
+Fix $I=[-1,1]$, $s\ge7/3$, $|p|\le A_1$, $Q_p\ge q_1>0$.
+Let $\Phi$ be any affine height of slope $p$. Put
+\begin{equation}\label{eq:pfdata}
+ E_r(X)=\|(X_1,\partial_x X_0)\|_{H^r},\qquad
+ \mathcal U_s^p=\{X\in\cH^s:E_{4/3}(X)<c_*\}.
+\end{equation}
+All norms are physical unless a chart is specified.
+Use \eqref{eq:cpweights} for scaled norms, with the sum
+norm for pairs. In this section $b$ is a trace order.
+
+\begin{theorem}[Physical perturbation flow]\label{thm:pf}
+For $c_*>0$ sufficiently small there is a continuous
+solution map $X\mapsto f$ on $\mathcal U_s^p$ with
+\begin{equation}\label{eq:pflow}
+\begin{aligned}
+ &\phi=\Phi+f,\qquad f[0]=X,\qquad Q(d\phi)\ge Q_p/2,\\
+ & f\in C(I,H^s)\cap C^1(I,H^{s-1})\cap C^2(I,H^{s-2}),\\
+ &\sup_I E_{s-1}(f[t])+\|\partial_t^2 f\|_{L^\infty_I H^{s-2}}
+                                \lesssim_s E_{s-1}(X).
+\end{aligned}
+\end{equation}
+The equation holds in distributions. Uniqueness holds
+among timelike solutions with perturbation pair in
+$C(I,\cH^{7/3})$. Write $\mathcal P_t^p X=f[t]$.
+For two data at the same $p$ and a closed interval $J\subset I$,
+$0<h=|J|\le\tau\le1$, $a\in J$, we have
+\begin{equation}\label{eq:pfscaled}
+ \sup_{t\in J}\|\Delta f[t]\|_{\cH_\tau^b}
+       \lesssim_b\|\Delta f[a]\|_{\cH_\tau^b},\qquad 0\le b\le1 .
+\end{equation}
+\end{theorem}
+
+Constants may depend on the plane bounds and fixed
+profiles. The threshold is independent of $s$ and
+of the $L^2$ norm of the initial height.
+
+\subsection{The current and the two traces}\label{sec:pfcurrent}
+
+Use $y=(\sigma,z)=C_p(t,x)$ from \eqref{eq:chart},
+$\sigma=n_pt$, $z=D_p(x+\beta_pt)$. Set $d_p=\det D_p$.
+Write $P=p+df$, $F=f\circ C_p^{-1}$ and $q=d_y F$.
+At corresponding points
+\[
+ \ell+q=C_p^{-T}P,\quad H_q=C_p H(P) C_p^T,\quad
+              H(P)P=Q(P)^{-1}m^{-1}P .
+\]
+Since $\varrho_q=\sqrt{Q(P)}/(n_p d_p)$, this proves
+\begin{equation}\label{eq:pfcurrent}
+ \mathsf J(q)=\varrho_q U_q
+     =(n_p d_p)^{-1} C_p\mathcal J(P) .
+\end{equation}
+Testing with a smooth compactly supported function of $y$
+pulls its differential back by $C_p^T$. The volume factor
+$n_p d_p$ cancels. Thus a divergence density $R$ in physical
+coordinates becomes $(n_p d_p)^{-1}R\circ C_p^{-1}$
+in the chart, also for distributions. On regular faces
+$\mathsf J^0\,dz=\mathcal J^0\,dx$ with the same choice
+of orientation since $n_p>0$.
+
+Write $R_t g(z)=g(D_p^{-1}z-\beta_p t)$. The ordinary
+traces are related by $F[n_pt]=\mathcal A_t f[t]$ where
+\begin{equation}\label{eq:pftrace}
+\begin{aligned}
+ \mathcal A_t(g,v)&=(R_t g,n_p^{-1}R_t(v-\beta_p\cdot\partial_x g)),\\
+ \mathcal A_t^{-1}(G,V)
+  &=(R_t^{-1}G,R_t^{-1}(n_p V+(D_p\beta_p)\cdot\partial_z G)).
+\end{aligned}
+\end{equation}
+Indeed $\partial_t$ acts as
+$n_p\partial_\sigma+(D_p\beta_p)\cdot\partial_z$.
+Its square has mixed coefficient $2n_p D_p\beta_p$.
+Thus the two time derivatives in \eqref{eq:pflow}
+are ordinary coordinate derivatives.
+
+\subsection{Keeping the scale in the velocity}\label{sec:pfscale}
+
+We have $0<c\le n_p\le1$, $1\le d_p\lesssim1$,
+$\|D_p^{-1}\|\le1$ and $|\beta_p|<1$.
+By spatial Plancherel for any real $\alpha$,
+\begin{equation}\label{eq:pfweight}
+ \|R_t v\|_{H_{n_p\tau}^{\alpha}}^2
+   =d_p\int\left((n_p\tau)^{-2}+|D_p^{-T}\xi|^2\right)^\alpha
+                        |\widehat v(\xi)|^2\,d\xi .
+\end{equation}
+The weight is comparable to
+$(\tau^{-2}+|\xi|^2)^\alpha$ uniformly on bounded
+$\alpha$ intervals. Translation multipliers have modulus one in
+Fourier variables. Since $|\xi|\le\Lambda_\tau(\xi)$,
+\eqref{eq:pftrace} in the two directions gives
+\begin{equation}\label{eq:pfequiv}
+ \|\mathcal A_t X\|_{\cH_{n_p\tau}^b}\simeq_b\|X\|_{\cH_\tau^b},
+ \qquad E_r(\mathcal A_t X)\simeq_r E_r(X).
+\end{equation}
+In the second comparison use the constant matrix
+$C_p^{-T}$ on the slopes and the ordinary Sobolev
+norms. At $b=0$ the first comparison charges the
+low velocity with weight comparable to $\tau$ for
+$|\xi|\le\tau^{-1}$. At $b=1$ the velocity has weight
+one on every band. No lower frequency cutoff is used.
+
+For instance take $p=(1,1,0)$ and a time independent
+test height $f=g(x)$. Then $n_p=1/\sqrt2$ and
+$\beta_p=(1/2,0)$. Its transformed velocity is
+$-R_t(\partial_1 g)/\sqrt2$. Omitting the shift would
+give an incorrect trace even at $t=0$. For packets
+with $|\xi_1|\simeq|\xi|\gg\tau^{-1}$ this entry
+costs the order $b$ norm of the height.
+
+The interval hypothesis in \eqref{eq:pfscaled} matters.
+Compare a plane with a smooth perturbation of data
+$(0,v)$, $v\ne0$ small. Fix $t_*>0$ with
+$\|\Delta f(t_*)\|_2>0$. On the union of two intervals
+of length $h/2$ starting at $0,t_*$, the input at
+$a=0$, $\tau=h$, $b=0$ costs at most $h\|v\|_2$.
+The output stays bounded below as $h\downarrow0$.
+
+\subsection{Construction and comparison from any slice}\label{sec:pfconstruction}
+
+Choose $c_*$ small enough that $\mathcal A_0 X$ lies
+in $\mathcal U_s$ of Theorem~\ref{thm:ex} and satisfies
+the smallness in Corollary~\ref{cor:dcunique}. In
+particular use the threshold of Section~\ref{sec:exlow}
+including comparison from any slice. For the normalized
+flow $\Pi$ in \eqref{eq:exrestart} set
+\begin{equation}\label{eq:pfmap}
+       \mathcal P_t^p X=\mathcal A_t^{-1}\Pi_{n_pt}\mathcal A_0 X .
+\end{equation}
+The normalized times belong to $I$ for every $t\in I$.
+Using \eqref{eq:pfcurrent} with \eqref{eq:exlimit} gives
+the equation and the stated margin. The regularity,
+estimates and continuity in \eqref{eq:pflow} follow from
+\eqref{eq:exgeo}, the differentiated trace formulas and
+strong continuity of translations. In particular
+\[
+ \sup_I\|\mathcal P_t^p X\|_{\cH^s}
+         \lesssim_s\|X_0\|_2+E_{s-1}(X).
+\]
+For uniqueness transform the competitor by the same
+chart and apply Corollary~\ref{cor:dcunique} on $n_p I$.
+The assertion applies also on closed subintervals of
+$I$ containing zero.
+
+For smooth pairs take $K=n_p J$ with trace time $n_p a$.
+In \eqref{eq:oorestart} the admissible scales include
+$n_p\tau$ since $|K|=n_ph\le n_p\tau\le1$.
+Apply \eqref{eq:pfequiv} at the input and output. This
+gives \eqref{eq:pfscaled}. Smooth approximations converge
+in the ordinary top norm uniformly on $I$ by
+Theorem~\ref{thm:ex}. Pass first with $J,a,\tau$ fixed,
+as in Section~\ref{sec:exidentify}. The bound is uniform
+in these parameters, also for $\tau=h$.
+This proves Theorem~\ref{thm:pf}.
+
+\subsection{Physical restart}\label{sec:pfrestart}
+
+For $a,t,a+t\in I$ and $X,\mathcal P_a^p X\in\mathcal U_s^p$,
+\begin{equation}\label{eq:pfrestart}
+      \mathcal P_t^p(\mathcal P_a^p X)=\mathcal P_{a+t}^p X .
+\end{equation}
+The new physical origin of time is $a$. The affine
+height at that origin includes the constant $p_0 a$.
+
+Indeed let $T_y$ denote spatial translation of both
+normalized entries, $T_y G(z)=G(z-y)$. Then
+$\mathcal A_a=T_{D_p\beta_p a}\mathcal A_0$. The
+normalized evolution commutes with these translations
+by smooth uniqueness and passage to the limit in
+Theorem~\ref{thm:ex}. In particular
+\[
+ \mathcal A_0\mathcal P_a^p X
+       =T_{-D_p\beta_p a}\Pi_{n_pa}\mathcal A_0 X .
+\]
+The right side belongs to $\mathcal U_s$ and so does its
+untranslated state. Use \eqref{eq:exrestart} at normalized
+times $n_pa,n_pt,n_p(a+t)$ and translate back. The two
+spatial shifts add, giving \eqref{eq:pfrestart} throughout
+the overlap, also when the time increments have opposite
+signs.
+
+By \eqref{eq:pflow} fix $K_*\ge1$ with
+\begin{equation}\label{eq:pfrange}
+ \sup_I E_{4/3}(\mathcal P_t^p X)\le K_* E_{4/3}(X).
+\end{equation}
+For $E_{4/3}(X)<c_0$ with $K_* c_0<c_*$ every trace
+is admissible for restart. We will reduce $c_0>0$
+further by fixed factors. This distinguishes the
+larger domain of definition from the data whose whole
+unit interval is available for new starts.
+
+\subsection{Spacetime estimates and the spatial projections}\label{sec:pfmixed}
+
+For $J,h,a$ as in Theorem~\ref{thm:pf} and both
+initial sizes below $c_0$, let $(g,v)=\Delta f[a]$.
+Use \eqref{eq:norms} and \eqref{eq:rtfourth} in physical
+variables. We obtain
+\begin{equation}\label{eq:pfmixed}
+\begin{aligned}
+ h^{-1/20}\|\Delta f\|_{S(J)}
+   &+h^{-3/56}\|\Delta f\|_{S_0(J)}
+      +h^{-1/12}\mathcal W_J(\Delta f)\\
+   &\lesssim\|(g,v)\|_{\cH^{1/2}} .
+\end{aligned}
+\end{equation}
+At $a=0$ the larger threshold $c_*$ suffices.
+Restart at $a$ and use \eqref{eq:segbound} as extended
+in Section~\ref{sec:exidentify}. On $K=n_p(J-a)$
+the change of a mixed norm $L^m L^r$ contributes
+$n_p^{-1/m}d_p^{-1/r}$, including $r=\infty$. A time
+gain $|K|^\alpha$ becomes $n_p^\alpha h^\alpha$.
+In particular the total power of $n_p$ is $-1/10$,
+$-1/14$ and $-1/6$, respectively.
+
+For a physical projection $P_i$ of symbol $p_i$ the
+symbol in $z$ is $p_i(D_p^T\xi)$. The kernel has uniformly
+bounded $L^1$ norm by linear change of variables. Decompose
+the input in normalized projections $P_k$. Only
+$|i-k|\le C_{A_1}$ can contribute, including the ball
+at zero. Translations depending on time are isometries
+on each slice. Thus the last norm in \eqref{eq:pfmixed}
+costs the normalized fourth norm by finite overlap in
+$\ell^2$ after taking each time norm.
+
+The same proof transfers the norms in \eqref{eq:exnorm}
+for $f$ and $df$. In \eqref{eq:htnorms} the fixed weights
+$M_i^*(h)$ and $M_k^*(n_p h)$ are comparable on these
+overlaps by \eqref{eq:segweight} at size one. Each interval
+supremum can be taken before summing.
+
+\subsection{Different plane centers}\label{sec:pfplanes}
+
+Let $X,Y$ have sizes less than $c_0$ at planes $p,p'$
+in the fixed family. In this comparison $\Delta f$ is
+the difference of perturbations. Set
+\[
+ E=\min(E_{4/3}(X),E_{4/3}(Y)),\qquad
+ B=|p\otimes p-p'\otimes p'|+E|p-p'| .
+\]
+Use Euclidean norms of arrays. Then
+\begin{equation}\label{eq:pfplanes}
+ \sup_J\|\Delta f[t]\|_{\cH_\tau^b}
+ \lesssim_b \|\Delta f[a]\|_{\cH_\tau^b}+h\tau^{1-b}B E
+\end{equation}
+under the interval conditions of Theorem~\ref{thm:pf}.
+
+Suppose $E=E_{4/3}(Y)$ and write $f'$ for the perturbation
+of the second plane. Regard it as a competitor at $p$.
+Its physical divergence density there is
+\begin{equation}\label{eq:pfres}
+ R=(D\mathcal J(p+df')-D\mathcal J(p'+df')):\partial^2 f' .
+\end{equation}
+Both slopes are uniformly strict by \eqref{eq:pfrange},
+Sobolev embedding and smallness. By \eqref{eq:geom} and
+the formula for $D\mathcal J$, its dependence on a slope
+$P$ is through $P\otimes P$ and $Q(P)$ alone. The difference
+of the two tensors is bounded by $C B$ and so is the
+difference of the coefficients. No segment of timelike
+slopes joining the planes is required. Thus
+$\|R\|_{L^\infty_I L^2}\lesssim B E$ by \eqref{eq:pflow}.
+
+Use \eqref{eq:dcscaled} from $n_pa$ to either end of
+$n_p J$ at scale $n_p\tau$. The normalized competitor
+has small slope by \eqref{eq:pfequiv} and \eqref{eq:pfrange}
+after reducing $c_0$. The reference restarts by
+\eqref{eq:pfrestart}. By \eqref{eq:pfcurrent} and
+\eqref{eq:pfweight} the source costs at most
+$C h\tau^{1-b}\|R\|_{L^\infty_I L^2}$. This proves
+\eqref{eq:pfplanes}, interchanging the planes if necessary.
+
+\subsection{A test of the plane dependence}\label{sec:pftest}
+
+For a family containing small time slopes let
+$p=(v,0,0)$ and $p'=(v',0,0)$, $v>0$.
+Use the same perturbation data
+$(\epsilon g,\epsilon\chi)$ with $g,\chi$ smooth,
+compactly supported, $g=|x|^2/4$ and $\chi=1$ on a
+fixed ball. Here $\epsilon>0$ is small and $E\simeq\epsilon$.
+On that ball \eqref{eq:phtsolved} gives
+\begin{equation}\label{eq:pftest}
+ \partial_t^2\Delta f(0)=
+       -\epsilon\frac{(v+\epsilon)^2-(v'+\epsilon)^2}
+                            {1+\epsilon^2|\partial_xg|^2}.
+\end{equation}
+For $v'=0$ the numerator before multiplication by
+$\epsilon$ is $v^2+2v\epsilon$. For $v'=-v$ it is
+$4v\epsilon$. These test both terms of $B$, including
+the case of identical plane metrics.
+
+For fixed such data, as $h\downarrow0$, $h\le\tau\to0$,
+\[
+ \frac{\|\partial_t\Delta f(h)\|_{H_\tau^{b-1}}}
+             {h\tau^{1-b}}
+             \longrightarrow \|\partial_t^2\Delta f(0)\|_2 .
+\]
+Indeed $h^{-1}\partial_t\Delta f(h)$ tends to the
+acceleration difference in $L^2$. After the scalar
+factor is removed the multiplier
+$\langle\tau D_x\rangle^{b-1}$ is bounded by one and
+converges strongly to the identity. Thus the cost
+in \eqref{eq:pfplanes} is attained up to constants
+with zero initial difference. Taking opposite planes
+isolates the term linear in $|p-p'|$ even when the
+constant metric difference vanishes.
+
+\subsection{Joint continuity of the physical map}\label{sec:pfjoint}
+
+In the smaller data set the assertions of continuity
+in \eqref{eq:pflow} hold jointly in $(p,X)$. Indeed,
+let $(p_j,X_j)\to(p,X)$ in the plane family and
+$\cH^s$. By \eqref{eq:pfplanes} at scale one from zero
+on the two half intervals, the perturbation pairs converge
+in $C(I,\cH^1)$. We explain why the tails are uniform
+despite the varying coordinates.
+
+The normalized data $D_j=\mathcal A_0(p_j)X_j$ converge
+in $\cH^s$. For the linear changes this follows first
+on Schwartz pairs by Fourier change of variables and
+then by \eqref{eq:pfequiv} and density.
+For $Y$ a fixed smooth Sobolev approximation to $X$,
+compare at each $p_j$ the data $X_j$ and $Y$.
+By \eqref{eq:excut} in the normalized chart,
+\begin{equation}\label{eq:pfjoint}
+ \|\Delta F\|_{\mathcal W^s}
+   \lesssim_s T_N(D_j)+C_{N,s}\|X_j-Y\|_{\cH^s} .
+\end{equation}
+Here use \eqref{eq:htuniform} for the second tail
+and \eqref{eq:exmajorant} for the finite output cost.
+The implicit constant is uniform in $p_j$. Take $N$
+large, then $Y$ close and $j$ large. By the finite
+overlap argument after \eqref{eq:pfmixed} this also
+controls the physical $\mathcal W^s$ difference.
+
+For fixed $Y$ the physical outputs are uniformly
+bounded in $\mathcal W^{s+1}$ by \eqref{eq:exgeo}.
+Their tails in $\mathcal W^s$ are therefore uniformly
+small above a sufficiently large frequency. This and
+\eqref{eq:pfjoint} give uniform tails for the original
+sequence. Each fixed band converges by \eqref{eq:exfixed}
+and the $\cH^1$ convergence. This proves convergence in
+physical $\mathcal W^s$. For the acceleration use the
+solved equation \eqref{eq:phtsolved} and the composition
+and product estimates of Section~\ref{sec:exaccel} with
+the constant slope as a parameter in a compact strict set.
+
+\subsection{The base of a causal past}\label{sec:pfbase}
+
+Take two constructed solutions with data in their
+respective sets \eqref{eq:pfdata}. We use full heights,
+allowing distinct affine parts. Start at zero and let
+$\iota=\pm1$, $0<l\le1$. For the first graph define
+\begin{equation}\label{eq:pfbase}
+\begin{aligned}
+ K_P(l,x)&=\{\gamma(0):\gamma(l)=x,\\
+    &\hspace{9mm} s\mapsto(\gamma(s),\phi(\iota s,\gamma(s)))
+                  \text{ is }1\text{-Lipschitz on }[0,l]\}.
+\end{aligned}
+\end{equation}
+We suppress $\iota$ from the notation. This is the
+base on the data slice of the causal past in the chosen
+time direction. Since $\phi$ is $C^1$, the condition
+is equivalent for absolutely continuous spatial curves to
+\[
+ \dot\gamma(s)\in\mathcal V_\iota(P(\iota s,\gamma(s)))
+                          \quad\text{almost everywhere}
+\]
+by \eqref{eq:pcellipse}. Here $P=d\phi$.
+
+\begin{theorem}[Comparison on the closed base]\label{thm:pfbase}
+If the two ordinary pairs agree almost everywhere on
+$K_P(l,x)$ with respect to spatial Lebesgue measure,
+then the heights and full slopes agree at $(\iota l,x)$.
+\end{theorem}
+
+The initial set is compact by uniform convergence of a
+subsequence of any sequence of the Lipschitz curves,
+since every path lies within distance $l$ of $x$.
+There is a fixed $m_*>0$ such that for the first graph
+\begin{equation}\label{eq:pfball}
+ B(-\iota\beta_p,m_*)\subset\mathcal V_\iota(P)
+                             \subset\overline B(0,1) .
+\end{equation}
+Indeed at $p$ use the least singular value of $n_pD_p^{-1}$.
+Apply \eqref{eq:pfrange}, Sobolev embedding and reduce
+$c_*$ uniformly. In particular the base is nonempty.
+For $l=0$ equality almost everywhere on the singleton
+would say nothing.
+
+\subsection{Following a discrepancy backwards}\label{sec:pfpolygon}
+
+First suppose the data agree in an open neighborhood
+of $K=K_P(l,x)$. Convolve both physical pairs at zero
+with the same smooth even nonnegative unit mass of
+support radius tending to zero. Each affine pair is
+unchanged by convolution and each perturbation slope
+norm contracts. The smooth data agree on a fixed
+smaller neighborhood of $K$ for all large indices $j$.
+The smooth heights and slopes converge locally uniformly
+by \eqref{eq:pflow}. If height or full slope disagrees
+at the tip, this persists for the smooth pairs.
+
+Divide $[0,l]$ into $j$ steps of length $d=l/j$.
+At a point $(\iota s,y)$ of disagreement freeze the
+first smooth slope $P_j$ there to $P_*$. At elapsed time
+$s-r$, $0<r\le d$, take the section
+\begin{equation}\label{eq:pfpolygon}
+ y+\iota r\beta_*+r(n_*+\eta_j)D_*^{-1} B(0,1)
+\end{equation}
+where stars are evaluated at $P_*$. Its inward speed
+towards $(\iota s,y)$ is
+$c_\iota(P_*,\omega)+\eta_j|D_*^{-1}\omega|$.
+Choose $\eta_j\downarrow0$ so this dominates
+$c_\iota(P_j,\omega)$ on every such side. Indeed for
+$\eta_j\le1$ all polygons from the tip stay within
+distance $2l$ of $x$. Use uniform continuity of $P$
+there and uniform convergence of $P_j$, at distances
+at most $3d$ per step. The least singular values of
+$D_*^{-1}$ are bounded below.
+
+By Theorem~\ref{thm:pc} a discrepancy occurs on the
+preceding base. Otherwise truncate before the tip
+and pass to it along the moving centers. Iterate
+back to time zero, joining the chosen points linearly.
+Each velocity is within $\eta_j$ of the corresponding
+frozen ellipse. Thus the lifts by $\phi$ are
+$(1+o(1))$-Lipschitz by \eqref{eq:pcellipse}.
+A uniformly convergent subsequence has limiting initial
+point in $K$, contradicting the fixed neighborhood
+of agreement.
+
+\subsection{A timelike displacement using the frame}\label{sec:pftimelike}
+
+To treat the closed base and moving sides we need to
+replace causal paths by strictly timelike paths. Spatial
+Hölder continuity of the metric alone gives no such
+argument by direct integration of the velocity modulus.
+We use the full covariant derivative of the frame.
+
+Let $\phi_j$ be smooth approximations of the first graph
+as above. Use the physical frame
+$e^{(j)}=C_p^{-1}e\circ C_p$ from
+Proposition~\ref{prop:frame}. It is orthonormal for
+$\bg_j=m+d\phi_j\otimes d\phi_j$ and satisfies
+\begin{equation}\label{eq:pfconn}
+\begin{aligned}
+ &\|e^{(j)}-C_p^{-1}\|_\infty\lesssim c_*,
+     \qquad \|(e^{(j)})^{-1}\|_\infty\lesssim1,\\
+ &\|H_j\|_{L^2(I)}\le M,\qquad
+ H_j(t)=\|\bD^{(j)} e^{(j)}(t)\|_{L^\infty_x}.
+\end{aligned}
+\end{equation}
+Here $M$ is uniform. Indeed for a physical coordinate
+vector $W$ the derivative transforms as
+$C_p^{-1}\bD_{C_p W}e$ at the chart point.
+The time norm costs $n_p^{-1/2}$. By \eqref{eq:fullframe}
+use the $L^4$ norm of $B[q]$ on each normalized half.
+Its square is bounded by $C\|q\|_{\mathcal Z^{4/3}}^2$
+using \eqref{eq:htnorms}, $M_i^*(1)\lesssim1$ and the
+triangle inequality in $L^2$ as in \eqref{eq:exfourth}.
+Apply \eqref{eq:exgeo}. We only flow smooth fields.
+
+Use elapsed time $s$ with $t=t_0+\sigma s$, $\sigma=\pm1$.
+Suppose $q_*(s)=(t_0+\sigma s,\gamma(s))$ is Lipschitz,
+$0\le s\le d\le1$, and
+\begin{equation}\label{eq:pfnear}
+            \bg(\dot q_*,\dot q_*)\le\epsilon
+               \quad\text{almost everywhere}
+\end{equation}
+for the limiting first metric, $0<\epsilon\ll1$.
+
+\subsection{Transport of a tangent along a frame vector}\label{sec:pftransport}
+
+Fix a large $j$ with $\|\bg_j-\bg\|_\infty\le\epsilon^2$.
+This is possible by uniform convergence of the slopes.
+Suppress $j$ on the smooth frame and its connection.
+Let $\Psi^\lambda$ be the flow of $Y=\sigma e_0$.
+For a uniform constant $C_1$,
+\[
+  1\le \sigma\,dt(Y)\le C_1,\qquad |Y|\le C_1 .
+\]
+Indeed $Y$ is unit timelike for a graph. Flow only up
+to the next time face in $I$. Set $H(s)=H_j(t_0+\sigma s)$,
+retaining its values up to the next physical time face
+even beyond $d$, then extending by zero.
+
+For almost every $s$ write $W=d\Psi^\lambda\dot q_*(s)=e w$
+at the flowed point. By the variational equation and
+vanishing torsion,
+\begin{equation}\label{eq:pftransport}
+  \bD_\lambda W=\bD_W Y,\qquad
+  \frac{dw}{d\lambda}=e^{-1}\big(\bD_WY-(\bD_Ye)w\big).
+\end{equation}
+Along this flow the integral of $H_j$ in parameter time
+is at most
+\begin{equation}\label{eq:pfintegral}
+ I_H(s,\lambda)=\int_s^{s+C_1\lambda}H(v)\,dv
+                            \le M\sqrt{C_1\lambda}.
+\end{equation}
+Since $|\dot q_*|$ is bounded by \eqref{eq:pfnear},
+Gronwall gives $|w(\lambda)-w(0)|\lesssim I_H(s,\lambda)$
+for small $\lambda\ge0$.
+
+For $m_\sigma(w)=\sigma w^0-|w_{\rm sp}|$ we thus have
+\begin{equation}\label{eq:pfgap}
+ m_\sigma(w(\lambda))\ge-C(\epsilon+I_H(s,\lambda)).
+\end{equation}
+Indeed at zero $\sigma w^0=n_p+O(c_*)$ by
+\eqref{eq:pfconn}, hence is bounded below. Divide
+$|w_{\rm sp}|^2-(w^0)^2\le C\epsilon$ by
+$|w_{\rm sp}|+\sigma w^0$. For small $\lambda$ this
+time component stays bounded away from zero.
+
+\subsection{Controlling the time displacement}\label{sec:pfadvance}
+
+For small $\lambda_0\ge0$ solve
+\begin{equation}\label{eq:pfadvance}
+ \lambda(0)=\lambda_0,\qquad
+ \lambda'=A(\epsilon+I_H(s,\lambda))
+\end{equation}
+with $A>C+1$ from \eqref{eq:pfgap}. The integral is
+continuous and Lipschitz in $\lambda$ for each fixed
+smooth approximation. The following bound is uniform
+even when $H$ concentrates,
+\begin{equation}\label{eq:pftime}
+          \lambda(s)\lesssim\lambda_0+\epsilon s .
+\end{equation}
+Indeed split $H$ at height $R$. By monotonicity of
+$\lambda$, Fubini gives
+\[
+ \int_0^s I_H(v,\lambda(v))\,dv
+ \le C_1 R\int_0^s\lambda(v)\,dv+
+                   C_1\lambda(s)M^2/R .
+\]
+In the second term each time belongs to integration
+intervals with starting points in a set of length at
+most $C_1\lambda(s)$. Take $R>2AC_1M^2$, absorb and
+apply Gronwall. Thus $\lambda$ stays small and
+$\lambda'\lesssim\epsilon+\sqrt{\lambda_0+\epsilon d}$.
+
+The displaced path
+$q^\sharp(s)=\Psi^{\lambda(s)}q_*(s)$ stays within
+$C(\lambda_0+\epsilon s)$ of $q_*(s)$, until the
+displaced path reaches a time face. Its tangent in
+the smooth frame is $w+\lambda'\sigma(1,0,0)$.
+By \eqref{eq:pfgap} its gap is at least $\epsilon$
+and its signed frame time component is uniformly positive.
+The coordinate time derivative has signed size comparable
+to one by \eqref{eq:pfconn}. Thus after reparametrization
+by elapsed time the tangent $(\sigma,V)$ satisfies
+\begin{equation}\label{eq:pfstrict}
+        \bg((\sigma,V),(\sigma,V))\le-c\epsilon
+\end{equation}
+for some uniform $c>0$. Indeed the squared length in
+$\bg_j$ is at most $-c'\epsilon$ before reparametrization,
+and replacing the metric costs $O(\epsilon^2)$.
+
+\subsection{Removing the neighborhood hypothesis}\label{sec:pfclosed}
+
+For a path ending at an interior time of the interval
+in the chosen direction, use $\sigma=\iota$,
+$\lambda_0=0$ and take $\epsilon$ sufficiently small.
+The new path starts at the same point and ends at an
+elapsed time between $d$ and $d+C\epsilon d$. Its end
+lies within $C\epsilon d$ of the old end. No extension
+of the smooth fields past a time face is needed.
+
+Use the last $a$ units of the time to the original
+tip $(\iota l,x)$, $0<a<l$, for the straight segment
+of velocity $-\iota\beta_p$. Its starting point has
+spatial coordinate $x_a=x+\iota a\beta_p$.
+We claim
+\begin{equation}\label{eq:pfclosed}
+          K_P(l-a,x_a)\subset\operatorname{int} K_P(l,x).
+\end{equation}
+Take any path to the earlier tip and displace it
+as above with $C\epsilon l$ sufficiently small
+relative to $m_*a$. Its new endpoint still joins
+the original tip by a segment with velocity within
+$m_*/2$ of $-\iota\beta_p$. By \eqref{eq:pfball} and
+\eqref{eq:pfstrict} this gives a uniformly timelike
+path from the same initial point to the original tip.
+Adding $(1-s/l)y$ to its spatial part for sufficiently
+small $y$ preserves timelikeness by continuity of the
+metric on a compact neighborhood and the strict margin.
+This proves \eqref{eq:pfclosed}.
+
+Agreement almost everywhere on $K_P(l,x)$ implies
+agreement on its interior by continuity of the
+ordinary pairs. By Section~\ref{sec:pfpolygon} the
+heights and full slopes agree at $(\iota(l-a),x_a)$.
+Let $a\downarrow0$. This proves Theorem~\ref{thm:pfbase}
+even when $l=1$. For a round ball the usual speed one
+follows immediately from \eqref{eq:pfball}.
+
+\subsection{Characteristic moving boundaries}\label{sec:pfside}
+
+Let $\Omega_s$, $0\le s\le l_1\le1$, be a smooth
+family as in Theorem~\ref{thm:pc} with initial time zero.
+Allow the affine parts of the constructed graphs to differ.
+
+\begin{corollary}[Moving regions]\label{cor:pfside}
+If the full ordinary pairs agree on $\Omega_0$ and
+\begin{equation}\label{eq:pfside}
+         c\ge c_\iota(P,\omega)
+\end{equation}
+everywhere on the side, then the heights and full
+slopes agree throughout the closed tube.
+\end{corollary}
+
+For $0<l<l_1$ and $x\in\Omega_l$, take any causal path
+to the tip. Displace it forward in elapsed time with
+$\lambda_0=0$ as in Section~\ref{sec:pfclosed}, so the
+new endpoint is still in the interior of the tube.
+Use inward positive signed distance $\rho$ to the side
+in each slice. On the side $\partial_s\rho=-c$,
+$\partial_x\rho=-\omega$. For a velocity satisfying
+\eqref{eq:pfstrict} with $\sigma=\iota$, write
+$\kappa>0$ for the margin there. Completing the square
+as in \eqref{eq:pcellipse} gives
+\[
+ -\omega\cdot V\le \iota\beta\cdot\omega+
+          \sqrt{n^2-\kappa}\,r_\omega<c_\iota(P,\omega).
+\]
+Hence $\partial_s\rho+V\cdot\partial_x\rho$ is strictly
+negative on the side, uniformly for this margin.
+By compactness it stays negative in a collar for all
+velocities with that margin. The displaced path cannot
+enter from the exterior or the initial boundary.
+Its starting point is unchanged. Thus
+$K_P(l,x)\subset\Omega_0$. Apply Theorem~\ref{thm:pfbase}
+and take the closure.
+
+For starts at other times use \eqref{eq:pfrestart} when
+the two states are admissible and the elapsed times
+lie in $I$. Corollary~\ref{cor:pfside} needs neither a
+Lipschitz slope nor the growth coefficient in \eqref{eq:pck}.
+
+\subsection{Stability of the causal sections}\label{sec:pfhausdorff}
+
+There is a quantitative consequence for two constructed
+slopes $P,P'$ with possibly different planes. Let $d_H$
+be Euclidean Hausdorff distance. With a common sign and
+data time zero, $0\le l,l'\le1$, put $m=\min(l,l')$,
+$\delta=\|P-P'\|_{L^\infty(\iota[0,m]\times\mathbb R^2)}$.
+For $m=0$ interpret $m\delta=0$. Then
+\begin{equation}\label{eq:pfhausdorff}
+ d_H(K_P(l,x),K_{P'}(l',x'))
+      \lesssim |x-x'|+|l-l'|+m\delta .
+\end{equation}
+
+First take $l=l'=m>0$. To approximate a base point
+of $P'$ by one of $P$, follow its path backwards from
+$x'$ with $t_0=\iota m$, $\sigma=-\iota$. Its defect
+in \eqref{eq:pfnear} for $P$ is at most $C\delta$
+since spatial speeds are at most one. Take
+$\epsilon=C\delta+\eta$, $\eta>0$, and
+$\lambda_0=B|x-x'|$ for a large fixed $B$.
+We may assume $\delta$ small and $C_1\lambda_0<m/2$.
+Otherwise speed one and nonemptiness give the bound.
+
+The initial displacement takes elapsed time between
+$\lambda_0$ and $C_1\lambda_0$. If $\lambda_0>0$,
+join $x$ to this displaced start by a straight segment.
+Its velocity is $-\sigma\beta_p+O(c_*+B^{-1})$ by
+\eqref{eq:pfconn}, averaging the flow velocity per
+unit coordinate time. Thus it is admissible by
+\eqref{eq:pfball} with sign $\sigma$.
+
+Stop the displaced path upon reaching the base.
+Indeed the available flow parameter to that face
+is continuous along the old path by transversality,
+starts above $\lambda_0$ and ends at zero. At the first
+meeting with $\lambda(s)$ the omitted old duration
+is at most $C_1\lambda(s)$. Hence the base points
+differ by $O(\lambda_0+\epsilon m)$ by \eqref{eq:pftime}.
+Let $\eta\downarrow0$ and interchange the graphs.
+
+\subsection{The exact uniform base near a plane}\label{sec:pfenvelope}
+
+For unequal durations in \eqref{eq:pfhausdorff}, truncate
+each longer path at $m$. Its new tip lies within
+$|l-l'|$ of its old tip. For the reverse inclusion,
+fix one such final segment and append it to paths to
+its starting point. This reduces both distances to the
+equal time case, including the trivial case $m=0$.
+
+We next compute a smallest closed set that works
+uniformly for a given pointwise bound. Let the first
+graph have plane center $p$, fix $0<l\le1$, and assume
+\begin{equation}\label{eq:pfcap}
+ |P(\iota s,y)-p|\le\delta,\qquad
+       0\le s\le l,\quad |y-x|\le l-s ,
+\end{equation}
+with Euclidean covector norm. The second graph may
+be any constructed graph. Write $X_V=(\iota,V)$.
+
+\begin{proposition}[Sharp uniform domain]\label{prop:pfenvelope}
+For $0\le\delta\le\delta_*$ sufficiently small in terms
+of the plane bounds and $c_*$, put
+\begin{equation}\label{eq:pfenvelope}
+\begin{aligned}
+ G(V)&=|V|^2+\big(|p(X_V)|-\delta|X_V|\big)_+^2,\\
+ W&=\{V:G(V)\le1\}.
+\end{aligned}
+\end{equation}
+The smallest closed set on which agreement of the
+ordinary data guarantees agreement of height and slope
+at $(\iota l,x)$ for all such pairs is $x-lW$.
+\end{proposition}
+
+In fact $W$ is exactly the union of
+$\mathcal V_\iota(P_*)$ over $|P_*-p|\le\delta$.
+Indeed the least value of $|P_*(X_V)|$ is the
+positive part in \eqref{eq:pfenvelope}. All slopes
+in this ball are strictly timelike for the chosen
+threshold. To use the union along a varying path
+we need its convexity.
+
+\subsection{Convexity and the test of every open subset}\label{sec:pfminimal}
+
+Set $r(V)=\sqrt{1+|V|^2}$ and
+$w_\pm=\pm p(X_V)-\delta r(V)$. The second term of $G$
+is the sum of the squares of $(w_\pm)_+$. Only one
+can be positive. Where $w=w_\pm>0$,
+\[
+ \partial_V^2 G
+   =2I_2+2\partial_V w\otimes\partial_V w-2\delta w\partial_V^2 r
+   \ge2(1-\delta|p|)I_2
+\]
+since $w\le |p|r$, $\partial_V^2r\le I_2/r$. The
+bound holds distributionally by the Lipschitz derivative
+of the squared positive part. Thus $W$ is convex for
+small $\delta$. By \eqref{eq:pfcap} every path to
+the tip stays in the specified round cone and has
+average velocity in $W$. Theorem~\ref{thm:pfbase}
+proves sufficiency.
+
+If a closed set omits a point of $x-lW$, its complement
+contains an open ball meeting the strict sublevel
+after rescaling, since $G(-\iota\beta_p)<1$.
+Choose a slope $P_*$ in the cap for which the
+corresponding backward plane ellipse meets this ball
+in its interior. On this plane use
+Proposition~\ref{prop:pcsupport} with a nonzero bump
+supported in their open intersection. The change
+of height is nonzero. Taking the bump amplitude small,
+\eqref{eq:pcslopetest} and \eqref{eq:pcremainder}
+also give a nonzero change of slope.
+
+Localize both smooth initial pairs relative to the
+nominal plane $p$. Match the two affine heights at
+$(0,x)$ before adding the bump. Cut off the affine
+difference pair outside $B(x,2)$ with a fixed translated
+cutoff supported in $B(x,3)$. Its slope cost is
+$O(\delta)$ in $H^{4/3}$. Both data are admissible.
+By Theorem~\ref{thm:pc} at speed one, localization
+preserves the original examples on the round cone,
+including \eqref{eq:pfcap} for the first graph. This
+proves Proposition~\ref{prop:pfenvelope}.
+
+\subsection{Size of the enlargement}\label{sec:pfradius}
+
+For a unit normal $\omega$, put
+$a=|p_0-\iota p_{\rm sp}\cdot\omega|$.
+The directional excess is
+\begin{equation}\label{eq:pfdirection}
+ \max_{V\in W}(-\omega\cdot V)-c_\iota(p,\omega)
+                      \simeq a\min(a,\delta).
+\end{equation}
+Indeed maximize the speed over the cap in
+\eqref{eq:pfenvelope}. The upper bound for $a\le\delta$
+follows from \eqref{eq:pcround}. For $\delta<a$,
+differentiate the same identity. Its denominator is
+smooth and bounded away from zero on the compact strict
+neighborhood, so the derivative of the speed on the
+slope ball is $O(a)$. For the lower bound keep the
+spatial slope fixed, write $y=p_{\rm sp}\cdot\omega$
+and move the time component $v$ towards $\iota y$
+by $\min(a,\delta)$. With $A=1+|p_{\rm sp}|^2$,
+\[
+ \partial_v c_\iota\big|_{v=\iota y}=0,\qquad
+ \partial_v^2 c_\iota=-\sqrt{A-y^2}/(A-v^2)^{3/2}.
+\]
+On the whole segment the margin is at least
+$\min(q_1,1)$. Integrate twice to get \eqref{eq:pfdirection}.
+
+Consequently the least $\rho\ge0$ with
+$W\subset-\iota\beta_p+(n_p+\rho)D_p^{-1}\overline B_1$
+satisfies
+\begin{equation}\label{eq:pfradius}
+       \rho\simeq |p|\min(|p|,\delta).
+\end{equation}
+Use support values, $|D_p^{-1}\omega|\simeq1$ and
+$\max_\omega a=|p_0|+|p_{\rm sp}|$. In particular no
+enlargement is needed at $p=0$. An initial slope budget
+$E_{4/3}(X)\le E$ gives the same order with $\delta$
+replaced by $E$ for small $E$. Use $\delta=CE$ in
+\eqref{eq:pfrange} for the upper bound and the localized
+planes at $\delta=cE$ for the lower bound.
+
+\subsection{Stability in restriction norms}\label{sec:pflocal}
+
+For an open set $O$ define $\cH_\tau^b(O)$ by restriction
+of both distributions with the infimum of the global sum
+norms. Fix a common plane $p$ and $X,Y\in\mathcal U_s^p$.
+Let $D=Y-X$ and $X_\theta=X+\theta D$, $0\le\theta\le1$.
+Write $P_\theta$ for the full slope of the solution from
+$X_\theta$. Let $\Omega$ be open and $0<l\le\tau\le1$.
+
+\begin{proposition}[Local stability]\label{prop:pflocal}
+Suppose for every $x\in\Omega$ and every $\theta$,
+$K_{P_\theta}(l,x)\subset O$ in the given orientation.
+Then for $0\le b\le1$,
+\begin{equation}\label{eq:pflocal}
+ \|\mathcal P_{\iota l}^p Y-\mathcal P_{\iota l}^p X\|_{\cH_\tau^b(\Omega)}
+                \lesssim_b\|Y-X\|_{\cH_\tau^b(O)} .
+\end{equation}
+The constant is independent of both open sets.
+\end{proposition}
+
+In particular, for $R>l$ one can take concentric
+$O=B_R$, $\Omega=B_{R-l}$ without any lower bound
+on the final radius. The condition for quantitative
+comparison involves the intermediate graphs. For exact
+agreement Theorem~\ref{thm:pfbase} needs only the first.
+
+First fix a relatively compact open $\Omega'$ with
+closure in $\Omega$. All bases for $x\in\overline{\Omega'}$
+and $0\le\theta\le1$ have compact union in $O$.
+Indeed use \eqref{eq:pfhausdorff} with continuity of
+the slope in the uniform norm, or take a subsequence
+of the lifted paths as in Section~\ref{sec:pfbase}.
+The positive distance from the complement permits
+smoothing on this union even when $O$ has no regular
+boundary.
+
+\subsection{Passing to the infimum over extensions}\label{sec:pfinf}
+
+Take any $Z\in\cH_\tau^b$ extending $D|_O$. For a
+compactly supported smooth approximate identity at
+spatial radius $\epsilon$, put
+\[
+              Z_\epsilon=D+\chi_\epsilon*(Z-D).
+\]
+Then $Z_\epsilon\in\cH^s$ and $Z_\epsilon\to Z$ in
+$\cH_\tau^b$ for fixed $\tau$. For small $\epsilon$
+it agrees with $D$ on a neighborhood of the compact
+union since $Z-D$ vanishes in $O$.
+
+Take $m$ sufficiently large that
+$X_{j/m}+Z_\epsilon/m$ belongs to $\mathcal U_s^p$
+for every $0\le j<m$. This uses the strict slack of
+the segment in \eqref{eq:pfdata}. It agrees with
+$X_{(j+1)/m}$ on the indicated neighborhood. Use the
+graph from $X_{(j+1)/m}$ first in Theorem~\ref{thm:pfbase}.
+The two output pairs coincide on $\Omega'$. Thus
+\eqref{eq:pfscaled} gives
+\begin{equation}\label{eq:pfsegment}
+ \|\mathcal P_{\iota l}^p X_{(j+1)/m}
+          -\mathcal P_{\iota l}^p X_{j/m}\|_{\cH_\tau^b(\Omega')}
+        \lesssim_b m^{-1}\|Z_\epsilon\|_{\cH_\tau^b}.
+\end{equation}
+Sum and pass to the limit in $\epsilon$. The threshold
+on $m$ can depend on the full high norm of $Z_\epsilon$.
+The final bound does not.
+
+Take the infimum over $Z$ and exhaust $\Omega$ by
+such $\Omega'$. Global extensions of the output on
+the increasing sets with norms within $1/j$ of their
+infima have a weakly convergent subsequence. Testing
+on compact subsets identifies its limit on $\Omega$.
+Weak lower semicontinuity proves Proposition~\ref{prop:pflocal}.
+This avoids multiplying a negative order velocity by
+a discontinuous cutoff.
+
+\subsection{Differences below the inverse time scale}\label{sec:pflowband}
+
+The scaled energy and finite propagation give a
+two-sided spacetime estimate for low frequency data.
+Take two solutions with a common plane and initial
+sizes below $c_0$. Fix a closed subinterval $J\subset I$,
+$0<h=|J|\le1$, $a\in J$. Put
+\[
+ w=\Delta f,\quad (g,v)=w[a],\qquad
+             G_r=\|g\|_{L^r}+h\|v\|_{L^r}.
+\]
+
+\begin{proposition}[Low frequency data]\label{prop:pflowband}
+Let $2\le r<\infty$, $1\le m\le\infty$, $L\ge1$ fixed.
+Suppose both entries of $w[a]$ are supported in
+$|\xi|\le L/h$ in spatial frequency. Then
+\begin{equation}\label{eq:pflowband}
+ \|w\|_{L^m_J L^r_x}\simeq_{r,L}
+          h^{1/m}G_r\simeq_{r,L}\|w\|_{L^r_x L^m_J}.
+\end{equation}
+There is no frequency restriction on either graph or
+on the difference at the observation times.
+\end{proposition}
+
+Tile space by squares $Q_j$ of side $h$ with centers
+$x_j=hj$, $j\in\mathbb Z^2$. Put $B_{k,j}=B(x_j,kh)$.
+After restarting at $a$, use \eqref{eq:pflocal} on the
+balls from $3h$ down to at least $2h$, with $b=1$ and
+$\tau=h$. The input may be cut off on $B_{4,j}$ with
+one derivative costing $O(h^{-1})$. The output norm
+bounds each ordinary derivative and $h^{-1}$ times
+the height in local $L^2$. This gives
+\begin{equation}\label{eq:pftile}
+\begin{aligned}
+ A_j&=\sup_J\left(h^{-1}\|w\|_{L^2(Q_j)}+
+                              \|dw\|_{L^2(Q_j)}\right)\\
+    &\lesssim h^{-1}\|g\|_{L^2(B_{4,j})}
+               +\|(\partial_xg,v)\|_{L^2(B_{4,j})}.
+\end{aligned}
+\end{equation}
+The restriction bound is uniform, so it applies at
+each time separately, with either sign.
+
+\subsection{Taking the time supremum before spatial integration}\label{sec:pftile}
+
+Choose a smooth compactly supported spatial multiplier
+$\chi$ equal to one on $|\xi|\le L$, and set
+$T_h=\chi(hD_x)$. Reproduce the two data by $T_h$.
+The kernel and its first derivatives of order $k=0,1$
+are bounded by $C_{L,N} h^{-2-k}\langle x/h\rangle^{-N}$.
+Consequently
+\begin{equation}\label{eq:pftilesum}
+ A_j\lesssim_L\sum_i\langle j-i\rangle^{-4}
+              h^{-2}\int_{Q_i}(|g|+h|v|)\,dx,\qquad
+ \|(A_j)\|_{\ell^r}\lesssim_L h^{-2/r}G_r .
+\end{equation}
+Use the area factor $h$ in each $L^2$ norm in
+\eqref{eq:pftile}, then Hölder and discrete Young.
+
+On the unit square $Q$ write $W(\theta,y)=
+w(a+h\theta,x_j+hy)$ for $\theta\in J_*=(J-a)/h$.
+By definition of $A_j$,
+\[
+ \|W\|_{L^\infty_{J_*}H^1(Q)}
+    +\|\partial_\theta W\|_{L^\infty_{J_*}L^2(Q)}
+                  \lesssim A_j .
+\]
+Integration in time from zero gives
+\begin{equation}\label{eq:pfsup}
+\begin{aligned}
+ \int_Q\sup_{J_*}|W|^r\,dy
+ &\le\|W(0)\|_r^r+
+     r\int_{J_*}\|W\|_{2(r-1)}^{r-1}
+                  \|\partial_\theta W\|_2\,d\theta\\
+ &\lesssim_r A_j^r .
+\end{aligned}
+\end{equation}
+Here $H^1(Q)$ embeds into all finite powers at least two,
+by reflection and cutoff followed by Bernstein on each
+band and geometric summation. Scale back and sum
+\eqref{eq:pfsup} using \eqref{eq:pftilesum}. We obtain
+$\|w\|_{L^r_x L^\infty_J}\lesssim_{r,L} G_r$, proving
+both upper bounds without interchanging the supremum
+and the integral.
+
+\subsection{A lower bound by two time moments}\label{sec:pfmoments}
+
+For the physical slope $P=(P_0,z)$ set
+$A^{i0}=2P_0 z_i/(1+|z|^2)$,
+$A^{ij}=(Q\delta^{ij}-z_i z_j)/(1+|z|^2)$.
+By \eqref{eq:phtsolved} on the two graphs,
+\begin{equation}\label{eq:pfaccel}
+ w_{tt}=\partial_i(A^{i\beta}(P)\partial_\beta w)
+                      +B^\beta\partial_\beta w,\qquad
+ \sup_J\|B\|_2\lesssim1 .
+\end{equation}
+Indeed move the spatial derivative off the second
+derivative of $w$ in the first term. The other terms
+use $\partial_x A$ and a coefficient difference times
+$\partial_x\widetilde P$. The functions $A$ are smooth
+on all bounded slopes. Thus $|B|\lesssim
+|\partial_xP|+|\partial_x\widetilde P|$ by integration
+of the slope derivative, and \eqref{eq:pflow} applies.
+
+For output on $Q_j$ the differentiated kernel acting
+on $Q_i$ costs $C_L h^{-3}\langle i-j\rangle^{-4}$
+against $\|dw\|_1\le h A_i$. For the second term the
+kernel costs $C_L h^{-2}\langle i-j\rangle^{-4}$
+against $\|B\,dw\|_1\lesssim A_i$. Thus
+\begin{equation}\label{eq:pftaylor}
+ \left\|\sup_J|T_h w_{tt}|\right\|_r
+                   \lesssim_L h^{-2}G_r .
+\end{equation}
+On the longer side of $a$ choose its sign $\iota$.
+For $0<d\le1/2$ the function
+$T_h w(a+\iota hd\theta)$ on $0\le\theta\le1$
+equals $g+\iota hd\theta v$ up to an error of size
+$C_L d^2G_r$ in $L^r_x L^\infty_\theta$. Integrate
+against $1,\theta$. The matrix for the two coefficients
+has determinant $1/12$. By inversion,
+\[
+ dG_r\lesssim (hd)^{-1}\|w\|_{L^r_x L^1_J}+C_Ld^2G_r .
+\]
+Use the uniform $L^1$ kernel bound, fix $d$ small,
+absorb and apply Hölder in time and Minkowski. This
+proves Proposition~\ref{prop:pflowband}.
+
+\subsection{Separate norms for the two input ranges}\label{sec:pfsplit}
+
+Drop the frequency restriction. Choose a smooth real
+even multiplier $P_{<}=\chi_0(hD_x)$, equal to one for
+$|h\xi|\le1$ and supported in $|h\xi|\le2$, with
+symbol between zero and one. Write
+\[
+ D=(g,v),\quad D_{<}=P_{<}D,\quad D_{>}=(1-P_{<})D,\qquad
+ H_{>}=\|D_{>}\|_{\cH^{1/2}}.
+\]
+For either $O=S(J),S_0(J)$ in \eqref{eq:norms}
+write $(m,r)$ for its exponents,
+$\alpha=1/m+2/r-1/2$. Thus $\alpha$ equals $1/20$ or
+$3/56$, respectively. Then
+\begin{equation}\label{eq:pfsplit}
+\begin{aligned}
+ \|w\|_O &\lesssim h^{1/m}G_r(D_{<})+h^\alpha H_{>},\\
+ h^{1/m}G_r(D_{<})&\lesssim\|w\|_O+h^\alpha H_{>}.
+\end{aligned}
+\end{equation}
+Indeed at $a$ insert the second perturbation trace
+plus $D_{<}$ between the two traces. Its slope size
+is at most $3K_*c_0<c_*$ after reducing $c_0$.
+Apply Proposition~\ref{prop:pflowband} to the low
+difference from that start and \eqref{eq:pfmixed} to
+the high difference. The interval is translated by
+$-a$. At the new starting time these estimates require
+only the larger threshold, by their proofs.
+
+In particular
+\begin{equation}\label{eq:pfhybrid}
+ h^{-\alpha}\|w\|_O
+     \lesssim \|g\|_{H^{1/2}}+\|v\|_{H_h^{-1/2}} .
+\end{equation}
+For the low velocity use Bernstein at $1/h$, giving
+$h^{1/2}\|P_{<}v\|_2$ after the time factors.
+For the height sum the bands $\mu_i\lesssim1/h$
+with weight $(h\mu_i)^{1/2-2/r}$ on their half-order
+norms. This is summable since $r>4$. On the high range
+the scaled and ordinary weights are comparable.
+
+\subsection{Sharp powers on the transition scale}\label{sec:pfsharp}
+
+Fix a nonzero real Schwartz function $\psi$ with Fourier
+support in $3<|\xi|<4$. At zero take one solution to be
+the plane, and for the other take either
+\begin{equation}\label{eq:pfsharp}
+ (\epsilon h^{4/3}\psi(x/h),0),\qquad
+ (0,\epsilon h^{1/3}\psi(x/h)).
+\end{equation}
+Here $0<h\le1$. Both slope sizes are $O(\epsilon)$ by
+two-dimensional scaling. Their half-order norms are
+comparable to $\epsilon h^{11/6}$, with either the
+ordinary weights or those at scale $h$. On $J=[0,h]$
+or $[-h,0]$, Proposition~\ref{prop:pflowband} with
+$L=4$ gives
+\[
+ \|w\|_O\simeq\epsilon h^{4/3+2/r+1/m}
+                  =\epsilon h^{11/6+\alpha}.
+\]
+Thus the high term in \eqref{eq:pfsplit} has optimal
+time power. Taking a fixed smooth velocity supported
+in frequency in the unit ball instead gives size
+comparable to $h^{1+1/m}\|v\|_r$ for the output.
+This is the smaller cost available on a fixed band.
+
+The data in \eqref{eq:pfsharp} also attain the fourth
+norm power. Indeed the two moments in
+Section~\ref{sec:pfmoments} can use a smooth multiplier
+equal to one on the input annulus and supported in
+$2<|h\xi|<5$. Estimate \eqref{eq:pftaylor} holds also
+with the spatial supremum by taking $\sup_j A_j$ in
+\eqref{eq:pftilesum}. Hence
+\[
+ \epsilon h^{4/3}\lesssim
+       h^{-1/4}\|T_h w\|_{L^4_J L^\infty_x}
+       \lesssim h^{-1/4-1/3}\mathcal W_J(w).
+\]
+The last bound uses only finitely many neighboring
+bands. This gives $\mathcal W_J(w)\gtrsim
+\epsilon h^{11/6+1/12}$ in both time directions.
+
+\subsection{The next local comparison}\label{sec:pfnext}
+
+Theorem~\ref{thm:pfbase} compares constructed graphs.
+For a general distributional competitor on a proper
+spatial domain we cannot smooth its initial data and
+assume that the constructed solutions tend back to it.
+
+Here is the first local step. Keep the same plane and
+let $G$ have ordinary pairs on a closed interval
+$J\subset I$ containing zero, weakly continuous in
+$\cH^{7/3}$ and strongly continuous at each lower order.
+Assume
+\begin{equation}\label{eq:pfcomp}
+ E=\sup_J\|dG\|_{H^{4/3}}\le d_0,\qquad
+ \partial_\alpha\mathcal J^\alpha(p+dG)=R
+              \quad\text{only in }J^\circ\times B_4 .
+\end{equation}
+Take $d_0$ sufficiently small for all individual
+restarts and $B_j=B(0,j)$. For a segment $K$ from
+$a$ to $a+t$ in $J$ with $0<|t|\le\tau\le1$ and
+$0\le b\le1$, the next estimate to test is
+\begin{equation}\label{eq:pfnext}
+\begin{aligned}
+ &\|G[a+t]-\mathcal P_t^p(G[a])\|_{\cH_\tau^b(B_2)}\\
+ &\qquad\lesssim_b E |t|^{7/3-b}
+              +\|R\|_{L^1_K H_\tau^{b-1}(B_4)} .
+\end{aligned}
+\end{equation}
+For zero source the power is strictly greater than
+one throughout the range. By \eqref{eq:pflocal} each
+such error could be transported once to a common
+terminal ball, taking $\tau=1$.
+
+The estimate \eqref{eq:dcstep} uses the equation on
+the entire plane. A spatial cutoff of its momentum
+difference produces a flux term on the cutoff region.
+One has to control that term, then justify small
+extensions for local physical graphs. Neither step
+requires the two extended solutions to have equal
+data outside the original ball.

@@ -1,0 +1,411 @@
+\section{Sharpness for exact waves}\label{sec:exactwaves}
+
+We prove \eqref{eq:formlowergoal} and determine the loss
+for smaller Lorentz indices on each graph.
+Keep the hypotheses of Theorem~\ref{thm:oneforms},
+with $Q_{\rm out}\ne0$ possibly complex. Write
+$\tau=|K|>0$. For a finite positive Borel measure $\mu$
+on $K$ put
+\[
+ V_z(t)=\|Q_\lambda dz(t)\|_\infty,\qquad
+ \mathfrak A_p(\mu)=\sup_z
+       \frac{\|V_z\|_{L^{4,p}(\mu)}}{\mathcal E_K(dz)} .
+\]
+Take smooth real solutions of $\wave z=0$ on $I$ with
+finite gradient energy and
+$\mathcal E_K(dz)=\sup_K\|dz(t)\|_2>0$.
+Here $p$ denotes the Lorentz index of
+Section~\ref{sec:observation}.
+
+\begin{theorem}[Lower bounds on the given graph]\label{thm:exactwaves}
+For $\varepsilon,\delta$ sufficiently small,
+\begin{equation}\label{eq:exactmeasure}
+ \mathfrak A_4(\mu)\simeq_Q\mathfrak A_2(\mu)
+               \simeq_Q\lambda\,m_r(\mu)^{1/4}.
+\end{equation}
+Uniformly for $1\le p\le2$,
+\begin{equation}\label{eq:exactindex}
+ \mathfrak A_p(\mathbf 1_K\,dt)
+    \simeq_Q W_\lambda(\tau)
+             \big(1+\log^+(\lambda\tau)\big)^{1/p-1/2}.
+\end{equation}
+For each $K$ a single real wave gives the lower bound in
+\eqref{eq:exactindex} for all these indices. The constants
+and thresholds are independent of the higher norms of the
+graph, the scale, the intervals and the measure.
+\end{theorem}
+
+In \eqref{eq:exactmeasure} one can replace $V_z(t)$ by
+$|Q_\lambda\partial_t z(t,x(t))|$ along any prescribed
+$2$-Lipschitz curve. In \eqref{eq:exactindex} we shall do
+this along a curve of \eqref{eq:correctedvelocity} with
+label chosen for the output symbol.
+
+The upper bound in \eqref{eq:exactmeasure} follows from
+\eqref{eq:formobservation}. In fact for $\mu\ne0$, put
+$M=\mu(K)$, $m=m_r(\mu)>0$. For $1\le p\le2$ we have
+\begin{equation}\label{eq:exactupper}
+ \mathfrak A_p(\mu)
+ \lesssim_Q\lambda m^{1/4}
+        \big(1+\log(M/m)\big)^{1/p-1/2}.
+\end{equation}
+Normalize $\mathcal E_K(dz)=1$. By the spatial kernel bound
+$V_z\le C_Q\lambda$ with $C_Q\ge2$. Split the distribution
+integral at $a_*=\lambda(m/M)^{1/4}$. Below $a_*$ use
+the total mass, at cost at most
+$p^{-1/p}a_*M^{1/4}\le\lambda m^{1/4}$ in norm.
+Above it apply Hölder to $a\mu\{V_z>a\}^{1/4}$ with
+measure $da/a$ on $[a_*,C_Q\lambda]$. Passing from $L^2$
+to $L^p$ costs
+\[
+ \big(\log(C_Q(M/m)^{1/4})\big)^{1/p-1/2}
+     \lesssim_Q\big(1+\log(M/m)\big)^{1/p-1/2}.
+\]
+Now use \eqref{eq:formobservation}. For $\mathbf1_K\,dt$,
+$m=\min(\tau,r)$ and $M/m=\max(1,\lambda\tau)$. This gives
+the upper bound in \eqref{eq:exactindex}.
+
+For fixed small $\delta$, the flat graphs with
+$|K|=|I|=\delta\lambda^{-1/3}$ allow $\lambda\tau\to\infty$.
+Thus the lower bound for $p<2$ will rule out a uniform
+estimate with $W_\lambda(\tau)$ alone, even within the
+homogeneous scalar equation.
+
+\subsection{The scalar Cauchy problem on a fixed graph}\label{sec:exactconstruction}
+
+At any $s\in I$ prescribe $(z,\partial_t z)(s)=(h_0,h_1)$
+in $H^\infty\times H^\infty$, real or complex. We give
+the smooth construction to separate its constants from
+the uniform estimates. Write $H=H_q$. By
+\eqref{eq:normalized} and minimality,
+\[
+ \varrho^{-1}\partial_\alpha(\varrho H^{\alpha\beta})
+    =-U_q^\beta H^{\alpha\gamma}\partial_\alpha q_\gamma=0 .
+\]
+For $U=(\partial_tz,\partial_1z,\partial_2z)^T$ use
+$\partial_t U=A^i\partial_i U$, where
+\begin{equation}\label{eq:exactsym}
+ A^i=\begin{pmatrix}
+ -2H^{0i}/H^{00}&-H^{ij}/H^{00}\\
+ \delta_k^i&0
+ \end{pmatrix},\qquad
+ S=\begin{pmatrix}-H^{00}&0\\0&H^{kj}\end{pmatrix}.
+\end{equation}
+The lower block of $S$ is taken from the inverse spacetime
+metric. Since $H=m^{-1}+O(\varepsilon)$, $S$ is uniformly
+positive. The first row of $SA^i$ is $(2H^{0i},H^{ij})$,
+the first column its transpose and the remaining block
+zero. All fixed coefficient derivatives are bounded by
+smooth Sobolev regularity and \eqref{eq:solved}.
+
+For $R\ge1$ put $J_R=\chi_0(D_x/R)$ as in
+Section~\ref{sec:scales} and solve
+\begin{equation}\label{eq:exactregularize}
+ \partial_t U_R=J_R(A^i\partial_i J_R U_R),\qquad
+ U_R(s)=J_R(h_1,\partial_x h_0)^T .
+\end{equation}
+At fixed $R$ the operators are bounded and continuous in
+time on each $H^m$, $m\ge0$ integral. Successive approximation
+of the integral equation gives a solution on $I$ in both
+directions, by iteration on short intervals.
+
+For $w=\partial_x^\alpha U_R$, $|\alpha|\le m$, differentiate
+$\int w^* S w\,dx$. By self-adjointness and symmetry the
+principal spatial terms give
+\[
+ -\int (J_Rw)^*\partial_i(SA^i)J_Rw\,dx
+       +2\Re\langle[J_R,S]w,A^i\partial_i J_R w\rangle .
+\]
+The first absolute moment of the kernel gives
+$\|[J_R,S]\|_{2\to2}\lesssim R^{-1}\|\partial_x S\|_\infty$,
+which pays for $\|\partial_iJ_R\|_{2\to2}\lesssim R$.
+The $\partial_t S$ term and terms with a derivative on
+$A^i$ cost at most $C_{m,q}\|U_R\|_{H^m}^2$.
+Gronwall gives a bound independent of $R$ at each order.
+
+The residual for the unregularized system is
+\[
+ (J_R-1)(A^i\partial_i J_R U_R)
+       +A^i\partial_i(J_R-1)U_R .
+\]
+Its $C_I L^2_x$ norm is $O_q(R^{-1}\|U_R\|_{C_I H^2})$
+by $\|(J_R-1)f\|_2\lesssim R^{-1}\|\partial_x f\|_2$.
+For $Z=U_R-U_{R'}$ the same energy without cutoffs,
+with the difference of residuals as source, gives
+\[
+ \sup_I\|Z(t)\|_2\lesssim_{q,I}\|Z(s)\|_2+
+       \|(\partial_t-A^i\partial_i)Z\|_{L^1_I L^2_x}.
+\]
+Both terms tend to zero. Interpolation gives convergence
+in $C_I H^m$ at each fixed order. Pass to the equation
+and put $z=h_0+\int_s^t U_0(l)\,dl$.
+The lower rows give $U_i=\partial_i z$, and the first gives
+$\wave z=0$. The equation yields smoothness up to the faces.
+For uniform estimates we now use \eqref{eq:formenergy}.
+
+\subsection{Observation on a short window}\label{sec:exactwindow}
+
+Write
+\[
+ k_Q(y)=(2\pi)^{-2}\int e^{iy\cdot\zeta}Q_{\rm out}(\zeta)\,d\zeta,
+ \qquad Q_\lambda v(x)=\int k_Q(y)v(x-y/\lambda)\,dy .
+\]
+Take a real Schwartz function $V$ of unit $L^2$ norm
+with $|Q_{\rm out}(D_x)V(0)|=c_Q>0$. One can normalize
+any nonzero real or imaginary part of $k_Q(-\,\cdot\,)$.
+Given a $2$-Lipschitz curve $x(t)$ on $K$ and $s\in K$,
+set
+\[
+ V_\lambda(x)=\lambda V(\lambda(x-x(s))).
+\]
+Take data $(0,V_\lambda)$ at $s$. By \eqref{eq:formenergy}
+and $\mathcal I(I)\le1$ we have $1\le\mathcal E_K(dz)\le C$.
+
+Compare to $z_1=(t-s)V_\lambda$. Harmonicity gives
+\begin{equation}\label{eq:exactlinear}
+ \wave z_1=2H^{0i}\partial_i V_\lambda
+                +(t-s)H^{ij}\partial_{ij}V_\lambda .
+\end{equation}
+On $I\cap[s-cr,s+cr]$, $0<c\le1$, the $L^1_t L^2_x$
+norm of this source is at most $C_Q(2c+c^2)$ by scaling.
+The form $d(z-z_1)$ has zero trace at $s$ and zero curl.
+Apply \eqref{eq:formenergy} to it, then the spatial
+$L^2$ to $L^\infty$ kernel bound, to get
+\[
+ \|Q_\lambda\partial_t z(t)-Q_\lambda V_\lambda\|_\infty
+          \le C_Q c\lambda .
+\]
+At $x(s)$ the second term has modulus $c_Q\lambda$,
+and its spatial gradient is bounded by $C_Q\lambda^2$.
+Hence for $c>0$ sufficiently small,
+\begin{equation}\label{eq:exactvelocity}
+ |Q_\lambda\partial_t z(t,x(t))|\ge c_Q\lambda/2
+       \qquad(t\in K,\ |t-s|\le cr).
+\end{equation}
+
+For nonzero $\mu$ take a closed $r$-window carrying at
+least $m_r(\mu)/2$ and subdivide into $\lceil1/c\rceil$
+closed intervals of length at most $cr$. One carries mass
+at least $m_r(\mu)/(2\lceil1/c\rceil)$. Choose $s$ in
+its intersection with $K$. The estimate
+\eqref{eq:exactvelocity} holds on that intersection, even
+for a single atom at a face. This proves
+\eqref{eq:formlowergoal} and the lower bounds of
+\eqref{eq:exactmeasure} since $L^{4,2}$ controls $L^4$.
+Zero measure is immediate. For every measurable $D\subset K$
+the exact order for $\mathbf 1_D\,dt$ is therefore
+\[
+ \lambda\sup_a |D\cap[a,a+r]|^{1/4}.
+\]
+For an interval this equals $W_\lambda(|D|)$.
+For example, take $D$ to be a union of $M$ intervals of
+length $r/M$ separated by gaps larger than $r$ inside $K$.
+Its measure is $r$ but its cost is smaller than that of
+one interval of length $r$ by a factor of order $M^{-1/4}$.
+
+\subsection{Projected velocity of a packet}\label{sec:exactsector}
+
+For \eqref{eq:exactindex} we need coherence on longer
+intervals. Take either sign $\sigma$ in \eqref{eq:wave}.
+Write $\xi=\sigma\lambda a\omega$, $d\xi=\lambda^2 a\,da\,d\omega$,
+and $Q=Q_{\rm out}(\xi/\lambda)$ in this calculation.
+Choose $0<a_1<a_2$ and an arc about $\omega_0$ so that
+$|Q|$ is bounded below on their product. Fix the radial
+cutoff $\chi$ equal to one on $[a_1,a_2]$. Keep the
+phases of Proposition~\ref{prop:wave} on the whole of $I$.
+
+Set $\Phi=\Phi_\sigma$ and $\eta_0=\varepsilon+\delta$.
+By \eqref{eq:tracesymbol} and \eqref{eq:tail}, including
+both terms in $d(h_c C_{{\rm ph},\sigma})$,
+\[
+ |\partial_x\Phi-\xi|/\lambda+
+       |-\sigma\partial_t\Phi/\lambda-a|\lesssim_Q\eta_0 .
+\]
+Indeed $E_1/M_c$ is bounded. Uniformly on this sector,
+\begin{equation}\label{eq:exactproject}
+ i\sigma Q_\lambda\partial_t(e^{i\Phi}/\lambda)
+        =e^{i\Phi}\big(aQ+O_Q(\eta_0)\big).
+\end{equation}
+In the convolution the change in phase from $x$ to
+$x-y/\lambda$ is $-y\cdot\xi/\lambda+O_Q(\eta_0|y|)$.
+Evaluate the time row at the translated point and integrate,
+using $\int(1+|y|)|k_Q(y)|\,dy<\infty$. This argument
+allows a large value of the phase correction itself.
+
+Fix any curve $x(t)$ of \eqref{eq:correctedvelocity}
+at this label $\omega_0$ and put $t_0=\min K$.
+For $0<\gamma\le c_0$ in the chosen arc take a smooth
+nonnegative bump $g_\gamma$ supported on $a_1<a<a_2$
+and oriented angles in $(\gamma/2,\gamma)$ from $\omega_0$.
+Rescale fixed bumps in the two variables and normalize
+in $L^2_\xi$. Thus $\|g_\gamma\|_1\simeq_Q\lambda\sqrt\gamma$.
+Set
+\[
+ (f_\gamma)_\sigma=g_\gamma\,
+       e^{-i\Phi(t_0,x(t_0),\xi)}\frac{\overline Q}{|Q|},
+ \qquad (f_\gamma)_{-\sigma}=0 ,
+\]
+extending by zero. For $0<d\le\tau$ with
+$\lambda d\gamma^2\le c_0^2$,
+\begin{equation}\label{eq:exactpacket}
+ \Re\big(i\sigma Q_\lambda\partial_t\psi_{f_\gamma}
+              (t,x(t))\big)\gtrsim_Q\lambda\sqrt\gamma
+        \qquad(t_0\le t\le t_0+d).
+\end{equation}
+Indeed $\Phi=\sigma\lambda a\widetilde u(t,x,\omega)$.
+By \eqref{eq:coherence} the phase difference on the curve
+is at most $C_Q\lambda d\gamma^2$ in modulus.
+Fix $c_0$ so this is at most $\pi/3$. In
+\eqref{eq:exactproject} the main amplitude after modulation
+is $a|Q|$. The integrated error is bounded by
+$C_Q\eta_0\|g_\gamma\|_1$ and is absorbed for small $\eta_0$.
+This is a relative estimate even on the narrowest sector.
+
+On the flat graph $x(t)=x(t_0)+(t-t_0)\omega_0$, and the
+phase difference is exactly
+$\sigma\lambda a(t-t_0)(\omega\cdot\omega_0-1)$.
+The input $f_\gamma$ now gives an exact wave with
+$\|d\psi_{f_\gamma}(t)\|_2^2=2\|a g_\gamma\|_2^2\simeq_Q1$
+by Plancherel with Euclidean component norm. Taking $\gamma=c_0\min(1,(\lambda d)^{-1/2})$
+gives $\lambda\sqrt\gamma\,d^{1/4}\simeq_Q W_\lambda(d)$.
+To obtain the logarithmic factor for the smaller indices
+we use several disjoint sectors.
+
+\subsection{One choice of signs and one exact wave}\label{sec:exactsum}
+
+Write $W=W_\lambda(\tau)$ and
+$N_0=1+\lfloor\log_{16}^+(\lambda\tau)\rfloor$.
+For $0\le i<N_0$ put
+\begin{equation}\label{eq:exactscales}
+\begin{aligned}
+ d_i&=\min(\tau,16^i r),\qquad J_i=[t_0,t_0+d_i],\\
+ \gamma_i&=c_0\,4^{-i},\qquad
+ \ell_i=c_1\lambda 2^{-i}/\sqrt{N_0}.
+\end{aligned}
+\end{equation}
+Here $\log_{16}^+ x=\max(0,\log_{16}x)$ and $c_1>0$ is
+a small fixed constant. Thus $\lambda d_i\gamma_i^2\le c_0^2$
+and $\ell_i d_i^{1/4}=c_1 W/\sqrt{N_0}$, also when $\tau<r$.
+The transverse scales $(\lambda\gamma_i)^{-1}$ are at most
+$C_Q\max(r,\sqrt{r\tau})\lesssim_Q M_c^{-1}$, with the
+same $M_c=2^{\lfloor2j/3\rfloor}$ on all of $I$.
+The sectors are disjoint since $\gamma_{i+1}=\gamma_i/4$.
+For independent uniform signs $\epsilon_i$ set
+\[
+ f=N_0^{-1/2}\sum_{i=0}^{N_0-1}\epsilon_i f_{\gamma_i},
+ \qquad \|f\|_2=1 .
+\]
+For $t\in J_i$ and fixed other signs, one of the two choices
+of $\epsilon_i$ gives
+$|Q_\lambda\partial_t\psi_f(t,x(t))|>\ell_i$.
+Indeed half the difference of the two values has modulus
+greater than $\ell_i$ by \eqref{eq:exactpacket} for small
+$c_1$. Integrate the probability on each $J_i$. There is
+one realization with
+\begin{equation}\label{eq:exactsigns}
+ \sum_i\frac{|\{t\in J_i:
+        |Q_\lambda\partial_t\psi_f(t,x(t))|>\ell_i\}|}{d_i}
+       \ge N_0/2 .
+\end{equation}
+
+Fix this input. Prescribe the traces of $\psi_f$ for a
+complex homogeneous wave $z$ at the single $t_*$ of
+Section~\ref{sec:anchor}, possibly outside $K$.
+These are Schwartz data. Indeed at $t_*$,
+\[
+ e^{i\Phi_\sigma}=e^{ix\cdot\xi}e^{ih_c C_{{\rm ph},\sigma}},
+ \qquad Y_{\rm sp}=\eta,\quad
+ Y_0=-\mathfrak h(t_*,x,\eta),\qquad \eta=\sigma\xi/\lambda .
+\]
+At fixed graph and frequency all spatial and frequency
+derivatives of the second factor and of $\partial_t\Phi_\sigma$
+are bounded on the input support. For this use
+$\mathcal C=Y(U_v)$, $\partial_tY_{\rm sp}=\partial_xY_0$
+and differentiate $Y_0=-\mathfrak h(t,x,Y_{\rm sp})$
+once in time. The coefficients and $h_c$ have bounded
+derivatives by \eqref{eq:solved} and Section~\ref{sec:scales}.
+Since $f$ is smooth and compactly supported, integration
+by parts in $\xi$ gives the assertion after any spatial
+differentiation.
+
+Apply Section~\ref{sec:exactconstruction}. Put $G=d(z-\psi_f)$.
+We have $G(t_*)=0$ and $\mathcal LG=(-\wave\psi_f,0)$.
+By \eqref{eq:tracematrix}, \eqref{eq:wavebound} and
+\eqref{eq:formenergy} on $I$,
+\begin{equation}\label{eq:exactresidual}
+ \mathcal E_I(dz)\lesssim_Q1,\qquad
+ \mathcal E_I(G)\lesssim_Q\delta .
+\end{equation}
+Here the wave error includes every spatial output on $I$.
+Only now do we restrict to $K$ and project.
+
+\subsection{The levels retained by a real wave}\label{sec:exactlevels}
+
+By \eqref{eq:formgrid} and \eqref{eq:exactresidual},
+$D(t)=\|Q_\lambda G(t)\|_\infty$ satisfies
+$\|D\|_{L^{4,2}(K,dt)}\lesssim_Q\delta W$. Let
+\[
+ h_i=d_i^{-1}|\{t\in J_i:D(t)>\ell_i/2\}|.
+\]
+Integrate over the disjoint level intervals
+$(\ell_i/4,\ell_i/2)$ in the distribution norm. We get
+\begin{equation}\label{eq:exactloss}
+ \frac{c_1^2 W^2}{N_0}\sum_i\sqrt{h_i}
+   =\sum_i\ell_i^2\sqrt{d_i h_i}
+   \lesssim\|D\|_{L^{4,2}(K,dt)}^2
+   \lesssim_Q\delta^2 W^2 .
+\end{equation}
+The time intervals may overlap. Since $h_i\le\sqrt{h_i}$,
+decreasing $\delta$ gives $\sum_i h_i\le N_0/4$.
+Thus \eqref{eq:exactsigns} holds for the exact wave with
+levels $\ell_i/2$ and right side $N_0/4$.
+
+An ordinary $L^4$ bound alone would be insufficient for
+this step. The function $D_*(t)=\max_i\ell_i\mathbf1_{J_i}(t)$
+would give every $h_i=1$, although
+\[
+ \|D_*\|_4^4\le\sum_i\ell_i^4d_i=c_1^4W^4/N_0 .
+\]
+This tests the inference from the time norm alone.
+
+Write $z=z_1+iz_2$ with real $z_1,z_2$. Since $Q_\lambda$ is
+complex linear, $Q_\lambda\partial_t z=Q_\lambda\partial_t z_1
++iQ_\lambda\partial_t z_2$ even for a complex symbol. At least
+one of them exceeds $\ell_i/4$ in modulus wherever the
+sum exceeds $\ell_i/2$. Hence one fixed real wave $z_0$
+among the two satisfies
+\[
+ g_i=d_i^{-1}|\{t\in J_i:
+     |Q_\lambda\partial_t z_0(t,x(t))|>\ell_i/4\}|,\qquad
+ \sum_i g_i\ge N_0/8 .
+\]
+Integrate on $(\ell_i/8,\ell_i/4)$ for each $i$. Uniformly
+for $1\le p\le2$, since $0\le g_i\le1$,
+\begin{equation}\label{eq:exactreal}
+\begin{aligned}
+ \|Q_\lambda\partial_t z_0(t,x(t))\|_{L^{4,p}(K,dt)}^p
+   &\gtrsim\sum_i\ell_i^p(d_i g_i)^{p/4}\\
+   &\ge (c_1 W/\sqrt{N_0})^p\sum_i g_i .
+\end{aligned}
+\end{equation}
+Now $0<\mathcal E_K(dz_0)\lesssim_Q1$ and
+$N_0\simeq1+\log^+(\lambda\tau)$. This proves
+\eqref{eq:exactindex} and completes Theorem~\ref{thm:exactwaves}.
+
+The same wave tests every grid of Section~\ref{sec:formcount}.
+For $v_k=\sup_{K\cap C_k}V_z$ and $1\le p\le2$,
+\begin{equation}\label{eq:exactgrid}
+ \sup_z\frac{\|v\|_{\ell^{4,p}}}{\mathcal E_K(dz)}
+   \simeq_Q\lambda\big(1+\log^+(\lambda\tau)\big)^{1/p-1/2}.
+\end{equation}
+For the upper bound use \eqref{eq:exactupper} with one
+unit mass at a maximizing time per nonempty intersection.
+Then $1\le m_r\le3$ and $M\le2+\lambda\tau$.
+For the lower bound every time level set has length at
+most $\min(r,\tau)$ times the number of cells above the
+level. Apply \eqref{eq:exactreal}.
+
+These tests concern the linear equation on a given graph.
+The next step towards \eqref{eq:goal} is to pass from
+\eqref{eq:slopeone} to estimates of the dyadic components
+of $\Theta(e_a,e_b)$ starting at a time face.

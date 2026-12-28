@@ -1,0 +1,283 @@
+\section{Angular length of a phase strip}\label{sec:angles}
+
+Throughout this section assume \eqref{eq:slab} and use
+the single phase constructed in Sections~\ref{sec:eikonal}
+and~\ref{sec:error}. Interchange the two events if necessary
+and put
+\[
+ T_0=t-s\ge0,\qquad R=|x-y|,\qquad \mathfrak d=T_0+R>0 .
+\]
+Write $\Delta$ for the value at $(t,x)$ minus that at $(s,y)$
+with the same label. Parametrize $\omega\in\mathbb S^1$ by arc
+length $\theta$ and use a prime for an angular derivative.
+In particular $\omega''=-\omega$. Write
+$f_0(\theta)=\Delta\widetilde u(\omega(\theta))$.
+
+\begin{proposition}[Angular length]\label{prop:strip}
+For every $\nu>0$,
+\begin{equation}\label{eq:strip}
+ |\{\theta:|f_0(\theta)|\le\nu\}|
+      \lesssim \min\{1,\sqrt{\nu/\mathfrak d}\}.
+\end{equation}
+The constant is uniform in the two events, the interval,
+the frequency and the higher smooth norms.
+\end{proposition}
+
+We first prove the range $\nu\ge\lambda^{-1}$ needed for
+dispersion. In that range we can treat the correction as an
+error. To reach all widths we shall use the particular form
+of the correction in the transport of the labels.
+
+\subsection{The displacement at the earlier time}\label{sec:displacement}
+Consider the coarse ray $\dot X(l)=w(l,X(l),\omega)$ with
+$X(t)=x$. The normalization in \eqref{eq:velocity} uses the
+coordinate time $l$ along this ray. Let $\eta_0=\varepsilon+\delta$.
+By \eqref{eq:flowbounds}, \eqref{eq:budgets} and
+\eqref{eq:angularfirst},
+\[
+ \int_I\|\partial_x w\|_\infty\,dl\lesssim\delta,\qquad
+ \|w-\omega\|_{L^\infty_{t,x}C^1_\theta}\lesssim\eta_0 .
+\]
+The derivative with fixed terminal point satisfies
+\[
+ \dot X'=(\partial_x w)X'+\partial_\theta w,\qquad X'(t)=0 ,
+\]
+with the partial derivative of $w$ taken at fixed spacetime
+position. Gronwall gives $|X'(l)|\lesssim t-l$. Substituting
+this into the integral equation gives
+\begin{equation}\label{eq:foot}
+ d_0=X(s)-y=x-y-T_0\omega+\mathfrak r,\qquad
+ \|\mathfrak r\|_{C^1_\theta}\lesssim\eta_0 T_0 .
+\end{equation}
+Indeed the contribution of $\partial_x w$ to the derivative
+error is bounded by $C\delta T_0$. The ray may pass through
+the initial slice $t_*$.
+
+Let $\mathcal Z=\partial_\eta\mathcal U$ at $\eta=\omega$,
+written as a column. By \eqref{eq:labels} this vector is constant
+on the ray. At time $s$ integrate along a spatial segment to get
+\[
+ \Delta\mathcal Z=\overline B d_0,\qquad
+ \overline B=\int_0^1 B^*(s,y+r d_0,\omega)\,dr=I_2+O(\delta).
+\]
+Euler's identity and the angular chain rule at the two fixed
+events give separately
+\[
+ \Delta u=\omega\cdot\Delta\mathcal Z,\qquad
+ (\Delta u)'=\omega'\cdot\Delta\mathcal Z .
+\]
+In particular there is no derivative on the averaged matrix.
+For $O_\theta=(\omega,\omega')$, $A=O_\theta^T\overline B O_\theta$ and
+$g_1=\Delta(h_c c)$ we have
+\begin{equation}\label{eq:polar}
+ \binom{f_0}{f_0'}=
+ A\binom{p_\parallel}{p_\perp}+\binom{g_1}{g_1'},\qquad
+ \binom{p_\parallel}{p_\perp}=O_\theta^T d_0,\qquad A=I_2+O(\delta).
+\end{equation}
+
+The straight spacetime segment joining the events gives, by
+\eqref{eq:coarse} and \eqref{eq:angularfirst},
+\begin{equation}\label{eq:segment}
+ \|g_1\|_{C^1_\theta}\lesssim \mathfrak d
+   \min\left\{\varepsilon M_c^{-1/3},
+       \left(\frac{\mathcal I([s,t])}{M_c T_0}\right)^{1/2}\right\}
+       \quad (T_0>0).
+\end{equation}
+For the second bound use Cauchy--Schwarz in the segment
+parameter. It depends only on the integral of $B^2$ between
+the events and permits any number of concentrations. The first
+bound holds also for $T_0=0$. At the endpoints separately we
+have $\|h_c c\|_{C^1_\theta}\lesssim\varepsilon M_c^{-4/3}$
+by \eqref{eq:tail} and Section~\ref{sec:optical}. Taking the
+geometric mean with the first bound in \eqref{eq:segment} gives
+\begin{equation}\label{eq:width}
+ \|g_1\|_{C^1_\theta}\lesssim\varepsilon\sqrt{\mathfrak d}\,M_c^{-5/6}
+  \lesssim\varepsilon\sqrt{\mathfrak d\,\nu}
+       \qquad(\nu\ge\lambda^{-1}).
+\end{equation}
+Here $\lambda\le2M_c^{3/2}$, including $M_c=1$.
+
+\subsection{Eliminating the longitudinal component}\label{sec:elimination}
+
+We give the argument in a form that will also apply to a
+second choice of displacement. Use \eqref{eq:foot} and
+\eqref{eq:polar} with $A=I_2+O(\eta_0)$ and allow
+$\|g_1\|_{C^1_\theta}\lesssim\eta_0\sqrt{\mathfrak d\,\nu}$.
+These are the only hypotheses in this subsection.
+
+
+
+Put $z=\nu/\mathfrak d$. We can assume $z\le1/64$, since the
+whole circle suffices otherwise. Then
+\[
+ f_0=(x-y)\cdot\omega-T_0+O(\eta_0\mathfrak d),\qquad
+ p_\perp=(x-y)\cdot\omega'+\omega'\cdot\mathfrak r .
+\]
+Choose the smallness so that the first error and the $C^1$
+norm of $\omega'\cdot\mathfrak r$ are at most $\mathfrak d/64$.
+A nonempty strip forces $R\ge31\mathfrak d/64$, excluding
+$x=y$. Measure $\theta$ from $(x-y)/R$ on $[-\pi,\pi]$.
+Every strip point satisfies
+$R\cos\theta\ge T_0-\mathfrak d/32$, hence $\cos\theta\ge-1/4$.
+
+On $|\theta|\le\pi/3$,
+\[
+ p_\perp=-R\sin\theta+O_{C^1}(\eta_0 T_0),\qquad
+ p_\perp'\le-R/2+\mathfrak d/64<-\mathfrak d/5 .
+\]
+The term $-T_0\omega$ drops out identically. The unique zero of
+$p_\perp$ on this arc is within $C\eta_0 T_0/R$ of zero angle.
+On either adjoining arc up to $\cos\theta=-1/4$ we have
+$|p_\perp|>\mathfrak d/3$ with sign opposite to $\theta$.
+Thus in $\cos\theta\ge-1/4$ the region
+$|p_\perp|\le\mathfrak d\sqrt z$ is one interval of length at
+most $10\sqrt z$. This argument allows the zero to move with
+the events. At equal times the small strip lies outside the
+central arc.
+
+To deal with the two remaining arcs define
+\[
+ \beta_*=\frac{A_{21}}{A_{11}},\qquad
+ m_*=\frac{\det A}{A_{11}},\qquad
+ \mu_*=\exp\left(-\int_0^\theta\beta_*(l)\,dl\right).
+\]
+Here $|\beta_*|\lesssim\eta_0$, $m_*\ge1/2$ and
+$1/2\le\mu_*\le2$ after decreasing the smallness thresholds.
+Subtract $\beta_*$ times the first row in \eqref{eq:polar}
+from the second. This gives
+\begin{equation}\label{eq:elimination}
+ (\mu_* f_0)'=\mu_*\big(m_*p_\perp+g_1'-\beta_*g_1\big).
+\end{equation}
+We can arrange $|g_1'-\beta_*g_1|\le\mathfrak d\sqrt z/4$.
+On each remaining arc the derivative in \eqref{eq:elimination}
+has fixed sign and modulus at least $\mathfrak d\sqrt z/8$.
+At any two strip points on the same arc the values of
+$\mu_* f_0$ differ by at most $4\nu$. Integrating between
+them bounds their separation by $32\sqrt z$, even if the strip
+has gaps. Adding the three lengths proves \eqref{eq:strip}
+whenever \eqref{eq:width} holds, in particular \eqref{eq:stripgoal}.
+
+
+\subsection{Transport of the corrected labels}\label{sec:correctedlabels}
+For narrower strips the right hand side of \eqref{eq:width}
+need no longer suffice. Instead we compute the velocity
+transporting the labels of the full homogeneous phase
+$\mathcal F=\mathcal U+h_c\mathcal C$. At $\eta=\omega$,
+Section~\ref{sec:optical} gives
+\begin{equation}\label{eq:correctedlabels}
+ \widehat{\mathcal Z}=\partial_\eta\mathcal F
+     =\mathcal Z+h_c B^* W,\qquad W=U_v^{\rm sp}-U_v^0w.
+\end{equation}
+Use $G=\partial_x w$ and $\mathcal T=\partial_t+w\cdot\partial_x$.
+With $r_0=\eta_0 M_c^{-1/3}$, \eqref{eq:slab}, \eqref{eq:tail}
+and \eqref{eq:budgets} give
+\[
+ |dh_c|+M_c|h_c|+E_1/M_c\lesssim r_0,\qquad
+ P_*\lesssim M_c^{1/2},\qquad P_*r_0^2\lesssim\eta_0^2 M_c^{-1/6}.
+\]
+The estimates \eqref{eq:flowbounds} through order two and
+\eqref{eq:angularfirst} imply
+\[
+\begin{aligned}
+ |W|+|W'|+|w'|&\lesssim1,\\
+ |dW|+|G|+P_*^{-1}(|dW'|+|G'|)&\lesssim E_1,\\
+ |B^*-I_2|+P_*^{-1}|(B^*)'|
+  +M_c^{-1}(|\partial_x B^*|+P_*^{-1}|\partial_x(B^*)'|)&\lesssim\delta .
+\end{aligned}
+\]
+Indeed $U_v$ is independent of the label, $|dU_v|\lesssim A_c$
+and $P_*^{-1}\partial_\theta$ is a bounded combination of the
+scaled label derivatives on the circle.
+
+Factor $\widehat B=\partial_x\widehat{\mathcal Z}=B^*(I_2+E)$.
+Column $j$ of $E$ is
+\[
+ W\partial_j h_c+h_c\big((B^*)^{-1}(\partial_j B^*)W+\partial_j W\big).
+\]
+Thus $|E|\lesssim r_0$ and $|E'|\lesssim P_*r_0$.
+Applying \eqref{eq:labels} to \eqref{eq:correctedlabels} gives
+\[
+ \mathcal T\widehat{\mathcal Z}=B^*R_1,\qquad
+ R_1=W\mathcal T h_c+h_c(\mathcal TW-GW).
+\]
+Since $(\mathcal T h_c)'=w'\cdot\partial_x h_c$ and
+$(\mathcal TW)'=\mathcal TW'+w'\cdot\partial_xW$,
+\[
+ |R_1|\lesssim r_0,\qquad
+ |R_1'|\lesssim r_0+|h_c|P_* E_1\lesssim r_0+P_*r_0^2 .
+\]
+Cancel $B^*$ in the transport equation before differentiating.
+The velocity
+\begin{equation}\label{eq:correctedvelocity}
+ \widehat w=w-(I_2+E)^{-1}R_1,\qquad
+ (\partial_t+\widehat w\cdot\partial_x)\widehat{\mathcal Z}=0
+\end{equation}
+then satisfies, uniformly in spacetime,
+\begin{equation}\label{eq:correctedsmall}
+ |\widehat B-I_2|+\|\widehat w-\omega\|_{C^1_\theta}\lesssim\eta_0 .
+\end{equation}
+Indeed the derivative of the inverse costs at most
+$C|E'||R_1|\lesssim P_*r_0^2$ in the velocity. The bound
+$P_*r_0$ alone would allow growth with the frequency.
+We make no assertion that $(1,\widehat w)$ is null.
+
+\subsection{Double zeros}\label{sec:doublezeros}
+At fixed time and label the map $x\mapsto\widehat{\mathcal Z}$
+is a global diffeomorphism. Its difference from the identity has
+Lipschitz constant less than $1/2$, so inversion is a contraction
+problem on $\mathbb R^2$. Define $\widehat X(l,\omega)$ by
+\[
+ \widehat{\mathcal Z}(l,\widehat X(l,\omega),\omega)
+       =\widehat{\mathcal Z}(t,x,\omega).
+\]
+It satisfies $\dot{\widehat X}=\widehat w$ and
+$\widehat X(t,\omega)=x$ in the same graph coordinates.
+To differentiate with respect to the label, first differentiate
+the transport equation \eqref{eq:correctedvelocity} at fixed
+spacetime position. The source for $\widehat{\mathcal Z}'$
+is $-\widehat B\widehat w'$. Integrating along the curve and
+differentiating the defining identity at $s$ gives
+\begin{equation}\label{eq:correctedfoot}
+ \widehat B(s,\widehat X(s,\omega),\omega)\widehat X'(s,\omega)
+   =-\int_s^t(\widehat B\widehat w')(l,\widehat X(l,\omega),\omega)\,dl .
+\end{equation}
+By \eqref{eq:correctedsmall} the displacement
+$\widehat X(s,\omega)-y$ satisfies \eqref{eq:foot}. This uses
+no quantitative estimate for $\partial_x\widehat w$ or
+$\partial^2 h_c$.
+
+Now apply Euler's identity to $\mathcal F$ and average
+$\widehat B$ from $y$ to $\widehat X(s,\omega)$ at time $s$.
+We recover \eqref{eq:polar} with this new displacement,
+$A=I_2+O(\eta_0)$ and $g_1=0$. The argument of
+Section~\ref{sec:elimination} applies at every width. This
+completes the proof of Proposition~\ref{prop:strip}.
+
+In particular $f_0=f_0'=0$ at $\omega_0$ precisely when
+$y=\widehat X(s,\omega_0)$. At such a point, differentiating
+$f_0'=\omega'\cdot\Delta\widehat{\mathcal Z}$ gives
+\[
+ f_0''(\omega_0)=\omega_0'\cdot
+ \widehat B(s,y,\omega_0)\widehat X'(s,\omega_0)
+          =-T_0+O(\eta_0 T_0) .
+\]
+Here $\omega_0'$ is the positive unit tangent. The angular
+derivatives of the label at the common point cancel. More
+generally, in either time order, for events on the same curve
+at $\omega_0$ let $\alpha=\angle(\omega,\omega_0)\in[0,\pi]$.
+We have
+\begin{equation}\label{eq:coherence}
+ \Delta\widetilde u(\omega)=(t-s)(\omega\cdot\omega_0-1)
+                         +O(\eta_0 |t-s|\alpha^2).
+\end{equation}
+Indeed \eqref{eq:correctedfoot} and \eqref{eq:correctedsmall}
+give, by integration on the shorter arc,
+\[
+ \widehat X(s,\omega)-\widehat X(s,\omega_0)
+     =(t-s)(\omega_0-\omega)+O(\eta_0|t-s|\alpha).
+\]
+Averaging $\widehat B$ along this displacement gives the same
+expansion for $\Delta\widehat{\mathcal Z}(\omega)$.
+Contract with $\omega'$ and integrate once more, using
+$f_0(\omega_0)=0$. This also proves \eqref{eq:coherence}
+at coincident events.

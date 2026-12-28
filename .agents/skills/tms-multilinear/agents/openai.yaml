@@ -1,0 +1,4 @@
+interface:
+  display_name: "Geometric Multilinear Estimates"
+  short_description: "Derive cap gains and verify dyadic summation"
+  default_prompt: "Use $tms-multilinear to check the cap gain before and after angular summation."

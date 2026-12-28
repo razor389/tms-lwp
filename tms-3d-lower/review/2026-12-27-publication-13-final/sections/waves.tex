@@ -1,0 +1,281 @@
+\section{Comparison waves and their Cauchy data}\label{sec:waves}
+
+There are two times in the construction. The time $t_*$ in
+\eqref{eq:common-time} is chosen to control the Hessian of every
+optical function on $I$. The time $s$ at which we prescribe data
+may be chosen later, for instance after taking a spacetime
+average of a one-form. We keep the same phases for every $s\in I$.
+
+Use the hypotheses of Proposition~\ref{prop:operators}, including
+\eqref{eq:op-scales} and small $E,D$. Fix $0<b_0<b_1$ and a
+real radial $\vartheta\in C^\infty_c(\mathbb R^3\setminus\{0\})$
+equal to one on $b_0\le|\zeta|\le b_1$. Constants may also
+depend on this band and profile. Put $\zeta=\xi/\lambda$.
+In \eqref{eq:op-pair} take $\theta=1$ and display the sign
+of the phase as a superscript. For
+$f=(f_+,f_-)\in L^2_\xi\oplus L^2_\xi$ put
+\begin{equation}\label{eq:wave-rows}
+ \begin{aligned}
+ \psi_f(t)&=\lambda^{-1}\sum_{\epsilon=\pm1}
+       \mathcal T_1^\epsilon[\vartheta(\zeta)] f_\epsilon,
+ &\|f\|_2^2&=\sum_{\epsilon=\pm1}\|f_\epsilon\|_{L^2_\xi}^2,\\
+ \mathcal A_t f&=(\lambda\psi_f,\mathrm i\partial_t\psi_f)(t),
+ &\mathcal B_t f&=(\mathcal A_t f,\partial_x\psi_f(t)).
+ \end{aligned}
+\end{equation}
+We use complex Hilbert adjoints for $d\xi$ and $dx$. The factor
+$\mathrm i$ makes the velocity entry of the amplitude real.
+
+\subsection{The gradient and the wave operator}\label{subsec:wave-cost}
+
+\begin{proposition}\label{prop:waves}
+For every $f$, $\psi_f\in C(I,H^1_x)\cap C^1(I,L^2_x)$, and
+uniformly through both faces,
+\begin{equation}\label{eq:wave-bounds}
+ \begin{aligned}
+ \sup_I\|\mathcal B_t f\|_2&\lesssim_\vartheta\|f\|_2,\\
+ \|\wave\psi_f\|_{L^1_I L^2_x}
+ &\lesssim_\vartheta\big(D+(\lambda/M)\mathcal J\big)\|f\|_2 .
+ \end{aligned}
+\end{equation}
+These estimates include the entire spatial output.
+\end{proposition}
+
+\begin{proof}
+All spacetime differentiations under the integral hold locally
+by smoothness and compact frequency support. For each sign the
+column of amplitudes for $\mathcal B_t$ is $\vartheta B_\epsilon$,
+where we compare
+\begin{equation}\label{eq:wave-columns}
+ B_\epsilon=
+ \begin{pmatrix}1\\-\partial_t\Phi_\epsilon/\lambda\\
+                 \mathrm i\partial_x\Phi_\epsilon/\lambda\end{pmatrix},
+ \qquad
+ B_\epsilon^0=
+ \begin{pmatrix}1\\\epsilon|\zeta|\\\mathrm i\zeta\end{pmatrix}.
+\end{equation}
+Denote by $\mathcal B_t^0$ the operator with $B_\epsilon^0$ and
+the same exponential $e^{\mathrm i\Phi_\epsilon}$. In
+\eqref{eq:op-interpolation} we have
+\[
+ d\Phi_\epsilon=d\Psi+C\,dh+h\,dC .
+\]
+Each component of $dh$ and $h$ multiplies the output of a
+smooth column. By \eqref{eq:op-jets} the corresponding
+amplitudes $\vartheta C/\lambda,\vartheta dC/\lambda$
+have norms $|\cdot|_{9,M}$ bounded by $C_\vartheta$ and
+$C_\vartheta R$ respectively. Using the estimate there for
+$d\Psi$ and applying \eqref{eq:op-bounds} gives
+\begin{equation}\label{eq:wave-replacement}
+ \begin{aligned}
+ \|\mathcal B_t^0\|_{2\to2}&\lesssim_\vartheta1,\\
+ \|\mathcal B_t-\mathcal B_t^0\|_{2\to2}
+ &\lesssim_\vartheta E+D+\Lambda/M+\Lambda R/M^2
+ \lesssim_\vartheta E+D .
+ \end{aligned}
+\end{equation}
+Here we used \eqref{eq:height-bounds} and
+\eqref{eq:optical-integrals}. In particular the exponential
+has required no expansion in the height error.
+
+For the wave operator put $\eta=\epsilon\xi/\lambda$ and
+$\widetilde{\mathcal U}=\mathcal U+h\mathcal C$ at this label.
+Then $\Phi_\epsilon=\epsilon\lambda\widetilde{\mathcal U}$.
+In harmonic coordinates the amplitude for $\wave\psi_f$ is
+\begin{equation}\label{eq:wave-symbol}
+ \vartheta(\zeta)\left(
+ -\lambda H_q(d\widetilde{\mathcal U},d\widetilde{\mathcal U})
+ +\mathrm i\epsilon\,\wave\widetilde{\mathcal U}\right).
+\end{equation}
+The identities \eqref{eq:phase-identities} hold at $\eta$ with
+$u,c$ replaced by $\mathcal U,\mathcal C$ and all ray fields
+evaluated there. Indeed their two lines are homogeneous of
+degree two and one respectively.
+
+On the supporting annulus write $|G|_9$ for the suprema
+through order nine with $M^{-1}\partial_x,M\partial_\xi$,
+summed as in \eqref{eq:op-derivatives}. By
+\eqref{eq:height-bounds}, \eqref{eq:ray-estimates}
+and \eqref{eq:vertical-jets},
+\begin{equation}\label{eq:wave-smooth}
+ \begin{aligned}
+ |V|_9+|a_v|_9&\lesssim1,\qquad |S|_9\lesssim K,\qquad
+ |\partial^2 A|_9\lesssim\Lambda,\\
+ |d\mathcal C|_9&\lesssim R,\qquad
+ |\partial_{\alpha\beta}\mathcal C-
+ \delta_{\alpha0}\delta_{\beta0}a_v^2 V^0\partial_t^3 A|_9
+ \lesssim MR .
+ \end{aligned}
+\end{equation}
+Indeed $M\partial_\xi$ acts on the ray fields as
+$\epsilon(M\mathcal P_M/\lambda)\mathcal P_M^{-1}\partial_\eta$
+and $M\mathcal P_M/\lambda\le C_0$. Derivatives of the profile
+are bounded since $M\le\lambda$.
+
+For example the first term of the principal defect contributes
+to $\wave\psi_f$ the sum over signs of
+\[
+ \lambda a_q^2\,\partial_\alpha h\,\partial_\beta h\,
+ \mathcal T_1^\epsilon
+  [\vartheta(\zeta) V^\alpha V^\beta] f_\epsilon .
+\]
+Here $Vh=|\eta|b_v^{-1}L_vh$ in direction $\eta/|\eta|$.
+In the second term the contraction
+$d\mathcal C(V)=a_v^2 A_{VV}$ eliminates $S$ by $S(V,\cdot)=0$.
+Its smooth part $a_v^2 A_{VV}$ thus costs $\Lambda$, even
+when $K$ is larger. In the third and fourth terms keep
+$h\,\partial_\alpha h\,U_q^\beta$ and $h^2 H_q^{\alpha\beta}$
+outside the respective columns with $V^\alpha\partial_\beta\mathcal C$
+and $\partial_\alpha\mathcal C\,\partial_\beta\mathcal C$.
+By \eqref{eq:op-bounds} and the product rule in
+\eqref{eq:wave-smooth} the four operator norms, in order,
+are bounded by a constant times
+\[
+ \lambda\|dh\|_\infty^2,\quad
+ \lambda\|h\|_\infty\Lambda,\quad
+ \lambda\|h\|_\infty\|dh\|_\infty R,\quad
+ \lambda\|h\|_\infty^2 R^2 .
+\]
+Each is $O_\vartheta(\lambda\Lambda^2/M^2)$.
+
+In $\wave\widetilde{\mathcal U}$ the terms with
+$\mathcal C\,\partial^2 A$ and $\mathcal C\,\partial^2 h$
+have cancelled by the exact equation for $F$.
+Take $H_q^{\alpha\beta}$ and, where present,
+$\partial_\alpha h$ or $h$ outside. The columns with $S$,
+$d\mathcal C$ and the remainder in the second line of
+\eqref{eq:wave-smooth} then cost in total
+$O_\vartheta(K+\Lambda R/M)$. In the $00$ entry take out
+also $\partial_t^3 A$. The column with $a_v^2 V^0$ costs
+$O_\vartheta(1)$ and the remaining product is bounded by
+$C\Lambda(\Lambda+E^6)/M$ by \eqref{eq:height-bounds}.
+Consequently
+\begin{equation}\label{eq:wave-slice}
+ \|\wave\psi_f(t)\|_2\lesssim_\vartheta
+ \left(\frac{\lambda\Lambda^2}{M^2}+K+
+       \frac{\Lambda R}{M}+\frac{E^6\Lambda}{M}\right)\|f\|_2 .
+\end{equation}
+All rough factors here act by multiplication after the
+oscillatory integral. In particular the nine derivatives have
+fallen only on smooth amplitudes.
+
+The first coefficient in \eqref{eq:wave-slice} integrates to
+$(\lambda/M)\mathcal J$. By \eqref{eq:optical-integrals},
+$dK\lesssim D$, $\int_I\Lambda R/M\lesssim\mathcal J$ and
+$\int_I E^6\Lambda/M\le E^6D/M$. This proves the second
+estimate of \eqref{eq:wave-bounds}. The source is strongly
+measurable in $L^2_x$ by restriction to increasing balls.
+
+Finally $d\psi_f$ is locally $C^1$, has finite energy on every
+slice by \eqref{eq:wave-replacement} and satisfies
+$\mathfrak L(d\psi_f)=(\wave\psi_f,0)$. Lemma~\ref{lem:energy}
+on $I$ gives continuity of the gradient in $L^2_x$.
+Smoothness as in \eqref{eq:smooth-class} gives
+$\mathcal I(q,I)<\infty$. The bounds in \eqref{eq:wave-bounds}
+are independent of this mass. Integrating the continuous
+velocity in $L^2_x$, with equality verified on compact tests,
+gives the asserted regularity of $\psi_f$.
+\end{proof}
+
+\subsection{Prescribing two traces}\label{subsec:wave-inverse}
+
+Let $\Pi_l$ be the orthogonal spatial Fourier projection in
+$l$ components to $b_0\le|\xi|/\lambda\le b_1$. Only the
+prescribed data have this sharp cutoff. The profile in
+\eqref{eq:wave-rows} is smooth across both edges.
+
+\begin{lemma}\label{lem:wave-lift}
+For $\eta_*=C_\vartheta(E+D)$ with a suitable fixed constant,
+\begin{equation}\label{eq:wave-product}
+ \begin{gathered}
+ \sup_{t\in I}
+ \|\mathcal B_t\mathcal A_t^*-\mathcal M(D_x/\lambda)\|_{2\to2}
+ \le\eta_*,\\
+ \mathcal M(\zeta)=2\vartheta(\zeta)^2
+ \begin{pmatrix}1&0\\0&|\zeta|^2\\\mathrm i\zeta&0\end{pmatrix}.
+ \end{gathered}
+\end{equation}
+Put $\beta_0=\min(1,b_0)$ and suppose $\eta_*\le\beta_0^2$.
+On $\operatorname{ran}\Pi_2$ define
+\[
+ D_0=\operatorname{diag}(1,|D_x|/\lambda),\qquad
+ \mathcal G_s=\Pi_2\mathcal A_s\mathcal A_s^*\Pi_2 .
+\]
+For every $s\in I$, including either face, $\mathcal G_s$ is
+invertible there. For $d_s=(\lambda w_0,\mathrm i w_1)=\Pi_2 d_s$
+the minimum norm solution of $\Pi_2\mathcal A_s f=d_s$ obeys
+\begin{equation}\label{eq:wave-lift}
+ \begin{aligned}
+ f_s&=\mathcal A_s^*\Pi_2\mathcal G_s^{-1}d_s,\qquad
+       \|f_s\|_2\le\beta_0^{-1}\|d_s\|_2,\\
+ \Pi_5\mathcal B_s f_s&=(d_s,\partial_x w_0),\\
+ \|(1-\Pi_5)\mathcal B_s f_s\|_2
+       &\le\eta_*\|D_0^{-2}d_s\|_2 .
+ \end{aligned}
+\end{equation}
+Real $w_0,w_1$ give a real wave.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:wave-replacement}, replacing $B_\epsilon$ by
+$B_\epsilon^0$ in both factors costs $O_\vartheta(E+D)$ in the
+product. The direct sum pairs each sign only with itself.
+For that sign the adjoint conjugates the exponential and
+transposes the two real entries. Thus the product after
+replacement is the sum of
+$\mathcal K_1^\epsilon[G_\epsilon(\xi/\lambda)]$ with profiles
+\[
+ G_\epsilon(\zeta)=\vartheta(\zeta)^2 B_\epsilon^0
+                      (1,\epsilon|\zeta|).
+\]
+The identity of kernels follows first on compact spatial tests,
+then by boundedness. Apply the smooth multiplier comparison in
+\eqref{eq:op-bounds} entry by entry, using ten profile derivatives
+and $\tau\lesssim E$ from \eqref{eq:op-tail}. The odd entries in
+$\epsilon$ cancel in the sum of the multipliers. This gives
+\eqref{eq:wave-product}.
+
+On the projected space
+$\mathcal G_s=2D_0^2+R_s$ with $R_s$ self-adjoint of norm at
+most $\eta_*$. Hence $\mathcal G_s\ge\beta_0^2 I$ and its
+range is closed and dense. The formula for $f_s$ solves the
+equation orthogonally to $\ker(\Pi_2\mathcal A_s)$ and
+$\|f_s\|_2^2=\langle d_s,\mathcal G_s^{-1}d_s\rangle$.
+Spatial differentiation commutes with the projection of the
+first row, proving the equality for all five rows.
+
+For $y=\mathcal G_s^{-1}d_s$ multiply the equation on the left
+by $D_0^{-2}$ to obtain
+\[
+ (2I+D_0^{-2}R_s)y=D_0^{-2}d_s,\qquad
+ \|D_0^{-2}R_s\|\le\eta_*/\beta_0^2\le1 .
+\]
+Thus $\|y\|_2\le\|D_0^{-2}d_s\|_2$. Since
+$\mathcal M(D_x/\lambda)y$ is supported in the band,
+\eqref{eq:wave-product} gives the last line of
+\eqref{eq:wave-lift}, including the ball and all higher returns.
+
+Under $(\epsilon,\xi)\mapsto(-\epsilon,-\xi)$ the phase changes
+sign. The conjugate-linear isometries
+$f_\epsilon(\xi)\mapsto\overline{f_{-\epsilon}(-\xi)}$ and
+$(z_1,z_2)\mapsto(\overline z_1,-\overline z_2)$ intertwine
+$\Pi_2\mathcal A_s$, since the band and profile are even.
+For real data the second fixes $d_s$. Uniqueness of the
+minimum norm solution gives invariance under the first and
+hence reality of $\psi_{f_s}$ throughout $I$.
+\end{proof}
+
+Combining \eqref{eq:wave-bounds} and \eqref{eq:wave-lift} gives
+\begin{equation}\label{eq:wave-comparison}
+ \begin{aligned}
+ &\|d\psi_{f_s}(s)-(w_1,\partial_xw_0)\|_2
+       +\|\wave\psi_{f_s}\|_{L^1_I L^2_x}\\
+ &\hspace{3em}\lesssim_\vartheta
+       \big(E+D+(\lambda/M)\mathcal J\big)\|d_s\|_2 .
+ \end{aligned}
+\end{equation}
+The wave evolves without any spatial projection. To use this
+bound as a small error we shall also make
+$(\lambda/M)\mathcal J$ small after fixing the band.
+The estimates keep the original interval parameters when
+restricted to either side of $s$.

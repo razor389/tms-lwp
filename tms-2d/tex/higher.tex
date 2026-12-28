@@ -1,0 +1,768 @@
+\section{Higher covariant energies}\label{sec:higher}
+
+We prove \eqref{eq:sgnext}. In fact the top covariant
+derivative alone gives a homogeneous energy. Its evolution
+involves curvature, and the recovery of spatial derivatives
+must work on the same small data ball at every order.
+
+Take a smooth exact graph under \eqref{eq:framehyp}
+on a compact interval $J$ of positive length, in the chart
+\eqref{eq:chart}. Set
+\[
+ E=\sup_J\|q(t)\|_{H^{4/3}},\qquad
+ B(t)^2=\sum_{j\ge0}\mu_j\|P_j q(t)\|_\infty^2 .
+\]
+Write $\|q\|_{\dot H^a}=\||\xi|^a\widehat q\|_2$.
+Tensor norms use positive component sums and $dx$.
+Derivatives at the time faces are one-sided.
+
+\begin{theorem}[Higher energies]\label{thm:he}
+For $E\le e_*$ and every integer $m\ge1$ there are
+nonnegative $C^1$ energies such that
+\begin{equation}\label{eq:he}
+\begin{aligned}
+ \mathcal E_m^\circ&\simeq_m\|\bD^{m-1}\Theta\|_2^2
+                   \simeq_m\|q\|_{\dot H^m}^2,\\
+ \mathcal E_m&\simeq_m\|q\|_{H^m}^2,\\
+ |\partial_t\mathcal E|&\le C_m B^2\mathcal E
+    \qquad(\mathcal E=\mathcal E_m^\circ,\ \mathcal E_m).
+\end{aligned}
+\end{equation}
+The threshold depends only on the plane bounds and
+fixed cutoffs. The constants may also depend on $m$,
+uniformly in the interval and higher smooth norms.
+\end{theorem}
+
+The difference between the energies is the energy of
+the one-form $q$. We give a direct proof for the
+inhomogeneous norm before the homogeneous lower bound.
+
+\subsection{Commuting the Codazzi equations}\label{sec:hecomm}
+
+Put $H=H_q$, $V_k=\bD^{k-1}\Theta$ for $k\ge1$, with
+the outermost derivative first. For an ordered list
+$A$ of length $r\ge0$ define
+\[
+ P^r_{A\beta}=\bD^\nu(V_{r+1})_{A\nu\beta},\qquad
+ C^r_{A\mu\nu\beta}=\bD_\mu(V_{r+1})_{A\nu\beta}
+                    -\bD_\nu(V_{r+1})_{A\mu\beta}.
+\]
+Here $P^r$ denotes a trace. By \eqref{eq:gauss} and
+minimality $C^0=P^0=0$. For a covariant tensor $Z$ set
+\[
+ (\mathcal R_{\mu\alpha}Z)_D
+  =-\sum_{h=1}^{|D|}\bR^\lambda{}_{d_h\mu\alpha}
+                      Z_{D[h\to\lambda]} ,
+\]
+where only position $h$ in the list $D$ is replaced.
+By the commutator convention of Section~\ref{sec:slices},
+for $r\ge1$ and $|A|=r-1$,
+\begin{equation}\label{eq:hecomm}
+\begin{aligned}
+ P^r_{\alpha A\beta}
+   &=\bD_\alpha P^{r-1}_{A\beta}
+      +H^{\mu\nu}(\mathcal R_{\mu\alpha}V_r)_{A\nu\beta},\\
+ C^r_{\alpha A\mu\nu\beta}
+   &=\bD_\alpha C^{r-1}_{A\mu\nu\beta}
+       +(\mathcal R_{\mu\alpha}V_r)_{A\nu\beta}
+       -(\mathcal R_{\nu\alpha}V_r)_{A\mu\beta}.
+\end{aligned}
+\end{equation}
+Indeed commute the two outer derivatives in a parallel
+frame at the point. Metricity allows the trace through
+$\bD_\alpha$. The curvature acts on all $r+1$ slots,
+including the $r-1$ earlier derivative positions.
+
+\subsection{The first trace and curl}\label{sec:hetrace}
+
+Write $K=\Theta H\Theta$, $K_3=KH\Theta$ as matrices and
+$\tau=H^{\alpha\beta}K_{\alpha\beta}$.
+For $r=1$ the two slots give, by \eqref{eq:gauss},
+\[
+\begin{aligned}
+ -H^{\mu\nu}\bR^\lambda{}_{\nu\mu\alpha}\Theta_{\lambda\beta}
+    &=-(K_3)_{\alpha\beta}+(\tr_{\bg}\Theta)K_{\alpha\beta},\\
+ -H^{\mu\nu}\bR^\lambda{}_{\beta\mu\alpha}\Theta_{\nu\lambda}
+    &=-\tau\Theta_{\alpha\beta}+(K_3)_{\alpha\beta}.
+\end{aligned}
+\]
+The matrix cubes cancel. Since $\bD\Theta$ is symmetric,
+$C^1$ is also the commutator on $\Theta$ itself. Thus
+\begin{equation}\label{eq:hetrace}
+\begin{aligned}
+ \bD^\nu\bD_\alpha\Theta_{\nu\beta}
+   &=-(\Theta_{\rho\sigma}\Theta^{\rho\sigma})\Theta_{\alpha\beta},\\
+ C^1_{\alpha\mu\nu\beta}&=(\mathcal R_{\mu\nu}\Theta)_{\alpha\beta}.
+\end{aligned}
+\end{equation}
+The square in the first line is signed.
+
+More generally, iterating \eqref{eq:hecomm} gives
+contractions of $\bD^a\bR$ with $\bD^b\Theta$ for
+$a+b=r-1$. By Gauss and the product rule,
+\begin{equation}\label{eq:hecubic}
+ |P^r|+|C^r|\lesssim_r
+ \sum_{i+j+k=r-1}|\bD^i\Theta|\,|\bD^j\Theta|\,|\bD^k\Theta| .
+\end{equation}
+The indices in the sum are nonnegative. The sum
+is empty for $r=0$.
+
+\subsection{A check by differentiating the graph}\label{sec:hejet}
+
+At $p=0$ and a point with $q=0$, put
+$h_{\mu\nu}=\partial_{\mu\nu}F$. There $H$ is the flat
+inverse, $\Theta=h$ and $K=hHh$. Since
+$\partial_\alpha a_q=0$, $\partial_{\mu\alpha}a_q=-K_{\mu\alpha}$
+and $\partial_\mu\mathbf\Gamma^\lambda_{\alpha\nu}
+=h_\mu{}^\lambda h_{\alpha\nu}$ at the point,
+\begin{equation}\label{eq:hejet}
+\begin{aligned}
+ \bD_\mu\bD_\alpha\Theta_{\nu\beta}
+  ={}&\partial_{\mu\alpha\nu\beta}F-K_{\mu\alpha}h_{\nu\beta}\\
+     &-K_{\mu\nu}h_{\alpha\beta}-K_{\mu\beta}h_{\alpha\nu}.
+\end{aligned}
+\end{equation}
+Twice differentiating $H^{\mu\nu}\partial_{\mu\nu}F=0$
+in $\alpha,\beta$ gives
+$H^{\mu\nu}\partial_{\mu\alpha\nu\beta}F=2(K_3)_{\alpha\beta}$.
+Indeed the first variation of $H$ vanishes and its
+second derivative is
+$-h_\alpha{}^\mu h_\beta{}^\nu-h_\beta{}^\mu h_\alpha{}^\nu$.
+Taking the trace in \eqref{eq:hejet} recovers \eqref{eq:hetrace}.
+
+Take $F_0=c|x|^2/2$, $F_1=0$ near zero. The solved
+row gives $h=\operatorname{diag}(2c,c,c)$ at the
+origin and $P^1_{11}=-6c^3$. Instead take $F_0=0$,
+$F_1=c x_1$. Then only $h_{01}=h_{10}=c$ survive at
+the origin and $P^1_{10}=2c^3$. Multiply both data
+sets by a fixed smooth compact cutoff equal to one
+near zero. For small $c$ these are exact initial jets
+by Theorem~\ref{thm:sgexist}.
+
+\subsection{Contraction with the full frame}\label{sec:heforms}
+
+Fix $r=m-1$ and write $W=V_m$. For
+$I=(i_1,\ldots,i_r)\in\{0,1,2\}^r$, $0\le b\le2$ use
+Proposition~\ref{prop:frame} and put
+\begin{equation}\label{eq:heforms}
+ (G_{I,b})_\nu=W_{\alpha_1\ldots\alpha_r\nu\beta}
+           e_{i_1}^{\alpha_1}\cdots e_{i_r}^{\alpha_r}e_b^\beta .
+\end{equation}
+At $r=0$ these are the three forms in \eqref{eq:codazziform}.
+For an array $Z$ with these contracted slots denote the
+same operation by $[Z]_{I,b}$. The uncontracted indices
+retain their original order. Uniform invertibility gives
+\[
+ \sum_{I,b}|G_{I,b}|^2\simeq_m |W|^2 .
+\]
+In $\bD_\mu G_{I,b}$ the terms other than the contraction
+of $\bD_\mu W$ replace one of the $r+1$ vectors by its
+covariant derivative. Thus for $\mathcal L G=(\bD^\nu G_\nu,dG)$,
+\begin{equation}\label{eq:heerror}
+ \sum_{I,b}|\mathcal L G_{I,b}-[(P^r,C^r)]_{I,b}|
+       \lesssim_m B^2 |W| .
+\end{equation}
+Here the notation for the pair means the two separate
+contractions. We used the entire bound \eqref{eq:fullframe},
+including time derivatives and the skew part of the
+connection. The order of operations matters. Taking
+derivatives of the forms in \eqref{eq:codazziform}
+directly would also differentiate the frame at higher orders.
+
+\subsection{Writing the tensors in spatial derivatives}\label{sec:heorders}
+
+At a fixed time each entry of $V_k$ is a finite sum
+of terms
+\begin{equation}\label{eq:heorders}
+ A(q)\prod_{\nu=1}^s \partial_x^{\alpha_\nu}q_{\beta_\nu},
+ \qquad a_\nu=|\alpha_\nu|\ge1,\qquad
+ \sum_{\nu=1}^s a_\nu=k .
+\end{equation}
+The coefficients are smooth and bounded at each fixed
+order, uniformly on the coefficient ball. Indeed start
+with \eqref{eq:normalized}. An ordinary derivative raises
+the total order by one. For a time derivative use
+\eqref{eq:solved} in the form
+\[
+ \partial_t\partial_x^\alpha q
+   =\partial_x^\alpha(\mathsf A^i(q)\partial_i q).
+\]
+A connection term on any slot inserts one slope
+derivative by \eqref{eq:normalized}. These operations
+give \eqref{eq:heorders} also for all time slots.
+
+In the rows with the first $m$ slots spatial we have
+\begin{equation}\label{eq:herows}
+ W_{i_1\ldots i_m\beta}
+   =a_q\partial_{i_1}\cdots\partial_{i_m}q_\beta
+               +\mathfrak r_{i_1\ldots i_m\beta} .
+\end{equation}
+Here $\beta$ may be temporal. Every term of the remainder
+has $s\ge2$. For $s=2$ the coefficient is
+$O_m(|p|+|q|)$, since either the derivative hits $a_q$
+or one connection occurs. Both $D a_q$ in the slope
+variable and $U_q$ are $O(|p|+|q|)$, and further
+differentiation of such coefficients adds a factor.
+
+\subsection{A product estimate on one slice}\label{sec:heproduct}
+
+Use the same differences as in Section~\ref{sec:scales}
+at all scales $j\in\mathbb Z$, now denoted by $\dot P_j$.
+For $0\le d<1$ put
+$M_d=\sup_{j\in\mathbb Z}2^{dj}\|\dot P_j q\|_\infty$.
+For $s\ge2$ and integers $a_i=|\alpha_i|\ge1$ set
+$t_*=\sum_i a_i-(s-1)d$. We claim
+\begin{equation}\label{eq:heproduct}
+ \left\|\prod_{i=1}^s\sum_j|\partial_x^{\alpha_i}\dot P_j q|
+         \right\|_2\lesssim_{d,\alpha}
+                  M_d^{s-1}\|q\|_{\dot H^{t_*}} .
+\end{equation}
+Define $Z^2=\sum_{i,j}2^{2j(t_*-a_i)}
+|\partial_x^{\alpha_i}\dot P_j q|^2$.
+By Plancherel and bounded overlap,
+$\|Z\|_2\lesssim_\alpha\|q\|_{\dot H^{t_*}}$.
+
+For any $R>0$ split the $i$th sum at $2^j=R$.
+Bernstein below and Cauchy--Schwarz above give the
+pointwise bound
+\[
+ C_{d,\alpha}\left(M_d R^{a_i-d}
+                  +Z R^{a_i-t_*}\right).
+\]
+Both sums are geometric since $d<a_i<t_*$. Take
+$R^{t_*-d}=Z/M_d$ pointwise, using limits at zero.
+The bound becomes $C_{d,\alpha} M_d^{1-\theta_i} Z^{\theta_i}$
+with $\theta_i=(a_i-d)/(t_*-d)$. Multiply and use
+$\sum_i\theta_i=1$. This proves \eqref{eq:heproduct}
+uniformly for finite sums and then by monotone convergence.
+The input blocks reconstruct each derivative in $L^2$.
+The estimate includes tied largest frequencies and
+arbitrarily low outputs.
+
+\subsection{Bounds for the curvature and recovery terms}\label{sec:hepowers}
+
+We have
+\[
+ M_0\lesssim\|q\|_\infty,\qquad
+ M_{1/3}\lesssim\|q\|_{\dot H^{4/3}},\qquad M_{1/2}\lesssim B .
+\]
+The middle estimate is spatial Bernstein in dimension
+two. For the last, $\dot P_j=P_j$ at $j\ge1$, while
+$\dot P_j q=\dot P_j P_0 q$ for $j<0$ and
+$\dot P_0 q=P_0 q-\chi_0(2D_x)P_0 q$.
+Thus the negative indices are controlled by the ball.
+
+In \eqref{eq:hecubic}, $r=m-1$, the products after
+\eqref{eq:heorders} have $s\ge3$ and total order $m+1$.
+Take $d=1/(s-1)$ in \eqref{eq:heproduct}. Then $t_*=m$ and
+$M_d^{s-1}\le M_{1/2}^2 M_0^{s-3}$ by interpolation.
+With \eqref{eq:heerror} this gives
+\begin{equation}\label{eq:hesource}
+\begin{aligned}
+ \|P^r\|_2+\|C^r\|_2&\lesssim_m M_{1/2}^2\|q\|_{\dot H^m},\\
+ \sum_{I,b}\|\mathcal L G_{I,b}\|_2
+   &\lesssim_m B^2(\|W\|_2+\|q\|_{\dot H^m}).
+\end{aligned}
+\end{equation}
+The second line retains the square sum in $B$ for
+the frame derivatives.
+
+At total order $m$ use $d=0$ in \eqref{eq:heproduct},
+using $L^2$ directly for $s=1$. For the remainder
+in \eqref{eq:herows} take $d=1/(3(s-1))$, so
+$M_d^{s-1}\le M_{1/3} M_0^{s-2}$. Thus
+\begin{equation}\label{eq:heremainder}
+\begin{aligned}
+ \|W\|_2&\lesssim_m\|q\|_{\dot H^m},\\
+ \|\mathfrak r\|_2&\lesssim_m (|p|+\|q\|_\infty)
+                   M_{1/3}\|q\|_{\dot H^{m-1/3}} .
+\end{aligned}
+\end{equation}
+
+\subsection{Lower bounds and the choice of threshold}\label{sec:helower}
+
+Sum the squares of all ordered spatial rows in
+\eqref{eq:herows}, leaving $\beta$ arbitrary. By
+Plancherel the resulting derivative norm without the
+factor $a_q$ is exactly $\|q\|_{\dot H^m}$. Since $a_q$
+is bounded below, \eqref{eq:heremainder} yields
+\begin{equation}\label{eq:heinhom}
+ \|q\|_{H^m}\simeq_m\|q\|_2+\|W\|_2 .
+\end{equation}
+Indeed $M_{1/3}\lesssim E\le1$ and
+\[
+ \|q\|_{\dot H^{m-1/3}}\le
+     \eta\|q\|_{\dot H^m}+C_{m,\eta}\|q\|_2
+\]
+by Fourier splitting. Choose $\eta$ after fixing $m$
+to absorb half the top norm. This leaves the threshold
+for $E$ unchanged. At $m=1$ there is no remainder.
+
+We now prove the stronger converse
+\begin{equation}\label{eq:hehom}
+ \|q\|_{\dot H^m}\le C_m\|V_m\|_2 .
+\end{equation}
+The slice argument only requires that $q$ lie in the
+fixed coefficient ball with $\|\partial_x q\|_2$ bounded.
+The constant may depend on that bound. We retain smooth
+Sobolev regularity. The difficulty is that the estimate
+using $d=0$ alone would put $C_m\|q\|_\infty$ in front
+of the top norm. Absorbing this term would impose a
+smallness condition depending on the order.
+
+\subsection{Normalization on a spatial slice}\label{sec:henormal}
+
+Suppose \eqref{eq:hehom} fails for some fixed $m\ge2$.
+For each slice at time $t_0$ in a contradicting sequence
+rescale the height to
+$\lambda^{-1}F(t_0+\lambda t,\lambda x)$, where
+$\lambda=\|q(t_0)\|_{\dot H^m}^{-1/(m-1)}$.
+We only need slices of nonzero top norm. At time zero the
+slope is $q(t_0,\lambda x)$ and each $V_k$ becomes
+$\lambda^k V_k(t_0,\lambda x)$ by \eqref{eq:normalized}.
+In the rescaled notation,
+\begin{equation}\label{eq:henormal}
+ \|q\|_{\dot H^m}=1,\qquad
+ \|\partial_x q\|_2+\|\mathbf\Gamma\|_2\lesssim1,\qquad
+ \|V_m\|_2\longrightarrow0 .
+\end{equation}
+The first spatial derivative has invariant $L^2$ norm
+in two dimensions. The bound on the connection follows
+from \eqref{eq:normalized} and \eqref{eq:solved}.
+We use no smallness of a rescaled $H^{4/3}$ norm.
+
+For $1\le a<m$, $\|\partial_x^a q\|_{H^1}\lesssim_m1$
+by \eqref{eq:henormal}. For $2\le p'<\infty$ the part
+above block $l\ge0$ satisfies
+\begin{equation}\label{eq:hetail}
+ \sum_{j>l}\|P_j\partial_x^a q\|_{p'}\lesssim_{m,p'}2^{-2l/p'}
+\end{equation}
+by Bernstein with cost $\mu_j^{1-2/p'}$ and the
+$H^1$ bound. The ball has bounded $L^{p'}$ norm too.
+Thus by \eqref{eq:heorders} with $p'=2s,4s$ respectively,
+\[
+ \|V_k\|_2+\|V_k\|_4\lesssim_m1 \qquad(1\le k<m).
+\]
+
+\subsection{Transport along spatial rays}\label{sec:heray}
+
+Put $h_k=\sup_z\|V_k\|_{L^2(B_{1/4}(z))}$. We claim
+$h_k\to0$ along the sequence for every $1\le k\le m$.
+Start with $k=m$ in \eqref{eq:henormal}. For the step
+from $k+1$ to $k$ fix a center $z$, $R\ge2$, $\Lambda\ge1$.
+Use polar coordinates $x=z+s\omega$ and write
+$V_k(s,\omega)$ for the restriction. Discard the
+directions for which
+\[
+ \int_1^{2R}|\mathbf\Gamma(s,\omega)|^2s\,ds>\Lambda^2 .
+\]
+Their angular measure is at most $C/\Lambda^2$, uniformly in
+$z$. On $1\le s\le2$ the discarded part therefore costs
+at most $C_m \Lambda^{-1/2}$ in $L^2_x$ by the $L^4$ bound.
+
+Along every remaining ray,
+$\int_1^{2R}|\mathbf\Gamma|\,ds\le \Lambda\sqrt{\log(2R)}$.
+The identity $\bD_i V_k=(V_{k+1})_{i\,\cdot}$ gives
+\[
+ |\partial_s V_k|\le |V_{k+1}|+C_m|\mathbf\Gamma|\,|V_k| .
+\]
+Apply Gronwall from $\rho\in[R,2R]$ back to $s\in[1,2]$.
+Writing $D_R=\sqrt{\log(2R)}$ we get
+\begin{equation}\label{eq:heray}
+\begin{aligned}
+ |V_k(s,\omega)|\le e^{C_m \Lambda D_R}\bigg(
+    &|V_k(\rho,\omega)|\\
+    &+D_R\Big(\int_1^{2R}|V_{k+1}(v,\omega)|^2 v\,dv
+                           \Big)^{1/2}\bigg).
+\end{aligned}
+\end{equation}
+The source norm here still depends on $\omega$.
+
+\subsection{Vanishing on translated balls}\label{sec:hevanish}
+
+Average \eqref{eq:heray} in $\rho$ with probability
+measure proportional to $\rho\,d\rho$ on $[R,2R]$.
+By Cauchy--Schwarz the first term in parentheses costs
+$C R^{-1}(\int_R^{2R}|V_k(\rho,\omega)|^2\rho\,d\rho)^{1/2}$.
+Take $L^2$ in angle and in $1\le s\le2$ with measure
+$s\,ds\,d\omega$. The two terms then cost at most
+$C R^{-1}\|V_k\|_2$ and
+$C D_R\|V_{k+1}\|_{L^2(B_{2R}(z))}$.
+
+Cover the large ball by $O(R^2)$ balls of radius $1/4$.
+Each ball of radius $1/4$ lies in some translated unit
+annulus. Restoring the discarded directions gives
+\begin{equation}\label{eq:hevanish}
+ h_k\lesssim_m \Lambda^{-1/2}
+       +e^{C_m \Lambda D_R}\big(R^{-1}+R D_R h_{k+1}\big).
+\end{equation}
+First take the upper limit along the sequence with
+$\Lambda,R$ fixed. The last term vanishes by induction.
+Then let $R\to\infty$ since $\Lambda D_R=o(\log R)$ at fixed
+$\Lambda$. Finally let $\Lambda\to\infty$. This proves the claim.
+
+In particular, by the spatial rows of $\Theta$,
+\[
+ \sup_z\|\partial_x q\|_{L^2(B_{1/4}(z))}\lesssim h_1\to0 .
+\]
+This step uses only spatial rays in one time slice.
+It gives no estimate of the source on an individual
+ray by its planar $L^2$ norm.
+
+\subsection{Recovery of the homogeneous norm}\label{sec:herecovery}
+
+Fix $1\le a<m$ and $2<p'<\infty$. At fixed cutoff $l$
+write $\mathsf S_l\partial_x^a q$ as the convolution of
+$\partial_x q$ with an order $a-1$ derivative of the
+kernel of $\mathsf S_l$. We have
+\[
+ \|\mathsf S_l\partial_x^a q\|_\infty\lesssim_{a,l} h_1 .
+\]
+Indeed partition the convolution variable into squares
+of diameter at most $1/4$. On each square use the last
+local $L^2$ bound against the $L^2$ norm of the kernel
+derivative. The latter norms sum by rapid decay.
+
+Interpolate with the bounded global $L^2$ norm, keeping
+$l$ fixed. Now use \eqref{eq:hetail} and send $l$ to
+infinity. It follows that
+\begin{equation}\label{eq:herecovery}
+ \|\partial_x^a q\|_{p'}\longrightarrow0
+    \qquad(1\le a<m,\ 2<p'<\infty).
+\end{equation}
+Every product in the remainder of \eqref{eq:herows}
+has $s\ge2$ and all its orders are in this range.
+Taking $p'=2s$ proves convergence of the remainder to
+zero in $L^2$. Thus \eqref{eq:henormal} forces
+$\|a_q\partial_x^m q\|_2\to0$ over all ordered spatial
+derivatives, contradicting $\|q\|_{\dot H^m}=1$ since
+$a_q$ is bounded below. This proves \eqref{eq:hehom}.
+
+The use of dimension two here is precise. The radial
+integral of the connection on the retained directions
+costs only $O_L(\sqrt{\log R})$, and the first derivative
+bound survives the normalization of the top derivative.
+
+\subsection{The two energies}\label{sec:hecurrent}
+
+Use the family $\mathcal G_m$ of all forms in
+\eqref{eq:heforms}. By \eqref{eq:hesource} and
+\eqref{eq:hehom},
+\begin{equation}\label{eq:hefull}
+ \sum_{G\in\mathcal G_m}\|\mathcal L G\|_2
+       \lesssim_m B^2\|V_m\|_2 .
+\end{equation}
+For each real one-form use the stress and current of
+Section~\ref{sec:formstress},
+\[
+ S[G]=G\otimes G-\tfrac12\bg\,H(G,G),\qquad
+ \mathfrak j^\alpha[G]=-S[G]^\alpha{}_\beta e_0^\beta .
+\]
+Set
+\begin{equation}\label{eq:hecurrent}
+\begin{aligned}
+ \mathcal E_m^\circ(t)&=\sum_{G\in\mathcal G_m}
+          \int_{\Sigma_t} S[G] (T,e_0)\,d\mu_g ,\\
+ \mathcal E_m(t)&=\mathcal E_m^\circ(t)
+             +\int_{\Sigma_t} S[q] (T,e_0)\,d\mu_g .
+\end{aligned}
+\end{equation}
+Writing $e_0=aT+Z$ with $Z$ spatial, the lower
+bound for $S[G] (T,e_0)$ is
+\[
+ \tfrac12(a-|Z|_g)(G(T)^2+|G_{\rm sp}|_g^2),\qquad
+ a-|Z|_g=(a+|Z|_g)^{-1}\gtrsim1 .
+\]
+The upper bound uses $a+|Z|_g$. Since $T^\flat=-n\,dt$
+and $\varrho=n\sqrt{\det g}$, the density is
+$h[G]=\varrho\mathfrak j^0[G]=\sqrt{\det g}\,S[G] (T,e_0)$.
+Its integral uses $dx$. This proves both equivalences
+in \eqref{eq:he} by frame invertibility, \eqref{eq:heremainder},
+\eqref{eq:heinhom} and \eqref{eq:hehom}.
+
+\subsection{Variation on a closed interval}\label{sec:hevariation}
+
+Write $\mathfrak j=S[G] (T,e_0)T+V$ with $V$ spatial.
+By \eqref{eq:slicedensity} the spatial flux is
+$\varrho V^i-\beta^i h[G]$. For $\mathcal LG=(f,\Omega)$,
+\eqref{eq:stressdiv} gives
+\begin{equation}\label{eq:hediv}
+\begin{aligned}
+ \partial_\alpha(\varrho\mathfrak j^\alpha[G])
+ =-\varrho\big(& f G(e_0)+G^\alpha\Omega_{\alpha\beta}e_0^\beta\\
+               &+\tfrac12 S[G]^{\alpha\beta}{}^{(e_0)}\pi_{\alpha\beta}\big).
+\end{aligned}
+\end{equation}
+Only the symmetric derivative enters the last term.
+We can add $q$ since $dq=0$ and $\bD^\alpha q_\alpha=\wave F=0$.
+
+Integrate from the earlier face to the later one of
+any subinterval with a smooth spatial cutoff at radius
+$R$. By \eqref{eq:slicedensity} the flux has size at most
+$C h[G]$. Thus the boundary
+error in the sum is at most
+$C_m R^{-1}|J|\sup_J\|q\|_{H^m}^2$. Let $R\to\infty$.
+The slice integral of the right side is absolutely
+convergent and continuous. Indeed \eqref{eq:solved} and
+\eqref{eq:heorders} give $V_m\in C^1_J L^2$ with spatial
+derivatives continuous in $L^2$. The frame products
+converge with first derivatives uniformly by
+Section~\ref{sec:gramframe}. Smooth Sobolev bounds
+also give uniform convergence of the series for $B^2$.
+
+Thus the derivative of each energy equals the sum of
+these slice integrals, including one-sided values.
+Use Cauchy--Schwarz, \eqref{eq:hefull} and \eqref{eq:fullframe}
+to obtain the last line of \eqref{eq:he}. This proves
+Theorem~\ref{thm:he}.
+
+\subsection{Consequences on the common interval}\label{sec:heconsequence}
+
+For any $t_0\in J$, integration in either time direction
+gives
+\begin{equation}\label{eq:hegrowth}
+ \sup_{t\in J}\|q(t)\|_{\dot H^m}
+   \lesssim_m e^{C_m\mathcal I(J)}\|q(t_0)\|_{\dot H^m}
+\end{equation}
+and the same bound with $H^m$. For the smooth data in
+Theorem~\ref{thm:sgexist}, let
+$E_{1/3,0}=\|q^{\rm in}\|_{H^{4/3}}$. Theorem~\ref{thm:ibdata}
+on either existing half interval $J$ from zero of length
+at most one gives
+\[
+ \sup_J\|q\|_{H^{4/3}}\lesssim E_{1/3,0},\qquad
+ \mathcal I(J)\lesssim |J|^{2/3}E_{1/3,0}^2 .
+\]
+Choose the initial threshold once to ensure
+$\sup_J\|q\|_{H^{4/3}}\le e_*$. For every integer $m\ge1$,
+\begin{equation}\label{eq:heconsequence}
+\begin{aligned}
+ \sup_{[-1,1]}\|q(t)\|_{\dot H^m}&\lesssim_m\|q^{\rm in}\|_{\dot H^m},\\
+ \sup_{[-1,1]}\|q(t)\|_{H^m}&\lesssim_m\|q^{\rm in}\|_{H^m}.
+\end{aligned}
+\end{equation}
+In particular one can use $M_*=C_3\|q^{\rm in}\|_{H^3}$
+in the restart \eqref{eq:sgrestart}, dispensing with
+\eqref{eq:ibcontinue} at that step.
+
+The supremum in \eqref{eq:heconsequence} is outside the
+Sobolev norm. An $X_m$ estimate would require control
+with the supremum in each block. The bounds apply to
+each smooth exact approximation satisfying the same
+hypotheses. At finite cutoff \eqref{eq:sgregular}
+generally fails the mixed derivative constraint by
+\eqref{eq:sgconstraint}.
+
+\subsection{An exact test of the cubic source}\label{sec:hetest}
+
+Fix $m\ge2$ and any of the allowed planes. Take a real
+smooth compactly supported $f$ equal on the unit disk to
+\[
+ f(y)=\sum_{k=1}^{m-1}y_1^k/k! .
+\]
+At large dyadic $\lambda$ put
+\begin{equation}\label{eq:hedata}
+ F_0=0,\qquad F_1=A f(\lambda x),\qquad
+ A=\epsilon\lambda^{-1/3} .
+\end{equation}
+Then $\|q^{\rm in}\|_{H^{4/3}}\simeq_m\epsilon$. For
+small $\epsilon$ use Theorem~\ref{thm:sgexist}. All tests
+below concern its exact initial slice. We have
+\[
+ \|q^{\rm in}\|_{\dot H^m}\simeq_m A\lambda^{m-1},
+ \qquad B(0)^2\lesssim_m A^2\lambda
+\]
+by scaling and $\|P_j q^{\rm in}\|_\infty
+\lesssim_m A\min(1,\lambda/\mu_j)$.
+
+Compute the jets at $y=\lambda x$ in the disk.
+For $1\le s\le m$, scaling and \eqref{eq:heorders} give
+\begin{equation}\label{eq:helinear}
+ V_s(0,x)=\lambda^s
+     \left(a_0 A\,\partial^{s+1}z(0,y)+O_m(A^2)\right),
+ \qquad a_0=Q_p^{-1/2}.
+\end{equation}
+Here $z$ has the flat wave jets with displacement zero
+and velocity $f$. Indeed in the linear term all time
+rows use $\mathsf A^i(0)$, and $\Theta$ contributes
+$a_0$. Taylor remainders obey the same bounds after
+up to $m$ derivatives in $y$ by
+smoothness of the fixed profiles and coefficients.
+
+\subsection{Counting the derivative slots}\label{sec:heslots}
+
+In \eqref{eq:helinear} the linear jet on the disk vanishes
+if an index is $2$ or the number of time indices is even.
+Otherwise it equals $f^{(s)}=\partial_1^s f$, since two
+time derivatives give the spatial Laplacian. In particular
+the only linear entries of $\Theta$ are the mixed pair
+$01,10$.
+
+For $1\le s\le m-1$ write $1^s$ for $s$ successive
+indices $1$. We claim
+\begin{equation}\label{eq:heslots}
+\begin{aligned}
+ P^s_{1^s 0}(0,x)&=\lambda^{s+2}
+       \left(a_0^3 A^3 p_s(y)+O_m(A^4)\right),\\
+ p_s&=\partial_1 p_{s-1}+(s+1)(f')^2f^{(s)},\qquad p_0=0 .
+\end{aligned}
+\end{equation}
+Indeed in \eqref{eq:hecomm} only $\mu=\nu=0$
+contributes at leading order in the curvature term.
+By Gauss the entries $\bR^0{}_{101}$ and $\bR^1{}_{001}$
+are both $a_0^2 A^2\lambda^2(f')^2$ to this order.
+Each exchanges $0$ and $1$ in one slot. The covariant
+minus sign is canceled by $H^{00}$ at zero slope.
+
+In $(V_s)_{1^{s-1}00}$, exchanging any one of the
+$s+1$ positions gives an odd number of time indices.
+Each produces the same linear jet. The differentiated
+trace contributes $\partial_1 p_{s-1}$ since its
+connection terms carry another $A$ by \eqref{eq:hecubic}.
+This proves the recurrence, with Taylor expansion also
+for the derivatives used at the next step.
+
+\subsection{Size after frame contraction}\label{sec:helowerexample}
+
+On the disk, for $1\le s\le m-1$,
+\[
+ p_s=\sum_{l=1}^s(l+1)\partial_1^{s-l}
+                    \big((f')^2 f^{(l)}\big),\qquad
+ p_s(0)=\sum_{l=1}^s(l+1)3^{s-l}>0 .
+\]
+Indeed all derivatives of $f$ from order one through
+$s$ in direction one equal one at zero. At $s=2$ the
+coefficient is nine. Omitting the derivative slot
+would give eight.
+
+Take $s=m-1$. On a fixed smaller disk in $y$, the
+displayed component of $P^{m-1}$ has absolute value
+at least $c_m A^3\lambda^{m+1}$ for $\lambda$ large.
+All the linear jets of $V_m$ vanish on this disk since
+$f^{(m)}=0$. Hence by \eqref{eq:helinear}
+\[
+ B(0)^2|V_m|\lesssim_m A^4\lambda^{m+1}.
+\]
+The change to frame components is uniformly invertible
+in every contracted slot. The error in \eqref{eq:heerror}
+is therefore smaller than half the norm of the contracted
+trace there for sufficiently large $\lambda$. Integrating
+over the corresponding disk of radius $c_m/\lambda$ gives
+\begin{equation}\label{eq:helowerexample}
+ \sum_{I,b}\|\mathcal L G_{I,b}(0)\|_2
+     \gtrsim_m A^3\lambda^m
+     \simeq_m B(0)^2\|q^{\rm in}\|_{\dot H^m}.
+\end{equation}
+The last comparison also follows from the upper bound
+\eqref{eq:hesource}. Thus even after contraction the
+source requires the indicated power. A pointwise
+estimate by $C_m B^2|V_m|$ alone fails. The test
+leaves open cancellation in the signed current.
+
+\subsection{The error in the spatial rows}\label{sec:herowtest}
+
+Take a purely temporal plane $\ell=(\ell_0,0,0)$
+and $F_0=0$, $F_1=v$. On this slice $q=v\,dt$.
+Write
+\[
+ D(v)=1-2\ell_0 v-v^2,\qquad a(v)=a_0D(v)^{-1/2}.
+\]
+Then $\mathbf\Gamma^\gamma_{ij}=0$,
+$\mathbf\Gamma^j_{i0}=0$ and
+$\mathbf\Gamma^0_{i0}=-\partial_i\log a(v)$ by
+\eqref{eq:normalized} and \eqref{eq:sginverse}.
+A spatial derivative of a tensor with spatial slots
+and one final time slot thus acts on this component as
+$a^{-1}\partial_i(a\,\cdot)$. Starting with
+$\Theta_{10}=a\partial_1v$ gives exactly
+\begin{equation}\label{eq:herowtest}
+ (V_m)_{1^m 0}=a(v)^{-1}\partial_1^{m-1}
+                         \big(a(v)^2\partial_1 v\big).
+\end{equation}
+
+Use $v=b_0\eta(x)+Af(\lambda x)$ with $A,f$ from
+\eqref{eq:hedata} and $\eta$ smooth compactly supported,
+equal to one on the unit disk. On $|y|\le1$, the
+component of the remainder in \eqref{eq:herows} divided
+by $A^2\lambda^m$ equals
+\[
+ \frac{2a(b_0)(\ell_0+b_0)}{D(b_0)}
+     \sum_{k=1}^{m-1}\binom{m-1}{k} f^{(k)} f^{(m-k)}
+        +O_m(A).
+\]
+This follows by placing at least one derivative on
+$a(v)^2$. The sum equals $2^{m-1}-1$ at zero.
+
+\subsection{Sharpness of the gain in recovery}\label{sec:herowsharp}
+
+For a fixed nonzero $\ell_0$ take $b_0=0$. At the
+horizontal plane take $b_0=\epsilon$. The data still
+have $H^{4/3}$ slope norm comparable to $\epsilon$
+and yield exact graphs by Theorem~\ref{thm:sgexist}.
+For both choices the remainder in the preceding
+expansion is smaller than half the leading term on
+a fixed smaller disk at large $\lambda$, since
+$A/\epsilon=\lambda^{-1/3}$.
+Thus
+\begin{equation}\label{eq:herowsharp}
+ \|\mathfrak r(0)\|_2\gtrsim_m
+ \begin{cases}
+ |\ell_0|\epsilon^2\lambda^{m-5/3}, & \ell_0\ne0,\\
+ \epsilon^3\lambda^{m-5/3}, & \ell_0=0 .
+ \end{cases}
+\end{equation}
+Indeed the area contributes $\lambda^{-1}$ in the
+norm. For the fixed tilt the frequency threshold
+may depend on $|\ell_0|$.
+
+For small fixed $d\ge0$, scaling gives
+\[
+ \|q^{\rm in}\|_{H^{m-1/3-d}}\simeq_{m,d}
+       \epsilon\lambda^{m-5/3-d},
+ \qquad 0\le d<m-5/3 .
+\]
+The compact background term costs at most $C_m\epsilon$.
+Consequently the gain $1/3$ in \eqref{eq:heremainder}
+cannot be increased in the estimate with
+$(|p|+E)E$ multiplying the inhomogeneous norm.
+At the horizontal plane both powers of $E$ are attained.
+These are statements about the recovery map on smooth
+slices. They give no lower bound for the regularity
+of the Cauchy problem.
+
+\subsection{The next estimate for scalar waves}\label{sec:henext}
+
+The estimates so far give control of the background.
+For comparison of nearby solutions we also need a
+scalar estimate at order zero. Work on a given exact
+smooth graph on $I$ satisfying \eqref{eq:slab}, with
+$r=\lambda^{-1}$ and $\lambda=2^j\ge2$.
+For a smooth solution of $\wave z=0$ assume only
+$Z_I=\sup_I\|z(t)\|_2<\infty$.
+For a fixed smooth spatial annular output $Q_\lambda$
+as in Theorem~\ref{thm:oneforms}, the objective is
+\begin{equation}\label{eq:hescalar}
+ \|Q_\lambda z\|_{L^4_D L^\infty_x}
+  \lesssim_Q\lambda^{3/4}\min(1,(\lambda|D|)^{1/4}) Z_I
+\end{equation}
+for each measurable $D\subset I$. Direct application
+of the one-form estimate to $dz$ would require control
+of derivatives of the input.
+
+For $r\le c_*|I|$ take the two closed halves $I^\iota$,
+the chord $\theta$ and a fixed smooth profile $K$ on
+the corresponding side as in Section~\ref{sec:chordnext}.
+Using the dual coframe at the center define
+\[
+ G^K(P)=\sum_a e^a(P)\int r^{-3}(\partial_a K)(\theta)
+                            z(R)\,dV_{\bg}(R) .
+\]
+The first bound to establish on either half is
+\begin{equation}\label{eq:henext}
+ \sup_{I^\iota}\|G^K\|_2+\|\mathcal L G^K\|_{L^1_{I^\iota}L^2_x}
+       \lesssim \|K\|_{C^2} Z_I .
+\end{equation}
+Here $\partial_a$ acts on the profile variable.
+The trace in $\mathcal L$ requires a calculation at
+the other end of the chord, where the projection
+$\pi_P$ is held fixed.

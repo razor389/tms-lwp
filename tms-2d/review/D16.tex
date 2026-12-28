@@ -1,0 +1,497 @@
+
+\documentclass[11pt,letterpaper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{../../tex/krs}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\newsavebox{\mathbox}
+\newcommand{\fitmath}[2]{\sbox{\mathbox}{$\displaystyle #1$}%
+  \par\medskip\noindent\makebox[\linewidth][c]{%
+  \ifdim\wd\mathbox>.91\linewidth\resizebox{.91\linewidth}{!}{\usebox{\mathbox}}%
+  \else\usebox{\mathbox}\fi}\llap{#2}\par\medskip}
+\emergencystretch=2em
+\begin{document}
+
+\title[Scalar waves at half a derivative]{Scalar waves at half a derivative on a timelike minimal graph}
+\date{22 December 2026. Research note D16.}
+\begin{abstract}On a given smooth graph in two space dimensions we prove free and forced bounds with sharp powers of the time length. We also recover the canonical trace from the height. Equation numbers are local to each part.\end{abstract}
+\maketitle
+\section*{D16a $\cdot$ The canonical energy on a fixed smooth graph}
+\subsection*{1. Statement}
+Work in the normalized harmonic chart of the conventions at the end. Fix $|p|\le A_1$, $Q_p\ge q_1>0$. Let $q=dF$ be the perturbation slope of an existing smooth timelike minimal graph with $q\in C_J H^\infty$ on a closed interval $0<|J|\le1$. Assume
+
+\fitmath{E=\sup_J\|q(t)\|_{H^{4/3}}\le e_*,
+ \qquad \mathcal I(J)=\int_J B^2\,dt\le1,\qquad
+ B^2=\sum_{j\ge0}\mu_j\|P_j q(t)\|_\infty^2 .}{(1)}
+Put $H=H_q=\mathbf g^{-1}$, $\varrho=\sqrt{|\det\mathbf g|}$ and $\mathfrak a^{\alpha\beta}=\varrho H^{\alpha\beta}$. For $\square_{\mathbf g}z=f$ use
+
+\fitmath{Z_z=(z,\pi_z),\qquad
+ \pi_z=-\mathfrak a^{0\beta}\partial_\beta z,\qquad
+ \mathcal H^\theta=H^\theta_x\times H^{\theta-1}_x .}{}
+On a closed subinterval $K$ of length $h>0$ set
+
+\fitmath{\begin{aligned}
+ S(K)&=L^{20/3}_K L^5_x,& S_0(K)&=L^8_K L^{14/3}_x,\\
+ \alpha_S&=1/20,&\alpha_{S_0}&=3/56 .
+\end{aligned}}{}
+Use $dt,dx$, time outermost. A prime on a mixed space denotes its dual exponents. All spatial norms are on $\mathbb R^2$.
+
+\textbf{Proposition.} Fix $s_0\in K$, $R\in\{S,S_0\}$ and $\varrho f\in R'(K)$. For $Z_z(s_0)=D\in\mathcal H^{1/2}$ there is a solution on $K$ satisfying
+
+\fitmath{\begin{aligned}
+ &\sup_{t\in K}\|Z_z(t)\|_{\mathcal H^{1/2}}
+ +h^{-1/20}\|z\|_{S(K)}
+ +h^{-3/56}\|z\|_{S_0(K)}\\
+ &\hspace{22mm}\lesssim \|D\|_{\mathcal H^{1/2}}
+        +h^{\alpha_R}\|\varrho f\|_{R'(K)} .
+\end{aligned}}{(2)}
+For free waves the trace time may lie anywhere in $J$. The solution lies in $C_K\mathcal H^{1/2}$ in the canonical state and is unique in this class on the given smooth graph.
+
+D08a,c and D10a (2), D15a (2) suffice for D03b (1) without time powers. For (2) use also D13a (2), applicable by (1). The threshold and constant in (2) depend only on the plane bounds and cutoffs. D16b--d give the proof, D16e the sharp powers and D16f uniqueness with traces recovered from the height.
+
+\subsection*{2. The momentum and the shift}
+Use the spatial inverse $g^{ij}$ of $g_{ij}=\mathbf g_{ij}$, the shift $\beta^i=g^{ij}\mathbf g_{0j}$ and $n^{-2}=-H^{00}$. Then
+
+\fitmath{\begin{aligned}
+ T&=n^{-1}(\partial_t-\beta^i\partial_i),
+ & H^{0i}&=n^{-2}\beta^i,\qquad
+ H^{ij}=g^{ij}-n^{-2}\beta^i\beta^j,\\
+ \varrho&=n\sqrt{\det g},
+ & \pi_z&=\sqrt{\det g}\,Tz .
+\end{aligned}}{(3)}
+With $c=n/\sqrt{\det g}$ and $a^{ij}=\varrho g^{ij}$, the exact first order equations are
+
+\fitmath{\begin{aligned}
+ \partial_t z&=c\pi_z+\beta^i\partial_i z,\\
+ \partial_t\pi_z&=\partial_i(a^{ij}\partial_j z+
+                       \beta^i\pi_z)-\varrho f .
+\end{aligned}}{(4)}
+Indeed $\mathfrak a^{i\beta}\partial_\beta z= a^{ij}\partial_j z+\beta^i\pi_z$ and the coordinate divergence of $\mathfrak a^{\alpha\beta}\partial_\beta z$ equals $\varrho f$. The graph formulas and (1) give $c,c^{-1}=1+O(E)$, $\beta=O(E)$, $a^{ij}=\delta^{ij}+O(E)$. All first spatial derivatives of these coefficients are bounded in $L^3$ by $CE$, by composition and $H^{1/3}\subset L^3$ as proved in D16b.
+
+Use real states and the bilinear form
+
+\fitmath{\Omega(Z_z,Z_y)=\int (z\pi_y-\pi_z y)\,dx .}{}
+For smooth Sobolev solutions of $\square_{\mathbf g} z=f$, $\square_{\mathbf g} y=f_y$, substitution of (4) gives
+
+\fitmath{\Omega(Z_z,Z_y)(t)-\Omega(Z_z,Z_y)(s)
+   =\int_s^t\!\int\varrho(f y-z f_y)\,dx\,d\tau .}{(5)}
+The two $c\pi_z\pi_y$ terms cancel directly. Integrate both spatial divergences by parts. The two shift terms cancel their partners in the time derivatives of the heights, and symmetry of $a^{ij}$ eliminates the two spatial products. The same proof with compact cutoffs and spatial exhaustion works for smooth waves with finite continuous $L^2$ norms of the heights and their full differentials and integrable $L^2$ sources. As in D15d \S{}6 mere smoothness and bounded $L^2$ heights would not justify the pairing. The identity is oriented, with no reflection of the metric. Complex estimates follow by applying the real estimates to both parts.
+
+\subsection*{3. Smooth propagation with fixed coefficients}
+Let $U(t,s)$ be free propagation on the canonical states. We first construct it on smooth Sobolev data. With $G=dz$ the system to solve is
+
+\fitmath{\partial_t G=\mathsf A^i(q)\partial_i G+
+                         (f/H^{00},0,0)^T,\qquad
+ G(s)=(c\pi_z+\beta^i\partial_i z,\partial_x z)(s).}{(6)}
+Use D14a (4) for the matrices and symmetrizer. The spatial block of the symmetrizer is from $H$, whereas (4) uses the spatial inverse. The leading equation in (6) uses harmonicity and the lower two rows give $\partial_t G_i=\partial_i G_0$.
+
+For clarity the qualitative argument of D10d \S{}2 extends to (6) as follows. With $J_R=\chi(D_x/R)$ real even as in D14a \S{}3, smooth the initial data and the source by $J_R$, and use $J_R(\mathsf A^i(q)\partial_i J_R G_R)$ for the principal part. For each fixed cutoff this is a linear integral equation with continuous bounded operators on every $H^m$ on $J$. The successive integrals converge in either direction by the factorial bound on ordered time integrals. For each integer $m\ge0$ the energy $\mathcal H_m$ of D14a with symmetrizer $\mathsf S(q)$ obeys
+
+\fitmath{|\mathcal H_m'|\le C_{m,q}
+                  \big(\mathcal H_m+\|f\|_{H^m}^2\big).}{}
+In D14a (6) the commutator $[J_R,\mathsf S(q)]$ costs $O_q(R^{-1})$ by the first kernel moment, cancelling the derivative of $J_R$. The time derivative of $\mathsf S(q)$ is bounded. Each spatial derivative on a coefficient leaves at most $m$ on $G_R$. These constants may use higher smooth graph norms and are independent of $R$.
+
+On the resulting bounded sets in $C_J H^2$, removing either cutoff in the principal part costs $O_q(R^{-1})$ in $C_J L^2$, by the $H^1$ tail bound. The smoothed source also converges there for smooth Sobolev forcing. The order zero energy for (6) with residual differences proves the Cauchy property in $C_JL^2$. Interpolation with the higher uniform bounds gives convergence in each $C_J H^m$. Recover $z(t)=z(s)+\int_s^t G_0(\tau)\,d\tau$. The exact lower rows give $\partial_i z=G_i$, and the upper row gives the scalar wave equation. This also proves uniqueness for smooth Sobolev solutions and the composition law $U(t,s)U(s,l)=U(t,l)$.
+
+\subsection*{4. Two uniform orders}
+For free propagation the quantitative bounds are
+
+\fitmath{\sup_{s,t\in J}\|U(t,s)\|_{\mathcal H^b\to\mathcal H^b}
+             \lesssim1,\qquad b=0,1 .}{(7)}
+Indeed $\mathcal L(dz)=(\square_{\mathbf g}z,d^2z)=0$. The D08a frame $e$ with $e_0$ future has $\|\mathbf D e(t)\|_\infty\lesssim B(t)^2$ on each slice. Its construction is independent of the short interval. For $S[G]=G\otimes G-\tfrac12\mathbf g\,H(G,G)$ use the current $-S[G]^\alpha{}_\beta e_0^\beta$ of D08c (2)--(3). With $G=dz$ its positive mass satisfies
+
+\fitmath{\mathcal M=\int_{\Sigma_t} S[G] (T,e_0)\,d\mu_g
+     \simeq\|G(t)\|_2^2,\qquad
+ |\mathcal M'|\lesssim B^2\mathcal M .}{}
+Here $T^\flat=-n\,dt$, $d\mu_g=\sqrt{\det g}\,dx$ and $dV_{\mathbf g}=\varrho\,dt\,dx=n\,dt\,d\mu_g$. Only the symmetric deformation contributes to this current. The integral hypothesis in (1) gives $\sup_J\|dz(t)\|_2\lesssim\|dz(s)\|_2$ in either direction. Recover the height ball by integrating $\partial_t z$ in $L^2$ using $|J|\le1$. Equations (3)--(4) give (7) at $b=1$.
+
+The pairing $\Omega$ identifies the dual of $\mathcal H^b$ with $\mathcal H^{1-b}$. Indeed in the Fourier pairing the weights $\langle\xi\rangle^b,\langle\xi\rangle^{b-1}$ match the reciprocal weights on the two opposite slots. Test smooth data against arbitrary smooth terminal states $Y$ and use (5),
+
+\fitmath{\Omega(U(t,s)D,Y)=\Omega(D,U(s,t)Y).}{}
+At $b=0$ the right side costs at most $C\|D\|_{\mathcal H^0}\|Y\|_{\mathcal H^1}$. This proves (7) including the $H^{-1}$ momentum and all trace times. Density extends both bounds. The half order will follow directly by frequency summation.
+
+\clearpage
+\section*{D16b $\cdot$ Spatial sums and free propagation}
+\subsection*{1. The spatial square sum and its dual}
+For a finite family $v_j$ on spatial annuli of sizes $\mu_j=2^j$ with a ball at zero, and $2\le b<\infty$,
+
+\fitmath{\left\|\sum_j v_j\right\|_b
+        \lesssim_b\left(\sum_j\|v_j\|_b^2\right)^{1/2}.}{(1)}
+Here the radii of the rescaled annuli stay in a fixed compact subset of $(0,\infty)$. To verify (1), let $u_j=\sum_{k\le j}v_k$, $u_{-1}=0$ and $A=\max_j\|u_j\|_b$. Telescope $\int|u_j|^b$ up to a maximizing index. In each difference subtract the real linear term
+
+\fitmath{b\,\operatorname{Re}\int
+        |u_{j-1}|^{b-2}\overline u_{j-1}v_j\,dx .}{}
+Taylor's formula bounds the integrated remainder by $C_b A^{b-2}\|v_j\|_b^2$, using Hölder with the intermediate points on the segment between the partial sums. The linear term vanishes at $j=0$. For $j\ge1$ write $v_j=\partial_i V_j^i$ by the multiplier $-i\xi_i/|\xi|^2$ with a smooth annular cutoff. Then $\|V_j\|_b\lesssim2^{-j}\|v_j\|_b$. Integration by parts, the bound on the derivative of $|u|^{b-2}\bar u$ and Bernstein bound the linear term by
+
+\fitmath{C_b A^{b-2}\|v_j\|_b\sum_{k<j}2^{k-j}\|v_k\|_b .}{}
+The integration by parts is valid by spatial exhaustion since the undifferentiated product is integrable. Sum the geometric convolution and divide by $A^{b-2}$ if $A>0$. This proves (1) including tails. Taking the blocks of one function and applying Bernstein gives $H^{1-2/b}\subset L^b$.
+
+For $V=L^p_K L^b_x$ with $2\le p,b<\infty$, use Minkowski in $L^{p/2}_K$ after (1). Dualizing gives
+
+\fitmath{\left\|\sum_j v_j\right\|_V
+ \lesssim_{p,b}\|(\|v_j\|_V)_j\|_{\ell^2},\qquad
+ \|(\|P_j G\|_{V'})_j\|_{\ell^2}\lesssim_{p,b}\|G\|_{V'}.}{(2)}
+For the second bound test a finite list against arbitrary $w_j$ with $\sum\|w_j\|_V^2\le1$. The sum $\sum P_j^* w_j$ is bounded in $V$ by the first bound and uniform spatial kernel norms. Take the supremum and increase the list. Both formulas will be used at zero net frequency power.
+
+\subsection*{2. One output and both energy orders}
+Assume D16a (1). Fix $s_0\in J$, a closed subinterval $K\subset J$ of length $h>0$ and $j\ge0$, $\lambda=2^j$. Put
+
+\fitmath{\begin{aligned}
+ M_j(K)&=\min\big(h\lambda^{2/3},
+                      \lambda^{-1/3}+h+\mathcal I(K)\big)^{1/4},\\
+ \mathcal B_j(Z;K)&=\sup_{t\in K}\|P_j Z(t)\|_{\mathcal H^{1/2}}
+      +\lambda^{-1/3} M_j(K)^{-1}
+               \|P_j z\|_{L^4_K L^\infty_x}.
+\end{aligned}}{(3)}
+Here $z$ is the first entry of $Z$. For free states we may take the supremum in the first term on all of $J$. For either $b=0,1$ we claim
+
+\fitmath{\mathcal B_j(U(\cdot,s_0)D;K)
+     \lesssim\lambda^{1/2-b}\|D\|_{\mathcal H^b}.}{(4)}
+This holds also for a fixed enlarged annular output at each $j\ge1$ and a smooth enlarged ball at $j=0$. First take smooth Sobolev data.
+
+The first term is immediate by D16a (7) and the Fourier weights on the output. For $j\ge1$ cut $K$ at successive masses $\delta\lambda^{-1/3}$ of $(1+B^2)dt$. Include the last positive remainder. The number of pieces is at most
+
+\fitmath{1+\delta^{-1}\lambda^{1/3}(h+\mathcal I(K)).}{}
+On each piece $I$ use D15a (2) on $z$. For a second estimate use D10a (2) on the unrestricted coordinate form $dz$ with $\mathcal L(dz)=0$. For $P_j=P(D_x/\lambda)$ the required annular inversion is
+
+\fitmath{P_j z=\lambda^{-1}\sum_{i=1}^2 Q^i(D_x/\lambda)\partial_i z,
+ \qquad Q^i(\zeta)=\frac{-i\zeta_i}{|\zeta|^2}P(\zeta).}{}
+Fix the thresholds once for the finite list of output symbols. By D16a (7), the two bounds are
+
+\fitmath{\|P_j z\|_{L^4_I L^\infty_x}\lesssim
+ \lambda^{3/4}\min(1,\lambda|I|)^{1/4}
+ \min\big(\|D\|_{\mathcal H^0},\lambda^{-1}\|D\|_{\mathcal H^1}\big).}{}
+The short estimates use both wave signs. The initial trace need not lie in $I$.
+
+Add fourth powers. The sum of $\min(1,\lambda|I|)$ is bounded by both the piece count and $\lambda h$. Since $3/4+1/12=5/6$, this gives
+
+\fitmath{\|P_j z\|_{L^4_K L^\infty_x}\lesssim
+ M_j(K)\lambda^{5/6-b}\|D\|_{\mathcal H^b}.}{}
+At the ball $M_0=h^{1/4}$. Bernstein and D16a (7) give the same conclusion from either order. This proves (4) without commuting a projector through the evolution.
+
+\subsection*{3. Input blocks and exact exponents}
+Project both entries of the canonical data. Let
+
+\fitmath{a_k=\|P_k D\|_{\mathcal H^{1/2}},\quad
+ w_{j-k}=2^{-|j-k|/2},\quad d_j=\sum_{k\ge0}w_{j-k}a_k .}{}
+On input $P_k D$ the cost in (4) is at most $C(\lambda/\mu_k)^{1/2-b}a_k$. Taking the better order for each pair gives
+
+\fitmath{\mathcal B_j(U(\cdot,s_0)D;K)\lesssim d_j,\qquad
+ \|d\|_{\ell^2}\lesssim\|D\|_{\mathcal H^{1/2}} .}{(5)}
+The second inequality follows by discrete Young and bounded overlap. This includes the input ball and all large inputs returning to low output. The canonical evolution does not preserve spatial annuli. The sum over inputs is justified first for finite sums, then by convergence at order one for smooth data. Equation (5) extends free evolution by density to continuous $\mathcal H^{1/2}$ traces.
+
+Define the weights
+
+\fitmath{A_{S,j}(K)=M_j(K)^{3/5},\qquad
+ A_{S_0,j}(K)=\lambda^{-1/84} M_j(K)^{1/2}.}{}
+For any state with finite right side and $O=S,S_0$,
+
+\fitmath{\|P_j z\|_{O(K)}\lesssim A_{O,j}(K)\mathcal B_j(Z;K).}{(6)}
+In $S$ give weight $3/5$ to $L^4_K L^\infty$ and $2/5$ to $L^\infty_K L^2$. The power $(3/5)(1/3)-(2/5)(1/2)$ vanishes. For $S_0$ use equal weights to obtain $L^8_K L^4$ with power $-1/12$. Spatial Bernstein from $4$ to $14/3$ costs $\lambda^{1/14}$. This leaves $-1/84$. Equations (4) and (6) hold with the same changes of output cutoff, by the same proof.
+
+\subsection*{4. The time gains}
+With D16a (1) alone in the count, $M_j\lesssim1$. This gives both unweighted free estimates by (2), (5) and (6). To quantify the time gain invoke D13a (2) with either face of $J$. Its initial norm is at most $E$. Thus $\mathcal I(K)\lesssim h^{2/3} E^2$. At $\lambda\le h^{-1}$ the first branch of (3) gives $M_j\le h^{1/12}(\lambda h)^{1/6}$. At $\lambda>h^{-1}$ the second branch gives $M_j\lesssim h^{1/12}$. In particular
+
+\fitmath{\begin{aligned}
+ A_{S,j}(K)&\lesssim h^{1/20},\\
+ A_{S_0,j}(K)&\lesssim h^{3/56}
+       \min\big((\lambda h)^{1/14},(\lambda h)^{-1/84}\big).
+\end{aligned}}{(7)}
+The first estimate uses $1/20=(1/12)(3/5)$, and the second uses $3/56=1/24+1/84$. The second line is even square summable in $j$ with norm $O(h^{3/56})$, by geometric sums on opposite sides of $\lambda=h^{-1}$. Hence the $S_0$ blocks sum absolutely at this power. For $S$ the high branch need not decay with $j$. Here (2) retains the exact exponent. This proves the free part of D16a (2).
+
+\clearpage
+\section*{D16c $\cdot$ Retarded forcing with frequency weights}
+\subsection*{1. The estimate between two frequencies}
+Assume D16a (1) and let $K\subset J$ be a closed subinterval with $h=|K|>0$, $s_0\in K$. Use the weights $M_j$, $A_{R,j}$ and the block norm $\mathcal B_j$ of D16b on $K$. Fix $R=L^p L^b$ equal to $S$ or $S_0$. Put $G=\varrho f$ and
+
+\fitmath{a_k=\|P_k D\|_{\mathcal H^{1/2}},\qquad
+ g_k=\|P_k G\|_{R'(K)},\qquad D=Z_z(s_0).}{}
+The forcing projection includes the density.
+
+\textbf{Claim.} The solution satisfies
+
+\fitmath{\mathcal B_j(Z_z;K)
+ \lesssim\sum_{k\ge0}2^{-|j-k|/2}
+       \big(a_k+A_{R,k}(K)g_k\big).}{(1)}
+In particular this gives a frequency square sum with the time supremum inside for the forced canonical state. The right side distinguishes all input and output scales, including zero. No local gain from D13 is needed for (1).
+
+We first prove this for smooth Sobolev data and smooth compactly supported $G$. Write $\mathcal P Z$ for the height component of a state. For a measurable $A\subset K$ consider the canonical state at $s_0$
+
+\fitmath{D_A(G)=\int_A U(s_0,\tau)(0,-G(\tau))\,d\tau .}{}
+The sign is fixed by D16a (4). The conserved pairing yields
+
+\fitmath{\Omega(D_A(G),Y)
+   =\int_A\!\int G(\tau,x)\mathcal P U(\tau,s_0)Y(x)\,dx\,d\tau.}{(2)}
+Together with D16b (2), (5)--(6) and half-order duality, this gives
+
+\fitmath{\|D_A(G)\|_{\mathcal H^{1/2}}
+ \lesssim \sup_l A_{R,l}(K)\,\|\mathbf1_A G\|_{R'(K)} .}{(3)}
+The functional (2) therefore defines a state even for arbitrary $G\in R'(K)$, without requiring $(0,G(\tau))\in\mathcal H^{1/2}$ at individual times.
+
+For $G_k=P_kG$ there is a better estimate. Insert on the height in (2) an auxiliary spatial projection equal to one on the reflected support of $P_k$, with an enlarged ball for $k=0$. Test against $Y$ at order $1-d$ for $d=0,1$. By D16b (4), (6) at output $k$,
+
+\fitmath{\|D_A(G_k)\|_{\mathcal H^d}
+ \lesssim \mu_k^{d-1/2} A_{R,k}(K)\,
+               \|\mathbf1_A G_k\|_{R'(K)} .}{(4)}
+Indeed the factor on the free height is $\mu_k^{1/2-(1-d)}$. This estimate uses the full input state $Y$ at the complementary order.
+
+\subsection*{2. An oriented time integral}
+Apply D16b (4) at output $j$ to the free evolution of (4), choosing $d$ only after multiplying the two factors. This gives
+
+\fitmath{\mathcal B_j\big(U(\cdot,s_0)D_A(G_k);K\big)
+ \lesssim 2^{-|j-k|/2} A_{R,k}(K)\,
+                           \|\mathbf1_A G_k\|_{R'(K)} .}{(5)}
+Splitting the intermediate state into half-order blocks instead would give a convolution of two geometric weights, of size $(1+|j-k|)2^{-|j-k|/2}$. Using complementary orders avoids this loss. Equation (5) still propagates a fixed state. A moving upper integration limit requires the next argument.
+
+For zero initial data the required state is
+
+\fitmath{Z(t)=\int_{s_0}^t U(t,\tau)(0,-G(\tau))\,d\tau .}{(6)}
+For smooth forcing this follows either from (4) of D16a or by pairing the integral and the solution against arbitrary smooth terminal states in D16a (5). For each input $G_k$, split $K$ at $s_0$ into a forward and a backward side. Order each side $I$ from $s_0$ outwards. The sign of (6) relative to integration in positive Lebesgue measure is $+1$ on the forward side and $-1$ on the backward side. Ignore a zero length side or one where $g_{k,I}=\|G_k\|_{R'(I)}=0$.
+
+For this $k$ divide $I$ recursively into consecutive children of equal mass for the probability measure
+
+\fitmath{d\nu_k(t)=\tfrac12
+       \left(\frac{1}{|I|}
+         +\frac{\|G_k(t)\|_{b'}^{p'}}{g_{k,I}^{p'}}\right)dt .}{}
+This measure has no atoms, and its lower density makes the intervals shrink even on gaps of the support. Assign each division point to the child farther from $s_0$, retaining the final face. At depth $l$ there are $2^l$ parents. For each parent take its first child $A$ as source and its second child $B$ as target. The level contribution is the signed sum over these parents of
+
+\fitmath{\mathbf1_B(t) U(t,s_0)D_A(G_k),\qquad
+ \|\mathbf1_A G_k\|_{R'(K)}\le 2^{-l/p'}g_{k,I}.}{}
+For a given time $t$, the first $L$ levels include every preceding source time on the side except those still in the same depth $L$ interval as $t$, up to null boundaries. This follows by the first division separating the two times.
+
+\subsection*{3. Summation and time powers}
+The target children are disjoint at fixed depth. Their indicators commute with all spatial projections. Take the maximum for the state and add fourth powers for the spacetime part. Thus (5) bounds the contribution of level $l$ in $\mathcal B_j$ by
+
+\fitmath{C\,2^{l(1/4-1/p')}\,2^{-|j-k|/2}
+       A_{R,k}(K)g_{k,I}.}{(7)}
+Use the same $M_j(K)$ throughout. Since $1/p'$ is $17/20$ or $7/8$, (7) sums absolutely. At each $t$ the omitted integral over the last partial interval has $\mathcal H^{1/2}$ norm at most
+
+\fitmath{C\sup_n A_{R,n}(K)\,2^{(1-L)/p'}g_{k,I}}{}
+by (3) and D16b (5). This tends to zero uniformly in $t$, even at division points and both outer faces. The limit is the oriented integral for $G_k$. At a fixed output the uniform trace convergence identifies the spacetime limit also, by Bernstein. Combining both sides proves the contribution of $G_k$ to (1).
+
+Sum in $k$ by the triangle inequality and add the free term D16b (5). The forcing sum can first be truncated. The partial sums of $G$ converge in $R'(K)$ by spatial approximation to the identity and density. Equation (3) bounds the corresponding oriented integral differences uniformly in the trace time, and the block tails tend to zero by (7), D16b (2) and discrete Young. This proves (1) for smooth data and forcing. It gives
+
+\fitmath{\left(\sum_j\mathcal B_j(Z_z;K)^2\right)^{1/2}
+ \lesssim \|D\|_{\mathcal H^{1/2}}
+       +\left(\sum_k A_{R,k}(K)^2 g_k^2\right)^{1/2}.}{(8)}
+Both the input and output time norms are taken before the corresponding square sums. Since $M_j\lesssim1$, (8) gives D03b (1) with the original powers on $J$. Here (2) of D16b is applied to the source list as well as the height. In particular we never sum mixed norms of the data blocks in $\ell^1$.
+
+With D13a (2), D16b (7) gives D16a (2) by (8). For zero data the gain is $h^{\alpha_R}$ in the canonical energy and $h^{\alpha_R+1/12}$ in $\ell^2_j\,\mu_j^{-1/3} L^4_K L^\infty_x$, meaning the square sum of $\mu_j^{-1/3}\|P_j z\|_{L^4_K L^\infty_x}$. In $O(K)$ the gain is $h^{\alpha_R+\alpha_O}$. Explicitly the powers on the forcing norms are
+
+\fitmath{\begin{array}{c|cc}
+        &S'(K)&S_0'(K)\\ \hline
+ S(K)   &1/10&29/280\\
+ S_0(K) &29/280&3/28
+ \end{array}}{}
+For the energy and height bounds the same conclusion holds for a sum of the two source classes by linearity, charging each part its own power. D16d extends the assertions to the completed spaces.
+
+\clearpage
+\section*{D16d $\cdot$ Completion and uniqueness on the smooth background}
+\subsection*{1. Recovering the time derivative}
+Keep D16a (1)--(4) and the spatial norms of D16b. The coefficients $c,c^{-1},\beta^i,a^{ij}$ there multiply $H^\theta$ uniformly for $-1\le\theta\le1$. Indeed, for any of them, denoted by $A$, the composition bound is
+
+\fitmath{\|A\|_\infty\lesssim1,\qquad
+ \|\partial_x A\|_3\lesssim\|\partial_x q\|_3
+ \lesssim\|q\|_{H^{4/3}}\le E .}{}
+D16b (1) gives both $H^{1/3}\subset L^3$ here and $H^1\subset L^6$ in the product rule. Thus multiplication is bounded on $L^2,H^1$. At $0<\theta<1$, for any smooth $v$ the two bounds give
+
+\fitmath{\|P_j(A P_k v)\|_{H^\theta}
+ \lesssim\min\big(2^{\theta(j-k)},2^{-(1-\theta)(j-k)}\big)
+                                     \|P_k v\|_{H^\theta} .}{}
+Sum by the geometric convolution, then use duality at negative orders. Constants for intermediate orders may depend on $\theta$. These multipliers act continuously in time by smoothness of the fixed graph and the product bounds. In particular
+
+\fitmath{\|(z,\partial_t z)\|_{\mathcal H^{1/2}}
+          \simeq\|(z,\pi_z)\|_{\mathcal H^{1/2}}}{(1)}
+by both directions of D16a (4), first row. This also holds at orders zero and one. Equation (1) concerns scalar waves and their own momentum.
+
+\subsection*{2. Completion}
+The free bounds D16a (7) and D16b (5) extend $U(t,s)$ at orders $0,1/2,1$, consistently on intersections, with the composition law. For fixed $s$ the action on each state is continuous in $t$ by smooth approximation. For the dependence on $s$ use
+
+\fitmath{(U(t,s')-U(t,s))D
+       =U(t,s')\big(D-U(s',s)D\big).}{}
+Uniform boundedness makes this convergence uniform in $t$. The same statements hold up to the endpoints.
+
+Fix $K\ni s_0$ and let $G=\varrho f\in R'(K)$. For $D\in\mathcal H^{1/2}$ define
+
+\fitmath{Z(t)=U(t,s_0)\big(D+\epsilon_t D_{A_t}(G)\big),\quad
+ A_t=[\min(t,s_0),\max(t,s_0)],\quad
+ \epsilon_t=\operatorname{sgn}(t-s_0),}{(2)}
+where $D_A$ is defined by D16c (2). Increments of the parenthesis cost at most $C\|\mathbf1_{[s,t]}G\|_{R'}$ for $s\le t$ by D16c (3) and additivity, also across $s_0$. This proves strong continuity in $\mathcal H^{1/2}$.
+
+Approximate $D$ by smooth Sobolev states and $G$ by smooth compactly supported functions, which are dense since both dual exponents are finite. On these data (2) agrees with the smooth solution. D16c (8) on differences gives convergence in the block square sums, including $\ell^2_j L^4_K L^\infty_x$ with the weights of D16b (3). At each fixed block the limit is the projection of (2), by trace convergence and Bernstein. D16b (2) identifies the mixed-norm limits with the same height. This proves D16a (2) and D16c (1), (8) on the completed spaces.
+
+Both rows of D16a (4) pass to the limit in distributions. Indeed, writing $R=L^p L^b$, the embedding $H^1\subset L^b$ gives $G\in L^{p'}_K H^{-1}$. The products in D16a (4) use \S{}1 at orders $\pm1/2$. Thus
+
+\fitmath{\partial_t z\in C_K H^{-1/2},\qquad
+ \partial_t\pi_z\in L^{p'}_K H^{-3/2} .}{}
+The first row identifies the momentum, and the second gives $\square_{\mathbf g}z=f$. No assertion of convergence of the background metrics is used.
+
+\subsection*{3. Testing against a free solution}
+For an independent uniqueness argument consider an interval $I\subset J$ with nonempty interior. Suppose $Z=(z,\pi)$ solves D16a (4) distributionally with
+
+\fitmath{Z\in L^1_{\rm loc}(I^\circ,\mathcal H^0),\qquad
+ G\in L^1_{\rm loc}(I^\circ,H^{-1}).}{}
+Then $Z\in W^{1,1}_{\rm loc}(I^\circ,\mathcal H^{-1})$. Indeed $\partial_i z$ and $\pi$ are locally integrable in time in $H^{-1}$, \S{}1 controls their products, and the second row has one more spatial divergence. Take the resulting continuous representative at order $-1$.
+
+If $Y=(y,\pi_y)$ is any free smooth Sobolev state, the product rule in the pairing of $\mathcal H^{-1}$ and $\mathcal H^2$ gives
+
+\fitmath{\Omega(Z(t),Y(t))-\Omega(Z(s),Y(s))
+              =\int_s^t\langle G(\tau),y(\tau)\rangle\,d\tau .}{(3)}
+Indeed $Y$ and its time derivative are continuous at order two. Use the two equations for $Z$ in the indicated Sobolev spaces, with spatial integration by parts in duality. The cancellations in D16a (5) apply term for term. By continuity (3) extends to a face whenever the order $-1$ trace is continuous there and $G$ is integrable up to it.
+
+On $K$ the difference of any two solutions in the class of D16a has $G=0$ and zero trace at $s_0$. Test (3) at any other time against arbitrary smooth Sobolev terminal data. Nondegeneracy gives uniqueness, without assuming a spacetime estimate on the difference. The same argument gives, from any interior $s$ with $Z(s)\in\mathcal H^0$,
+
+\fitmath{Z(t)=U(t,s)Z(s)+\int_s^t U(t,r)(0,-G(r))\,dr .}{(4)}
+Indeed the right side is continuous at order zero by \S{}2 and has the same pairings by D16a (5) and density. This proves (4) in the interior and gives continuous order-zero traces up to both faces if $G\in L^1_I H^{-1}$. D16f obtains these traces even when initially only the height is known.
+
+\clearpage
+\section*{D16e $\cdot$ Sharp time powers on the plane}
+\subsection*{1. Concentration at the inverse length}
+Take $q=0$ in the normalized chart of any allowed affine plane. This is an exact graph, $\mathbf g=m$, $\varrho=1$ and $\pi_z=\partial_t z$. Set $\lambda=2^j=h^{-1}\to\infty$, $K=[0,h]$, and take a nonzero Schwartz function $V$ with smooth Fourier data in a fixed annulus where the rescaled output symbol $P$ of $P_j$ is nonvanishing. Let
+
+\fitmath{w(t)=\exp(\mp it|D_x|)V,\qquad
+ z_h(t,x)=h^{-1/2} w(t/h,x/h) .}{(1)}
+Both signs solve the equation. Complex tests are allowed by taking real and imaginary parts. The heights scale in $L^2$ by $h^{1/2}$ and the velocities by $h^{-1/2}$. Consequently $\|Z_{z_h}(0)\|_{\mathcal H^{1/2}}\simeq1$. For $O=L^p L^b$ either $S$ or $S_0$ we have
+
+\fitmath{\begin{aligned}
+ \|P_j z_h\|_{O(K)}&\simeq h^{1/p+2/b-1/2}=h^{\alpha_O},\\
+ \lambda^{-1/3}\|P_j z_h\|_{L^4_K L^\infty}
+        &\simeq h^{1/3+1/4-1/2}=h^{1/12}.
+\end{aligned}}{(2)}
+The constants are norms of the fixed projected profile on the unit interval and are positive by continuity. The same mixed norm scaling holds without the projection. This proves sharpness of the time powers in the free estimates.
+
+The concentration also tests angular summation. With $d\xi=\rho\,d\rho\,d\omega$, an annular sector of aperture $\theta$ has area comparable to $\lambda^2\theta$. Smooth nonnegative data of Fourier size $\lambda^{-3/2}\theta^{-1/2}$ filling a fixed proportion of the sector give unit half-order state up to constants and height comparable to $\lambda^{1/2}\theta^{1/2}$ at the origin. The phases remain within a small constant on $|t|+|x|\le c/\lambda$ for either sign. In a fixed sector where $|P|$ is bounded below with constant sign, one may fit $\simeq\theta^{-1}$ disjoint smaller sectors. Normalize their sum by the square root of their number. Orthogonality keeps the data bounded, and coherence on this box recovers $\lambda^{1/2}$. A gain for one narrow sector need not survive summation.
+
+\subsection*{2. Zero traces and a source}
+Use the same scaling with $w(t,x)=\chi(t)V(x)$, $0\ne\chi\in C_c^\infty((0,1))$. The data vanish at both faces and
+
+\fitmath{G_h=f_h=h^{-5/2}(\square_m w)(t/h,x/h).}{}
+This source is nonzero by free uniqueness. For $R=L^p L^b$ in the same list,
+
+\fitmath{\|G_h\|_{R'(K)}
+      \simeq h^{-5/2+1/p'+2/b'}=h^{-\alpha_R}.}{(3)}
+The supremum of the state is comparable to one and (2) still holds. In particular forward and backward forcing both require the powers $\alpha_R$ for the trace, $\alpha_R+1/12$ for the weighted fourth norm and $\alpha_R+\alpha_O$ for the mixed norm. These tests take place near the diagonal $j=k$. They do not establish optimal decay in $|j-k|$ in D16c (1).
+
+The exponent two in the square sum of the trace terms in D16c (8) cannot be decreased. At $s_0$ take $N$ well separated dilations of the data in (1), each of half-order size $N^{-1/2}$. Orthogonality bounds the input independently of $N$. The selected projected trace terms have $\ell^a$ norm at least $cN^{1/a-1/2}$.
+
+\subsection*{3. A limitation of counting by total mass}
+If only the total bound $\mathcal I(J)\le1$ is inserted in D16b (3), the short powers need further information. For a numerical test take $h=\lambda^{-2/3}$, $J=K$ and $B^2=h^{-1}$ on $K$. Each admissible piece has length at most $\delta\lambda^{-1}$. Allow an output with $L^2$ size $\lambda^{-1/2}$ and $L^\infty$ size $\lambda^{1/2}$ throughout. These numbers meet the two short estimates of D16b \S{}2 at the matching input orders $\lambda^{-1/2}$ and $\lambda^{1/2}$. Yet
+
+\fitmath{\lambda^{-1/3}h^{1/4}\lambda^{1/2}=1 .}{}
+Thus those numerical bounds alone cannot supply a positive time power on this term. This example prescribes only a budget and sizes. D13a (2) excludes this budget on the small exact graphs in D16a (1).
+
+\clearpage
+\section*{D16f $\cdot$ Recovering the trace from the height}
+\subsection*{1. A trace statement with a divergence source}
+Assume D16a (1) on the fixed smooth graph. Let $K\subset J$ be a closed subinterval with $h=|K|>0$. Use the spatial norms
+
+\fitmath{\|w\|_{H_h^b}=\|(h^{-2}+|D_x|^2)^{b/2}w\|_2,\qquad
+ \mathcal H_h^b=H_h^b\times H_h^{b-1}.}{}
+Write $P=\varrho\square_{\mathbf g} =\partial_\alpha(\mathfrak a^{\alpha\beta}\partial_\beta)$. Consider distributional solutions on $K^\circ\times\mathbb R^2$ of
+
+\fitmath{Pz=G+\partial_\alpha J^\alpha,\qquad
+ z\in L^1_K L^2,\quad G\in L^1_K H_h^{-1},\quad
+ J^\alpha\in L^1_K L^2 .}{(1)}
+Here $J^\alpha$ are source components, distinct from the time interval $J$. The source already includes the density. Set $\Pi_z=\pi_z+J^0$, with $\pi_z$ defined by D16a in distributions.
+
+\textbf{Proposition.} The pair $(z,\Pi_z)$ has a unique representative in $C_K\mathcal H_h^0$ and
+
+\fitmath{\sup_{s\in K}\|(z,\Pi_z)(s)\|_{\mathcal H_h^0}
+ \lesssim h^{-1}\|z\|_{L^1_K L^2}
+     +\|G\|_{L^1_K H_h^{-1}}+\sum_\alpha\|J^\alpha\|_{L^1_K L^2}.}{(2)}
+In particular for a scalar source one recovers both canonical traces from the height. The first term may also be bounded by $h^{-1/2}\|z\|_{L^2_{t,x}}$. The proof of (2) uses just the energy part of D16, with no dispersive input.
+
+First, the free propagator satisfies
+
+\fitmath{\sup_{s,t\in K}\|U(t,s)\|_{\mathcal H_h^b\to\mathcal H_h^b}
+        \lesssim1,\qquad b=1,0.}{(3)}
+Indeed D16a \S{}4 controls $\|dy(t)\|_2$ by $\|dy(s)\|_2$. Estimating $h^{-1}\|y(t)\|_2$ by integration from $s$ costs at most another $\sup_K\|\partial_t y\|_2$ besides $h^{-1}\|y(s)\|_2$. Use D16a (4) to obtain (3) at order one. Duality by $\Omega$ with the reciprocal scaled weights gives order zero. The continuity argument of D16d \S{}2 at these two orders only uses the energy bounds.
+
+\subsection*{2. A pairing before there is a trace}
+Let $Y=(y,\pi_y)$ be any free smooth Sobolev state. Harmonicity gives $\partial_\beta\mathfrak a^{0\beta}=0$, so that $\pi_z=-\partial_\beta(\mathfrak a^{0\beta}z)$. For $\eta\in C_c^\infty(K^\circ)$ define a time distribution
+
+\fitmath{\omega_Y[\eta]
+  =\int_K\!\!\int\big(z(2\eta\pi_y-\eta'\mathfrak a^{00}y)
+                         -\eta J^0 y\big)\,dx\,dt .}{(4)}
+This is the distributional interpretation of $\Omega((z,\Pi_z),Y)$. It pairs against one smooth state, avoiding the product of a weak momentum with a weak height in the example of D15d \S{}6.
+
+Since $P(\eta y)=-2\eta'\pi_y+\eta''\mathfrak a^{00}y$, testing (1) by $\eta y$ gives
+
+\fitmath{\omega_Y'=\langle G,y\rangle
+                     -\int J^\alpha\partial_\alpha y\,dx .}{(5)}
+In fact the time derivative on $J^0$ contributes $-\int\eta' J^0y$ on the source side, which moves to the left in $-\omega_Y[\eta']$. For spatial exhaustion multiply the test by cutoffs equal to one on expanding balls. The test and its first derivatives converge in $C_K L^2$ and $P$ of the cut off test converges in $C_K L^2$, by smooth Sobolev regularity on this fixed graph. These limits suffice for (1).
+
+Thus $\omega_Y$ has an absolutely continuous representative on $K$. Choose a nonnegative smooth interior cutoff of integral one with $\|\eta\|_\infty\lesssim h^{-1}$ and $\|\eta'\|_\infty\lesssim h^{-2}$. For every $s\in K$,
+
+\fitmath{\begin{aligned}
+ |\omega_Y(s)|&\le|\omega_Y[\eta]|+\|\omega_Y'\|_{L^1_K}\\
+ &\lesssim
+   \left(h^{-1}\|z\|_{L^1_K L^2}
+     +\|G\|_{L^1_K H_h^{-1}}+\sum_\alpha\|J^\alpha\|_{L^1_K L^2}\right)
+             \|Y(s)\|_{\mathcal H_h^1}.
+\end{aligned}}{(6)}
+Indeed by (3) the height $y$ in the cutoff derivative term, and in the $J^0$ term of (4), costs at most $Ch\|Y(s)\|_{\mathcal H_h^1}$ in $L^\infty_K L^2$. All first derivatives and $\pi_y$ cost at most $C\|Y(s)\|_{\mathcal H_h^1}$ there.
+
+\subsection*{3. Identification with the original height}
+By (6) and duality, for each $s\in K$ there is a unique $D_s\in\mathcal H_h^0$ with $\Omega(D_s,Y(s))=\omega_Y(s)$ for all such $Y$. Set
+
+\fitmath{\mathcal G=\big(-cJ^0,-G-\partial_i(J^i+\beta^i J^0)\big).}{}
+This state belongs to $L^1_K\mathcal H_h^0$ since the coefficients are bounded and $\partial_i$ maps $L^2$ to $H_h^{-1}$ with norm at most one. By D16a (4) the right side of (5) is exactly $\Omega(\mathcal G,Y)$. Integrate (5), use D16a (5) on the free propagators and test with arbitrary smooth terminal data to obtain
+
+\fitmath{D_t=U(t,s)D_s+\int_s^t U(t,r)\mathcal G(r)\,dr .}{(7)}
+Thus $D_t=(w,\Pi)$ is strongly continuous by (3) and the continuity of the free evolution. Approximate the initial pair and all sources by smooth Sobolev data in their stated norms. For smooth sources the equations D16a (4) with $P w=G+\partial_\alpha J^\alpha$ have the additional terms $\mathcal G$ in the two rows when the momentum variable is $\Pi=\pi_w+J^0$. Prescribe the initial ordinary momentum accordingly. The resulting smooth pair satisfies (7) by (5). Convergence in $C_K\mathcal H_h^0$ and in distributions now gives $Pw=G+\partial_\alpha J^\alpha$ and $\Pi=\pi_w+J^0$.
+
+It remains to exclude a distributional free height $v=z-w$ invisible to (4). Its pairing $\omega_Y^v$ in (4), with $J^\alpha=0$, vanishes for all free smooth Sobolev tests, by the defining relation for $D_s$. Given any $\psi\in C_c^\infty(K^\circ\times\mathbb R^2)$ solve $Py=\psi$ with zero terminal data by D16a \S{}3. Choose a smooth interior time cutoff $\chi$ equal to one on a neighborhood of the closed time interval spanning the support of $\psi$. Its two transitions lie in open intervals where $y$ is free. On each, extend $y$ as a global free test $Y_i$ using data at any one time there. Since $\chi'_i$, the part of $\chi'$ on that transition, is compactly supported there, spatial exhaustion gives
+
+\fitmath{0=\int v P(\chi y)\,dx\,dt
+  =\int v\psi\,dx\,dt-\sum_i\omega_{Y_i}^v[\chi'_i]
+  =\int v\psi\,dx\,dt .}{}
+Thus $z=w$ and $\Pi_z=\Pi$ distributionally. Continuity gives the unique traces including both faces. This proves (2). For $J^\alpha=0$ it also identifies every solution in (1) with the scalar evolution in D16d (4), without assuming a momentum bound at the start.
+
+\subsection*{4. Consequences and limitations}
+For the source in D16a (2) take $J^\alpha=0$. Since $R'(K)\subset L^1_K H^{-1}$, a distributional height in $L^1_K L^2$ has the recovered canonical traces. If one such trace is in $\mathcal H^{1/2}$, (7) and D16d identify the solution with the one in D16a (2). In particular uniqueness holds in this larger class with data specified through the recovered trace.
+
+There is also a version of the grid bound D15a (4). Assume D15a (1) on $I$, $r=\lambda^{-1}$, and take (1) on $I$ with $G\in L^1_I L^2$. Put $d=\min(r,|I|)$. Then for every origin, taking the supremum over closed subintervals,
+
+\fitmath{\mathcal N_I(Q_\lambda z)\lesssim_Q
+ d^{-1}\!\!\sup_{\substack{K\subset I\\ |K|=d}}\|z\|_{L^1_K L^2}
+    +d\|G\|_{L^1_I L^2}+\sum_\alpha\|J^\alpha\|_{L^1_I L^2}.}{(8)}
+Indeed (2) on all such $K$ bounds $Z_I=\sup_I\|z\|_2$ by this right side, using $\|G(t)\|_{H_d^{-1}}\le d\|G(t)\|_2$. For $d<r$ there are at most two occupied cells and Bernstein suffices. Otherwise use the smooth approximations of \S{}3 in D15a (3)--(4) with $\kappa=2$. Convergence in $C_I L^2$ implies convergence in the grid norm at this fixed output by Bernstein, since there are finitely many cells. In the free case (2) on all of $I$ also allows the first term in (8) to be replaced by the single average $|I|^{-1}\|z\|_{L^1_I L^2}$.
+
+The scale of the momentum matters. On the plane take $K=[0,h]$ and $z=\sin(t|D_x|)|D_x|^{-1}\psi$ with $\|\psi\|_2=1$ supported in frequency in the unit ball. Then $\|z\|_{L^1_K L^2}\simeq h^2$, $\|z\|_{L^2_{t,x}}\simeq h^{3/2}$ and $\|\pi_z(0)\|_{H_h^{-1}}\simeq h$. This forces both powers of the height averages. The unscaled $H^{-1}$ norm of this momentum is comparable to one.
+
+Finally, still on the plane, put $z=(t-t_*)_+\psi$ for an interior $t_*$ and nonzero $\psi\in C_c^\infty$, with $J^0=-\mathbf1_{t>t_*}\psi$, $J^i=0$, $G=\Delta_x z$. Equation (1) holds and $\Pi_z=0$ while $\pi_z$ jumps. All the trace assertions here concern fixed smooth backgrounds. Existence of a free test evolution on a limiting rough graph is a separate question.
+
+\clearpage
+\section*{Timelike graphs with two spatial variables}
+Work in harmonic graph coordinates. Write $m=\operatorname{diag}(-1,1,1)$, $\bar m=m+dz^2$, $X=(t,x,\phi)$, $Q(p)=1+m^{-1}(p,p)$ and $\mathbf g=m+d\phi\otimes d\phi$. The upward normal is $\nu=Q(d\phi)^{-1/2}(-m^{-1}d\phi,1)$. Use $\mathbf D,\mathbf R$ on spacetime, $g,\nabla,k$ on a slice, $T=-n\mathbf g^{-1}dt$, $n^{-2}=-\mathbf g^{00}$. The second form of the graph is $\Theta=Q(d\phi)^{-1/2}\partial^2\phi$. Greek indices run from $0$ to $2$, spatial indices from $1$ to $2$. The orthonormal frame $e_a$ has $a=0,1,2$ and $e_0$ future pointing. A component norm is positive. The contraction $\Theta_{\alpha\beta}\Theta^{\alpha\beta}$ is signed.
+
+Use $u=x\cdot\omega-t$ in the flat model, $\omega\in\mathbb S^1$. For a future optical function $L'=\mathbf g^{-1}du$, $b^{-1}=-T(u)$, $L=bL'=T+N$. A section has dimension one. Its outgoing second form has zero trace-free part, and the coefficient of $(\operatorname{tr}\chi)^2$ in Raychaudhuri is one. With $\mathbf R(X,Y,U,V)=\mathbf g(X,([\mathbf D_U,\mathbf D_V]-\mathbf D_{[U,V]})Y)$, Gauss gives $\mathbf R_{\alpha\beta\mu\nu}=\Theta_{\alpha\mu}\Theta_{\beta\nu}-\Theta_{\alpha\nu}\Theta_{\beta\mu}$. Keep $\mathbf{Ric}_{LL}=-\mathbf g^{-1}(\Theta(L,\cdot),\Theta(L,\cdot))$ on a minimal graph. The corrected phase $\widetilde u$ need not be optical.
+
+\subsection*{Coordinates near a plane}
+Allow $|p|\le A_1$, $Q_p=Q(p)\ge q_1>0$. Write $\phi=c_0+p\cdot(t,x)+f$. Define $D_p=(I_2+p_{\rm sp}p_{\rm sp}^T)^{1/2}$, $n_p=\sqrt{Q_p}/\det D_p$ and $\beta_p=p_0D_p^{-2}p_{\rm sp}$. Set
+
+\fitmath{y=C(t,x)=(n_pt,D_p(x+\beta_pt)),\quad
+ F=f\circ C^{-1},\quad q=d_yF,\qquad \ell=C^{-T}p .}{}
+Thus $C^TmC=m+p\otimes p$, $\det C=\sqrt{Q_p}$. This preserves the slices. Rename $y=(t,x)$. Here $q$ denotes the \textbf{perturbation slope}. For $p=0$ it is $d\phi$. The ambient unit vertical is $Z$. Suppressing a constant translation, set
+
+\fitmath{X(y)=Ey+ZF(y),\qquad Ey=(C^{-1}y,\ell(y)),\qquad E_v=E+Z\otimes v.}{}
+Taking ambient inner products and resolving $Z$ into its tangent and normal components gives
+
+\fitmath{\begin{aligned}
+ \mathbf g_v &=m+\ell\otimes v+v\otimes\ell+v\otimes v,\quad H_v=\mathbf g_v^{-1},\\
+ U_v &=H_v(\ell+v),\qquad a_v=Q(p+C^Tv)^{-1/2},\\
+ Z&=E_vU_v+a_v\nu_v,\qquad 1-(\ell+v)(U_v)=a_v^2 .
+\end{aligned}}{}
+Here $\nu_v$ is the upward normal at physical slope $p+C^Tv$. Use $\mathbf g=\mathbf g_q$, $\varrho=\sqrt{|\det\mathbf g|}=Q_p^{-1/2}/a_q$, $dV_{\mathbf g}=\varrho\,dt\,dx=n\,dt\,d\mu_g$. Resolving $\partial^2X$ gives $\Theta=a_q\partial q$, $\mathbf\Gamma^\alpha_{\mu\nu}=U_q^\alpha\partial_\mu q_\nu$. Minimality is $H_q^{\mu\nu}\partial_{\mu\nu}F=0$, hence $\square_{\mathbf g}w=H_q^{\mu\nu}\partial_{\mu\nu}w$ for a scalar. Solving for $\partial_t q_{\rm t}$ and using $\partial_t q_i=\partial_i q_{\rm t}$ gives $\partial_t q=J^i(q)\partial_iq$ with analytic coefficients on a uniform small ball. No minimality equation is imposed on a smoothed graph.
+
+\subsection*{Norms}
+Use $s=2+\gamma$ for \textbf{height} regularity. Slope order is $1+\gamma$. Use smooth inhomogeneous spatial blocks $P_j$, $j\ge0$, with the ball at zero and $\mu_j=2^j$, $S_j=\sum_{k\le j}P_k$, $q_j=P_jq$. Take $S_j$ from dilates of a smooth real even cutoff equal to one on the unit ball and zero outside the ball of radius two. Use $S_{-1}=0$. Spatial Fourier transform is unitary. Unless a geometric measure is specified use $dt\,dx$ with time norm outermost and the full spatial plane.
+
+\fitmath{B(t)^2=\sum_{j\ge0}\mu_j\|q_j(t)\|_\infty^2,\qquad
+ \mathcal I(J)=\int_J B(t)^2\,dt,\qquad
+ \varepsilon=\sup_J\|q(t)\|_{H^{1+\gamma}} .}{}
+An upper bound may replace $\varepsilon$. Dependence on the compact plane family, $\gamma$ and fixed smooth cutoffs is allowed. Bounds in D01 must be independent of higher smooth norms, dyadic frequencies, the length of the interval and the trace time.
+
+\end{document}

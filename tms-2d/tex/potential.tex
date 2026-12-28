@@ -1,0 +1,1008 @@
+\section{The projected Jacobi potential}\label{sec:potential}
+
+We prove \eqref{eq:segnext} with one summable sequence
+for all the observation intervals. Work on the given
+smooth minimal graph of Theorem~\ref{thm:jacobi} in the
+fixed chart \eqref{eq:chart}. Thus $|p|\le A_1$, $Q_p\ge q_1>0$,
+$q=dF\in C(J,H^\infty)$, $0<|J|\le1$. At either face
+$t_*$ of $J$ write
+\[
+ E_\sigma=\|q(t_*)\|_{H^{1+\sigma}},\qquad
+ 1/3\le\sigma\le5/12,\qquad \alpha=\sigma-1/3 .
+\]
+Assume $E_{1/3}$ sufficiently small. For closed intervals
+$K\subset J$, $h=|K|>0$, use $dt\,dx$ and
+$M_i=M_i(K)$, $\mathcal B_i$ of \eqref{eq:cpM} and
+\eqref{eq:cpB}. Thus with $\mu_i=2^i$, $Z_z=(z,\pi_z)$,
+\[
+\begin{aligned}
+ M_i^4&=\min(h\mu_i^{2/3},\mu_i^{-1/3}+h+\mathcal I(K)),\\
+ \mathcal B_i(Z_z;K)&=\sup_K\|P_i Z_z(t)\|_{\cH^{1/2}}\\
+ &\qquad+\mu_i^{-1/3}M_i^{-1}\|P_i z\|_{L^4_K L^\infty_x}.
+\end{aligned}
+\]
+For the source put
+\begin{equation}\label{eq:ptsource}
+ B=\varrho\Theta_{\gamma\beta}\Theta^{\gamma\beta},
+ \qquad G_{jk}=P_j(BP_kz).
+\end{equation}
+Here $B$ denotes the signed potential density.
+The slope integral remains $\mathcal I(K)=
+\int_K\sum_d\mu_d\|P_d q(t)\|_\infty^2\,dt$.
+
+\begin{theorem}[Three frequencies]\label{thm:potential}
+There is a sequence $e_r\ge0$, $\sum_r e_r\lesssim E_\sigma^2$,
+such that for all $K$, $s\in K$, $i,j,k\ge0$ and smooth
+Sobolev heights $z$, with $r=\max(j,k)$, $l=\min(j,k)$,
+\begin{equation}\label{eq:ptmatrix}
+\begin{aligned}
+ \mathcal B_i(\mathcal T_s G_{jk};K)
+     &\lesssim 2^{-|i-j|/2} Q_{jk}\mathcal B_k(Z_z;K),\\
+ Q_{jk}&=h^{1/2}M_r M_l\,2^{-(r-l)/3-2\alpha r}e_r .
+\end{aligned}
+\end{equation}
+\end{theorem}
+
+The constants are uniform in $\sigma$, the indicated
+intervals, frequencies, time directions and higher graph
+norms. In the convention of \eqref{eq:rtoriented},
+\[
+ \mathcal T_sG(t)=\int_s^t U(t,l)(0,-G(l))\,dl .
+\]
+The estimate separates the passage from the wave
+to its source, $k$ to $j$, from propagation on the
+graph, $j$ to $i$. The first uses the second form twice.
+The second uses the two dual orders for free waves.
+
+\subsection{A density in one frequency band}\label{sec:ptband}
+
+For $0\le\theta\le1$ set
+\begin{equation}\label{eq:ptspaces}
+\begin{aligned}
+ R_\theta&=L^{4/\theta}_K L^{2/(1-\theta)}_x,
+ &R_\theta'&=L^{4/(4-\theta)}_K L^{2/(1+\theta)}_x,\\
+ A_{\theta,j}&=\mu_j^{5\theta/6-1/2}M_j^\theta .
+\end{aligned}
+\end{equation}
+A zero reciprocal gives exponent infinity. Spatial
+interpolation followed by time integration gives
+\begin{equation}\label{eq:ptinterp}
+ \|P_j z\|_{R_\theta}\lesssim A_{\theta,j}\mathcal B_j(Z_z;K).
+\end{equation}
+The two costs are $\mu_j^{-1/2}$ and $\mu_j^{1/3}M_j$.
+This holds also with a fixed enlarged projection on both
+sides. No summation over $j$ is asserted here.
+
+Let $G_j\in R_\theta'$ have spatial support in Fourier
+space in the $j$-th annulus, or in the ball for $j=0$.
+Fixed enlargements are allowed. Then
+\begin{equation}\label{eq:ptband}
+ \mathcal B_i(\mathcal T_sG_j;K)
+      \lesssim 2^{-|i-j|/2}A_{\theta,j}\|G_j\|_{R_\theta'} .
+\end{equation}
+For fixed $j$, Bernstein and time Hölder give
+$G_j\in L^1_K L^2_x$. For a measurable $A\subset K$
+set $D_A=\int_A U(s,t)(0,-G_j(t))\,dt$.
+By \eqref{eq:cpdual},
+\[
+ \Omega(D_A,Y)=\int_A\!\int G_j(t)\mathcal P U(t,s)Y\,dx\,dt .
+\]
+Insert a smooth cutoff on the free height equal to one on
+the reflected support of $G_j$. Apply \eqref{eq:ptinterp}
+and \eqref{eq:cpblock} at order $1-d$ on the test. By
+\eqref{eq:cptest}, for $d=0,1$,
+\begin{equation}\label{eq:ptpull}
+ \|D_A\|_{\cH^d}\lesssim
+      \mu_j^{d-1/2} A_{\theta,j}\|\mathbf1_A G_j\|_{R_\theta'} .
+\end{equation}
+
+\subsection{Both orientations of the integral}\label{sec:ptmoving}
+
+At $\theta=0,1$ the preceding pairing uses just
+$L^1_t L^2_x$ against $L^\infty_t L^2_x$ and
+$L^{4/3}_t L^1_x$ against $L^4_t L^\infty_x$, respectively.
+Only the state pairing requires identification of a dual.
+Apply \eqref{eq:cpblock} to $U(\cdot,s)D_A$ at order $d$.
+The smaller of $(\mu_i/\mu_j)^{1/2-d}$ for $d=0,1$ gives
+the decay in \eqref{eq:ptband} for this fixed source set.
+
+Now put $A_t=[\min(t,s),\max(t,s)]$. The moving state is
+$\operatorname{sgn}(t-s)U(t,s)D_{A_t}$.
+The sign reverses the orientation for $t<s$, in addition
+to the minus in the momentum source. The fixed-set estimate
+gives the state supremum directly. For the fourth norm
+use \eqref{eq:rtmass}--\eqref{eq:rtlevel} with $v=4$,
+$m'=4/(4-\theta)$ and the mass of $G_j$.
+
+Indeed a nonzero source gives $2^n$ cells of generation
+$n$, each with restricted norm at most
+$2^{(1-n)/m'}\|G_j\|_{R_\theta'}$. At most two maximal
+cells of this generation occur in $A_t$. Bound their
+contribution at each $t$ by twice the fourth sum over
+all the cells, keeping the output weight $M_i(K)$.
+The fourth root after integration therefore costs the
+factor
+\begin{equation}\label{eq:ptlevel}
+ 2^{n(1/4-1/m')}=2^{-n(3-\theta)/4}
+\end{equation}
+up to a constant. The two boundary remnants tend to
+zero at fixed output by \eqref{eq:ptpull}, propagation
+and Bernstein. The geometric series is uniform on the
+closed range of $\theta$. This proves \eqref{eq:ptband}
+without moving an output projection through $U$.
+The zero source gives zero throughout.
+
+\subsection{A short pulse}\label{sec:ptpulse}
+
+For each $K,s,j$ with $\lambda=\mu_j\le h^{-2}$ there
+is a band source attaining the cost in \eqref{eq:ptband}
+at $i=j$ up to constants.
+Take a real annular Schwartz function $f$ with $P(D)f\ne0$
+in \eqref{eq:cpinvert}, using a fixed ball test for $j=0$.
+On the longer side of $s$ choose $t_1$ at distance
+$H=c\min(h,\lambda^{-1})$ for a small fixed $c>0$.
+On the segment $A$ between these times use
+\[
+ f_\lambda(x)=\lambda f(\lambda x),\qquad
+ G_j=H^{-1}\mathbf1_A P_j f_\lambda .
+\]
+Pair $P_j\mathcal T_s G_j(t_1)$ against $(f_\lambda,0)$
+by $\Omega$. Up to orientation this is the average on
+$A$ of the pairing of $P_j f_\lambda$ with the free
+height from $(P_j f_\lambda,0)$ at $t_1$. By \eqref{eq:cpenergy}
+and \eqref{eq:cpvelocity} the height changes by
+$O(H\lambda)$ in $L^2$. The average is bounded below
+since $\|P_j f_\lambda\|_2$ is a positive constant.
+
+The test costs $O(\lambda^{1/2})$ in $\cH^{1/2}$ and
+$\|G_j\|_{R_\theta'}\lesssim H^{-\theta/4}\lambda^{-\theta}$.
+Therefore
+\begin{equation}\label{eq:ptpulse}
+ \frac{\mathcal B_j(\mathcal T_sG_j;K)}
+      {\|G_j\|_{R_\theta'}}
+ \gtrsim \lambda^{\theta-1/2}H^{\theta/4}
+ \simeq A_{\theta,j}.
+\end{equation}
+Indeed $\lambda^{1/3}(h+\mathcal I(K))\lesssim1$
+by \eqref{eq:ibdata} in this range, so $M_j^4\simeq
+\lambda^{2/3}H$. At $\theta=0$ the test works at every
+frequency. It concerns the density estimate alone.
+
+\subsection{Raising the indices of the second form}\label{sec:ptforms}
+
+Decompose \eqref{eq:ptsource} as a sum of products
+$X Y$, where $X=\Theta_{\gamma\beta}$ and
+$Y=\varrho\Theta^{\gamma\beta}$, including the time
+entries. We claim there is a single sequence $c_n\ge0$
+with $\|c\|_{\ell^2}\lesssim E_\sigma$ such that for
+$Z=X,Y$ and all $K$,
+\begin{equation}\label{eq:ptforms}
+\begin{aligned}
+ &\mu_n^\sigma\sup_J\|P_n Z\|_2\\
+ &\quad+\mu_n^{\sigma-5/6}M_n^{-1}
+                 \|P_n Z\|_{L^4_K L^\infty_x}\le c_n .
+\end{aligned}
+\end{equation}
+For $X$ the first sequence is in \eqref{eq:ibdata}.
+For the second use \eqref{eq:ibsequence} and
+\eqref{eq:ibmin} on the full $J$ after \eqref{eq:ibimprove}.
+The same $\Omega_n$ there works for every $K$. At zero
+use spatial Bernstein and $M_0=h^{1/4}$.
+
+Each $Y$ is a sum of terms $A(q)X$ with $A$ an entry
+of the density times two inverse metrics. By the
+multipliers of Section~\ref{sec:jtraces} at orders
+$d=0,1$,
+\[
+ \|P_n(A P_m X)\|_2\lesssim
+          (\mu_m/\mu_n)^d\|P_m X\|_2 .
+\]
+Weight by $\mu_n^\sigma$ and take the better bound.
+The kernel $\min_{d=0,1}2^{(\sigma-d)(n-m)}$ has
+uniformly bounded sum. Taking the time supremum
+before discrete convolution proves the first estimate
+for $Y$.
+
+\subsection{The coefficient in the fourth norm}\label{sec:ptcoeff}
+
+The two branches of \eqref{eq:cpM} give
+\begin{equation}\label{eq:ptratio}
+ 2^{-(n-m)/12}\le M_n/M_m\le2^{(n-m)/6}
+                   \qquad(n\ge m).
+\end{equation}
+For $|n-m|\le3$ take $A$ bounded and use the $L^1$
+norm of the kernel of $P_n$. Otherwise put $v=\max(n,m)$.
+Frequency subtraction in \eqref{eq:reconranges} restricts
+the coefficient to indices within two of $v$. By
+\eqref{eq:recontail} and \eqref{eq:jsmall} the sum of
+these pieces costs $O(E_{1/3}\mu_v^{-4/3})$ in
+$L^\infty_J L^2_x$. As in \eqref{eq:segbernstein},
+Bernstein at the output gives
+\[
+ \|P_n(A P_m X)\|_{L^4_K L^\infty_x}
+ \lesssim E_{1/3}\mu_n\mu_v^{-4/3}
+                      \|P_m X\|_{L^4_K L^\infty_x}.
+\]
+The remaining factor after weighting is bounded by
+\begin{equation}\label{eq:ptcoeff}
+\begin{aligned}
+ &\mu_n^{\sigma+1/6}\mu_v^{-4/3}
+          \mu_m^{5/6-\sigma}M_m/M_n\\
+ &\quad\le\mu_{\min(n,m)}^{-1/3}
+ \begin{cases}
+ 2^{-(13/12-\sigma)(n-m)},& n>m,\\
+ 2^{-(1/3+\sigma)(m-n)},& m>n .
+ \end{cases}
+\end{aligned}
+\end{equation}
+Both rates are at least $2/3$. This includes the return
+to the ball of two comparable high frequencies. Discrete
+convolution now proves \eqref{eq:ptforms}, with the
+sum of the finitely many sequences for the components.
+All products here can first be taken on smooth partial
+sums of the inputs and then passed to the limit in
+spatial Sobolev norms on $J$.
+
+\subsection{Four factors}\label{sec:ptfour}
+
+To prove Theorem~\ref{thm:potential}, fix a component
+product and order the two form frequencies $n\ge m$,
+interchanging $X,Y$ when necessary. There are four
+indices, counted with multiplicity,
+\[
+ n,\quad m,\quad k,\quad j .
+\]
+The last index stands for the free test used in
+\eqref{eq:ptpull}. Put any two factors, of indices $a,b$,
+in $L^4_K L^\infty_x$ and the other two in
+$L^\infty_K L^2_x$. Write $W_d=\mu_d^{5/6}M_d$.
+Then the contribution of $P_j((P_n X)(P_m Y) P_k z)$
+to the left of \eqref{eq:ptmatrix} is at most
+\begin{equation}\label{eq:ptfour}
+\begin{aligned}
+ &C2^{-|i-j|/2}\mathcal B_k(Z_z;K)h^{1/2}c_n c_m\\
+ &\qquad{}\cdot
+  \mu_n^{-\sigma}\mu_m^{-\sigma}
+                   (\mu_j\mu_k)^{-1/2}W_a W_b .
+\end{aligned}
+\end{equation}
+
+In fact, if the test has the fourth norm, use $\theta=1$
+in \eqref{eq:ptband}. The remaining three factors give
+$L^4_K L^1_x$, hence $L^{4/3}_K L^1_x$ at cost $h^{1/2}$.
+Otherwise use $\theta=0$. The product is in $L^2_K L^2_x$,
+hence $L^1_K L^2_x$ at the same cost. In both cases
+$P_j$ has uniformly bounded kernel norm in $L^1$.
+By \eqref{eq:ptspaces}, \eqref{eq:ptinterp} and
+\eqref{eq:ptforms}, changing any factor from its
+$L^\infty_K L^2_x$ bound to its fourth norm bound
+introduces precisely $W_d$ at its own index $d$.
+
+\subsection{Choosing the two fourth norms}\label{sec:ptchoice}
+
+Use the actual support of $P_j$ on the product.
+For a nonzero term the largest two indices among
+$n,m,j,k$ differ by at most three. Otherwise the
+largest index $v$ is annular and its lower radius
+$\mu_v/2$ exceeds the sum of the three other upper
+radii, at most $3\mu_v/8$. This holds also for $j=0$.
+There is no unprojected metric coefficient left in this
+argument.
+
+Write $x_+=\max(x,0)$. For $d\le c$,
+\eqref{eq:ptratio} gives $W_d/W_c\le2^{-3(c-d)/4}$.
+We can always arrange
+\begin{equation}\label{eq:ptchoice}
+ W_a W_b\lesssim W_r W_l\,
+        2^{-3((r-n)_++(r-m)_+)/4} .
+\end{equation}
+If $n<r-3$, then $l\ge r-3$. Take $a=n$, $b=m$,
+comparing both factors to $W_r$ and using $W_r\lesssim W_l$.
+If $n\ge r-3$, take the wave of lower index $l$ and
+the form of index $m$ when $m\le r$. When $m>r$ take
+both waves. In these two cases $(r-n)_+\le3$.
+These choices apply also to equal indices by distinguishing
+the factors. In particular two arbitrarily high forms
+can return to the same low wave band.
+
+Extracting the wave factors now gives
+\begin{equation}\label{eq:ptextract}
+\begin{aligned}
+ (\mu_r\mu_l)^{-1/2}W_r W_l\mu_r^{-2\sigma}
+    &=M_r M_l\,(\mu_r\mu_l)^{1/3}\mu_r^{-2\sigma}\\
+    &=M_r M_l\,2^{-(r-l)/3-2\alpha r}.
+\end{aligned}
+\end{equation}
+
+\subsection{Summing the two form indices}\label{sec:ptsum}
+
+After \eqref{eq:ptextract}, the remaining factor
+for each $a=n,m$ apart from $c_a$ is bounded by
+\[
+ 2^{\sigma(r-a)-3(r-a)_+/4}
+       \le 2^{-|r-a|/3}
+\]
+since $\sigma\ge1/3$ and $3/4-\sigma\ge1/3$.
+Thus we may take
+\begin{equation}\label{eq:ptsequence}
+ e_r=\left(\sum_{a\ge0}2^{-|r-a|/3}c_a\right)^2,
+ \qquad \sum_{r\ge0}e_r\lesssim\|c\|_{\ell^2}^2 .
+\end{equation}
+The estimate follows by convolution on sequences
+extended by zero. Summing \eqref{eq:ptfour} in both
+orders and over the components proves \eqref{eq:ptmatrix}.
+
+For clarity, start with finite sums for the two forms.
+On the smooth graph the sources converge in $L^1_K L^2_x$
+by Sobolev multiplication. By \eqref{eq:cpenergy} and
+Bernstein their responses converge in each fixed output
+norm. The same justification applies to cutting off
+$j,k$ in the full source, first summing in $j$ for
+finite $k$, then summing in $k$. All subsequent sequence
+estimates pass to the limit on finite output lists
+and then on all outputs.
+
+Using \eqref{eq:cptime} we have
+\begin{equation}\label{eq:pttime}
+ M_j\lesssim h^{1/12}\psi(h\mu_j),\qquad
+             \psi(x)=\min(1,x^{1/6}).
+\end{equation}
+This proves \eqref{eq:segnext}--\eqref{eq:segmatrix}
+at $\alpha=0$. The factor $2^{-2\alpha r}$ is available
+even on the diagonal, and \eqref{eq:ptsequence} is
+independent of $K$ and $s$.
+
+\subsection{Trace orders and sequence spaces}\label{sec:ptweighted}
+
+For $1\le\rho\le\infty$ and $\delta=b-1/2$ set
+\[
+ d_\sigma=2\sigma-1/3,\qquad
+ \mathcal N_{b,\rho}(Z;K)=
+       \|(\mu_i^\delta\mathcal B_i(Z;K))_i\|_{\ell^\rho}.
+\]
+
+\begin{proposition}[Weighted estimates]\label{prop:ptweighted}
+For smooth Sobolev heights $z$,
+\begin{equation}\label{eq:ptweighted}
+ \mathcal N_{b,\rho}(\mathcal T_s(Bz);K)
+  \lesssim_{\sigma,b} h^{2\sigma} E_\sigma^2
+                     \mathcal N_{b,\rho}(Z_z;K)
+\end{equation}
+in the following ranges,
+\begin{equation}\label{eq:ptranges}
+\begin{aligned}
+ |\delta|<d_\sigma &: \quad 1\le\rho\le\infty,\\
+ \sigma=1/3 &: \quad (b,\rho)=(5/6,1),(1/6,\infty),\\
+ 1/3<\sigma<5/12,\quad |\delta|=d_\sigma
+                     &: \quad 1\le\rho\le\infty .
+\end{aligned}
+\end{equation}
+\end{proposition}
+
+To prove this, factor the weighted matrix of
+\eqref{eq:ptmatrix} at $j$. From $j$ to $i$ the kernel is
+$2^{\delta(i-j)-|i-j|/2}$, summable for $|\delta|<1/2$.
+From $k$ to $j$, \eqref{eq:pttime} gives
+\begin{equation}\label{eq:ptinner}
+\begin{aligned}
+ &2^{\delta(j-k)}Q_{jk}\\
+ &\quad\lesssim h^{2\sigma}e_r\psi(h\mu_r)
+   F_\alpha(h\mu_l) 2^{-d_\sigma(r-l)+\delta(j-k)},\\
+ &F_\alpha(x)=x^{-2\alpha}\psi(x)\le1 .
+\end{aligned}
+\end{equation}
+Indeed $h^{2/3}\mu_r^{-2\alpha}
+=h^{2\sigma}(h\mu_l)^{-2\alpha}2^{-2\alpha(r-l)}$.
+
+\subsection{The triangular sum}\label{sec:pttriangle}
+
+For $|\delta|<d_\sigma$ replace $e_r$ by its supremum
+in \eqref{eq:ptinner} and sum the geometric kernel.
+At $\alpha=0$ and $\delta=1/3$ the column for $k$ has
+sum, after division by $h^{2/3}$, at most a constant times
+\[
+ \sum_{j\ge k}e_j+e_k\sum_{j<k}2^{-2(k-j)/3}
+ \lesssim E_{1/3}^2 .
+\]
+This gives the $\ell^1$ bound. Transposition at
+$\delta=-1/3$ gives the $\ell^\infty$ bound.
+For $0<\alpha<1/12$ we have
+\begin{equation}\label{eq:ptgeom}
+ \sum_{l\ge0}F_\alpha(h\mu_l)
+ \le \frac{1}{1-2^{-(1/6-2\alpha)}}
+              +\frac{1}{1-2^{-2\alpha}} .
+\end{equation}
+Split at $h\mu_l=1$. Even at $|\delta|=d_\sigma$
+the sum of the absolute entries in \eqref{eq:ptinner}
+over both indices is then $O_\sigma(h^{2\sigma}E_\sigma^2)$.
+This proves Proposition~\ref{prop:ptweighted}.
+
+At $h=1$, $\alpha=0$, $\delta=1/3$, the majorant
+contains the operator $x\mapsto(e_j\sum_{k\le j}x_k)_j$.
+The sole constraint $\sum e_j\le1$ permits $e_N=1$.
+Take $x_k=N^{-1/\rho}$ for $0\le k<N$ and zero otherwise.
+The value at $N$ is $N^{1-1/\rho}$. The transpose on the
+unit mass at $N$ gives $(N+1)^{1/\rho}$ in $\ell^\rho$.
+Thus the two missing Hilbert estimates would require
+additional information. At $\sigma=5/12$ and $b=0,1$
+both the outer summation and \eqref{eq:ptgeom} fail.
+
+\subsection{A test of absolute products}\label{sec:ptmodel}
+
+The loss at the first triangular sum also occurs for
+functions subject only to the individual norm bounds.
+On a unit interval choose real Schwartz $\chi$ with
+nonnegative even Fourier transform supported in a
+small ball around zero and $\chi(0)>0$. Put
+$\chi_\lambda(x)=\chi(\lambda^{5/6}x)$ and
+$\lambda=2^{2N}$. Use the stationary functions
+\begin{equation}\label{eq:ptmodel}
+\begin{aligned}
+ X=Y&=\lambda^{1/2}\chi_\lambda e^{i\lambda x^1},\\
+ y&=\lambda^{2/3}\chi_\lambda e^{-2i\lambda x^1},\\
+ z&=N^{-1/2}\sum_{k=1}^N\chi_{\mu_k} e^{i\mu_k x^1}.
+\end{aligned}
+\end{equation}
+Here $M_i\simeq1$ and the supports have bounded
+dyadic overlap. The two forms satisfy \eqref{eq:ptforms}
+at $\sigma=1/3$ with bounded sequence norms since
+$\|\chi_\lambda\|_2\simeq\lambda^{-5/6}$. With zero
+second entries the states of $y,z$ have bounded
+$\mathcal N_{1/6,2},\mathcal N_{5/6,2}$ respectively.
+Indeed each summand of $z$ costs $O(N^{-1/2})$ after
+weighting, and $y$ costs $O(1)$.
+
+Changing variables to $X'=\lambda^{5/6}x$ gives
+\[
+ N^{-1/2}\int X Y y z\,dt\,dx
+    \longrightarrow \chi(0)\int\chi(X')^3\,dX' .
+\]
+The low phases and profiles converge uniformly in
+$k\le N$ on compact sets, with integrable majorant
+$C|\chi(X')|^3$. Choose the Fourier transform positive
+near zero. The limit is positive. These tests impose
+neither minimality nor the free wave equation.
+
+\subsection{Propagation on a smooth graph}\label{sec:ptrestart}
+
+Let $U_B(t,s)$ propagate the normal canonical state
+for $\wave w+\mathcal V w=0$. Start with smooth Sobolev
+data $D$ and write $a_k=\|P_kD\|_{\cH^{1/2}}$.
+By \eqref{eq:jduhamel},
+\[
+ U_B(\cdot,s)D=U(\cdot,s)D-\mathcal T_s(Bw).
+\]
+For $E_\sigma\le M$ and \eqref{eq:ptranges} we get
+\begin{equation}\label{eq:ptrestart}
+ \left\|\left(\mu_i^\delta
+    \sup_{K\subset J}\mathcal B_i(U_B(\cdot,s)D;K)
+                              \right)_i\right\|_{\ell^\rho}
+ \lesssim_{\sigma,b,M}\|(\mu_k^\delta a_k)_k\|_{\ell^\rho}
+\end{equation}
+for every $s\in J$. Here $K$ need not contain $s$.
+
+First suppose $|J|\le h_0$. In \eqref{eq:ptband} take
+the source on $J$ and the output on $K$. The same proof
+works with $M_j(J)$ and $M_i(K)$ since the cells are
+formed on $J$ and \eqref{eq:cpblock} allows observation
+on $K$ from $s\in J$. Thus \eqref{eq:ptmatrix} holds
+with the right side evaluated on $J$, simultaneously
+for every output interval. Use \eqref{eq:cpenvelope}
+for the free term. By the proof of \eqref{eq:ptweighted}
+the cost of the source is at most $C_{\sigma,b}h_0^{2\sigma}
+M^2$ times the left side. This side is finite by smoothness,
+Bernstein and $M_i(K)^4\ge |K|$. Choose $h_0\le1$ to make the cost at most
+one half and absorb.
+
+Subdivide in both directions from $s$ into at most
+$2+2/h_0$ pieces. Restart with terminal canonical data.
+For observation across pieces add the bounds on the
+intersections, using $M_i(K')\le M_i(K)$ for $K'\subset K$.
+This proves \eqref{eq:ptrestart}.
+
+\subsection{The two energy orders}\label{sec:ptenergy}
+
+We keep the norm of the whole state at each time. For
+$b=0,1$, $\delta=b-1/2$, put
+\begin{equation}\label{eq:ptstar}
+ \mathcal N_b^*(Z;K)=\sup_K\|Z(t)\|_{\cH^b}
+                   +\sup_i\mu_i^\delta\mathcal B_i(Z;K).
+\end{equation}
+For $h\le\tau\le1$ set $L(h,\tau)=\sqrt{\log(2\tau/h)}$.
+Use the norms \eqref{eq:cpweights} and write
+$R_B(t,s)=U_B(t,s)-U(t,s)$. Both solutions start
+with the same normal canonical data.
+
+\begin{theorem}[Endpoint error]\label{thm:ptenergy}
+Suppose $E_{5/12}\le M$ in addition to the smallness
+of $E_{1/3}$. For $s\in K$, $b=0,1$,
+\begin{equation}\label{eq:ptenergy}
+ \sup_{t\in K}\|R_B(t,s)\|_{\cH_\tau^b\to\cH_\tau^b}
+ \lesssim_M h^{5/6}L(h,\tau) E_{5/12}^2 .
+\end{equation}
+This order is sharp uniformly over smooth graphs.
+At $\tau=1$ one also has for smooth Sobolev data
+\begin{equation}\label{eq:ptenergyblock}
+\begin{aligned}
+ \mathcal N_b^*(U_B(\cdot,s)D;K)&\lesssim_M\|D\|_{\cH^b},\\
+ \mathcal N_b^*(R_B(\cdot,s)D;K)&\lesssim_M
+     h^{5/6}L(h,1) E_{5/12}^2\|D\|_{\cH^b}.
+\end{aligned}
+\end{equation}
+\end{theorem}
+
+We prove the trace estimate first on smooth data, then
+extend the operators by density. The logarithm depends
+on the choice of the low frequency weight. It is bounded
+when $\tau=h$.
+
+\subsection{From the free height to the error}\label{sec:ptlog}
+
+Write $y=\mathcal P U(\cdot,s)D$. We claim
+\begin{equation}\label{eq:ptfree}
+ \|y\|_{L^4_K L^\infty_x}
+      \lesssim h^{1/4}L(h,\tau)\|D\|_{\cH_\tau^1}.
+\end{equation}
+For $\mu_i\le h^{-1}$ take the sum of the projections
+first. By \eqref{eq:cpenergy} and Fourier Cauchy--Schwarz
+the spatial supremum costs at most
+\[
+ C\|D\|_{\cH_\tau^1}
+ \left(\int_{|\xi|\le 2/h}\frac{d\xi}{\tau^{-2}+|\xi|^2}
+             \right)^{1/2}
+ \lesssim L(h,\tau)\|D\|_{\cH_\tau^1}.
+\]
+For $\mu_i>h^{-1}$ use \eqref{eq:cpblock} with $d=1$,
+$\|D\|_{\cH^1}\le\|D\|_{\cH_\tau^1}$ and
+\[
+ \sum_{\mu_i>h^{-1}} M_i\mu_i^{-1/6}
+                     \lesssim h^{1/12}h^{1/6}=h^{1/4}.
+\]
+
+By \eqref{eq:jform} with $\eta=1/2$, the second form
+costs $O(h^{1/24}E_{5/12})$ in $L^8_K L^4_x$. Hence
+\begin{equation}\label{eq:ptB}
+ \|B\|_{L^4_K L^2_x}\lesssim h^{1/12}E_{5/12}^2,\qquad
+ \|Bw\|_{L^1_K L^2_x}
+  \lesssim h^{7/12}E_{5/12}^2\|w\|_{L^4_K L^\infty_x}.
+\end{equation}
+The first estimate uses only boundedness of the
+density and inverse metric. The sign of the potential
+plays no role in it.
+
+\subsection{Absorption and the dual order}\label{sec:ptdual}
+
+Apply \eqref{eq:ptfree} and \eqref{eq:cpenergy} to
+\eqref{eq:jduhamel}. At each source time restrict the
+free output to the corresponding portion of $K$ on
+either side of $s$, then use Minkowski. This gives
+\begin{equation}\label{eq:ptabsorb}
+\begin{aligned}
+ &\sup_K\|Z_w(t)\|_{\cH_\tau^1}
+      +\frac{\|w\|_{L^4_K L^\infty_x}}{h^{1/4}L(h,\tau)}\\
+ &\qquad\lesssim\|D\|_{\cH_\tau^1}+\|Bw\|_{L^1_K L^2_x}.
+\end{aligned}
+\end{equation}
+For $h\le h_0(M)$ the last term can be absorbed by
+\eqref{eq:ptB} since $h^{5/6}L(h,1)\to0$.
+The integral alone then gives \eqref{eq:ptenergy} at
+$b=1$. For larger $h$, subdivide as in
+Section~\ref{sec:ptrestart} keeping $\tau$ fixed.
+This bounds the state by $C_M\|D\|_{\cH_\tau^1}$
+throughout. Summing the fourth norms on the bounded
+number of pieces gives the same bound with $C_M$ for
+the left side of \eqref{eq:ptabsorb}, since
+$x^{1/4}L(x,\tau)\lesssim h^{1/4}L(h,\tau)$ for $0<x\le h$.
+Use \eqref{eq:ptB} once more on $K$ to retain the
+factor $E_{5/12}^2$.
+
+By \eqref{eq:cpcurrent} the potential terms in the
+alternating pairing cancel, as in \eqref{eq:jsymplectic}.
+For smooth tests
+\begin{equation}\label{eq:ptdual}
+ \Omega(R_B(t,s)D,Y)=\Omega(D,R_B(s,t)Y).
+\end{equation}
+By \eqref{eq:cptest} the order zero norm equals the
+order one norm with times reversed. This proves
+\eqref{eq:ptenergy} in both directions.
+
+\subsection{Fourth norms at the endpoints}\label{sec:ptlow}
+
+We show for $b=0,1$,
+\begin{equation}\label{eq:ptstarbound}
+ \mathcal N_b^*(\mathcal T_s(Bz);K)
+  \lesssim h^{5/6}L(h,1) E_{5/12}^2
+                          \mathcal N_b^*(Z_z;K) .
+\end{equation}
+First, \eqref{eq:cpenergy} and \eqref{eq:cpblock}
+control the free state in $\mathcal N_b^*$ by the
+$\cH^b$ norm of its data. By the same restriction
+and Minkowski argument as for \eqref{eq:ptabsorb},
+\[
+ \mathcal N_b^*(\mathcal T_s G;K)
+                  \lesssim\|G\|_{L^1_K H^{b-1}} .
+\]
+Let $N$ be the largest index with $\mu_N\le h^{-1}$.
+Treat together the terms with $k\le N$ at $b=1$
+and those with $j\le N$ at $b=0$. The corresponding
+densities are $B\mathsf S_N z$ and $\mathsf S_N(Bz)$.
+The same disk integral as in \eqref{eq:ptfree} gives
+\begin{equation}\label{eq:ptlow}
+\begin{aligned}
+ \|\mathsf S_N z\|_\infty&\lesssim L(h,1)\|z\|_{H^1},\\
+ \|\mathsf S_N(Bz)\|_{H^{-1}}
+       &\lesssim L(h,1)\|Bz\|_1 .
+\end{aligned}
+\end{equation}
+The second line uses $\|\widehat{Bz}\|_\infty
+\lesssim\|Bz\|_1$. By \eqref{eq:ptB},
+$\|B\|_{L^1_K L^2_x}\lesssim h^{5/6}E_{5/12}^2$.
+Multiplying by the appropriate trace bound proves
+\eqref{eq:ptstarbound} for these terms.
+
+\subsection{The remaining projected sources}\label{sec:pthigh}
+
+By \eqref{eq:ptpull} with $d=b$, applied between $s$
+and each time of observation, \eqref{eq:cpenergy}
+bounds the full trace of $\mathcal T_s G_j$ in $\cH^b$
+by $C\mu_j^\delta A_{\theta,j}\|G_j\|_{R_\theta'}$.
+The block supremum satisfies this same bound by
+\eqref{eq:ptband}, since $\mu_i^\delta 2^{-|i-j|/2}
+\le\mu_j^\delta$. Thus the proof of \eqref{eq:ptmatrix}
+gives
+\begin{equation}\label{eq:pthigh}
+ \mathcal N_b^*(\mathcal T_sG_{jk};K)
+   \lesssim 2^{\delta(j-k)}Q_{jk}
+                           \mu_k^\delta\mathcal B_k(Z_z;K).
+\end{equation}
+At $b=1$ the remaining indices have $k>N$.
+In \eqref{eq:ptinner}, after removing $h^{5/6}$,
+the summand for $j\ge k$ is at most $C e_j(h\mu_k)^{-1/6}$.
+For $j<k$ it is at most $C e_k2^{-(k-j)}$.
+The double sum is $O(E_{5/12}^2)$ by \eqref{eq:ptsequence}.
+For $b=0$, $j>N$, transpose the same majorant.
+This proves \eqref{eq:ptstarbound}.
+
+For short intervals absorb in \eqref{eq:jduhamel}.
+On longer intervals restart at the terminal traces
+and use monotonicity of $M_i$ as for \eqref{eq:ptrestart}.
+This gives the first line of \eqref{eq:ptenergyblock}.
+Applying \eqref{eq:ptstarbound} to $w$ on the entire
+$K$ gives the second line.
+
+\subsection{Nonzero mean of the momentum}\label{sec:ptmean}
+
+Use the two signed crossings of Section~\ref{sec:jcross}
+and \eqref{eq:jrescale} on $J=K$ with $\sigma=5/12$.
+Write $\epsilon=e h^{5/12}$ for the unit amplitude and
+$(v,X)=((t-s)/h,x/h)$ for the unit coordinates.
+Here $e>0$ is small and $E_{5/12}\simeq e$. Take
+the same $W,Y$ as in Section~\ref{sec:jexpand} with
+ordinary unit data $(b_0,0)$, but use the heights
+\[
+ w_h=h^{-1}W(v,X),\qquad y_h=h^{-1}Y(v,X).
+\]
+Their common canonical data $D_h$ at $s$ satisfy
+$\|D_h\|_{\cH_\tau^0}\simeq1$ uniformly in $h,\tau$
+by \eqref{eq:cpvelocity}, since the ordinary velocity
+vanishes and the height has constant $L^2$ norm.
+The initial momentum need not vanish.
+
+Put $D_\epsilon=W-Y$. At $v=\pm c_0$, for fixed small
+$c_0>0$, \eqref{eq:jexpansion} gives
+\begin{equation}\label{eq:ptmean}
+ \pi_{D_\epsilon}(v)=\epsilon^2 v
+       \big(8\iota a_*^2 b_0+O_{L^1}(\epsilon+c_0)\big).
+\end{equation}
+Indeed the unit waves have support in a fixed ball by
+the exterior energy argument of Section~\ref{sec:junique}
+with bounded speeds. Thus the uniform remainder is
+also bounded in $L^1$. Since $b_0\ge0$ has positive
+integral, its Fourier transform has modulus bounded
+below near zero. Taking $c_0$ and then $e$ sufficiently
+small, for both signs $\iota$ we obtain
+\[
+ |\widehat{\pi_{D_\epsilon}}(v,\xi)|\gtrsim\epsilon^2
+                       \qquad (|\xi|\le c_1)
+\]
+with $c_1>0$ fixed.
+
+\subsection{The lower bound in both norms}\label{sec:ptlower}
+
+Take $v$ on the longer side of $s$, $t=s+hv$.
+The momentum difference is $h^{-2}\pi_{D_\epsilon}(v,x/h)$.
+By Plancherel and \eqref{eq:ptmean},
+\begin{equation}\label{eq:ptlower}
+\begin{aligned}
+ &\|h^{-2}\pi_{D_\epsilon}(v,\cdot/h)\|_{H_\tau^{-1}}^2\\
+ &\quad=\int
+   \frac{|\widehat{\pi_{D_\epsilon}}(v,\xi)|^2}
+        {(h/\tau)^2+|\xi|^2}\,d\xi\\
+ &\quad\gtrsim\epsilon^4\log(1+c_1^2\tau^2/h^2)
+             \gtrsim\epsilon^4 L(h,\tau)^2 .
+\end{aligned}
+\end{equation}
+The last comparison holds also at $\tau=h$ since
+$\tau/h\ge1$. This proves the lower bound in
+\eqref{eq:ptenergy} at order zero. At order one
+use \eqref{eq:ptdual} for the reversed times.
+For the same ordered pair of times use
+\[
+ R_B(s,t)=-U_B(s,t)R_B(t,s)U(s,t).
+\]
+Both outside factors are uniformly bounded at order
+one by \eqref{eq:ptenergy} and \eqref{eq:cpenergy}.
+Thus the forward norm has the same lower bound.
+The argument applies from either side of $s$ whenever
+the corresponding time belongs to $K$.
+
+This proves Theorem~\ref{thm:ptenergy}. In particular
+one cannot omit $\sqrt{\log(2/h)}$ in the ordinary
+trace error uniformly over this family. The estimate
+with the interval scale $\tau=h$ has the pure power
+$h^{5/6}$. Neither lower bound addresses the regularity
+threshold for the nonlinear equation.
+
+\subsection{A single band at the transition}\label{sec:ptmatch}
+
+The projected estimate itself has a matching example
+at $i=j=k$ with $1\le h\mu_j\le2$, $j\ge1$. For
+any $\sigma$ of Theorem~\ref{thm:potential} use the
+same scaled graph, now with $\epsilon=e h^\sigma$.
+Set $\gamma=h\mu_j$, $\Pi_\gamma=P(D_X/\gamma)$ in
+unit variables, so $P_j$ becomes $\Pi_\gamma$ under
+this dilation. Take real Schwartz $\chi$ with even
+nonnegative nonzero Fourier transform supported near
+$|\xi|=1$ where $P>1/2$. Such a neighborhood exists by
+the cutoffs of Section~\ref{sec:geometry}. Put
+\[
+ \chi_\gamma(X)=\chi(\gamma X),\qquad
+ z_h(t,x)=h^{-1/2}(\Pi_\gamma\chi_\gamma)(x/h).
+\]
+Then $\mathcal B_j(Z_{z_h};K)\lesssim1$. Indeed
+$\|z_h\|_2=O(h^{1/2})$, the momentum from the shift
+has $L^2$ norm $O(h^{-1/2})$ before projection, and
+$\|P_j z_h\|_{L^4_K L^\infty_x}=O(h^{-1/4})$.
+Use $\mu_j\simeq h^{-1}$ and $M_j\simeq h^{1/12}$
+by \eqref{eq:cpM} and \eqref{eq:pttime}.
+
+For this input the density is
+\begin{equation}\label{eq:ptmatch}
+ G_{jj}=h^{-5/2}\Pi_\gamma(B_\epsilon \Pi_\gamma^2\chi_\gamma)
+                                      (v,X) .
+\end{equation}
+Let $y_1$ denote the forced scalar height in unit
+variables from zero data at $v=0$ for the density
+on the right without the power of $h$. The height
+of $\mathcal T_s G_{jj}$ is $h^{-1/2}y_1(v,X)$.
+The two projections on $\chi_\gamma$ come from
+the chosen input and the input projection.
+
+\subsection{Testing the projected momentum}\label{sec:ptmatchtest}
+
+At zero the momentum equation gives
+\begin{equation}\label{eq:ptsign}
+ \frac{d}{dv}\int (\Pi_\gamma\pi_{y_1})\chi_\gamma\,dX
+ \bigg|_{v=0}
+       =-\int B_\epsilon(0)(\Pi_\gamma^2\chi_\gamma)^2\,dX .
+\end{equation}
+The output projection and the source projection are
+both self-adjoint. We verify the sign on the entire
+support of the graph data. Write $A$ for the spatial
+Hessian and $C$ for the mixed entries at zero, divided
+by $\epsilon$. By \eqref{eq:solved} the time-time
+entry divided by $\epsilon$ is $\operatorname{tr} A+
+O(\epsilon)$. Thus
+\[
+ B_\epsilon(0)=\epsilon^2 a_*^2
+ \big(|A|^2+(\operatorname{tr} A)^2-2|C|^2\big)
+            +O(\epsilon^3).
+\]
+For the cutoff data in Section~\ref{sec:jcross},
+$C=0$ for $\iota=1$ and $A=0$ for $\iota=-1$.
+By \eqref{eq:jjet} the leading term has magnitude
+comparable to $\epsilon^2$ on the unit ball.
+Also $\Pi_\gamma^2\chi_\gamma$ is uniformly positive
+near zero. Hence \eqref{eq:ptsign} has magnitude
+at least $c\epsilon^2$.
+
+By \eqref{eq:jsmooth} and the equation the second
+derivative of the pairing is $O(\epsilon^2)$ uniformly
+for $1\le\gamma\le2$. At fixed sufficiently small
+positive or negative unit time the magnitude of the
+pairing is therefore $\gtrsim\epsilon^2$. Test the
+rescaled momentum against $h^{-1/2}\chi_\gamma(x/h)$,
+bounded in $H^{1/2}$. Its pairing is unchanged, giving
+\begin{equation}\label{eq:ptdiag}
+ \mathcal B_j(\mathcal T_sG_{jj};K)
+                  \gtrsim e^2 h^{2\sigma}.
+\end{equation}
+This attains the time power on the diagonal.
+
+\subsection{The height without the momentum}\label{sec:ptheight}
+
+There is a distinction between the two orders if we
+observe only the height. Put
+\[
+ \mathcal L_b(z;K)=\sup_i\mu_i^{b-5/6} M_i^{-1}
+                     \|P_i z\|_{L^4_K L^\infty_x}.
+\]
+
+\begin{proposition}[Height error]\label{prop:ptheight}
+Under the assumptions of Theorem~\ref{thm:ptenergy}
+let $z=\mathcal P R_B(\cdot,s)D$, where $\mathcal P$
+takes the first entry. For $b=0,1$ and $h\le\tau\le1$,
+\begin{equation}\label{eq:ptheight}
+\begin{aligned}
+ &\sup_K\|z(t)\|_{H^b}+\mathcal L_b(z;K)\\
+ &\quad\lesssim_M h^{5/6}L(h,\tau)^b
+                        E_{5/12}^2\|D\|_{\cH_\tau^b}.
+\end{aligned}
+\end{equation}
+Each term has the stated sharp order.
+\end{proposition}
+
+Let $w=\mathcal P U_B(\cdot,s)D$. At $b=1$ use
+\eqref{eq:ptabsorb} after absorption and restart, and
+\eqref{eq:ptB}. They give
+\[
+ \|Bw\|_{L^1_K L^2_x}
+  \lesssim_M h^{5/6} L(h,\tau) E_{5/12}^2
+                                   \|D\|_{\cH_\tau^1}.
+\]
+The free estimate from an $L^1_K L^2_x$ source in
+Section~\ref{sec:ptlow} now suffices.
+
+For $b=0$ first note that, for $\mu_i\le h^{-1}$,
+$M_i=h^{1/4}\mu_i^{1/6}$. Bernstein therefore gives
+\begin{equation}\label{eq:ptheightlow}
+ \mu_i^{-5/6} M_i^{-1}\|P_i y\|_{L^4_K L^\infty_x}
+             \lesssim\sup_K\|y(t)\|_2
+\end{equation}
+for any height $y$.
+
+\subsection{The low source at order zero}\label{sec:ptheightzero}
+
+By \eqref{eq:ptenergy} and \eqref{eq:cpenergy},
+$\sup_K\|w(t)\|_2\lesssim_M\|D\|_{\cH_\tau^0}$.
+For the outputs $\mu_i>h^{-1}$ split $D$ at spatial
+frequency $h^{-1}$. The high data have ordinary
+$\cH^0$ norm at most $C\|D\|_{\cH_\tau^0}$ and the
+low data have $\cH^1$ norm at most $C h^{-1}\|D\|_{\cH_\tau^0}$.
+Use the first line of \eqref{eq:ptenergyblock} at
+orders zero and one respectively. On the low data
+the factor $\mu_i^{-1}$ from changing the output
+weight cancels the loss. Together with \eqref{eq:ptheightlow}
+this gives
+\begin{equation}\label{eq:ptheightinput}
+ \sup_K\|w(t)\|_2+\mathcal L_0(w;K)
+                          \lesssim_M\|D\|_{\cH_\tau^0}.
+\end{equation}
+
+For $j>N$ use Section~\ref{sec:pthigh}. The proof of
+\eqref{eq:pthigh} used only $\mathcal B_k((w,0);K)$
+at the input. Its weighted supremum is controlled by
+\eqref{eq:ptheightinput}. The high source sum thus
+gives \eqref{eq:ptheight} without a logarithm.
+For $G=\mathsf S_N(Bw)$ use Bernstein to get
+\[
+ h\|G\|_{L^1_K L^2_x}\lesssim\|Bw\|_{L^1_K L^1_x}
+ \lesssim_M h^{5/6}E_{5/12}^2\|D\|_{\cH_\tau^0}.
+\]
+The height of $\mathcal T_s G$ in $L^\infty_K L^2_x$
+costs at most $Ch\|G\|_{L^1_K L^2_x}$ by
+\eqref{eq:cpenergy} at scale $h$ and order one.
+For $\mathcal L_0$ use \eqref{eq:ptheightlow} below
+the split and \eqref{eq:cpblock} at order one with
+$\mu_i^{-1}<h$ above it. This proves the upper bounds
+on smooth data. Density and passage at fixed outputs
+give the general case.
+
+\subsection{Data constant on the graph perturbation}\label{sec:ptplateau}
+
+Use either graph of Section~\ref{sec:ptmean}, with
+$\epsilon=e h^{5/12}$. Choose a smooth cutoff $\eta$
+equal to one on $|X|\le R$ and zero on $|X|\ge2R$,
+where the disk $|X|<R$ contains the support of the
+unit graph data. For $m=\lfloor\log_2(\tau/h)\rfloor$ set
+\begin{equation}\label{eq:ptplateau}
+\begin{aligned}
+ f_0(x)&=h^{-1}\eta(x/h),& \kappa_0&=h^{-1},\\
+ f_1(x)&=(m+1)^{-1/2}\sum_{k=0}^m\eta(2^kx/\tau),
+                  & \kappa_1&=(m+1)^{1/2}.
+\end{aligned}
+\end{equation}
+Use ordinary data $(f_b,0)$ at $s$.
+The corresponding canonical data have $\cH_\tau^b$
+norm comparable to one by \eqref{eq:cpvelocity}.
+Indeed $\|f_0\|_2=\|\eta\|_2$. The gradients of the
+summands for $f_1$ have disjoint annular supports and
+the same $L^2$ norm, while $\|f_1\|_2\lesssim\tau$.
+
+In unit variables take free and normal waves $Y,W$
+from $(f_b(hX)/\kappa_b,0)$. The height data are bounded
+by a constant and equal to one on the support of
+the graph data. Their gradients are bounded in each
+fixed $H^a$ for integer $a\ge0$. In the sum for $b=1$,
+each further derivative on the disjoint annuli costs
+an additional factor $2^kh/\tau\le1$.
+
+The free gradient system of Section~\ref{sec:exactconstruction}
+therefore bounds $dY$ in every such norm uniformly
+over these profiles. Integrate the velocity to control
+$Y$ in $L^\infty$. These bounds use no uniform $L^2$
+estimate for the unit height.
+
+\subsection{Detection of the height in one band}\label{sec:ptdetect}
+
+Set $D'=W-Y$, so $z(t,x)=\kappa_b D'(v,X)$.
+The Jacobi source of $D'$ is $-B_\epsilon Y$
+with zero data. By Section~\ref{sec:jcross} and the
+preceding bounds this source is $O(\epsilon^2)$ in
+every fixed spatial Sobolev norm. By \eqref{eq:jsmooth}
+and differentiation of the equation the same holds for
+$D'$ and its first three time derivatives, using the
+free equation for time derivatives of $Y$.
+
+At zero apply \eqref{eq:jjetwave} with the new height
+data. Since these are one on the support, Taylor's
+formula gives
+\begin{equation}\label{eq:ptdetect}
+ D'(v,X)=\epsilon^2v^2\big(H_0(X)+O_{L^\infty}(\epsilon+|v|)\big),
+\end{equation}
+where $H_0$ is half the coefficient of $\epsilon^2$
+in $B_\epsilon(0)$ from Section~\ref{sec:ptmatchtest}.
+This smooth compactly supported function is nonzero.
+For $1\le\gamma\le2$, $\|\Pi_\gamma H_0\|_\infty$
+is continuous and positive. Indeed $\widehat H_0$ is real analytic
+and cannot vanish on an open annulus. Thus the infimum is
+positive. Apply $\Pi_\gamma$ to \eqref{eq:ptdetect}
+using the uniform kernel bound.
+
+Choose $j\ge1$ with $\gamma=h\mu_j\in[1,2]$.
+At $c/2\le|v|\le c$ on the longer side, for small
+fixed $c$ and then small $e$,
+$\|P_j z(t)\|_\infty\gtrsim \kappa_b\epsilon^2$.
+Bernstein gives the $H^b$ lower bound
+$c' h^{1-b}\kappa_b\epsilon^2$. The same lower bound
+holds for $\mathcal L_b$ since $M_j\simeq h^{1/12}$
+and the time length is comparable to $h$.
+As $h^{1-b}\kappa_b\simeq L(h,\tau)^b$, this proves
+the sharpness in Proposition~\ref{prop:ptheight}.
+
+\subsection{Returning to ordinary traces}\label{sec:ptnext}
+
+The estimates above concern the normal canonical state
+on one graph. To compare two solutions, take
+\eqref{eq:segdata}, $I=[-1,1]$, and assume also that
+the two initial slopes have $H^{1+\sigma}$ norms at
+most $M$. Use the common weight and $L_i$ of
+\eqref{eq:segweight}. Put
+\[
+\begin{aligned}
+ a_i&=\|P_i D_*\|_{\cH^{1/2}},\\
+ V_i^*&=\sup_{t\in I}\|P_i\Delta F[t]\|_{\cH^{1/2}}
+       +\sup_{K\subset I}L_i(\Delta F;K)
+\end{aligned}
+\]
+with $0<|K|\le1$. The next estimate to prove is
+\begin{equation}\label{eq:ptnext}
+ \|(\mu_i^{b-1/2}V_i^*)_i\|_{\ell^\rho}
+        \lesssim_{\sigma,b,M}
+             \|(\mu_i^{b-1/2}a_i)_i\|_{\ell^\rho}
+\end{equation}
+in the full range \eqref{eq:ptranges}. For $\sigma=5/12$,
+$b=0,1$, the corresponding question is
+\begin{equation}\label{eq:ptnextstar}
+\begin{aligned}
+ &\sup_{t\in I}\|\Delta F[t]\|_{\cH^b}
+        +\sup_{i,K}\mu_i^{b-1/2}L_i(\Delta F;K)\\
+ &\qquad\lesssim_M\|D_*\|_{\cH^b}.
+\end{aligned}
+\end{equation}
+One must carry the change of state at both time faces
+and the multiplication by $a^{-1}$ through these norms,
+then integrate on the segment of ordinary data.
+The sharp logarithm of \eqref{eq:ptlower} concerns a
+difference of propagators on the same graph. It does
+not assert a loss in \eqref{eq:ptnextstar}.

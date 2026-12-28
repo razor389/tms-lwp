@@ -1,0 +1,291 @@
+\section{The optical function on the smoothed graph}\label{sec:eikonal}
+
+Use the notation of \eqref{eq:optical} and \eqref{eq:anchor}.
+Write $\bD^v,\bR^v$ for the connection and curvature of
+$\bg_v$. The wave covector is $Y=d\mathcal U$ and the
+affinely parametrized null vector is $V=H_vY$. Put
+\[
+ \mathcal T=\partial_t+w\cdot\partial_x,\qquad
+ G^i{}_j=\partial_{x^j}w^i,\qquad w=V^{\rm sp}/V^0 .
+\]
+
+\begin{proposition}[Optical function from a common slice]\label{prop:eikonal}
+Under \eqref{eq:slab} the future solution of
+\begin{equation}\label{eq:eikonal}
+ H_v(d\mathcal U,d\mathcal U)=0,\qquad
+ \mathcal U(t_*,x,\eta)=x\cdot\eta
+\end{equation}
+exists smoothly on $I\times\mathbb R^2$ for every $\eta\ne0$
+and is positively homogeneous of degree one in $\eta$.
+For any fixed closed label annulus away from zero and every
+integer $k\ge0$, uniformly on $I$,
+\begin{equation}\label{eq:flowbounds}
+ |S|_k\lesssim_k K,\qquad |B^*-I_2|_k\lesssim_k\Delta_1,\qquad
+ |\partial w|_k\lesssim_k E_1(t).
+\end{equation}
+The norms use $M_c^{-1}\partial_x,P_*^{-1}\partial_\eta$ as
+in Section~\ref{sec:optical}. The smallness is fixed at order
+zero. In particular \eqref{eq:needed} holds.
+\end{proposition}
+
+\subsection{Hamiltonian and normalization}\label{sec:hamilton}
+
+For a spatial covector $\zeta$ let $r=|\zeta|_{g_v^{-1}}$,
+where $g_v$ is the metric on the time slice. The null equation
+with $Y_{\rm sp}=\zeta$ reads
+$r^2-n_v^{-2}(Y_0-\beta_v\cdot\zeta)^2=0$. The future root
+gives the Hamiltonian $\mathfrak h$ and velocity
+\begin{equation}\label{eq:velocity}
+\begin{aligned}
+ -Y_0=\mathfrak h(t,x,\zeta)&=n_v r-\beta_v\cdot\zeta,\qquad
+ V^0=r/n_v,\\
+ w=\partial_\zeta\mathfrak h&=-\beta_v+n_v g_v^{-1}\zeta/r .
+\end{aligned}
+\end{equation}
+At a unit label $\omega$ put $u=\mathcal U(t,x,\omega)$.
+Then $b_v^{-1}=-T_v(u)=r$ and
+\[
+ L'_v=V,\qquad L_v=b_vV=T_v+N_v,\qquad
+ N_v=(0,g_v^{-1}\zeta/r),\qquad \mathcal T=n_vL_v.
+\]
+At fixed label, spatial coarea gives
+$dV_{\bg_v}=n_v b_v\,dt\,du\,d\mu_\gamma$ with $d\mu_\gamma$
+the length measure on the sections. In the estimates below the
+ray parameter is $t$ and the spatial operator norms use $dx$.
+
+Denote the position and momentum along a ray by
+$\mathcal X(t,z,\eta),\zeta(t,z,\eta)$ and solve
+\begin{equation}\label{eq:ray}
+ \dot{\mathcal X}=\partial_\zeta\mathfrak h,\qquad
+ \dot\zeta=-\partial_x\mathfrak h,\qquad
+ (\mathcal X,\zeta)(t_*)=(z,\eta).
+\end{equation}
+The Hamiltonian derivatives here are evaluated at
+$(t,\mathcal X,\zeta)$. By \eqref{eq:coarse},
+$|\partial_x\mathfrak h|\lesssim A_c|\zeta|$ and the velocity
+is bounded. Since $\int_I A_c\,dt\le D_1$,
+$|\zeta-\eta|\lesssim D_1|\eta|$. Thus for initial momenta in
+a fixed annulus the momenta stay in a fixed larger annulus.
+For fixed $M_c$ all position and momentum derivatives of the
+right side are bounded there by Lemma~\ref{lem:coarse}.
+The ordinary differential system therefore gives a smooth flow
+through both faces. In particular $\partial_z\mathcal X$ is
+uniformly continuous in time, uniformly in $z,\eta$ on this
+range, by its linear variational system.
+
+Start on the interval about $t_*$ on which
+$\sup_{z,\eta}\|\partial_z\mathcal X-I_2\|<3/4$ in operator norm.
+At each $t,\eta$ the map of $z$ onto the plane has a smooth
+inverse. Indeed $z=x-(\mathcal X(t,z,\eta)-z)$ is a contraction
+equation on the whole plane. Define
+\[
+ \mathcal U(t,\mathcal X(t,z,\eta),\eta)=z\cdot\eta .
+\]
+For a variation in $z$, Euler's identity gives
+\[
+ \frac{d}{dt}(\zeta\cdot\delta\mathcal X)
+ =-\partial_x\mathfrak h\cdot\delta\mathcal X
+       +\zeta\cdot\delta(\partial_\zeta\mathfrak h)=0 .
+\]
+Thus $\partial_x\mathcal U=\zeta$ at the ray position, and
+$\partial_t\mathcal U=-\zeta\cdot\dot{\mathcal X}=-\mathfrak h$.
+This proves \eqref{eq:eikonal} while the inverse exists.
+Rescaling $\eta$ by a positive constant rescales $\zeta$ by
+that constant and leaves $\mathcal X$ unchanged. In particular
+one can take the annulus to contain the unit circle and extend
+by homogeneity.
+
+\subsection{Transport of the full Hessian}\label{sec:riccati}
+
+The second form of the smoothed graph is $\Theta^v=a_vJ$
+and its Christoffel symbols are $U_v^\rho J_{\alpha\beta}$.
+Consequently
+\[
+ S_{\alpha\beta}=\partial_\alpha Y_\beta-\mathcal C J_{\alpha\beta},
+ \qquad S(V,\cdot)=0,\qquad \bD^v_V V=0 .
+\]
+The last two equalities follow by differentiating the eikonal
+equation and using the symmetry of $S$. Commuting once more,
+\begin{equation}\label{eq:riccati}
+\begin{aligned}
+ (\bD^v_V S)_{\alpha\beta}
+   &=-(S H_v S)_{\alpha\beta}-\bR^v_{\alpha V\beta V},\\
+ \bR^v_{\alpha V\beta V}
+   &=a_v^2(J_{\alpha\beta}J_{VV}-J_{\alpha V}J_{\beta V}).
+\end{aligned}
+\end{equation}
+Indeed commuting $\bD^v_\rho$ past $\bD^v_\alpha$ on $Y_\beta$
+and contracting with $V^\rho$ gives
+$-V^\rho V^\mu\bR^v_{\mu\beta\rho\alpha}$ in the convention
+of \eqref{eq:gauss}. The remaining term is
+$V^\rho\bD^v_\alpha S_{\rho\beta}
+=-(\bD^v_\alpha V^\rho)S_{\rho\beta}$.
+Gauss gives the second line.
+
+For a unit section tangent $e$ the contraction $S H_v S$
+reduces to $S_{\cdot e}S_{e\cdot}$ in the null frame
+$(L_v,T_v-N_v,e)$. The curvature trace is
+\[
+ \bRic^v(V,V)=(\tr_{\bg_v}\Theta^v)\Theta^v(V,V)
+          -H_v(\Theta^v(V,\cdot),\Theta^v(V,\cdot)).
+\]
+Both terms are retained. In particular no vacuum or minimality
+assumption on the smoothed graph enters \eqref{eq:riccati}.
+
+For component estimates we need the two connection terms.
+Using $V=V^0\mathcal T$ in \eqref{eq:riccati} gives
+\begin{equation}\label{eq:component}
+\begin{aligned}
+ V^0\mathcal T S_{\alpha\beta}
+   &=-(S H_v S)_{\alpha\beta}-\bR^v_{\alpha V\beta V}\\
+   &\quad+J_{\alpha V}S_{\beta U_v}
+               +J_{\beta V}S_{\alpha U_v},\\
+ \partial_\alpha V&=H_v S_{\alpha\cdot}-U_v J_{\alpha V}.
+\end{aligned}
+\end{equation}
+The last line follows from $\bD^v_\alpha V=H_v S_{\alpha\cdot}$.
+In particular the equation for the Hessian involves $J$ but
+no derivatives of $J$.
+
+\subsection{Continuation to both faces}\label{sec:continuation}
+
+At $t_*$ the spatial Hessian of the initial phase vanishes.
+Since $V^0$ is bounded below on the annulus and $S(V,\cdot)=0$,
+\[
+ S_{ij}=-\mathcal C J_{ij},\qquad
+ S_{0i}=-w^j S_{ji},\qquad S_{00}=w^i w^j S_{ij}
+       \quad\text{at }t_*.
+\]
+These formulas give $|S(t_*)|_k\lesssim_k A_c(t_*)$ for each
+fixed $k$. Here $\zeta(t_*)=\eta$, so the coefficients at the
+initial slice are smooth functions of $v(t_*),\eta$ on the
+range under consideration.
+
+Let $I_t$ denote the interval between $t_*$ and $t$, with
+positive measure in either direction. Integrating
+\eqref{eq:component} along each ray and using
+$\int_I A_c^2\,dt\le M_c X_I$ gives
+\[
+ |S(t)|\le C_1 K+C_1\int_{I_t}(A_c|S|+|S|^2)\,ds .
+\]
+Here the norms are positive component norms on that ray.
+Take $C_1$ also large enough for the initial bound. If
+$|S|\le2C_1 K$ on $I_t$, the integral term including its
+prefactor is at most
+$C_1 K(2C_1 D_1+4 C_1^2 d_I K)$. Choose $\delta$ so small
+that the parenthesis is below $1/2$ by \eqref{eq:budgets}.
+This gives $|S(t)|\le3C_1 K/2$ and continuity closes the
+estimate on each ray. For $K=0$ the same integral inequality
+with zero initial term gives $S=0$ by uniqueness.
+
+The second line of \eqref{eq:component} gives
+$|\partial w|\lesssim E_1$ in all spacetime directions.
+On the interval of invertibility the velocity of the ray
+is $w(t,\mathcal X,\eta)$. Hence
+\begin{equation}\label{eq:inverseflow}
+ \frac{d}{dt}\partial_z\mathcal X=G\,\partial_z\mathcal X,\qquad
+ \|\partial_z\mathcal X-I_2\|\le
+      \exp\left(C\int_I E_1\,ds\right)-1<1/2 .
+\end{equation}
+The last inequality holds after a further fixed decrease of
+$\delta$. This strictly improves the bound $3/4$. The uniform
+continuity given by \eqref{eq:ray} extends the inverse and the
+optical function to both ends of $I$.
+
+Differentiating $\partial_t\mathcal U+\mathfrak h(t,x,
+\partial_x\mathcal U)=0$ in $\eta$ gives
+\begin{equation}\label{eq:labels}
+ \mathcal T(\partial_\eta\mathcal U)=0,\qquad
+ \mathcal T B^*=-B^*G,\qquad B^*(t_*)=I_2 .
+\end{equation}
+Thus $\partial_\eta\mathcal U(t,\mathcal X,\eta)=z$ and
+$B^*(t,\mathcal X,\eta)\partial_z\mathcal X=I_2$.
+By \eqref{eq:inverseflow} and \eqref{eq:budgets},
+$|B^*-I_2|_0\lesssim\Delta_1$. This proves \eqref{eq:flowbounds}
+at order zero.
+
+\subsection{Spatial and label derivatives}\label{sec:commute}
+
+\begin{proof}[Completion of the proof of Proposition~\ref{prop:eikonal}]
+Write $\mathcal D$ for the list
+$(M_c^{-1}\partial_x,P_*^{-1}\partial_\eta)$. Put
+\begin{equation}\label{eq:commutatorrate}
+ \Lambda(t)=E_1(t)+M_c/P_*,\qquad
+ \int_I\Lambda\,dt\lesssim\Delta_1+\frac{M_c d_I}{1+M_cd_I}
+               \lesssim 1 .
+\end{equation}
+The last fraction can be close to one. We will use it only
+in a Gronwall factor.
+
+Assume \eqref{eq:flowbounds} through order $k-1$, with $k\ge1$.
+First we estimate the coefficients. For $1\le|\alpha|\le k$,
+\begin{equation}\label{eq:coefficient}
+ |\mathcal D^\alpha(Y,V,w,\mathcal C)|
+ \lesssim_k
+ \begin{cases}
+ E_1/M_c&\text{for purely spatial derivatives},\\
+ P_*^{-1}&\text{if a label derivative occurs}.
+ \end{cases}
+\end{equation}
+For $\zeta=Y_{\rm sp}$ take a label derivative first if
+present. This gives $P_*^{-1}$ times a derivative of $B^*$
+of order at most $k-1$. In the purely spatial case start with
+\[
+ M_c^{-1}\partial_i Y_j=M_c^{-1}(S_{ij}+\mathcal C J_{ij}).
+\]
+Proceeding in increasing order, the remaining derivatives
+on $\mathcal C$ are of lower order. Now $Y_0,V,w,\mathcal C$
+are smooth functions of $(v,\zeta)$ on a compact range by
+\eqref{eq:velocity}. Each positive scaled spatial derivative of
+$v$ costs $O_k(A_c/M_c)$ by \eqref{eq:coarse}. In a product
+with a label derivative one differentiated factor of $\zeta$
+has such a derivative since $v$ is label independent. This
+proves \eqref{eq:coefficient} by the chain rule, using
+$E_1/M_c\lesssim1$ and $P_*\ge1$ for other factors.
+
+The commutator with the transport operator is
+\begin{equation}\label{eq:commutator}
+ [\mathcal T,\mathcal D^\alpha]f
+   =-\sum_{0<\beta\le\alpha}\binom{\alpha}{\beta}
+      M_c(\mathcal D^\beta w)\cdot
+       (M_c^{-1}\partial_x)\mathcal D^{\alpha-\beta}f .
+\end{equation}
+The coefficient costs at most $C_k\Lambda$.
+When $|\beta|=1$ the derivative of $f$ still has order
+$|\alpha|$. We keep all words of that order together, including
+those in which a label derivative is replaced by a spatial one.
+
+First take $f=S$. The terms in \eqref{eq:component} after
+division by $V^0$ are quadratic in $S,J$ with smooth coefficients
+in $(v,\zeta)$. Derivatives falling on these coefficients are
+bounded by \eqref{eq:coefficient}. Terms with a derivative
+of order $k$ on $S$ cost $C_k E_1|S|_k$. All other products
+cost $C_k E_1^2$ by induction and \eqref{eq:coarse}.
+Together with \eqref{eq:commutator} this gives
+\[
+ \max_{|\alpha|\le k}|\mathcal T\mathcal D^\alpha S|
+            \lesssim_k \Lambda |S|_k+E_1^2 .
+\]
+Integrate along rays before taking the supremum in $x,\eta$.
+The rays cover each slice by \eqref{eq:inverseflow}. Gronwall's
+inequality, \eqref{eq:commutatorrate} and \eqref{eq:budgets} give
+\[
+ |S(t)|_k\lesssim_k A_c(t_*)+\int_I E_1^2\,ds\lesssim_k K.
+\]
+The formula for $\partial V$ in \eqref{eq:component} now gives
+$|\partial w|_k\lesssim_k E_1$, in particular $|G|_k\lesssim_k E_1$.
+
+Finally put $R=B^*-I_2$ and commute
+$\mathcal T R=-G-RG$ from \eqref{eq:labels}. We obtain
+\[
+ \max_{|\alpha|\le k}|\mathcal T\mathcal D^\alpha R|
+            \lesssim_k \Lambda |R|_k+E_1.
+\]
+The $M_c/P_*$ part of $\Lambda$ in \eqref{eq:commutator}
+always multiplies a positive derivative of $R$. The free
+source is bounded by $C_k E_1$. All the initial derivatives
+of $R$ vanish. The same integration gives
+$|R(t)|_k\lesssim_k\int_I E_1\,ds\lesssim_k\Delta_1$.
+This proves \eqref{eq:flowbounds} at order $k$. Taking $k=11$
+and using Lemma~\ref{lem:coarse} gives \eqref{eq:needed}.
+\end{proof}

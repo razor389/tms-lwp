@@ -1,0 +1,519 @@
+\section{Spatial recovery on the graph}\label{sec:recovery}
+
+We prove \eqref{eq:graphrecoverygoal}. We will also need
+the calculation for a column from which a constant has been
+subtracted. The two calculations differ in the choice of
+components before we freeze the coefficients. In coordinates
+the curl has constant coefficients. This will remove the
+integral of $B^2 E_G$ from the recovery error.
+
+Keep \eqref{eq:framehyp} and the hypotheses of
+Propositions~\ref{prop:formaverage} and~\ref{prop:frozen}.
+Choose the box and $C_0$ after fixing $\psi$ and $\chi$,
+allowing room for a reference profile $\kappa_0$ on each side.
+Take $\varepsilon$ sufficiently small for these choices,
+$r=2^{-j}\le c_*|J|$, $j\ge1$, $C_0c_*\le1/4$.
+Use either closed half $J'$ of $J$, with its own sign
+$\iota$ and its own value at the midpoint. Put
+\[
+ P=(t,x),\quad R=P+h,\quad h=(\tau,y),\quad
+ v=s_j(P),\quad A=e^{(j)}(P),\quad w=e^T G .
+\]
+Evaluate the profile \eqref{eq:profileA} at this $A$, held
+fixed throughout the integration in $R$. In particular
+\[
+ G_{K_A}(P)=e(P)^{-T}\mathcal T[K_A]w(P),\qquad
+ \mathcal R_G=P_r^\psi G-\varrho^{-1}G_{K_A} .
+\]
+Both terms in the difference use coordinate components.
+
+For a fixed $t\in J'$ recall $W=J\cap[t-C_0r,t+C_0r]$,
+$B_*=\min_W B$ and $D=r^{-1}\int_W B(l)\,dl$. Define
+\begin{equation}\label{eq:recwindow}
+\begin{aligned}
+ d&=\varepsilon r^{1/3},\qquad d_*=\min(d,\sqrt r B_*),
+      \qquad U_j(t)=\|U_{s_j(t)}\|_\infty,\\
+ Z(l)&=\min\big(d,\sqrt r(D+\sqrt{D B(l)})\big)
+               \quad(l\in W),\qquad Z_P=Z(t).
+\end{aligned}
+\end{equation}
+All windows here are centered at $t$. Write
+$W_\iota=\{l:0\le\iota(l-t)\le2r\}\subset W$.
+
+\begin{proposition}\label{prop:recovery}
+For every $t\in J'$,
+\begin{equation}\label{eq:recovery}
+ \|\mathcal R_G(t)\|_2
+ \lesssim_\psi d_*\big(U_j(t)+Z_P\big)E_G
+       +\int_{W_\iota}\|\mathcal L G(l)\|_2\,dl .
+\end{equation}
+The constant is uniform in the scale, time direction,
+intervals and higher smooth norms. There is no restriction
+on the input frequencies or smallness assumption on
+$\mathcal I(J)$.
+\end{proposition}
+
+Indeed $U_j(t)\lesssim |p|+\varepsilon$ by
+\eqref{eq:plane}, and $d_*\le Z_P\le d$. The estimate
+therefore implies \eqref{eq:graphrecoverygoal}.
+The minimum over $W$ will allow us to sum squares of
+the errors over a time grid.
+
+\subsection{The boundary term}\label{sec:recboundary}
+
+Let $\eta_E^\mu=E^T dx^\mu$ for any matrix $E$ and put
+$a_*=H_v^{00}<0$, since $A m^{-1}A^T=H_v$.
+Write $\psi_r(y)=r^{-2}\psi(y/r)$ and $R_0=P+(0,y)$.
+In this section integrals in $dh=d\tau\,dy$ are over
+$t+\tau\in J$. Suppose a locally $C^1$ column $V$ satisfies
+\[
+ \mathcal P_A V=\mathcal S_0+\partial_{R^\mu}D^\mu
+\]
+with locally $C^1$ pairs $D^\mu$ up to the testing face.
+Inserting this equation into \eqref{eq:diskrecovery} gives
+\begin{equation}\label{eq:recparts}
+\begin{aligned}
+ P_r^\psi V(P)
+  ={}&\int\big(\Psi_{A,r}V+\mathsf H_{A,r}\mathcal S_0
+                           -\mathsf R_\mu D^\mu\big)\,dh\\
+    &+\int\psi_r(y)\frac{\mathsf J(\eta_A^0)}{a_*}D^0(R_0)\,dy,\\
+ \mathsf R_\mu(h)={}&r^{-3}(\partial_\mu^{\rm reg}\mathsf H_A)(h/r).
+\end{aligned}
+\end{equation}
+Kernels in the first integral are evaluated at $h$, fields
+at $R$. On the active side the outward conormal at zero is
+$-\iota\,d\tau$ and the trace of $\mathsf H_{A,r}$ is
+$-\iota\psi_r\mathsf J(\eta_A^0)/a_*$ by
+\eqref{eq:frozenjump}. Thus the sign in the second line is
+positive for both choices, in agreement with \eqref{eq:frozenscale}.
+There is no derivative of a trace in this formula.
+
+For the frame calculation take $c(P,R)$ equal to $w(R)$
+or $w(R)-w(P)$ and set $V(R)=\varrho(R)c(P,R)$.
+With $\Delta^\mu=\eta_A^\mu-\eta_{e(R)}^\mu$ and
+$\vartheta_b=\Div_{\bg}e_b$ the product rule gives
+\begin{equation}\label{eq:recproduct}
+ \mathcal P_A V=\varrho\mathcal P_e w
+   +\mathsf P(\vartheta)V
+   +\partial_{R^\mu}\big(\mathsf P(\Delta^\mu)V\big).
+\end{equation}
+Indeed $\partial_\mu(\varrho e_b^\mu)=\varrho\vartheta_b$
+and the constant column is killed by $\mathcal P_e$.
+Moving the last integral of \eqref{eq:recparts} to the left,
+use $\mathsf J(\eta_A^0)\mathsf P(\eta_A^0)=a_* I_3$ to get
+\begin{equation}\label{eq:recmatrix}
+\begin{aligned}
+ \int\psi_r(y)\mathsf M_A(R_0)c(P,R_0)\,dy
+   ={}&\int\Psi_{A,r} V\,dh+\mathcal U(P)\\
+     &+\int\big(\mathsf H_{A,r}\mathsf P(\vartheta)
+                 -\mathsf R_\mu\mathsf P(\Delta^\mu)\big)V\,dh ,\\
+ \mathsf M_A(R)={}&
+   \frac{\varrho(R)}{a_*}\mathsf J(\eta_A^0)
+                         \mathsf P(\eta_{e(R)}^0),\\
+ \mathcal U(P)={}&\int\mathsf H_{A,r}(h)
+                    \mathcal P_e w(R)\,dV_{\bg}(R).
+\end{aligned}
+\end{equation}
+The source integral $\mathcal U$ is identical for both columns.
+It contains the derivative of $w$ only in the combination
+$\mathcal P_e w=(\mathcal L G)_e+\mathfrak C w$ of
+Section~\ref{sec:formcurl}.
+
+\subsection{The time row and the projected chord}\label{sec:rectilt}
+
+For $|h|\le C_0r$ set $l=t+\tau\in J$, $\zeta=q(R)-v$ and
+\[
+ \Xi_R=A^{-1}(I_3+U_v\otimes\zeta)e(R)-I_3 .
+\]
+Its columns are $e_b^R(r\theta)-\mathbf u_b$ by
+\eqref{eq:chordmap}. Write $Z_R=Z(l)$, with the same window
+as at $P$. Then
+\begin{equation}\label{eq:rectilt}
+ |\zeta|\lesssim Z_R,\qquad
+ |\Xi_R|+|\mathfrak J(P,R)-1|\lesssim Z_R^2,\qquad
+ |\epsilon_F|/r\lesssim Z_P .
+\end{equation}
+The first estimate follows from \eqref{eq:chordtail} and
+\eqref{eq:heighterror}, using $D_R\le D$. For the second
+use the separate input derivative in \eqref{eq:chordends}
+and \eqref{eq:chorddensitybound}. The last follows from
+\eqref{eq:heighterror}. All three hold on the testing disk
+and at $R=P$.
+
+Using \eqref{eq:chorddensity} and the inverse of the rank one
+perturbation gives
+\begin{equation}\label{eq:recweighted}
+ \varrho(R)e(R)=\varrho_v\mathfrak J
+    \big((1+\zeta(U_v))I_3-U_v\otimes\zeta\big) A(I_3+\Xi_R).
+\end{equation}
+Denote the rows of the vector frame by $e^\mu_{\rm row}$ and
+those of $A$ by $A^\mu$. Its weighted time row is exactly
+\[
+ \varrho(R)e^0_{\rm row}(R)=\varrho_v\mathfrak J
+ \left(A^0+\sum_{i=1}^2\zeta_i(U_v^i A^0-U_v^0 A^i)\right)(I_3+\Xi_R).
+\]
+In particular the term linear in $\zeta_0$ cancels.
+This cancellation concerns the row in $\mathsf M_A$.
+The dual coframe and the center density enter separately.
+By \eqref{eq:recweighted} and \eqref{eq:chorddensity},
+\begin{equation}\label{eq:recvariation}
+ |e(R)-A|+|\varrho(R)-\varrho_v|
+      \lesssim U_j(t)Z_R+Z_R^2 .
+\end{equation}
+The same estimate holds for the difference of the inverse
+transposes, by uniform invertibility.
+
+Let $Z_{K_A}$ denote the kernel in \eqref{eq:zerokernel}
+relative to graph volume, evaluated at this fixed parameter.
+By \eqref{eq:chordresolve},
+\begin{equation}\label{eq:recprofile}
+\begin{aligned}
+ Z_{K_A}(P,R)
+   &=r^{-3}\Psi_A\big((h+U_v\epsilon_F)/r\big)
+                          -\alpha(P)\mathcal K[\kappa_0](P,R),\\
+ |\alpha(P)|&=\left|\frac{m_{K_A}(P)}{m_{\kappa_0}(P)}\right|
+                   \lesssim_\psi d_*^2 .
+\end{aligned}
+\end{equation}
+Here we used \eqref{eq:chordmass} and the zero total mass
+of $K_A$. No cancellation on tilted spatial slices is needed.
+Put $\beta_r^0(h)=r^{-3}\mathbf1_{\{|h|\le C_0r\}}$.
+The mean value theorem and the two support bounds give
+\begin{equation}\label{eq:recprofileerror}
+ |\Psi_{A,r}-Z_{K_A}|
+  \lesssim_\psi\beta_r^0(h)\big(U_j(t)|\epsilon_F|/r+d_*^2\big).
+\end{equation}
+This larger ball includes the source kernel all the way to
+the testing disk.
+
+\subsection{Subtraction in frame components}\label{sec:recframe}
+
+For either choice of $c$ define
+\[
+ M_c(t)=\sup_{\substack{|h|\le C_0r\\t+\tau\in J}}
+          \|x\mapsto c(P,P+h)\|_{L^2_x}.
+\]
+The displacement is fixed in each norm. We claim
+\begin{equation}\label{eq:reccolumn}
+\begin{aligned}
+ \varrho P_r^\psi w&=\mathcal T[K_A]w+\mathcal U+\mathcal V,\\
+ \|\mathcal V(t)\|_2
+   &\lesssim_\psi
+     \left((U_j(t)+Z_P)Z_P+\int_{W_\iota} B(l)^2\,dl\right)M_c(t).
+\end{aligned}
+\end{equation}
+Indeed replace $\mathsf M_A(R_0)$ by $\varrho(P)I_3$ in
+\eqref{eq:recmatrix}. By \eqref{eq:recvariation} at $R_0$
+and $P$ the difference costs $C_\psi(U_j(t)+Z_P)Z_P M_c(t)$.
+Use $\int\psi=0$ on the left. Replacing $\Psi_{A,r}$ by
+$Z_{K_A}$ on the right gives $\mathcal T[K_A]w$ since
+$\mathcal T[K_A]$ kills constants at each fixed center.
+
+For the errors first take the uniform majorant at fixed $h$
+and apply the spatial norm. Then integrate using
+\[
+ \int\beta_r^0(h)|f(t+\tau)|\,dh\lesssim r^{-1}\int_W|f(l)|\,dl,
+ \qquad r^{-1}\int_W Z(l)^a\,dl\lesssim Z_P^a\quad(a=1,2).
+\]
+The second inequality follows by integrating the two branches
+in \eqref{eq:recwindow} separately, using $r^{-1}\int_W B=D$
+and Cauchy--Schwarz. Thus \eqref{eq:recprofileerror} and
+the regular derivative term in \eqref{eq:recmatrix}, bounded
+in kernel norm by $C_\psi\beta_r^0(U_j(t)Z_R+Z_R^2)$, have
+the same cost as the trace. The term with $\vartheta$ uses
+\eqref{eq:fullframe} and
+$|\mathsf H_{A,r}|\lesssim_\psi r\beta_r^0\mathbf1_{W_\iota}(l)$.
+This proves \eqref{eq:reccolumn}. The argument also applies
+to a general locally $C^1$ frame column with finite $M_c(t)$
+if its source integral is kept on the left.
+
+For $w=e^T G$, \eqref{eq:fullframe} gives
+\[
+ \|\mathcal U(t)\|_2\lesssim_\psi
+  \int_{W_\iota}(\|\mathcal L G(l)\|_2+B(l)^2 E_G)\,dl .
+\]
+With $E_*=e^{-T}$ the coordinate correction is
+\begin{equation}\label{eq:reccoframe}
+ P_r^\psi G(P)-E_*(P)P_r^\psi w(P)
+   =\int\psi_r(y)(E_*(R_0)-E_*(P))w(R_0)\,dy .
+\end{equation}
+By \eqref{eq:recvariation} this costs
+$C_\psi(U_j(t)+Z_P)Z_P E_G$ in $L^2_x$.
+Replacing $w(R_0)$ by $w(R_0)-w(P)$ here would require
+adding $(P_r^\psi E_*)(P)w(P)$. Taking the full column in
+\eqref{eq:reccolumn} already gives \eqref{eq:graphrecoverygoal}.
+
+\subsection{Divergence and curl in coordinates}\label{sec:reccoordinate}
+
+To prove \eqref{eq:recovery} we return to \eqref{eq:recparts}
+with the column $V(R)=\varrho_v A^T G(R)$. Put
+\[
+ M(R)=\varrho(R)e(R)^T,\qquad M_v=\varrho_v A^T,\qquad
+ \mathsf L^{\mu\nu}(R)=\varrho_v H_v^{\mu\nu}-\varrho(R)H_{q(R)}^{\mu\nu}.
+\]
+In these expressions $v,A$ are fixed at $P$. For
+$(f,\Omega)=\mathcal LG$ we now have the exact equation
+\begin{equation}\label{eq:recflux}
+\begin{aligned}
+ \mathcal P_A(M_v G)&=\mathcal S_0+\partial_{R^\mu}(\mathsf D^\mu G),\\
+ \mathcal S_0&=(\varrho f,\varrho_v A^T\Omega A),\qquad
+ \mathsf D^\mu G=(\mathsf L^{\mu\nu}G_\nu,0).
+\end{aligned}
+\end{equation}
+Indeed the first entry on the left is
+$\partial_\mu(\varrho_v H_v^{\mu\nu}G_\nu)$.
+Use Section~\ref{sec:formstress} in the divergence and
+antisymmetrize the ordinary derivatives for the second
+entry. Only the divergence produces a coefficient difference.
+
+Since $M(P)\mathcal R_G(P)=M(P)P_r^\psi G(P)-\mathcal T[K_A]w(P)$,
+\eqref{eq:recparts} gives
+\begin{equation}\label{eq:recsplit}
+\begin{aligned}
+ M(P)\mathcal R_G(P)
+   &=\int\mathsf H_{A,r}\mathcal S_0\,dh
+      +\int\psi_r(y)T_0(P,R_0)G(R_0)\,dy\\
+   &\quad+\int T_1(P,R)G(R)\,dh,\\
+ T_0(P,R_0)
+   &=M(P)-M_v+\frac{\mathsf J(\eta_A^0)}{a_*}\mathsf D^0(R_0),\\
+ T_1(P,R)
+   &=\Psi_{A,r}M_v-Z_{K_A}M(R)-\mathsf R_\mu \mathsf D^\mu(R).
+\end{aligned}
+\end{equation}
+Here $\mathsf D^\mu$ denotes a matrix acting on a coordinate
+column. All terms use coordinate measure. In particular
+the density at the input is already in $M(R)$.
+The first integral has $L^2_x$ norm at most
+$C_\psi\int_{W_\iota}\|\mathcal L G(l)\|_2\,dl$
+by the same fixed displacement estimate as before.
+
+\subsection{Local square integrals of the coefficients}\label{sec:reclocal}
+
+The remaining terms in \eqref{eq:recsplit} permit an average
+over the output point as well. Tile the spatial plane by
+squares $Q$ of side $r$. For fixed $h$ with $|h|\le C_0r$
+and $l=t+\tau\in J$ use the notation
+\[
+ [a]_Q=\left(r^{-2}\int_Q|a(P,P+h)|^2\,dx\right)^{1/2}.
+\]
+Quantities at just one endpoint are included in this notation.
+We claim
+\begin{equation}\label{eq:reclocal}
+\begin{aligned}
+ [\zeta]_Q+[\epsilon_F/r]_Q&\lesssim d_*,\qquad
+ [\Xi_R]_Q\lesssim d_* Z_R,\\
+ [M(R)-M_v]_Q+[\mathsf L(R)]_Q&\lesssim d_*(U_j(t)+Z_R).
+\end{aligned}
+\end{equation}
+
+Let $x_Q$ be the center of $Q$ and take $\sigma\in W$ with
+$B(\sigma)=B_*$. Put $q_*=q(\sigma,x_Q)$. By
+\eqref{eq:localvariation} with $M=r^{-1}$ and \eqref{eq:blocksum},
+uniformly for $s\in W$,
+\[
+ \left(\int W_{1/r}(x_Q-y')|q(s,y')-q_*|^2\,dy'\right)^{1/2}
+      \lesssim r\Lambda_j(\sigma)\lesssim d_* .
+\]
+The same bound holds with $q$ replaced by $s_k=\mathsf S_k q$
+for any $k\ge j$. In fact the cutoffs preserve constants and
+translation through a displacement $b$ costs at most
+$C\langle b/r\rangle^5$ in the weighted norm. The kernels at
+scales $2^{-k}\le r$ have uniformly bounded absolute integral
+against this weight. On every translate of $Q$ by at most
+$C_0r$ the weight $W_{1/r}$ is bounded below by $c r^{-2}$.
+This proves $[\zeta]_Q\lesssim d_*$, including at $h=0$.
+For $\epsilon_F$ use
+\[
+ \epsilon_F=\int_0^1(q(P+s h)-v)(h)\,ds .
+\]
+All intermediate translates satisfy the same estimate.
+This yields the first bound of \eqref{eq:reclocal}.
+
+To estimate $\Xi_R=\pi_P\bar e(R)-I_3$, the partial frame
+at level $j$ costs $C d_*^2$ pointwise by the segment
+calculation preceding \eqref{eq:projecttail}. For each $k>j$,
+\eqref{eq:frameincrement} and \eqref{eq:projectnormal} give
+\[
+ |\pi_P(\bar e^{(k)}-\bar e^{(k-1)})(R)|
+ \lesssim d_k(l)\big(|s_k(R)-v|+|P_k q(R)|\big).
+\]
+Each factor in parentheses costs $C d_*$ in the normalized
+square integral, by the preceding argument at levels $k,k-1$
+and $j$. Summing the outside factors costs at most $C Z_R$
+by \eqref{eq:chordtail}. Since $d_*\le Z_R$, this proves
+the bound for $\Xi_R$.
+
+Finally $|\mathfrak J-1|\lesssim|\zeta|^2$ and
+$[|\zeta|^2]_Q\lesssim Z_R d_*$ by \eqref{eq:rectilt}.
+Use \eqref{eq:recweighted} and \eqref{eq:chorddensity} for
+$M(R)$ and $\varrho(R)$. The last estimate follows also
+for $\mathsf L$ since
+$\varrho H_q=M(R)^T m^{-1}M(R)/\varrho$ and the frozen
+identity is the same with $M_v,\varrho_v$. This proves
+\eqref{eq:reclocal}.
+
+Here is how the square integral acts on arbitrary $L^2$ input.
+If $[a]_Q\le M_0$ for every $Q$ and every fixed $y$ at the
+given $\tau$, then
+\begin{equation}\label{eq:recoperator}
+ \left\|\int_{|h|\le C_0r}r^{-2}a(P,P+h)F_1(x+y)\,dy\right\|_2
+           \lesssim M_0\|F_1\|_2 .
+\end{equation}
+Indeed for $x\in Q$ the input lies in the $C_0r$ neighborhood
+$Q^+$ of $Q$. The squared integral of the kernel on $Q\times Q^+$
+is bounded by
+\[
+ r^{-4}\int_{|h|\le C_0r}\int_Q |a(P,P+h)|^2\,dx\,dy
+ \lesssim M_0^2 .
+\]
+Cauchy--Schwarz gives the claimed bound on $Q$ with input
+restricted to $Q^+$. Sum squares using the bounded overlap
+of the $Q^+$. This argument applies with $\tau=0$ as well.
+
+At $\tau=0$, \eqref{eq:reclocal} at $P$ and $R_0$ gives
+$[T_0]_Q\lesssim d_*(U_j(t)+Z_P)$. For $T_1$ write its
+first two terms as
+$(\Psi_{A,r}-Z_{K_A})M_v+Z_{K_A}(M_v-M(R))$.
+By \eqref{eq:recprofileerror}, \eqref{eq:reclocal} and
+the regular kernel bound,
+\[
+ [r^3 T_1]_Q\lesssim_\psi d_*(U_j(t)+Z_R).
+\]
+Apply \eqref{eq:recoperator} to the trace and at each fixed
+$\tau$ in the last integral of \eqref{eq:recsplit}.
+For the latter integrate in $dl/r$, using
+$r^{-1}\int_W Z(l)\,dl\lesssim Z_P$.
+Since $M(P)^{-1}$ is uniformly bounded, this proves
+Proposition~\ref{prop:recovery}.
+
+\subsection{Time cells and dyadic scales}\label{sec:recgrid}
+
+Let $C_k=[t_o+kr,t_o+(k+1)r]$, $k\in\mathbb Z$, for any
+origin $t_o$. Empty intersections contribute zero. On each
+closed half separately we have
+\begin{equation}\label{eq:recgrid}
+ \left(\sum_k\sup_{t\in C_k\cap J'}\|\mathcal R_G(t)\|_2^2\right)^{1/2}
+ \lesssim_\psi \mathcal F_G+
+       (|p|+\varepsilon)\mathcal I(J)^{1/2}E_G .
+\end{equation}
+For $t\in C_k$ enlarge $C_k$ by $C_0r$ at each end and
+intersect with $J$ to obtain $J_k$. Then $W\subset J_k$
+and $d_*^2\le r B_*^2\le\int_{J_k}B^2$ since $|W|\ge r$.
+These enlarged intervals have bounded overlap. Sum squares
+for the first term of \eqref{eq:recovery} and use the sum
+of the source integrals for the second.
+In particular $\|\mathcal R_G\|_{L^4_{J'}L^2_x}$ is bounded
+by $r^{1/4}$ times the right side of \eqref{eq:recgrid}.
+
+In fact the square sum is also available over the scales.
+Here it matters that the original source kernel in
+\eqref{eq:recsplit} retains its spatial moments.
+
+\begin{corollary}\label{cor:recscales}
+Keep the graph, $J$, $J'$, $G$ and the tests fixed.
+For $r_j=2^{-j}$ let $\mathcal R_{G,j}$ denote the preceding
+remainder and $C_{j,k}$ the cells of length $r_j$, with
+arbitrary origin at each scale. Then
+\begin{equation}\label{eq:recscales}
+\begin{aligned}
+ &\left(\sum_{\substack{j\ge1\\r_j\le c_*|J|}}\sum_k
+    \sup_{t\in C_{j,k}\cap J'}\|\mathcal R_{G,j}(t)\|_2^2\right)^{1/2}\\
+ &\qquad\lesssim_\psi\mathcal F_G+
+          (|p|+\varepsilon)\mathcal I(J)^{1/2}E_G .
+\end{aligned}
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+At scale $j$ write $r=r_j$ and $J_{j,k}$ for the enlarged
+interval used above. Split the error as in \eqref{eq:recsplit},
+multiplying each term by $M(P)^{-1}$. First consider the last
+two integrals. Their combined $L^2_x$ cost is at most
+\begin{equation}\label{eq:recscalegeom}
+ C_\psi\left(U_j(t) r\min_{s\in W}\Lambda_j(s)+ d\,d_*\right)E_G .
+\end{equation}
+Indeed in the first bound of \eqref{eq:reclocal} one can
+use $C r\Lambda_j(s)$ for any $s\in W$ by taking $q_*$
+at time $s$ in \eqref{eq:localvariation}. In
+\eqref{eq:recweighted} and \eqref{eq:chorddensity} all
+terms linear in $\zeta$ carry $U_v$. Use this improved
+bound on those terms, and also on $\epsilon_F/r$ in
+\eqref{eq:recprofileerror}. In passing to $\mathsf L$
+use the bounded factors in the product formula following
+\eqref{eq:reclocal}. The bounds for $\Xi_R$, $|\zeta|^2$
+and the mass correction remain unchanged, with $Z_R\le d$.
+This proves \eqref{eq:recscalegeom} by \eqref{eq:recoperator}.
+
+On the cell indexed by $k$,
+\[
+ r^2\min_{s\in W}\Lambda_j(s)^2\le r\int_{J_{j,k}}\Lambda_j^2,
+ \qquad d^2d_*^2\le\varepsilon^2 r^{2/3}\int_{J_{j,k}} B^2 .
+\]
+Use bounded overlap at fixed $j$ and then
+$\sum_{j\ge1}2^{-j}\Lambda_j^2\lesssim B^2$ by
+\eqref{eq:blocktime}. The other series is geometric.
+
+For the first integral of \eqref{eq:recsplit} put
+$F_0=(\varrho f,\Omega)\in L^1_JL^2_x$, independent of $j$.
+The map taking $F_0$ to $\mathcal S_0$ is constant in $R$
+at fixed $P$ by \eqref{eq:recflux}. Let $S_{j,n}$ be this
+integral with input $P_n F_0$, including the factor $M(P)^{-1}$.
+For $n\ge0$ we claim
+\begin{equation}\label{eq:recscalesource}
+ \sup_{t\in C_{j,k}\cap J'}\|S_{j,n}(t)\|_2
+ \lesssim_\psi 2^{-2|j-n|}\int_{J_{j,k}}\|P_n F_0(l)\|_2\,dl .
+\end{equation}
+Indeed at fixed $\tau$ the kernel in $y$ is bounded by
+$C_\psi r^{-2}\mathbf1_{\{|y|\le C_0r\}}$ with a further
+$r^{-1}$ per spatial derivative. For $n\le j$ subtract the
+spatial affine Taylor polynomial at $(t+\tau,x)$ using
+\eqref{eq:frozenslicemoments}. Taking the absolute kernel
+majorant before the norm, the integral remainder uses
+translations by $s y$ for $0\le s\le1$. This costs
+$C_\psi r^2\|\partial_x^2 P_n F_0(l)\|_2$, giving the
+claim by Fourier support, also on the unit ball.
+For $n>j$ write $P_n F_0=2^{-2n}(-\Delta_x)F_n$ with
+$\|F_n(l)\|_2\lesssim\|P_n F_0(l)\|_2$ by annular inversion.
+Two spatial integrations by parts cost $C_\psi r^{-2}$.
+Neither operation differentiates the parameter at the center.
+
+Sum \eqref{eq:recscalesource} in $k$ by bounded overlap,
+which also bounds the square sum in $k$ after taking its root.
+Then use the summable convolution in $j-n$ on $\ell^2$ and
+\[
+ \left(\sum_{n\ge0}\|P_n F_0\|_{L^1_J L^2_x}^2\right)^{1/2}
+ \le\int_J\left(\sum_{n\ge0}\|P_n F_0(l)\|_2^2\right)^{1/2}\,dl
+ \lesssim\mathcal F_G .
+\]
+The last step uses bounded frequency overlap. One can first
+take finite input sums, since the partial sums converge in
+$L^1_J L^2_x$ and the unlocalized source estimate in
+Section~\ref{sec:reccoordinate} is uniform in $t$.
+This proves \eqref{eq:recscales}.
+\end{proof}
+
+It remains to treat the principal term. For a fixed smooth
+annular spatial multiplier $Q_\lambda$ at $\lambda=r^{-1}$
+write
+\[
+ \mathcal N_{J'}(V)=\lambda^{-1}
+       \left(\sum_k\sup_{t\in C_k\cap J'}\|V(t)\|_\infty^4\right)^{1/4}.
+\]
+The next step is to compare
+$Q_\lambda(\varrho^{-1}G_{K_A})$ with $Q_\lambda G_{K_{I_3}}$.
+With $J$ contained in a slab satisfying \eqref{eq:slab},
+the first estimate needed is
+\begin{equation}\label{eq:recnext}
+\begin{aligned}
+ &\mathcal N_{J'}\big(Q_\lambda(\varrho^{-1}G_{K_A}-G_{K_{I_3}})\big)\\
+ &\qquad\lesssim_{\psi,Q}\varepsilon(1+\mathfrak S)
+                                      (E_G+\mathcal F_G).
+\end{aligned}
+\end{equation}
+Here $\mathfrak S$ is the supremum of
+$\mathcal N_{K}(Q_\lambda H)/(E_H+\mathcal F_H)$ over closed
+subintervals $K$ of the slab and one-forms as in
+Proposition~\ref{prop:formenergy} on $K$ with positive
+denominator. The graph, output and grid are fixed.
+One must use Section~\ref{sec:formaverage} with fixed profiles
+before evaluating the parameter at $P$.

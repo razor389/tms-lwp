@@ -1,0 +1,286 @@
+\documentclass[11pt,letterpaper,reqno,twoside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in,top=1.08in,headheight=14pt,headsep=18pt]{geometry}
+\usepackage{krs}
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={The scalar timelike minimal graph equation at the Sobolev endpoint}}
+\theoremstyle{plain}
+\newtheorem{theorem}[lemma]{Theorem}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\numberwithin{lemma}{section}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\title[The scalar timelike minimal graph equation]{The scalar timelike minimal graph equation\\
+at the Sobolev endpoint in three space dimensions}
+\author[Local well-posedness in graph coordinates]{Working draft for mathematical review}
+\date{22 December 2026}
+\begin{document}
+\begin{abstract}
+We give a proposed proof of local well-posedness for scalar timelike
+minimal graphs with data in $H^{11/4}(\mathbb R^3)\times H^{7/4}(\mathbb R^3)$.
+We estimate the second fundamental form in $L^3_tL^6_x$ on the original
+graph slices. The proof uses an orthonormal frame constructed by
+successive projections and a scalar parametrix with a corrected phase.
+Averages of ambient chords connect the scalar estimates to the Codazzi
+system. A local energy estimate for differences gives uniqueness in the
+continuous Sobolev class.
+\end{abstract}
+\maketitle
+\tableofcontents
+
+\section{Statement and proof strategy}\label{sec:intro}
+Let $m=\operatorname{diag}(-1,1,1,1)$ and $Q(w)=1+m^{-1}(w,w)$
+for a real covector $w$. For a real height $\phi$ on an interval times
+$\mathbb R^3$, write $q=d\phi=(\partial_t\phi,\partial_x\phi)$.
+We consider
+\begin{equation}\label{eq:graph}
+ \partial_\alpha\big(Q(q)^{-1/2}m^{\alpha\beta}q_\beta\big)=0,
+ \qquad Q(q)>0,\qquad (\phi,\partial_t\phi)|_{t=0}=D .
+\end{equation}
+Set $s=7/4$, $\cH^l=H^{l+1}\times H^l$ and
+$q[D]=(\phi_1,\partial_x\phi_0)$ for $D=(\phi_0,\phi_1)$.
+All Sobolev spaces on a slice are Euclidean. The height scaling
+$\phi\mapsto R^{-1}\phi(Rt,Rx)$ scales the homogeneous $H^s$ norm
+of the slope by $R^{1/4}$. Here endpoint refers to the strict
+inequality on the height exponent in \cite[arXiv v2, Theorem 1.3,
+(1.20)]{ait}. The scale invariant height exponent is $5/2$.
+
+At height regularity $11/4=2+3/4$, the second fundamental form of
+the graph satisfies $\Theta=Q(q)^{-1/2}\partial^2\phi\in H^{3/4}(\Sigma_t)$
+by \eqref{eq:geometry}--\eqref{eq:solved}. The Gauss equation and
+Sobolev embedding give
+\[
+ \|\bR\|_{L^2(\Sigma_t)}
+ \lesssim \|\Theta\|_{L^4(\Sigma_t)}^2
+ \lesssim \|\Theta\|_{H^{3/4}(\Sigma_t)}^2 .
+\]
+On a null hypersurface $\mathcal H$ normalize the generator $L$ by
+$\bg(L,T)=-1$, with $T$ the future unit normal to $\Sigma_t$.
+As in Klainerman, Rodnianski and Szeftel
+\cite[arXiv v3, Definition 5.3 and (5.3)--(5.4)]{krs}, $\bR\cdot L$
+includes all components with an $L$ slot. Under dilation $\bR$ scales
+by $R^2$ and both $dx$ and $dt\,d\mu_{\mathcal H\cap\Sigma_t}$ by
+$R^{-3}$. Thus the slice norm above and the flux norm
+$\|\bR\cdot L\|_{L^2(\mathcal H)}$ scale by $R^{1/2}$,
+as does $\|q\|_{\dot H^{7/4}}^2$.
+
+In this sense $11/4$ corresponds heuristically to bounded curvature
+flux. The slice bound alone gives no such trace estimate. We use Gauss
+on the exact and smoothed graphs to bypass the null flux bootstrap
+and the associated bilinear estimates.
+
+For a smooth even real radial cutoff $\rho$ in $[0,1]$ equal to one
+through radius one and zero from radius two on, use
+$S_j=\rho(2^{-j}D_x)$ for $j\ge0$, $D_x=-i\partial_x$, $S_{-1}=0$
+and $P_j=S_j-S_{j-1}$. Thus $P_0$ includes zero. On $I$ put
+\begin{equation}\label{eq:pathnorm}
+ \|U\|_{X_a(I)}^2=\sum_{j\ge0}2^{2aj}\sup_{t\in I}\|P_jU(t)\|_2^2 .
+\end{equation}
+We use this norm on continuous Sobolev paths. Finite overlap and
+Plancherel give $\|U\|_{C_I H^a}\lesssim_a\|U\|_{X_a(I)}$.
+The projections act in space in the indicated coordinates.
+Use $dt,dx$ and positive sums of component squares throughout estimates.
+All components of $\partial=(\partial_t,\partial_x)$ are included.
+
+\begin{theorem}[Endpoint Cauchy problem, proposed]\label{thm:main}
+Let $A<\infty$, $0<q_*\le1$. For all data with
+$\|D\|_{\cH^s}\le A$ and $Q(q[D])\ge q_*$ there is a common
+$I=[-R,R]$, $0<R\le1$, on which \eqref{eq:graph} has a solution with
+$Q(q)\ge q_*/2$. It is unique among pointwise timelike distributional
+solutions in $C_I H^{11/4}\cap C_I^1 H^{7/4}$.
+More generally, for data in $\cH^s$ one may prescribe just
+$P\ge\|q[D]\|_\infty$, $M\ge\|q[D]\|_{\dot H^s}$ and the lower
+bound $q_*$. Then $R=R(P,M,q_*)\ge c(P,q_*)(1+M)^{-4}$.
+
+For each real $l\ge s$ with $D\in\cH^l$, the solution lies in
+$C_I H^{l+1}\cap C_I^1 H^l\cap C_I^2 H^{l-1}$. With $\Theta$ the
+graph second form, $\mathbf\Gamma$ its coordinate connection and $k$
+the second form of a slice, one has
+\begin{equation}\label{eq:mainbounds}
+\begin{aligned}
+ \|q\|_{X_l}+\|(\partial q,\Theta,\mathbf\Gamma,k)\|_{X_{l-1}}
+    &\lesssim_l \|q[D]\|_{H^l},\\
+ \|\phi\|_{X_{l+1}}&\lesssim_l\|D\|_{\cH^l},\\
+ \sum_{j\ge0}2^{11j/18}\|P_j q\|_{L^2_I L^\infty_x}
+  +\sum_{j\ge0}\|P_j\Theta\|_{L^3_I L^6_x}
+    &\lesssim \|q[D]\|_{H^s}.
+\end{aligned}
+\end{equation}
+Constants here allow $A,q_*$ and the fixed profiles, or $P,M,q_*$
+and the profiles in the more general formulation. Dependence
+on $D$ in $\cH^l$ is continuous in all these norms. Arbitrary smooth
+Sobolev approximations converging in $\cH^l$ yield smooth solutions
+on $I$ eventually, with the same strong convergence.
+
+For two such solutions, write $\Delta$ for their difference.
+For $t_0,t\in I$, $h=|t-t_0|<b_0$, and concentric Euclidean balls,
+\begin{equation}\label{eq:stability}
+ \|\Delta q(t)\|_{L^2(B_{b_0-h})}
+ \le C(P,q_*)\|\Delta q(t_0)\|_{L^2(B_{b_0})}.
+\end{equation}
+Local uniqueness on these shrinking balls holds also against a
+pointwise timelike distributional solution in the indicated continuous
+class locally up to the time faces.
+\end{theorem}
+
+\subsection{The geometric reduction}
+The main unknown in the estimates is the second fundamental form
+$\Theta$ of the graph. Its trace vanishes. Thus Codazzi gives both
+a curl equation and a divergence equation. If $e=(e_a)_{a=0}^3$
+is an orthonormal frame and $G_b=\Theta(\cdot,e_b)$, then
+\[
+ \begin{aligned}
+ \bD^\mu(G_b)_\mu
+   &=\Theta_{\mu\nu}(\bD^\mu e_b)^\nu,\\
+ (dG_b)_{\mu\nu}
+   &=\Theta_{\nu\rho}(\bD_\mu e_b)^\rho
+     -\Theta_{\mu\rho}(\bD_\nu e_b)^\rho .
+ \end{aligned}
+\]
+There is a simple reason to use all four frame vectors. The energy
+of a single one-form only sees the deformation tensor of its multiplier.
+The right sides above see the full connection of the frame. We must
+bound this connection and still be able to use a scalar parametrix.
+
+This is the issue of passing from tensors to scalar waves in
+\cite[arXiv v3, Remark 2.11 and Section 10]{krs}. Here the passage
+goes through first order equations. For a scalar wave $\psi$ one has
+\[
+ (\bD^\mu(d\psi)_\mu,d(d\psi))=(\wave\psi,0).
+\]
+At a time chosen using the curl bound we approximate the relevant
+part of a one-form by $d\psi$. The current of Lemma~\ref{lem:current}
+then measures the error in this comparison. The difficulty is that
+the wave construction localizes the input, whereas the estimate for
+$\Theta$ requires a projection on the output in the graph coordinates.
+Sections~\ref{fm:averages} and~\ref{fm:slabs} bridge this difference.
+
+\subsection{The two spacetime estimates}
+The principal estimate is Proposition~\ref{prop:priori}. In coordinates
+normalizing a fixed tangent plane, let $q$ now denote the perturbation
+slope and $\varepsilon=\sup_t\|q(t)\|_{H^s}\ll1$ on an existing smooth graph.
+Set
+\begin{equation}\label{eq:mass}
+ B_\sigma(t)^2=\sum_{j\ge0}2^{2\sigma j}\|P_j q(t)\|_\infty^2,\qquad
+ \mathcal I_{\sigma}(I)=\int_I B_\sigma^2\,dt .
+\end{equation}
+The quantity $\mathcal I_\sigma(I)$ is additive on intervals with
+disjoint interiors. At $\sigma=11/18$ and $\lambda=2^j\ge2$
+use optical frequency $M_{\rm opt}\simeq\lambda^{18/29}$ and
+$|I|+\mathcal I_{\sigma}(I)\lesssim\delta\lambda^{-7/29}$.
+The crucial estimates on a single interval, for
+$U=\partial_i q$ with $i$ spatial or $U=\Theta$, are
+\begin{equation}\label{eq:target}
+ \begin{aligned}
+ \|P_jU\|_{L^2_I L^\infty_x}&\lesssim \varepsilon\lambda^{1/4}
+                     \sqrt{\log(1+\lambda |I|)},\\
+ \|P_jU\|_{L^3_I L^6_x}&\lesssim \varepsilon\lambda^{-1/12}.
+ \end{aligned}
+\end{equation}
+These are bounds for a spatial \emph{output}. Starting with a smooth
+solution makes the full mass finite. On a time interval $J$ of length
+at most one, the count is $O_\delta((1+\mathcal I_{\sigma}(J))\lambda^{7/29})$.
+Recovering one derivative in the first bound and summing squares in
+time gives slope decay $2^{-73j/116}\sqrt{1+j}$ up to the mass factor.
+Since $73/116-11/18=19/1044$, the mass can be absorbed for small $\varepsilon$.
+Summing cubes in the second bound leaves
+\[
+ -\frac1{12}+\frac{7}{87}=-\frac1{348}.
+\]
+This gain gives absolute summation. The initial slice
+estimate must still be recovered from energy before constructing
+solutions.
+
+\subsection{Three uses of the ambient projection}
+The identity behind the argument is the decomposition of the unit
+vertical vector into its tangential and normal parts. We use it at
+three different scales.
+
+First split the normalized height as $F=a+h$, with $a$ cut off
+at $M_{\rm opt}$. Let $u$ solve the eikonal equation for the coarse
+graph. The corresponding ambient null vector pairs with the tangent
+vectors of the exact graph to give $du+c\,dh$, where $c$ is its
+vertical component. Projecting the ambient vector onto the exact
+tangent space subtracts the square of its normal component from
+its squared length. Hence the null defect of this one-form is
+quadratic in $dh$. To obtain a phase use $\widetilde u=u+ch$, which adds
+$h\,dc$ and allows an inverse spatial derivative on the high
+frequency factor. The separate wave error involves a cancellation
+against the equation for $F$ in \eqref{opt:defect}.
+
+Next, for each successive slope cutoff project the previous
+tangent frame onto the next graph. Differentiating this projection
+cancels the term with a derivative on the new frequency alone.
+In \eqref{fm:connection} the remaining differentiated terms each
+carry an undifferentiated increment of the slope. This is the source
+of the bound by $B_{1/2}^2$ for the full covariant derivative of
+the frame. The one-forms $\Theta(\cdot,e_b)$ then have
+controlled divergence and curl by Codazzi.
+
+Finally, to average at the shorter scale $\lambda^{-1}$, project
+the ambient chord between the two points onto the tangent space
+of the graph truncated at $\lambda$. In a simultaneous frame
+derivative of the resulting kernel the two endpoints move together.
+The large normal derivative of the frame is paired with the small
+normal part of the chord. The resulting error can be integrated
+in time. A frozen wave equation then recovers a spatial convolution
+from this spacetime average. Both a density correction and the jump
+of the frozen kernel at the observation time enter the recovery.
+
+\subsection{Relation with earlier work}
+The balanced vector field of Ai, Ifrim and Tataru
+\cite[arXiv v2, Lemma 7.4 and part III of its proof]{ait}
+motivates the frame estimate. Their calculation already keeps
+unsymmetrized terms. Our construction projects a whole frame at each
+frequency and controls its Gram matrix. We need the partial frames
+as well as the limiting frame to differentiate the averages.
+The use of $\Theta$ as an evolution variable is also central to
+Moschidis and Rodnianski
+\cite[arXiv v1, Sections 1.1 and 4]{mr}. Here the frame changes
+on a fixed foliation.
+
+We follow the strategy of Klainerman, Rodnianski and Szeftel
+\cite[arXiv v3, Sections 2.4, 3 and 10]{krs} in separating the frame
+estimates, the initialization of the scalar waves and their error.
+For dispersion we use the angular measure argument of Szeftel
+\cite[arXiv v1, Proposition 3.1]{szsharp}. We impose no Coulomb
+condition on the frame. We solve the eikonal equation on a smoothed
+graph and retain the full curvature term in \eqref{opt:riccati},
+including its Ricci trace. We estimate the defect of $\widetilde u$
+on the exact graph.
+The graph estimates are proved below.
+
+\subsection{Organization of the proof}
+Propositions~\ref{prop:comparison} and \ref{prop:dispersion} address
+scalar waves on the given graph. The correction to the eikonal cancels
+the first variation in the omitted slope. Its gradient enters both the
+Cauchy traces and the dispersive kernel. Lemma~\ref{lem:frame} bounds
+the full differentiated frame. The divergence and curl equations
+use this extra information when averaged on the scale $\lambda^{-1}$.
+The transfer to \eqref{eq:target} uses the one-form current of
+Lemma~\ref{lem:current}. This is where one must exclude errors from
+frequencies outside the input shell of the scalar waves.
+
+Propositions~\ref{prop:smooth} and \ref{prop:comparison-balls} concern
+smooth solutions. Section~\ref{sec:limit} uses only their low energy
+comparison and the individual high order bounds for convergence.
+Section~\ref{sec:uniqueness} uses the equation for the momentum to
+identify a competitor with the constructed flow. Finally
+Section~\ref{sec:patching} localizes the data and sums the estimates
+after identifying the graphs on overlaps.
+
+\input{geometry}
+\input{optics}
+\input{forms}
+\input{evolution}
+\input{limit}
+\input{patching}
+
+\bibliographystyle{plain}
+\bibliography{../sources/refs}
+\end{document}

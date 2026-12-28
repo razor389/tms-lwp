@@ -1,0 +1,512 @@
+\section{Smooth solutions on a common interval}\label{sec:smooth}
+
+Local construction will use three derivatives of the slope.
+To make the time independent of that norm we propagate integer
+energies on the exact graph with the same integrable coefficient
+$B^2$ as in Section~\ref{sec:energy}. This requires a comparison
+between covariant and ordinary derivatives in which the permitted
+size of the lower norm is independent of the number of differentiations.
+
+Work in \eqref{eq:chart} with the same bounds $A_1,q_1$. Take
+smooth real data $F_0,F_1$ with
+\begin{equation}\label{eq:smooth-data}
+ F(0)=F_0,\qquad \partial_t F(0)=F_1,\qquad
+ q_*=(F_1,\partial_x F_0)\in H^\infty .
+\end{equation}
+No bound on the low frequencies of $F_0$ is needed to construct
+the slope. We use \eqref{eq:paths} in normalized coordinates.
+
+\begin{proposition}\label{prop:smooth}
+Let $5/3<r=1+\gamma\le7/4$, $\Delta=r-5/3$. There is a uniform
+$c>0$ such that for $e_{\rm in}=\|q_*\|_{H^r}\le c\sqrt\Delta$
+there is a unique smooth solution with $q=dF\in C([-1,1],H^\infty)$
+and $Q(P(q))\ge3Q_p/4$. On either half $I=[-1,0]$ or $[0,1]$,
+Proposition~\ref{prop:improvement} holds from zero, including
+\eqref{eq:count-result} on every closed subinterval of positive
+length in $I$. In particular
+\begin{equation}\label{eq:smooth-bounds}
+ \begin{aligned}
+ \|q\|_{X_r(I)}+\|\partial_{t,x}q\|_{X_{r-1}(I)}
+    &\lesssim e_{\rm in},\\
+ \sup_{[-1,1]}\|q(t)\|_{\dot H^d}
+    &\lesssim_d\|q_*\|_{\dot H^d},\qquad d=0,1,2,\ldots .
+ \end{aligned}
+\end{equation}
+If $F_0\in L^2$ then
+$\|F\|_{X_{r+1}(I)}\lesssim\|P_0 F_0\|_2+e_{\rm in}$.
+\end{proposition}
+
+We give the higher energy and the local construction separately,
+since both will also apply in short comparisons at $r=5/3$.
+
+\subsection{Differentiated one-forms}\label{subsec:integer-current}
+
+Write $D_d(t)=\|q(t)\|_{\dot H^d}$, with $D_0(t)=\|q(t)\|_2$.
+We use all ordered spatial derivatives of length $d$, so their
+combined $L^2$ norm is $D_d$.
+
+\begin{proposition}\label{prop:integer}
+On a given smooth exact graph satisfying \eqref{eq:smooth-class},
+for every closed subinterval $K\subseteq J$, $s_0\in K$, and
+integer $d\ge0$,
+\begin{equation}\label{eq:integer}
+ \sup_K D_d(t)\lesssim_d
+ \exp(C_d\mathcal I(q,K))D_d(s_0).
+\end{equation}
+A single $\varepsilon$ suffices for all $d$. No smallness
+of $\mathcal I(q,K)$ is required.
+\end{proposition}
+
+For $d=0,1$ this follows from \eqref{eq:basic-energy} and
+$|w|\simeq|\partial_xq|$. For $d\ge2$ put
+\begin{equation}\label{eq:integer-columns}
+ V_h=\bD^{h-1}\Theta\quad(h\ge1),\qquad
+ W=V_{d-1},\qquad G_{A,\nu}=(\bD_\nu W)(e_A).
+\end{equation}
+The outermost derivative comes first. Here $e_A$ ranges over
+all ordered lists of $d$ columns of the frame $e$. Thus $G_A$
+is a one-form and $|G|\simeq_d |V_d|$ by \eqref{eq:frame-first}.
+We claim
+\begin{equation}\label{eq:integer-cubic}
+ |\mathfrak L G|\lesssim_d B^2|G|+
+ \sum_{\substack{h_i\ge1\\h_1+h_2+h_3=d+1}}
+ |V_{h_1}|\,|V_{h_2}|\,|V_{h_3}|.
+\end{equation}
+
+Indeed for a covariant tensor $Z$ let
+$(\mathcal R_{\mu\nu}Z)_I
+=-\sum_b\bR^\rho{}_{i_b\mu\nu} Z_{I[b\mapsto\rho]}$,
+where $I$ lists its coordinate indices. With
+$\wave=\bD^\mu\bD_\mu$ on tensors, Codazzi and the vanishing
+divergence in \eqref{eq:gauss} give
+\begin{equation}\label{eq:integer-wave}
+ \wave\Theta_{\alpha\beta}
+ = H^{\mu\nu}(\mathcal R_{\mu\alpha}\Theta)_{\nu\beta}
+ = -\tr(H\Theta H\Theta)\Theta_{\alpha\beta}.
+\end{equation}
+The action on $\nu$ gives $-(\Theta H\Theta H\Theta)_{\alpha\beta}$.
+That on $\beta$ gives its opposite and the displayed signed trace.
+For the induction, commuting first the inner wave derivative
+and then the outer one gives
+\begin{equation}\label{eq:integer-slot}
+ (\wave\bD Z)_{\alpha I}-\bD_\alpha(\wave Z)_I
+ =H^{\mu\nu}\big((\mathcal R_{\mu\alpha}\bD Z)_{\nu I}
+             +(\bD_\mu(\mathcal R Z))_{\nu\alpha I}\big).
+\end{equation}
+Here $(\mathcal R Z)_{\nu\alpha I}=(\mathcal R_{\nu\alpha}Z)_I$.
+The first term acts also on the derivative index $\nu$, giving
+$\bRic^\rho{}_\alpha\bD_\rho Z_I$. The second includes the
+contracted derivative of curvature. Since $\bD H=0$,
+\eqref{eq:gauss} shows inductively that $\wave V_h$ is a sum
+of contracted triples of total order $h+2$. In passing to
+$V_{h+1}$ the new types are $V_1 V_1 V_{h+1}$ and $V_1 V_2 V_h$.
+
+Write $\bD_\mu e_A$ in an evaluation for the sum replacing
+one column at a time by its covariant derivative. Then
+\[
+ \begin{aligned}
+ \bD^\nu G_{A,\nu}
+  &=(\wave W)(e_A)+(\bD^\nu W)(\bD_\nu e_A),\\
+ (dG_A)_{\mu\nu}
+  &=(\mathcal R_{\mu\nu}W)(e_A)
+    +(\bD_\nu W)(\bD_\mu e_A)-(\bD_\mu W)(\bD_\nu e_A).
+ \end{aligned}
+\]
+The curvature term has orders $1,1,d-1$. Applying
+\eqref{eq:frame-control} in every slot, including time,
+proves \eqref{eq:integer-cubic}. Already at $d=4$ the sum
+allows $|\Theta|\,|\bD\Theta|^2$. We estimate the entire sum.
+
+\subsection{Comparison on a slice}\label{subsec:integer-slice}
+
+\begin{lemma}\label{lem:integer-slice}
+In the setting of Proposition~\ref{prop:integer}, at each time
+and for $d\ge2$,
+\begin{equation}\label{eq:integer-slice}
+ \|G\|_2\simeq_d D_d,\qquad
+ \|\mathfrak L G\|_2\lesssim_d B^2\|G\|_2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:connection} and \eqref{eq:solved} every entry of
+$V_h$ is a sum of products
+\begin{equation}\label{eq:integer-product}
+ A(q)\prod_{i=1}^b\partial_x^{s_i}q,\qquad
+ s_i\ge1,\quad \sum_i s_i=h ,
+\end{equation}
+with indices suppressed and smooth coefficients on the slope
+ball. In the induction a time derivative on a factor of order
+$s_i$ gives $\partial_x^{s_i}(A^j(q)\partial_j q)$.
+Every connection term adds one derivative of $q$. This accounts
+also for the last slot when it is temporal.
+
+For the products use the annuli of \eqref{eq:blocks} extended
+to indices $l\in\mathbb Z$ by the difference formula for $l\ge1$.
+Write $\dot q_l=\dot P_l q$, $\dot d_l=\|\dot q_l\|_\infty$,
+$\eta_l=2^{l/2}\dot d_l$. Then
+\begin{equation}\label{eq:integer-annuli}
+ \sum_l \dot d_l\lesssim E,\qquad \sum_l \eta_l^2\lesssim B^2 .
+\end{equation}
+For $l\ge1$ use Bernstein with $r-3/2\ge1/6$ for the first
+bound and the definition of $B$ for the second. For $l\le0$,
+$\dot q_l=\dot P_l(q_0+q_1)$ since $\mathsf S_1$ is one on
+the support. Use respectively the $L^2$ to $L^\infty$ cost
+$O(2^{3l/2})$ and the uniform kernel integral. Finite annular
+sums suffice by Plancherel and Bernstein, using smoothness
+at the upper end.
+
+For $b\ge2$ order the input indices $k\ge l\ge\cdots$.
+Bound the derivative factors by $2^{(h-1)k+l}$ and put
+the highest input in $L^2$, using $2^{hk}\|\dot q_k\|_2
+\lesssim_h D_h$. With the others in $L^\infty$ the sum costs
+\[
+ C_h D_h E^{b-2}\sum_l \dot d_l\sum_{k\ge l}2^{l-k}
+ \lesssim_h D_h E^{b-1}.
+\]
+The single factor costs $C_h D_h$ directly. Thus
+$\|V_h\|_2\lesssim_h D_h$.
+In the triples of \eqref{eq:integer-cubic} we have $b\ge3$
+and total order $d+1$. Keep one derivative on each of the next
+two inputs after the highest and move every other power to the
+highest. With the same norm assignment this gives
+\begin{equation}\label{eq:integer-sum}
+ C_d D_d E^{b-3}\sum_k
+ \left(\sum_{l\le k}2^{-(k-l)/2}\eta_l\right)^2
+ \lesssim_d D_d B^2
+\end{equation}
+by convolution on $\ell^2$. These absolute sums include negative
+indices, ties and all returns to the ball. The coefficient
+$A(q)$ is bounded after forming the product.
+
+\textbf{Recovering the ordinary derivatives.}
+Estimating the lower products of the spatial rows as above
+would give a term $C_d E D_d$ to absorb. To keep the
+smallness restriction independent
+of the order we integrate the covariant
+derivatives along spatial lines. First observe that
+\begin{equation}\label{eq:integer-rays}
+ \|q\|_\infty+\|q\|_{\dot H^{3/2}}+\|\partial_x q\|_3+
+ \sup_x\int\frac{|\partial_x q(y)|}{|x-y|^2}\,dy\lesssim E .
+\end{equation}
+For the integral use $L^2$ away from the unit ball about $x$
+and $L^{10/3}$ inside it, since $20/7<3$. Indeed
+$\|\partial_x q\|_{10/3}\lesssim
+\sum_{l\ge0}\mu_l^{8/5}\|q_l\|_2\lesssim E$
+by Bernstein. Interpolation gives the $L^3$ estimate.
+
+Suppose $D_d>0$. Replace $q(x)$ on this slice by $q(\rho x)$
+and $V_h(x)$ by $\rho^h V_h(\rho x)$, where
+$\rho^{d-3/2}D_d=1$. In these variables $D_d=1$.
+All terms on the left of \eqref{eq:integer-rays} are invariant.
+The upper bounds $\|V_h\|_2\lesssim_h D_h$ scale identically
+on the two sides. We use no inhomogeneous bound after rescaling.
+Set
+\[
+ p_h=2d/h,\qquad Y_h=\|V_h\|_{p_h}\quad(1\le h\le d),\qquad
+ z_1=3,\quad z_h=2\quad(2\le h<d).
+\]
+For $h<d$ we have $\|V_h\|_{z_h}\lesssim_d1$. At $h=1$ use
+\eqref{eq:solved} and \eqref{eq:integer-rays}. At $h\ge2$
+interpolate $D_h$ between orders $3/2$ and $d$ by Fourier
+Hölder.
+
+At each $x$, polar integration in \eqref{eq:integer-rays}
+shows that on at least half the sphere of directions $\omega$,
+\[
+ \int_0^\infty|\partial_x q(x+s\omega)|\,ds\lesssim1 .
+\]
+Along these rays
+$|\omega^i\partial_i V_h|\lesssim_d
+ |V_{h+1}|+|\partial_x q|\,|V_h|$ by \eqref{eq:connection}
+and \eqref{eq:solved}. Gronwall from $x+s\omega$ back to $x$
+therefore costs a bounded factor depending on $d$. Average over
+these directions and $R<s<2R$ with normalized measures, then
+extend the positive integrals to the whole sphere. The result is
+\[
+ |V_h(x)|\lesssim_d
+ R^{-3}\!\int_{|y-x|\le2R}|V_h(y)|\,dy+
+ \int_{|y-x|\le2R}\frac{|V_{h+1}(y)|}{|x-y|^2}\,dy .
+\]
+Young's inequality, with reciprocal kernel exponent
+$1-1/(2d)>2/3$ in the second term, gives
+\begin{equation}\label{eq:integer-descent}
+ Y_h\lesssim_d R^{-b_h}+R^\sigma Y_{h+1},\qquad
+ b_h=3(1/z_h-1/p_h)>0,\qquad \sigma=1-3/(2d)>0 .
+\end{equation}
+Optimizing in $R>0$ gives
+$Y_h\lesssim_d Y_{h+1}^{b_h/(b_h+\sigma)}$, including zero
+by a limit. Now differentiate
+$\partial_i q_\nu=a_q^{-1}(V_1)_{i\nu}$ spatially $d-1$ times.
+A derivative of a coefficient introduces $V_1$ and a derivative
+of $V_h$ gives $V_{h+1}$ and terms of type $V_1 V_h$ with
+bounded coefficients. Hölder thus gives
+\[
+ 1=D_d\lesssim_d\sum_{\substack{h_i\ge1\\\sum h_i=d}}\prod_i Y_{h_i}.
+\]
+Each product is bounded by a constant times a positive power
+of $Y_d$. Hence $Y_d\ge c_d>0$. Undoing the dilation gives
+$D_d\lesssim_d\|V_d\|_2$, also immediate when $D_d=0$.
+Together with \eqref{eq:integer-cubic} and
+\eqref{eq:integer-sum} this proves both assertions.
+\end{proof}
+
+\begin{proof}
+To finish Proposition~\ref{prop:integer}, apply
+\eqref{eq:divergence} to the array in \eqref{eq:integer-columns}.
+Its slice energy \eqref{eq:stress} uses $T=-nHdt$ and the multiplier
+$e_0$ with $d\mu_g=(\varrho/n)\,dx$. By the spatial exhaustion
+in Lemma~\ref{lem:energy} and \eqref{eq:integer-slice},
+\[
+ \mathcal E\simeq_d D_d^2,\qquad
+ |\mathcal E'|\lesssim B^2\|G\|_2^2+
+          \|G\|_2\|\mathfrak L G\|_2\lesssim_d B^2\mathcal E .
+\]
+Here the source is integrable on the given smooth graph by
+\eqref{eq:integer-slice}. Integration in both time directions
+proves \eqref{eq:integer}.
+\end{proof}
+
+\subsection{Local construction on the fixed slices}\label{subsec:local-construction}
+
+Choose a uniform radius $\eta>0$ inside the ball of
+\eqref{eq:coefficients}. In \eqref{eq:solved} use the matrices
+\begin{equation}\label{eq:smooth-matrices}
+ \begin{gathered}
+ A^i(v)=
+ \begin{pmatrix}
+ -2H_v^{0i}/H_v^{00}&-H_v^{ij}/H_v^{00}\\
+ \delta_l^i&0
+ \end{pmatrix},\qquad
+ \mathsf M(v)=\operatorname{diag}(-H_v^{00},(H_v^{lj})),\\
+ \mathsf M A^i=
+ \begin{pmatrix}2H_v^{0i}&H_v^{ij}\\ H_v^{li}&0\end{pmatrix}.
+ \end{gathered}
+\end{equation}
+The spatial block of the spacetime inverse gives symmetry
+with the shift present. Since $H_0=m^{-1}$, take $\eta$ small
+enough that $\tfrac12 I_4\le\mathsf M\le2I_4$ for $|v|\le\eta$.
+In physical coordinates the spatial block of the inverse
+on a plane with $p'\ne0$ has eigenvalue $(1-p_0^2)/Q_p$ along
+$p'$, which can be negative. This is one use of the plane
+normalization.
+
+\begin{lemma}\label{lem:local-construction}
+If the data in \eqref{eq:smooth-data} satisfy
+$\|q_*\|_\infty\le\eta/2$, there is a smooth exact solution on
+\begin{equation}\label{eq:smooth-time}
+ J_*=[-T_{\rm loc},T_{\rm loc}],\qquad
+ T_{\rm loc}=c_*/(1+M_3),\qquad M_3=\|q_*\|_{H^3},
+\end{equation}
+with $c_*>0$ uniform,
+$q\in C(J_*,H^\infty)$, $\sup_{J_*}\|q\|_\infty\le3\eta/4$ and
+$\sup_{J_*}D_d\lesssim_d\|q_*\|_{\dot H^d}$ for all integers
+$d\ge0$. Uniqueness holds on common intervals containing zero
+among timelike $C^2$ solutions with slope continuous into $H^3$.
+\end{lemma}
+
+\begin{proof}
+For $R\ge1$ take $J_R=\chi(-\mathrm i\partial_x/R)$ and solve
+\begin{equation}\label{eq:smooth-cutoff}
+ \partial_t v_R=J_R(A^i(v_R)\partial_i J_R v_R),
+ \qquad v_R(0)=J_R q_* .
+\end{equation}
+We have $\|(1-J_R)q_*\|_\infty\lesssim R^{-3/2}M_3$
+by Fourier Cauchy--Schwarz on $|\xi|\ge R$ with weight
+$|\xi|^{-3}$. Take $R$ large enough for an error at most
+$\eta/8$, allowing a cutoff of either sign. The right hand
+side preserves the closed real $L^2$ subspace supported in
+Fourier space on $|\xi|\le2R$. There it is locally Lipschitz
+for $\|v_R\|_\infty<\eta$, with constant at most
+$C R(1+R^{3/2}D)$ on $\|v_R\|_2\le D$ by subtraction and
+Bernstein. Thus time integration with the prescribed initial
+value contracts on a small closed ball of continuous paths
+for short times. The same argument continues this smooth
+flow for fixed $R$ while the $L^2$ norm is bounded and the
+distance to the boundary of the slope ball stays positive.
+
+\textbf{Uniform energy estimates.}
+Write $v=v_R$, $J'=J_R$, $U=\|\partial_xv\|_\infty$. To
+estimate derivatives of the coefficients we use, for integers
+$0\le j\le b$, $b\ge1$,
+\begin{equation}\label{eq:smooth-interpolation}
+ Y_j=\|\partial_x^j f\|_{2b/j}\lesssim_b
+ \|f\|_\infty^{1-j/b}\|\partial_x^b f\|_2^{j/b},
+ \qquad Y_0=\|f\|_\infty .
+\end{equation}
+For $0<j<b$ integrate one derivative off one factor in
+$\int|\partial_x^j f|^{2b/j}dx$. The integrand after the
+integration by parts is bounded in absolute value by
+$C_b|\partial_x^{j-1}f|\,|\partial_x^{j+1}f|\,
+|\partial_x^j f|^{2b/j-2}$. Hölder gives
+$Y_j^2\le C_bY_{j-1}Y_{j+1}$. Hence the sequence
+$\log Y_j-j(b-j)\log(C_b)/2$ is convex, proving the bound
+from the endpoints. Smooth truncation gives the result for
+$f\in H^\infty$, with a vanishing norm forcing $f=0$.
+
+In the chain rule for $\partial_x^b A^i(v)$ apply
+\eqref{eq:smooth-interpolation} to all factors. Their derivative
+orders add to $b$, giving
+$\|\partial_x^b A^i(v)\|_2\lesssim_b\|\partial_x^b v\|_2$
+since $\|v\|_\infty\le\eta$. Also, for $b=|\alpha|$,
+\[
+ G_\alpha=[\partial_x^\alpha,A^i(v)]\partial_i J'v,\qquad
+ \|G_\alpha\|_2\lesssim_b U\|\partial_x^b v\|_2 .
+\]
+For $b>1$, when $j\ge1$ derivatives fall on the coefficient,
+use \eqref{eq:smooth-interpolation} of order $b-1$ on
+$\partial_x A^i(v)$ and $\partial_xJ'v$ with fractions
+$(j-1)/(b-1)$ and $(b-j)/(b-1)$ of their top derivatives.
+Both undifferentiated norms here are $O(U)$ by the uniform
+kernel integral and the chain rule. For $b=1$ use the
+coefficient derivative in $L^\infty$, and $G_0=0$.
+
+With $w=\partial_x^\alpha v$ and matrices evaluated at $v$,
+self-adjointness of $J'$ in $L^2(dx)$ and
+\eqref{eq:smooth-matrices} give
+\begin{equation}\label{eq:smooth-energy}
+ \begin{aligned}
+ \partial_t\langle w,\mathsf M w\rangle
+ &=\langle w,(\partial_t\mathsf M)w\rangle
+    -\langle J'w,\partial_i(\mathsf M A^i)J'w\rangle\\
+ &\quad+2\langle[J',\mathsf M]w,A^i\partial_i J'w\rangle
+       +2\langle J'(\mathsf M w),G_\alpha\rangle .
+ \end{aligned}
+\end{equation}
+The spatial integration by parts follows by exhaustion since
+$J'w\in H^1$. We have $\|\partial_t v\|_\infty\lesssim U$
+by \eqref{eq:smooth-cutoff}. The first absolute moment of the
+kernel of $J'$ gives
+$\|[J',\mathsf M]w\|_2\lesssim R^{-1}U\|w\|_2$, compensating
+$\|\partial_i J'w\|_2\lesssim R\|w\|_2$ also in the transition
+annulus. Summing over derivatives of order $b$ gives a positive
+energy $E_b\simeq_b\|\partial_x^b v\|_2^2$ with
+$|E_b'|\lesssim_b U E_b$ for every $b\ge0$.
+
+Since $|\xi|\langle\xi\rangle^{-3}\in L^2_\xi$,
+$U\lesssim\|v\|_{H^3}$. Starting at zero in either direction
+assume $\|v\|_{H^3}\le K_0 M_3$ and $\|v\|_\infty\le7\eta/8$
+within $J_*$. Then $\int U\,dt\lesssim K_0 c_*$ on the part
+traversed. Integrating the energies through order three and
+the time equation gives
+\[
+ \|v\|_{H^3}\le C\exp(C K_0c_*)M_3,\qquad
+ \|v\|_\infty\le5\eta/8+C K_0c_* .
+\]
+Choose $K_0$ large, then $c_*$ small to improve these to
+$K_0M_3/2$ and $3\eta/4$. The zero datum gives the zero slope.
+Continuity and continuation give $J_*$, and the same integral
+of $U$ in each $E_b$ gives the asserted homogeneous estimates
+for $v_R$, uniformly in $R$.
+
+\textbf{Limit and uniqueness.}
+The spatial curl stays zero. The mixed defect is
+$\partial_t v_l^{\rm sp}-\partial_l v_{\rm t}
+=((J')^2-1)\partial_l v_{\rm t}$. We pass to the limit
+before using any estimate for exact graphs. For that purpose
+we estimate the equation error by
+\begin{equation}\label{eq:smooth-error}
+ \begin{aligned}
+ f_R&=\partial_t v-A^i(v)\partial_i v\\
+    &=(J'-1)(A^i(v)\partial_iJ'v)+A^i(v)\partial_i(J'-1)v,\\
+ \sup_{J_*}\|f_R\|_2&\lesssim R^{-1}(1+M_3)M_3 .
+ \end{aligned}
+\end{equation}
+Indeed $\|(1-J_R)Z\|_2\lesssim R^{-1}\|\partial_x Z\|_2$.
+A spatial derivative on the coefficient costs $O(U)$ in
+$L^\infty$, and the remaining terms use at most two derivatives
+of $v$ in $L^2$.
+
+For any two such fields $v,\widetilde v$ with equation errors
+$f,\widetilde f$, their difference $h=\widetilde v-v$ satisfies
+\begin{equation}\label{eq:smooth-difference}
+ \partial_t h=A^i(v)\partial_i h+
+ \left(\int_0^1 dA^i(v+\sigma h)[h]\,d\sigma\right)
+                  \partial_i\widetilde v+\widetilde f-f .
+\end{equation}
+Using $\mathsf M(v)$ directly, the absolute derivative of
+$\langle h,\mathsf M(v)h\rangle^{1/2}$ is bounded, where
+positive, by
+\[
+ C\big(\|\partial_{t,x}v\|_\infty+
+       \|\partial_x\widetilde v\|_\infty\big)\|h\|_2
+     +C\|\widetilde f-f\|_2 .
+\]
+As in Lemma~\ref{lem:energy} add a positive constant under
+the root before integrating across zeros. Apply this to two
+cutoffs. Their initial values converge to $q_*$ in $L^2$.
+By \eqref{eq:smooth-error} and Gronwall they are Cauchy in
+$C(J_*,L^2)$, hence in every $C(J_*,H^b)$ by interpolation
+with the uniform estimates at higher orders.
+
+Call the limit $q$. The inner cutoff has the same limit by
+the multiplier estimate with one extra derivative. In the
+products every fixed number of spatial derivatives converges
+uniformly by Sobolev embedding, and the factor carrying
+$\partial_iJ'v$ converges also in $L^2$. The outer cutoff
+can again be removed with one extra derivative. Thus the
+right side of \eqref{eq:smooth-cutoff} converges in all these
+Sobolev spaces to $A^i(q)\partial_i q$. Integration in time
+and successive differentiation give smoothness and
+\eqref{eq:solved}. In particular,
+\begin{equation}\label{eq:smooth-height}
+ F(t,x)=F_0(x)+\int_0^t q_{\rm t}(s,x)\,ds,\qquad dF=q
+\end{equation}
+by the spatial rows and the initial trace. The time row now
+gives \eqref{eq:graph} in the chart. The estimates pass by
+strong convergence.
+
+For an exact competitor as in the lemma,
+\eqref{eq:smooth-difference} applies with zero errors while
+both slopes stay in the ball. Continuity into $H^3$ gives
+continuity in the spatial supremum and bounded first spatial
+derivatives on compact subintervals. The time equation gives
+continuity of the time derivative in $L^2$, sufficient for the
+energy identity. Thus the slopes agree up to a first exit
+in either direction, which the $3\eta/4$ bound excludes.
+Equation \eqref{eq:smooth-height} gives equality of heights.
+\end{proof}
+
+The difference estimate just used depends on the Lipschitz
+integrals of the slopes. A uniform estimate for varying smooth
+data will require a separate argument.
+
+\subsection{Restart from the exact solution}\label{subsec:smooth-restart}
+
+\begin{proof}
+We prove Proposition~\ref{prop:smooth}.
+By $H^{5/3}\subset L^\infty$ we may take $c$ small enough for
+Lemma~\ref{lem:local-construction}. Consider any existing
+closed interval from zero of length at most one in either
+direction. On this exact graph Proposition~\ref{prop:improvement}
+applies. By \eqref{eq:displacement-sizes} and
+\eqref{eq:propagation-norms}, the bound for $H_{\gamma,1}$
+in \eqref{eq:count-result} gives the first line of
+\eqref{eq:smooth-bounds}, with separate suprema including
+the time derivatives. The same proposition gives $Q(P(q))\ge
+3Q_p/4$ and
+\[
+ E\lesssim c\sqrt\Delta,\qquad
+ \mathcal I\lesssim c^2\Delta+c^6
+\]
+on the interval in question. Decrease $c$ once to ensure the
+hypothesis of Proposition~\ref{prop:integer}, $\mathcal I\le1$
+and $\sup\|q(t)\|_\infty\le\eta/4$.
+Estimate \eqref{eq:integer} from zero now gives the second
+line of \eqref{eq:smooth-bounds} there. In particular the
+$H^3$ norm stays below $C_3 M_3$.
+
+If a maximal smooth end were at distance at most one from zero,
+choose a slice within $c_* /(2(1+C_3 M_3))$ of that end on the
+same side of zero. The actual height and its time derivative
+are compatible restart data. Lemma~\ref{lem:local-construction}
+applied there extends the solution past the end by uniqueness
+on the overlap. This proves existence on both closed halves,
+each of physical length $1/n_p$. Reapply the estimates on
+each half with the original trace.
+
+Finally, for $F_0\in L^2$ use \eqref{eq:smooth-height} for
+$P_0 F$, at cost $\|P_0 F_0\|_2+C e_{\rm in}$. For $j\ge1$
+Plancherel gives $\mu_j\|P_j F\|_2\le2\|P_j q^{\rm sp}\|_2$.
+This proves the height bound.
+\end{proof}

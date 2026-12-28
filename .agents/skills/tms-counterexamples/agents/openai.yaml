@@ -1,0 +1,4 @@
+interface:
+  display_name: "Concentration Tests"
+  short_description: "Probe sharpness with exact models and rescaling"
+  default_prompt: "Use $tms-counterexamples to test the optical claim against a concentrated smooth graph."

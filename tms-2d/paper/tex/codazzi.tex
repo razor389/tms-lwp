@@ -1,0 +1,280 @@
+\section{The Codazzi equations in the moving frame}\label{sec:codazzi}
+
+We turn to Proposition~\ref{prop:columns}. Its two estimates
+will follow from the same family of averages. The frame
+has small covariant derivative in an integrated norm. Its
+coordinate derivatives, however, contain terms linear in
+the derivatives of the slope. We first explain how to pass
+between frame and coordinate components without losing
+regularity. Then we estimate differences of the source in
+the frame equations.
+
+\subsection{Reconstruction of the slope}\label{sec:reconstruct}
+On the smooth exact graph of Proposition~\ref{prop:columns}
+let $\varepsilon=\sup_J\|q\|_{H^{4/3}}$ be sufficiently
+small and $\mathcal I(J)\le1$. Use the frame from
+Lemma~\ref{lem:frame}. Put
+\[
+ w_{ab}=\Theta(e_a,e_b),\qquad
+ \|f\|_{X}^2=\sum_{l\ge0}\mu_l^{2/3}\sup_{t\in J}\|P_lf(t)\|_2^2 .
+\]
+For the numbers $h_l$ in \eqref{eq:envelope} and either
+face $t_*$ of $J$ write
+\[
+ H_*=\|(h_l)\|_{\ell^2},\qquad W=\|w\|_X,\qquad
+ E_*=\|q(t_*)\|_{H^{4/3}} .
+\]
+These quantities are finite by smoothness. Our task is to
+bound the first two in terms of the third uniformly in the
+higher norms.
+
+\begin{lemma}\label{lem:reconstruct}
+We have
+\begin{equation}\label{eq:reconstruct}
+\begin{aligned}
+ \|w(t_*)\|_{H^{1/3}}+\sup_J(\|q(t)\|_2+\|w(t)\|_2)
+         &\lesssim E_*,\\
+ H_*+\|\Theta\|_X &\lesssim E_*+W .
+\end{aligned}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $Y$ be the limiting matrix before the normalization
+in Lemma~\ref{lem:frame}. For any smooth matrix coefficient
+$C=C(q,Y)$ used below,
+\[
+ \|C-C(0,I_3)\|_{\infty,\infty}+\|\partial_x C\|_{\infty,2}
+                         \lesssim\varepsilon .
+\]
+Indeed, on a slice put $r_l=\|\partial_xY_l\|_2$.
+Differentiating $Y_l=(I_3-U_{s_l}\otimes q_l)Y_{l-1}$ gives
+\[
+ r_l\le (1+Cd_l)r_{l-1}
+        +C(\varepsilon d_l+\mu_l\|q_l\|_2).
+\]
+Here $\|\partial_xs_l\|_2\lesssim\varepsilon$ and
+$d_l+\mu_l\|q_l\|_2\lesssim\varepsilon\mu_l^{-1/3}$.
+Iteration from $r_{-1}=0$ proves the assertion, since the
+normalized frame and its inverse are smooth functions of
+the slope and the unnormalized frame.
+
+For $f_l=P_l f$ we have
+\begin{equation}\label{eq:reconcomm}
+ \|[P_j,C]f_l\|_{\infty,2}
+ \lesssim\varepsilon\min(1,\mu_l/\mu_j)\|f_l\|_{\infty,2}.
+\end{equation}
+The first bound uses the supremum of $C-C(0,I_3)$.
+For the other, the $L^2$ norm of a coefficient difference
+at displacement $y$ is at most $|y|\|\partial_x C\|_2$.
+Use the first absolute moment of the projection kernel and
+$\|f_l(t)\|_\infty\lesssim\mu_l\|f_l(t)\|_2$.
+After multiplying by $\mu_j^{1/3}$ the sum in $l$ uses
+exactly the two summable kernels following
+\eqref{eq:envelope}, acting on $\mu_l^{1/3}\|f_l\|_{\infty,2}$.
+Together with $C P_jf$ this proves $\|Cf\|_X\lesssim\|f\|_X$,
+including returns to the ball. On one slice the same proof
+gives boundedness on $H^{1/3}$.
+
+By \eqref{eq:solved} we have $w=a e^T(\partial q)e$
+with $\partial q$ a smooth linear combination of the
+spatial derivatives of $q$. This proves the trace estimate.
+For the one-form $G_b=\Theta(\cdot,e_b)$, Codazzi and the
+zero trace of $\Theta$ give
+\[
+\begin{aligned}
+ \bD^\alpha(G_b)_\alpha&=\Theta_{\alpha\gamma}\bD^\alpha e_b^\gamma,\\
+ (d_{\rm ext}G_b)_{\alpha\beta}
+  &=\Theta_{\beta\gamma}\bD_\alpha e_b^\gamma
+                  -\Theta_{\alpha\gamma}\bD_\beta e_b^\gamma .
+\end{aligned}
+\]
+Thus $\sum_b|\mathcal LG_b|\lesssim B^2|w|$.
+Sum the positive currents of Section~\ref{sec:energy} over
+$b$ on the shrinking balls. The density including $\varrho$
+is comparable to $|w|^2$. In either direction the derivative
+of the summed energy is bounded above by $C B^2$ times
+that energy. Gronwall and exhaustion give
+$\sup_J\|w\|_2\lesssim E_*$.
+
+Finally $\Theta=e^{-T}w e^{-1}$ and $\partial q=a^{-1}\Theta$.
+The slice estimates and integration of $\partial_t q$ from
+$t_*$ give $\sup_J\|q\|_2\lesssim E_*$. Applying the $X$
+multiplier bound to both identities yields
+$\|\Theta\|_X+\|\partial q\|_X\lesssim W$. The preceding
+$L^2$ estimate controls the ball. Inverting the spatial
+gradient on all other blocks proves \eqref{eq:reconstruct}.
+\end{proof}
+
+\subsection{Translations of the field and its source}\label{sec:translation}
+The equations used for averaging are the equations for
+the entries of $w$, with both tensor slots expressed in
+the frame. For each $b$ set
+\begin{equation}\label{eq:framesource}
+ \mathcal S_b=(m^{ca} e_c w_{ab},\, e_c w_{ab}-e_a w_{cb}) .
+\end{equation}
+Here $m^{ca}$ is the inverse flat metric in the frame.
+Take the same trace and difference in $c,a$ of
+\[
+    \Theta(\bD_{e_c}e_a,e_b)+\Theta(e_a,\bD_{e_c}e_b).
+\]
+The result is exactly $\mathcal S_b$ since the terms
+$(\bD_{e_c}\Theta)(e_a,e_b)$ cancel by Codazzi and minimality.
+We write $\mathcal S$ for all these sources.
+
+Let $\beta_l=\mu_l^{-1/3}h_l$ and, for $d>0$, define
+\begin{equation}\label{eq:modulus}
+ \mathfrak d(d)=\sum_{l\ge0}\min(1,d\mu_l)\beta_l,\qquad
+ X_J=\int_J(B+\varepsilon)^2\,dt .
+\end{equation}
+Thus $\mathfrak d(\mu_j^{-1})=D_j$. For $0<\theta\le1$,
+\begin{equation}\label{eq:modulussum}
+ \left(\sum_{j\ge0}\mu_j^{2/3}
+              \mathfrak d(\theta/\mu_j)^2\right)^{1/2}
+                     \lesssim\theta^{1/3}H_* .
+\end{equation}
+Indeed the convolution kernel in $n=l-j$ is
+$\min(\theta 2^{2n/3},2^{-n/3})$. Split the sum of its
+absolute values at $n=\log_2(1/\theta)$ and apply Young's
+inequality.
+
+\begin{lemma}\label{lem:translations}
+Fix $h=(\tau,z)$ with $|h|\le d$ and write
+$\delta_h f(t,x)=f(t+\tau,x+z)-f(t,x)$,
+$J_\tau=J\cap(J-\tau)$. Then
+\begin{equation}\label{eq:translations}
+ \sup_{J_\tau}\|\delta_h w(t)\|_2\lesssim\mathfrak d(d),\qquad
+ \int_{J_\tau}\|\delta_h\mathcal S(t)\|_2\,dt
+                    \lesssim X_J\mathfrak d(d)
+\end{equation}
+whenever $J_\tau$ is nonempty.
+\end{lemma}
+\begin{proof}
+A spatial cutoff of the equations introduces a distinction
+between two time derivatives. In the second form we solve
+for the time row of $\partial q$ before truncation. In the
+connection we differentiate the successive projections
+themselves. The error allowed by $X_J$ lets us use
+\eqref{eq:jets} even for two time derivatives of the slope.
+
+For each $l$ write $\mu=\mu_l$ and, at a fixed time,
+\[
+ [f]_{l,p}=\|f\|_p+\mu^{-1}\|\partial f\|_p,\qquad
+ L_l=\min(\sqrt\mu(B+\varepsilon),\varepsilon\mu^{2/3}).
+\]
+We use $s_l=S_lq$, $d_l=\|q_l\|_\infty$ as in
+Lemma~\ref{lem:frame}. The pointwise proof of
+\eqref{eq:jets} applies at every spatial cutoff and
+uses no restriction on the length or mass of the interval.
+It gives
+\[
+ [\partial s_l]_{l,\infty}+\mu d_l\lesssim L_l,\qquad
+ [q_l]_{l,2}\le\mu^{-1}\beta_l,\qquad
+ [\partial_x q_l]_{l,2}\lesssim\beta_l .
+\]
+The last estimate uses Bernstein also on $\partial_t q_l$.
+
+Write $R_{\alpha,l}$ for the partial derivative matrix
+of Lemma~\ref{lem:frame}. Suppress $\alpha$, use a minus
+subscript for the preceding step and put $v=s_l$.
+The projection calculation there gives the exact increment
+\begin{equation}\label{eq:connectioninc}
+\begin{aligned}
+ R_l-R_-={}&-(U_v\otimes q_l)R_-\\
+ &+\big(a_-^2 H_v q_l\otimes\partial_\alpha s_{l-1}
+     -a_v^2 H_v(\partial_\alpha s_l)\otimes q_l\big)Y_- ,
+\end{aligned}
+\end{equation}
+where $a_-=a_{s_{l-1}}$. In fact pairing the columns of
+$E_v$ with $\nu(s_{l-1})$ gives $a_-q_l$, and pairing
+them with $\partial_\alpha\nu(v)$ gives
+$-a_v\partial_\alpha v$. Thus each term in the difference
+retains an undifferentiated increment of the slope.
+
+By \eqref{eq:rates} and $\Lambda_l\lesssim L_l$,
+$\|R_l\|_\infty\lesssim\min(B^2,\varepsilon L_l)$.
+In particular $\|\partial Y_l\|_\infty\lesssim L_l$ from
+the definition of $R_l$. Differentiate
+\eqref{eq:connectioninc} once. We obtain
+\[
+ \|\partial R_l\|_\infty\le
+ (1+C d_l)\|\partial R_-\|_\infty+C L_l^2 .
+\]
+Indeed derivatives of the smooth coefficients, $Y_-$ and
+$q_l$ cost $C L_l$. Any second derivative of a slope
+cutoff costs $C\mu L_l$ and is paired with $d_l$.
+Since $\sum_{k\le l} L_k^2\lesssim L_l^2$ and
+$\sum_kd_k\lesssim\varepsilon$, iteration gives
+$\|\partial R_l\|_\infty\lesssim L_l^2$.
+Consequently
+\begin{equation}\label{eq:connectionrates}
+ [R_l]_{l,\infty}\lesssim
+       \min((B+\varepsilon)^2,\varepsilon L_l),\qquad
+ [R_l-R_-]_{l,2}\lesssim L_l\beta_l/\mu .
+\end{equation}
+For the latter use \eqref{eq:connectioninc}, placing the
+$q_l$ factor in the scaled $L^2$ norm and the remaining
+factors in the scaled supremum norm. Here $L_l/\mu\le\varepsilon$.
+
+At this step the normalized frame is
+$Y_l\mathcal N(Y_l^T\bg_{s_l}Y_l)$ with $\mathcal N$ smooth.
+The Gram derivative in direction $\alpha$ is
+$R_{\alpha,l}^T\bg_{s_l}Y_l+Y_l^T\bg_{s_l}R_{\alpha,l}$.
+Thus the covariant derivative of the normalized frame is linear in
+$R_{\alpha,l}$ with smooth coefficients in $s_l,Y_l$.
+Write $e^{(l)}$ for that frame. Define
+$\widehat\Theta_l$ by forming $a_{s_l}\partial s_l$
+with its time row replaced by
+$a_{s_l} A^i(s_l)\partial_i s_l$. Let
+$w^{[l]}_{ab}=\widehat\Theta_l(e_a^{(l)},e_b^{(l)})$.
+Define $\mathcal S^{[l]}$ by the trace and difference of
+\[
+ \widehat\Theta_l(\bD^{s_l}_{e_c^{(l)}}e_a^{(l)},e_b^{(l)})
+ +\widehat\Theta_l(e_a^{(l)},\bD^{s_l}_{e_c^{(l)}}e_b^{(l)}).
+\]
+Here $\bD^{s_l}$ is the true connection of the smoothed
+graph, so \eqref{eq:connectioninc} retains the actual
+$\partial_t s_k$ for every $k\le l$. No differentiated
+equation for $w^{[l]}$ is used. This gives approximants of the form
+\[
+ w^{[l]}=C_l\partial_xs_l,\qquad
+ \mathcal S^{[l]}=C'_l[R_l,\partial_xs_l],
+\]
+where $C_l,C'_l$ are smooth families of linear and
+bilinear maps of the indicated arrays, depending on
+$s_l,Y_l$. In the last display $R_l$ includes every
+direction $\alpha$. Only the limiting graph is assumed
+to solve the equation.
+
+Write $\Delta_l$ for the increment from $l-1$ to $l$,
+starting the two arrays at zero. Each coefficient costs
+$O(1)$ in $[\,\cdot\,]_{l,\infty}$ and its increment
+costs $O(\beta_l/\mu)$ in $[\,\cdot\,]_{l,2}$. Indeed
+$\Delta_l s=q_l$, $\Delta_lY=-(U_v\otimes q_l)Y_-$,
+so the assertion follows by integrating the coefficient
+derivative along this step. The product rule now gives
+\begin{equation}\label{eq:sourceinc}
+ [\Delta_l w^{[\cdot]}]_{l,2}\lesssim\beta_l,\qquad
+ [\Delta_l\mathcal S^{[\cdot]}]_{l,2}
+               \lesssim (B+\varepsilon)^2\beta_l .
+\end{equation}
+For the source, changing the coefficient, connection and
+last factor in turn costs at most
+\[
+ C\beta_l\left(
+   (B+\varepsilon)^2 L_l/\mu+
+      L_l^2/\mu+(B+\varepsilon)^2\right)
+\]
+by \eqref{eq:connectionrates}. The middle term is bounded
+by $(B+\varepsilon)^2$. This is where the undifferentiated
+$q_l$ in the connection increment is used.
+
+On a fixed smooth graph the approximants converge to
+$w,\mathcal S$ by the frame construction. The series converge
+absolutely in $L^\infty(J,L^2)$ and $L^1(J,L^2)$ respectively
+by \eqref{eq:sourceinc}. For $d\mu_l\le1$ integrate the
+derivative of the increment along the segment of displacement
+$h$. Each intermediate time is a translate of $J_\tau$
+into $J$ and spatial translations preserve $L^2$. For
+$d\mu_l>1$ take the two endpoint values. Summation gives
+\eqref{eq:translations}.
+\end{proof}

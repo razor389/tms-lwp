@@ -1,0 +1,289 @@
+\section{Averaging a one-form}\label{sec:formaverage}
+
+Keep \eqref{eq:framehyp} and the choices of
+Section~\ref{sec:immersionchord}. Fix a closed half $J'$ of
+$J$, its sign $\iota$ and the two smooth profiles $K,\kappa_0$
+of Section~\ref{sec:chordmass}. Let $P=(t,x)$ with $t\in J'$,
+$R=(t',y)$ with $t'\in J$, and $h=R-P$. We take input on
+the entire slab over $J$. The two averages at the midpoint
+are treated separately. Constants may also depend on
+$\kappa_0$ and are uniform in $J$, the scale, the time
+direction and all higher norms of the graph.
+
+For a one-form $G$ put $w_a=G(e_a)$ and use the coframe
+$e^a$ dual to the full frame. Define
+\[
+ G_K=(\mathcal T[K]w_a)e^a,\qquad
+ E_G=\sup_{t\in J}\|G(t)\|_2,\qquad
+ \mathcal F_G=\|\mathcal L G\|_{L^1_J L^2_x}.
+\]
+Thus the components are averaged in the frame, and the
+result is converted back to a one-form at the center.
+
+\begin{proposition}\label{prop:formaverage}
+Let $G$ satisfy the hypotheses of Proposition~\ref{prop:formenergy}
+with any trace $s\in J$. Then
+\begin{equation}\label{eq:formaverage}
+\begin{aligned}
+ \sup_{t\in J'}\|G_K(t)\|_2
+      &\lesssim\|K\|_\infty E_G,\\
+ \|\mathcal L G_K\|_{L^1_{J'}L^2_x}
+      &\lesssim\|K\|_\infty\mathcal F_G
+              +\|K\|_{C^1}\mathcal I(J)E_G .
+\end{aligned}
+\end{equation}
+There is no frequency restriction on $G$ and $dG$ may
+be nonzero.
+\end{proposition}
+
+By \eqref{eq:formenergy}, $E_G$ is finite. The exponential
+in that estimate is needed only to pass from one trace
+to $E_G$. We impose no smallness on $\mathcal I(J)$.
+
+\subsection{The scalar commutator}\label{sec:scalarcomm}
+
+Write $\alpha=m_K/m_{\kappa_0}$ and denote the kernel of
+$\mathcal T[K]$ relative to $dV_{\bg}(R)$ by
+\[
+ Z_K(P,R)=\mathcal K[K](P,R)-\alpha(P)\mathcal K[\kappa_0](P,R).
+\]
+For a majorant put
+\[
+ \beta_r(h)=r^{-3}\mathbf 1_{\{|h|\le C_0r,\ \iota h^0\ge cr/2\}} .
+\]
+By Section~\ref{sec:chordmeasure} this set contains the
+supports of both kernels and their derivatives. In particular
+$t'$ stays away from the two faces of $J$ on these supports.
+By \eqref{eq:chordmass}, $m_{\kappa_0}\ge1/2$ and
+$|\alpha|\lesssim\|K\|_1$. Hence
+\begin{equation}\label{eq:zerokernel}
+ |Z_K|\lesssim\|K\|_\infty\beta_r(h),\qquad
+ \int Z_K(P,R)\,dV_{\bg}(R)=0 .
+\end{equation}
+
+Let $\vartheta_b=\Div_{\bg} e_b=\varrho^{-1}\partial_\mu(\varrho e_b^\mu)$.
+Define the simultaneous derivative $D_{b,K}$ and the commutator
+kernel $\mathcal C_{b,K}$ by
+\begin{equation}\label{eq:scalarcomm}
+\begin{aligned}
+ D_{b,K}&=(e_b^P+e_b^R)Z_K,\\
+ [e_b,\mathcal T[K]]v(P)
+     &=\int\mathcal C_{b,K}(P,R)v(R)\,dV_{\bg}(R),\\
+ \mathcal C_{b,K}&=D_{b,K}+\vartheta_b(R)Z_K .
+\end{aligned}
+\end{equation}
+Indeed for locally $C^1$ scalars $v$ subtract
+$\mathcal T[K](e_bv)$ from $e_b(\mathcal T[K]v)$.
+Integrating the former by parts gives the plus sign in
+the last line since the adjoint in graph volume is
+$-e_b-\vartheta_b$. There is no boundary contribution. Differentiation
+at $P$ is justified by locally uniform compact support,
+with one-sided derivatives at each end of $J'$.
+
+The derivative of the quotient occurs in $D_{b,K}$ as
+$-(e_b\alpha)\mathcal K[\kappa_0]$, where
+\[
+ e_b\alpha=\frac{e_bm_K-\alpha e_bm_{\kappa_0}}{m_{\kappa_0}} .
+\]
+By \eqref{eq:chordmass} its coefficient costs at most
+$C\|K\|_{C^1}\min(\varepsilon^2 r^{-1/3},B_*^2)$.
+Using $B_*\le D_A\le\min(B_A,D)$ for $A=P,R$ in
+\eqref{eq:chordends}, we obtain on $|h|\le C_0r$
+\begin{equation}\label{eq:simulcomm}
+ |D_{b,K}|\lesssim\|K\|_{C^1}\beta_r(h)
+       \min\{\varepsilon^2 r^{-1/3},B_P D_P+B_R D_R\}.
+\end{equation}
+Here the two constant columns cancel as in
+\eqref{eq:chordkernel}. Since $|\vartheta_b(R)|\lesssim B_R^2$
+by \eqref{eq:fullframe}, it follows that
+\begin{equation}\label{eq:scalarcommbound}
+\begin{aligned}
+ |\mathcal C_{b,K}|&\lesssim\|K\|_{C^1}\beta_r(h)(B_P^2+B_R^2),\\
+ \int\mathcal C_{b,K}(P,R)\,dV_{\bg}(R)&=0 .
+\end{aligned}
+\end{equation}
+This proves \eqref{eq:chordcommgoal}. The last equality
+follows by taking $v=1$, so $v(R)$ in \eqref{eq:scalarcomm}
+can be replaced by $v(R)-v(P)$. On the plane $q=0$ the
+frame is constant, $\theta=h/r$, $\alpha=\int K$ and the
+commutator vanishes identically.
+
+\subsection{Divergence and curl}\label{sec:formcurl}
+
+Write $\bD_{e_c}e_a=e_d A_{ca}^{\,d}$ and
+$[e_c,e_a]=e_d C_{ca}^{\,d}$, so
+$C_{ca}^{\,d}=A_{ca}^{\,d}-A_{ac}^{\,d}$. At any point
+\begin{equation}\label{eq:tracecomm}
+ \vartheta_b=A_{cb}^{\,c},\qquad
+ m^{ca} A_{ca}^{\,d}=-m^{db}\vartheta_b .
+\end{equation}
+For the second identity use metric compatibility
+$m_{bd}A_{ca}^{\,d}=-m_{ad}A_{cb}^{\,d}$ and contract with
+$m^{ca}$. Both $A$ and $C$ are bounded by a constant times
+$B^2$ by \eqref{eq:fullframe}.
+
+For a matrix $M$ with two lower frame indices set
+\[
+ \mathcal P(M)=(m^{ca}M_{ca},(M_{ca}-M_{ac})_{c,a}),
+\]
+and write
+\[
+ \mathcal P_e w=\mathcal P((e_c w_a)_{c,a}),\quad
+ \mathfrak C w=\mathcal P((A_{ca}^{\,d}w_d)_{c,a}) .
+\]
+A subscript $e$ on the pair $\mathcal L G$ expresses its
+two-form in the frame at the point of evaluation. By
+\eqref{eq:curlframe} and the signed trace,
+$(\mathcal L G)_e=\mathcal P_e w-\mathfrak C w$. Writing
+$\mathcal T=\mathcal T[K]$ componentwise yields the identity
+\begin{equation}\label{eq:formcomm}
+\begin{aligned}
+ (\mathcal L G_K)_e
+   ={}&\mathcal T\big((\mathcal L G)_e\big)+[\mathcal P_e,\mathcal T]w\\
+     &+\mathcal T(\mathfrak C w)-\mathfrak C\,\mathcal T w .
+\end{aligned}
+\end{equation}
+The commutator is $\mathcal P$ applied to the matrix of
+$[e_c,\mathcal T]w_a$. The last two terms involve the
+connections at $R$ and $P$, respectively. The underlying
+calculation is local. We do not estimate the separate
+derivatives $e_c w_a$ in a global norm.
+
+There is a cancellation in the divergence equation. Denote
+by $\mathcal E_K$ the kernel of the last three terms in
+\eqref{eq:formcomm}, acting on $w(R)$ in graph volume.
+For a column $v$ it is $\mathcal P$ applied to the matrix
+\[
+ \mathcal C_{c,K}v_a+
+    Z_K\big(A_{ca}^{\,d}(R)-A_{ca}^{\,d}(P)\big)v_d .
+\]
+In the trace, the term $\vartheta_c(R)Z_K$ in
+\eqref{eq:scalarcomm} cancels by \eqref{eq:tracecomm}.
+Thus
+\begin{equation}\label{eq:divcomm}
+ (\mathcal E_K v)_{\rm div}
+     =m^{ca}\big(D_{c,K}+\vartheta_c(P) Z_K\big)v_a .
+\end{equation}
+For the curl set
+$S_{ca}^{\,d}=C_{ca}^{\,d}+\vartheta_c\delta_a^d-\vartheta_a\delta_c^d$,
+where $\delta_a^d$ is the Kronecker symbol. Then
+\begin{equation}\label{eq:curlcomm}
+\begin{aligned}
+ (\mathcal E_K v)_{{\rm curl},ca}
+    ={}&D_{c,K}v_a-D_{a,K}v_c\\
+       &+Z_K\big(S_{ca}^{\,d}(R)-C_{ca}^{\,d}(P)\big)v_d .
+\end{aligned}
+\end{equation}
+In spacetime dimension three,
+$\sum_a S_{ca}^{\,a}=\vartheta_c$ since
+$\sum_a C_{ca}^{\,a}=-\vartheta_c$. The latter equality uses
+$\sum_a A_{ca}^{\,a}=0$ by metric compatibility. Thus the
+unweighted array $S(R)$ in the curl determines the input
+frame divergence.
+
+By \eqref{eq:zerokernel} and \eqref{eq:simulcomm}, on the
+support of $\beta_r$ we have
+\begin{equation}\label{eq:formcommbound}
+\begin{aligned}
+ |(\mathcal E_K)_{\rm div}|
+  &\lesssim\|K\|_{C^1}\beta_r(h)
+      \big(B_P^2+\min\{\varepsilon^2 r^{-1/3},B_R D_R\}\big),\\
+ |(\mathcal E_K)_{\rm curl}|
+  &\lesssim\|K\|_{C^1}\beta_r(h)(B_P^2+B_R^2).
+\end{aligned}
+\end{equation}
+Both kernels vanish off this support. The norms here are
+positive component norms. The trace cancellation was made
+before taking these norms.
+
+\subsection{Integration over a time half}\label{sec:formintegration}
+
+To finish the proof of Proposition~\ref{prop:formaverage},
+majorize the kernels first. We have
+$dV_{\bg}(R)=\varrho(R)\,dt'\,dy$ with $\varrho\simeq1$,
+and the frame and its inverse are bounded. For each fixed
+$h=(\tau,z)$, translation by $z$ preserves the spatial
+$L^2$ norm. By \eqref{eq:zerokernel} and Minkowski,
+\[
+ \|G_K(t)\|_2\lesssim\|K\|_\infty
+       \int_{t+\tau\in J}\beta_r(h)\|G(t+\tau)\|_2\,dh
+   \lesssim\|K\|_\infty E_G .
+\]
+Here $\int\beta_r(h)\,dh\lesssim1$ in three variables. For
+the sources let $F_1(t)=\|\mathcal L G(t)\|_2$. By
+\eqref{eq:formcomm} and \eqref{eq:formcommbound},
+\begin{equation}\label{eq:formtranslation}
+\begin{aligned}
+ \|\mathcal L G_K(t)\|_2
+ &\lesssim \|K\|_\infty
+       \int_{t+\tau\in J}\beta_r(h)F_1(t+\tau)\,dh\\
+ &\quad+\|K\|_{C^1} E_G
+       \int_{t+\tau\in J}\beta_r(h)
+                    \big(B(t)^2+B(t+\tau)^2\big)\,dh .
+\end{aligned}
+\end{equation}
+For fixed $h$ the time set is $J_h=J'\cap(J-\tau)$.
+Integration of $F_1(t+\tau)$ there costs at most
+$\mathcal F_G$, and that of the two squares costs at most
+$2\mathcal I(J)$. Integrating against $\beta_r$ proves
+\eqref{eq:formaverage}. In particular there is no requirement
+of a global $L^1_J L^2_x$ bound on all derivatives of $G$.
+
+More precisely, if $S\subset J'$ is measurable and
+$\mathcal I(S)=\int_S B^2\,dt$, then
+\begin{equation}\label{eq:formsubset}
+\begin{aligned}
+ \int_S\|\mathcal L G_K(t)\|_2\,dt
+ &\lesssim \|K\|_{C^1}\mathcal I(S)E_G\\
+ &\quad+\min(1,|S|/r)\big(\|K\|_\infty\mathcal F_G
+              +\|K\|_{C^1}\mathcal I(J)E_G\big).
+\end{aligned}
+\end{equation}
+Indeed $\int\beta_r(\tau,z)\,dz\lesssim r^{-1}
+\mathbf 1_{\{|\tau|\le C_0r\}}$. At fixed input time $l$
+its integral over $t\in S$ with $\tau=l-t$ is at most
+$C\min(1,|S|/r)$. This gives the second line by Fubini.
+The first line comes from the output coefficient $B(t)^2$.
+
+For the divergence error alone, \eqref{eq:divcomm} gives
+a further improvement. With $f=\bD^\alpha G_\alpha$,
+\[
+ \|\bD^\alpha (G_K)_\alpha(t)-\mathcal T[K]f(t)\|_2
+ \lesssim\|K\|_{C^1}E_G
+   \big(B(t)^2+\min\{\varepsilon^2 r^{-1/3},D^2\}\big).
+\]
+In fact $D_R\le D$ and the integral of $B(t+\tau)$ against
+$\beta_r$ is bounded by $C D$. Here $D=r^{-1}\int_W B$
+depends on $t$.
+
+\subsection{The next spatial test}\label{sec:formtest}
+
+The estimates just proved hold with the profile fixed.
+For the recovery of a spatial test we will need a family
+of profiles. First consider a constant real matrix $A$ near
+$I_3$ with columns $A_a=A^\mu_a\partial_\mu$. Define
+$\mathcal P_A v$ by replacing $e_c$ by $A_c$ in
+$\mathcal P_e v$. For a smooth, even, compactly supported
+function $\psi$ on $\mathbb R^2$ of integral zero, the next
+identity to establish for a locally $C^1$ column $v$ is
+\begin{equation}\label{eq:frozentestgoal}
+\begin{aligned}
+ \int\psi(z)v(t,x+rz)\,dz
+  ={}&\int r^{-3}\Psi_A(h/r)v(P+h)\,dh\\
+    &+\int r^{-2}\mathsf H_A(h/r)\mathcal P_A v(P+h)\,dh .
+\end{aligned}
+\end{equation}
+Both kernels are to be compactly supported on the chosen
+side $\iota h^0\ge0$. The smooth scalar profile $\Psi_A$
+must stay away from the testing slice. The source kernel
+$\mathsf H_A$ may reach it and have a jump there.
+Choose the box after fixing $\psi$, uniformly for $A$
+near $I_3$, and take $C_0$ large enough for both kernels
+before restricting $c_*$. All integrations in
+\eqref{eq:frozentestgoal} use coordinate measure.
+
+In the variable frame the intended profile is
+$K_A(\theta)=\Psi_A(A\theta)$. One must distinguish taking
+estimates for each fixed parameter and evaluating at
+$A=e^{(j)}(P)$ from differentiating that choice of parameter.
+The latter would also differentiate the profile.

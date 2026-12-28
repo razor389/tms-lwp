@@ -1,0 +1,266 @@
+\section{Localization and proof of Theorem~\ref{thm:main}}\label{sec:patching}
+
+\subsection{Data on the unit scale}
+Take $P,M$ as in the theorem. We work also with the enlarged family
+bounded by $P+1,M+1$ with $Q(q[D])\ge3q_*/4$, which contains every
+sequence converging to an original datum eventually. Fix
+$A_1=P+1$, $q_1=3q_*/4$. For dyadic $0<R\le1$, $i\in\mathbb Z^3$ set
+\[
+ x_i=Ri,\qquad p_i=q[D](x_i),\qquad h_i=\phi_0(x_i),\qquad
+ G(y)=q[D](Ry),\quad H(y)=R^{-1}\phi_0(Ry).
+\]
+Take $\chi\in C_c^\infty(B_5)$ equal to one near $\overline B_4$ and set
+\begin{equation}\label{eq:cell}
+ F_i(z)=\chi(z)\big(H(i+z)-H(i)-p_{i,\rm sp}\cdot z,\,
+                              G_0(i+z)-p_{i,0}\big).
+\end{equation}
+These maps of the data are linear. We need both
+\begin{equation}\label{eq:localsmall}
+ \begin{aligned}
+ \sup_i\|F_i\|_{\cH^s}&\lesssim R^{1/4}\|q[D]\|_{\dot H^s},\\
+ \|(F_i)\|_{\ell^2\cH^l}+\|(p_i)\|_{\ell^2}
+      &\lesssim_l R^{-3/2}\|q[D]\|_{H^l},\qquad l\ge s .
+ \end{aligned}
+\end{equation}
+In the first line the homogeneous norm ensures a radius independent
+of the low frequency $L^2$ mass. For the second we can afford a
+constant depending on the fixed radius.
+
+For a fixed smooth compactly supported $\eta$, the map
+$w\mapsto(\eta(z)w(i+z))_i$ is bounded $H^a\to\ell^2 H^a$
+for $a\ge0$. This follows at integer orders by the product rule
+and bounded overlap, then by Hilbert space interpolation (the
+weights are $\langle\xi\rangle^{2a}$ in each Fourier component).
+For $a>3/2$ and $\eta(0)=1$ this controls the $\ell^2$ norm of
+the samples by embedding. Split $G,H$ at $|\xi_y|=1$, with signs
+$-,+$ below and above. For the high part use this localization and
+sampling, together with $\partial_yH_+=G_{\rm sp,+}$, to obtain
+\[
+ \|(F_{i,+})\|_{\ell^2\cH^l}
+ \lesssim_l\|G_+\|_{H^l}+\|H_+\|_{H^{l+1}}
+ \lesssim_l\|G_+\|_{\dot H^l}\le R^{l-3/2}\|q[D]\|_{\dot H^l}.
+\]
+Only $L^2$ Fourier restrictions are used in the split.
+
+For the low part the height remainder is the integral from zero
+to one of $(1-\theta)z^a z^b\partial_a G_{b,-}(i+\theta z)$
+in $\theta$. Its first derivatives and the velocity remainder
+are differences of $G_-$, and every higher derivative falls on
+$G_-$ with at least one derivative. Thus, including all derivatives
+of $\chi$ in the integer norm through $\lceil l\rceil$,
+\[
+ \|F_{i,-}\|_{\cH^l}\lesssim_l
+ \sum_{1\le|\alpha|\le\lceil l\rceil}
+ \|\partial^\alpha G_-\|_{L^\infty(B_5(i))}.
+\]
+Each supremum is bounded by $C_l\|G_-\|_{\dot H^s}$ by Fourier
+Cauchy--Schwarz, since $|\xi|^{1-s}$ is locally square integrable.
+For the square sum write the derivatives as smooth low frequency
+multipliers on $\partial G_-$ using a cutoff equal to one through
+radius one. Their kernels bound the last display by
+$C_l\int\langle i-y\rangle^{-5}|\partial G_-(y)|\,dy$.
+Sum on unit cubes by discrete Young to get $C_l\|G\|_2$.
+Sampling $G$ itself and rescaling proves \eqref{eq:localsmall}.
+
+\subsection{A single signed graph on every overlap}
+Choose $\epsilon_1>0$ strictly below the threshold of
+Lemma~\ref{lem:unique}. By Proposition~\ref{prop:limit}, if
+$\|F_i\|_{\cH^s}\le\epsilon_1$, the state of the perturbation
+has $\cH^s$ norm at most $K\epsilon_1$ on $I_1$ and its slope
+has supremum at most $C_s K\epsilon_1$. Take $\epsilon_1$ small
+enough that this latter number is at most
+$\min(1,q_*/(4(2A_1+1)))$. We impose one further reduction in
+the ball comparison below, depending only on $P,q_*$. With all
+these choices made, take the largest dyadic $R\le1$ such that
+\[
+ C_\chi R^{1/4}(M+1)\le\epsilon_1.
+\]
+By \eqref{eq:localsmall} all the required thresholds hold.
+Maximality gives $R\ge\frac12\min(1,(\epsilon_1/C_\chi)^4)
+(1+M)^{-4}$. For the original bounded family take $P=C_s A$, $M=A$.
+
+Write $\tau=t/R$, $z=(x-x_i)/R$. With perturbation data $F_i$ let
+\begin{equation}\label{eq:cellgraph}
+ \Phi_i=h_i/R+p_{i,0}\tau+p_{i,\rm sp}\cdot z+f_i(\tau,z),\qquad
+ \phi_i(t,x)=R\Phi_i(\tau,z),\qquad r_i=d_{\tau,z}f_i .
+\end{equation}
+Here $\tau$ is signed through zero. In physical components
+$d\phi_i=p_i+r_i$ and $|Q(p_i+r_i)-Q(p_i)|\le q_*/4$.
+Consequently $Q(d\phi_i)\ge q_*/2$ even for the enlarged family.
+In testing the divergence equation the Jacobian contributes $R^4$
+and the test derivative $R^{-1}$, so each rescaled graph is a
+distributional solution. The data are exactly $D$ on $B(x_i,4R)$.
+
+For any point in the intersection of two balls
+$B(x_i,4R-|t|)$, $B(x_j,4R-|t|)$ take a ball about that point
+of radius strictly greater than $|t|$ inside the initial intersection.
+Lemma~\ref{lem:unique}, after rescaling, identifies the two solutions
+there at the point and in a neighborhood. The balls cover space
+even at the end faces since the nearest lattice distance is
+$\sqrt3 R/2$. This defines a common $\phi$ on $I=[-R,R]$.
+The divergence equation is local and holds across all overlaps.
+
+For uniqueness from any $t_0\in I$ take an observation point in
+$B_{b_0-h}$ and a chart with center less than $R$ from it. A ball
+about this point with radius slightly larger than $h\le2R$ lies
+in $B_{b_0}$ and in the chart's $3R$ ball. Its shrinking cone lies
+in the comparison domain of both graphs. Apply Lemma~\ref{lem:unique}
+on this cone. Exhaustion proves uniqueness in the class of the
+theorem without imposing bounds on the competitor outside the cone.
+
+\subsection{Physical comparison from any time}
+In a common unit chart compare the two full graphs $\Phi^0,\Phi^1$
+from \eqref{eq:cellgraph}. Let $a,\tau\in I_1$,
+$d=|\tau-a|\le1$. For any ball $B$ of radius greater than $d$ let
+$B'$ be its shrinkage by $d$. We claim, with $B_j=B(0,j)$,
+\begin{equation}\label{eq:intersection}
+ \|d_{\tau,z}\Delta\Phi(\tau)\|_{L^2(B'\cap B_1)}
+ \lesssim_{P,q_*}\|d_{\tau,z}\Delta\Phi(a)\|_{L^2(B\cap B_3)} .
+\end{equation}
+The cutoff to the input intersection matters when summing over cells.
+Write $\Omega=B\cap B_3$, and suppose the output is nonempty.
+Choose $d_0>0$ small and then $\epsilon_1$ so small that
+$K\epsilon_1\le d_0$ and $C_sK\epsilon_1\le d_0/4$.
+If $|\Delta p|\ge d_0$, the pointwise full difference lies between
+$|\Delta p|/2$ and $3|\Delta p|/2$ in norm at either time, proving
+\eqref{eq:intersection} by inclusion.
+
+For closer planes let $H_0=\Delta\Phi(a)$,
+$w=\partial_\tau\Delta\Phi(a)$ and $\bar H_0$ be the average of
+$H_0$ on $\Omega$. Choose $\eta\in C_c^\infty(B_3)$ equal to one
+near $\overline B_{5/2}$. Add to the restarted perturbation state
+of graph zero the data
+\[
+ E=(\eta(H_0-\bar H_0),\eta w).
+\]
+The constant height offset cancels. The average after removing
+this constant is bounded by $3|\Delta p|+2C_s K\epsilon_1$
+if the time-dependent affine constant is removed as well.
+The fixed cutoff multiplier and the two state bounds imply
+$\|E\|_{\cH^s}\le C_\eta(|\Delta p|+2K\epsilon_1)$.
+Choose $(1+3C_\eta)d_0<\delta/2$ before fixing $\epsilon_1$.
+This ensures admissibility of the auxiliary data. Moreover
+\[
+ \|H_0-\bar H_0\|_{L^2(\Omega)}^2
+ \le 36\int_0^{1/2}(1-\theta)^{-3}\,d\theta\,
+           \|\partial_z H_0\|_{L^2(\Omega)}^2 .
+\]
+Indeed use the variance identity with factor $1/(2|\Omega|)$,
+integrate the gradient along each chord and apply Jensen. Exchange
+endpoints on the second half, then change the first variable to the
+chord point. Convexity and diameter at most six give the displayed
+bound with no volume loss. Thus
+$\|r[E]\|_{L^2(B)}\lesssim\|(w,\partial_z H_0)\|_{L^2(\Omega)}$.
+Compare the auxiliary graph with graph zero on $B$ by the slope
+comparison of Proposition~\ref{prop:limit}. Compare with graph one
+on $B_{5/2}$, where the initial slopes coincide. Both original
+restarts are legitimate by \eqref{eq:restart}, with the exterior
+constant shifted by $p_0a$. Since $5/2-d>1$, the second comparison
+identifies the output slopes on $B_1$. This proves \eqref{eq:intersection}.
+
+For $h\le R$ pull the physical input ball back to each cell.
+Both $L^2$ norms acquire $R^{3/2}$ in physical variables.
+Square and sum \eqref{eq:intersection}. The $R$ balls cover, the
+$3R$ balls have bounded overlap, and on each the relevant chart
+is the common graph. This gives \eqref{eq:stability}. For $R<h\le2R$
+use two steps through the midpoint, shrinking the intermediate ball
+by $h/2$. In particular comparison with zero and exhaustion give
+$\|q(t)\|_2\lesssim_{P,q_*}\|q[D]\|_2$.
+
+\subsection{Reconstruction in the asserted norms}
+Use a smooth partition $\sum_i\kappa(y-i)=1$ with
+$\kappa$ supported in $B_2$, obtained by normalizing translates
+of a nonnegative bump positive on $\overline B_1$. Put
+\[
+ \mathcal T_R U=\sum_i \kappa(z_i)U_i(t/R,z_i),\qquad z_i=x/R-i .
+\]
+On each support the graph has already been identified. With
+$V=(\partial q,\Theta,\mathbf\Gamma,k)$ and $V_i$ the corresponding
+array of derivatives and forms of $\Phi_i$ we have
+\begin{equation}\label{eq:reconstruct}
+ q=\mathcal T_R(p_i+r_i),\qquad V=R^{-1}\mathcal T_R(V_i).
+\end{equation}
+The factors follow directly from \eqref{eq:geometry}--\eqref{eq:slices}.
+Derivatives of the partition cancel against the common fields by
+differentiating the partition identity. In the first formula a
+constant plane is understood to be multiplied by the spatial cutoff
+before any global norm is taken.
+
+For clarity we prove the needed summation bound. For $a>0$,
+$t_1,x_1\in[2,\infty]$, and $b=1$ or $2$, write
+\[
+ \|U\|_{a,t_1,x_1,b}
+ =\big\|\big(2^{aj}\|P_jU\|_{L^{t_1}_t L^{x_1}_x}\big)_j\big\|_{\ell^b}.
+\]
+For a list of unit chart inputs one has
+\begin{equation}\label{eq:synthesis}
+ \|\mathcal T_R U\|_{a,t_1,x_1,b}
+ \lesssim_{a,R}
+ \big\|\big(2^{aj}\|(\|P_jU_i\|_{L^{t_1}_\tau L^{x_1}_z})_i
+                                      \|_{\ell^2}\big)_j\big\|_{\ell^b}.
+\end{equation}
+Here and below $R$ is fixed. At input $j$, bounded overlap before
+the output projection, $\ell^2\subset\ell^{x_1}$, and Minkowski
+for $t_1\ge2$ give the unweighted estimate with factor
+$R^{1/t_1+3/x_1}$. An even integer $m_2>a$ of spatial derivatives
+costs at most $C_{m_2}R^{-m_2}2^{m_2j}$ by the product rule and
+Bernstein. At output $k\ge1$ apply the inverse annular power of
+the Laplacian, with integrable rescaled kernel and gain $2^{-m_2k}$.
+Use the undifferentiated estimate at $k=0$ and whenever $k\le j$.
+After weighting the kernel in $k-j$ is bounded by a constant depending
+on $R,m_2$ times
+$\min(2^{a(k-j)},2^{-(m_2-a)(k-j)})$. Young's inequality gives
+\eqref{eq:synthesis} including all outputs. This argument starts on
+finite sums and applies to the lists below by summable tails.
+The plane terms alone obey the same estimate with a single input
+$j=0$ of size $\|(p_i)\|_{\ell^2}$, since only the cutoff is
+differentiated and the spatial support is bounded in each chart.
+
+Apply \eqref{eq:synthesis} with $(t_1,x_1,b)=(\infty,2,2)$ and
+$a=l,l-1$. Interchanging the two square sums and using
+\eqref{eq:smallbounds} and \eqref{eq:localsmall} gives the first
+line of \eqref{eq:mainbounds}. For $q$ take $(2,\infty,1)$ and
+$a=11/18$, for $\Theta$ take $(3,6,1)$ and $a=1/696$.
+The inputs at $j$ after weighting are bounded respectively by
+\[
+ C\sqrt{1+j}\,2^{-19j/1044}\|(\varepsilon(F_i))_i\|_{\ell^2},
+ \qquad C2^{-j/696}\|(\varepsilon(F_i))_i\|_{\ell^2}
+\]
+apart from the planes. Both are summable. Dropping the positive
+output weight on $\Theta$ gives the required unweighted sum.
+Integration of the time component of $q$ recovers the height,
+with $\|\phi(t)\|_2\le\|\phi_0\|_2+C|t|\|q[D]\|_2$.
+The spatial gradient controls all its annular blocks as in
+Proposition~\ref{prop:limit}.
+
+For a convergent sequence in $\cH^l$ the common radius applies
+eventually. By linearity and \eqref{eq:localsmall}, the lists of data
+and sampled planes converge in the indicated square sums. Hence
+the preceding estimates make the contributions outside finitely
+many cells uniformly small. Inside these cells use joint continuity
+from Proposition~\ref{prop:limit}. In the norms with block sums
+outside both mixed norms, the displayed summable bounds control
+all large $j$ uniformly. This proves continuity in every asserted
+norm. The same tail argument for a single solution gives continuous
+Sobolev paths by convergence of continuous finite lists, with time
+derivatives identified by integration. Smooth data give the same
+construction at every order and then smoothness by \eqref{eq:solved}.
+This proves Theorem~\ref{thm:main}.\hfill$\square$
+
+\subsection{Restart and continuation}
+On the open set $\mathcal O^s=\{D\in\cH^s:\inf Q(q[D])>0\}$
+the states define a continuous local flow. Indeed the slope is
+continuous and vanishes at spatial infinity by Fourier inversion,
+so pointwise timelikeness of a state suffices for a uniform margin.
+Translate in time and use uniqueness on overlaps. The union of the
+open intervals of existence through zero is a single maximal
+interval $I_D$, and shifting by $h\in I_D$ gives
+$I_{\mathcal S_hD}=I_D-h$ and $\mathcal S_t\mathcal S_hD=\mathcal S_{h+t}D$.
+On any compact subinterval through zero the state path is compact
+in $\mathcal O^s$. A finite number of restarts with the enlarged
+bounds used above proves continuity there for nearby data and
+persistence for all $l\ge s$. At a finite endpoint a sequence
+approaching it with uniformly bounded slope supremum and homogeneous
+$H^s$ norm and uniformly positive timelike margin would give
+a common restart length across the endpoint. This is impossible
+by maximality.

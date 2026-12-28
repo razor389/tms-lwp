@@ -1,0 +1,194 @@
+\section{Homogeneous bounds from larger balls}\label{sec:largeballs}
+
+To address \eqref{eq:obnext} we need one more
+estimate on each graph. We keep the physical time
+slices. The radius used to estimate the solution
+may now vary with the spatial point.
+
+\begin{theorem}[Homogeneous derivative bound]\label{thm:lb}
+Let $\phi$ be the solution of Theorem~\ref{thm:as}
+with data of height order $s\ge7/3$, slope bound $A$
+and margin $q_*$. Then
+\begin{equation}\label{eq:lbphysical}
+ \sup_{t\in I_R}\|\partial d\phi(t)\|_{\dot H^{1/3}}
+                   \lesssim_{A,q_*}\|P\|_{\dot H^{4/3}} .
+\end{equation}
+The positive norm includes both time derivatives.
+The threshold on $e_R(D)$ is that of the construction.
+There is no further smallness condition on the
+global homogeneous norm.
+\end{theorem}
+
+Write $V=dU$ and $W=V(0)$ on $I=[-1,1]$ in the unit
+variables of \eqref{eq:asphysical}. The two sides of
+\eqref{eq:lbphysical} acquire the same factor $R^{1/3}$
+under dilation. It suffices to prove
+\begin{equation}\label{eq:lbunit}
+ \sup_{\sigma\in I}\|\partial V(\sigma)\|_{\dot H^{1/3}}
+                              \lesssim\|W\|_{\dot H^{4/3}} .
+\end{equation}
+Here $\partial=(\partial_\sigma,\partial_y)$.
+The spatial rows also control $\|V\|_{\dot H^{4/3}}$.
+The unit lattice estimate \eqref{eq:asestimate}
+would introduce the additional term
+$\|\partial_y W\|_2$. For a fixed smooth profile
+dilated to radius $\ell$ this term is invariant
+while the right side of \eqref{eq:lbunit} decreases
+as $\ell^{-1/3}$.
+
+\subsection{A radius from the initial variation}\label{sec:lbradius}
+
+Set
+\begin{equation}\label{eq:lbdensity}
+ e(y)=|\partial_y W(y)|^{8/3}
+     +\int\frac{|\partial_y W(y)-\partial_y W(z)|^2}
+                       {|y-z|^{8/3}}\,dz .
+\end{equation}
+By \eqref{eq:obinitial} and Plancherel,
+$\int e\lesssim_A\|W\|_{\dot H^{4/3}}^2$.
+If this integral vanishes then $W=0$ by spatial
+integrability and the assertion follows by uniqueness.
+Otherwise fix $\delta>0$ small, depending only on
+$A,q_*$ and the cutoffs. Define $r_0(y)$ and $r(y)$ by
+\begin{equation}\label{eq:lbradius}
+ r_0(y)^{2/3}\int_{B(y,6r_0(y))}e=\delta,\qquad
+                   r(y)=\max(1,r_0(y)).
+\end{equation}
+The left side as a function of the radius is
+continuous from zero to infinity and strictly
+increasing once positive. Ball inclusion gives
+\[
+                 |r(y)-r(z)|\le |y-z|/6 .
+\]
+Indeed the test at $z$ with radius $r_0(y)+|y-z|/6$
+is at least $\delta$.
+
+For $r=r(y)>1$, $B=B(y,6r)$, Hölder and
+\eqref{eq:lbdensity} give
+\begin{equation}\label{eq:lbsmall}
+\begin{aligned}
+ \|\partial_y W\|_{L^2(B)}^2
+     &\lesssim r^{1/2}\left(\int_B e\right)^{3/4}
+                                    \lesssim\delta^{3/4},\\
+ r^{2/3}[\partial_y W]_{1/3,B}^2&\le\delta .
+\end{aligned}
+\end{equation}
+For $r=1$ we only use the existing unit solutions.
+At every center, including $r=1$,
+$\int_{B(y,6r)}e\ge\delta r^{-2/3}$.
+
+\subsection{Counting the large balls}\label{sec:lbcount}
+
+Choose a maximal disjoint family of open balls
+$B(y_i,r_i/8)$ where $r_i=r(y_i)$. It is countable.
+If two candidate balls meet, the difference of
+their radii before division by eight is at most
+their sum divided by $48$. Thus their ratio is
+less than two. Maximality gives a cover by
+$B_i=B(y_i,r_i/2)$, and $r(y)\simeq r_i$ there.
+
+We claim
+\begin{equation}\label{eq:lbcount}
+             \sum_i r_i^{-2/3}\lesssim\delta^{-1}\int e .
+\end{equation}
+We cannot infer bounded overlap of
+$B_i^+=B(y_i,6r_i)$ from the Lipschitz bound at
+that enlargement. Sort these larger balls into
+classes $2^j\le r_i<2^{j+1}$, $j\ge0$.
+Proceed from the smallest class upwards. In each
+class retain a maximal disjoint family among balls
+disjoint from those already retained. Assign every
+discarded ball to a retained one it meets in its own
+or an earlier class.
+
+For a retained ball in class $j$ and a class $k\ge j$,
+the centers assigned from $k$ lie within $24\cdot2^k$
+of its center. Their original disjoint balls have
+radii between $2^k/8$ and $2^k/4$. Area comparison
+bounds their number by an absolute constant. Thus
+the cost of the retained ball and all balls assigned
+to it is at most
+\[
+       C\sum_{k\ge j}2^{-2k/3}
+               \lesssim r_i^{-2/3}
+               \le\delta^{-1}\int_{B_i^+}e .
+\]
+The retained larger balls are disjoint. Summing
+proves \eqref{eq:lbcount}.
+
+\subsection{The estimate on a selected scale}\label{sec:lblocal}
+
+Write $H=\partial V$. For every cover center and
+$B_i'=B(y_i,2r_i)$ we have
+\begin{equation}\label{eq:lblocal}
+ \sup_I\left(\|H\|_{L^2(B_i')}^2
+                    +r_i^{2/3}[H]_{1/3,B_i'}^2\right)\lesssim1 .
+\end{equation}
+If $r_i=1$, choose a nearest point of the unit
+lattice. Its distance to $y_i$ is less than one,
+so its radius three ball contains $B_i'$.
+Apply \eqref{eq:asglue} and \eqref{eq:assum} at
+order $7/3$. The two derivatives eliminate the
+affine part.
+
+For $r_i>1$ consider
+\[
+       U^{(i)}(\tau,z)=r_i^{-1} U(r_i\tau,y_i+r_i z)
+                             \qquad (|\tau|\le1/r_i).
+\]
+At zero the slope is $W(y_i+r_i z)$. Subtract
+the central plane and an averaged height, then
+apply the fixed cutoff of \eqref{eq:lgcut}.
+By \eqref{eq:lgscale}, \eqref{eq:lbsmall} and
+\eqref{eq:lgslice}, this perturbation pair costs
+$C(\delta^{3/8}+\delta^{1/2})$ in $\cH^{7/3}$.
+Take $\delta$ sufficiently small for Theorem~\ref{thm:pf}
+in the same plane family. Restoring the full plane
+gives agreement of the initial pairs on $B_4$.
+Theorem~\ref{thm:lgball} identifies the solution with
+$U^{(i)}$ on $B_3$ for both signs through $1/r_i$.
+
+By \eqref{eq:pflow} all entries of
+$r_i H(r_i\tau,y_i+r_i z)$ are therefore bounded
+on $B_2$ by restriction of an $H^{1/3}$ field
+of bounded norm. The spatial Jacobian cancels the
+factor $r_i^2$ in the squared $L^2$ norm. The
+difference integral gains $r_i^{2/3}$. This proves
+\eqref{eq:lblocal}, including the acceleration.
+
+\subsection{Near and far spatial pairs}\label{sec:lbpairs}
+
+Fix $\sigma\in I$. By \eqref{eq:lblocal} and the cover,
+\begin{equation}\label{eq:lbweighted}
+ \int |H(\sigma,y)|^2 r(y)^{-2/3}\,dy
+                              \lesssim\sum_i r_i^{-2/3}.
+\end{equation}
+For a pair with $y\in B_i$ and $|z-y|\le r(y)$
+we have $r(y)\le13r_i/12$ and hence $z\in B_i'$.
+The near part of the difference integral of $H$
+is bounded by
+\[
+       \sum_i [H]_{1/3,B_i'}^2
+                        \lesssim\sum_i r_i^{-2/3}.
+\]
+Overcounting here is harmless because we proved
+\eqref{eq:lbcount} for the sum itself.
+
+If $|z-y|>r(y)$ then $|z-y|>6r(z)/7$ by the
+Lipschitz bound. Estimate the squared difference
+by twice the sum of the squares. For each entry
+integrate the kernel in the other variable using
+\[
+           \int_{|h|>d}|h|^{-8/3}\,dh=3\pi d^{-2/3}.
+\]
+Thus the far part is bounded by a constant times
+the left side of \eqref{eq:lbweighted}. Combining
+both pieces with \eqref{eq:lbcount} and
+\eqref{eq:lbdensity} proves \eqref{eq:lbunit}
+and Theorem~\ref{thm:lb}.
+
+The local estimates hold over the entire common
+interval. The global conclusion takes a supremum
+of the spatial homogeneous norm. It requires no
+interchange of that supremum with a square sum of
+homogeneous Fourier projections.

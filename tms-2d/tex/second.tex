@@ -1,0 +1,587 @@
+\section{Comparison for general second data}\label{sec:second}
+
+We extend Theorem~\ref{thm:dn} in three directions.
+We allow the $L^2$ norm of the slope to grow, compare
+from any time in the common interval and determine
+which second data work for all timelike slopes.
+
+Use the hypotheses of Theorem~\ref{thm:ob} and
+the unit variables of \eqref{eq:asphysical}.
+Write $X=dw$, $Y=\Delta(\pi,p)$, $W_F=\Delta(F,p)$
+as in Section~\ref{sec:densities}. For $0\le b\le1$,
+$a=1-b$ and $0<\nu\le1$ extend \eqref{eq:wtloss} by
+\[
+        \mathcal L_b(\nu)^2=1+\int_\nu^1 z^{2b-1}\,dz .
+\]
+
+\begin{theorem}[Two arbitrary times]\label{thm:sd}
+Suppose both states $(\pi,p)$ lie on $I$ in a fixed
+compact convex set $K$ on a neighborhood of which
+$F$ is smooth and $F_\pi$ never vanishes. For every
+$\sigma_0\in I$,
+\begin{equation}\label{eq:sdmain}
+\begin{aligned}
+ \sup_I\|W_F(\sigma)\|_{-a,\nu}
+    &\lesssim\mathcal L_b(\nu)\|W_F(\sigma_0)\|_{-a,\nu},\\
+ \sup_I\|w(\sigma)-w(\sigma_0)\|_{H^b}
+    &\lesssim\|W_F(\sigma_0)\|_{H^{-a}} .
+\end{aligned}
+\end{equation}
+If $F$ has the form \eqref{eq:dnfamily} on that
+neighborhood, allowing any constant term, the first
+factor $\mathcal L_b$ can be replaced by one.
+\end{theorem}
+
+Constants may depend on $A,q_*,K,F$, uniformly in
+the two times, $b,\nu$ and $R$. The estimates use
+only the ordinary construction at height order
+$s\ge7/3$.
+
+\subsection{Controlling the range by the initial slope}\label{sec:sdrange}
+
+For a function defined on the whole state space
+with $F_\pi$ nowhere zero, a ball $K$ depending
+only on $A,q_*$ suffices by \eqref{eq:asmargin}
+and \eqref{eq:asglue}. For a germ as in
+Theorem~\ref{thm:dn} the range condition follows
+if both initial slope suprema are sufficiently small
+in addition to the hypotheses of Theorem~\ref{thm:ob}.
+
+Indeed suppose $\|dU(0)\|_\infty\le\epsilon\le1$.
+Compare this solution to zero in
+Sections~\ref{sec:gctest}--\ref{sec:gctime}.
+At $b=1$ the local pair in \eqref{eq:gccost}
+costs $O(\epsilon)$ by subtraction of its height
+average and the initial slope bound. Each plane
+slope differs from zero by at most $\epsilon$, so
+\eqref{eq:gclocal} applies for $\epsilon$ small.
+The localized function $G_i$ there satisfies
+\[
+      \sup_I\|dG_i\|_2\lesssim\epsilon,\qquad
+      \sup_I\|dG_i\|_{H^{4/3}}\lesssim1 .
+\]
+The second estimate follows by multiplying the
+plane and perturbation in \eqref{eq:asplane}
+by the cutoff after subtracting $h_i$.
+Use \eqref{eq:assum} at $s=7/3$ and the local
+threshold on $d_{i,7/3}$.
+
+Splitting the spatial Fourier integral at
+$\lambda=\epsilon^{-3/4}$ gives
+\begin{equation}\label{eq:sdrange}
+ \sup_I\|dG_i\|_\infty
+           \lesssim \lambda\epsilon+\lambda^{-1/3}\lesssim\epsilon^{1/4}.
+\end{equation}
+On each inner ball $dG_i$ is the translated slope.
+These balls cover the plane. The formula for $\pi$
+therefore gives the required range, independently
+of the size of the support.
+
+\subsection{Restarting the unit bound}\label{sec:sdrestart}
+
+First we prove
+\begin{equation}\label{eq:sdrestart}
+  \sup_I\big(\|X(\sigma)\|_{H^{-a}}
+        +\|w(\sigma)-w(\sigma_0)\|_{H^b}\big)
+                             \lesssim\|X(\sigma_0)\|_{H^{-a}} .
+\end{equation}
+At $\sigma_0=0$ this follows from \eqref{eq:gcmain}
+and Section~\ref{sec:wtunit}. To change the starting
+time use Theorem~\ref{thm:lb}. At every $\sigma_0$
+each slope has bounded homogeneous $H^{4/3}$ norm,
+bounded supremum and a common positive margin.
+
+Choose a fixed small $l>0$ depending on these bounds.
+For the data of $U$ at $\sigma_0$ use radius $l$ in
+\eqref{eq:ascompare}. The factor $l^{1/3}$ makes
+both local sizes small enough for
+Theorem~\ref{thm:gc}. The restarted solutions agree
+with the given ones on the common interval by
+Theorem~\ref{thm:lgball}, applied on arbitrary balls.
+In the rescaling
+\[
+            l^{-1}U(\sigma_0+l\tau,lz)
+\]
+use \eqref{eq:gcmain} and Section~\ref{sec:wtunit}.
+For this fixed $l$ dilation on slopes and on height
+increments gives equivalent norms with fixed constants
+uniformly for orders between $-1$ and one.
+This proves \eqref{eq:sdrestart} within distance $l$.
+Chain at most $\lceil 2/l\rceil$ such steps, adding
+height increments, in either time direction.
+
+Only the unit estimate is iterated. Below we integrate
+the conservation law once between the specified times.
+In particular a change of the starting time introduces
+no further power of $\mathcal L_b$.
+
+\subsection{The increment of the conserved variables}\label{sec:sdunit}
+
+Use $C$ of \eqref{eq:dnmatrix}, $J=C^{-1}$, and write
+\[
+ \partial_\sigma Y=\partial_j G^j,\qquad
+ G^j=\Delta(H_{p_j},v e_j)=A_j Y .
+\]
+The matrix $A_j$ is the averaged derivative in
+$(\pi,p)$. These segments lie in $K$ and
+$|\overline{F_\pi}|\ge\min_K |F_\pi|$.
+Thus $C,J,A_j$ are smooth functions of the two
+states. Each is bounded with derivatives in
+$L^\infty_I L^{8/3}$ by \eqref{eq:obprop}.
+Use \eqref{eq:obmult} at the unit scale, with
+uniform constants by interpolation. As in
+\eqref{eq:wtsource}, \eqref{eq:sdrestart} gives
+\begin{equation}\label{eq:sdunit}
+ \sup_I\|(X,Y,G,W_F)\|_{H^{-a}}
+              \lesssim\|W_F(\sigma_0)\|_{H^{-a}} .
+\end{equation}
+This proves the height bound of \eqref{eq:sdmain}.
+For the densities in \eqref{eq:dnfamily} the
+differences of the flux \eqref{eq:dng} have the
+same bound. The chain rule applies to these graphs
+since $V$ is bounded with first derivatives in
+$L^{8/3}$ and continuous traces. Integrating on
+$|\xi|\le1$ as in Proposition~\ref{prop:wtcanonical}
+gives the asserted improvement for $W_F$.
+
+For general $F$ an auxiliary bound for $Y$ is
+\begin{equation}\label{eq:sdinc}
+ \sup_I\|Y(\tau)-Y(\sigma_0)\|_{\dot H^{-1}}
+                \lesssim\|W_F(\sigma_0)\|_{H^{-1}} .
+\end{equation}
+On $|\xi|>1$ use \eqref{eq:sdunit} at both times
+with $a=1$. Below one integrate the divergence
+between the two times with $|\xi|^{-1}$ on the
+output. This cancels the derivative. Use the low
+$L^2$ bound on $G$ and $|\tau-\sigma_0|\le2$.
+
+\subsection{The test on the two time slices}\label{sec:sdtest}
+
+Write $E=\|W_F(\sigma_0)\|_{-a,\nu}$. Let $Z$ be
+Schwartz with spatial Fourier support in $|\xi|\le2$.
+We seek
+\begin{equation}\label{eq:sdtest}
+ |\langle W_F(\sigma)-W_F(\sigma_0),Z\rangle|
+          \lesssim E\big(\|Z\|_{a,\nu}+\|Z\|_\infty\big).
+\end{equation}
+The right side of \eqref{eq:sdinc} is at most $E$.
+For $a\le3/4$ write the difference on the left as
+\[
+ (C(\sigma)-C(\sigma_0))Y(\sigma_0)
+                  +C(\sigma)(Y(\sigma)-Y(\sigma_0)).
+\]
+The product of the transposed matrix difference
+with $Z$ is bounded in $H^1$ by
+$C_F(\|Z\|_8+\|\partial_y Z\|_2)$.
+For $C(\sigma)^TZ$ the same bound holds on the
+gradient. Indeed integrate $\partial_\sigma C$
+for the undifferentiated difference, and apply
+Hölder with $3/8+1/8=1/2$ for the spatial derivatives.
+Use \eqref{eq:sdunit} and \eqref{eq:sdinc},
+respectively. By \eqref{eq:obtest} at $3/4$,
+\[
+   \|Z\|_8+\|\partial_y Z\|_2
+              \lesssim\|Z\|_{\dot H^{3/4}}\lesssim\|Z\|_{a,\nu}.
+\]
+The second inequality uses the bounded Fourier support.
+
+For $a>3/4$ this last comparison need not hold
+uniformly on low dilates. Also \eqref{eq:dnlow}
+used the global $L^2$ size of a coefficient,
+which can grow for the present data. We instead
+use the weight of $W_F(\sigma_0)$ in the products
+where it is needed.
+
+\subsection{Products at the initial weight}\label{sec:sdproducts}
+
+Assume $3/4<a\le1$ and write $N(Z)=\|Z\|_{a,\nu}+\|Z\|_\infty$.
+Put $C_<=\mathsf S_0 C$, $C_>=C-C_<$.
+Equations \eqref{eq:wtdiff} and \eqref{eq:wthigh}
+apply to these coefficients. Their proofs use only
+smooth dependence on the two slopes,
+\eqref{eq:obprop} and \eqref{eq:lbunit}. In particular
+\[
+     \sup_I(\|C_>\|_{H^1}+\|C_>\|_\infty)\lesssim1 .
+\]
+For fixed $\sigma,\sigma_0,\tau\in I$ put
+\[
+ C_\Delta=C_<(\sigma)-C_<(\sigma_0),\quad J_0=J(\sigma_0),
+ \qquad K_j=(\partial_j C_<(\sigma))A_j(\tau)
+\]
+with $j$ fixed in $K_j$. For each matrix
+$M=C_\Delta J_0,K_j,K_jJ_0$ we have
+\begin{equation}\label{eq:sdproducts}
+        \|M^T Z\|_{a,\nu}+\|\partial_y(M^T Z)\|_2
+                                              \lesssim N(Z).
+\end{equation}
+
+Indeed in the proof of \eqref{eq:wtcoeff} take
+the first factor to be $C_\Delta$ or $\partial_j C_<(\sigma)$.
+For $C_\Delta$ use the oriented interval from $\sigma_0$
+to $\sigma$, of length at most two. The second
+factor is $J_0,A_j(\tau)$ or $A_j(\tau)J_0$.
+All three are bounded with spatial derivatives
+bounded in $L^{8/3}$ and spatial differences in
+$L^8$ bounded by $C|z|^{1/3}$ at displacement $z$.
+This follows from \eqref{eq:wtdiff} and the product
+rule, also for factors at different times.
+We thus have \eqref{eq:wtcoeff} for each $M$.
+Applying the proof of \eqref{eq:wttest} gives
+\eqref{eq:sdproducts}. In particular the derivative
+on $J_0$ costs no weighted multiplier estimate.
+
+\subsection{One integration of the divergence}\label{sec:sddiv}
+
+Pair $W_F(\sigma)-W_F(\sigma_0)$ against $Z$.
+The two terms with $C_>$ cost $O(E N(Z))$ by
+\eqref{eq:sdunit} at $a=1$ and
+$\|C_>^TZ\|_{H^1}\lesssim N(Z)$. Subtract the low
+coefficient at the initial time by writing
+\[
+ C_<(\sigma)Y(\sigma)-C_<(\sigma_0)Y(\sigma_0)
+     =C_\Delta J_0 W_F(\sigma_0)+C_<(\sigma)(Y(\sigma)-Y(\sigma_0)).
+\]
+Pair the first term in the weighted norm using
+\eqref{eq:sdproducts}. In the second hold
+$C_<(\sigma)$ fixed. By conservation its pairing is
+\begin{equation}\label{eq:sddiv}
+\begin{aligned}
+ &-\int_{\sigma_0}^\sigma
+          \langle G^j(\tau),C_<(\sigma)^T\partial_j Z\rangle\,d\tau\\
+ &-\int_{\sigma_0}^\sigma
+          \langle Y(\tau)-Y(\sigma_0), K_j^T Z\rangle\,d\tau\\
+ &-\int_{\sigma_0}^\sigma
+          \langle W_F(\sigma_0),(K_jJ_0)^T Z\rangle\,d\tau .
+\end{aligned}
+\end{equation}
+Here $j$ is summed. We used $G^j=A_jY$ when the
+derivative falls on the matrix and subtracted
+$Y(\sigma_0)$ inside that term. The test before
+integration by parts is Schwartz, so the interior
+identity and continuous traces give this formula
+through both faces.
+
+In the first integral use \eqref{eq:sdunit} at
+$a=1$ and the $H^1$ bound $C\|Z\|_{a,\nu}$ for
+the differentiated test, by low support and smoothing
+of $C_<$. In the second use \eqref{eq:sdinc} with
+the gradient bound in \eqref{eq:sdproducts}.
+In the third use the weighted bound there. The
+total is $O(E N(Z))$. This proves \eqref{eq:sdtest}.
+
+\subsection{The factor and the physical norms}\label{sec:sdscale}
+
+For $a>3/4$ use \eqref{eq:wtradial} to estimate
+$N(Z)$ by $C\mathcal L_b(\nu)\|Z\|_{a,\nu}$.
+For $a\le3/4$ we have already removed the supremum
+term. Apply \eqref{eq:sdtest} with
+$Z=\mathsf S_0^* Z_0$, use duality and add the
+initial low term. On the complementary output
+the weighted norm follows from \eqref{eq:sdunit}.
+This completes the proof of Theorem~\ref{thm:sd}.
+
+For the pair with second datum $F$, set
+\begin{equation}\label{eq:sdpair}
+   E_{F,b,\nu}(\sigma)
+       =\|w(\sigma)\|_{b,\nu}+\|\Delta F(\sigma)\|_{-a,\nu}.
+\end{equation}
+Since $\|\partial_y w\|_{-a,\nu}\le\|w\|_{b,\nu}$,
+we have
+\begin{equation}\label{eq:sdresult}
+  \sup_I E_{F,b,\nu}(\sigma)
+              \lesssim\mathcal L_b(\nu) E_{F,b,\nu}(\sigma_0)
+\end{equation}
+with the same improvement under conservation.
+For $0<R\le1$ write
+\begin{equation}\label{eq:sdphysical}
+\begin{aligned}
+ \mathcal E_{F,b}(t)
+   &=\|\Delta\phi(t)\|_{H^b}
+     +\|\Delta F(t)\|_{H^{b-1}},\\
+ \mathcal E_{F,b}(R\sigma)&=R^{2-b} E_{F,b,R}(\sigma) .
+\end{aligned}
+\end{equation}
+Here $F(t)$ is evaluated at the physical momentum
+and spatial gradient. Both are invariant under
+\eqref{eq:asphysical} at corresponding points.
+
+Near zero suppose $F_\pi(0,0)\ne0$ and $F-F(0,0)$
+fails \eqref{eq:dnfamily} as a germ. Apply
+Section~\ref{sec:dnloss} to this normalized function
+on a small $\cH^{7/3}$ ball in unit coordinates, $A=1$,
+$q_*=1/2$ and $K$ a small closed ball about zero.
+The fixed example has bounded input for all $b,\nu$.
+At either chosen time $|\widehat{\Delta F}|$ is
+bounded below on a disk about zero. The integral
+in \eqref{eq:wtlower} is at least $c\mathcal L_b(\nu)^2$
+throughout $0\le a\le1$ by the same dilation.
+This proves joint sharpness on each such data ball.
+
+\subsection{A second datum on the full timelike range}\label{sec:sdglobal}
+
+The variables $(\pi,p)$ parametrize all timelike
+slopes by \eqref{eq:dnsystem}. Suppose $F$ is
+smooth on $\mathbb R^3$ in these variables and
+$F(0,0)=0$. Use the data of Theorem~\ref{thm:cauchy}
+with common bounds $A,q_*,M$ and the prescribed
+$R=c(A,q_*)(1+M)^{-3}$ of Proposition~\ref{prop:stability}.
+Here $c(A,q_*)$ is the time constant.
+
+\begin{corollary}[All slope bounds]\label{cor:sdglobal}
+The estimate
+\begin{equation}\label{eq:sdglobal}
+    \sup_{I_R}\mathcal E_{F,0}(t)
+                    \lesssim_{A,q_*,F}\mathcal E_{F,0}(0)
+\end{equation}
+holds for every choice of $A,q_*$, uniformly in
+$M$ for all such pairs, if and only if
+\begin{equation}\label{eq:sdlist}
+               F=c\pi+\beta\cdot p,\qquad c\ne0 .
+\end{equation}
+If $F_\pi$ is nowhere zero, for every $0\le b\le1$
+one has
+\begin{equation}\label{eq:sdall}
+ \sup_{I_R}\mathcal E_{F,b}(t)
+       \lesssim_{A,q_*,F}\mathcal L_b(R)\mathcal E_{F,b}(0).
+\end{equation}
+In this case, unless \eqref{eq:sdlist} holds, the factor is
+optimal for some fixed $A,q_*$ and all $M\ge1$.
+If $F_\pi$ vanishes anywhere there are fixed $A,q_*,M$ for which
+no finite constant works, even at a fixed order
+$0\le b\le1$.
+\end{corollary}
+
+For $F_\pi$ nowhere zero, \eqref{eq:sdall} follows
+from \eqref{eq:sdresult} and \eqref{eq:sdphysical}.
+For \eqref{eq:sdlist} conservation gives the uniform
+bound for every order. In fact these pair norms
+are equivalent to those of the height and momentum
+by the gradient estimate.
+
+\subsection{Loss of the velocity at a single state}\label{sec:sddegenerate}
+
+Suppose $F_\pi(\pi_*,p_*)=0$. Choose smooth compact
+data in the variables $(f,\pi)$ with $f=p_*\cdot y$
+and $\pi=\pi_*$ on $B_4$, using a fixed cutoff.
+Keep the height and change the initial momentum
+by $\delta\eta$, where $\eta$ is smooth, supported
+in $B_3$ and one on $B_2$. Return to the ordinary
+velocity by \eqref{eq:dnsystem}.
+These two pairs have common bounds $A,q_*,M$
+independent of small $\delta$. Indeed all slopes
+stay in a fixed compact set of $(\pi,p)$, so
+$Q=\rho^2/r^2$ has a positive lower bound, and the
+smooth data have fixed support and bounded derivatives.
+Fix the resulting $0<R\le1$.
+
+By Taylor's formula on the support of the change,
+\begin{equation}\label{eq:sddegenerate}
+       \mathcal E_{F,b}(0)\le\|\Delta F(0)\|_2
+                          \lesssim\delta^2 .
+\end{equation}
+The initial pairs agree on $B_2$ with the pairs
+of two affine graphs of the same spatial slope.
+By Theorem~\ref{thm:lgball}, for $|t|\le R$ on $B_1$
+the height difference, up to sign, is
+\[
+       t\big(H_\pi(\pi_*+\delta,p_*)-H_\pi(\pi_*,p_*)\big).
+\]
+Its absolute value is at least $c_*|t\delta|$
+since $H_{\pi\pi}>0$ there. At $t=R/2$ the $L^2$
+norm on $B_1$ alone contradicts any fixed multiple
+of \eqref{eq:sddegenerate}. This obstruction tests
+whether the proposed datum detects a velocity change.
+It occurs even for some of the conserved densities
+in \eqref{eq:dnfamily}.
+
+\subsection{Testing all amplitudes in physical variables}\label{sec:sdphysical}
+
+Now let $F_\pi$ be nowhere zero. If
+$\mathcal D_F(\pi,f)=0$ for all smooth compact
+$\pi,f$, then the proof of
+Sections~\ref{sec:dnvariation}--\ref{sec:dnradial}
+gives \eqref{eq:dnfamily} globally. Indeed
+\eqref{eq:dnsystem} realizes every such state by
+smooth compact ordinary data. One may prescribe
+arbitrary finite jets in \eqref{eq:dnvariation}
+and integrate \eqref{eq:dntensor} over the full
+product space. But
+\[
+                   F_\pi=c+\gamma\cdot p+d H_\pi .
+\]
+At $\pi=0$ nonvanishing for every $p$ forces
+$\gamma=0$ and $c\ne0$. As $H_\pi$ ranges over
+$(-\rho,\rho)$ and $\rho$ is unbounded, $d=0$.
+
+Consequently if \eqref{eq:sdlist} fails there exist
+smooth compact data with nonzero $\mathcal D_F$.
+Use the disjoint correction \eqref{eq:dnpatch}
+to make the integral zero. It uses $F_\pi(0,0)\ne0$
+only near zero. Choose $A,q_*$ enclosing the resulting
+data and zero, and write $c_t=c(A,q_*)$. In unit
+coordinates dilate the corrected data by
+\begin{equation}\label{eq:sddilate}
+        f_\ell(y)=\ell f(y/\ell),\qquad
+        \pi_\ell(y)=\pi(y/\ell) .
+\end{equation}
+The slope range is unchanged. The integral stays
+zero and $\mathcal D_F$ is multiplied by $\ell$.
+The homogeneous $H^{4/3}$ slope norm acquires
+$\ell^{-1/3}$. Fix $\ell$ so large that the resulting
+norm is at most $c_t^{1/3}/2$ and the unit construction
+applies by \eqref{eq:ascompare}.
+
+\subsection{A fixed witness for the physical lower bound}\label{sec:sdwitness}
+
+Let $U$ be this one smooth solution on $I$ and
+compare with zero. For each $M\ge1$ set
+\[
+       R=c_t(1+M)^{-3},\qquad \phi(t,x)=R U(t/R,x/R).
+\]
+The common data bounds \eqref{eq:data} hold since
+$R^{1/3}M\ge c_t^{1/3}/2$. By uniqueness these
+are the solutions in the physical estimate.
+
+For the chosen unit data, $F$ starts with zero
+mean. Hence $E_{F,b,R}(0)$ is bounded independently
+of $R,b$ by smooth compact support and first order
+vanishing of the Fourier transform of $F$ at zero.
+At some fixed $0<\sigma_*<1$ the integral of $F$
+is nonzero by \eqref{eq:dnd} and \eqref{eq:sddilate}.
+Compact support persists by the energy argument
+of Section~\ref{sec:dnsupport}, which is valid
+at every finite timelike slope.
+Consequently, as in Section~\ref{sec:sdscale},
+\begin{equation}\label{eq:sdsharp}
+ \frac{\mathcal E_{F,b}(R\sigma_*)}{\mathcal E_{F,b}(0)}
+    =\frac{E_{F,b,R}(\sigma_*)}{E_{F,b,R}(0)}
+                         \gtrsim \mathcal L_b(R) .
+\end{equation}
+The denominator is positive. If the height is zero,
+strict monotonicity of $F(\pi,0)$ detects every
+nonzero momentum. Together with the test at a
+degenerate state this proves Corollary~\ref{cor:sdglobal}.
+
+The quantifier over the slope and margin bounds
+matters here. A density may agree with a conserved
+one near the origin and fail to have a flux at
+larger slopes. The construction selects a single
+range that sees the failure before varying $M$.
+
+\subsection{Short observation intervals}\label{sec:sdshort}
+
+We can localize the loss of Theorem~\ref{thm:sd}
+in time even without a global $L^2$ bound on the
+slope. Keep $\sigma,\sigma_0\in I$, with
+$|\sigma-\sigma_0|\le h\le1$, $h>0$.
+
+\begin{proposition}[Short time bound]\label{prop:sdshort}
+Under the hypotheses of Theorem~\ref{thm:sd},
+uniformly for $0\le b\le1$,
+\begin{equation}\label{eq:sdshort}
+  E_{F,b,\nu}(\sigma)
+      \lesssim (1+h^{1/3}\mathcal L_b(\nu))E_{F,b,\nu}(\sigma_0).
+\end{equation}
+\end{proposition}
+
+For $b\ge1/4$ this follows from \eqref{eq:sdresult}.
+For $0\le b<1/4$ choose a dyadic $\lambda$ with
+$h^{-1}\le\lambda<2h^{-1}$. Use the same proof as
+in Sections~\ref{sec:sdproducts} and~\ref{sec:sddiv},
+changing only the cutoff on $C$. Write
+$S_\lambda$ for the spatial dilation of $\mathsf S_0$
+with symbol equal to one on $|\xi|\le\lambda$.
+For this proof put $C_<=S_\lambda C$, $C_>=C-C_<$.
+The test $Z$ is still supported in frequency in
+the ball of radius two.
+
+By cancellation and \eqref{eq:wtdiff},
+\[
+     \|\partial_y C_>\|_2\lesssim\lambda^{-1/3},
+     \qquad \|C_>\|_2\lesssim\lambda^{-4/3}.
+\]
+The second bound uses the Fourier support.
+Since $\|\partial_y Z\|_\infty\lesssim\|Z\|_\infty$,
+\begin{equation}\label{eq:sdshigh}
+        \|C_>^TZ\|_{H^1}\lesssim\lambda^{-1/3}\|Z\|_\infty .
+\end{equation}
+This gives the factor $h^{1/3}$ on the two high
+coefficient terms. We next measure the cost of
+one more derivative below $\lambda$.
+
+\subsection{A derivative below the inverse time length}\label{sec:sdslow}
+
+For $D_*$ any spatial or time derivative of $C$ set
+$B=S_\lambda D_*$. Uniformly in the time of evaluation,
+\begin{equation}\label{eq:sdslow}
+\begin{aligned}
+  \|B\|_{8/3}&\lesssim1,\qquad
+    \|\delta_z B\|_2\lesssim |z|^{1/3},\\
+  \|\partial_y B\|_2+\|B\|_\infty&\lesssim\lambda^{2/3}.
+\end{aligned}
+\end{equation}
+The first line follows from convolution and
+\eqref{eq:wtdiff}. For the second, the differentiated
+kernel has integral zero. Its absolute moment of
+order $1/3$ is $O(\lambda^{2/3})$. For the supremum
+bound, $S_1 D_*$ is bounded by the $L^{8/3}$ norm
+of $D_*$. On dyadic $2\le\mu\le\lambda$,
+\[
+      \|(S_\mu-S_{\mu/2})D_*\|_2\lesssim\mu^{-1/3}
+\]
+again by the difference bound. Bernstein and
+summation of $\mu^{2/3}$ give the assertion.
+
+Multiplying $B$ by $J_0,A_j(\tau)$ or $A_j(\tau)J_0$
+gives \eqref{eq:wtcoeff} with right sides multiplied
+by $\lambda^{2/3}$. Indeed for the derivative of
+these factors pair $L^{8/3}$ with $B$ in $L^8$
+by interpolation, and for their differences pair
+$L^8$ with $B$ in $L^{8/3}$. The proof of
+\eqref{eq:wttest} is linear in these bounds.
+Consequently \eqref{eq:sdproducts} holds with
+the additional factor $\lambda^{2/3}$ for $K_j$
+and $K_jJ_0$, and $h\lambda^{2/3}$ for
+$C_\Delta J_0$ by integration of the time derivative.
+Here the matrices are defined using the new cutoff.
+
+\subsection{The length of the observation interval}\label{sec:sdnext}
+
+In \eqref{eq:sddiv} the first integral costs
+$O(h E\|Z\|_{a,\nu})$, uniformly in $\lambda$,
+by the $H^1$ multiplier estimate \eqref{eq:obmult}
+in dual form for $C_<$ and the low support of $Z$.
+The other two integrals now cost
+$O(h\lambda^{2/3} E N(Z))$ by \eqref{eq:sdslow}
+and Section~\ref{sec:sddiv}. Including the terms
+on the two time slices and \eqref{eq:sdshigh} gives
+\[
+\begin{aligned}
+ |\langle W_F(\sigma)-W_F(\sigma_0),Z\rangle|
+   &\lesssim(\lambda^{-1/3}+h\lambda^{2/3}) E N(Z)\\
+   &\lesssim h^{1/3} E N(Z).
+\end{aligned}
+\]
+Use \eqref{eq:wtradial} on the low test and
+\eqref{eq:sdunit} on the complementary output.
+The height estimate in \eqref{eq:sdmain} is unchanged.
+This proves Proposition~\ref{prop:sdshort}.
+
+To test sharpness, take a fixed small data ball as
+in Theorem~\ref{thm:dn}. Define $B_F(h,\nu)$ as
+the supremum of $E_{F,0,\nu}(\sigma)/E_{F,0,\nu}(0)$
+over pairs with positive denominator and $|\sigma|\le h$.
+For the ordinary velocity $F=H_\pi$ the first
+question is whether, uniformly for $0<h,\nu\le1$,
+\begin{equation}\label{eq:sdnext}
+     B_F(h,\nu)\ \gtrsim_F\
+                  1+h^{1/3}\sqrt{\log(1/\nu)} .
+\end{equation}
+The fixed example of Section~\ref{sec:dnloss}
+only yields a factor of order $h$ on the change
+of the mean for small times.
+
+For $F_*$ in \eqref{eq:dnextra} the radial test
+gives the full logarithmic loss at a fixed time,
+yet \eqref{eq:dnvariation} vanishes for every datum.
+Does this cancellation change the optimal power of $h$?

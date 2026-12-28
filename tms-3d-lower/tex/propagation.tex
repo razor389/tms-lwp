@@ -1,0 +1,581 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{../../tex/krs}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Dyadic propagation from one trace on a timelike minimal graph}}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\title{Dyadic propagation from one trace on a timelike minimal graph}
+\author{}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We control the slope of a given smooth timelike minimal graph
+with a separate time supremum in each spatial frequency block.
+The cost from one trace is exponential in the integrated
+connection bound. A flat first order system compares the two
+spacetime averages at the midpoint of the interval. Its forward
+and backward tests have equal norms on all inputs. This allows
+a single comparison across the two halves before recovering
+the desired annulus. We quantify the dependence on the weights
+and test the positive error sum on exact graphs.
+\end{abstract}
+
+\section{A fixed foliation}\label{sec:pr-graph}
+
+Let $m=\operatorname{diag}(-1,1,1,1)$, $Q(P)=1+m^{-1}(P,P)$.
+Write $X=(\tau,z)$ and $\phi=c_0+p\cdot X+f$ with $|p|\le A_1$
+and $Q_p=Q(p)\ge q_1>0$. Assume
+\[
+ \partial_{X^\alpha}
+   \big(Q(d_X\phi)^{-1/2}m^{\alpha\beta}\partial_{X^\beta}\phi\big)
+   =0,\qquad Q(d_X\phi)>0 .
+\]
+Use the slices of the \href{frame.tex}{frame estimate, Section 1}.
+For $p'=p_{\rm sp}$, $D_p=(I_3+p'p'^T)^{1/2}$ set
+\[
+ (t,x)=C_pX=\left(\frac{\sqrt{Q_p}}{\det D_p}\tau,\,
+            D_p z+p_0D_p^{-1}p'\tau\right),\qquad
+ F=f\circ C_p^{-1},\qquad q=dF .
+\]
+Put $\ell=C_p^{-T}p$ and, for a small covector $v$, write
+\begin{equation}\label{eq:pr-metric}
+ \begin{aligned}
+ \bg_v&=m+\ell\otimes v+v\otimes\ell+v\otimes v,&
+ H_v&=\bg_v^{-1},\\
+ U_v&=H_v(\ell+v),& a_v&=Q(p+C_p^T v)^{-1/2}.
+ \end{aligned}
+\end{equation}
+Take $\bg=\bg_q$ with connection $\bD$, upward normal and
+second fundamental form $\Theta=a_q\partial q$.
+The trace equation is $H_q^{\alpha\beta}\partial_\alpha q_\beta=0$.
+On $\Sigma_t$ with induced metric $g$,
+\[
+ T=-nH_q\,dt,\qquad n=(-H_q^{00})^{-1/2},\qquad
+ \partial_t=nT+\beta_{\rm sh},\qquad
+ dV_{\bg}=(a_0/a_q)\,dt\,dx=n\,dt\,d\mu_g .
+\]
+Use positive component norms in $dx,dt$. Greek and frame
+indices run from zero through three, spatial indices from
+one through three.
+
+Assume a smooth exact solution on a closed interval
+$0<|J|\le1$ in $t$, $q\in C(J,H^\infty(\mathbb R^3))$, with
+\[
+ 2/3\le\gamma\le3/4,\qquad E=\sup_J\|q(t)\|_{H^{1+\gamma}}
+          \le\varepsilon,\qquad \delta_p=E(|p|+E).
+\]
+Choose $\varepsilon$ small, so $Q(p+C_p^Tq)\ge Q_p/2$ and
+$-H_q^{00}\ge1/2$. Constants and thresholds may depend on
+$A_1,q_1$, the fixed cutoff and profiles and, where specified,
+a weight margin. They are uniform in $\gamma$, the plane,
+the time face, the length, all frequency indices, truncations
+and higher graph norms.
+
+\subsection{Frame components and norms}\label{sec:pr-norms}
+
+Use $\mu_l=2^l$ for $l\ge0$ and the smooth real even cutoff
+$\chi$ equal to one on the unit ball and zero outside the
+ball of radius two. Put $\mathsf S_l=\chi(-\mathrm i
+\partial_x/\mu_l)$, $\mathsf S_{-1}=0$, $P_l=\mathsf S_l-\mathsf S_{l-1}$,
+$s_l=\mathsf S_lq$, $q_l=P_lq$. The block $P_0$ is a ball.
+For $Y_{-1}=I_4$ let
+\begin{equation}\label{eq:pr-frame}
+ \begin{aligned}
+ Y_l&=(I_4-U_{s_l}\otimes q_l)Y_{l-1},&
+ e^{(l)}&=Y_l(m^{-1}Y_l^T\bg_{s_l}Y_l)^{-1/2},\\
+ e&=\lim_{l\to\infty}e^{(l)},&
+ w_{ab}&=\Theta(e_a,e_b) .
+ \end{aligned}
+\end{equation}
+Use the series at the identity. By
+\href{frame.tex}{Lemma 1 of the frame estimate}, $e$ is
+orthonormal, $e_0$ is future and $\|\bD e(t)\|_\infty\lesssim B(t)^2$
+with $B$ defined below. The column $e_0$ can differ from $T$.
+
+For a closed subinterval $I$ of positive length put
+\begin{equation}\label{eq:pr-blocks}
+ \begin{aligned}
+ B(t)^2&=\sum_l\mu_l\|q_l(t)\|_\infty^2,\qquad
+ \mathcal I(I)=\int_I B(t)^2\,dt,\\
+ b_l(I)&=\mu_l\sup_I\|q_l(t)\|_2+
+        \sum_{\alpha=0}^3\sup_I\|\partial_\alpha q_l(t)\|_2,\\
+ D_j(I)&=\sum_l\min(1,\mu_l/\mu_j)b_l(I).
+ \end{aligned}
+\end{equation}
+All sums over frequencies start at zero unless indicated.
+Omit $I$ for $J$.
+
+Use positive weights with
+\begin{equation}\label{eq:pr-weights}
+ \begin{gathered}
+ \omega_j\le1,\qquad
+ \omega_j/\omega_l\le2^{\nu_+(j-l)_++\nu_-(l-j)_+},\\
+ \nu_\pm\ge0,\qquad
+ \kappa=\min(1-\gamma-\nu_+,\gamma-\nu_-)\ge0,\qquad
+ \theta_l=\omega_l\mu_l^\gamma .
+ \end{gathered}
+\end{equation}
+Write
+\begin{equation}\label{eq:pr-sizes}
+ \begin{aligned}
+ E_{\gamma,\omega}(t)&=\|(\theta_l\mu_l\|q_l(t)\|_2)_l\|_{\ell^2},\\
+ H_{\gamma,\omega}(I)&=\|(\theta_l b_l(I))_l\|_{\ell^2},\\
+ W_{\gamma,\omega}(I)&=\|(\theta_l\sup_I\|P_lw(t)\|_2)_l\|_{\ell^2}.
+ \end{aligned}
+\end{equation}
+These are finite by smoothness, the solved equation and
+\href{reconstruction.tex}{Lemma 1 of weighted reconstruction}.
+In particular, for any $t_0\in I$ that lemma gives
+\begin{equation}\label{eq:pr-input}
+ \begin{aligned}
+ H_{\gamma,\omega}(I)&\simeq
+     \omega_0\|P_0q(t_0)\|_2+W_{\gamma,\omega}(I),\\
+ \|(\theta_l\|P_l w(t_0)\|_2)_l\|_{\ell^2}
+    &\lesssim E_{\gamma,\omega}(t_0).
+ \end{aligned}
+\end{equation}
+This includes $\kappa=0$. In the second line use the
+single-slice version. The first line keeps the separate
+suprema in \eqref{eq:pr-sizes}.
+
+\section{A flat system on each column}\label{sec:pr-residual}
+
+On a column $z=(z_0,z_{\rm sp})$ let
+$\mathcal D z=(\operatorname{div}_x z_{\rm sp},\partial_x z_0)$.
+Set $r=\mu_j^{-1}$. Let $\Pi_j=P_j$ or $\Pi_j z=\psi_r*z$
+where $\psi_r(x)=r^{-3}\psi(x/r)$ with $\psi$ fixed, smooth
+and compactly supported. Use the frame components $w$
+without a density factor.
+
+\begin{lemma}\label{lem:pr-residual}
+On every slice and for every $j\ge0$,
+\begin{equation}\label{eq:pr-residual}
+ \|\Pi_j(\partial_t-\mathcal D)w(t)\|_2
+       \lesssim\delta_p\mu_j D_j .
+\end{equation}
+For $s,t\in J$,
+\begin{equation}\label{eq:pr-short}
+ \|\Pi_jw(t)-e^{(t-s)\mathcal D}\Pi_jw(s)\|_2
+ \lesssim\delta_p\mu_j|t-s|D_j .
+\end{equation}
+In particular the absolute difference of the two projected
+norms satisfies this bound.
+\end{lemma}
+
+\begin{proof}
+\textbf{Coefficient derivatives.}
+Use $q_{\rm t}$ for the time component of $q$.
+The equations $dq=0$ and the trace equation give, for
+$R=\partial q$,
+\begin{equation}\label{eq:pr-solved}
+ \begin{aligned}
+ R_{ih}&=\partial_i(q_{\rm sp})_h,\qquad
+ R_{i0}=R_{0i}=\partial_i q_{\rm t},\\
+ R_{00}&=-\big(2H_q^{0i}\partial_i q_{\rm t}+
+            H_q^{ih}\partial_i(q_{\rm sp})_h\big)/H_q^{00}.
+ \end{aligned}
+\end{equation}
+Write $w=\mathsf F(q,e)\partial_x q=e^T a_q R e$
+using \eqref{eq:pr-solved}, as in
+\href{reconstruction.tex}{weighted reconstruction, Section 1.1}.
+We need
+\begin{equation}\label{eq:pr-coeff}
+ \|C(t)\|_\infty+\sum_{\alpha=0}^3\|\partial_\alpha C(t)\|_3
+       \lesssim \delta_p
+\end{equation}
+for $C=\mathsf F(q,e)-\mathsf F(0,I_4)$ and for the coefficient
+difference between $R_{00}$ and $\operatorname{div}_x q_{\rm sp}$.
+
+Here is a direct verification including time. For each coordinate
+derivative $\partial$, the one-slice reconstruction bound on
+$\partial q$ with unit weights, Bernstein and Cauchy--Schwarz give
+\[
+ \sum_l\big(\|q_l(t)\|_\infty+\|\partial q_l(t)\|_3\big)
+ \lesssim
+ \sum_l\mu_l^{1/2-\gamma}\mu_l^\gamma
+       \big(\mu_l\|q_l(t)\|_2+\|\partial q_l(t)\|_2\big)
+ \lesssim E .
+\]
+Thus $\|\partial s_l\|_3\lesssim E$ also for
+$\partial_t s_l=\mathsf S_l\partial_t q$.
+For $A_l=U_{s_l}\otimes q_l$ the inverse metric is smooth,
+$|U_{s_l}|\lesssim |p|+E$ and $\|\partial U_{s_l}\|_3\lesssim E$.
+Consequently
+\[
+ \sum_l(\|A_l\|_\infty+\|\partial A_l\|_3)\lesssim\delta_p,\qquad
+ \|Y_l-I_4\|_\infty+\|\partial Y_l\|_3\lesssim\delta_p .
+\]
+For the product in \eqref{eq:pr-frame} each undifferentiated
+subproduct costs at most $\exp(\sum_l\|A_l\|_\infty)$.
+Differentiating the product gives a convergent series in
+$L^3_x$. Since $d\bg_v$ in the covector variable costs
+$O(|p|+E)$ for $|v|\lesssim E$, normalization gives the same
+bounds for $e-I_4$ and $\partial e$. The metric derivative
+bound passes to $H_v$, and $d\log a_v[h]=-h(U_v)$.
+This proves \eqref{eq:pr-coeff} by \eqref{eq:pr-solved}.
+In particular at $p=0$ the cost is quadratic.
+
+\textbf{Moving one spatial derivative.}
+For every $C$ as in \eqref{eq:pr-coeff} we have
+\begin{equation}\label{eq:pr-move}
+ \|\Pi_j\partial_\alpha(C\partial_i q_l)(t)\|_2
+       \lesssim\delta_p\min(\mu_j,\mu_l)b_l .
+\end{equation}
+For $l\le j$ use the product rule, the uniform $L^1$ bound
+of the output kernel and
+$\|\partial_i q_l\|_6+\|\partial_i\partial_\alpha q_l\|_2
+\lesssim\mu_l b_l$. For $l>j$ use
+\[
+ \partial_\alpha(C\partial_i q_l)
+ =\partial_i(C\partial_\alpha q_l)
+    +(\partial_\alpha C)\partial_i q_l
+    -(\partial_i C)\partial_\alpha q_l .
+\]
+The first term costs $O(\delta_p\mu_j b_l)$ since the
+spatial derivative of the kernel has $L^1$ norm $O(\mu_j)$.
+Both remaining products cost $O(\delta_p b_l)$ in $L^{6/5}$.
+The kernel has $L^{3/2}$ norm $O(\mu_j)$. This proves
+\eqref{eq:pr-move}, including $\alpha=0$ and the output ball.
+
+Set $Z=a_0^{-1}\mathsf F(0,I_4)\partial_x q$.
+It agrees with $R$ except that $Z_{00}=\operatorname{div}_x q_{\rm sp}$.
+By closure of the exact slope,
+\begin{equation}\label{eq:pr-frozen}
+ (\partial_t-\mathcal D)Z=
+ \begin{pmatrix}
+ 0&(\partial_x d)^T\\
+ \partial_x d&0_{3\times3}
+ \end{pmatrix},\qquad
+ d=\partial_t q_{\rm t}-\operatorname{div}_x q_{\rm sp}.
+\end{equation}
+Indeed the $00$ row difference is
+$\operatorname{div}_x\partial_t q_{\rm sp}-\Delta q_{\rm t}=0$,
+the spatial rows use $\partial_t(q_{\rm sp})_h=\partial_h q_{\rm t}$,
+and $\Delta q_{\rm sp}=\partial_x\operatorname{div}_x q_{\rm sp}$
+gives the upper mixed entries. By \eqref{eq:pr-solved}
+both $d$ and $w-a_0 Z$ have the form $C\partial_x q$.
+Sum \eqref{eq:pr-move} to get \eqref{eq:pr-residual}.
+
+In the unitary Fourier convention with exponential
+$e^{-\mathrm i x\cdot\xi}$, the symbol of $\mathcal D$ is
+$\mathrm i A(\xi)$ with
+\[
+ A(\xi)=
+ \begin{pmatrix}0&\xi^T\\ \xi&0_{3\times3}\end{pmatrix}.
+\]
+This is real symmetric before multiplication by $\mathrm i$.
+The group is unitary on $L^2$ and commutes with $\Pi_j$.
+Integration in either time direction gives \eqref{eq:pr-short}.
+\end{proof}
+
+\section{Matching the two halves}\label{sec:pr-match}
+
+Let $J^+$ be the first closed half and $J^-$ the second,
+with signs $\iota=1,-1$ respectively. Use $j\ge1$,
+$r=\mu_j^{-1}\le |J|$ in this section.
+Choose smooth nonnegative functions $\zeta,g_*$ of integral one,
+compactly supported in $(1/32,1/16)$ and $|z|<1/4$ respectively,
+with $g_*$ even. Put $\psi=-\Delta g_*$. For $t\in J^\iota$
+let $V^\iota(t)$ be the graph average of $w$ from
+\href{chords.tex}{Section 3 of the projected chord estimate}.
+
+More explicitly, at $P=(t,x)$ and $R'=(t',y')$ set
+$h=R'-P$, $v=s_j(P)$ and
+\[
+ r\vartheta=(e^{(j)}(P))^{-1}
+       \big(h+U_v(F(R')-F(P)-v(h))\big).
+\]
+Use the kernel
+\[
+ r^{-4}\zeta(\iota\vartheta^0)
+       (\psi(\vartheta_{\rm sp})-\alpha(P)g_*(\vartheta_{\rm sp}))
+\]
+against $w(R')\,dV_{\bg}(R')$ on the slab, with $\alpha(P)$
+chosen for integral zero in $dV_{\bg}$. By
+\href{chords.tex}{Lemma 2 of the projected chord estimate},
+for $s,t\in J^\iota$ we have
+\begin{equation}\label{eq:pr-current}
+ \begin{aligned}
+ \big|\|V^\iota(t)\|_2-\|V^\iota(s)\|_2\big|
+        &\lesssim(\delta_p+\mathcal I(J))D_j,\\
+ \left\|V^\iota(t)-\int\zeta(a)
+       \psi_r*w(t+\iota r a)\,da\right\|_2
+        &\lesssim\delta_p D_j .
+ \end{aligned}
+\end{equation}
+In the second line the lemma has already compared the
+coordinate kernel, including the factor $a_0/a_q(R')$,
+with $r^{-4}\zeta(\iota(t'-t)/r)\psi((y'-x)/r)$ in $dt'\,dy'$.
+Change variables $t'=t+\iota r a$ with positive integration
+measure $r\,da$ and use evenness in $y'-x$. The support
+lies inside $J$ even for $r=|J|$.
+
+Define the flat tests on spatial inputs by
+\begin{equation}\label{eq:pr-test}
+ T_j^\iota z=\int\zeta(a)e^{\iota r a\mathcal D}(\psi_r*z)\,da .
+\end{equation}
+
+\begin{lemma}\label{lem:pr-match}
+On each half and for arbitrary spatial $L^2$ arrays $z$,
+\begin{equation}\label{eq:pr-match}
+ \begin{aligned}
+ \sup_{J^\iota}\|V^\iota(t)-T_j^\iota w(t)\|_2
+       &\lesssim\delta_p D_j,\\
+ \|P_jz\|_2&\lesssim\|T_j^+z\|_2=\|T_j^-z\|_2 .
+ \end{aligned}
+\end{equation}
+Writing $M_j(t)=\|T_j^+ w(t)\|_2$, one has for all $s,t\in J$
+\begin{equation}\label{eq:pr-across}
+ |M_j(t)-M_j(s)|\lesssim(\delta_p+\mathcal I(J))D_j .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Apply \eqref{eq:pr-short} to the time shift in
+\eqref{eq:pr-current}, using $\mu_jr|a|\le1/16$.
+This proves the first assertion.
+
+For $\xi\ne0$, $A(\xi)$ has unit eigenvectors
+$2^{-1/2}(1,\pm\xi/|\xi|)$ with eigenvalues $\pm|\xi|$.
+The two stationary modes are $(0,v)$ with $\xi\cdot v=0$.
+Denote the orthogonal projections by $\pi_+,\pi_-,\pi_0$
+with $\pi_0$ of rank two. For $b_*=r|\xi|$ put
+\[
+ p_*(r\xi)=b_*^2\int g_*(z)e^{-\mathrm i r z\cdot\xi}\,dz,
+ \qquad
+ Z_*(v)=\int\zeta(a)e^{\mathrm i va}\,da .
+\]
+By integration by parts $p_*$ is the spatial convolution
+multiplier. Thus the symbol of \eqref{eq:pr-test} is
+\begin{equation}\label{eq:pr-symbol}
+ p_*(r\xi)\left(\pi_0+
+     \sum_{\sigma=\pm1} Z_*(\iota\sigma b_*)\pi_\sigma\right).
+\end{equation}
+At $\xi=0$ it vanishes. The moduli on all three subspaces
+are unchanged by reversing $\iota$, proving equality of the
+norms by Plancherel. On $1/2\le b_*\le2$,
+\[
+ p_*(r\xi)\ge b_*^2\cos(1/2),\qquad
+ \operatorname{Re}Z_*(\pm b_*)\ge\cos(1/8)
+\]
+by the support and positivity of the profiles. This yields
+the annulus estimate since $P_j$ is supported there.
+The operators differ. On a nonzero input in the positive
+eigenspace supported in the annulus the difference has
+multiplier $2\mathrm i p_*(r\xi)\int\zeta(a)\sin(b_*a)\,da$,
+which never vanishes there. A real test follows by adjoining
+the conjugate data at the reflected frequencies in the
+negative eigenspace.
+
+On either closed half replace the norms in the first line
+of \eqref{eq:pr-current} by $M_j$ at a cost $O(\delta_p D_j)$.
+For points in different halves add the two estimates through
+the common value of $M_j$ at the midpoint. The two graph
+averages there are separate traces. We compare norms with
+coefficient one before recovering the annulus. This proves
+\eqref{eq:pr-across}.
+\end{proof}
+
+\section{Propagation with weights}\label{sec:pr-propagation}
+
+\begin{lemma}\label{lem:pr-prop}
+Suppose $\kappa>0$ in \eqref{eq:pr-weights}. For either face
+$t_0$ of $J$,
+\begin{equation}\label{eq:pr-before}
+ W_{\gamma,\omega}(J)
+ \le C E_{\gamma,\omega}(t_0)
+    +\frac{C}{\kappa}(\delta_p+\mathcal I(J))H_{\gamma,\omega}(J).
+\end{equation}
+For $\varepsilon$ sufficiently small depending also on
+$\kappa$ we have
+\begin{equation}\label{eq:pr-after}
+ H_{\gamma,\omega}(J)+W_{\gamma,\omega}(J)
+ \le C\exp\big(C\mathcal I(J)/\kappa\big) E_{\gamma,\omega}(t_0).
+\end{equation}
+Here $C$ is independent of the margin. Neither assertion
+assumes small integrated mass on $J$.
+\end{lemma}
+
+\begin{proof}
+Set $S_j=T_j^+$ if $j\ge1$ and $r\le |J|$. Otherwise take
+$S_j=P_j$. For the first choice use \eqref{eq:pr-across}
+and then \eqref{eq:pr-match}. For the second use
+\eqref{eq:pr-short} with $\mu_j |J|\le1$. Thus
+\begin{equation}\label{eq:pr-piece}
+ \sup_J\|P_jw(t)\|_2
+ \lesssim\|S_jw(t_0)\|_2+(\delta_p+\mathcal I(J))D_j .
+\end{equation}
+
+The ball needs this direct treatment since $p_*(0)=0$.
+The initial terms for the indices using $P_j$ are bounded
+after summation by \eqref{eq:pr-input}. For the others
+$|Z_*|\le1$ and $|p_*(r\xi)|\lesssim\min(b_*^2,b_*^{-2})$
+for $b_*>0$, by smoothness and compact support. Consequently
+\begin{equation}\label{eq:pr-leak}
+ \theta_j\|T_j^+P_l z\|_2\lesssim
+ \theta_l\|P_lz\|_2
+ \begin{cases}
+  2^{-(2-\gamma-\nu_+)(j-l)},&l\le j,\\
+  2^{-(2+\gamma-\nu_-)(l-j)},&l>j .
+ \end{cases}
+\end{equation}
+For $l=0$ only the first line is used with $|\xi|\le2$.
+Both kernels are summable even when $\kappa=0$.
+Expand $w(t_0)=\sum_l P_lw(t_0)$ and use discrete Young
+and \eqref{eq:pr-input}. This bounds all the initial terms
+by $C E_{\gamma,\omega}(t_0)$.
+
+For the last term of \eqref{eq:pr-piece} use
+\begin{equation}\label{eq:pr-error}
+ \frac{\theta_j}{\theta_l}\min(1,\mu_l/\mu_j)
+ \le
+ \begin{cases}
+  2^{-(1-\gamma-\nu_+)(j-l)},&l\le j,\\
+  2^{-(\gamma-\nu_-)(l-j)},&l>j .
+ \end{cases}
+\end{equation}
+The sum in the difference index costs $O(1/\kappa)$.
+This gives $\|(\theta_jD_j)_j\|_{\ell^2}\lesssim
+H_{\gamma,\omega}(J)/\kappa$, proving \eqref{eq:pr-before}.
+Both sums take place after the individual time suprema.
+
+\textbf{First use of small mass.}
+Combining \eqref{eq:pr-before} with \eqref{eq:pr-input}
+on any positive length $I$ starting at either face $s$ gives,
+with $A(I)=H_{\gamma,\omega}(I)+W_{\gamma,\omega}(I)$,
+\[
+ A(I)\le C_0 E_{\gamma,\omega}(s)
+       +C_0\kappa^{-1}(\delta_p+\mathcal I(I))A(I)
+\]
+for fixed $C_0\ge1$. Choose $\varepsilon$ so
+$\delta_p\le\kappa/(4C_0)$. From $t_0$ cut $J$ by the
+continuous accumulated integral of $B^2$ into pieces $I_d$
+of mass at most $\kappa/(4C_0)$, using full increments
+until the final piece. A possible final plateau at the
+last full increment can be joined to that piece. The number
+$n_*$ obeys $1\le n_*\le 1+4C_0\mathcal I(J)/\kappa$,
+taking one piece for zero mass.
+
+Use the same weights on every piece. Recompute the sequences,
+halves and choice of $S_j$ there. For the successive faces
+$t_d,t_{d+1}$ in the direction of iteration we can now absorb,
+giving
+\[
+ E_{\gamma,\omega}(t_{d+1})\le H_{\gamma,\omega}(I_d)
+ \le A(I_d)\le 2C_0 E_{\gamma,\omega}(t_d).
+\]
+The first inequality uses the slope term of $b_l(I_d)$.
+Each supremum on $J$ is bounded by the sum of the corresponding
+suprema on these pieces. By the triangle inequality
+$A(J)\le\sum_{d=0}^{n_*-1} A(I_d)$. Summing the geometric
+bound proves \eqref{eq:pr-after}.
+\end{proof}
+
+\section{The two limiting weights}\label{sec:pr-edge}
+
+The factor $1/\kappa$ in the estimate for the positive sum
+$(\theta_jD_j)_j$ has sharp order. We exhibit the loss on
+exact graphs with arbitrarily small mass. The test concerns
+that majorant alone.
+
+Fix an admissible plane and $0\le\eta\le1/8$.
+Choose $N\ge2$ with $N\eta\le1$, and let $K=4N+2$. Take
+either $a=1-\eta$ or $a=\eta$, with
+\begin{equation}\label{eq:pr-limits}
+ \omega_l=
+ \begin{cases}
+  2^{(a-\gamma)(\min(l,K)-K)},& a=1-\eta,\\
+  2^{(a-\gamma)l},& a=\eta .
+ \end{cases}
+\end{equation}
+Then \eqref{eq:pr-weights} holds for
+$\nu_\pm=(\pm(a-\gamma))_+$ with $\kappa=\eta$.
+Through $l=K$ write $\theta_l=\omega_0\mu_l^a$.
+
+On the initial face take $F(0)=0$. For $l=4,8,\ldots,4N$
+include in $\partial_t F(0)$ a real Schwartz function of
+$L^2$ norm $d\mu_l^{-1-a}$ supported in Fourier space on
+two balls around $\pm\mu_l(1,0,0)$ of radius $c\mu_l$.
+Use their sum as velocity. Take $c$ small and fixed so
+$P_l$ has symbol at least $1/2$ there by continuity.
+Only the blocks $l-1,l,l+1$ can contribute from those balls.
+Thus
+\[
+ E_{\gamma,\omega}(0)\simeq \omega_0d\sqrt N,\qquad
+ b_l(J)\gtrsim d\mu_l^{-a}\quad(l=4,8,\ldots,4N).
+\]
+
+Choose $d>0$ sufficiently small at this $N$. The data are
+compatible and supported within frequency radius $2^K$.
+The series of the \href{frame.tex}{frame estimate, Section 3.1}
+gives an exact smooth timelike graph on a positive interval
+starting at zero, with $E$ as small as desired. By the
+one-slice reconstruction equivalence with $E_{\gamma,\omega}(0)$
+we may shorten this interval to ensure
+$H_{\gamma,\omega}(J)\lesssim\omega_0d\sqrt N$ and arbitrarily
+small mass. Indeed continuity in high Sobolev norms of
+$q,\partial q$ gives a summable majorant for the squared
+block suprema on the initial interval, so the sums converge
+to the single-slice values.
+
+If $a=1-\eta$, each selected $l\le j\le K$ contributes at
+least $c_1\omega_0d\,2^{-\eta(j-l)}$ to $\theta_jD_j$.
+If $a=\eta$, each selected $l\ge j$ contributes at least
+$c_1\omega_0d\,2^{-\eta(l-j)}$. These factors are bounded
+below uniformly since $K\eta\le5$. Use $3N\le j\le4N$
+in the first case and $1\le j\le N$ in the second. Thus
+\begin{equation}\label{eq:pr-loss}
+ \|(\theta_jD_j)_j\|_{\ell^2}\gtrsim
+       N H_{\gamma,\omega}(J).
+\end{equation}
+Take $N=\lfloor1/\eta\rfloor$ for $\eta>0$ and arbitrary
+$N$ for $\eta=0$. The upper limiting test varies the cap $K$
+on the growing weights. None of these lower bounds forces
+the same growth of a signed norm change. Short pieces can
+also gain the time factor in \eqref{eq:pr-short}.
+
+\section{Consequences and remaining estimate}\label{sec:pr-next}
+
+Fix $k\ge0$ and $\omega_l=2^{-\nu|l-k|}$ with $0<\nu<1-\gamma$.
+By \eqref{eq:pr-after} we have uniformly in $k$
+\begin{equation}\label{eq:pr-env}
+ \mu_k^\gamma\big(b_k(J)+\sup_J\|P_kw\|_2\big)
+ \lesssim e^{C\mathcal I(J)/\kappa}
+ \left(\sum_l2^{-2\nu|l-k|}\mu_l^{2+2\gamma}\|q_l(t_0)\|_2^2\right)^{1/2}
+\end{equation}
+with $\kappa=1-\gamma-\nu$. The same right side times
+$C/\sqrt{\kappa}$ controls $\mu_k^\gamma D_k$ by
+Cauchy--Schwarz on the $k$th row of \eqref{eq:pr-error}.
+
+For any fixed $0<a<1$ we can change the order in the
+sequence norms while keeping the original smallness hypothesis
+at $1+\gamma$. More precisely,
+\begin{equation}\label{eq:pr-shift}
+ H_{a,1}(J)+W_{a,1}(J)
+ \lesssim_a e^{C_a\mathcal I(J)}\|q(t_0)\|_{H^{1+a}} .
+\end{equation}
+Take $\nu_\pm=(\pm(a-\gamma))_+$, so
+$\kappa\ge\min(a,1-a,1/4)$. For $a\le\gamma$ take
+$\omega_l=2^{(a-\gamma)l}$. For $a>\gamma$ take
+$\omega_l=2^{(a-\gamma)(\min(l,K)-K)}$ and multiply
+\eqref{eq:pr-after} by $2^{(a-\gamma)K}$. Pass to the limit
+by monotone convergence and use the spatial square function
+equivalence by finite overlap. In both cases the permissible
+smallness of $E$ may depend on $a$.
+
+For unit weights the margin is at least $1/4$.
+To close an estimate from small data on the given graph for
+$\gamma>2/3$, it remains to improve a bound such as
+$\mathcal I(J)\le1$ under the same slope bootstrap. In these
+variables the quantity to control is exactly
+\[
+ \mathcal I(J)=\sum_j\mu_j\|P_jq\|_{L^2_JL^\infty_x}^2 .
+\]
+The partition above only propagates energy for a given value
+of this integral. It supplies neither dispersion nor a count
+of the intervals on which a scalar comparison is accurate.
+Construction and comparison of different graphs are separate.
+\end{document}

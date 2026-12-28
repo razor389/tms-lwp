@@ -1,0 +1,203 @@
+\section{Energy for the linearized equation}\label{sec:jacobian}
+
+The main difficulty in \eqref{eq:jacobi} is the product of two
+derivatives of $q$ at frequencies much higher than the height
+they multiply. The normal itself solves the Jacobi equation.
+We pair it with a normal computed at the frequency of each
+input. The latter changes slowly, while the pairing differs
+from one to second order in the discarded tail.
+
+\begin{proposition}\label{prop:jacobi}
+On a smooth exact timelike graph let $q=dF$ be smooth
+Sobolev on $J$ as in Section~\ref{sec:requirements}. Suppose
+$E=\|q(t_*)\|_{H^{4/3}}$ is sufficiently small at either
+face $t_*$ of $J$. For every smooth Sobolev scalar
+$v$ and every $s\in J$,
+\begin{equation}\label{eq:forced}
+ \sup_J\|v[t]\|_{\cH^1}\lesssim
+          \|v[s]\|_{\cH^1}+\|P_Vv\|_{1,2}.
+\end{equation}
+\end{proposition}
+
+\subsection{Pairing normals}\label{sec:pairing}
+Put $s_j=S_jq$, $\nu^j=\nu(s_j)$ and
+\begin{equation}\label{eq:nupair}
+ W_j=\nu-\nu^j,\qquad h_j=\langle\nu,\nu^j\rangle=1+r_j,\qquad
+ r_j=-\tfrac12\langle W_j,W_j\rangle .
+\end{equation}
+Both normals have squared length one. The truncated slope
+stays in the coordinate neighborhood by the uniform kernel
+bound. Only the exact metric is used for contractions of
+derivative indices, in particular
+$H\langle dU,dV\rangle=H^{\alpha\beta}
+\langle\partial_\alpha U,\partial_\beta V\rangle$.
+By \eqref{eq:normal} and the product rule,
+\begin{equation}\label{eq:jcancel}
+\begin{aligned}
+ R_j&=(\wave+\mathcal V)h_j\\
+    &=2H\langle d\nu,d\nu^j\rangle+\langle\nu,\wave\nu^j\rangle\\
+    &=H\langle d\nu^j,d\nu^j\rangle+
+      2H\langle dW_j,d\nu^j\rangle+\langle W_j,\wave\nu^j\rangle .
+\end{aligned}
+\end{equation}
+The last equality uses
+$\langle\nu^j,\wave\nu^j\rangle=-H\langle d\nu^j,d\nu^j\rangle$.
+The product of two derivatives of $W_j$ has disappeared.
+
+\subsection{Bounds for the two normals}\label{sec:jbounds}
+Use the sequence in \eqref{eq:seq} and set
+\[
+ c_j=2^{-j/6}E+\sum_{l\ge0}2^{-|j-l|/6}b_l,\qquad
+ \sum_j c_j^2\lesssim E^2 .
+\]
+Here and below $\lambda=\mu_j$, including $\lambda=1$.
+Bernstein and the first line of \eqref{eq:seq} give
+\begin{equation}\label{eq:dq}
+ \|\partial q\|_{\infty,2}+\|\partial q\|_{\infty,8/3}
+       \lesssim\sum_l(1+\mu_l^{1/4})\mu_l^{-1/3}b_l\lesssim E .
+\end{equation}
+Summing \eqref{eq:seq} over $l>j$ for the tails and
+$l\le j$ for the truncated derivative gives
+\begin{equation}\label{eq:jtails}
+\begin{aligned}
+ \|W_j\|_{\infty,\infty}+\|dW_j\|_{\infty,2}
+                  &\lesssim\lambda^{-1/3}c_j,\\
+ \|W_j\|_{2,\infty}&\lesssim\lambda^{-1/2}c_j,\qquad
+ \|d\nu^j\|_{2,\infty}\lesssim\lambda^{1/2}c_j .
+\end{aligned}
+\end{equation}
+Indeed the same estimates hold first for $q-s_j$ and $\partial s_j$,
+using $\|q_l\|_{\infty,\infty}\lesssim\mu_l\|q_l\|_{\infty,2}$.
+Passing to the normals costs bounded derivatives of the normal
+map and, in $dW_j$, an additional product bounded by
+$C\|q-s_j\|_{\infty,\infty}\|\partial s_j\|_{\infty,2}$.
+
+We next prove
+\begin{equation}\label{eq:jsecond}
+             \|\wave\nu^j\|_{\infty,2}\lesssim\lambda^{2/3}c_j .
+\end{equation}
+If at least one derivative is spatial, two derivatives of
+$s_j$ cost $\sum_{l\le j}\mu_l^{2/3} b_l$ in this norm.
+For the remaining entry differentiate the exact equation
+\eqref{eq:solved} before truncating. With $A^i=A^i(q)$,
+\begin{equation}\label{eq:jtime}
+ \partial_t^2s_j=\partial_i S_j(A^i\partial_t q)
+   +S_j\big((\partial_t A^i)\partial_i q
+                     -(\partial_i A^i)\partial_t q\big).
+\end{equation}
+For $Z_l=\partial_t q_l$ we have at fixed time
+\[
+ \|\partial_i S_j(A^i Z_l)\|_2
+           \lesssim\min(\lambda,\mu_l)\|Z_l\|_2 .
+\]
+Differentiate the kernel for the first bound. For the second
+differentiate the product and use $\|\partial_x A^i\|_2\lesssim E$
+and $\|Z_l\|_\infty\lesssim\mu_l\|Z_l\|_2$. The resulting sum
+is bounded by $C\lambda^{2/3}c_j$, also for $l>j$.
+Each remaining product in \eqref{eq:jtime} costs
+$CE^2$ in $L^\infty_tL^{4/3}_x$ by \eqref{eq:dq}, followed
+by $\lambda^{1/2}$ at the output. For the chain rule use
+$\|\partial s_j\|_{\infty,4}\lesssim\lambda^{1/4}E$.
+Since $\lambda^{1/2}E^2\le\lambda^{2/3}c_j$ for $E\le1$,
+harmonicity gives \eqref{eq:jsecond}.
+
+\subsection{Inverting the correction}\label{sec:jinvert}
+Write $w=av$. At each time $\|w[t]\|_{\cH^1}\simeq
+\|v[t]\|_{\cH^1}$, including the term $a_tv$.
+Indeed $a,a^{-1}$ are bounded with derivatives in $L^{8/3}$
+by \eqref{eq:dq}, and $H^1\subset L^8$ by summing
+$\mu_l^{3/4}\|v_l\|_2$. Solve for $y$ in
+\begin{equation}\label{eq:jchange}
+       w=\mathcal A y=\sum_{j\ge0} h_j P_jy
+                       =y+\sum_{j\ge0} r_j P_jy .
+\end{equation}
+The coefficient multiplies after the spatial projection.
+From \eqref{eq:nupair} and \eqref{eq:jtails},
+\begin{equation}\label{eq:jcoeff}
+\begin{aligned}
+ \|r_j\|_{\infty,\infty}+\|dr_j\|_{\infty,2}
+       &\lesssim\lambda^{-2/3}c_j^2,\\
+ \|r_j\|_{1,\infty}&\lesssim\lambda^{-1}c_j^2,\qquad
+ \|dr_j\|_{2,2}\lesssim\lambda^{-5/6}c_j^2 .
+\end{aligned}
+\end{equation}
+Thus $\mathcal A-1$ has norm $O(E^2)$ on $L^2$.
+The same holds for the difference from the identity of
+\[
+   (y,y_t)\longmapsto
+       (\mathcal A y,\mathcal A y_t+(\partial_t\mathcal A)y)
+\]
+on $\cH^1$, since $\|y_j\|_\infty\lesssim\lambda\|y_j\|_2
+\lesssim\|y\|_{H^1}$ when a derivative hits $r_j$.
+Both maps are invertible by geometric series. On each fixed
+smooth graph, all derivatives of $r_j$ decay in $L^\infty$
+faster than any power of $\lambda$ by the smooth Fourier
+tails. Hence $\mathcal A-1$ and its time derivatives map
+$L^2$ to every $H^m$. The $L^2$ inverse is smooth in time
+by differentiation of the inverse identity. Substitution
+in $y=w-(\mathcal A-1)y$ gives smooth Sobolev regularity,
+and $\|y[t]\|_{\cH^1}\simeq\|v[t]\|_{\cH^1}$ uniformly.
+
+\subsection{Summing the errors}\label{sec:jsum}
+Set $f=Py$, $G=a^{-1}P_Vv$ and $Y=\mathcal Y(y)$.
+Substitution of \eqref{eq:jchange} into \eqref{eq:jacobi}
+gives the exact identity
+\begin{equation}\label{eq:jerrors}
+ G-f=\varrho\sum_{j\ge0}\left(
+        r_j\wave y_j+2H(dr_j,dy_j)+R_jy_j\right).
+\end{equation}
+The smoothness just proved justifies the differentiated sums.
+
+Consider first the last two terms. In $L^1_tL^2_x$ their
+costs, divided by the common bound $C c_j^2Y$, are given by
+\begin{equation}\label{eq:jpowers}
+\begin{aligned}
+ |d\nu^j|^2 |y_j|&\quad \lambda^{1/2+1/2-1},\\
+ |dW_j|\,|d\nu^j|\,|y_j|&\quad \lambda^{-1/3+1/2-1/6},\\
+ |W_j|\,|\wave\nu^j|\,|y_j|&\quad \lambda^{-1/2+2/3-1/6},\\
+ |dr_j|\,|dy_j|&\quad \lambda^{-5/6+5/6}.
+\end{aligned}
+\end{equation}
+The first line uses $\|y_j\|_{\infty,2}\lesssim\lambda^{-1}Y$
+and the two $L^2_tL^\infty_x$ factors in \eqref{eq:jtails}.
+For the next two use \eqref{eq:jtails}, \eqref{eq:jsecond}
+and $\|y_j\|_{2,\infty}\le\lambda^{-1/6}Y$. The last uses
+\eqref{eq:jcoeff} and $\|dy_j\|_{2,\infty}\le\lambda^{5/6}Y$.
+In each line the two time square norms pair by Cauchy--Schwarz.
+Every power of $\lambda$ is zero. Summability comes from
+the two factors of $c_j$.
+
+It remains to estimate the first term of \eqref{eq:jerrors}.
+The issue is $\partial_t^2 y_j$. On the full input,
+\[
+ \partial_t^2 y=(\varrho H^{00})^{-1}f+
+       M^{i\beta}\partial_i\partial_\beta y,\qquad
+ M^{i0}=-2H^{i0}/H^{00},\qquad M^{il}=-H^{il}/H^{00}
+\]
+for spatial $i,l$. Project only now. For any such coefficient
+$M$ and $L^2$ input $U$, at fixed time
+\[
+ \|P_j(M\partial_i U)\|_2
+ \lesssim\lambda\big(\|M\|_\infty+\|\partial_i M\|_2\big)\|U\|_2 .
+\]
+Indeed write the product as $\partial_i(MU)-(\partial_iM)U$.
+The second term uses the kernel bound from $L^1$ to $L^2$
+in dimension two. This includes all high inputs returning
+to the ball. Since $\|\partial_i M\|_2\lesssim E$,
+\[
+ \|\wave y_j(t)\|_2
+       \lesssim\|f(t)\|_2+\lambda\|dy(t)\|_2 .
+\]
+Here the entries with a spatial derivative are estimated
+directly on $dy_j$. Multiplication by $r_j$ uses
+$\|r_j\|_{\infty,\infty}$ for the first term and
+$\|r_j\|_{1,\infty}$ for the second. By \eqref{eq:jcoeff}
+this costs at most $C c_j^2(\|f\|_{1,2}+Y)$ in $L^1_tL^2_x$.
+Thus
+\[
+ \|f\|_{1,2}\le\|G\|_{1,2}+CE^2(\|f\|_{1,2}+Y).
+\]
+Apply \eqref{eq:scalar} and take $E$ small enough that the
+resulting coefficient of $\|f\|_{1,2}$ is below $1/2$.
+The trace equivalences and boundedness of $a^{-1}$ now prove
+Proposition~\ref{prop:jacobi}.

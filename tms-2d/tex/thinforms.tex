@@ -1,0 +1,722 @@
+\section{The equations for the thin averages}\label{sec:thinforms}
+
+We prove \eqref{eq:tcnext}. The loss in the divergence
+and curl is sharp. For the energy there is a distinction
+between the variation of the mass and that of its square
+root. The former admits a bound independent of the thickness.
+
+Use the normalized harmonic graph of Section~\ref{sec:reconstruction}
+with $E\le e_*$, $\mathcal I(J)\le1$, $0<|J|\le1$. Assume
+$0<\eta<1/16$ and $E(|\ell_0|+E)\le c\eta$.
+Take $j\in\mathcal A=\{j\ge1:8\eta r_j\le|J|\}$,
+$r=r_j=2^{-j}$ and $d=\eta r$. Use $\iota=1$ on the
+earlier closed half, $\iota=-1$ on the later half and
+both separately at the midpoint. Write
+\[
+ V_{ab}=\mathcal T_j^\iota w_{ab},\quad
+ G_b=G_{j,b}^\iota=V_{ab}e^a,\quad
+ f_b=\bD^\alpha G_{b,\alpha},\quad
+ \Omega_{ca,b}=dG_b(e_c,e_a).
+\]
+Here $w_{ab}=\Theta(e_a,e_b)$, $e^a$ is the full dual
+coframe and $\mathcal T=\mathcal T_j^\iota$ is the
+operator of Section~\ref{sec:thinaverage}. Set
+$Z_j^\iota=\sum_b\|\mathcal L G_b\|_{L^1(J^\iota,L^2_x)}$.
+
+\begin{proposition}\label{prop:thinforms}
+With $D_l=\mathfrak d(r_l)$, $I_l$ and $p_n$ as in
+\eqref{eq:trmodulus}, \eqref{eq:tcweights} and
+\eqref{eq:tcsum}, we have
+\begin{equation}\label{eq:tfsource}
+\begin{aligned}
+ \sup_{J^\iota}\|V\|_2&\lesssim D_j,\\
+ Z_j^\iota&\lesssim\mathcal I(J)D_j+
+                 I_j\sum_{l>j}I_l p_{l-j}D_l
+           \lesssim\eta^{-1/2}\mathcal I(J)D_j,\\
+ \|(\mu_j^\sigma Z_j^\iota)_{j\in\mathcal A}\|_{\ell^2}
+      &\lesssim\max(1,\eta^{\sigma-1/2})\mathcal I(J)H_\sigma .
+\end{aligned}
+\end{equation}
+Constants are uniform for $1/3\le\sigma\le7/8$, both
+signs and all higher norms, with fixed profiles, cutoffs
+and plane bounds. We use positive norms with $dt,dx$.
+\end{proposition}
+
+\subsection{The source of each column}\label{sec:tfidentity}
+
+Let $\bD_{e_c}e_a=e_d A_{ca}^{\,d}$ and
+$C_{ca}^{\,d}=A_{ca}^{\,d}-A_{ac}^{\,d}$. Denote by
+$\mathcal P$ the $m^{ca}$ trace and the difference in
+$c,a$ in Section~\ref{sec:formcurl}. The tensor
+$(\bD_{e_c}\Theta)(e_a,e_b)$ is symmetric and trace
+free in $c,a$. Differentiating the two slots gives
+\begin{equation}\label{eq:tfslots}
+ \mathcal S_b=\mathcal P(e_c w_{ab})
+       =\mathcal P(A_{ca}^{\,d}w_{db}+A_{cb}^{\,d}w_{ad}).
+\end{equation}
+At the center $P=(t,x)$ the column index $b$ is fixed.
+Thus
+\[
+\begin{aligned}
+ f_b&=m^{ca}(e_c V_{ab}-A_{ca}^{\,d}V_{db}),\\
+ \Omega_{ca,b}&=e_c V_{ab}-e_a V_{cb}-C_{ca}^{\,d}V_{db}.
+\end{aligned}
+\]
+Commuting just the scalar derivatives, we obtain
+\begin{equation}\label{eq:tfidentity}
+ (\mathcal L G_b)_e=\mathcal T\mathcal S_b
+       +\mathcal P([e_c,\mathcal T]w_{ab})
+       -\mathcal P(A_{ca}^{\,d}(P)V_{db}).
+\end{equation}
+This recovers \eqref{eq:formcomm} for the thin profiles.
+
+In particular $m^{ca}A_{ca}^{\,d}=-m^{dc}\Div_{\bg}e_c$
+by \eqref{eq:tracecomm}. The trace correction at $P$
+has a plus sign. At $R=(s,y)$ the first slot in
+\eqref{eq:tfslots} cancels the divergence term of
+\eqref{eq:tckernel} in the trace. That kernel uses
+$dV_{\bg}(R)=\varrho(R)\,ds\,dy=n\,ds\,d\mu_g$
+once, and includes the derivative of the mass quotient.
+For the estimates we keep the entire source and the
+entire commutator separately. Both operators then permit
+subtraction of a constant.
+
+\subsection{Trace and summation}\label{sec:tfsum}
+
+Both $w$ and $V$ are symmetric, with $w_{00}=w_{11}+w_{22}$
+and $V_{00}=V_{11}+V_{22}$ by the solved time equation
+and scalar averaging. Consequently
+\begin{equation}\label{eq:tftrace}
+ f_b=m^{ca}\Omega_{cb,a}
+       +m^{ca}(A_{cb}^{\,d} V_{da}-A_{ca}^{\,d} V_{db}).
+\end{equation}
+Indeed $m^{ca}e_b V_{ca}=0$ and
+$m^{ca}A_{bc}^{\,d}V_{da}=0$ by metric compatibility.
+In particular $f_0=-\sum_i\Omega_{0i,i}+O(B^2|V|)$.
+The cyclic sum of $\Omega_{ca,b}$ over $c,a,b$ equals
+the cyclic sum of $-C_{ca}^{\,d}V_{db}$.
+
+To prove Proposition~\ref{prop:thinforms}, use
+\eqref{eq:thinaverage} with $w$ and $\mathcal S_b$.
+At fixed $h=(\tau,z)=R-P$ in \eqref{eq:thinsupport}
+apply \eqref{eq:trbounds} on $J$, restricting the
+source integral to $J^\iota\cap(J-\tau)$ before integrating
+in $h$. This gives the first line of \eqref{eq:tfsource}
+at every time and a cost $C\mathcal I(J)D_j$ for the
+first term of \eqref{eq:tfidentity}. The last term has
+the same bound by \eqref{eq:fullframe}. For each actual
+component in the middle term use \eqref{eq:tcsum}.
+Since $D_l\le D_j$ for $l>j$, summing $p_n$ gives the
+single radius estimate.
+
+For the square sum bound the weighted tail by
+\[
+ \max(1,\eta^{\sigma-1/2}) I_j\sum_l I_l\mu_l^\sigma D_l .
+\]
+Use Cauchy--Schwarz in $l$ and then sum the squares in
+$j$ by \eqref{eq:tcweights} and \eqref{eq:trbounds}.
+This includes $\sigma=1/2$. The kernels have locally
+uniform compact support strictly inside $J$ in $R$ and
+$m_{\psi_0}\ge1/2$. Thus $G_b$ is locally $C^1$ up to
+each face with one-sided derivatives. Every trace is
+in $L^2_x$. Proposition~\ref{prop:formenergy} applies
+from any such trace on the chosen half.
+
+\subsection{The mass of the averaged forms}\label{sec:tfenergy}
+
+Let $S[G_b]$ be the stress tensor of
+Section~\ref{sec:formstress}. Define
+\begin{equation}\label{eq:tfmass}
+ \mathcal E_j^\iota(t)=\sum_b\int_{\Sigma_t}S[G_b](T,e_0)\,d\mu_g
+                       \simeq \|V(t)\|_2^2 .
+\end{equation}
+We sum the three energies with positive signs. Write $\mathcal L G$ for
+the array of sources and $\operatorname{Var}$ for total
+variation on $J^\iota$.
+
+\begin{proposition}\label{prop:tfenergy}
+Under the same assumptions,
+\begin{equation}\label{eq:tfenergy}
+\begin{aligned}
+ \int_{J^\iota}\int_{\mathbb R^2}|V|\,|\mathcal L G|\,dx\,dt
+      +\operatorname{Var}\mathcal E_j^\iota
+     &\lesssim\mathcal I(J)D_j^2,\\
+ \sum_{j\in\mathcal A}\mu_j^{2\sigma}\operatorname{Var}\mathcal E_j^\iota
+     &\lesssim\mathcal I(J)H_\sigma^2,\\
+ \operatorname{Var}\sqrt{\mathcal E_j^\iota}
+     &\lesssim Z_j^\iota+\mathcal I(J)D_j .
+\end{aligned}
+\end{equation}
+\end{proposition}
+
+The first line uses absolute values after averaging,
+even before summing the source contractions. The key
+is the following decomposition on $J^\iota$,
+\begin{equation}\label{eq:tfsplit}
+\begin{aligned}
+ (\mathcal L G)_e&=\mathcal R+\mathcal U,\\
+ \|\mathcal R\|_{L^1_t L^2_x}&\lesssim\mathcal I(J)D_j,\qquad
+ \|\mathcal U\|_{L^2_t L^1_x}\lesssim r^{1/2} I_j D_j^2,\\
+ \|V\|_{L^2_t L^\infty_x}&\lesssim r^{-1/2} I_j .
+\end{aligned}
+\end{equation}
+The change of space norm in the second term allows us
+to integrate the differentiated time profile by parts
+at every frequency above $1/r$.
+
+\subsection{A supremum bound and the upper frequencies}\label{sec:tfhigh}
+
+Use the notation of \eqref{eq:tckernel}. Set
+\[
+ L_j(t)=d^{-1}\int_{d/2}^{3d}\Lambda_j(t+\iota v)\,dv,\qquad
+ \|L_j\|_{L^2(J^\iota)}\lesssim r^{-1/2} I_j .
+\]
+Indeed the translated times are in $J$ and the interval
+of integration has length $O(d)$. We claim
+$\|V(t)\|_\infty\lesssim L_j(t)$.
+As in Lemma~\ref{lem:tctest} write a component
+$w=A^i\partial_i q$, where $\|\partial A^i\|_2+
+\|\partial\varrho\|_2\lesssim E$ on each slice.
+The part with $\partial_i s_j$ is bounded by
+$C\Lambda_j(s)$. For $Q^+=q-s_j$ use
+\[
+ \|Q^+(s)\|_\infty\le r\Lambda_j(s),\qquad
+ |K|+r|\partial_y K|\lesssim1
+\]
+by \eqref{eq:blocktime} and \eqref{eq:massK}.
+Integrate by parts in $y$ against $r^{-2}K\varrho A^i$.
+The integral of the absolute derivative is bounded by
+$C/r$ since the integral of $|\partial_y(\varrho A^i)|$
+over the spatial ball costs $C r E$. Integration in
+$s$ gives the claim.
+
+For each $c$ put $\xi=\Xi_c^0$ and
+$\xi^+=\sum_{l>j}\xi_l$ in \eqref{eq:tcproj}.
+At fixed $h$ on the box, with $\partial_R$ taken first
+at fixed $P$, we have
+\begin{equation}\label{eq:tftail}
+ r^{-1}\|\xi^+\|_{L^2_x}+\|\partial_R\xi^+\|_{L^2_x}
+      +\|\xi^+\|_{L^\infty_x}\lesssim\Lambda_j(s)D_j .
+\end{equation}
+In fact \eqref{eq:tcrow}--\eqref{eq:tcinc} give the
+majorant $C\Lambda_j(s)(|q_l(R)|+\mu_l^{-1}|\partial q_l(R)|)$
+for $|\xi_l|+\mu_l^{-1}|\partial_R\xi_l|$.
+Use \eqref{eq:reconnorm} and spatial Bernstein on these
+inputs, then $\sum_{l>j}b_l\le D_j$.
+
+\subsection{The spatial integral of the source}\label{sec:tfintegral}
+
+In \eqref{eq:tfidentity} put the two terms outside the
+commutator into $\mathcal R$. There also put the last
+three terms of \eqref{eq:tckernel} and the two remainders
+of \eqref{eq:tctime}, using $\delta_h w$ throughout the
+commutator. They cost $C\mathcal I(J)D_j$ since
+$\sum_{l\ge j}|\xi_l|\lesssim\mathcal W=B(t)^2+B(s)^2$.
+In the term with $r\partial_s K$, put the part with
+$\xi_j$ into $\mathcal R$ by Sections~\ref{sec:tctime}
+and~\ref{sec:tcsum}. This leaves for $\mathcal U$
+the traces and differences of terms of the form
+\begin{equation}\label{eq:tfu}
+ -\frac r{d r^2}\int K\,
+      \partial_s\big(\xi^+\varrho(R)(w(R)-w(P))\big)\,ds\,dy .
+\end{equation}
+We integrated in $s$ at fixed $P,y$ with no boundary
+term. No split at $1/d$ was used.
+
+We bound the inner spatial integral with factor $r^{-2}$
+in $L^1_x$ at fixed $t,s$. When the derivative hits
+$\xi^+$ or $\varrho$, the cost is at most
+$C\Lambda_j(s)D_j^2$. Indeed at each fixed $z=y-x$
+use \eqref{eq:tftail}, $\|\partial_s\varrho\|_2\lesssim E$
+and $\|\delta_h w\|_2\lesssim D_j$, then integrate in $z$.
+For $\partial_s w$ split at $j$ as in Lemma~\ref{lem:tctest}.
+The low derivative $\partial_s(A^i\partial_i s_j)$ costs
+$C r^{-1}D_j$ in $L^2_y$, paid for by $\|\xi^+\|_2$.
+For the upper part write
+\[
+ \partial_s(A^i\partial_i Q^+)
+ =(\partial_s A^i)\partial_i Q^+
+  -(\partial_i A^i)\partial_s Q^+
+  +\partial_i(A^i\partial_s Q^+).
+\]
+The first two terms have $L^1_y$ norm at most $CE D_j$.
+Use $\|\xi^+\|_\infty$ for these terms.
+
+\subsection{Contraction with the current}\label{sec:tfcurrent}
+
+Integrate the last spatial divergence by parts in $y$
+before putting $y=x+z$. At fixed $h$,
+\[
+ \|\partial_y(K\xi^+\varrho)\|_{L^2_x}
+          \lesssim\Lambda_j(s)D_j
+\]
+by \eqref{eq:tftail} and \eqref{eq:massK}.
+Pair with $\|\partial_s Q^+\|_2\le D_j$. This proves
+the same $L^1_x$ bound for the remaining spatial integral,
+including all products returning to low output. The
+estimates are summable on the inputs and justify the
+limit of the partial frame sums. Thus
+\[
+ \|\mathcal U(t)\|_1\lesssim r L_j(t)D_j^2 .
+\]
+This proves \eqref{eq:tfsplit}. Pair $\mathcal R$ with
+$V$ in $L^\infty_t L^2_x$ and $\mathcal U$ with $V$
+in $L^2_t L^\infty_x$. Since $I_j^2\lesssim\mathcal I(J)$,
+we get the absolute integral in \eqref{eq:tfenergy}.
+
+By \eqref{eq:stressdiv} and the spatial limit of
+Section~\ref{sec:formtails}, the mass is absolutely
+continuous with derivative in increasing time
+\begin{equation}\label{eq:tfsigned}
+ (\mathcal E_j^\iota)'=
+ \int\varrho\sum_b\left(-f_b V_{0b}
+       +\sum_i V_{ib}\Omega_{0i,b}
+       -\tfrac12 S[G_b]^{\alpha\beta}{}^{(e_0)}\pi_{\alpha\beta}
+                      \right)dx .
+\end{equation}
+The deformation term costs $C B(t)^2 D_j^2$ by
+\eqref{eq:fullframe} and \eqref{eq:tfsource}. Integrate
+the absolute bound, then use \eqref{eq:trbounds} for
+the sum of the variations. Finally divide the derivative
+by $2\sqrt{\mathcal E_j^\iota+\epsilon}$, $\epsilon>0$.
+By \eqref{eq:tfmass} its absolute value after division is
+bounded by $C(\|\mathcal L G(t)\|_2+B(t)^2 D_j)$.
+Integrate and pass to the limit on each partition to
+complete the proof of Proposition~\ref{prop:tfenergy}.
+
+\subsection{Which components can lose a power}\label{sec:tfspatial}
+
+We can localize the possible loss in \eqref{eq:tfsource}.
+In the following proposition all components are in the
+full frame. The spatial columns need not be tangent to
+the slices.
+
+\begin{proposition}\label{prop:tfspatial}
+For $i,k=1,2$ and $b=0,1,2$ on each $J^\iota$,
+\begin{equation}\label{eq:tfspatial}
+ \|(f_i,\Omega_{12,b},\Omega_{0i,0},
+       \Omega_{0i,k}-\Omega_{0k,i})\|_{L^1_tL^2_x}
+             \lesssim\mathcal I(J)D_j .
+\end{equation}
+\end{proposition}
+
+Only the first term in \eqref{eq:tckernel} requires
+attention. In this term set $\xi_c=\Xi_c^0$ with $c$
+now a frame index. At fixed $P$ form tensors at $R$ by
+\[
+ \zeta=\xi_c e^c,\qquad W=(w_{ab}(R)-w_{ab}(P))e^a\otimes e^b .
+\]
+All derivatives below act in $R$. Put
+$\gamma=(\pi_P\nu_{q(R)})^0$. We have
+\begin{equation}\label{eq:tfhessian}
+ r(\bD_{e_c}\zeta)(e_a)=\gamma w_{ca}(R)+O(\mathcal W),
+       \qquad |\gamma|\lesssim r\Lambda_j(s).
+\end{equation}
+Indeed $r\zeta=d_R(r\vartheta^0)+H_c^0 e^c$ by
+\eqref{eq:masscolumn}. The graph Hessian is
+$\bD^2 X=(Z-E_q U_q)\partial q=\nu_q\Theta$ by \eqref{eq:normalized}.
+This gives the first term, with the bound from
+\eqref{eq:projectnormal} and \eqref{eq:tcvariation}.
+The $H_c$ are bounded and
+\[
+ |\partial_R H_c|\lesssim|\mathsf A_j(P)|
+           +|\partial s_j(P)|\,|q(R)-s_j(P)|\lesssim\mathcal W
+\]
+by \eqref{eq:thinlow} and \eqref{eq:tcvariation}.
+Use \eqref{eq:fullframe} on $e^c$. In particular
+$r|d_R\zeta|\lesssim\mathcal W$ by symmetry.
+
+\subsection{The spatial curl}\label{sec:tfdifferential}
+
+In addition to $|\zeta|\lesssim\mathcal W$ and
+$r|\zeta|\lesssim1$ from \eqref{eq:thinmain}, at fixed
+$h$ we have for $A=P,R$
+\begin{equation}\label{eq:tfzetaproduct}
+ \|\zeta\|_{L^2_x}\lesssim E,\qquad
+ r\|\,|\zeta|\,|w(A)|\,\|_{L^2_x}\lesssim D_j .
+\end{equation}
+Indeed $\|\partial\pi_P\|_2+\|\partial\bar e\|_2\lesssim E$
+by the frame calculation of Lemma~\ref{lem:tctest}.
+Differentiate \eqref{eq:thinresolve} simultaneously.
+The projection derivative multiplies a chord of size
+$O(r)$ and $\bar e(R)-\bar e(P)$ costs $C r E$ in
+$L^2_x$ by integration along the segment. For the second
+bound split $w(A)$ at $j$ as before. The part with
+$\partial s_j$ has supremum at most $C\mu_j D_j$ by
+Bernstein. The other part costs $C D_j$ in $L^2$.
+
+For the curl at column $b$ set
+$\omega_b=W_{ab}e^a$ and $\Phi_b=\zeta\wedge\omega_b$.
+By \eqref{eq:codazziform} and differentiation of the
+coframe on the subtracted term,
+\[
+ |d_R\omega_b|\lesssim B(s)^2(|w(R)|+|w(P)|).
+\]
+Thus at fixed $h$, using \eqref{eq:trbounds},
+\begin{equation}\label{eq:tfexterior}
+ |\Phi_b|\lesssim\mathcal W|\delta_h w|,\qquad
+ r\|d_R\Phi_b\|_{L^2_x}\lesssim\mathcal W D_j .
+\end{equation}
+In the differentiated profile the factor for the
+spatial curl is $\Phi_b(e_1,e_2)$. Since $|e_i^0|\lesssim\eta$
+for $i=1,2$ by passage to the full frame in \eqref{eq:thinrow},
+we can use just the coordinate spatial component times
+the spatial minor. The error $O(\eta|\Phi_b|)$ pays
+for $\eta^{-1}$ directly.
+
+\subsection{Exterior differentiation in the integral}\label{sec:tfexterior}
+
+Use \eqref{eq:tctime}. Its two remainders cost
+$C\mathcal I(J)D_j$ by \eqref{eq:tfexterior}. For
+$r\partial_s K$ integrate by parts at fixed $P,y$.
+In coordinate components, suppressing $b$, use
+\begin{equation}\label{eq:tfcurl}
+ \partial_s\Phi_{12}=(d_R\Phi)_{012}
+             +\partial_{y^1}\Phi_{02}-\partial_{y^2}\Phi_{01}.
+\end{equation}
+Integrate the spatial derivatives by parts as well.
+When a derivative hits the spatial minor or the density,
+the resulting coefficient $a(R)$ satisfies
+$\|a(s)\|_2\lesssim E$. Then
+\[
+ \left\|r^{-2}\int_{|y-x|\le r}|a(R)|\,|\Phi(P,R)|\,dy
+                        \right\|_{L^2_x}
+        \lesssim r^{-1}E\mathcal W D_j
+\]
+by the same spatial Cauchy--Schwarz argument as in
+\eqref{eq:tcdensity}. Otherwise use $r|\partial_y K|\lesssim1$
+or the second bound of \eqref{eq:tfexterior}. In each
+case the cost with the prefactor $r$ is $C\mathcal W D_j$.
+Integrate with $ds/d$ on the box and then in $t$.
+This proves the bound for $\Omega_{12,b}$.
+
+For $f_i$ use instead the one-form $U$ with frame
+components $U_b=\xi^a W_{ab}$, raising by $m$. Again
+$|U|\lesssim\mathcal W|\delta_h w|$. We can replace
+$U(e_i)$ by $e_i^k U(\partial_{y^k})$ with error
+$O(\eta|U|)$. Repeat the preceding argument using
+$\partial_s U_k=(d_R U)_{0k}+\partial_{y^k}U_0$ in
+coordinate components. It remains to estimate the
+integral with $r d_R U$, including the bounded frame
+coefficients in the change of components. In all these
+integrations \eqref{eq:thinsupport} excludes boundary terms.
+
+\subsection{The spatial columns of the divergence}\label{sec:tfdivergence}
+
+For symmetric matrices write
+$[A,B]_{cb}=A_c{}^aB_{ab}-A_b{}^aB_{ac}$, raising by $m$.
+This is alternating in $A,B$. In frame components
+\begin{equation}\label{eq:tfdu}
+ r(d_R U)_{cb}=\gamma[w(R),W]_{cb}+\mathcal D_{cb},
+ \qquad \|\mathcal D\|_{L^2_x}\lesssim\mathcal W D_j
+\end{equation}
+at fixed $h$. Indeed use \eqref{eq:tfhessian} on $\zeta$.
+In the difference of derivatives of $W$ the derivative
+of $\Theta$ cancels by Codazzi. The remaining bound is
+$C B(s)^2 |w(P)|$, so use \eqref{eq:tfzetaproduct}.
+
+Write $w(P)=L+H$ by splitting the spatial derivative
+of $q$ at $j$ as before. The solved linear expression
+in that derivative preserves symmetry. We have
+$|L|\lesssim\Lambda_j(t)$ and $\|H\|_2\lesssim D_j$.
+Since $[w(R),W]=-[W+H,L]-[w(R),H]$, the first term
+with factor $\gamma$ costs $C\mathcal W D_j$ by
+$r\Lambda_j(s)\Lambda_j(t)\lesssim\mathcal W$.
+
+For the second term keep $H(P)$ outside the integral.
+By symmetry and $w_{00}=\sum_k w_{kk}$ it suffices
+to integrate $\gamma w_{ka}(R)$ with spatial $k$.
+By \eqref{eq:tfhessian},
+\[
+ \gamma w_{ka}(R)=r e_k^R\xi_a+O(\mathcal W),
+\]
+since $r|\zeta|\lesssim1$. Integrate $e_k^R$ by parts
+in graph volume. We have $r|e_k^R K|\lesssim1$ by
+\eqref{eq:massK} and $|e_k^0|\lesssim\eta$. The adjoint
+term costs $C r B(s)^2|\zeta|\lesssim\mathcal W$.
+Derivatives of the bounded frame factors cost $CE$ in
+$L^2_y$, hence $CE/r$ under the spatial average.
+With $r|\zeta|\lesssim r\mathcal W$ this suffices.
+The resulting bound after spatial averaging is
+$C\mathcal W |H(P)|$. Integrating proves the claim for
+$f_i$. The trace and cyclic relations of
+Section~\ref{sec:tfsum} give the last two components
+of \eqref{eq:tfspatial}, proving Proposition~\ref{prop:tfspatial}.
+
+\subsection{Testing the source and the current}\label{sec:tftest}
+
+The remaining terms in the mixed curl form a symmetric
+spatial matrix up to the error in \eqref{eq:tfspatial}.
+We test them and the divergence of column zero on the
+same exact graphs.
+
+\begin{proposition}\label{prop:tftest}
+On any allowed plane, take $j\ge1$, $M$ large dyadic,
+$0<\eta M\le c_0\le(\log 2)/16$ with $c_0$ fixed, and
+$J=[-4d,4d]$. There are graphs as in
+Proposition~\ref{prop:thinforms} for which, on both halves,
+\begin{equation}\label{eq:tftest}
+\begin{aligned}
+ \|f_0\|_{L^1_tL^2_x},\ \|\Omega_{0i,k}\|_{L^1_tL^2_x},
+       \ \operatorname{Var}\sqrt{\mathcal E_j^\iota}
+            &\gtrsim\eta M a^3,\qquad i,k=1,2,\\
+ \mathcal E_j^\iota(t)&\simeq a^2,\qquad
+ \operatorname{Var}\mathcal E_j^\iota\gtrsim\eta M a^4 .
+\end{aligned}
+\end{equation}
+Here $a>0$ is sufficiently small after $r,M,\eta$ are
+fixed and the upper bounds \eqref{eq:tcnorms} hold.
+\end{proposition}
+
+Use the scalar profiles $g,G$ of Section~\ref{sec:tcsigned}, a fixed
+unit vector $v\in\mathbb R^2$ and $\lambda=M/r$. Set
+\begin{equation}\label{eq:tfdata}
+\begin{aligned}
+ F(0,x)&=ar H(x/r),\\
+ q_{\rm t}(0,x)&=a\big(g(x/r)+M^{-1/2}G(x/r)
+                                    \cos(\lambda v\cdot x)\big).
+\end{aligned}
+\end{equation}
+We treat $H=0$ and $H=-g$. The added low height will
+give a nonzero factor in the stress contraction. Use
+Section~\ref{sec:massleading} at bandwidth $2\lambda$.
+The linear slope has support above $2/r$. For the
+exact slope the blocks through $j$ are $O_{r,M,\eta}(a^2)$
+with first derivatives. Since $4d\le(\log 2)/(4\lambda)$
+the smooth graphs exist on $J$ with $Q\ge Q_p/2$.
+In particular the projected frame expansion of
+Section~\ref{sec:tcordered} applies.
+
+\subsection{The full matrix of second derivatives}\label{sec:tfflat}
+
+Take $Y=y/r$, $\beta=\lambda s$, $\chi=M v\cdot Y$.
+Use the unit amplitude flat solution with the two
+groups of data in \eqref{eq:tfdata}. Its low part is
+\[
+ q^L=(g,\partial_Y H)+O(M^{-1})
+\]
+by the flat multipliers at time $\beta/M$ in scaled
+space. The high part satisfies \eqref{eq:tcflat} with
+$\cos\chi$ in the time entry and $-v_i\sin\chi$ as the
+spatial factor multiplying $M^{-1/2}G\sin\beta$.
+Indeed on the high translates replace the signed axis
+in Section~\ref{sec:tcflat} by $\pm v$. These bounds
+give \eqref{eq:tcnorms} exactly as there, since both
+low profiles occupy the same two blocks and the cost of
+the upper group is unchanged.
+
+Put $D_{ab}^{\rm lin}=r\partial_a q_b^{\rm lin}$
+and similarly for each group. Then
+\begin{equation}\label{eq:tfflat}
+\begin{aligned}
+ D^L_{ab}&=D^*_{ab}+O(M^{-1}),\qquad
+ D^*=\begin{pmatrix}\Delta H&(\partial_Yg)^T\\
+                 \partial_Yg&\partial_Y^2 H\end{pmatrix},\\
+ D^H_{00}&=-\sqrt M G\sin\beta\cos\chi+O(M^{-1/2}),\\
+ D^H_{ik}&=-\sqrt M v_i v_k G\sin\beta\cos\chi+O(M^{-1/2}),\\
+ D^H_{0i}&=-\sqrt M v_i G\cos\beta\sin\chi+O(M^{-1/2}).
+\end{aligned}
+\end{equation}
+We used the solved identity $D_{00}=\sum_i D_{ii}$
+for each flat group. In particular a transverse spatial
+derivative sees only the envelope. Errors are in
+$L^2_Y$ and $L^\infty_Y$ through one $\beta$ derivative
+uniformly for $|\beta|\le4c_0$, as follows by one spatial
+differentiation on the stated supports.
+
+\subsection{The cubic limit on the entire slice}\label{sec:tflimit}
+
+Set $X=x/r$, $Y=X+Z$ and $T_c=T_c(q^{\rm lin})$ in
+\eqref{eq:tcordered}. At fixed $t,X$ define
+\[
+ \mathcal H_{c,ab}(\beta)=\int\psi(Z)
+   (T_c(s,rY)-T_c(t,rX))D_{ab}^{\rm lin}(s,rY)\,dZ,
+       \qquad s=\beta/\lambda .
+\]
+In $L^2_X$, uniformly in $t$ on each closed half,
+\begin{equation}\label{eq:tflimit}
+\begin{aligned}
+ \frac{r^2}{a^3M}[e_c,\mathcal T]w_{ab}(t,rX)
+  ={}&-a_0^3\int k(b')\,\mathcal H_{c,ab}'(\lambda t+\iota M\eta b')\,db'\\
+     &+O(M^{-1/2})+o_{a\to0}(1).
+\end{aligned}
+\end{equation}
+Indeed apply \eqref{eq:tclimit} componentwise. At fixed
+parameters $r\Xi_c^0/a^2$ tends uniformly to
+$a_0^2(T_c(R)-T_c(P))$ on the displacement box by
+\eqref{eq:tcframe} and the vanishing linear blocks
+through $j$. The density tends uniformly to one, the
+profiles to the flat profiles and $\alpha$ to zero.
+These uniform limits hold for all $X$ by the global
+slope bounds and \eqref{eq:thinresolve}. Also
+$r w_{ab}(s,rY)/a\to a_0D_{ab}^{\rm lin}$ in $L^2_Y$
+by Section~\ref{sec:massleading}. Use translation and
+Minkowski on the fixed box in $(b',Z)$, then integrate
+by parts in $b'$ as in \eqref{eq:tclimit}.
+
+The last three terms of \eqref{eq:tckernel} have
+unscaled $L^2_x$ norm at most $C a^3\sqrt M/r$ at
+each time. Use $\sup_J B^2\lesssim a^2/r$,
+$\sup_J\|w\|_2\lesssim a\sqrt M$ and the integrable
+box majorant. The same bound holds for the two terms
+outside the commutator in \eqref{eq:tfidentity} by
+\eqref{eq:tfslots} and \eqref{eq:fullframe}.
+Since $\|u(rX)\|_{L^2_X}=r^{-1}\|u\|_2$, all these
+errors cost $C M^{-1/2}$ after scaling.
+
+\subsection{The signs of the leading entries}\label{sec:tfentries}
+
+Use $P_*(X)=\int\psi(Z)g(Y)G(Y)^2\,dZ$ from
+\eqref{eq:tcmomentvalue} and put
+\[
+ C^\iota(t)=\int k(b')\cos(2\lambda t+2\iota M\eta b')\,db',
+ \qquad A=a_0^3 P_* C^\iota(t).
+\]
+In particular $C^\iota(t)\ge\cos(6c_0)>0$.
+Denote the left side of \eqref{eq:tflimit} by
+$J_{c,ab}$. Up to $O(M^{-1/2})+o_{a\to0}(1)$ in
+$L^2_X$ its only nonzero entries are
+\begin{equation}\label{eq:tfentries}
+ J_{0,00}=A/2,\quad J_{0,ik}=v_i v_k A/2,\quad
+ J_{i,0k}=J_{i,k0}=-v_i v_k A/2 .
+\end{equation}
+
+To see this, the mixed term of $T_c$ is exactly
+$q^L_{\rm t} q^H_c$ by the block order. The upper pair
+costs $C/M$ through one $\beta$ derivative. The low
+pair is bounded, with $\beta$ derivative $O(M^{-1})$
+by the low support. Its product with $D^L$ can be of
+order one, but only the derivative in \eqref{eq:tflimit}
+is needed. The subtracted $T_c(t,rX)$ is constant
+in this differentiation.
+
+A single large harmonic in \eqref{eq:tfflat} against
+the low pair or the subtracted term costs $O(M^{-1/2})$
+after integration by parts in $v\cdot Z$. For the mixed
+products replace $\cos^2\chi,\sin^2\chi$ by $1/2$
+and $\cos\chi\sin\chi$ by zero at cost $O(M^{-1})$.
+All estimates hold after one $\beta$ derivative by
+placing one translated profile in $L^2_X$ and the other
+factors in $L^\infty$. The surviving products contain
+$-\sin\beta\cos\beta$ for $c=0$ and $+\sin\beta\cos\beta$
+for spatial $c$. This proves \eqref{eq:tfentries}.
+
+\subsection{A nonzero stress contraction}\label{sec:tfstress}
+
+By \eqref{eq:tfidentity}, with the same error convention,
+the only leading source entries up to antisymmetry are
+\begin{equation}\label{eq:tfleading}
+ \frac{r^2}{a^3M} f_0(t,rX)=-A,\qquad
+ \frac{r^2}{a^3M}\Omega_{0i,k}(t,rX)=v_i v_k A .
+\end{equation}
+In particular both terms in the signed divergence
+contribute with the same sign. Taking
+$v=(1,1)/\sqrt2$ gives the source bounds of
+\eqref{eq:tftest} since $P_*(0)>0$, the spatial norm
+contributes $r$, and each time length is $4d$.
+
+The same flat limit for the undifferentiated kernel gives
+\begin{equation}\label{eq:tffield}
+ \frac r a V(t,rX)=a_0(\psi*D^*)(X)+O_{L^2_X}(M^{-1/2})
+                             +o_{a\to0}(1).
+\end{equation}
+Here $\psi$ is even. Use \eqref{eq:tfflat} and one
+spatial integration by parts at the carrier.
+By \eqref{eq:tfmass} the energy is comparable to $a^2$
+since $\psi*\partial_Yg$ is nonzero. For $H=0$ the
+leading terms in \eqref{eq:tfleading} pair with zero.
+Take $H=-g$. Equations \eqref{eq:tfsigned} and
+\eqref{eq:tfleading}--\eqref{eq:tffield} give
+\begin{equation}\label{eq:tfstress}
+ \frac{r(\mathcal E_j^\iota)'}{a^4 M}
+   =a_0^4 C^\iota(t)
+     \langle P_*,\psi*((-\Delta-\partial_v^2)g)\rangle
+       +O(M^{-1/2})+o_{a\to0}(1).
+\end{equation}
+Indeed the pairing is with $V_{00}+\sum_{i,k}v_i v_k V_{ik}$.
+Use Cauchy--Schwarz on the errors and $\varrho\to1$
+uniformly. The deformation costs $C a^4/r$ before
+scaling by \eqref{eq:fullframe} and \eqref{eq:tcnorms}.
+
+\subsection{Sharpness in the thickness}\label{sec:tfsharp}
+
+The inner product in \eqref{eq:tfstress} is strictly
+positive. By Plancherel its integrand up to a positive
+factor is
+\[
+ |\widehat\psi(\zeta)|^2\,\widehat{gG^2}(\zeta)
+        (|\zeta|^2+|v\cdot\zeta|^2)\widehat g(\zeta) .
+\]
+It is nonnegative and positive on an open set since
+$\widehat{G^2}>0$ near zero and $\widehat\psi>0$
+on the support of $\widehat g$. First fix $M$ sufficiently
+large, then take $a$ small for the chosen parameters.
+The derivative is positive in increasing time almost
+everywhere on both halves. Integration over $4d$ gives
+the mass bound. Divide the mass difference by the sum
+of the two square roots to finish the proof of
+Proposition~\ref{prop:tftest}.
+
+In particular with $N_j$ any entry on the first line
+of \eqref{eq:tftest}, use \eqref{eq:tcnorms} to obtain
+\begin{equation}\label{eq:tfoptimal}
+\begin{aligned}
+ N_j&\gtrsim\sqrt M\,\mathcal I(J)D_j,\qquad
+ \mu_j^\sigma N_j\gtrsim M^{1/2-\sigma}\mathcal I(J)H_\sigma,\\
+ \operatorname{Var}\mathcal E_j^\iota
+      &\gtrsim \mathcal I(J)D_j^2,\qquad
+ \mu_j^{2\sigma}\operatorname{Var}\mathcal E_j^\iota
+      \gtrsim M^{-2\sigma}\mathcal I(J)H_\sigma^2 .
+\end{aligned}
+\end{equation}
+Taking $c_0/2<\eta M\le c_0$ forces $\eta^{-1/2}$ at
+one radius in the first line and $\eta^{\sigma-1/2}$
+for the square sum when $\sigma\le1/2$. Fixing $M$
+large as $\eta$ decreases rules out any uniform gain
+tending to zero for $\sigma\ge1/2$ in that sum or
+for any $\sigma$ in the mass sum. These tests use
+one radius and absolute variations. A signed sum of
+mass differences over radii would require a separate
+analysis.
+
+\subsection{The comparison at a time face}\label{sec:tfnext}
+
+The mass estimate relates two traces on the same half.
+At the midpoint we have two different averages. To use
+the estimate across the whole interval, we first seek
+a comparison with a spatial test. Put
+\begin{equation}\label{eq:tftests}
+\begin{aligned}
+ U_j(t,x)&=\int\psi(Z)w(t,x+r_j Z)\,dZ,\\
+ U_j^\iota(t,x)&=\int k(b') U_j(t+\iota d b',x)\,db',\\
+ \delta_p&=E(|p|+E).
+\end{aligned}
+\end{equation}
+Use the second definition only on $J^\iota$ for
+$j\in\mathcal A$. The first estimates to prove are
+\begin{equation}\label{eq:tfnext}
+\begin{aligned}
+ \sup_{J^\iota}\|\mathcal T_j^\iota w-U_j^\iota\|_2
+         &\lesssim\delta_p D_j,\\
+ \sup_{J^\iota}\|U_j^\iota-U_j\|_2
+         &\lesssim\eta D_j .
+\end{aligned}
+\end{equation}
+For $j\ge1$ with $8\eta r_j>|J|$ and either initial
+face $t_0$ the corresponding estimate is
+\[
+ \sup_{t\in J}\|P_j(w(t)-w(t_0))\|_2\lesssim\eta D_j .
+\]
+
+The spatial tilt can make $\delta_p$ larger than $\eta$
+even under \eqref{eq:masshyp}. In the first comparison
+the argument of $k$ changes by as much as a constant
+times $\delta_{\rm t}/\eta$. One needs to account for
+the time integral of the kernel before using the spatial
+translation bound on the field at time $t$. For the
+remaining time difference Lemma~\ref{lem:tctest}
+suggests testing a time derivative at spatial scale $r_j$.
+
+All bounds proved here concern the given smooth graph.
+They leave the comparison, propagation of $W_\sigma$
+and the nonlinear Cauchy problem to subsequent steps.

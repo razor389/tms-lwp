@@ -1,0 +1,253 @@
+\section{Estimates on a smooth graph}\label{sec:requirements}
+
+Let $J=[t_-,t_+]$ be a closed interval with $0<|J|\le1$. Write
+$\|f\|_{p,r}=\|f\|_{L^p(J,L^r(\mathbb R^2))}$, using $dt,dx$
+and positive component norms, and $\partial=(\partial_t,\partial_x)$.
+In $L^2(J,L^\infty)$ we take the time norm of the spatial
+essential supremum.
+In particular $\partial q=(\partial_\alpha q_\beta)$ is the full
+matrix, while $d_{\rm ext}$ denotes the exterior derivative of
+a one-form. For scalars we write $df$ for the differential.
+A smooth Sobolev function here has continuous time derivatives
+of all orders with values in every spatial $H^m$, with one-sided
+derivatives at the faces. All estimates must be independent
+of higher smooth norms.
+
+\subsection{Spatial projections}\label{sec:blocks}
+Take $\chi_0$ smooth, real, even, between zero and one, equal
+to one on the unit ball and zero outside the ball of radius
+two. Write $\mu_j=2^j$ and
+\[
+ S_j=\chi_0(D_x/\mu_j),\qquad S_{-1}=0,\qquad
+ P_j=S_j-S_{j-1},\quad f_j=P_j f,\quad j\ge0 .
+\]
+Here $D_x=-i\partial_x$. The block $P_0$ is a ball.
+Plancherel, finite overlap and $\sum P_j=1$ give
+$\|f\|_{H^s}^2\simeq_s\sum_j\mu_j^{2s}\|f_j\|_2^2$.
+For an output localized to a ball of radius $C\lambda$,
+taking $m$ spatial derivatives and passing from $L^r$ to
+$L^b$ costs $C_m\lambda^{m+2/r-2/b}$ for $1\le r\le b$.
+This follows by applying Young's inequality to a dilated
+Schwartz cutoff kernel. On an annulus one also recovers a
+function from its spatial gradient at cost $C\lambda^{-1}$,
+by cutting off the symbol $-i\xi/|\xi|^2$ there.
+
+\subsection{Two estimates on the graph}\label{sec:twoest}
+For a smooth exact timelike graph in the coordinates of
+Section~\ref{sec:plane}, define
+\begin{equation}\label{eq:budget}
+ B(t)^2=\sum_{j\ge0}\mu_j\|q_j(t)\|_\infty^2,\qquad
+ \mathcal I(K)=\int_K B(t)^2\,dt .
+\end{equation}
+
+\begin{proposition}[Slope estimate]\label{prop:slope}
+On a smooth exact timelike graph let $q=dF$ be smooth Sobolev. If $E=\|q(t_*)\|_{H^{4/3}}$
+is sufficiently small at either face $t_*$ of $J$, then
+\begin{equation}\label{eq:seq}
+\begin{aligned}
+ \mu_j\|q_j\|_{\infty,2}+\|\partial q_j\|_{\infty,2}
+                  &\le \mu_j^{-1/3} b_j,\\
+ \mu_j\|q_j\|_{2,\infty}+\|\partial q_j\|_{2,\infty}
+                  &\le \mu_j^{1/2} b_j,\qquad
+       \sum_{j\ge0} b_j^2\lesssim E^2
+\end{aligned}
+\end{equation}
+for a nonnegative sequence $b_j$. In particular
+$\sup_J\|q\|_{H^{4/3}}+\mathcal I(J)^{1/2}\lesssim E$.
+\end{proposition}
+
+We derive this proposition in Section~\ref{sec:closing}
+from Proposition~\ref{prop:columns}, whose proof uses
+Proposition~\ref{prop:forms}.
+Every block takes its own time supremum. The second line
+allows a summation of low frequencies with a gain over the
+pointwise bound obtained by spatial Bernstein alone.
+
+\begin{proposition}[Short interval estimate]\label{prop:forms}
+On a smooth exact timelike graph with $q=dF$ smooth Sobolev,
+suppose $\sup_J\|q\|_{H^{4/3}}$ is small and $\mathcal I(J)\le1$.
+For a smooth Sobolev one-form $G$ on the interval of evaluation
+use the exterior derivative
+$(d_{\rm ext}G)_{\alpha\beta}=\partial_\alpha G_\beta-\partial_\beta G_\alpha$
+and put
+\[
+ \mathcal L G=(\bD^\alpha G_\alpha,d_{\rm ext}G),\qquad
+ \mathcal E_K(G)=\sup_K\|G(t)\|_2+\|\mathcal L G\|_{L^1(K,L^2)} .
+\]
+There is a fixed $\delta>0$ such that for $j\ge1$,
+$\lambda=\mu_j$, and every closed interval $K\subset J$
+of positive length with $|K|+\mathcal I(K)\le\delta\lambda^{-1/3}$,
+\begin{equation}\label{eq:formdisp}
+ \|P_jG\|_{L^2(K,L^\infty)}\lesssim
+                      \lambda^{2/3}\mathcal E_K(G).
+\end{equation}
+The projection acts on the coordinate components at the output.
+\end{proposition}
+
+We prove this in Section~\ref{sec:observe} using
+Proposition~\ref{prop:waves}, proved in
+Section~\ref{sec:waveproof}.
+
+\subsection{A frame with controlled derivative}\label{sec:frame}
+We first prove the energy estimate complementary to
+\eqref{eq:formdisp}. Its multiplier will also be needed
+when differentiating the equation for the second form.
+
+\begin{lemma}\label{lem:frame}
+On a smooth exact timelike graph with $q$ smooth Sobolev
+and $\varepsilon=\sup_J\|q\|_{H^{4/3}}$ sufficiently small
+there exists an orthonormal frame $e=(e_0,e_1,e_2)$ with
+$e_0$ future directed such that
+\begin{equation}\label{eq:frame}
+    \|e-I_3\|_{\infty,\infty}\lesssim\varepsilon,\qquad
+    \|\bD e(t)\|_\infty\lesssim B(t)^2 .
+\end{equation}
+The second bound includes every component, also in the
+time direction. On each fixed smooth graph the coordinate
+derivatives of the frame of all orders are bounded.
+\end{lemma}
+\begin{proof}
+A pointwise choice of frame as a function of the slope
+would differentiate every frequency against the entire
+low frequency part. Instead project successively onto the
+tangent planes at increasing spatial frequencies.
+
+On a fixed slice put $s_j=S_jq$, $s_{-1}=0$,
+$d_j=\|q_j(t)\|_\infty$ and
+$\Lambda_j=\sum_l\min(\mu_j,\mu_l)d_l$.
+By Bernstein $\sum_j d_j\lesssim\varepsilon$. Also
+\begin{equation}\label{eq:rates}
+ \|\partial s_j(t)\|_\infty\lesssim\Lambda_j,\qquad
+                 \sum_j d_j\Lambda_j\lesssim B(t)^2 .
+\end{equation}
+For the spatial derivatives the first assertion is immediate.
+For the time row apply $S_j$ to \eqref{eq:solved}.
+An input $A^i(q)\partial_i q_l$ costs $C\mu_l d_l$.
+When $l>j$ use instead
+\[
+ \partial_i S_j(A^i(q)q_l)-S_j((\partial_i A^i(q))q_l).
+\]
+The first kernel costs $C\mu_j$ in $L^1$ and the second
+$C\mu_j$ in $L^2$, with $\|\partial_i A^i(q)\|_2\lesssim
+\varepsilon$. This gives $C\mu_j d_l$. For the sum in
+\eqref{eq:rates} pair the sequence $\mu_j^{1/2}d_j$
+with its convolution against $2^{-|j-l|/2}$.
+
+Let $E_v$ be the ambient matrix with columns $X_\alpha$
+evaluated at slope $v$, and $\Pi_v$ the ambient orthogonal
+projection onto their span. Thus $\Pi_v U=U-\nu(v)
+\langle\nu(v),U\rangle$. Start at $V_{-1}=E_0$ and set
+\[
+            V_j=\Pi_{s_j} V_{j-1}=E_{s_j}Y_j .
+\]
+At a step write $v=s_j$, $v_-=s_{j-1}$, $w=v-v_-$ and
+use a minus subscript for the preceding matrices. Resolving
+$Z=E_v U_v+a_v\nu(v)$ with $U_v=H_v(\ell+v)$ gives
+\[
+ Y_j=(I_3-U_v\otimes w)Y_-,\qquad
+ V_j-V_-=a_v\nu(v)\otimes(wY_-) .
+\]
+Indeed $E_{v_-}=E_v-Z\otimes w$. The transition matrices
+have consecutive products bounded by $\exp(C\sum_l d_l)$,
+so $Y_j=I_3+O(\varepsilon)$.
+
+For any coordinate derivative $\partial_\alpha$ write
+$R_j=R_{\alpha,j}$, defined by $E_vR_j=\Pi_v\partial_\alpha V_j$.
+Explicitly $R_j=\partial_\alpha Y_j+
+(U_v\otimes\partial_\alpha v)Y_j$.
+Differentiate the formula for $V_j-V_-$ and apply $\Pi_v$.
+The derivative of the entire row multiplying $\nu(v)$
+vanishes under projection. The remaining term costs
+$C|w||\partial_\alpha v|$. In $\partial_\alpha V_-$
+the tangential part projects to $E_v(I_3-U_v\otimes w)R_-$.
+Its normal part is
+$a_{v_-}\nu(v_-)\otimes((\partial_\alpha v_-)Y_-)$,
+and $|\Pi_v\nu(v_-)|\lesssim |w|$. Therefore
+\[
+ \|R_j\|_\infty\le(1+C d_j)\|R_-\|_\infty+C d_j\Lambda_j .
+\]
+Iteration from zero and \eqref{eq:rates} give the desired
+bound. On a fixed smooth graph the blocks of $q$ and all
+their derivatives decay faster than any power of $\mu_j$.
+The transition products then converge with all derivatives,
+by the product rule and summability of every differentiated
+increment. In the limit $R_j$ is the covariant derivative
+of the limiting columns $Y$ by the formula for the connection
+in Section~\ref{sec:operators}.
+
+Finally apply Lorentzian Gram--Schmidt starting with the time
+column. Near the identity the new columns are $Y$ times a
+smooth matrix function of $Y^T\bg Y$, equal to the identity
+at $m$. By metricity the derivative of each Gram entry is
+a sum of pairings with one covariant derivative of $Y$.
+Thus normalization preserves both bounds and the time
+orientation.
+\end{proof}
+
+\subsection{Energy from one trace}\label{sec:energy}
+Under the hypotheses on the graph in
+Proposition~\ref{prop:forms}, take a locally $C^1$ one-form
+up to the faces, with $\mathcal LG\in L^1(J,L^2)$ and
+$G(s)\in L^2$ at one $s\in J$. Then
+\begin{equation}\label{eq:formenergy}
+ \mathcal E_J(G)\lesssim
+       \|G(s)\|_2+\|\mathcal L G\|_{1,2}.
+\end{equation}
+For complex forms it suffices to work separately with the
+real and imaginary parts. For a real form set $S=G\otimes G-\tfrac12\bg\,H(G,G)$ and
+$\mathfrak j^\alpha=-S^\alpha{}_\beta e_0^\beta$.
+The density $\varrho\mathfrak j^0$ is comparable to $|G|^2$
+by smallness and its value $|G|^2/2$ at the flat reference
+frame. Differentiating gives
+\[
+ \bD_\alpha S^\alpha{}_\beta
+   =(\bD^\alpha G_\alpha)G_\beta+G^\alpha(d_{\rm ext}G)_{\alpha\beta}.
+\]
+In either direction $t=s\pm\tau$ integrate over the balls
+$|x|\le R-c\tau$ while the radius is positive. Choose a fixed
+$c$ with $|\mathfrak j^{\rm sp}|\le c\mathfrak j^0$, possible
+by positivity and boundedness of the coefficients. For the
+integral $E_R(\tau)$ of $\varrho\mathfrak j^0$ on the ball,
+\[
+ E_R'(\tau)\lesssim \|\mathcal L G(t)\|_2 E_R(\tau)^{1/2}
+                             + B(t)^2 E_R(\tau).
+\]
+Indeed the boundary integrand is $\varrho(\mp\mathfrak j^{\rm sp}
+\cdot\omega-c\mathfrak j^0)\le0$ for the outward unit normal
+$\omega$. The volume term uses the symmetric derivative of
+$e_0$ in \eqref{eq:frame} and the measure $\varrho\,dt\,dx$.
+Apply the integrating factor to $(E_R+\gamma)^{1/2}$, use
+$\mathcal I(J)\le1$, then let $\gamma\downarrow0$ and
+$R\uparrow\infty$. This proves \eqref{eq:formenergy} even
+for remainders with no global bounds on separate derivatives.
+
+\subsection{The scalar consequence}\label{sec:scalar}
+For a smooth Sobolev scalar $y$ define
+\begin{equation}\label{eq:ynorm}
+ \mathcal Y(y)=\sup_J\|y[t]\|_{\cH^1}
+  +\sup_{j\ge0}\left(\mu_j^{1/6}\|y_j\|_{2,\infty}
+                  +\mu_j^{-5/6}\|dy_j\|_{2,\infty}\right).
+\end{equation}
+
+\begin{lemma}\label{lem:scalar}
+Under Proposition~\ref{prop:forms}, for every $s\in J$,
+\begin{equation}\label{eq:scalar}
+      \mathcal Y(y)\lesssim\|y[s]\|_{\cH^1}+\|Py\|_{1,2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Set $G=dy$. Its curl vanishes and its divergence is
+$\varrho^{-1}Py$. Use \eqref{eq:formenergy} and integrate
+$\partial_t y$ from $s$ to control the height in $L^2$.
+This also suffices at the ball by Bernstein. For $j\ge1$
+divide $J$ at successive masses $\delta\lambda^{-1/3}$
+of $(1+B^2)dt$, retaining any positive remainder.
+There are at most $1+2\delta^{-1}\lambda^{1/3}$ pieces.
+On each use \eqref{eq:formdisp} with
+$\mathcal E_K(G)\le\mathcal E_J(G)$. Adding squares
+costs $\lambda^{1/6}$ in the norm, giving the exponent
+$2/3+1/6=5/6$ on every component, including $\partial_t y$.
+Recover $y_j$ from its spatial gradient on the annulus.
+This proves \eqref{eq:scalar} in both time directions for
+an unrestricted source.
+\end{proof}

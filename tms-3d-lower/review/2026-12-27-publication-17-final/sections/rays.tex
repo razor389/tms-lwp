@@ -1,0 +1,572 @@
+\section{Null rays of the smoothed graph}\label{sec:rays}
+
+To estimate $\mathcal I$ we shall propagate waves of frequency
+$\lambda$ using a spatial cutoff $M\le\lambda$ on the graph. There
+are two distinct tasks. We first construct an optical function
+for the smoothed metric. We then correct it using the difference
+of the two heights. The point of smoothing the height is that the
+curvature of the resulting metric is quadratic in the second
+derivatives of the smoothed height. This allows us to control
+the full Hessian of the phase along every ray.
+
+We work on a smooth exact graph in the chart \eqref{eq:chart}
+under \eqref{eq:smooth-class}, on the same closed slab $J$.
+The constants and smallness thresholds below can depend on
+$A_1,q_1$ and the fixed profiles. Bounds for derivatives also
+allow constants depending on their order. There is no dependence
+on higher norms of the graph. We use $\partial$ for all coordinate
+derivatives of first order and $d$ for the spacetime differential.
+The length of an interval will also be denoted by $d$.
+
+\subsection{The cutoff and the choice of launch time}\label{subsec:optical-cutoff}
+
+For $k\ge0$, including the ball, set
+\begin{equation}\label{eq:coarse-sizes}
+ \begin{gathered}
+ M=2^k,\quad A=\mathsf S_k F,\quad v=dA=s_k,\quad h=F-A,\quad
+ \delta=\gamma-\tfrac12,\\
+ \Lambda(t)=\Lambda_k(t)=\sum_{l\ge0}\min(M,\mu_l)d_l(t),\qquad
+ \mathcal J=\mathcal J_k(I)=M^{-1}\int_I\Lambda^2\,dt
+ \end{gathered}
+\end{equation}
+on a closed $I\subseteq J$ of length $d>0$. The block sizes $d_l$
+are those of \eqref{eq:frame-sizes}.
+
+\begin{lemma}\label{lem:coarse}
+On each slice one has
+\begin{equation}\label{eq:height-bounds}
+ \begin{aligned}
+ \|\partial^2 A\|_\infty+M^{-1}\|\partial_x\partial^2 A\|_\infty
+     &\lesssim\Lambda\lesssim E M^{1-\delta},\\
+ M\|dh\|_\infty+M^2\|h\|_\infty&\lesssim\Lambda,\\
+ \|\partial_t^3 A\|_\infty&\lesssim M(\Lambda+E^6).
+ \end{aligned}
+\end{equation}
+The estimates on derivatives of $A$ allow any fixed number of
+additional $M^{-1}\partial_x$ derivatives. Moreover
+\begin{equation}\label{eq:coarse-sum}
+ \sum_{k\ge0}\mathcal J_k(I)\simeq\mathcal I(q,I).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since the slope is bounded, $F$ has at most linear growth on
+each slice and convolution with the cutoff preserves constants.
+The first and last lines of \eqref{eq:height-bounds} follow
+from \eqref{eq:frame-control}, \eqref{eq:cutoff-sums},
+\eqref{eq:acceleration-bounds} and spatial Bernstein on the
+output. In particular the time estimates project the evolution
+of the exact slope, including the high frequencies returning to
+the ball. The smoothed graph need not solve the minimal surface equation.
+
+In $h=\sum_{l>k}P_l F$ all annuli avoid zero. Inverting the
+spatial gradient with a smooth enlargement of each annulus
+gives $\|P_l F\|_\infty\lesssim\mu_l^{-1}d_l$ by the scaled
+kernel bound. The series converges uniformly, with distributional
+sum $F-\mathsf S_k F$ since the cutoffs tend to the identity.
+Also $\|dh\|_\infty\le\sum_{l>k}d_l\le\Lambda/M$.
+Finally
+\[
+ M^{-1/2}\Lambda_k=\sum_{l\ge0}2^{-|k-l|/2}\sqrt{\mu_l}\,d_l .
+\]
+Convolution on square summable sequences gives the upper bound
+in \eqref{eq:coarse-sum} after integrating in time. The diagonal
+alone gives the reverse bound by positivity.
+\end{proof}
+
+Assume for the ray construction that
+\begin{equation}\label{eq:optical-small}
+ D=(Md\mathcal J)^{1/2}\le\eta_0,\qquad \mathcal P_M=1+Md ,
+\end{equation}
+where $\eta_0>0$ is sufficiently small. Thus $D$ is the square
+root of the product of the first two costs in
+\eqref{eq:budget-outline} on this interval. The factor
+$\mathcal P_M$ measures the cost of varying the initial direction
+over time $d$ at spatial resolution $M^{-1}$.
+
+By averaging choose a single $t_*\in I^\circ$ for all initial
+points and directions, and put
+\begin{equation}\label{eq:common-time}
+ d\Lambda(t_*)^2\le2M\mathcal J,\qquad
+ K=\Lambda(t_*)+M\mathcal J,\qquad R(t)=\Lambda(t)+K .
+\end{equation}
+Continuity of $\Lambda$ follows from the uniform decay of the
+blocks on the smooth graph. If $\mathcal J=0$ every time
+qualifies and $q=0$ on $I$. For later use,
+\begin{equation}\label{eq:optical-integrals}
+ \begin{aligned}
+ \int_I\Lambda\,dt&\le D,&
+ \mathcal J&\lesssim E M^{-\delta} D,\\
+ dK&\le\sqrt2D+D^2,&
+ \int_I R^2\,dt&\lesssim M\mathcal J,\\
+ \sup_I R/M&\lesssim E M^{-\delta},&
+ \mathcal P_M K/M&\lesssim E M^{-\delta}+D .
+ \end{aligned}
+\end{equation}
+Indeed the first line uses Cauchy--Schwarz and
+$\mathcal J\le(\sup_I\Lambda/M)\int_I\Lambda\,dt$.
+The second follows from \eqref{eq:common-time} and
+$d(M\mathcal J)^2=D^2 M\mathcal J$. For the last use
+\eqref{eq:height-bounds} also at $t_*$ and write
+$\mathcal P_M K/M=K/M+dK$.
+
+\subsection{The metric and the optical family}\label{subsec:ray-family}
+
+Use \eqref{eq:slices} for $\bg_v$, denoting the spatial metric,
+lapse, shift and future unit normal by $g_v,n_v,\beta_v,T_v$.
+In particular
+\begin{equation}\label{eq:coarse-foliation}
+ \begin{aligned}
+ T_v&=-n_v H_v\,dt,\qquad \partial_t=n_v T_v+\beta_v,\\
+ dV_{\bg_v}&=\varrho_v\,dt\,dx=n_v\,dt\,d\mu_{g_v},\\
+ |n_v-1|+|\beta_v|+|g_v-I_3|+|\varrho_v-1|&\lesssim E .
+ \end{aligned}
+\end{equation}
+Here $n_v=(-H_v^{00})^{-1/2}$, $\beta_v^i=n_v^2 H_v^{0i}$ and
+$Q(P(v))\ge3Q_p/4$. These follow from \eqref{eq:coefficients}
+and $\|v\|_\infty\lesssim E$. The last line holds also with
+scaled spatial derivatives of fixed order. The first spacetime
+derivatives of these coefficients cost $O(\Lambda)$ with the
+same convention, by \eqref{eq:height-bounds} and composition.
+
+For $\eta\ne0$ we seek a solution of
+\begin{equation}\label{eq:coarse-eikonal}
+ H_v(d\mathcal U,d\mathcal U)=0,\qquad
+ \mathcal U(t_*,x,\eta)=x\cdot\eta,\qquad V=H_v d\mathcal U
+ \ \text{future directed}.
+\end{equation}
+Use the notation
+\begin{equation}\label{eq:optical-fields}
+ \begin{gathered}
+ Y=d\mathcal U,\qquad W=V/V^0=(1,\mathsf w),\qquad
+ \mathcal C=(\ell+v)(V),\\
+ S=(\bD^v)^2\mathcal U,\qquad
+ \mathcal Z_{ij}=\partial_{\eta_i}Y_j\quad(1\le i,j\le3).
+ \end{gathered}
+\end{equation}
+The Hessian $S$ includes all time components. To state the
+estimates, at fixed time put
+\begin{equation}\label{eq:ray-norm}
+ [G]_l=\sum_{|\alpha|+|\rho|\le l}
+ \sup_{x,\,1/2\le|\eta|\le2}
+ |(M^{-1}\partial_x)^\alpha(\mathcal P_M^{-1}\partial_\eta)^\rho
+ G(t,x,\eta)|.
+\end{equation}
+Positive homogeneity will allow any fixed compact annulus
+away from zero, with constants depending on that annulus.
+
+\begin{proposition}\label{prop:rays}
+Under \eqref{eq:smooth-class} and \eqref{eq:optical-small},
+for every choice in \eqref{eq:common-time} there is a unique
+smooth solution of \eqref{eq:coarse-eikonal} on
+$I\times\mathbb R^3$ with nonvanishing future null gradient.
+It is smooth and positively homogeneous of degree one in $\eta$.
+For fixed $\eta$ the ray position at any time is a global
+diffeomorphism of the initial position. Its differential differs
+from the identity in operator norm by less than $1/2$.
+For each integer $l\ge0$ one has
+\begin{equation}\label{eq:ray-estimates}
+ \begin{aligned}
+ {}[S]_l&\lesssim_l K,\qquad
+ [\mathcal Z-I_3]_l\lesssim_l D,\\
+ {}[\partial Y]_l+[\partial V]_l+[\partial W]_l&\lesssim_l R,\\
+ {}[G]_l+[\partial_\eta G]_l&\lesssim_l1
+       \qquad(G=Y,V,W,\mathcal C).
+ \end{aligned}
+\end{equation}
+The thresholds for $E,D$ are independent of $l$.
+\end{proposition}
+
+The crucial distinction in \eqref{eq:ray-estimates} is between
+the propagated Hessian, of size $K$, and the instantaneous
+connection, of size $\Lambda(t)$. A derivative in the initial
+label is available without the factor $\mathcal P_M$ in the
+last line. This will control the mixed derivatives of the
+oscillatory phase.
+
+\begin{proof}
+\textbf{Characteristics.}
+For a spatial covector $\zeta$ let $|\zeta|_{g_v^{-1}}$ use the
+inverse of the spatial metric. The future condition gives
+$T_v\mathcal U=-|Y_{\rm sp}|_{g_v^{-1}}$. Hence
+\begin{equation}\label{eq:ray-hamiltonian}
+ \begin{aligned}
+ \mathcal H(t,x,\zeta)&=n_v|\zeta|_{g_v^{-1}}-\beta_v\cdot\zeta,\\
+ Y_0&=-\mathcal H(t,x,Y_{\rm sp}),\qquad
+ V^0=|Y_{\rm sp}|_{g_v^{-1}}/n_v .
+ \end{aligned}
+\end{equation}
+Starting at $(x_*,\eta)$ at time $t_*$, solve
+\[
+ \dot{\mathsf X}=\mathcal H_\zeta(t,\mathsf X,\zeta),\qquad
+ \dot\zeta=-\mathcal H_x(t,\mathsf X,\zeta).
+\]
+The speed is bounded and $|\mathcal H_x|\lesssim\Lambda|\zeta|$,
+so in either direction $|\zeta-\eta|\lesssim D|\eta|$
+by \eqref{eq:optical-integrals}. Thus the flow exists on $I$.
+For initial momenta on a slightly enlarged annulus its derivatives
+of positive order in $(x_*,\eta)$ are bounded uniformly in $x_*$
+at fixed $M$. Indeed the momenta stay on a compact annulus on
+which all spatial and momentum derivatives of the Hamiltonian
+are bounded by \eqref{eq:height-bounds}. Differentiate the
+ordinary differential equations successively on the finite
+interval. In particular $J_X=\partial_{x_*}\mathsf X$ is
+uniformly continuous in time. These preliminary bounds may
+depend on $M$.
+
+On the time interval about $t_*$ where
+$\|J_X-I_3\|<1/2$ uniformly, the equation
+$\mathsf X(t;x_*,\eta)=x$ has a unique solution $x_*$.
+Indeed $x_*\mapsto x-(\mathsf X(t;x_*,\eta)-x_*)$ is a contraction
+on $\mathbb R^3$. The inverse is smooth by local inversion.
+Set $\mathcal U(t,\mathsf X,\eta)=x_*\cdot\eta$ there.
+For each variation of $x_*$ one has
+\[
+ \frac{d}{dt}(\zeta\cdot\delta\mathsf X)
+ =-\mathcal H_x\cdot\delta\mathsf X
+   +\zeta\cdot(\mathcal H_{\zeta x}\delta\mathsf X
+                    +\mathcal H_{\zeta\zeta}\delta\zeta)=0
+\]
+by homogeneity. The initial value is $\eta\cdot\delta x_*$.
+Consequently $Y_{\rm sp}(t,\mathsf X,\eta)=\zeta$, and constancy
+of the phase on this path gives the time row in
+\eqref{eq:ray-hamiltonian}. Raising the covector using
+\eqref{eq:coarse-foliation} gives
+$\mathsf w=\mathcal H_\zeta(t,x,Y_{\rm sp})$.
+Conversely, differentiating the time row in space for any
+smooth future solution gives precisely the momentum equation
+along its rays, and homogeneity gives constancy of its phase.
+Thus we have uniqueness as soon as the inverse is continued.
+Positive scaling of $\eta$ scales $\zeta$ by the same factor
+and leaves $\mathsf X$ unchanged.
+
+\textbf{A curvature estimate and continuation of the inverse.}
+Write $A_{\alpha\beta}=\partial_{\alpha\beta}A$ and insert
+vectors in slots to indicate coordinate contraction.
+Equation \eqref{eq:connection} gives
+$\mathbf\Gamma^\rho_{v,\alpha\beta}=U_v^\rho A_{\alpha\beta}$
+and $\Theta_{v,\alpha\beta}=a_v A_{\alpha\beta}$. The tangent
+part of the ambient commutator used in \eqref{eq:gauss} applies
+to any immersion here. Contracting its first and third indices
+before imposing any trace condition gives
+\begin{equation}\label{eq:coarse-curvature}
+ \begin{aligned}
+ (\bR_v)_{\alpha\beta\mu\nu}
+ &=\Theta_{v,\alpha\mu}\Theta_{v,\beta\nu}
+             -\Theta_{v,\alpha\nu}\Theta_{v,\beta\mu},\\
+ \bRic_v(V,V)
+ &=(\tr_{\bg_v}\Theta_v)\Theta_v(V,V)
+       -H_v(\Theta_v(V,\cdot),\Theta_v(V,\cdot)).
+ \end{aligned}
+\end{equation}
+The first term in the second line can be present on the smoothed
+graph. The second is a signed contraction. By \eqref{eq:height-bounds}
+we have $[\mathbf\Gamma_v]_l+[\Theta_v]_l\lesssim_l\Lambda$
+and $[\bR_v]_l\lesssim_l\Lambda^2$.
+
+The eikonal equation gives $S(V,\cdot)=0$ and $\bD^v_V V=0$.
+The definition of $S$ and the commutator on $Y$ give
+\begin{equation}\label{eq:optical-hessian}
+ \partial_\alpha Y_\beta=S_{\alpha\beta}+\mathcal C A_{\alpha\beta},
+ \qquad
+ \bD^v_V S=-S H_v S-\bR_v(\cdot,V,\cdot,V).
+\end{equation}
+Indeed, in $V^\rho\bD^v_\rho\bD^v_\alpha Y_\beta$ the commutator
+term is $-V^\rho V^\sigma(\bR_v)_{\sigma\beta\rho\alpha}$.
+Antisymmetry in each pair gives $-(\bR_v)_{\beta V\alpha V}$.
+Exchanging the pairs by \eqref{eq:coarse-curvature} gives
+$-(\bR_v)_{\alpha V\beta V}$.
+Moving $V$ inside the remaining derivative gives
+$-(\bD^v_\alpha V^\rho)S_{\rho\beta}$.
+In particular $V(\tr_{\bg_v} S)=-\tr(H_v S H_v S)-\bRic_v(V,V)$.
+We need the equation for every entry. With
+$\mathcal L=\partial_t+\mathsf w\cdot\partial_x$ it reads
+\begin{equation}\label{eq:optical-transport}
+ \begin{aligned}
+ V^0\mathcal L S_{\alpha\beta}
+  ={}&-(S H_v S)_{\alpha\beta}-(\bR_v)_{\alpha V\beta V}\\
+    &+A_{\alpha V}S(U_v,\partial_\beta)
+      +A_{\beta V}S(\partial_\alpha,U_v).
+ \end{aligned}
+\end{equation}
+
+At launch $S_{ij}=-\mathcal C A_{ij}$ by the linear initial phase,
+and $S(W,\cdot)=0$ fixes the time entries since $W^0=1$.
+On the momentum annulus $|V|\lesssim1$, $V^0\simeq1$. Thus on
+a ray from $t_*$ to $t$ in either direction,
+\[
+ |S(t)|\le C_1 K+
+ C_1\int_{[t_*,t]_*}(\Lambda|S|+|S|^2)\,ds ,
+\]
+where the integral is along the ray in increasing time order.
+Here we used $\int_I\Lambda^2=M\mathcal J$. When $K=0$
+the metric is flat on $I$. Otherwise the assumption
+$|S|\le2C_1 K$ on the segment makes the integral term at most
+$C_1 K/2$ by \eqref{eq:optical-integrals}, for sufficiently small
+$\eta_0$. Continuity gives the improved bound along every ray.
+
+It follows from \eqref{eq:optical-hessian} that
+$|\partial Y|+|\partial V|+|\partial W|\lesssim R$.
+Consequently $\dot J_X=(\partial_x\mathsf w)J_X$ along the ray
+gives
+\begin{equation}\label{eq:ray-jacobian}
+ \|J_X-I_3\|\le \exp\left(C\int_I R\,dt\right)-1
+             \lesssim D,\qquad \|J_X-I_3\|\le1/4
+\end{equation}
+after decreasing $\eta_0$. This improves the condition for the
+inverse uniformly in the initial position and direction. Uniform
+time continuity at fixed $M$ now extends the construction to
+both faces of $I$.
+
+\textbf{Mixed derivatives.}
+Differentiate \eqref{eq:ray-hamiltonian} in $\eta_i$ at fixed $x$.
+Then $\mathcal L\partial_{\eta_i}\mathcal U=0$ with initial
+value $x_i$. Thus $\partial_\eta\mathcal U(t,\mathsf X,\eta)=x_*$
+and
+\begin{equation}\label{eq:ray-labels}
+ \mathcal Z(t,\mathsf X,\eta)=J_X^{-1},\qquad
+ \mathcal L\mathcal Z=-\mathcal Z\,\partial_x\mathsf w,\qquad
+ \mathcal Z(t_*)=I_3 .
+\end{equation}
+Here $(\partial_x\mathsf w)_{ij}=\partial_{x_j}\mathsf w^i$.
+Equation \eqref{eq:ray-jacobian} gives $[\mathcal Z-I_3]_0
+\lesssim D$. We estimate the first two lines of
+\eqref{eq:ray-estimates} by induction on $l$, with this order
+zero argument as the base.
+
+Suppose the bounds hold through $l-1$, $l\ge1$. For
+$G=Y,V,W,\mathcal C,1/V^0$ and a product $\mathcal D$ of
+between one and $l$ scaled derivatives from \eqref{eq:ray-norm},
+\begin{equation}\label{eq:label-gain}
+ |\mathcal D G|\lesssim_l
+ \begin{cases}
+ R/M,&\mathcal D\text{ purely spatial},\\
+ 1/\mathcal P_M,&\mathcal D\text{ contains a label derivative}.
+ \end{cases}
+\end{equation}
+For $Y_{\rm sp}$ remove one spatial derivative in the first
+case, using $[\partial Y]_{l-1}$, or one label derivative
+in the second, using $[\mathcal Z]_{l-1}$. For the other
+quantities use \eqref{eq:ray-hamiltonian} and smooth composition
+with $v$. Every scaled derivative of $v$ of positive spatial
+order costs $O_l(\Lambda/M)$, and the labels act only on the
+momentum. The factors on the right of \eqref{eq:label-gain}
+are bounded by \eqref{eq:optical-integrals}.
+
+For a derivative of order $l$ commuted through $\mathcal L$,
+each term has a differentiated $\mathsf w$ and a spatial
+derivative on the other factor. Restoring this last derivative
+to scale costs $M$. By \eqref{eq:label-gain} the commutator
+therefore has coefficients of size at most $C_l R_1$, where
+\[
+ R_1=R+M/\mathcal P_M,\qquad \int_I R_1\,dt\lesssim D+1 .
+\]
+The other factor has scaled order between one and $l$.
+
+Apply this first to \eqref{eq:optical-transport} divided by
+$V^0$. Terms with an order $l$ derivative of $S$ have coefficients
+bounded by $C_l R_1$. Terms with only lower derivatives of $S$
+cost at most $C_l(R_1 K+\Lambda^2)$ by induction and
+\eqref{eq:coarse-curvature}. The initial bound is
+$C_l\Lambda(t_*)$ by the spatial launch formula and
+$S(W,\cdot)=0$. Integrating on rays, taking suprema and using
+Gronwall gives $[S]_l\lesssim_l K$. Equation
+\eqref{eq:optical-hessian} now bounds $[\partial Y]_l$ by $C_l R$,
+hence also $[\partial V]_l$ and $[\partial W]_l$ by composition.
+
+Finally commute on $\mathcal Z-I_3$ in \eqref{eq:ray-labels}.
+The term with $l$ derivatives on $\partial_x\mathsf w$ is
+bounded by $C_l R$ by the preceding step. The top derivatives
+of $\mathcal Z-I_3$ have coefficient $O_l(R_1)$ and the
+remaining terms cost $O_l(R+R_1D)$. The initial difference
+vanishes, so $[\mathcal Z-I_3]_l\lesssim_l D$.
+This closes the induction without further smallness.
+For the unscaled derivative use
+$\partial_{\eta_i}Y_j=\mathcal Z_{ij}$ and
+$\partial_{\eta_i}Y_0=-\mathcal Z_{ij}\mathsf w^j$.
+The last line of \eqref{eq:ray-estimates} follows by the same
+smooth compositions.
+\end{proof}
+
+\subsection{Null normalization and the two signs}\label{subsec:ray-signs}
+
+Restrict to $|\eta|=1$ and write $u(t,x,\omega)=\mathcal U(t,x,\omega)$.
+In the following formulas $V,S,W$ are evaluated at $\eta=\omega$.
+With $\nabla$ the spatial gradient for $g_v$, we have
+\begin{equation}\label{eq:ray-lapses}
+ \begin{gathered}
+ L'_v=H_vdu=V,\qquad b_v^{-1}=-T_vu=|\nabla u|_{g_v},
+ \qquad N_v=b_v\nabla u,\\
+ L_v=b_v L'_v=T_v+N_v,\qquad W=n_v L_v,\qquad
+ dV_{\bg_v}=n_v b_v\,dt\,du\,d\mu_{\gamma_{AB}} .
+ \end{gathered}
+\end{equation}
+Here $\gamma_{AB}$ denotes the induced metric on a section.
+The last formula is spatial coarea in \eqref{eq:coarse-foliation}.
+For a flux with conormal $du$ the raised vector is $L'_v$,
+so writing the current against $L_v$ leaves the measure
+$n_v\,dt\,d\mu_{\gamma_{AB}}$ up to orientation.
+The momentum estimate gives $b_v=1+O(E+D)$ and the section
+measure is comparable to Euclidean area. First coordinate
+derivatives of $b_v,N_v,L_v$ are $O(R)$ by
+\eqref{eq:ray-estimates}. In orthonormal section directions
+$e_A,e_B$ the form $\bg_v(\bD^v_{e_A}L_v,e_B)$ is
+$b_v S(e_A,e_B)$. The second fundamental form of the time
+slices has size $O(\Lambda)$ by \eqref{eq:coarse-foliation}
+and \eqref{eq:connection}.
+
+On the sphere,
+\begin{equation}\label{eq:velocity-angle}
+ \|\mathsf w-\omega\|_{L^\infty_x C^1_\omega}\lesssim E+D.
+\end{equation}
+Indeed $\mathsf w=\mathcal H_\zeta(t,x,Y_{\rm sp})$,
+$\mathcal H_\zeta$ differs from $\zeta/|\zeta|$ by $O(E)$
+with one momentum derivative, and $Y_{\rm sp}-\eta$ is
+$O(D)$ with one label derivative by the momentum estimate
+and \eqref{eq:ray-estimates}. For $\epsilon=\pm1$ and
+$\xi\ne0$ put $\rho=|\xi|$. Homogeneity gives
+\begin{equation}\label{eq:coarse-signs}
+ \begin{aligned}
+ \Psi_\epsilon(t,x,\xi)&=\epsilon\mathcal U(t,x,\epsilon\xi)
+             =\epsilon\rho\,u(t,x,\epsilon\xi/\rho),\\
+ \partial_{\xi_i}\partial_{x_j}\Psi_\epsilon
+       &=\mathcal Z_{ij}(t,x,\epsilon\xi/\rho).
+ \end{aligned}
+\end{equation}
+Both start at $x\cdot\xi$ and their raised gradients for $\bg_v$
+have time components of sign $\epsilon$. On restriction to
+a subinterval the same family retains its initial time and
+the bounds with the original $K,D,\mathcal P_M$. Repeating
+the construction at a new launch time gives a separate family.
+
+\subsection{The height correction}\label{subsec:height-correction}
+
+The coefficient $\mathcal C$ in \eqref{eq:optical-fields} is the
+height component of the lifted ray. On the sphere put
+\begin{equation}\label{eq:corrected-phase}
+ c=\mathcal C|_{|\eta|=1},\qquad
+ \widetilde u=u+h c,\qquad
+ \Phi_\epsilon(t,x,\xi)=\epsilon\rho\,
+             \widetilde u(t,x,\epsilon\xi/\rho).
+\end{equation}
+The correction is present even at $t_*$. We give the identities
+for its errors now, separating the derivatives available on the
+smooth coefficients from those available on $h$.
+
+\begin{lemma}\label{lem:corrected-phase}
+In the setting of Proposition~\ref{prop:rays} one has
+\begin{equation}\label{eq:vertical-jets}
+ \begin{aligned}
+ {}[d\mathcal C]_l&\lesssim_l R,\qquad
+ [\partial_\eta d\mathcal C]_l\lesssim_l\mathcal P_M K+\Lambda,\\
+ {}[\partial_{\alpha\beta}\mathcal C-
+     \delta_{\alpha0}\delta_{\beta0}a_v^2 V^0\partial_t^3 A]_l
+     &\lesssim_l M R .
+ \end{aligned}
+\end{equation}
+On the sphere $\|d(hc)\|_{L^\infty_x C^1_\omega}\lesssim\Lambda/M$.
+For the exact graph the two errors are
+\begin{equation}\label{eq:phase-identities}
+ \begin{aligned}
+ H_q(d\widetilde u,d\widetilde u)
+  &=-a_q^2(Vh)^2+2h a_v^2 A_{VV}\\
+  &\quad -2h(Vh)dc(U_q)+h^2H_q(dc,dc),\\
+ \wave\widetilde u
+  &=H_q^{\alpha\beta}\big(S_{\alpha\beta}
+          +2\partial_\alpha h\,\partial_\beta c
+          +h\,\partial_{\alpha\beta}c\big).
+ \end{aligned}
+\end{equation}
+In particular
+\begin{equation}\label{eq:phase-costs}
+ |H_q(d\widetilde u,d\widetilde u)|\lesssim\Lambda^2/M^2,\qquad
+ |\wave\widetilde u|\lesssim K+\Lambda R/M+E^6\Lambda/M .
+\end{equation}
+These last estimates hold also with any fixed number of
+$\mathcal P_M^{-1}$ times angular derivatives, with a constant
+depending on their order.
+\end{lemma}
+
+\begin{proof}
+By metric compatibility,
+$\bD^v_\alpha V=H_v S_{\alpha\cdot}$. Differentiate the vertical
+component in coordinates, using \eqref{eq:vertical} and
+\eqref{eq:connection}. This gives
+\begin{equation}\label{eq:vertical-derivative}
+ \partial_\alpha\mathcal C
+ =S_{\alpha U_v}+\big(1-(\ell+v)(U_v)\big)A_{\alpha V}
+ =S_{\alpha U_v}+a_v^2 A_{\alpha V}.
+\end{equation}
+The first two bounds of \eqref{eq:vertical-jets} follow from
+\eqref{eq:ray-estimates}. One unscaled label derivative costs
+$O_l(\mathcal P_M K)$ on $S$ and $O_l(1)$ on $V$ in
+\eqref{eq:ray-norm}. Also
+\[
+ [\partial_t S]_l\lesssim_l M K+R^2
+\]
+by \eqref{eq:optical-transport}, using one more scaled spatial
+derivative for the advection term. A further coordinate
+derivative in \eqref{eq:vertical-derivative} thus costs
+$O_l(MK+R^2)$ apart from
+$a_v^2 V^\rho\partial_{\alpha\beta\rho}A$. Since $R/M\lesssim1$,
+and every third derivative with at least one spatial index
+costs $O_l(M\Lambda)$, this proves the last bound in
+\eqref{eq:vertical-jets}. On the sphere
+$d(hc)=c\,dh+h\,dc$. Use \eqref{eq:height-bounds} and
+$(\mathcal P_M K+\Lambda)/M\lesssim E+D$ for its stated bound.
+
+Let $Z$ again denote the ambient vertical unit vector.
+The vector $\mathcal E_v V=\mathcal E_q V-Z(Vh)$ is null.
+Its pairing with $\mathcal E_q$ gives the covector
+$du+c\,dh$ since $\mathcal E_q=\mathcal E_v+Z\otimes dh$.
+By \eqref{eq:vertical} its normal component on the exact graph
+is $-a_q Vh$ and its tangential projection has coordinates
+\begin{equation}\label{eq:principal-projection}
+ H_q(du+c\,dh)=V-(Vh)U_q .
+\end{equation}
+The squared length of that projection is $-a_q^2(Vh)^2$.
+Adding $h\,dc$ to the covector therefore gives
+\eqref{eq:defect-outline}. Now contract
+\eqref{eq:vertical-derivative} with $V$ before estimating.
+Since $S(V,\cdot)=0$, one has $dc(V)=a_v^2 A_{VV}$.
+This proves the first identity of \eqref{eq:phase-identities}.
+In the second, use the harmonic coordinates of the exact graph
+and $\partial^2 u=S+c\,\partial^2 A$. The second derivatives
+of $A$ and $h$ with factor $c$ sum to $c\,\partial^2 F$,
+whose $H_q$ trace is zero.
+
+In order, the four terms of the principal error cost at most
+a constant times
+\[
+ \Lambda^2/M^2,\qquad \Lambda^2/M^2,\qquad
+ \Lambda^2 R/M^3,\qquad \Lambda^2 R^2/M^4 .
+\]
+The contraction with $V$ in the second term avoids a possible
+$\Lambda K/M^2$. In the wave error the part of the pure time
+derivative separated in \eqref{eq:vertical-jets} costs
+\[
+ C\|h\|_\infty\|\partial_t^3 A\|_\infty
+ \lesssim \Lambda^2/M+E^6\Lambda/M .
+\]
+The other terms cost $O(K+\Lambda R/M)$. This proves
+\eqref{eq:phase-costs}, including the angular derivatives
+by the product rule on the coarse factors. No scaled spatial
+derivative of the full error is asserted. The extra term
+$E^6\Lambda/M$ has integral at most $E^6D/M$ on $I$.
+\end{proof}
+
+On the plane $q=0$ the phases are
+$x\cdot\xi-\epsilon(t-t_*)|\xi|$, $b_v=n_v=1$, and both
+errors vanish. As a local check at $p=0$, if $A,h$ are profiles
+of $x\cdot\omega-t$, the linear phase $x\cdot\omega-(t-t_*)$
+is optical in this direction. Indeed $dA$ is proportional to
+its flat null covector, so $V$ is the flat generator,
+$c=0$, $S=0$ and $Vh=0$.
+
+Applying $\wave$ to $\exp(\mathrm i\Phi_\epsilon)$ multiplies
+that exponential by
+$-\rho^2 H_q(d\widetilde u,d\widetilde u)
+ +\mathrm i\epsilon\rho\,\wave\widetilde u$ at $\omega=\epsilon\xi/\rho$.
+Estimating a superposition of these errors requires a bound for
+the oscillatory integral. In particular there is no assumption
+that $\lambda\|h\|_\infty$ is small.

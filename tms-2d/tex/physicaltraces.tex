@@ -1,0 +1,927 @@
+\section{Physical traces at contact}\label{sec:physicaltraces}
+
+We prove the trace assertion of Theorem~\ref{thm:cauchy}.
+The ordinary pair and the current behave differently at a
+time face. The current may acquire a singular measure even
+when the ordinary pair is strongly continuous.
+
+Let $J=[t_-,t_+]$ have positive length and let
+$\Omega\subset\mathbb R^2$ be open. Work in the physical
+coordinates of \eqref{eq:graph} with $dt\,dx$. Put
+\begin{equation}\label{eq:phtdef}
+ P=(v,z)=d\phi,\quad A=1+|z|^2,\quad Q=A-v^2,\quad
+ M=v/\sqrt Q,\quad j=z/\sqrt Q .
+\end{equation}
+Use $0<\gamma<1/2$. Assume
+\begin{equation}\label{eq:phtdata}
+\begin{aligned}
+ \phi[\,\cdot\,]&\in L^\infty(J,\cH^{2+\gamma}_{\rm loc}(\Omega)),
+                  \qquad Q>0\ \text{almost everywhere},\\
+ (M,j)&\in L^1_{\rm loc}(J^\circ\times\Omega),\qquad
+             \partial_t M=\partial_i j_i .
+\end{aligned}
+\end{equation}
+The ordinary pair bound uses every compactly supported
+smooth spatial cutoff, up to both time faces. Derivatives
+are distributional in the interior.
+
+\begin{theorem}[Ordinary traces]\label{thm:pht}
+The slope has a locally $C^\gamma$ representative on
+$J\times\Omega$ with $Q\ge0$. In the interior,
+\begin{equation}\label{eq:phtsolved}
+ \partial_t z_i=\partial_i v,\qquad
+ \partial_t v=
+ \frac{2v z_i\partial_i v+
+           (Q\delta^{ij}-z_i z_j)\partial_i z_j}{A}.
+\end{equation}
+For smooth spatial cutoffs $\chi,\psi$ in $\Omega$ with
+$0\le\psi\le1$ and $\psi=1$ near $\operatorname{supp}\chi$,
+put $E=\|\psi P\|_{L^\infty_J H^{1+\gamma}}$. Then
+\begin{equation}\label{eq:phtbound}
+ \|\chi\partial_t P\|_{L^\infty_J H^\gamma}
+       +\|\chi P\|_{C^\gamma(J\times\mathbb R^2)}
+                \lesssim_{\chi,\psi,\gamma} E .
+\end{equation}
+The ordinary pair has canonical weakly continuous traces in
+$\cH^{2+\gamma}_{\rm loc}$ and strongly continuous traces
+at every lower order, including both faces.
+\end{theorem}
+
+The constants in \eqref{eq:phtbound} are independent of
+the size of the slopes, the current and the timelike margin.
+The application to \eqref{eq:dcnext} takes $\gamma=1/3$.
+
+\subsection{Continuity before solving for the acceleration}\label{sec:phtcontinuous}
+
+Write
+\begin{equation}\label{eq:phtw}
+ h=\sqrt A,\qquad w=v/h,\qquad Y=z/h,\qquad
+ M=\frac{w}{\sqrt{1-w^2}},\quad
+ j=\frac{Y}{\sqrt{1-w^2}} .
+\end{equation}
+The first identity of \eqref{eq:phtsolved} follows by
+commuting derivatives. Thus after a spatial cutoff $z$
+is Lipschitz into $H^\gamma$ by integration in time. The top bound extends
+to every time by weak compactness. Interpolation gives
+continuity in $H^{1+\gamma/2}$ and hence locally in
+$C^0_x$.
+
+Choose one nonnegative unit integral smooth test $\eta$
+in each ball with rational center and radius and compact
+closure in $\Omega$. The time derivative of the tested
+momentum is
+\begin{equation}\label{eq:phttest}
+ \frac{d}{dt}\int M\eta\,dx=-\int j_i\partial_i\eta\,dx .
+\end{equation}
+The integrals on the left have locally absolutely continuous
+representatives in $J^\circ$. Take a common full measure
+set of times for these representatives, the spatial bounds
+on a countable exhaustion, the representative of $z$
+and almost everywhere strict timelikeness on each slice.
+
+At any interior time, approach by these good times.
+The spatial $H^{1+\gamma}$ bound gives subsequential
+locally uniform limits of $P$, hence of $w$. If two
+limits of $w$ differed, on a rational ball the two
+sequences in some order would differ by at least a fixed
+$\delta>0$ for all sufficiently large indices. But
+\[
+       \frac{d}{ds}\frac{s}{\sqrt{1-s^2}}
+                          =(1-s^2)^{-3/2}\ge1
+                     \qquad (|s|<1).
+\]
+The tested momenta would be separated by at least
+$\delta$, contrary to \eqref{eq:phttest}. The argument
+allows either limit to attain an endpoint.
+
+This defines $w$ at every interior time. Approximating
+each term of an arbitrary sequence of times by good
+times gives continuity locally in $C^0_x$. Thus $v=hw$
+and $P$ are jointly continuous in the interior, and
+$|w|\le1$ there.
+
+\subsection{Removal of a possible singular derivative}\label{sec:phtremove}
+
+In any smaller cylinder with $|w|\le1-\delta$,
+$\delta>0$, the spatial chain rule gives $\partial_i j_i$
+locally bounded in time into $L^2_x$. By \eqref{eq:phtdata}
+the same holds for $\partial_t M$. Differentiate
+$w=M/\sqrt{1+M^2}$ there. The time primitive gives the
+absolutely continuous chain rule on almost every time
+line by Fubini. From \eqref{eq:phtw} we get
+\begin{equation}\label{eq:phttransport}
+ \partial_t w=wY^i\partial_i w+(1-w^2)\partial_i Y^i=:G .
+\end{equation}
+Here and below $Y^i$ are Euclidean components.
+The expression $G$ is defined almost everywhere in the cylinder
+of \eqref{eq:phtdata}, with $|G|\lesssim|\partial_x P|$.
+
+The spacetime measure of $\{Q=0\}$ alone does not give
+\eqref{eq:phttransport} in distributions there. Take a
+smooth function $\rho_\epsilon$ vanishing at zero with
+$0\le\rho_\epsilon'\le1$, derivative one on
+$|s|\le1-2\epsilon$ and zero on $|s|\ge1-\epsilon$.
+Then on the entire interior
+\begin{equation}\label{eq:phtcut}
+       \partial_t\rho_\epsilon(w)=\rho_\epsilon'(w)G .
+\end{equation}
+Indeed the strict cylinders give the identity on $Q>0$.
+At any contact point continuity makes $\rho_\epsilon(w)$
+constant in a neighborhood, where the right side is also
+zero. This proves the distributional identity by locality.
+The truncations converge uniformly to $w$. Since $Q>0$
+almost everywhere, dominated convergence on the right
+proves \eqref{eq:phttransport} throughout.
+
+Finally $h_t=Y^i\partial_i v$. Substitute
+$\partial_i w=h^{-1}(\partial_i v-w\partial_i h)$ and
+$\partial_i h=Y^j\partial_i z_j$ into
+$v_t=hG+w h_t$. This gives
+\begin{equation}\label{eq:phtrow}
+ v_t=2wY^i\partial_i v+
+            \big((1-w^2)\delta^{ij}-Y^iY^j\big)\partial_i z_j .
+\end{equation}
+This proves \eqref{eq:phtsolved} without division by $Q$.
+
+\subsection{A bound independent of the slope size}\label{sec:phtcoeff}
+
+For an array $U=(U_0,U_{\rm sp})$, let
+$h(U)=(1+|U_{\rm sp}|^2)^{1/2}$. The coefficients
+of \eqref{eq:phtrow} are polynomials in $U/h(U)$ at
+$U=P$. A direct estimate of the coefficient and the
+derivative as separate factors can cost more than
+one power of $E$.
+
+\begin{lemma}[Spatial products]\label{lem:phtprod}
+For $U\in H^{1+\gamma}(\mathbb R^2)$ with $Q(U)\ge0$
+and any smooth function $C$ on a neighborhood of the
+closed ball of radius $\sqrt2$,
+\begin{equation}\label{eq:phtprod}
+ \|C(U/h(U))\,\partial_i U\|_{\dot H^\gamma}
+                 \lesssim_{C,\gamma}\|U\|_{\dot H^{1+\gamma}} .
+\end{equation}
+\end{lemma}
+
+We first reduce to a weighted inequality. Write $a=C(U/h(U))$,
+$B=|\partial_x U|$, $h=h(U(x))$ and
+$\Delta_y f(x)=f(x+y)-f(x)$. Since $|U/h(U)|\le\sqrt2$
+at both points and $|\Delta_y h|\le|\Delta_y U|$,
+\begin{equation}\label{eq:phtdifference}
+ |\Delta_y a|\lesssim \min(1,|\Delta_y U|/h).
+\end{equation}
+This comparison uses no intermediate slopes. For a region
+$D\subset\mathbb R^d$ put
+\[
+ [f]_{\gamma,D}^2=\iint_{D^2}
+     \frac{|f(x)-f(y)|^2}{|x-y|^{d+2\gamma}}\,dx\,dy .
+\]
+On the whole space this equals a constant times the
+squared homogeneous norm by Plancherel and scaling,
+since the integral of
+$|e^{iy^1}-1|^2|y|^{-d-2\gamma}$ is finite and positive.
+
+After differencing the product, the term with
+$\Delta_y\partial_i U$ is bounded immediately. For the
+other term we need to estimate
+\begin{equation}\label{eq:phtcost}
+ \iint B(x)^2|\Delta_y a(x)|^2 |y|^{-2-2\gamma}\,dy\,dx .
+\end{equation}
+
+\subsection{Reduction to a scalar inequality on a line}\label{sec:phtscalar}
+
+For $B(x)>0$ split the $y$ integral in \eqref{eq:phtcost}
+at $r=h/B(x)$. Outside this radius use boundedness.
+Inside use
+\[
+ \Delta_y U(x)=y^i\partial_i U(x)+
+               \int_0^1 y^i\Delta_{\theta y}\partial_i U(x)\,d\theta .
+\]
+The identity holds for almost every pair by spatial
+smoothing and local $L^2$ convergence. The constant
+bound outside and the linear term inside give at most
+$C_\gamma B(x)^2 r^{-2\gamma}$ after radial integration.
+In the remainder $B|y|/h\le1$. By Jensen and the change
+of variables $y\mapsto\theta y$ its contribution after
+integration in $x$ is at most
+\[
+ C[\partial_x U]_{\gamma,\mathbb R^2}^2
+                                   \int_0^1\theta^{2\gamma}\,d\theta .
+\]
+There is no contribution where $B=0$. It remains to show
+\begin{equation}\label{eq:phtweight}
+ \int\frac{|\partial_x U|^{2+2\gamma}}{h(U)^{2\gamma}}\,dx
+                          \lesssim_\gamma\|U\|_{\dot H^{1+\gamma}}^2 .
+\end{equation}
+
+Since $h(U)\gtrsim1+|U|$, it suffices to use
+$1+|U_k|$ in the denominator for each entry $\partial_i U_k$.
+For this last inequality approximate by smooth compact
+arrays and use Fatou along an almost everywhere converging
+subsequence of the arrays and gradients. No condition
+on the approximants is needed. For a smooth entry
+slice in the $i$ direction. We claim for $f\in C_c^\infty(\mathbb R)$
+and $g=f'$ that
+\begin{equation}\label{eq:phtline}
+       \int_{\{f\ne0\}}\frac{|g|^{2+2\gamma}}{|f|^{2\gamma}}
+                         \lesssim_\gamma [g]_{\gamma,\mathbb R}^2 .
+\end{equation}
+The derivative vanishes almost everywhere on $\{f=0\}$.
+Integrating the right side over the other coordinate costs
+at most $C_\gamma\|U_k\|_{\dot H^{1+\gamma}}^2$, by the
+Fourier weight $|\xi_i|^{2+2\gamma}$.
+
+\subsection{The one-dimensional Hardy estimate}\label{sec:phthardy}
+
+On a component $I$ of $\{f\ne0\}$ put
+$d(x)=\operatorname{dist}(x,\partial I)$. At points with
+$g(x)\ne0$ set $l=2|f(x)/g(x)|$. If $l\le d(x)$, move
+a distance $l$ in direction $e=-\operatorname{sgn}(f(x)g(x))$.
+The linear approximation to $f$ at the new point is
+$-f(x)$, whereas $f(x+el)$ has the original weak sign.
+Consequently
+\[
+ |f(x)|\le\int_0^l|g(x+er)-g(x)|\,dr,\qquad
+ |g(x)|^2l^{-2\gamma}\le4\int_I
+          \frac{|g(y)-g(x)|^2}{|y-x|^{1+2\gamma}}\,dy .
+\]
+If $l>d(x)$ use $d(x)^{-2\gamma}$ in place of $l^{-2\gamma}$.
+Since $\int_I g=0$, we have
+\begin{equation}\label{eq:phthardy}
+ \int_I |g(x)|^2d(x)^{-2\gamma}\,dx
+                              \lesssim_\gamma [g]_{\gamma,I}^2 .
+\end{equation}
+
+Indeed translate $I$ to $(0,L)$ and call the integral
+with weight $x^{-2\gamma}$ instead $J_0$. This is finite
+since $2\gamma<1$. For $0<x<L/(2K)$ average
+\[
+ |g(x)|^2\le2|g(x)-g(\lambda x)|^2+2|g(\lambda x)|^2
+\]
+over $K\le\lambda\le2K$, $K>1$. After integration against
+the weight, the first term costs $C_{K,\gamma}[g]_{\gamma,I}^2$
+by $y=\lambda x$, and the second costs at most
+$2K^{2\gamma-1}J_0$. Choose $K$ large and absorb.
+The remaining part of $J_0$ costs at most
+$(2K/L)^{2\gamma}\|g\|_2^2$ on $I$, controlled by the
+double integral since the mean vanishes. Reflecting gives
+\eqref{eq:phthardy}. Sum over the disjoint components to
+obtain \eqref{eq:phtline}. This proves \eqref{eq:phtweight}
+and Lemma~\ref{lem:phtprod}.
+
+\subsection{The time faces and the common modulus}\label{sec:phtfaces}
+
+Apply Lemma~\ref{lem:phtprod} to $U=\psi P$, for which
+$Q(U)=1-\psi^2+\psi^2Q(P)\ge0$. The $L^2$ part uses
+boundedness of the coefficients. Multiplication by the
+fixed $\chi$ is bounded on $H^\gamma$ by the difference
+formula. Thus \eqref{eq:phtrow} and the spatial constraint
+give the first estimate of \eqref{eq:phtbound}.
+
+Integrating in time gives a Lipschitz representative of
+$\chi P$ in $H^\gamma$ up to both faces. The primitive
+agrees with the continuous interior representative after
+the additive constant is fixed. Each weak subsequential
+limit at order $1+\gamma$ is determined by the lower
+trace, so the top bound holds everywhere with weak
+continuity. Interpolate to obtain strong continuity at
+every lower order. The same reasoning applies to the
+height by integration of $\chi v$. The spatial derivative
+identity extends by continuity. In particular $\phi$ has
+a $C^1$ representative up to one-sided faces.
+
+For $0<l=|t-t'|\le1$ write $V=\chi P$ and
+$\Delta V=V(t)-V(t')$. Spatial Bernstein and
+Cauchy--Schwarz on the dyadic blocks give
+\begin{equation}\label{eq:phtmod}
+\begin{aligned}
+ \|\mathsf S_j\Delta V\|_\infty
+             &\lesssim 2^{(1-\gamma)j}l E,\\
+ \|(1-\mathsf S_j)\Delta V\|_\infty
+             &\lesssim 2^{-\gamma j}E .
+\end{aligned}
+\end{equation}
+Use the $H^\gamma$ time increment in the first line,
+and $H^{1+\gamma}$ at the two times in the second.
+For a spatial increment of length $l$, the same bounds
+follow by applying the low estimate to the spatial
+gradient and using the two high tails. Take $2^j\simeq l^{-1}$.
+Larger increments use the supremum bound. This proves
+\eqref{eq:phtbound} and completes Theorem~\ref{thm:pht}.
+No current bound at a time face has been used.
+
+\subsection{A test at the upper endpoint of the spatial estimate}\label{sec:phtendpoint}
+
+The constant in the acceleration estimate cannot stay
+independent of slope size at $\gamma=1/2$. Take a smooth
+compactly supported odd $b$ equal to $y$ for $|y|\le1$.
+For $N\ge2$ set
+\begin{equation}\label{eq:phtlarge}
+ f_N(x^1)=\sum_{j=1}^N 2^{N-j} b(2^j x^1),\qquad
+              \lambda=N2^N .
+\end{equation}
+Take $v=0$, $z=(f_N,0)$ at time zero with fixed cutoffs
+$\chi,\psi$ as above, both one near the origin. These are
+smooth strict data with $Q\ge1$. At this time,
+\begin{equation}\label{eq:phtlargecost}
+ \|\psi P\|_{H^{3/2}}\lesssim 2^N\sqrt N,\qquad
+           \|\chi\partial_t v\|_{H^{1/2}}\gtrsim \lambda .
+\end{equation}
+Indeed $\|f_N\|_2\lesssim2^N$ in one variable. For $g=b'$
+and $j\le k$,
+\[
+ \big|\langle g(2^j\cdot),g(2^k\cdot)\rangle_{\dot H^{1/2}}\big|
+ \le 2^{j-k}\int|\xi|\,|\widehat g(\xi)\widehat g(2^{j-k}\xi)|\,d\xi
+ \lesssim 2^{j-k}.
+\]
+Sum for $f_N'$ and tensor with a fixed transverse cutoff
+before applying $\psi$. On $|x^1|\le 2^{-N}$,
+\eqref{eq:phtsolved} gives
+\[
+        \partial_t v=\frac{f_N'}{1+f_N^2}
+                       =\frac{\lambda}{1+\lambda^2(x^1)^2}.
+\]
+Use $0\le\lambda x^1\le1/4$, $1\le\lambda y^1\le2$,
+$|y^2-x^2|\le1/\lambda$ inside the region $\chi=1$
+with $x^2$ in a fixed interval. The pair volume is
+comparable to $\lambda^{-3}$, the kernel to $\lambda^3$
+and the difference to $\lambda$. This proves the lower
+bound for large $N$.
+
+These slices belong to smooth exact graphs by the
+construction in Section~\ref{sec:phtparameters}. The time
+interval can be reduced for each $N$ by smooth continuity.
+The test concerns the uniform linear dependence on $E$.
+
+\subsection{An estimate for the absolute momentum}\label{sec:phtmass}
+
+Write $C_t=\{x\in\Omega:Q(t,x)=0\}$. Let $\eta$ be the
+convolution of $|\cdot|$ with a nonnegative even smooth
+unit mass supported in $(-1,1)$. Define
+\begin{equation}\label{eq:phtmass}
+ D=1+\eta(M),\qquad F=\eta'(M)j,\qquad
+       1+|M|\le D\le 2+|M|.
+\end{equation}
+Set $D=+\infty$ at contact when computing spatial integrals.
+
+\begin{proposition}[Traces of the current]\label{prop:phtmass}
+Under \eqref{eq:phtdata} the integrals of $D(t)$ over any
+compact spatial subset are bounded uniformly for $t\in J$.
+In particular $|C_t|=0$ at every time. There is a unique
+weakly continuous family of positive Radon measures
+$\mu_t$ agreeing with $D(t)\,dx$ for almost every time.
+For every $t\in J$,
+\begin{equation}\label{eq:phtmeasure}
+ \mu_t=D(t)\,dx+\nu_t,\qquad \nu_t\ge0,\qquad
+                  \operatorname{supp}\nu_t\subset C_t .
+\end{equation}
+The corresponding weak traces of $(M,j)$ are
+\begin{equation}\label{eq:phtpolar}
+                 (M(t),j(t))\,dx+(w(t),Y(t))\,\nu_t .
+\end{equation}
+Weak continuity here uses compactly supported continuous
+spatial tests.
+\end{proposition}
+
+In the interior one has
+\begin{equation}\label{eq:phtbalance}
+ \partial_t D-\partial_i F_i
+         =-\eta''(M)j_i\partial_i M=:\mathcal R,\qquad
+ |\mathcal R|\lesssim|\partial_x P| .
+\end{equation}
+On strict patches apply the chain rule. The source vanishes
+unless $|M|\le1$, where $|w|\le1/\sqrt2$, $|j|\le\sqrt2$
+and $|\partial_x M|\lesssim|\partial_x P|$. On the open
+patches $\pm w>1/\sqrt2$ the pair $(D,F)$ equals
+$(1\pm M,\pm j)$ almost everywhere. There
+\eqref{eq:phtbalance} is the given law with zero source.
+This argument does not differentiate the current at contact.
+
+\subsection{Propagation in either time direction}\label{sec:phtcone}
+
+On a compact subcylinder let $\sup |Y|\le c\le1$.
+One may take $c<1$ since the slope is bounded. We have
+$|F|\le |Y|\sqrt{1+M^2}\le cD$.
+For concentric balls $B_r=B(x_*,r)$, $H=|t-s|$ and
+$R=r+cH$, we obtain
+\begin{equation}\label{eq:phtcone}
+ \int_{B_r}D(t)\,dx
+     \le\int_{B_R}D(s)\,dx+C_\gamma H R^{1+\gamma}E .
+\end{equation}
+First take interior $L^1_{\rm loc}$ Lebesgue times
+of $D$, with the segment times $\overline B_R$ inside
+the subcylinder and $\psi=1$ near $\overline B_R$.
+
+Indeed parametrize time by $s+\iota l$, $\iota=\pm1$,
+$0\le l\le H$. Test \eqref{eq:phtbalance} with a smooth
+decreasing cutoff of $|x-x_*|+cl-R$ supported on negative
+arguments and equal to one below $-\epsilon$, $0<\epsilon<r$.
+Writing $\omega$ for the outward radial unit vector, the
+boundary term is the cutoff derivative times
+$cD-\iota F\cdot\omega\ge0$, so its contribution is
+nonpositive. Take a time primitive at fixed $\epsilon$
+and pass to zero. For the source use
+\[
+ \int_{B_R}|\partial_x P|\,dx
+       \lesssim_\gamma R^{1+\gamma}\|\psi P\|_{\dot H^{1+\gamma}} .
+\]
+Above frequency $1/R$ use Cauchy--Schwarz on the ball
+and the $L^2$ gain $R^\gamma$. Below it use Fourier
+Cauchy--Schwarz with $|\xi|^{-\gamma}$ on $|\xi|\le1/R$.
+
+For each smaller ball take a good interior starting time
+within its spatial clearance of each face, using $c=1$.
+The same estimate covers a neighborhood of any interior
+time. A finite cover gives a local essential bound on
+the spatial masses through both faces. Since $w$ is
+continuous there, Fatou gives the bound for the function
+$D$ at every time. In particular every $C_t$ is null.
+The starting mass is essential. The affine graphs
+$\phi=\sqrt{1-\epsilon^2}\,t$ have bounded local pair
+norms and $M$ of order $\epsilon^{-1}$.
+
+\subsection{The current as a measure on a slice}\label{sec:phttrace}
+
+By \eqref{eq:phtbalance}, testing $D$ against any smooth
+compactly supported function gives a Lipschitz representative
+on $J$. The Lipschitz constant on a compact patch is
+bounded by the $C^1$ test norm times the local mass and
+source bounds. Uniqueness of this representative preserves
+linearity, positivity and the local bound by the supremum
+norm of the test. Thus we obtain positive Radon measures
+$\mu_t$ by uniform approximation. A countable dense set of
+tests on an exhaustion gives a common full measure set of
+agreement. The measures are weakly continuous and unique.
+
+Approach $t$ through that set. Fatou on nonnegative
+tests gives $\mu_t\ge D(t)\,dx$. On any compact subset
+of $\Omega\setminus C_t$, the densities converge uniformly
+by continuity of $P$. This proves \eqref{eq:phtmeasure}.
+The ratios
+\[
+       \frac M D,\qquad \frac j D,\qquad
+                \frac{A}{D\sqrt Q}
+\]
+extend continuously at contact with respective values
+$w,Y,h$, by \eqref{eq:phtw} and $D=1+|M|$ there in
+the strict region near contact. Multiply $\mu_t$ by
+these continuous ratios to obtain \eqref{eq:phtpolar}
+and the energy density trace
+\begin{equation}\label{eq:phtenergy}
+                  \frac{A(t)}{\sqrt{Q(t)}}\,dx+h(t)\nu_t .
+\end{equation}
+This proves Proposition~\ref{prop:phtmass}. The energy
+trace here uses a ratio of densities. We have used no
+conservation law for the energy through contact.
+
+For arbitrary $s,t$ the same smooth test argument as
+in \eqref{eq:phtcone} now gives
+\begin{equation}\label{eq:phtalltimes}
+          \mu_t(B_r)\le\mu_s(B_R)+C_\gamma H R^{1+\gamma} E .
+\end{equation}
+Indeed the moving tests pair continuously with the measures
+and increase to the open ball indicators. At an exceptional
+starting time the right side includes $\nu_s$.
+
+\subsection{Size of the contact set on one slice}\label{sec:phtsize}
+
+Here is a quantitative consequence of the two bounds on
+a slice. Take compact spatial patches $K\subset (K')^\circ$,
+$K'\subset\Omega$, and put
+$V_r=\{x\in K:\operatorname{dist}(x,C_t)<r\}$.
+Uniformly in $t$ and for sufficiently small $r$,
+\begin{equation}\label{eq:phtsize}
+ |V_r|\lesssim_\gamma
+ r^{(2+2\gamma)/5}
+ [\partial_x Q]_{\gamma,K'}^{2/5}
+ \left(\int_{V_r} Q^{-1/2}\,dx\right)^{4/5}.
+\end{equation}
+Indeed the last integral is bounded by the mass of $D$
+on $K'$ since $Q^{-1/2}=\sqrt{1+M^2}/h$. The fractional
+seminorm is uniformly bounded by the local top bound.
+For products in $H^{1+\gamma}$ put the Fourier weight
+on the larger input and use Fourier $L^1$ on the other
+by Cauchy--Schwarz.
+
+Cover $V_r$ by $2r$ balls about an $r$-separated set of
+contact points within distance $r$ of $K$. On each
+concentric $4r$ ball $B$ subtract an affine function
+$p$ so that $Q-p$ and its gradient have zero mean.
+On the inner $2r$ ball,
+\[
+         \|Q-p\|_\infty
+                    \lesssim_\gamma r^\gamma[\partial_x Q]_{\gamma,B}.
+\]
+To see this rescale to $r=1$. The gradient remainder
+in $L^2$ is controlled by the double integral by averaging,
+and the height remainder by Poincaré's inequality.
+Multiply by an interior cutoff. Its gradient in $H^\gamma$
+is controlled by the same bounds, by expanding differences
+and using the support gap to the exterior. Apply the
+$H^{1+\gamma}$ embedding. Scaling gives the displayed power.
+
+At the center $Q=0$ and throughout the ball $Q\ge0$.
+Thus $p$ at the center and $r|\partial_x p|$ are bounded
+by a constant times the same error, by moving downhill
+from the center. Bounded overlap gives
+$\|Q\|_{L^2(V_r)}\lesssim_\gamma r^{1+\gamma}
+[\partial_x Q]_{\gamma,K'}$. Apply Hölder's inequality to
+$1=(Q^2)^{1/5}(Q^{-1/2})^{4/5}$ to get \eqref{eq:phtsize}.
+At $\gamma=1/3$ this gives $O(r^{8/15})$ uniformly and
+$o(r^{8/15})$ at each fixed time by absolute continuity.
+
+\subsection{Two limitations on traces at contact}\label{sec:phtexamples}
+
+The next two examples separate strong convergence of the
+ordinary pair from convergence of the momentum density.
+All assertions are local in an open spatial rectangle.
+The second spatial variable is passive.
+
+\begin{proposition}[Concentration of the current]\label{prop:phtconcentrate}
+For every $0<\gamma<1/2$ there is a graph satisfying
+\eqref{eq:phtdata} on a one-sided interval $[0,T_0]$,
+smooth and strictly timelike for $t>0$, with
+\begin{equation}\label{eq:phtstrong}
+   \phi[\,\cdot\,]\in C([0,T_0],\cH^{2+\gamma}_{\rm loc}),
+                   \qquad \nu_0\ne0 .
+\end{equation}
+The graph is a strong limit in this class of smooth strict
+solutions on the closed interval. The extra momentum at zero
+is a positive singular measure without atoms.
+\end{proposition}
+
+\begin{proposition}[Weak continuity at the top order]\label{prop:phtweak}
+For an integer $m_0\ge5$ put
+\begin{equation}\label{eq:phtcritical}
+      s_c=\frac52-\frac1{m_0+1}.
+\end{equation}
+There is a graph through an interior contact slice at
+$t=0$, with $\nu_t=0$ at all times, satisfying
+\eqref{eq:phtdata} at $2+\gamma=s_c$. The pair is weakly
+continuous at $s_c$ and fails to be strongly continuous
+there. It is strongly continuous at every lower order
+and unbounded locally near contact at every higher order.
+\end{proposition}
+
+In particular $m_0=5,7$ give $s_c=7/3,19/8$.
+The examples concern traces of given solutions. The
+second proposition shows why the bounded top class in
+Theorem~\ref{thm:cauchy} cannot simply be assumed
+continuous at that order. Neither construction gives a
+lower threshold for the strictly timelike Cauchy problem.
+
+\subsection{A parametrization of exact graphs}\label{sec:phtparameters}
+
+Use an auxiliary real parameter $\sigma$. For two angle
+functions $\theta_\pm$ take primitives
+$F_\pm'=\sin\theta_\pm$, $G_\pm'=\cos\theta_\pm$.
+In the following sums the plus entry is evaluated at
+$\sigma+t$, the minus entry at $\sigma-t$. Set
+\begin{equation}\label{eq:phtangles}
+\begin{aligned}
+  X&=(F_++F_-)/2,& Z&=(G_+-G_-)/2,\\
+  a&=(\theta_++\theta_-)/2,& d&=(\theta_+-\theta_-)/2 .
+\end{aligned}
+\end{equation}
+Direct differentiation gives
+\begin{equation}\label{eq:phtxz}
+\begin{aligned}
+ X_\sigma&=\sin a\cos d,& X_t&=\cos a\sin d,\\
+ Z_\sigma&=-\sin a\sin d,& Z_t&=\cos a\cos d .
+\end{aligned}
+\end{equation}
+Use only intervals where $\sin a\ge0$, $\cos d>0$
+and $X$ is strictly increasing in $\sigma$. On a common
+interior range of $x^1$ define
+$\phi(t,X(t,\sigma),x^2)=Z(t,\sigma)$. The inverse is
+continuous by compactness and strict monotonicity.
+Where $X_\sigma>0$, physical differentiation gives
+\begin{equation}\label{eq:phtstring}
+\begin{aligned}
+ v&=\cos a/\cos d,\qquad z=(-\tan d,0),\qquad
+          Q=\sin^2 a/\cos^2 d,\\
+ M&=\cot a,\qquad j_1=-\sin d/\sin a,\qquad j_2=0 .
+\end{aligned}
+\end{equation}
+Here $v=Z_t-X_t Z_\sigma/X_\sigma$ includes the motion
+of the parameter point.
+
+For the data of Section~\ref{sec:phtendpoint} define
+$S(x)=\int_0^x\sqrt{1+f_N^2}\,dy$ in one dimension and
+$\theta_\pm(\sigma)=\pi/2\mp\arctan f_N(S^{-1}(\sigma))$.
+Then $X(0,\sigma)=S^{-1}(\sigma)$ after choosing the
+constant. We have $a=\pi/2$ initially and obtain exactly
+the slopes of \eqref{eq:phtlargecost}. The strict inequalities
+persist locally for small times. Exactness follows below.
+
+\subsection{The current under the substitution}\label{sec:phtsubstitution}
+
+Under \eqref{eq:phtstring} we have
+\begin{equation}\label{eq:phtpush}
+ M X_\sigma=Z_t,\qquad j_1+M X_t=Z_\sigma,\qquad
+                  \frac{A}{\sqrt Q}X_\sigma=1 .
+\end{equation}
+At times when $X_\sigma>0$ almost everywhere in the
+parameter, change variables $x^1=X(t,\sigma)$.
+The factors $M X_\sigma$ and $j_1 X_\sigma$ are bounded.
+For a smooth compact test $\eta$ in the physical region
+write $\Psi(t,\sigma,x^2)=\eta(t,X(t,\sigma),x^2)$. Then
+\begin{equation}\label{eq:phtweaklaw}
+\begin{aligned}
+ \int(-M\partial_t\eta+j_1\partial_1\eta)\,dt\,dx
+  &=\int(-Z_t\partial_t\Psi+Z_\sigma\partial_\sigma\Psi)
+                       \,dt\,d\sigma\,dx^2\\
+  &=0 .
+\end{aligned}
+\end{equation}
+It suffices that the substitution hold at almost every
+time, since the test is interior and
+$Z_{tt}=Z_{\sigma\sigma}$. The test stays inside the
+parameter interval by taking a smaller physical rectangle.
+
+For time slices the distinction is important. Denote the
+spatial map $(\sigma,x^2)\mapsto(X(t,\sigma),x^2)$ by
+$\mathcal X_t$. Where $X_\sigma>0$ almost everywhere in
+$\sigma$, the momentum measure is the pushforward
+\begin{equation}\label{eq:phtpushtrace}
+            (\mathcal X_t)_\#(Z_t\,d\sigma\,dx^2).
+\end{equation}
+This expression is weakly continuous up to the faces.
+If $X_\sigma=0$ on a parameter set of positive measure
+at a particular time, its image has zero spatial measure.
+The density $M(t)\,dx$ obtained from the slope then only
+accounts for the part of \eqref{eq:phtpushtrace} coming
+from $\{X_\sigma>0\}$. This is where an additional
+measure can enter.
+
+\subsection{A set of positive parameter measure}\label{sec:phtcantor}
+
+For Proposition~\ref{prop:phtconcentrate} take a compact
+nowhere dense set $K_0\subset(-1,1)$ of positive length.
+For instance remove a dense open set of total length
+less than one from $[-1/2,1/2]$. Choose a smooth
+nonnegative function $b$ vanishing exactly on $K_0$.
+One may sum smooth nonnegative bumps positive on intervals
+covering its complement, choosing the $k$-th term to have
+$C^k$ norm at most $2^{-k}$ and support off $K_0$.
+
+Choose an even integer $m_0$ with
+\begin{equation}\label{eq:phtpower}
+       \alpha_0=\tfrac12-\gamma-(1+\gamma)/m_0>0 .
+\end{equation}
+Set $\kappa=\delta_0 b^{m_0}$, $H_0'=\kappa$ and
+$\theta_\pm=\kappa\pm H_0$. Choose $\delta_0>0$ and
+the integration constant so that the angles are small
+on $[-3,3]$. With $|\sigma|\le2$ and $0\le t\le1$,
+\begin{equation}\label{eq:phtgap}
+ 2a=\kappa(\sigma+t)+\kappa(\sigma-t)
+                 +\int_{\sigma-t}^{\sigma+t}\kappa(y)\,dy .
+\end{equation}
+For $t>0$ the integral is positive since $K_0$ contains
+no interval. At $t=0$, $a=\kappa$, $d=H_0$. The map
+$X(0,\cdot)$ is strictly increasing, with derivative zero
+precisely on $K_0$.
+
+Choose an open interval containing $X(0,K_0)$ with
+closure inside $X(0,(-2,2))$. For all sufficiently small
+$T_0>0$ the closure stays in the interior range for
+$0\le t\le2T_0$. Use this interval times a bounded
+transverse interval. The graph and the slopes in
+\eqref{eq:phtstring} are continuous through the face.
+In particular the slope limits give the physical spatial
+derivatives there by distributional passage and the
+one-sided velocity by integration. Equations
+\eqref{eq:phtpush}--\eqref{eq:phtweaklaw} give the current
+law for $t>0$.
+
+\subsection{Strong convergence of the ordinary pair}\label{sec:phtlayers}
+
+Work in the physical $x^1$ variable at $t>0$. Use a smooth
+dyadic partition in $a$ on $a>0$, with a typical cutoff
+$\rho(a/\delta)$ on $a\simeq\delta$. On this set
+\begin{equation}\label{eq:phtlayerjet}
+ X_\sigma\simeq\delta,\qquad
+ |\partial_\sigma^k(a,d)|\lesssim\delta^{1-k/m_0},
+                              \qquad k=1,2 .
+\end{equation}
+Indeed both endpoint values of $\kappa$ are $O(\delta)$
+by \eqref{eq:phtgap}. Differentiate $b^{m_0}$ and use
+$H_0'=\kappa$. The same derivative bounds hold for
+$X_\sigma$ and the slope. Using
+$\partial_1=X_\sigma^{-1}\partial_\sigma$ gives
+\[
+ |\partial_1 P|\lesssim\delta^{-1/m_0},\qquad
+ |\partial_1^2 P|\lesssim\delta^{-1-2/m_0},\qquad
+ |\partial_1\rho(a/\delta)|\lesssim\delta^{-1-1/m_0}.
+\]
+The physical support length is $O(\delta)$ by integration
+of $X_\sigma$, regardless of the number of components.
+
+Localize the derivative itself. For a fixed interior
+cutoff $\chi_1$ let $V_\delta=\chi_1\rho(a/\delta)\partial_1 P$.
+Then
+\begin{equation}\label{eq:phtlayer}
+ \|V_\delta\|_2\lesssim\delta^{1/2-1/m_0},\qquad
+ \|V_\delta\|_{H^1}\lesssim\delta^{-1/2-2/m_0},\qquad
+ \|V_\delta\|_{H^\gamma}\lesssim\delta^{\alpha_0}.
+\end{equation}
+Each fixed piece extends continuously in $H^1$ to $t=0$
+since it vanishes near the degenerate set. The series
+converges uniformly in $H^\gamma$ by \eqref{eq:phtpower}.
+Uniform convergence of the slopes identifies its limit
+with the cut off distributional derivative at zero.
+
+Thus $P$ is locally continuous into $H^1$ and then
+into $H^{1+\gamma}$ by applying the derivative estimate
+with nested cutoffs. Use $\partial_1\phi=z_1$ in the
+same way for the height. Tensoring with a fixed transverse
+cutoff preserves every bound by the Fourier product
+formula. This proves the continuity in \eqref{eq:phtstrong}.
+
+\subsection{The singular part of the momentum}\label{sec:phtsingular}
+
+In the preceding example $Z_t(0,\sigma)=\cos\kappa\cos H_0$.
+By \eqref{eq:phtpushtrace}, as $t$ decreases to zero,
+\begin{equation}\label{eq:phtsingular}
+ M(t)\,dx\ \rightharpoonup\
+ M(0)\,dx+(\mathcal X_0)_\#
+          \big(\mathbf 1_{K_0}\cos H_0\,d\sigma\,dx^2\big) .
+\end{equation}
+Indeed the ordinary change of variables applies on the
+complement of $K_0$. Its omitted part has positive mass,
+is carried by the spatially null image of $K_0$ times
+the transverse interval and has no atoms by injectivity.
+Here $w=1$ at contact, so the second term is exactly
+$\nu_0$ of \eqref{eq:phtpolar}. The energy density in
+\eqref{eq:phtenergy} has excess
+$(\mathcal X_0)_\#(\mathbf 1_{K_0}\,d\sigma\,dx^2)$
+by \eqref{eq:phtpush}. All measures are restricted to
+the chosen physical rectangle.
+
+For a test vanishing near the upper face but allowed to
+meet the lower one, the left side of \eqref{eq:phtweaklaw}
+is now
+\[
+         \int Z_t(0,\sigma)\eta(0,X(0,\sigma),x^2)
+                                      \,d\sigma\,dx^2 .
+\]
+Replacing it by the integral of $M(0)\eta(0)$ against
+$dx$ would miss the singular part. In particular a uniform
+spatial $L^1$ bound cannot take the place of uniform
+integrability here.
+
+The time translates $\phi(t+\epsilon,x)$ are smooth
+strict graphs on $[0,T_0]$ for $0<\epsilon<T_0$.
+They converge in the stated ordinary norms by uniform
+continuity on the larger interval, although their initial
+momenta converge to \eqref{eq:phtsingular}. This proves
+Proposition~\ref{prop:phtconcentrate}. Reflection
+$-\phi(T_0-t,x)$ gives the same effect at a terminal face.
+This example leaves open the presence of a singular
+momentum trace at a two-sided interior time.
+
+\subsection{An interior contact with no singular current}\label{sec:phtinterior}
+
+For Proposition~\ref{prop:phtweak} take instead
+$\theta_+(r)=\theta_-(r)=|r|^{m_0}$ in \eqref{eq:phtangles},
+with $m_0\ge5$. Take all primitives zero at the origin
+and work in a sufficiently small rectangle about zero.
+For odd $m_0$ the angles are only $C^{m_0-1}$, which
+suffices for all derivatives below. With
+$\rho_0=|\sigma|+|t|$ one has
+\begin{equation}\label{eq:phtisolated}
+       X(t,0)=0,\qquad X_\sigma\simeq a\simeq\rho_0^{m_0},
+       \qquad |d|\lesssim |t|\rho_0^{m_0-1} .
+\end{equation}
+Use the mean value theorem for the last bound. The
+physical graph is single valued on a common rectangle,
+strict away from $t=x^1=0$. Its slopes tend to $(1,0,0)$
+there. These are the distributional derivatives of the
+continuous height. For instance remove a tube of radius
+$\epsilon$ in $(t,x^1)$ about that line. The boundary
+term against a compact test is $O(\epsilon)$.
+
+The change of variables of Section~\ref{sec:phtsubstitution}
+holds here at every time since the exceptional parameter
+set on each slice has length zero. Thus the current
+is locally integrable, solves the equation through contact
+and has no extra mass on the middle slice. In fact
+\[
+ |X(0,\sigma)|\simeq|\sigma|^{m_0+1},\qquad
+ M(0,x)\simeq |x^1|^{-m_0/(m_0+1)}
+\]
+near zero, which is locally integrable. At $x^1=0$
+the margin is $\sin^2(|t|^{m_0})$. For even $m_0$ the
+graph is smooth and strict on either side of zero despite
+the loss of a positive margin at the middle slice.
+
+\subsection{The upper trace bound at the critical order}\label{sec:phtweakupper}
+
+Use smooth dyadic cutoffs where $(\sigma^2+t^2)^{1/2}
+\simeq\rho$, with a regular exterior part. For $0\le k\le2$
+the localized $v-1$ and $z_1$ satisfy
+\begin{equation}\label{eq:phtweakjet}
+\begin{aligned}
+ |\partial_1^k(v-1)_\rho|&\lesssim
+                    \rho^{2m_0-k(m_0+1)},\\
+ |\partial_1^k(z_1)_\rho|&\lesssim
+       (|t|/\rho)\rho^{m_0-k(m_0+1)} .
+\end{aligned}
+\end{equation}
+Indeed each $\sigma$ derivative costs $\rho^{-1}$ in
+the bounds of \eqref{eq:phtisolated}, including the factor
+$|t|$ in the estimate for $d$ by the mean value theorem.
+The cosine quotient minus one is quadratic in the small
+angles. Differentiate using
+$\partial_1=X_\sigma^{-1}\partial_\sigma$, including
+derivatives of this coefficient and the cutoffs.
+
+The spatial support length is $O(\rho^{m_0+1})$.
+After a fixed spatial cutoff, interpolation between
+zero and two derivatives gives in one variable, for
+$2<s<5/2$ and $\alpha=(m_0+1)(s_c-s)$,
+\begin{equation}\label{eq:phtweakupper}
+ \|(v-1)_\rho\|_{H^{s-1}}\lesssim\rho^{m_0+\alpha},
+ \qquad \|(z_1)_\rho\|_{H^{s-1}}
+                  \lesssim (|t|/\rho)\rho^\alpha .
+\end{equation}
+For $s=s_c$ the second bound sums uniformly since
+$\rho\gtrsim |t|$ and $z_1(0)=0$. The first bound
+sums to a continuous function at the top order. For
+$s<s_c$ both sums converge uniformly in norm and each
+piece is continuous in time. The same transverse cutoff
+and height argument as in Section~\ref{sec:phtlayers}
+gives the pair bounds, including boundedness at $s_c$.
+Theorem~\ref{thm:pht} now gives weak continuity there.
+
+\subsection{A lower bound on two small intervals}\label{sec:phtweaklower}
+
+For $t>0$ set $\sigma=t y$ and write $a=t^{m_0}a_*(y)$,
+$d=t^{m_0}d_*(y)$. The functions $a_*,d_*$ are half
+the sum and half the difference of $|y+1|^{m_0}$ and
+$|y-1|^{m_0}$. On each compact $y$ interval,
+$t^{-m_0}X_\sigma(t,t y)$ converges uniformly to
+$a_*(y)>0$. Moreover
+\begin{equation}\label{eq:phtweaklimit}
+ t\,\partial_1 z_1(t,X(t,t y),x^2)
+     =-\frac{t^{m_0}d_*'(y)}
+              {\sin(t^{m_0}a_*(y))\cos^3(t^{m_0}d_*(y))}
+     \longrightarrow -\frac{d_*'(y)}{a_*(y)} .
+\end{equation}
+The limits at zero and one are $-m_0$ and $-m_0/2$.
+Take two small fixed disjoint intervals about these
+points. Their physical images have lengths and separation
+comparable to $L=t^{m_0+1}$. The values of $\partial_1 z_1$
+on the two images are separated by at least $c/t$.
+
+In any fixed smaller ball $B$ about zero, pair the
+two images with one transverse coordinate in a fixed
+interior interval and the two transverse coordinates
+within distance $L$. The pair volume is bounded below
+by $cL^3$. For $2<s<5/2$ this gives
+\begin{equation}\label{eq:phtweaklower}
+ [\partial_1 z_1(t)]_{s-2,B}^2
+        \gtrsim t^{-2} L^3 L^{-2-2(s-2)}=t^{2\alpha}.
+\end{equation}
+For $s=s_c$ the lower bound stays positive while the
+spatial slope at time zero vanishes. For $s_c<s<5/2$
+it diverges, hence the same unboundedness holds at
+every higher order by local inclusion. This proves
+Proposition~\ref{prop:phtweak}.
+
+\subsection{From traces to comparison on physical cones}\label{sec:phtnext}
+
+Theorem~\ref{thm:pht} recovers \eqref{eq:dcnext} at
+$\gamma=1/3$. If two graphs have the same full slope
+at a point where the first is strictly timelike, both
+have a common positive margin on a smaller neighborhood.
+Equality of the ordinary pairs on an open spatial ball
+implies equality of the full slopes throughout that ball.
+Even so, the global comparison of Theorem~\ref{thm:dc}
+is in a single normalized chart and uses the equation
+on the entire spatial plane.
+
+Consider now two smooth strictly timelike graphs in
+physical coordinates. Put $\bg=m+d\phi\otimes d\phi$
+on the first, $g=I_2+z\otimes z$ on its slices,
+$n=\sqrt{Q/A}$, $\beta=vz/A$ and
+$T=n^{-1}(\partial_t-\beta^i\partial_i)$. For
+$f=\phi-\widetilde\phi$ set
+\[
+ S=df\otimes df-\tfrac12\bg\,\bg^{-1}(df,df),
+ \qquad J_f^\alpha=-S^\alpha{}_\lambda T^\lambda .
+\]
+In elapsed time $l$ let $t=t_0+\iota l$, $\iota=\pm1$,
+and let a moving boundary have Euclidean outward unit
+normal $\omega$ and signed inward speed $c$. The next
+question is whether its energy flux is nonnegative
+for every first jet precisely when
+\begin{equation}\label{eq:phtnext}
+ \sqrt Q\,(c\,dt+\iota\omega_i dx^i)(J_f)\ge0
+ \quad\Longleftrightarrow\quad
+       c\ge\iota\beta\cdot\omega+n\sqrt{g^{-1}(\omega,\omega)} .
+\end{equation}
+The quantifier on the left is over all $df$ at the
+point. The corresponding rough comparison will require
+a local restart with estimates uniform under smoothing.
+A cone bound for the mass of a single graph such as
+\eqref{eq:phtalltimes} does not give comparison of two graphs.

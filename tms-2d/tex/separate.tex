@@ -1,0 +1,1037 @@
+\section{Sharp observation with separate bounds}\label{sec:separate}
+
+Keep \eqref{eq:slab} on a given smooth exact graph.
+Fix $Q_{\rm out}\ne0$ as in Theorem~\ref{thm:sw}, possibly
+complex. We determine the effect of varying the forcing
+while keeping the size of the wave bounded.
+
+Use smooth $z$ and smooth sources up to the faces
+satisfying \eqref{eq:sweq} with
+\begin{equation}\label{eq:sobounds}
+ Z_I\le A,\quad \mathcal F_r(I)\le D,\quad
+ A>0,\quad D\ge0,\quad m_*=1+\lfloor D/A\rfloor .
+\end{equation}
+Write $V_z(t)=\|Q_\lambda z(t)\|_\infty$. For a grid of
+closed cells $C_i=[s+ir,s+(i+1)r]$ put
+\[
+ v_i(z)=r\sup_{t\in C_i\cap I} V_z(t),\qquad
+ N_0=\max(1,\lfloor |I|/r\rfloor),\quad M=\min(m_*,N_0).
+\]
+Empty intersections give zero. Recall that $r=\lambda^{-1}$.
+For a finite positive Borel measure $\mu$ on $I$ use
+$C_i^*=[s+ir,s+(i+1)r)$ and $p_i=\mu(C_i^*)$.
+Let $S_m$ be the sum of the $m$ largest masses, padding
+by zeros.
+
+\begin{theorem}[Ordinary fourth powers]\label{thm:soordinary}
+For every $1\le\kappa\le2$,
+\begin{equation}\label{eq:soordinary}
+ \sup_z\|V_z\|_{L^4(\mu)}\simeq_Q\lambda A S_{m_*}^{1/4},
+ \qquad
+ \sup_z\|v(z)\|_{\ell^4}\simeq_Q A M^{1/4}.
+\end{equation}
+\end{theorem}
+
+All estimates for suprema in this section hold also with
+real data, with either $J=0$ or $f_\circ=0$, or with both
+the reality and a source restriction. Constants are
+uniform in $\kappa$, scale, bounds, grid, measure and
+higher graph norms for sufficiently small $\varepsilon,\delta$.
+
+\subsection{What changes in the Lorentz norm}\label{sec:solorentz}
+
+Write
+\begin{equation}\label{eq:sofactor}
+ \gamma_\kappa=2/\kappa-1,\qquad
+ R_\kappa=\min\{M,1+\log(N_0/M),1/\gamma_\kappa\}
+\end{equation}
+with $1/0=+\infty$. A wave bounded in $L^2$ can be
+replaced many times. The extra factor in the next
+theorem counts the different amplitude ranges which
+can contribute to the Lorentz norm.
+
+\begin{theorem}[Lorentz observation on a grid]\label{thm:sogrid}
+On every such graph
+\begin{equation}\label{eq:sogrid}
+ A(MR_\kappa)^{1/4}
+ \lesssim_Q\sup_z\|v(z)\|_{\ell^{4,2}}
+ \lesssim_Q A(MR_2)^{1/4}.
+\end{equation}
+For $q=0$ the upper bound holds with $R_\kappa$.
+Here $\|v(z)\|_{\ell^{4,2}}=\mathcal N_{I,2}(Q_\lambda z)$.
+The same bounds hold with the middle quantity replaced
+by $r\sup_z\|V_z\|_{L^{4,2}(\mu)}$ if $\mu$ places one
+unit atom anywhere in each nonempty $I\cap C_i^*$ and
+has no other mass.
+\end{theorem}
+
+In particular at $\kappa=2$ the rate is sharp on every
+graph. On the flat graph for fixed $\kappa<2$ the ratio
+to the ordinary grid bound stays bounded. We first
+prove Theorem~\ref{thm:soordinary}. To treat arbitrary
+observation times we then give a formula retaining
+the cell separations. Finally we prove
+Theorem~\ref{thm:sogrid} and examine the transition
+as $\kappa$ tends to two.
+
+\subsection{Cutting at a given source cost}\label{sec:socut}
+
+The largest mass of a union of $m$ closed intervals
+of length $r$ lies between $S_m$ and $2S_m$. Close the
+$m$ heaviest cells for the first bound. For the second,
+each such interval meets at most two half-open cells and
+$S_{2m}\le2S_m$. Thus the choice of origin changes
+$S_m$ by a factor at most two, even for atoms.
+
+Cut $I$ at successive positive multiples of $A$ strictly
+below the total cost in \eqref{eq:swcost}. That cost uses
+$dt$ and has no atoms. This gives at most $m_*$ closed
+intervals of positive length with disjoint interiors,
+each of cost at most $A$. Apply Theorem~\ref{thm:sw} on
+each of them with the same grid. The fourth power of a
+cell supremum is bounded by the sum over its pieces.
+Since $\ell^{4,2}\subset\ell^4$, and spatial convolution
+gives $v_i\lesssim_Q A$, this proves
+\begin{equation}\label{eq:socount}
+ \sup_i v_i\lesssim_Q A,\qquad
+ \sum_i v_i^4\lesssim_Q M A^4 .
+\end{equation}
+Indeed at most $2+|I|/r\le4N_0$ closed cells meet $I$.
+
+Now $r^4\int V_z^4\,d\mu\le\sum_i p_i v_i^4$.
+Use the pointwise bound on the $m_*$ heaviest cells.
+On all the others $p_i\le S_{m_*}/m_*$, so
+\eqref{eq:socount} gives the same bound $C_Q A^4 S_{m_*}$
+for their contribution. This proves both upper bounds in
+\eqref{eq:soordinary}.
+
+\subsection{The bilinear current}\label{sec:socurrent}
+
+For the lower bound with $D<A$ we need a homogeneous
+wave large at any chosen time $s_0\in I$. Use
+$\mathsf a=\varrho H_q$ and the momentum density
+\begin{equation}\label{eq:somomentum}
+ \pi_z=-\mathsf a^{0\beta}\partial_\beta z
+      =\varrho n^{-2}(\partial_t-\beta^i\partial_i)z
+      =\sqrt{\det g}\,Tz .
+\end{equation}
+Thus $(z,\pi_z)=(h,\pi)$ prescribes ordinary velocity
+$\beta^i\partial_i h+n^2\pi/\varrho$. For $h,\pi\in H^\infty$
+these data are admissible in Section~\ref{sec:exactconstruction}.
+In \eqref{eq:exactregularize} only the velocity and
+$\partial_x h$ enter. The lower rows in the limit give
+the spatial gradient after adding $h$ to the primitive
+of the time row. The smooth construction works at either
+face, with bounds allowed to depend on higher graph norms.
+
+For two such real homogeneous waves $z,y$, put
+\[
+ J^\alpha[z,y]=\mathsf a^{\alpha\beta}
+                 (y\partial_\beta z-z\partial_\beta y).
+\]
+The equations and symmetry give $\partial_\alpha J^\alpha=0$.
+Hence, for either time order,
+\begin{equation}\label{eq:sopair}
+ \int(z\pi_y-y\pi_z)(t)\,dx
+       =\int(z\pi_y-y\pi_z)(s_0)\,dx .
+\end{equation}
+With a spatial cutoff at radius $R$, the boundary error
+is at most
+\[
+ C R^{-1}|I|\sup_I(\|y\|_2\|dz\|_2+\|z\|_2\|dy\|_2).
+\]
+This tends to zero for these fixed auxiliary waves.
+The uniform estimates will use only \eqref{eq:formenergy}.
+
+\subsection{A wave with zero initial momentum}\label{sec:sowindow}
+
+Take $V$ real Schwartz with $\|V\|_2=1$ and
+$|Q_{\rm out}(D_x)V(0)|=c_Q>0$ as in
+Section~\ref{sec:exactwindow}. Put $V_\lambda(x)=\lambda V(\lambda x)$
+and prescribe
+\[
+ (z,\pi_z)(s_0)=(V_\lambda,0),\qquad
+ (y,\pi_y)(t)=(0,h)
+\]
+for any $t\in I$ and real $h\in C_c^\infty$.
+By \eqref{eq:formenergy} applied to the exact differentials,
+\[
+ \sup_I\|dz\|_2\lesssim_Q\lambda,\qquad
+ \sup_I\|dy\|_2\lesssim\|h\|_2 .
+\]
+Integrating the first bound in time would allow an error
+of order $\lambda |I|$. Instead \eqref{eq:sopair} gives
+\begin{equation}\label{eq:sodual}
+ \left|\int z(t)h\,dx\right|
+   =\left|\int V_\lambda\pi_y(s_0)\,dx\right|
+   \lesssim\|h\|_2 .
+\end{equation}
+Thus $Z_I\lesssim1$. By the gradient estimate and the
+spatial kernel bound,
+\[
+ \|Q_\lambda(z(t)-V_\lambda)\|_\infty
+        \lesssim_Q\lambda^2|t-s_0| .
+\]
+Consequently $V_z(t)\ge c_Q\lambda/2$ on $|t-s_0|\le c r$
+in $I$ for a fixed small $c>0$.
+
+For nonzero $\mu$ subdivide the heaviest cell into a
+bounded number of parts of length at most $cr$ and take
+$s_0$ in $I$ in a part carrying a fixed fraction of the
+mass. Multiply $z$ by a small fixed multiple of $A$.
+This proves the lower bounds of \eqref{eq:soordinary}
+when $m_*=1$, taking any $s_0$ for the grid.
+
+\subsection{Forcing on selected cells}\label{sec:sopulses}
+
+Suppose $D\ge A$. Take the $m_*$ heaviest cells of positive
+mass, or all such cells if fewer. Keep a residue class of
+indices modulo three carrying at least a third of their
+total mass. For the grid lower bound take $M$ closed cells
+meeting $I$ and retain a largest class by number. Denote
+the selected full cell centers by $t_i$.
+
+Take real $\chi\in C_c^\infty((-1,1))$ equal to one on
+$[-1/2,1/2]$, $0\le\chi\le1$. For a small constant $a>0$ set
+\begin{equation}\label{eq:sopulses}
+ z(t,x)=a A\sum_i\chi((t-t_i)/r)V_\lambda(x).
+\end{equation}
+The time supports are disjoint. A center may lie outside
+$I$. Restriction still gives $V_z\ge c_Q a A\lambda$
+on each selected cell in $I$, including both ends.
+Each pulse satisfies
+\[
+ \|\partial^l z_i\|_{L^1_I L^\kappa_x}
+       \lesssim_Q a A r^{2/\kappa-l},\qquad l=1,2 .
+\]
+Use either of the following representations alone,
+by harmonicity and \eqref{eq:swdouble},
+\begin{equation}\label{eq:sosources}
+ f_\circ=\mathsf a^{\alpha\beta}\partial_{\alpha\beta}z
+ \qquad\text{or}\qquad
+ J^\alpha=\mathsf a^{\alpha\beta}\partial_\beta z .
+\end{equation}
+Either costs at most $C_Q a A$ per pulse. As $m_* A\le2D$,
+a fixed $a$ suffices. This proves Theorem~\ref{thm:soordinary}.
+It also rules out gains tending to zero in either source
+weight of \eqref{eq:sw}, by letting the number of separated
+pulses tend to infinity sufficiently slowly.
+
+\subsection{A matrix for arbitrary observation times}\label{sec:somatrix}
+
+For finitely supported nonnegative weights $w$ on the
+integer grid put
+\begin{equation}\label{eq:somatrix}
+ K_{ij}=(1+|i-j|)^{-1/2},\qquad
+ \Lambda(w)=\left\|\left(\sqrt{w_i}K_{ij}\sqrt{w_j}\right)_{ij}
+                      \right\|_{\ell^2\to\ell^2}.
+\end{equation}
+Retain the original cell indices even when some masses
+are zero. For each ordering $\sigma$ of the positive masses
+put $P^\mu_0=0$ and
+\begin{equation}\label{eq:soweights}
+ P^\mu_l=\sum_{h=1}^l p_{\sigma(h)},\qquad
+ d_{\sigma(l)}=\sqrt{P^\mu_l}-\sqrt{P^\mu_{l-1}} .
+\end{equation}
+Set the other $d_i$ to zero. Partition the occupied cells
+into at most $m$ consecutive blocks in their original
+time order, independently of $\sigma$. Write
+\begin{equation}\label{eq:sofunctional}
+ \mathfrak C_m(\mu)=\max_{\sigma,\mathcal P}
+             \sum_{B\in\mathcal P}\Lambda(d\,\mathbf 1_B),
+ \qquad \mathfrak C_m(0)=0 .
+\end{equation}
+
+\begin{theorem}[Observation with prescribed measure]\label{thm:somatrix}
+On each graph under the preceding hypotheses,
+\begin{equation}\label{eq:soany}
+ \sup_z\|V_z\|_{L^{4,2}(\mu)}
+     \lesssim_Q\lambda A\,\mathfrak C_{m_*}(\mu)^{1/2}.
+\end{equation}
+For $\kappa=2$ the reverse bound holds as well.
+\end{theorem}
+
+The matrix retains the decay of \eqref{eq:kernel}.
+We show first that it persists through both the one-form
+estimate and the scalar recovery.
+
+\subsection{Weighted squares on the grid}\label{sec:soX}
+
+On finite sequences, extended by zero, use
+\begin{equation}\label{eq:soX}
+ \|v\|_X=\sup_{w\ge0,\ \Lambda(w)\le1}
+               \left(\sum_i w_i |v_i|^2\right)^{1/2}.
+\end{equation}
+This is a monotone translation invariant norm. Indeed
+singletons of weight one are admissible, and each
+admissible weight has $w_i\le1$ by the diagonal.
+Consequently $\|v\|_\infty\le\|v\|_X\le\|v\|_2$.
+
+For a run $B$ of $N$ consecutive cells, test
+\eqref{eq:somatrix} on $(\mathbf 1_B(i)\sqrt{w_i})_i$.
+Since $K_{ij}\ge N^{-1/2}$ on $B\times B$,
+\begin{equation}\label{eq:sorun}
+ \sum_{i\in B}w_i\le\sqrt N\,\Lambda(w),\qquad
+ \|\mathbf 1_B\|_X\le N^{1/4}.
+\end{equation}
+Here the length includes all intervening cells.
+Also for a positive measure $\nu$,
+\begin{equation}\label{eq:sosq}
+ \left\|\left(\left(\int |v_i(y)|^2\,d\nu(y)\right)^{1/2}\right)_i\right\|_X^2
+    \le\int\|v(y)\|_X^2\,d\nu(y).
+\end{equation}
+This follows by moving the supremum inside. In particular
+the norm squared of the pointwise maximum in a finite
+cover is bounded by the sum of the norms squared.
+Write $\mathcal N_{J,X}$ for \eqref{eq:formconstant}
+with $X$ in place of $\ell^{4,2}$. Both closed faces
+remain in each restriction.
+
+\subsection{Sampling the comparison wave}\label{sec:sogram}
+
+Take one event $(t_i,x_i)$ with $t_i\in C_i\cap J$
+per nonempty cell. For a single component of $d\psi_f$
+in \eqref{eq:wave} let $T_i$ denote evaluation at that
+event. By \eqref{eq:kernel},
+\[
+ |T_i T_j^*|\lesssim_\chi
+    \lambda^2(1+\lambda|t_i-t_j|)^{-1/2}
+    \lesssim_\chi\lambda^2 K_{ij}.
+\]
+This includes coincident times from adjacent cells and
+both signs in the input Hilbert space. Acting with
+$Q_\lambda$ first preserves the bound up to a constant
+by integrating the two spatial kernels in absolute value.
+No separation in $x$ has been used.
+
+Test the matrix of the weighted evaluations times its
+adjoint against a vector $c$. Its quadratic form is
+bounded by
+\[
+ C_{Q,\chi}\lambda^2
+       \sum_{i,j}\sqrt{w_i}|c_i|K_{ij}\sqrt{w_j}|c_j|
+ \le C_{Q,\chi}\lambda^2\Lambda(w)\|c\|_2^2 .
+\]
+Approximating the suprema in time and space separately
+for each component gives
+\begin{equation}\label{eq:sogram}
+ \mathcal N_{J,X}(Q_\lambda d\psi_f)
+        \lesssim_{Q,\chi}\|f\|_2 .
+\end{equation}
+In particular this proof applies to all weights at once.
+A bound obtained by replacing each $w_i$ by $\max_j w_j$
+would lose the time separations in \eqref{eq:somatrix}.
+
+\subsection{The weighted estimate for one-forms}\label{sec:soforms}
+
+At fixed graph, scale, grid and output define
+$\mathfrak S_X$ as in \eqref{eq:formconstant} with
+$\mathcal N_{J,X}$. It is finite by \eqref{eq:sorun}
+and spatial convolution. We detail the changes in the
+proof of Theorem~\ref{thm:oneforms}.
+
+In the evaluation of the profile at $A_j(P)$, apply
+\eqref{eq:formcube} and then \eqref{eq:sosq} with
+normalized parameter volume. Each fixed derivative is
+an admissible form as in \eqref{eq:formevaluation}, so the
+cost is $C_\psi L_p\varepsilon\mathfrak S_X\mathcal E_J(G)$.
+The other error in \eqref{eq:formreduce} is controlled
+directly by the square sum \eqref{eq:projgrid} since
+$X$ is bounded by $\ell^2$.
+
+Use the cuts of Section~\ref{sec:formabsorb} with relative
+cost $\eta_J\le\eta$, and write $N_*=2(1+\eta^{-1})$.
+On short pieces use \eqref{eq:sorun}. On the others apply
+\eqref{eq:projtest}, \eqref{eq:sogram} and the unchanged
+energy estimate \eqref{eq:traceenergygoal} for the residual.
+Thus \eqref{eq:formpiece} holds with the new norms.
+By \eqref{eq:sosq} on the halves and $\sum_J\eta_J^2\le\eta$,
+\begin{equation}\label{eq:soforms}
+\begin{aligned}
+ \mathfrak S_X&\le\sqrt{N_*} C_{\rm band}+b_*\mathfrak S_X,\\
+ b_*&=C\sqrt{2\eta}+\sqrt{N_*}
+  \big(C(a_0^2+A_0^{-2})+C_{\rm band}(\varepsilon+\delta)\big).
+\end{aligned}
+\end{equation}
+As in \eqref{eq:formabsorb}, fix $\eta$, the band and
+then the smallness thresholds so $b_*<1/2$.
+
+\subsection{The weighted scalar estimate}\label{sec:soweighted}
+
+We claim that on each closed subinterval $J\subset I$
+of positive length,
+\begin{equation}\label{eq:soweighted}
+ \mathcal N_{J,X}(Q_\lambda z)
+       \lesssim_Q Z_J+\mathcal F_r(J).
+\end{equation}
+The same grid is used throughout. Here are the steps of
+Section~\ref{sec:scalarwaves} in this norm.
+
+For $r>c_*|J|$ use \eqref{eq:sorun}. Otherwise form
+\eqref{eq:swform} on the halves of $J$ and apply
+\eqref{eq:swlocal} and \eqref{eq:soforms}. This gives
+the first bound of \eqref{eq:swobserve} in the new norm.
+Use \eqref{eq:sorun} for the full consecutive run meeting
+$J$ in \eqref{eq:swcomm}. Its cost is at most
+$C r^{1/3}(2+|I|/r)^{1/4}\lesssim r^{1/6}$ times the
+coefficient seminorm and the input bound.
+
+Time translations by bounded multiples of $r$ use a
+fixed sum of translates of the sequence of suprema.
+Thus \eqref{eq:swcompare}, \eqref{eq:swavg} and
+\eqref{eq:swsmall} hold with $\mathcal X$ replaced by
+$\mathcal N_{J,X}(Q_\lambda z)$. In \eqref{eq:swidentity}
+use these translations and $\ell^1\subset\ell^2\subset X$
+for the source sum \eqref{eq:swcells}. Combining
+\eqref{eq:swabsorb} on the two halves by \eqref{eq:sosq}
+now gives \eqref{eq:soweighted} after absorbing
+$\sqrt2 C_Q\varepsilon$ times the finite left side.
+
+\subsection{Ordering the observed values}\label{sec:soorder}
+
+For any ordering in \eqref{eq:soweights} put
+$d\nu=(d_i/p_i)\,d\mu$ in cells of positive mass.
+Then
+\begin{equation}\label{eq:someasure}
+ \nu(E)\le\sqrt{\mu(E)},\qquad
+ \int V^2\,d\nu\le2\|V\|_{L^{4,2}(\mu)}^2
+\end{equation}
+for any nonnegative Borel $V$. Indeed the densities
+$d_{\sigma(l)}/p_{\sigma(l)}$ are decreasing. For mass
+$\mu(E)$ their weighted sum is largest on taking the
+earliest cells of this ordering, allowing fractions.
+The resulting bound interpolates linearly between the
+values $\sqrt{P^\mu_l}$ and lies below the square root.
+This argument includes atoms. Integrate the distribution
+functions for the second inequality.
+
+For $V$ constant on each half-open cell, order the values
+decreasingly. Every strict superlevel set then has
+$\nu$-mass exactly the square root of its $\mu$-mass.
+Taking the cell values $v_i(z)$ gives
+\begin{equation}\label{eq:soorder}
+ 2r^2\|V_z\|_{L^{4,2}(\mu)}^2\le\sum_i d_i v_i(z)^2 .
+\end{equation}
+Assign each occupied cell to the earliest source piece
+of Section~\ref{sec:socut} containing its first maximizing
+time on $C_i\cap I$. These times are nondecreasing by
+the order of the closed cells, including shared edges.
+The assignments give consecutive blocks $B$. Apply
+\eqref{eq:soweighted} with weights $d\,\mathbf 1_B$
+divided by $\Lambda(d\,\mathbf 1_B)$ on each piece.
+Summing proves \eqref{eq:soany}.
+
+\subsection{A positive kernel along one ray}\label{sec:soray}
+
+For the converse at $\kappa=2$ first take $q=0$.
+Choose $a_*>0$ and $\omega_*\in\mathbb S^1$ with
+$Q_{\rm out}(a_*\omega_*)\ne0$. For a smooth amplitude
+$b_0$ supported near that point use
+\[
+ z_f(t,x)=(2\pi)^{-1}\int e^{i(x\cdot\xi-t|\xi|)}
+                         b_0(r\xi)f(\xi)\,d\xi,\qquad
+ T_t f=Q_\lambda z_f(t,t\omega_*).
+\]
+We can arrange for all $s,t\in\mathbb R$ that
+\begin{equation}\label{eq:soray}
+ \Re(T_tT_s^*)\gtrsim_Q\lambda^2(1+\lambda|t-s|)^{-1/2},
+ \qquad
+ |T_tT_s^*|\lesssim_Q\lambda^2(1+\lambda|t-s|)^{-1/2}.
+\end{equation}
+
+Write $\xi=\lambda a\omega$ with angle $\theta$ from
+$\omega_*$ and set $v=\sqrt2\sin(\theta/2)$.
+Then $1-\omega\cdot\omega_*=v^2$ and
+$d\xi=\lambda^2 a\,da\,\sqrt2(1-v^2/2)^{-1/2}dv$.
+On a rectangle where the symbol is nonzero take
+\[
+ Q_{\rm out} b_0=h(a)\chi(v)(1-v^2/2)^{1/4}
+                         \exp(-v^2/(2\sigma^2))
+\]
+with smooth compact real cutoffs, $h\ne0$, $\chi=1$
+near zero. Extend $b_0$ by zero outside the rectangle.
+The parameter $\sigma>0$ will be fixed small depending
+only on the rectangle and cutoffs. The reflected ray and
+opposite sign follow by reversing the direction of time.
+
+\subsection{The angular integral}\label{sec:sogauss}
+
+After $v=\sigma y$, set $\tau=\lambda a\sigma^2(t-s)$.
+Except for a fixed positive normalization the kernel is
+\[
+ \lambda^2\sigma\int a h(a)^2
+         \int e^{-(1+i\tau)y^2}\chi(\sigma y)^2\,dy\,da .
+\]
+Without the angular cutoff the inner integral is
+$\sqrt\pi(1+i\tau)^{-1/2}$ with positive real part.
+Indeed differentiation in $\tau$ and integration by parts
+in $y$ give the first order equation for this expression,
+with the usual real Gaussian integral at zero.
+Its real part is at least $1/\sqrt2$ times its modulus.
+
+The error from $1-\chi(\sigma y)^2$ is bounded by
+\begin{equation}\label{eq:sogauss}
+ C e^{-c/\sigma^2}\min(1,|\tau|^{-1}).
+\end{equation}
+For the first bound integrate the Gaussian tail on
+$|y|\ge c_1/\sigma$. For $|\tau|\ge1$ use
+$\partial_y e^{-i\tau y^2}=-2i\tau y e^{-i\tau y^2}$.
+The derivative of
+$y^{-1}e^{-y^2}(1-\chi(\sigma y)^2)$ has $L^1$ norm
+at most $C e^{-c/\sigma^2}$ there.
+The error is therefore smaller than half the main real
+part for fixed small $\sigma$. As $a$ stays in a compact
+interval in $(0,\infty)$, this proves \eqref{eq:soray}.
+In particular the lower bound has the same sign on
+both sides of the diagonal.
+
+\subsection{Simultaneous lower bounds in a block}\label{sec:soblock}
+
+Fix a maximizing permutation and partition in
+\eqref{eq:sofunctional} with $m=m_*$ and $\mu\ne0$.
+Write $\Lambda_B=\Lambda(d\,\mathbf 1_B)$.
+On each block $B$ take a nonnegative unit eigenvector
+$c$ for the eigenvalue $\Lambda_B$. This is possible
+since replacing entries by absolute values majorizes
+the absolute quadratic form of the symmetric matrix.
+Write $t_i$ for the full cell centers and set
+\begin{equation}\label{eq:soblock}
+ F_B=\sum_{i\in B}\sqrt{d_i}\,c_i\,T_{t_i}^*,\qquad
+ f_B=F_B/\|F_B\|_2 .
+\end{equation}
+Here the adjoint is applied to the scalar one.
+The data are smooth and compactly supported in frequency.
+Equation \eqref{eq:soray} gives
+$\|F_B\|_2^2\simeq_Q\lambda^2\Lambda_B$.
+For every $t\in C_i$, $i\in B$, it also gives
+\begin{equation}\label{eq:soeach}
+\begin{aligned}
+ \sqrt{d_i}\Re(T_t f_B)
+ &\gtrsim_Q\frac{\lambda}{\sqrt{\Lambda_B}}
+          \sum_{j\in B}\sqrt{d_i}K_{ij}\sqrt{d_j}\,c_j\\
+ &=\lambda\sqrt{\Lambda_B}\,c_i .
+\end{aligned}
+\end{equation}
+Indeed $1+\lambda|t-t_j|\simeq1+|i-j|$.
+Divide by $\sqrt{d_i}$ before squaring.
+Since $\nu(C_i^*)=d_i$,
+\[
+ \sum_{i\in B}\int_{C_i^*}|T_t f_B|^2\,d\nu
+     \gtrsim_Q\lambda^2\Lambda_B\sum_{i\in B}c_i^2
+     =\lambda^2\Lambda_B .
+\]
+No assumption about the distribution of mass within a
+cell is needed.
+
+\subsection{Starting and stopping the waves}\label{sec:soswitch}
+
+For $D<A$ use the single free wave $z_{f_B}$ on $I$.
+Otherwise keep the even or odd blocks in time order,
+whichever has larger total $\Lambda_B$. Between consecutive
+retained blocks there is at least one whole cell.
+On the full span of each retained block take $\chi_B=1$,
+cutting off smoothly within $r/4$ beyond either end.
+The supports are disjoint. Take $0\le\chi_B\le1$ with
+$\|\chi_B'\|_1+r\|\chi_B''\|_1\lesssim1$ and put
+$z=\sum_B\chi_B z_{f_B}$ on $I$.
+
+Since $\|z_{f_B}\|_2+r\|\partial_t z_{f_B}\|_2\lesssim_Q1$,
+we have $Z_I\lesssim_Q1$. For a single summand the flat
+density source is
+\begin{equation}\label{eq:soswitch}
+ f_B^\circ=-\chi_B''z_{f_B}-2\chi_B'\partial_t z_{f_B},
+ \qquad r\|f_B^\circ\|_{I,2}\lesssim_Q1 .
+\end{equation}
+For a divergence alone take $J^0=0$,
+$J^i=\partial_i\Delta^{-1} f_B^\circ$, with the flat
+spatial Laplacian. On the annulus the multiplier costs
+$C_Q r$ on every $L^\kappa$ by a smooth enlargement
+and its integrable kernel. Thus either cost is bounded
+at $\kappa=2$.
+
+The weighted square integral of the output on the ray
+is at least $c_Q\lambda^2\mathfrak C_{m_*}(\mu)$.
+For a complex symbol at least one of the real and
+imaginary parts of the input retains a quarter of this,
+by complex linearity. Scale that real wave by $a A$.
+For small fixed $a$ the bounds in \eqref{eq:sobounds}
+hold with a factor $1/2$ to spare since $m_* A\le2D$
+in the forced case. Apply \eqref{eq:someasure}.
+
+\subsection{Translation on a given graph}\label{sec:sotransfer}
+
+For $D\ge A$ the preceding test transfers to any graph
+under \eqref{eq:slab}. In fact the following argument
+works for $1\le\kappa\le2$. Let $\tau_y z(t,x)=z(t,x-y)$
+for a smooth flat test, Schwartz in space with bounded
+seminorms on the fixed interval. Its projected supremum
+and $Z_I$ are unchanged. For the scalar source add to
+$\tau_y f_\circ$ the correction
+\begin{equation}\label{eq:sotransfer}
+ (\mathsf a^{\alpha\beta}-m^{\alpha\beta})
+                \partial_{\alpha\beta}\tau_y z .
+\end{equation}
+For a divergence alone add instead
+$(\mathsf a^{\alpha\beta}-m^{\alpha\beta})\partial_\beta\tau_y z$
+to $\tau_y J^\alpha$. Both are exact by harmonicity.
+
+For each $t$, $q(t)\in H^{4/3}\subset C_0(\mathbb R^2)$,
+by the integrability of the Fourier transform. Hence
+$\mathsf a(t,x+y)\to m^{-1}$ at every $x$ as $|y|\to\infty$.
+After translating back, dominated convergence first in
+space and then in time gives convergence of the corrections
+to zero in $L^1_I L^\kappa_x$. Majorants for the spatial
+norms are $C\|\partial^l z(t)\|_\kappa$, $l=2,1$ respectively.
+Fix the scale and finite family of waves before taking
+this limit. The reserved part of the source bound covers
+both possible errors for a sufficiently large translation.
+There is no uniform requirement on how far one translates.
+
+\subsection{Transferring a free test}\label{sec:sofree}
+
+When $D<A$ we need the lower bound also at $D=0$.
+For the single real flat wave $z$ just constructed and
+scaled, let $z_y$ be the solution of $\wave z_y=0$
+with the ordinary Cauchy traces of $\tau_y z$ at a fixed
+time in $I$, using Section~\ref{sec:exactconstruction}.
+The difference $w=z_y-\tau_y z$ has zero traces there and
+\[
+ \wave w=-(H_q^{\alpha\beta}-m^{\alpha\beta})
+                          \partial_{\alpha\beta}\tau_y z .
+\]
+The right side tends to zero in $L^1_I L^2_x$ by the same
+argument. By \eqref{eq:formenergy} on $dw$ and integration
+of the time component,
+\begin{equation}\label{eq:sofree}
+ \sup_I\|dw(t)\|_2=o(1),\qquad
+ Z_I(w)\le |I|\,o(1),\qquad
+ \sup_I V_w\lesssim_Q\lambda Z_I(w).
+\end{equation}
+Thus $Z_I(z_y)\le A$ for large translations.
+The square root of the $\nu$ integral of the squared
+output error on the translated ray is bounded by
+$\mu(I)^{1/4}\sup_I V_w$, which tends to zero at fixed
+$\lambda,\mu$. The lower bound from \eqref{eq:soeach}
+therefore persists. This proves Theorem~\ref{thm:somatrix}.
+
+The constants in \eqref{eq:soany} and its converse at
+$\kappa=2$ are independent of the grid origin. In
+particular any two choices of origin give comparable
+values of \eqref{eq:sofunctional}.
+
+\subsection{Two bounds for the ordered cell values}\label{sec:soranks}
+
+We turn to Theorem~\ref{thm:sogrid}. Throughout, a unit
+atom in each nonempty $I\cap C_i^*$ gives an observation
+bounded above by the grid norm after multiplication by $r$.
+First use the source cuts of Section~\ref{sec:socut}.
+The square cover \eqref{eq:formcover} gives
+$\|v\|_{\ell^{4,2}}^2\lesssim_Q A^2 m_*$. For $m_*>N_0$
+use the pointwise bound and the cell count instead. Thus
+\begin{equation}\label{eq:sopieces}
+ \|v\|_{\ell^{4,2}}^2\lesssim_Q A^2 M .
+\end{equation}
+
+For a second bound use the decreasing rearrangement
+$v_l^*$. By \eqref{eq:formsort} the first $M$ terms
+in the square of the Lorentz norm cost at most
+$C_Q A^2\sqrt M$. For the others use \eqref{eq:socount}
+and Cauchy--Schwarz,
+\begin{equation}\label{eq:soranks}
+\begin{aligned}
+ \sum_{M<l\le4N_0}\frac{(v_l^*)^2}{\sqrt l}
+ &\le\left(\sum_{M<l\le4N_0}l^{-1}\right)^{1/2}
+              \left(\sum_i v_i^4\right)^{1/2}\\
+ &\lesssim_Q A^2\sqrt{M(1+\log(N_0/M))}.
+\end{aligned}
+\end{equation}
+Taking the smaller bound proves the upper estimate with
+$R_2$. Both arguments work on the given graph.
+We next obtain the third bound in \eqref{eq:sofactor}
+on the plane, uniformly up to $\kappa=2$.
+
+\subsection{Truncation at a fixed amplitude}\label{sec:soclip}
+
+Let $q=0$, $1\le\kappa<2$ and $\gamma=\gamma_\kappa$.
+Use the variables $(t,x)=(r\tau,ry)$ and replace
+$(z,f_\circ,J)$ by
+\begin{equation}\label{eq:soscale}
+ A^{-1}(rz,r^3 f_\circ,r^2 J)(r\tau,ry).
+\end{equation}
+The new $L^2$ bound is one and the sum of the new
+$L^1_\tau L^\kappa_y$ costs is at most $d=D/A$.
+Rename the variables $t,x$. The grid is now of unit size,
+the multiplier is $P=Q_{\rm out}(D_x)$ and the cell
+values have been divided by $A$.
+
+Take any subinterval $K$ of positive length with source
+cost at most $B$, $B\ge1$. Set
+\[
+ \upsilon_i=\sup_{t\in C_i\cap K}\|Pz(t)\|_\infty,\qquad
+ a_B=B^{-1/\gamma}.
+\]
+We claim
+\begin{equation}\label{eq:soclip}
+ \|(\min(\upsilon_i,a_B))_i\|_{\ell^{4,2}}\lesssim_Q1 .
+\end{equation}
+The constant is independent of $B$ and $\gamma$.
+
+If $|K|\le2B$, the count gives $C B^{1/4}a_B\le C$.
+Otherwise $K$ contains a closed unit interval of cost
+at most one by taking disjoint interiors. We recover
+a homogeneous part of size at most a constant on this
+interval, with a formula for the remaining source on
+all of $K$.
+
+\subsection{The annular Cauchy traces on the plane}\label{sec:soanchor}
+
+Set $w=Pz$ and $p=\partial_t w+PJ^0$. The equation gives
+\begin{equation}\label{eq:soanchor}
+ \partial_t p=\Delta w-P(f_\circ+\partial_i J^i).
+\end{equation}
+On the unit interval just chosen this derivative costs
+$O_Q(1)$ in $L^1_t L^2_x$, by annular convolution.
+The average of $p$ against a smooth bump of integral one
+supported inside the interval has $L^2$ norm $O_Q(1)$
+by moving $\partial_t$ onto the bump. Hence $p$ has
+bounded $L^2$ trace there. Indeed integrate
+\eqref{eq:soanchor} in distributions, fixing the constant
+by the average. This gives $p,w$ absolutely continuous
+in $L^2$ on $K$, with no estimate on a trace of $J^0$.
+
+Take $s_0$ in the unit interval. With
+$C(t)=\cos(t|D_x|)$ and $S(t)=\sin(t|D_x|)/|D_x|$ we have
+\begin{equation}\label{eq:soduhamel}
+\begin{aligned}
+ w(t)&=C(t-s_0)w(s_0)+S(t-s_0)p(s_0)\\
+ &\quad{}-\int_{s_0}^t S(t-l)P(f_\circ+\partial_i J^i)(l)\,dl\\
+ &\quad{}-\int_{s_0}^t C(t-l)PJ^0(l)\,dl .
+\end{aligned}
+\end{equation}
+This follows by the first order system with
+$\partial_t w=p-PJ^0$ and holds in either time order.
+Multipliers on the two initial traces can always include
+a smooth annular cutoff equal to one near the support of
+$Q_{\rm out}$.
+
+\subsection{Two bounds for a single source time}\label{sec:sosingle}
+
+For any fixed smooth annular symbol $a$, put
+\[
+ T_l h(t)=e^{\pm i(t-l)|D_x|}a(D_x)h,\qquad
+ H_i=\sup_{t\in C_i\cap K}\|T_lh(t)\|_\infty .
+\]
+Each sign satisfies
+\begin{equation}\label{eq:sosingle}
+ \|H\|_{\ell^{4,2}}\lesssim_a\|h\|_2,\qquad
+ \sum_{i\in E}H_i\lesssim_a\sqrt{\#E}\,\|h\|_1
+\end{equation}
+for every set $E$ of cells. For the first use
+\eqref{eq:observation} on the flat graph at the original
+scale with an annular cutoff equal to one on the symbol
+support, then undo the scaling. The factor $\lambda$
+cancels the $r$ in the grid. Equivalently use the proof
+of Section~\ref{sec:dispersion} with the flat phase, one
+unit atom per maximizing time, and a unit spatial annulus.
+The unit window mass is at most three.
+
+For the second bound the spatial kernel is bounded by
+$C_a(1+|t-l|)^{-1/2}$ by the radial argument of
+\eqref{eq:kernel}, valid for a smooth angular amplitude
+with bounded radial derivatives. In unit cells its
+decreasing rearrangement is bounded by $C_a j^{-1/2}$
+at rank $j$. This proves the second bound.
+Both inequalities hold with any time restriction,
+including the two orders of integration in
+\eqref{eq:soduhamel}. Spatial derivatives on the sources
+are included in the annular symbols.
+
+\subsection{Splitting the source in space}\label{sec:sosplit}
+
+For each of $f_\circ,J^0,J^1,J^2$ at time $l$, factor
+out its $L^\kappa$ norm and write $h$ for the normalized
+function, omitting zero terms. Split at height
+$H=B^{-2/(2-\kappa)}$ into $h_<$ on $|h|\le H$
+and $h_>$ on the rest. Then
+\begin{equation}\label{eq:sosplit}
+ \|h_<\|_2\le H^{1-\kappa/2}=B^{-1},\qquad
+ \|h_>\|_1\le H^{1-\kappa}=B^{1/\gamma-1}.
+\end{equation}
+Use the first bound of \eqref{eq:sosingle} and the triangle
+inequality for the initial traces and the smaller part
+of the source, restoring the factors before integrating
+in $l$. These contributions together cost $O_Q(1)$
+in $\ell^{4,2}$. For the larger part sum over $E$ first.
+Its sequence of suprema $b_i$ satisfies
+\[
+ \sum_{i\in E} b_i\lesssim_Q\sqrt{\#E}\,B^{1/\gamma}.
+\]
+All suprema can be taken over countable dense sets for
+the continuous integrals. The time cut at a single input
+time only restricts a continuous kernel to an interval.
+
+Take $E_a=\{i:b_i>a\}$. The square of the norm after
+truncation is at most
+\begin{equation}\label{eq:soweak}
+ \int_0^{a_B} a\,(\#E_a)^{1/2}\,da
+         \lesssim_Q B^{1/\gamma} a_B=1 .
+\end{equation}
+Since $\min(x+y,a)\le x+\min(y,a)$
+for nonnegative numbers, this proves \eqref{eq:soclip}.
+
+\subsection{Summation over the amplitudes}\label{sec:sosum}
+
+Let $\upsilon$ now be the full sequence on the rescaled interval.
+Cut at source cost $B\ge1$. Apply \eqref{eq:soclip}
+on each piece and add fourth powers. Taking the minimum
+with a fixed number commutes with taking a maximum. Thus
+\begin{equation}\label{eq:sotruncated}
+ \sum_i\min(\upsilon_i,a_B)^4\lesssim_Q1+d/B .
+\end{equation}
+Write $N(a)=\#\{i:\upsilon_i>a\}$. On each amplitude interval
+$(a_{2B},a_B)$, Cauchy--Schwarz with measure $da/a$ gives
+\begin{equation}\label{eq:sosum}
+\begin{aligned}
+ \int_{a_{2B}}^{a_B}a\sqrt{N(a)}\,da
+ &\le\left(\frac{\log 2}{\gamma}\right)^{1/2}
+      \left(\int_0^{a_B} a^3 N(a)\,da\right)^{1/2}\\
+ &\lesssim_Q\gamma^{-1/2}(1+d/B)^{1/2}.
+\end{aligned}
+\end{equation}
+Take successive $B=1,2,4,\ldots$ strictly below $d$.
+The right sides sum to at most $C_Q\sqrt{(1+d)/\gamma}$.
+Below the last cutoff, at the first dyadic $B\ge\max(1,d)$,
+use \eqref{eq:soclip} on the full interval. Above one
+use \eqref{eq:socount} and the uniform pointwise bound.
+
+If $m_*\le N_0$ this gives
+$\|v\|_{\ell^{4,2}}\lesssim_Q A(M/\gamma)^{1/4}$
+in the original units. Otherwise the cell count suffices.
+Together with \eqref{eq:sopieces} and \eqref{eq:soranks}
+this proves the flat upper bound of Theorem~\ref{thm:sogrid}.
+
+\subsection{Packing the time intervals}\label{sec:sopack}
+
+For the lower bound in \eqref{eq:sogrid} the case $M<4$
+follows from \eqref{eq:soordinary} and the Lorentz embedding.
+Indeed at least $N_0$ half-open cells meet $I$, so for
+the stated unit atoms $S_{m_*}\ge M$.
+
+Take $M\ge4$. With the last entry omitted at $\kappa=2$,
+choose the integers
+\begin{equation}\label{eq:sopack}
+\begin{aligned}
+ H&=\min\{\lfloor M/4\rfloor,\,
+       1+\lfloor\log_{16}(N_0/M)\rfloor,\,
+       \lfloor1/\gamma_\kappa\rfloor\},\\
+ B&=\lfloor M/(4H)\rfloor .
+\end{aligned}
+\end{equation}
+Then $H\simeq R_\kappa$, $B\simeq M/H$, $BH\le M/4$.
+For $0\le j<H$ take $B$ disjoint time intervals of
+length $4r\,16^j$. All of them fit in $I$. For $H=1$
+this is immediate. For $H\ge2$ their total length is
+\[
+ 4rB\sum_{j<H}16^j\le\frac{16}{15H}N_0r\le |I|
+\]
+since $16^{H-1}\le N_0/M$.
+
+On each interval we shall put a packet of angular width
+$\vartheta_j=c_*'4^{-j}$, cut off smoothly in the
+interior and unchanged on the closed middle half.
+The latter contains at least $16^j$ full cells of the
+original grid, whatever the offset. We shall obtain
+$r V_z\gtrsim_Q A2^{-j}$ throughout that middle half.
+The restriction $\gamma_\kappa j\le1$ will bound the
+cost of starting and stopping each packet.
+
+\subsection{A real wave on a narrow sector}\label{sec:sosector}
+
+Use the unit variables of \eqref{eq:soscale}, centering
+time at the interval midpoint. Choose a direction
+$\omega_*$ and $a_*>0$ as in Section~\ref{sec:soray}.
+For $\vartheta=\vartheta_j$ use
+\[
+ \xi=\eta\omega_*+\vartheta v\omega_*^\perp,\qquad
+ d\xi=\vartheta\,d\eta\,dv,\qquad
+ g(\xi)=\vartheta^{-1/2}h(\eta,v)
+\]
+with $h$ a nonnegative smooth bump of unit $L^2$ norm
+near $(a_*,0)$. For either $\sigma=\pm1$ put
+\begin{equation}\label{eq:sosector}
+ W(t,x)=\Re\left(\frac{e^{i\alpha}}{2\pi}
+       \int e^{i(x\cdot\xi-\sigma t|\xi|)}g(\xi)\,d\xi\right).
+\end{equation}
+Then $\sup_t\|W(t)\|_2\le1$. Choose $\alpha=0$ or
+$\pi/2$ so that
+\[
+ e^{i\alpha}Q_{\rm out}(a_*\omega_*)
+       +e^{-i\alpha}Q_{\rm out}(-a_*\omega_*)\ne0 .
+\]
+On $x=\sigma t\omega_*$ the phase in the integral is
+$-\sigma t\vartheta^2 v^2/(|\xi|+\eta)$.
+Throughout $|t|\le2\cdot16^j$ it is uniformly small
+for small $c_*'$. With the support of $h$ also small,
+the two terms after applying $P$ have sum with projection
+onto the direction of the displayed number bounded below
+by a positive constant, before integrating against $g/2$.
+As $\int g\simeq_Q\sqrt\vartheta$, this gives
+\begin{equation}\label{eq:sosectorlower}
+ |PW(t,\sigma t\omega_*)|\gtrsim_Q2^{-j}.
+\end{equation}
+
+\subsection{The spatial cost of the packet}\label{sec:socost}
+
+In \eqref{eq:sosector} put
+$y_1=x\cdot\omega_*-\sigma t$ and
+$y_2=\vartheta x\cdot\omega_*^\perp$. After removing
+$y_1\eta+y_2 v$ the remaining phase is the one on the
+ray. All its derivatives in $\eta,v$ are uniformly
+bounded since $|t|\vartheta^2\lesssim1$ and $\eta$
+stays away from zero. Integration by parts therefore gives
+\[
+ |W(t,x)|+|\partial_t W(t,x)|
+     \lesssim_Q\sqrt\vartheta(1+|y|)^{-4}.
+\]
+For the time derivative the extra multiplier is
+$-i\sigma|\xi|$ before taking real parts. As
+$dx=\vartheta^{-1}dy$,
+\begin{equation}\label{eq:socost}
+ \|W(t)\|_\kappa+\|\partial_t W(t)\|_\kappa
+  \lesssim_Q \vartheta^{-\gamma_\kappa/2}
+  \lesssim_Q 2^{j\gamma_\kappa}\le2 .
+\end{equation}
+
+Use the cutoff $\chi(t/(2\cdot16^j))$ from
+\eqref{eq:sopulses}. Its first and second derivatives
+have bounded $L^1_t$ norm. The calculation
+\eqref{eq:soswitch} and the spatial inverse divergence
+give cost $O_Q(1)$ for either source class in unit variables.
+Undo \eqref{eq:soscale} and multiply by a small fixed
+constant. The time supports are disjoint, so $Z_I\le A/2$.
+The total cost can be made at most $D/2$ since
+$BH\le M/4$ and $D/A\ge M-1$. Use
+Section~\ref{sec:sotransfer} for the given graph.
+
+\subsection{The separate amplitude ranges}\label{sec:solevels}
+
+Each of the $B$ intervals at level $j$ now gives at least
+$16^j$ distinct cells on which $rV_z\ge b_j=c_Q A2^{-j}$,
+with $c_Q>0$ fixed small. The inequality holds also at
+any of the prescribed sample times in these cells.
+Integrating over the disjoint amplitude intervals
+$(b_j/2,b_j)$ gives, by \eqref{eq:formsort},
+\begin{equation}\label{eq:solevels}
+\begin{aligned}
+ \|v(z)\|_{\ell^{4,2}}^2
+ &\gtrsim\sum_{j<H} b_j^2 (B16^j)^{1/2}\\
+ &\gtrsim_Q A^2 H\sqrt B
+    \gtrsim_Q A^2\sqrt{M R_\kappa}.
+\end{aligned}
+\end{equation}
+The same holds for $r^2\|V_z\|_{L^{4,2}(\mu)}^2$
+with one atom per cell. This proves Theorem~\ref{thm:sogrid}.
+
+For example let $N_0$ tend to infinity on the flat slabs
+$|I|=\delta r^{1/3}$ and take $D/A=\log N_0$.
+At $\kappa=2$ the ordinary grid norm has sharp size
+$A(\log N_0)^{1/4}$ while the Lorentz grid norm has
+sharp size $A(\log N_0)^{1/2}$. This disproves the
+direct replacement of $L^4$ by $L^{4,2}$ in
+\eqref{eq:soordinary}. The bound with the sum of the
+wave and source sizes in \eqref{eq:sw} still holds.
+
+\subsection{Widely separated observations}\label{sec:sosparse}
+
+Take $K$ unit atoms in cells whose indices are separated
+by at least $K$. For instance this is possible on a
+slab of length $K^2 r$, choosing the frequency large
+enough for \eqref{eq:slab}. The row sums of the matrix
+$K_{ij}$ on these indices are at most
+\[
+ 1+2\sum_{l=1}^{K}(Kl)^{-1/2}\lesssim1 .
+\]
+Thus $\Lambda(d\,\mathbf 1_B)\lesssim\max_{i\in B}d_i$
+by symmetry and Cauchy--Schwarz. For unit atoms the
+weights in \eqref{eq:soweights} are the decreasing
+differences of square roots, in some order. Summing
+one maximum per block gives at most
+$\sqrt{\min(K,m_*)}$. By \eqref{eq:soany} and
+\eqref{eq:soordinary}, for every $\kappa$,
+\begin{equation}\label{eq:sosparse}
+ \sup_z\|V_z\|_{L^{4,2}(\mu)}
+      \simeq_Q\lambda A\min(K,m_*)^{1/4}.
+\end{equation}
+Thus the number of atoms alone does not detect the
+loss. On the same slab one may instead observe on $K$
+consecutive cells. For $\kappa=2$, $m_*\simeq\log K$
+and large $K$, the construction of
+Section~\ref{sec:sopack} inside these cells with $N_0$
+replaced by $K$ gives the additional factor
+$(\log K)^{1/4}$. The two measures have identical
+decreasing lists of cell masses.
+
+\subsection{The role of the spatial source exponent}\label{sec:soextent}
+
+For any finite measure and $1\le\kappa<2$ the flat upper
+bound in Theorem~\ref{thm:sogrid} implies
+\begin{equation}\label{eq:soextent}
+ \sup_z\|V_z\|_{L^{4,2}(\mu)}
+    \lesssim_Q\lambda A S_{m_*}^{1/4}\gamma_\kappa^{-1/4}
+      \qquad(q=0).
+\end{equation}
+Indeed on the heaviest $m_*$ cells use the pointwise
+bound with total mass at most $S_{m_*}$. On the rest
+the mass at each level is bounded by $S_{m_*}/m_*$
+times the number of grid values above that level.
+Use the grid estimate and add the two squared norms by
+subadditivity of the square root. This gives the sharp
+order for fixed $\kappa<2$ by \eqref{eq:soordinary}.
+At $\kappa=2$ the formula for all measures is
+\eqref{eq:soany} with its converse.
+
+For a variable graph the improvement involving
+$1/\gamma_\kappa$ in the grid upper bound remains
+open here. The kernel of the comparison wave in
+\eqref{eq:kernel} controls the weighted squares of
+Section~\ref{sec:soX}. The splitting in
+\eqref{eq:sosplit} also uses the response to one
+spatially integrable source slice in \eqref{eq:soduhamel}.
+For that step we used the exact flat propagator.
+This refinement will not be needed for the Cauchy
+problem.
+
+\subsection{Propagation at intermediate orders}\label{sec:sonext}
+
+Return to a given smooth exact graph under
+\eqref{eq:framehyp} on a closed interval $J$ with
+$0<|J|\le1$ and $\mathcal I(J)\le1$.
+Keep the canonical momentum \eqref{eq:somomentum} and
+write $Z_z=(z,\pi_z)$, with
+$\cH^\theta=H^\theta\times H^{\theta-1}$.
+For a homogeneous wave the next energy question is
+\begin{equation}\label{eq:sonext}
+ \sup_{t\in J}\|Z_z(t)\|_{\cH^\theta}
+      \lesssim\|Z_z(s)\|_{\cH^\theta},
+ \qquad 0\le\theta\le1,\quad s\in J .
+\end{equation}
+Here one should start with smooth Sobolev data and
+construct propagation by completion. At $\theta=0$
+the velocity lies one derivative below the height.
+The test in \eqref{eq:sodual} used zero initial momentum.
+Full duality in \eqref{eq:sopair} should remove this
+restriction.
+
+The intended application is to stability at
+$\theta=1/2$. On any closed $K\subset J$ of length
+$h>0$ the next spacetime bounds to seek are
+\begin{equation}\label{eq:sospacetime}
+\begin{aligned}
+ h^{-1/20}\|z\|_{L^{20/3}_K L^5_x}
+ +h^{-3/56}\|z\|_{L^8_K L^{14/3}_x}
+  \lesssim\|Z_z(s)\|_{\cH^{1/2}} .
+\end{aligned}
+\end{equation}
+The frequency scale in \eqref{eq:slab} now varies.
+The source problem and the Jacobi equation require
+further estimates.

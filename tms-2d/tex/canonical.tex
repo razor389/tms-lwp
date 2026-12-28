@@ -1,0 +1,821 @@
+\section{Free propagation and canonical traces}\label{sec:canonical}
+
+We prove \eqref{eq:sonext} and \eqref{eq:sospacetime}.
+Throughout this section $K\subset J$ in the interval
+estimates means a closed subinterval of length $h>0$.
+We treat observation on subsets separately.
+Work in \eqref{eq:chart} with $|p|\le A_1$, $Q_p\ge q_1>0$
+on a given smooth exact graph under \eqref{eq:framehyp}.
+Assume $0<|J|\le1$, $\mathcal I(J)\le1$.
+Use $dt\,dx$ with time outermost.
+
+For $0<\tau\le1$ put
+\begin{equation}\label{eq:cpweights}
+\begin{aligned}
+ \Lambda_\tau&=(\tau^{-2}+|D_x|^2)^{1/2},\qquad
+ \|v\|_{H_\tau^\theta}=\|\Lambda_\tau^\theta v\|_2,\\
+ \cH_\tau^\theta&=H_\tau^\theta\times H_\tau^{\theta-1},
+ \qquad Z_z=(z,\pi_z).
+\end{aligned}
+\end{equation}
+Use the equivalent Euclidean pair norm here and omit
+the subscript at $\tau=1$. Keep \eqref{eq:somomentum}.
+
+\begin{theorem}[Canonical propagation]\label{thm:cpenergy}
+For $\wave z=0$ the smooth evolution extends uniquely
+to a strongly continuous family $U(t,s)$ on $\cH^\theta$,
+$0\le\theta\le1$, with $U(s,s)=1$ and
+$U(t,r)U(r,s)=U(t,s)$ on $J$. Uniformly in $\theta,\tau$,
+\begin{equation}\label{eq:cpenergy}
+ \|U(t,s)D\|_{\cH_\tau^\theta}\lesssim
+     \|D\|_{\cH_\tau^\theta},\qquad |t-s|\le\tau .
+\end{equation}
+The state $Z_z(t)=U(t,s)D$ lies in
+$C(J,\cH^\theta)\cap C^1(J,\cH^{\theta-1})$.
+\end{theorem}
+
+Uniform bounds allow dependence on the chart bounds
+and fixed cutoffs. Take $\varepsilon$ sufficiently small
+in terms of these parameters. No higher graph norm
+enters the constants.
+
+\subsection{The two rows of the evolution}\label{sec:cprows}
+
+Write $\mathsf a=\varrho H_q$, $H=H_q$. Inverting the
+time and spatial blocks as in Section~\ref{sec:slices} gives
+\begin{equation}\label{eq:cpshift}
+\begin{aligned}
+ H^{00}&=-n^{-2},\quad H^{0i}=n^{-2}\beta^i,\quad
+ H^{ij}=g^{ij}-n^{-2}\beta^i\beta^j,\\
+ \varrho&=n\sqrt{\det g}=Q_p^{-1/2}/a_q,\quad
+ T=n^{-1}(\partial_t-\beta^i\partial_i).
+\end{aligned}
+\end{equation}
+In particular $\pi_z=\sqrt{\det g}\,Tz$ is a density
+relative to $dx$. Set $c=n^2/\varrho$ and
+$M^{ij}=\varrho g^{ij}$. Then
+\[
+ \mathsf a^{i\beta}\partial_\beta z
+       =M^{ij}\partial_j z+\beta^i\pi_z .
+\]
+For the equation with density source
+\begin{equation}\label{eq:cpdensity}
+ \varrho\wave z
+    =\partial_\alpha(\mathsf a^{\alpha\beta}\partial_\beta z)
+    =f_\circ
+\end{equation}
+we therefore have the system
+\begin{equation}\label{eq:cprows}
+\begin{aligned}
+ \partial_t z&=c\pi_z+\beta^i\partial_i z,\\
+ \partial_t\pi_z&=\partial_i(M^{ij}\partial_j z+\beta^i\pi_z)
+                  -f_\circ .
+\end{aligned}
+\end{equation}
+All identities hold in distributions on the smooth graph.
+In particular a source in the scalar equation for
+$\wave$ must first be multiplied by $\varrho$.
+The shift terms occur in both rows in this foliation.
+
+\subsection{Construction and the uniform energy}\label{sec:cpone}
+
+For $D=(v,w)$ in $H^\infty\times H^\infty$ prescribe
+$(v,cw+\beta^i\partial_i v)$ at $s$ as height and
+ordinary velocity. Section~\ref{sec:exactconstruction}
+applies in both directions on $J$. Indeed the construction
+\eqref{eq:exactsym}--\eqref{eq:exactregularize} uses only
+smooth bounds on this fixed graph and uniform positivity
+of the symmetrizer. The cost of commuting $J_R$ past $S$
+is $O(R^{-1}\|\partial_x S\|_\infty)$ on $L^2$ by the
+first moment of its kernel. This absorbs the factor $R$
+from $\partial_i J_R$ but can still cost a large derivative
+of the slope.
+
+For the uniform estimate take $f_\circ=0$. Then
+$\mathcal L(dz)=(0,0)$. With $dV_{\bg}=\varrho\,dt\,dx$
+the stress current sees only the symmetric part of
+$\bD e_0$, bounded by \eqref{eq:fullframe}.
+By \eqref{eq:formenergy} and the budget on $\mathcal I$,
+\begin{equation}\label{eq:cpone}
+ \sup_J\|dz(t)\|_2\lesssim\|dz(s)\|_2
+      \lesssim\|\partial_x v\|_2+\|w\|_2 .
+\end{equation}
+This gives uniqueness, hence composition on smooth data.
+The momentum is bounded by the same right hand side.
+For $|t-s|\le\tau$ use
+\[
+ \tau^{-1}\|z(t)\|_2
+ \le\tau^{-1}\|v\|_2+\sup_J\|\partial_tz\|_2 .
+\]
+This controls the missing low frequencies and proves
+\eqref{eq:cpenergy} at order one.
+
+\subsection{Arbitrary terminal data}\label{sec:cpdual}
+
+For real states use the bilinear pairing
+\[
+ \Omega(Z_z,Z_y)=\int(z\pi_y-\pi_z y)\,dx .
+\]
+By \eqref{eq:cprows} for smooth Sobolev waves with
+density sources $f_\circ,g_\circ$, respectively,
+\begin{equation}\label{eq:cpcurrent}
+ \frac{d}{dt}\Omega(Z_z,Z_y)
+       =\int(f_\circ y-z g_\circ)\,dx .
+\end{equation}
+Indeed the two $c$ terms cancel. Spatial integration
+by parts cancels the shift terms in pairs and the
+$M$ terms by symmetry. The exhaustion in
+Section~\ref{sec:socurrent} applies. Thus \eqref{eq:sopair}
+for free waves gives for arbitrary smooth terminal $Y$
+\begin{equation}\label{eq:cpdual}
+ \Omega(U(t,s)D,Y)=\Omega(D,U(s,t)Y).
+\end{equation}
+
+The dual of $\cH_\tau^\theta$ in this pairing is
+$\cH_\tau^{1-\theta}$. In fact for $D=(v,w)$,
+\begin{equation}\label{eq:cptest}
+ \sup_{\|Y\|_{\cH_\tau^{1-\theta}}\le1}
+       |\Omega(D,Y)|=\|D\|_{\cH_\tau^\theta}.
+\end{equation}
+The weights opposite $v,w$ are $\Lambda_\tau^{-\theta}$
+and $\Lambda_\tau^{1-\theta}$, respectively. A maximizing
+test before normalization is
+$(-\Lambda_\tau^{2\theta-2}w,\Lambda_\tau^{2\theta}v)$.
+Smooth Sobolev tests suffice by density. Taking $\theta=0$
+and using the reverse order one estimate in \eqref{eq:cpdual}
+gives \eqref{eq:cpenergy} at order zero. For complex data
+apply the real estimates to both parts.
+
+\subsection{Interpolation with the time scale}\label{sec:cpinterpolate}
+
+In the variables $V=(v,\Lambda_\tau^{-1}w)$ the norm
+of $D$ is $\|\Lambda_\tau^\theta V\|_2$. Conjugate
+$U(t,s)$ by this fixed map and denote the result by $A$.
+For $l>0$ put
+\begin{equation}\label{eq:cpinf}
+\begin{aligned}
+ K_l(V)^2
+ &=\inf_{V=V_0+V_1}
+      \big(\|V_0\|_2^2+l^2\|\Lambda_\tau V_1\|_2^2\big)\\
+ &=\int\frac{l^2\Lambda_\tau(\xi)^2}{1+l^2\Lambda_\tau(\xi)^2}
+                          |\widehat V(\xi)|^2\,d\xi .
+\end{aligned}
+\end{equation}
+Indeed the minimizing $V_1=(1+l^2\Lambda_\tau^2)^{-1}V$
+preserves smooth Sobolev regularity. Applying $A$ to the
+two entries in the splitting gives $K_l(AV)\le C K_l(V)$
+with the larger of the two endpoint constants.
+
+Multiply the squared inequality by $l^{-2\theta}$ and
+integrate in $dl/l$. For $0<\theta<1$,
+\[
+ \int_0^\infty l^{-2\theta}K_l(V)^2\,\frac{dl}{l}
+ =\|\Lambda_\tau^\theta V\|_2^2
+      \int_0^\infty\frac{r^{1-2\theta}}{1+r^2}\,dr .
+\]
+The same finite factor occurs on both sides.
+Cancelling it gives \eqref{eq:cpenergy} on smooth data
+uniformly up to the two endpoints. The calculation
+applies also to a single component.
+
+\subsection{Velocity and momentum}\label{sec:cpvelocity}
+
+For $A$ any entry of $c,c^{-1},\beta,M,\mathsf a$,
+write $A_*$ for its value at $q=0$.
+By \eqref{eq:plane}, \eqref{eq:cpshift} and smooth
+dependence on $q$,
+\[
+ \|A-A_*\|_\infty+\|\partial_x A\|_{8/3}
+  \lesssim\|q\|_\infty+\|\partial_x q\|_{8/3}
+  \lesssim\varepsilon .
+\]
+Indeed Bernstein on the blocks costs $2^{j/4}$ for
+$L^2$ to $L^{8/3}$. The remaining $2^{-j/12}$ on
+$\partial_x q$ sums by Cauchy--Schwarz. Similarly
+$\|v\|_8\lesssim\|v\|_{H^1}$ with $2^{-j/4}$ to spare.
+The product rule now gives multiplication by $A-A_*$
+of norm $O(\varepsilon)$ on $H_\tau^1$ and on $L^2$.
+By \eqref{eq:cpinf} and duality,
+\begin{equation}\label{eq:cpmult}
+ \|(A-A_*)v\|_{H_\tau^\sigma}\lesssim
+       \varepsilon\|v\|_{H_\tau^\sigma},\qquad |\sigma|\le1 .
+\end{equation}
+
+As $\partial_i$ lowers the index by one with norm at
+most one, \eqref{eq:cprows} and its first row solved
+for $\pi_z$ give, for $0\le\theta\le1$,
+\begin{equation}\label{eq:cpvelocity}
+\begin{aligned}
+ \|(z,\partial_tz)\|_{\cH_\tau^\theta}
+       &\simeq\|Z_z\|_{\cH_\tau^\theta},\\
+ \|\partial_t Z_z\|_{\cH_\tau^{\theta-1}}
+       &\lesssim\|Z_z\|_{\cH_\tau^\theta}\qquad(f_\circ=0).
+\end{aligned}
+\end{equation}
+In the second row the divergence acts after multiplication.
+
+\subsection{Completion in the canonical state}\label{sec:cpcomplete}
+
+Approximate $D$ by smooth Sobolev states in $\cH^\theta$.
+With $\tau=1$, \eqref{eq:cpenergy} gives convergence
+uniformly on $J$ to a continuous state. The derivative
+estimate \eqref{eq:cpvelocity} gives convergence of
+the derivatives in $C(J,\cH^{\theta-1})$, including
+one-sided derivatives. Passing in \eqref{eq:cprows}
+is legitimate by \eqref{eq:cpmult} and continuity
+of the coefficients on this graph. The first row
+identifies the second component with the canonical
+momentum and the second gives the wave equation.
+
+Each fixed $\tau$ gives equivalent spaces. Density
+preserves \eqref{eq:cpenergy}, the pairing
+\eqref{eq:cpdual} at complementary orders and the
+composition law, in particular $U(t,s)^{-1}=U(s,t)$.
+The extensions agree on common data by approximation
+in the stronger norm. Joint strong continuity follows
+from time continuity and
+\begin{equation}\label{eq:cpjoint}
+ U(t,s')D-U(t,s)D
+    =U(t,s')\big(D-U(s',s)D\big).
+\end{equation}
+This proves Theorem~\ref{thm:cpenergy}.
+
+The continuity is strong on each datum. Even on the
+plane take unit data with zero momentum and height
+localized near $|\xi|=\pi/|t-s|$. The cosine multiplier
+on the height approaches $-1$ on a band of fixed width
+as $t\to s$, precluding operator norm continuity at
+the same order.
+
+\subsection{Recovering the state from the height}\label{sec:cptrace}
+
+\begin{theorem}[Traces of a distributional wave]\label{thm:cptrace}
+Suppose $\wave z=0$ in distributions on
+$J^\circ\times\mathbb R^2$. For some closed subinterval
+$K\subset J$ of length $h>0$ and $0\le\theta\le1$ assume
+$z\in L^1(K^\circ,H^\theta)$. Then $Z_z$ has a unique
+representative in $C(J,\cH^\theta)$, propagated by
+$U(t,s)$ from any one of its traces. Moreover
+\begin{equation}\label{eq:cptrace}
+ \sup_K\|Z_z(t)\|_{\cH_h^\theta}
+   \lesssim h^{-1}\int_K\|z(t)\|_{H_h^\theta}\,dt
+   \le \sup_K\|Z_z(t)\|_{\cH_h^\theta}.
+\end{equation}
+The constants are uniform in $h,\theta$.
+\end{theorem}
+
+In particular local time integrability in $L^2_x$
+on any one open subinterval suffices for order zero
+up to both faces of $J$. This gives uniqueness from
+one canonical trace in this class. The interval norm
+in \eqref{eq:cptrace} measures a whole solution.
+For propagation from prescribed data only the norm
+in \eqref{eq:cpenergy} is required.
+
+Take a smooth free wave $y$ with compactly supported
+smooth canonical data at $r\in K^\circ$. Its support
+stays in a fixed spatial ball by \eqref{eq:formtails}
+on $dy$ and integration of the velocity. Thus
+\[
+ C_y=\int(z\pi_y-\pi_z y)\,dx
+\]
+is defined as a distribution in time, even before
+the traces of $z$ are known.
+
+\subsection{A time average of the current}\label{sec:cpaverage}
+
+The product rule with one smooth factor gives
+\eqref{eq:cpcurrent} distributionally. Thus $C_y$ is
+constant for a free test. Harmonicity gives
+$\pi_z=-\partial_\beta(\mathsf a^{0\beta}z)$, hence
+\[
+ C_y=2\int z\pi_y\,dx
+        +\partial_t\int\mathsf a^{00}zy\,dx .
+\]
+Choose a smooth $\eta$ supported inside $K^\circ$
+with integral one and
+$\|\eta\|_\infty+h\|\eta'\|_\infty\lesssim h^{-1}$.
+Testing the constant gives
+\begin{equation}\label{eq:cpaverage}
+ C_y=\int_K\!\int z
+           (2\eta\pi_y-\eta'\mathsf a^{00}y)\,dx\,dt .
+\end{equation}
+
+Write $Y(t)=Z_y(t)$. The term with $\eta'$ gains
+back one power of time since by \eqref{eq:cpmult},
+\[
+ \|\mathsf a^{00}y\|_{H_h^{-\theta}}
+    \lesssim\|y\|_{H_h^{-\theta}}
+    \le h\|y\|_{H_h^{1-\theta}} .
+\]
+Using \eqref{eq:cpenergy} on $K$ we get
+\begin{equation}\label{eq:cpfunctional}
+ |C_y|\lesssim h^{-1}\|z\|_{L^1_K H_h^\theta}
+                    \|Y(r)\|_{\cH_h^{1-\theta}} .
+\end{equation}
+Compactly supported smooth pairs are dense in the test
+space. By \eqref{eq:cptest} there is a unique
+$D\in\cH_h^\theta$ with $\Omega(D,Y(r))=C_y$ and norm
+bounded by the first two factors on the right, up to
+the same constant.
+
+\subsection{Separation by smooth waves}\label{sec:cpidentify}
+
+Let $w$ be the difference between $z$ and the height
+of $U(t,r)D$. Its current against every free test above
+vanishes on $J^\circ$ by \eqref{eq:cpdual}. To see that
+this determines the distribution, take arbitrary
+$\psi\in C_c^\infty(J^\circ\times\mathbb R^2)$ and solve
+\begin{equation}\label{eq:cpaux}
+ \varrho\wave y=\psi,\qquad
+ Z_y=0\ \text{at the left face of }J .
+\end{equation}
+In \eqref{eq:exactregularize} add
+$J_R(\psi/\mathsf a^{00},0,0)^T$ to the right hand side.
+It is bounded in every fixed spatial Sobolev norm and
+its cutoff error tends to zero there. The differentiated
+energy inequality acquires only the corresponding
+source norm times the energy norm. Thus the same
+convergence proof gives a smooth solution. Its spatial
+support stays bounded by \eqref{eq:formtails}.
+
+Before the source this test vanishes. After the source
+it agrees with a free test obtained by propagation
+from a later interior time, with compact smooth data
+also at $r$. Hence the current of $w,y$ vanishes near
+both faces. By \eqref{eq:cpcurrent},
+\[
+ \partial_t\int(w\pi_y-\pi_w y)\,dx=-\int w\psi\,dx .
+\]
+Testing in time by a cutoff equal to one across the
+source and the support of the current gives
+$\langle w,\psi\rangle=0$. Therefore $w=0$, and its
+momentum vanishes as well. This proves identification
+on all of $J^\circ$. Continuity fixes both faces.
+Now \eqref{eq:cpfunctional} and \eqref{eq:cpenergy} give
+\eqref{eq:cptrace}, whose last inequality is immediate.
+This proves Theorem~\ref{thm:cptrace}.
+
+\subsection{The half-order estimates}\label{sec:cpspaces}
+
+Return to $D=Z_z(s)$ for a free wave, with $s$ anywhere
+in $J$. Recall \eqref{eq:norms} and set
+\begin{equation}\label{eq:cpspaces}
+\begin{aligned}
+ S(K)&=L^{20/3}_K L^5_x, &\alpha_S&=1/20,\\
+ S_0(K)&=L^8_K L^{14/3}_x, &\alpha_{S_0}&=3/56 .
+\end{aligned}
+\end{equation}
+
+\begin{theorem}[Free spacetime estimates]\label{thm:cpmixed}
+For every $D\in\cH^{1/2}$,
+\begin{equation}\label{eq:cpfree}
+ h^{-1/20}\|z\|_{S(K)}+h^{-3/56}\|z\|_{S_0(K)}
+       \lesssim\|D\|_{\cH^{1/2}} .
+\end{equation}
+More generally take $4\le b<\infty$, $0<a=4/m<1$,
+\begin{equation}\label{eq:cpregion}
+ \sigma=\tfrac12-\tfrac2b,\qquad
+ 0\le\sigma\le a/6,\qquad a\le1-2/b .
+\end{equation}
+Then for $\alpha=1/m-\sigma$,
+\begin{equation}\label{eq:cpmixed}
+ \sup_{\|D\|_{\cH^{1/2}}\le1}
+        \|z\|_{L^m_K L^b_x}\simeq_{m,b} h^\alpha .
+\end{equation}
+The lower bounds hold on each graph, for every such
+$K$ and every trace time $s$.
+\end{theorem}
+
+The pair in \eqref{eq:cpregion} where both
+upper restrictions are equalities gives $S$.
+The proof uses two energy orders at every output.
+Only after relating the output to the input do we
+sum the frequencies.
+
+\subsection{The bound for one output}\label{sec:cpblock}
+
+Let $\lambda=2^j$, $j\ge0$, and put
+\begin{equation}\label{eq:cpM}
+ M_j(K)^4=\min\big(h\lambda^{2/3},
+           \lambda^{-1/3}+h+\mathcal I(K)\big).
+\end{equation}
+For $Z$ with first entry $z$ define
+\begin{equation}\label{eq:cpB}
+\begin{aligned}
+ \mathcal B_j(Z;K)
+   &=\sup_K\|P_j Z(t)\|_{\cH^{1/2}}\\
+   &\quad+\lambda^{-1/3}M_j(K)^{-1}
+                  \|P_j z\|_{L^4_K L^\infty_x}.
+\end{aligned}
+\end{equation}
+The projections in the first term act on both entries.
+
+\begin{proposition}[Two orders at a fixed output]\label{prop:cpblock}
+For $d=0,1$ and arbitrary $D\in\cH^d$,
+\begin{equation}\label{eq:cpblock}
+ \mathcal B_j(U(\cdot,s)D;K)
+       \lesssim\lambda^{1/2-d}\|D\|_{\cH^d}.
+\end{equation}
+One may take the first supremum on all of $J$.
+This also holds for any fixed smooth enlarged annular
+output and for a fixed enlarged ball at $j=0$.
+\end{proposition}
+
+For the energy term apply \eqref{eq:cpenergy} with
+$\tau=1$ and compare the two weights at the output.
+At the ball $M_0=h^{1/4}$. Spatial Bernstein from
+$L^2$ to $L^\infty$ and time integration give the
+remaining term there. We prove the annular estimate
+first for smooth Sobolev data.
+
+\subsection{Cutting the observation interval}\label{sec:cpcut}
+
+Fix $j\ge1$. Cut $K$ at successive masses
+$\delta\lambda^{-1/3}$ of $(1+B^2)dt$, retaining any
+positive remainder. Every piece $I$ satisfies
+\eqref{eq:slab}, and their number is at most
+\begin{equation}\label{eq:cpcount}
+ 1+\delta^{-1}\lambda^{1/3}(h+\mathcal I(K)).
+\end{equation}
+Write $P_j=P(D_x/\lambda)$ on the annulus.
+Use the spatial identity
+\begin{equation}\label{eq:cpinvert}
+ P_j z=\lambda^{-1}\sum_i Q^i(D_x/\lambda)\partial_i z,
+ \qquad Q^i(\zeta)=-i\zeta_i P(\zeta)/|\zeta|^2 .
+\end{equation}
+Fix the smallness thresholds once for this finite list
+of output symbols, including any enlargements.
+
+For any measurable $E\subset K$, on each $I$ we have
+\begin{equation}\label{eq:cpshort}
+\begin{aligned}
+ \|P_j z\|_{L^4_{E\cap I} L^\infty_x}
+   &\lesssim\lambda^{3/4-d}
+        \min(1,\lambda|E\cap I|)^{1/4}\|D\|_{\cH^d}.
+\end{aligned}
+\end{equation}
+At $d=0$ use \eqref{eq:swset} for $z$ with zero source.
+At $d=1$ apply \eqref{eq:formgrid} to $dz$ with
+$\mathcal L(dz)=0$ and use \eqref{eq:cpinvert}.
+Both estimates include both wave signs and allow
+unrestricted inputs. The global estimates
+\eqref{eq:cpenergy}, \eqref{eq:cpone} supply the
+height and derivative bounds even when $s$ lies
+outside $I$.
+
+\subsection{Subsets and the interval count}\label{sec:cpsubset}
+
+Add ordinary fourth powers in \eqref{eq:cpshort}.
+The sum of the minima is bounded by both $\lambda|E|$
+and \eqref{eq:cpcount}. Thus
+\begin{equation}\label{eq:cpsubset}
+\begin{aligned}
+ \lambda^{-1/3}\|P_jz\|_{L^4_E L^\infty_x}
+   &\lesssim M_{j,E}\lambda^{1/2-d}\|D\|_{\cH^d},\\
+ M_{j,E}^4&=\min\big(|E|\lambda^{2/3},
+                  \lambda^{-1/3}+h+\mathcal I(K)\big).
+\end{aligned}
+\end{equation}
+Indeed $\lambda^{3/4}\lambda^{1/12}=\lambda^{5/6}$.
+With $E=K$ this proves Proposition~\ref{prop:cpblock}
+for smooth data. Completion
+at each order follows by \eqref{eq:cpenergy} and the
+boundedness of a fixed output from $L^2$ to $L^\infty$.
+
+More precisely for $j\ge1$ the fourth power of the
+factor $M_{j,E}$ may be replaced by
+\[
+ \lambda^{2/3}\sum_I
+          m_{\lambda^{-1}}(\mathbf 1_{E\cap I}\,dt)
+\]
+by \eqref{eq:sw} and \eqref{eq:formobservation}.
+This can see gaps within individual pieces.
+
+For disconnected $E$ the count itself cannot use only
+$|E|+\mathcal I(E)$. Even on a plane in a unit interval
+take order $\lambda^{1/3}$ windows of length $\lambda^{-1}$
+spaced by $2\lambda^{-1/3}$. Each requires a different
+piece, while $1+\lambda^{1/3}|E|$ stays bounded.
+This tests the partition argument alone.
+
+\subsection{Summing the data at fixed output}\label{sec:cpinput}
+
+For the original partition of unity on the data put
+\begin{equation}\label{eq:cpinput}
+ a_k=\|P_kD\|_{\cH^{1/2}},\qquad
+ d_j=\sum_{k\ge0}2^{-|j-k|/2}a_k .
+\end{equation}
+On $P_kD$, \eqref{eq:cpblock} costs at most
+$C(2^j/2^k)^{1/2-d}a_k$. Choose $d=0$ for $k\ge j$
+and $d=1$ for $k<j$. Thus
+\begin{equation}\label{eq:cpenvelope}
+\begin{aligned}
+ \mathcal B_j(Z_z;K)&\lesssim d_j,\qquad
+      \sup_J\|P_j Z_z(t)\|_{\cH^{1/2}}\lesssim d_j,\\
+ \|d\|_{\ell^2}&\lesssim\|a\|_{\ell^2}
+      \lesssim\|D\|_{\cH^{1/2}} .
+\end{aligned}
+\end{equation}
+For the last line use summability of $2^{-|l|/2}$,
+Plancherel and bounded overlap. For the first line
+sum the solutions from a finite list of inputs.
+The same bound applied to tails proves convergence
+in the square sum of the displayed norms, since
+$\sum_{k>N}a_k^2\to0$. The states agree with the
+projected limit by \eqref{eq:cpenergy}.
+
+The time supremum therefore lies inside the output
+square sum. Both the input ball and the return of
+large inputs to the output ball are included.
+There was no commutation of a projection through
+$U$. The proof applies also with $M_{j,E}$ for
+observation on any $E\subset K$ of positive measure.
+
+\subsection{The mixed norms on one annulus}\label{sec:cpholder}
+
+For a pair in \eqref{eq:cpregion} let $V=L^m_K L^b_x$.
+Hölder with weights $a,1-a$ in the fourth and energy
+norms of \eqref{eq:cpB} gives
+\[
+ \|P_j z\|_{L^m_K L^{2/(1-a)}_x}
+ \lesssim\lambda^{a/3-(1-a)/2}M_j(K)^a\mathcal B_j(Z;K).
+\]
+Here $\|P_jz\|_{L^\infty_K L^2_x}
+\lesssim\lambda^{-1/2}\mathcal B_j(Z;K)$.
+Bernstein to $b\ge2/(1-a)$ costs $\lambda^{1-a-2/b}$.
+Consequently for any state in \eqref{eq:cpB},
+\begin{equation}\label{eq:cpholder}
+\begin{aligned}
+ \|P_j z\|_V &\lesssim A_{V,j}(K)\mathcal B_j(Z;K),\\
+ A_{V,j}(K)&=\lambda^{\sigma-a/6}M_j(K)^a .
+\end{aligned}
+\end{equation}
+The ball again has $\lambda=1$. In particular
+\begin{equation}\label{eq:cpA}
+ A_{S,j}=M_j^{3/5},\qquad
+ A_{S_0,j}=\lambda^{-1/84}M_j^{1/2}.
+\end{equation}
+For $S$ the power of $\lambda$ outside $M_j$ is zero.
+For $S_0$ we first get $L^8_K L^4_x$ with power
+$-1/12$. The passage to $14/3$ costs $1/14$ of
+a derivative.
+
+\subsection{The transition at one wavelength}\label{sec:cptime}
+
+Apply Theorem~\ref{thm:ibdata} at either face of $J$.
+Its smallness condition follows from \eqref{eq:framehyp}.
+In particular \eqref{eq:ibdata} gives
+$\mathcal I(K)\lesssim h^{2/3}\varepsilon^2$.
+For $\lambda h\le1$ take the first branch of
+\eqref{eq:cpM}. For $\lambda h\ge1$ the three terms
+in the second branch are $O(h^{1/3})$. Thus
+\begin{equation}\label{eq:cptime}
+ M_j(K)\lesssim h^{1/12}\min\big((\lambda h)^{1/6},1\big).
+\end{equation}
+Since $a/4=1/m$, \eqref{eq:cpholder} gives
+\begin{equation}\label{eq:cptimeA}
+ A_{V,j}(K)\lesssim h^{1/m-\sigma}
+       \min\big((\lambda h)^\sigma,(\lambda h)^{\sigma-a/6}\big).
+\end{equation}
+Both powers inside the minimum give one at $\lambda h=1$.
+In \eqref{eq:cpregion} the minimum never exceeds one.
+
+For $S_0$, $\sigma=1/14$ and the high power is $-1/84$.
+The bound is square summable in $j$ with norm
+$O(h^{3/56})$, so \eqref{eq:cpenvelope} even gives
+absolute summation of the output norms. For $S$,
+$\sigma=1/10$ and $1/m-\sigma=1/20$. The high power
+vanishes. Absolute summation against an arbitrary
+square summable sequence would lose a factor of order
+$\sqrt N$ on $N$ equal entries. We use the spatial
+frequency supports here.
+
+\subsection{The spatial square sum}\label{sec:cpsquare}
+
+For finitely many spatial blocks $v_j$ on the prescribed
+annuli, with a ball at zero, we claim for $2\le b<\infty$
+\begin{equation}\label{eq:cpsquare}
+ \left\|\sum_j v_j\right\|_b^2\lesssim_b\sum_j\|v_j\|_b^2 .
+\end{equation}
+Let $u_j=\sum_{k\le j}v_k$, $u_{-1}=0$ and
+$A=\max_j\|u_j\|_b>0$. Telescope the integrals of
+$|u_j|^b$ up to a maximizing index. After subtracting
+\[
+ b\Re\int |u_{j-1}|^{b-2}\overline u_{j-1}v_j\,dx
+\]
+in each difference, Taylor's formula bounds the remainder
+by $C_b A^{b-2}\|v_j\|_b^2$. Indeed intermediate points
+on the segment have norm at most $A$.
+
+The linear term vanishes at zero. For $j\ge1$ write
+$v_j=\partial_i V_j^i$ with
+$\|V_j\|_b\lesssim2^{-j}\|v_j\|_b$ by annular inversion
+as in \eqref{eq:cpinvert} with an enlarged cutoff.
+Integrating by parts bounds the linear term by
+\[
+ C_b A^{b-2}\|v_j\|_b\sum_{k<j}2^{k-j}\|v_k\|_b .
+\]
+Here the differentiated power costs
+$C_b|u_{j-1}|^{b-2}|\partial_x u_{j-1}|$. Use Hölder
+and Bernstein, with exhaustion justified by integrability
+of the undifferentiated product. Sum the geometric
+convolution and divide by $A^{b-2}$. This proves
+\eqref{eq:cpsquare}, including for any finite tail.
+
+\subsection{Summation in time and duality}\label{sec:cpsum}
+
+For $V=L^m_K L^b_x$, $2\le m,b<\infty$, apply
+\eqref{eq:cpsquare} at each time and the triangle
+inequality in $L^{m/2}_K$. With $V'$ denoting the
+space of dual exponents,
+\begin{equation}\label{eq:cpsum}
+\begin{aligned}
+ \left\|\sum_j v_j\right\|_V
+      &\lesssim_{m,b}\left(\sum_j\|v_j\|_V^2\right)^{1/2},\\
+ \left(\sum_j\|P_j G\|_{V'}^2\right)^{1/2}
+      &\lesssim_{m,b}\|G\|_{V'} .
+\end{aligned}
+\end{equation}
+For the second line test a finite list against $w_j$
+with $\sum_j\|w_j\|_V^2\le1$. The first line bounds
+$\sum_j P_j^* w_j$ in $V$ by the uniform spatial
+kernel norms. Increase the list.
+
+For $V$ in \eqref{eq:cpregion}, combining
+\eqref{eq:cpenvelope}, \eqref{eq:cpholder} and
+\eqref{eq:cptimeA} gives
+\begin{equation}\label{eq:cpsummed}
+ \left(\sum_j\|P_j z\|_V^2\right)^{1/2}
+     \lesssim_{m,b} h^\alpha\|D\|_{\cH^{1/2}} .
+\end{equation}
+By \eqref{eq:cpsum} the series converges strongly in
+$V$. It converges to $z$ in distributions by spatial
+reconstruction on the continuous state. This proves
+\eqref{eq:cpfree} and the upper bound of \eqref{eq:cpmixed}.
+The $L^4_K L^\infty_x$ estimate remains a bound
+on individual outputs.
+
+\subsection{A lower bound on each graph}\label{sec:cplower}
+
+Take a face $s_0$ of $K$. Choose a real annular Schwartz
+function $V$ with $P(D_x)V\ne0$, where $P$ is the
+symbol in \eqref{eq:cpinvert}. Prescribe
+\begin{equation}\label{eq:cpdata}
+ Z_z(s_0)=(\lambda^{1/2} V(\lambda x),0).
+\end{equation}
+For $j=0$ use a fixed nonzero profile inside the unit
+ball in frequency. In either case
+$\|Z_z(s_0)\|_{\cH^{1/2}}\simeq1$. The same holds
+at the prescribed time $s$ by propagation both ways.
+For $2\le b\le\infty$ and $\sigma=1/2-2/b$,
+\[
+ \|P_j z(s_0)\|_b\simeq_b\lambda^\sigma .
+\]
+By \eqref{eq:cpone} the $L^2$ norm of the velocity
+is $O(\lambda^{1/2})$. Integrating it and projecting,
+\[
+ \|P_j(z(t)-z(s_0))\|_b
+   \lesssim_b |t-s_0|\lambda^{1-2/b}\lambda^{1/2}
+   =|t-s_0|\,O_b(\lambda^{1+\sigma}) .
+\]
+Thus on an interval of length $c_b\min(h,\lambda^{-1})$
+inside $K$ the projected norm is at least
+$c_b\lambda^\sigma$. The spatial kernel bound gives
+the same lower bound up to a constant on the full
+wave. Choose $1\le\lambda h<2$. The resulting lower
+bound $c_{m,b}h^{1/m-\sigma}$ proves Theorem~\ref{thm:cpmixed}.
+The same data attain both powers in \eqref{eq:cpfree}.
+
+\subsection{How far the frequency bounds agree}\label{sec:cprange}
+
+For the pairs in \eqref{eq:cpregion} and also
+$(m,b)=(4,\infty)$, let $N_j$ be the norm from
+$\cH^{1/2}$ at $s$ to $P_j z$ in $L^m_K L^b_x$.
+Put $A=1+\lambda^{1/3}(h+\mathcal I(K))$.
+Then
+\begin{equation}\label{eq:cprange}
+\begin{aligned}
+ \min(\lambda h,1)^{1/m}
+  &\lesssim_{m,b}\lambda^{1/m-\sigma}N_j\\
+  &\lesssim_{m,b}\min(\lambda h,A)^{1/m}.
+\end{aligned}
+\end{equation}
+The first line uses \eqref{eq:cpdata} at the given
+frequency. For the second use \eqref{eq:cpenvelope}
+and \eqref{eq:cpholder}, with
+$M_j^4=\lambda^{-1/3}\min(\lambda h,A)$.
+For $(4,\infty)$ take $\sigma=1/2$ and use
+\eqref{eq:cpB} directly.
+
+In particular the rates agree for $\lambda\le h^{-2}$
+since \eqref{eq:ibdata} then bounds $A$ by a constant.
+At the transition $\lambda h\simeq1$ the weighted fourth
+norm $\lambda^{-1/3}N_j$ has size $h^{1/12}$.
+At larger frequencies where $A$ grows, the lower
+test alone does not decide the cost of cutting the
+interval on variable graphs.
+
+\subsection{Dilation on a plane}\label{sec:cpflat}
+
+For $q=0$ the upper bound in \eqref{eq:cprange} holds
+with $A$ replaced by one at every frequency. Indeed for
+$j\ge1$ take a large dyadic $L$ and set
+\[
+ v(t,x)=z(Lt,Lx),\qquad \lambda'=L\lambda .
+\]
+The whole interval $J/L$ satisfies \eqref{eq:slab}
+at $\lambda'$ once $|J|/L\le\delta(L\lambda)^{-1/3}$.
+We have $\|v(t)\|_2=L^{-1}\|z(Lt)\|_2$ and
+$\|dv(t)\|_2=\|dz(Lt)\|_2$. Apply \eqref{eq:swset}
+and \eqref{eq:formgrid} with \eqref{eq:cpinvert}
+at $\lambda'$ on $E/L$ for any measurable $E\subset J$.
+Returning to $z$ costs $L^{1/4}$ in the fourth norm.
+The net factors are
+\[
+ L^{1/4}(L\lambda)^{3/4}L^{-1}=\lambda^{3/4},
+ \qquad L^{1/4}(L\lambda)^{-1/4}=\lambda^{-1/4}.
+\]
+Thus \eqref{eq:cpshort} holds with $I=J$.
+Repeating the input sum and interpolation proves the
+assertion and the upper bound of \eqref{eq:cpmixed}
+with $h=|E|$ on arbitrary sets of positive measure.
+The ball uses Bernstein directly.
+
+For a general graph the dilation of the slope
+$q(Lt,Lx)$ costs $L^{1/3}$ in $\dot H^{4/3}_x$.
+We have no such uniform reduction to one piece there.
+
+\subsection{Duality for a fixed time set}\label{sec:cpfixed}
+
+Write $\mathcal P Z$ for the height. Let $R=S$ or $S_0$,
+$G\in R'(K)$, $E\subset K$ measurable and $s\in K$.
+Define a state $D_E(G)$ by
+\begin{equation}\label{eq:cpfixed}
+ \Omega(D_E(G),Y)=
+    \int_E\!\int G(l,x)\,\mathcal P U(l,s)Y(x)\,dx\,dl .
+\end{equation}
+Indeed \eqref{eq:cptest} and \eqref{eq:cpfree} give
+\[
+ \|D_E(G)\|_{\cH^{1/2}}
+      \lesssim h^{\alpha_R}\|\mathbf1_E G\|_{R'(K)} .
+\]
+For smooth compactly supported $G$, \eqref{eq:cpdual}
+identifies this state with the integral of
+$U(s,l)(0,-G(l))$ over $E$. For general $G$ the same
+integral exists in $\cH^0$. Indeed $R'(K)\subset L^1_K H^{-1}$
+by time Hölder and the dual of $H^1\subset L^5\cap L^{14/3}$
+from Section~\ref{sec:cpvelocity}. Use approximation in
+$R'(K)$ to identify the limit. No $H^{-1/2}$ trace of
+$G$ is required.
+
+For $G_k=P_k G$, $\mu=2^k$ and $d=0,1$ one has
+\begin{equation}\label{eq:cpfixedk}
+ \|D_E(G_k)\|_{\cH^d}
+    \lesssim\mu^{d-1/2}A_{R,k}(K)
+                  \|\mathbf1_E G_k\|_{R'(K)} .
+\end{equation}
+Insert on the height in \eqref{eq:cpfixed} an enlarged
+cutoff equal to one on the reflected frequency support
+of $G_k$, including the ball at zero. Apply
+\eqref{eq:cpholder} and \eqref{eq:cpblock} at order
+$1-d$ to smooth $Y$. The power is $1/2-(1-d)$.
+Duality gives \eqref{eq:cpfixedk}, with the same state
+since smooth tests separate distributions.
+
+\subsection{The moving limit of integration}\label{sec:cpnext}
+
+Apply \eqref{eq:cpblock} at order $d$ to the data in
+\eqref{eq:cpfixedk} and then take the better order.
+For every fixed $E$ we obtain
+\begin{equation}\label{eq:cpwhole}
+\begin{aligned}
+ &\mathcal B_j(U(\cdot,s)D_E(G_k);K)\\
+ &\qquad\lesssim 2^{-|j-k|/2} A_{R,k}(K)
+                         \|\mathbf1_E G_k\|_{R'(K)} .
+\end{aligned}
+\end{equation}
+Using complementary orders before summation avoids a
+second convolution of the input and output weights.
+
+For $\varrho\wave z=G$ with zero data at $s\in K$
+the next question is the corresponding estimate for
+the oriented integral. For $G\in C_c^\infty(K^\circ\times\mathbb R^2)$ put
+\[
+ Z(t)=\int_s^t U(t,l)(0,-G(l))\,dl .
+\]
+The desired bound is
+\begin{equation}\label{eq:cpnext}
+ \mathcal B_j(Z;K)
+   \lesssim\sum_{k\ge0}2^{-|j-k|/2}A_{R,k}(K)
+                               \|P_kG\|_{R'(K)} .
+\end{equation}
+For these sources sum \eqref{eq:cpwhole} first on a
+finite list, then use convergence of the spatial sums in
+$L^1_K L^2_x$ and \eqref{eq:cpsum}. This gives the
+energy term by taking the interval
+between $s$ and $t$ separately at each $t$, reversing
+sign for $t<s$. For the fourth norm one must control
+the changing interval inside the time integral.
+Completion for this source and the Jacobi equation
+are further steps.

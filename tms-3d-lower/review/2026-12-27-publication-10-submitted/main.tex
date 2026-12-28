@@ -1,0 +1,52 @@
+\documentclass[11pt,letterpaper]{article}
+\makeatletter
+\def\input@path{{../../tex/}}
+\makeatother
+\usepackage{krs}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1.12in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The Cauchy problem for timelike minimal graphs in three space dimensions}}
+\theoremstyle{plain}
+\newtheorem{theorem}[lemma]{Theorem}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\setcounter{tocdepth}{1}
+\title{The Cauchy problem for timelike minimal graphs in three space dimensions}
+\author{}
+\date{Partial manuscript, 27 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We study local well-posedness for the scalar timelike minimal
+surface equation on $\mathbb R^{1+3}$ in harmonic graph coordinates
+with uniformly timelike data in $H^s\times H^{s-1}$, $s>8/3$.
+The argument keeps the original time slices. Successive tangent
+projections give an orthonormal frame whose full covariant
+derivative is controlled by a quadratic expression in the slope.
+The dispersive part of the argument uses a correction of the optical
+phase determined by the embedding and a frequency dependent
+partition of time. We formulate uniqueness against distributional
+graphs with locally bounded $H^{5/3}$ slopes and a positive timelike
+margin.
+\end{abstract}
+\tableofcontents
+
+\input{sections/theorem}
+\input{sections/introduction}
+\input{sections/geometry}
+\input{sections/traces}
+\input{sections/energy}
+\input{sections/sources}
+\input{sections/reconstruction}
+\input{sections/propagation}
+\input{sections/rays}
+\input{sections/operators}
+\input{sections/waves}
+\input{sections/dispersion}
+\input{sections/transfer}
+\input{sections/counting}
+
+\input{references}
+\end{document}

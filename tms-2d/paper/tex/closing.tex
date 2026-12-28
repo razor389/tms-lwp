@@ -1,0 +1,98 @@
+\section{Closing the estimate for the slope}\label{sec:closing}
+
+We explain the particular short interval estimate that will
+suffice for the nonlinear argument. The same time exponent
+as in \eqref{eq:formdisp} will be used throughout. At a single
+frequency we will recover the derivatives of the graph
+from a finite family of one-forms.
+
+\subsection{The Codazzi columns}\label{sec:columns}
+On a closed interval $J$ of length at most one define
+\begin{equation}\label{eq:envelope}
+ \begin{aligned}
+ h_l&=\mu_l^{1/3}\big(\mu_l\|q_l\|_{\infty,2}
+                                      +\|\partial q_l\|_{\infty,2}\big),\\
+ D_j&=\sum_{l\ge0}\min(1,\mu_l/\mu_j)\mu_l^{-1/3}h_l .
+ \end{aligned}
+\end{equation}
+The factor for $l\le j$ is the cost of a displacement of
+size $\mu_j^{-1}$ on the $l$-th block. In particular
+\[
+ \mu_j^{1/3} D_j=
+ \sum_{l\le j}2^{-2(j-l)/3}h_l+
+ \sum_{l>j}2^{-(l-j)/3}h_l .
+\]
+Both kernels are summable. In what follows $D_j$ is
+computed on the entire interval even for estimates on a
+smaller piece.
+
+\begin{proposition}[Codazzi estimates]\label{prop:columns}
+Let $q=dF$ be a smooth Sobolev slope on an exact timelike
+graph. There are fixed positive thresholds $e_*,m_*$ and
+a constant $\delta_0>0$ with the following properties.
+Suppose on $J$ that
+\[
+       \sup_J\|q\|_{H^{4/3}}\le e_*,\qquad
+                       \mathcal I(J)\le m_* .
+\]
+From either face $t_*$ one has
+\begin{equation}\label{eq:energyblocks}
+         \sum_{l\ge0}h_l^2\lesssim \|q(t_*)\|_{H^{4/3}}^2 .
+\end{equation}
+
+For $j\ge1$, $\lambda=\mu_j$, and each closed interval
+$K\subset J$ with $0<|K|+\mathcal I(K)\le\delta_0\lambda^{-1/3}$,
+\begin{equation}\label{eq:dqlocal}
+       \|P_j \partial q\|_{L^2(K,L^\infty)}
+                             \lesssim\lambda^{2/3}D_j .
+\end{equation}
+\end{proposition}
+
+We prove Proposition~\ref{prop:columns} in
+Sections~\ref{sec:codazzi} and~\ref{sec:propagation}.
+The first estimate propagates energy from a time face
+with no extra derivative. For the second we apply
+Proposition~\ref{prop:forms} to averages of the frame
+components of $\Theta$. Subtracting their values at the
+point of observation gives the factor $D_j$ in the energy
+of the resulting one-forms. The recovery of $\partial q$
+will use the time square norm on each interval.
+
+\subsection{Counting by the graph norm}\label{sec:count}
+Suppose for now that the two thresholds in
+Proposition~\ref{prop:columns} hold. For each
+$\lambda=\mu_j$, $j\ge1$, divide $J$ at successive
+masses $\delta_0\lambda^{-1/3}$ of $(1+B^2)\,dt$, including
+a last positive remainder. There are at most
+$1+\delta_0^{-1}\lambda^{1/3}(|J|+\mathcal I(J))$ pieces.
+
+Use \eqref{eq:dqlocal} on each piece, invert the spatial
+derivative on the output annulus and add squares over the
+pieces. Thus
+\[
+ \mu_j\|q_j\|_{2,\infty}+\|\partial q_j\|_{2,\infty}
+     \lesssim\lambda^{2/3+1/6}D_j
+     =\lambda^{1/2}(\lambda^{1/3}D_j).
+\]
+On the ball use Bernstein and $|J|\le1$ at cost $C h_0$.
+It follows from \eqref{eq:energyblocks} and the two summable
+kernels that \eqref{eq:seq} holds with
+$b_j=C(h_j+\mu_j^{1/3}D_j)$. In particular, by Plancherel
+and direct integration of the nonnegative sum in
+\eqref{eq:budget},
+\[
+ \sup_J\|q\|_{H^{4/3}}+\mathcal I(J)^{1/2}
+                 \le C\|q(t_*)\|_{H^{4/3}} .
+\]
+
+Apply this on the growing closed interval from $t_*$ in
+the prescribed direction. Choose the initial norm so small
+that the right side is below
+$\tfrac12\min(e_*,\sqrt{m_*})$. The two quantities on the
+left depend continuously on the moving face. Indeed the
+tail of $B(t)^2$ above index $k$ is bounded by
+$C2^{-k}\sup_J\|q\|_{H^2}^2$ by Bernstein. At the starting
+point the integral is zero. A first contact with either
+threshold would contradict the strict improvement on the
+closed interval up to contact. This proves
+Proposition~\ref{prop:slope}.

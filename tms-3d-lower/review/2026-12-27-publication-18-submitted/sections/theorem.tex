@@ -1,0 +1,101 @@
+\section{Introduction}\label{sec:introduction}
+
+A graph of height $\phi$ over Minkowski space has a timelike
+tangent plane precisely when its induced metric is Lorentzian.
+The condition that its mean curvature vanish then gives a
+quasilinear wave equation. We study the Cauchy problem in the
+coordinates of the graph itself. In particular the time in
+the spacetime estimates is the ambient time.
+
+Write $X=(\tau,z)\in\mathbb R^{1+3}$, $m=\operatorname{diag}(-1,1,1,1)$,
+and call the spacetime gradient $P=d_X\phi$ the slope.
+Set $Q(P)=1+m^{-1}(P,P)$. The equation and data are
+\begin{equation}\label{eq:graph}
+ \begin{gathered}
+ \partial_{X^\alpha}\big(Q(P)^{-1/2}m^{\alpha\beta}P_\beta\big)=0,
+ \qquad Q(P)>0,\\
+ (\phi,\partial_\tau\phi)|_{\tau=0}=(\phi_0,\phi_1).
+ \end{gathered}
+\end{equation}
+The change $\phi(X)\mapsto R^{-1}\phi(RX)$ preserves the equation,
+with the slope simply composed with dilation. Thus the homogeneous
+height and velocity norms of orders $s,s-1$ scale by $R^{s-5/2}$.
+The issue above the scaling index $5/2$ is to propagate regularity
+while the second derivatives of the height can be large even on
+a short time interval.
+
+\subsection{The Cauchy theorem}\label{subsec:theorem}
+
+All Sobolev spaces in the statement are inhomogeneous on
+$\mathbb R^3$. Use the unitary spatial Fourier transform.
+For a smooth real even $\chi$ equal to one on the unit ball and
+zero outside the ball of radius two, put
+\begin{equation}\label{eq:blocks}
+ \mu_j=2^j,\quad \mathsf S_j=\chi(-\mathrm i\partial_z/\mu_j),
+ \quad \mathsf S_{-1}=0,\quad P_j=\mathsf S_j-\mathsf S_{j-1},
+ \qquad j\ge0 .
+\end{equation}
+The block $P_0$ includes the frequency ball. We write $P_{\rm t}$
+for the time component of the slope. On a compact time interval
+$J$ define
+\begin{equation}\label{eq:paths}
+ \begin{aligned}
+ \|V\|_{X_\sigma(J)}^2
+   &=\sum_{j\ge0}\mu_j^{2\sigma}\sup_{\tau\in J}\|P_jV(\tau)\|_2^2,\\
+ \mathcal I(V,J)&=\sum_{j\ge0}\mu_j\|P_jV\|_{L^2_J L^\infty_z}^2 .
+ \end{aligned}
+\end{equation}
+The first norm allows a separate maximizing time in every
+frequency band. The second quantity is the square of a norm.
+
+\begin{theorem}\label{thm:flow}
+Let $8/3<s<\infty$, $a=s-1$, $r=\min(a,7/4)$ and let
+$M<\infty$, $q_0>0$. For all real data
+\begin{equation}\label{eq:data}
+ (\phi_0,\phi_1)\in H^s\times H^a,\qquad
+ G=(\phi_1,\partial_z\phi_0),\qquad
+ \|G\|_{H^r}\le M,\qquad Q(G)\ge q_0 ,
+\end{equation}
+there is a common time $T_*>0$ depending only on $M,q_0,r$
+and the fixed cutoff. On $J=[-T_*,T_*]$ the problem
+\eqref{eq:graph} has a distributional solution with
+$Q(P)\ge3q_0/4$ and
+\[
+ \phi\in C(J,H^s)\cap C^1(J,H^a),\qquad
+ P\in C(J,H^a)\cap C^1(J,H^{a-1}).
+\]
+For $\sigma=r,a$ it satisfies
+\begin{equation}\label{eq:flow-estimates}
+ \begin{aligned}
+ \|P\|_{X_\sigma(J)}+\|\partial_XP\|_{X_{\sigma-1}(J)}
+       +\mathcal I(P,J)^{1/2}
+   &\le C_{M,q_0,r,\sigma}\|G\|_{H^\sigma},\\
+ \|\phi\|_{X_s(J)}
+   &\le C_{M,q_0,r,s}(\|P_0\phi_0\|_2+\|G\|_{H^a}).
+ \end{aligned}
+\end{equation}
+The solution depends continuously on the data in all these
+norms, using the $H^s\times H^a$ topology of the data.
+
+Uniqueness holds among distributional solutions with the same
+data whose slopes are locally essentially bounded in time in
+$H^{5/3}$ in space, with a locally uniform positive timelike
+margin. Both requirements apply on compact subcylinders up to
+included time faces. No spacetime estimate is imposed on the
+competing solution.
+
+The solutions define a continuous local flow. Higher Sobolev
+regularity persists on the same maximal interval. At either
+finite maximal endpoint $\tau_*$ one has
+\begin{equation}\label{eq:continuation}
+ \|P(\tau)\|_{H^r}+\big(\inf_z Q(P(\tau,z))\big)^{-1}
+      \longrightarrow\infty\qquad(\tau\longrightarrow\tau_*).
+\end{equation}
+\end{theorem}
+
+The local slope hypothesis means that each smooth spatial cutoff
+supported in a working cylinder gives a bounded $L^\infty_\tau H^{5/3}_z$
+norm there. The margin holds almost everywhere. Lemma~\ref{lem:trace}
+below supplies the time traces in this class. The lifespan in
+Theorem~\ref{thm:flow} is independent of the low frequency size of the
+height and of all norms above the indicated order $r$ of the slope.

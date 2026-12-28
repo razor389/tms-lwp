@@ -1,0 +1,621 @@
+
+\documentclass[11pt,letterpaper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{../../tex/krs}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\newsavebox{\mathbox}
+\newcommand{\fitmath}[2]{\sbox{\mathbox}{$\displaystyle #1$}%
+  \par\medskip\noindent\makebox[\linewidth][c]{%
+  \ifdim\wd\mathbox>.91\linewidth\resizebox{.91\linewidth}{!}{\usebox{\mathbox}}%
+  \else\usebox{\mathbox}\fi}\llap{#2}\par\medskip}
+\emergencystretch=2em
+\begin{document}
+
+\title[Dispersion from initial data]{Dispersion from initial data on a timelike minimal graph}
+\date{22 December 2026. Research note D13.}
+\begin{abstract}On a given smooth graph in two space dimensions we bound the energy and the spacetime square sums by the initial slope norm. We obtain a sharp power of the time length on subintervals. A second proof uses a single averaging profile for each time direction. Smooth wave packets test the estimates, and a counting argument identifies the remaining question on longer intervals. Equation numbers are local to each part.\end{abstract}
+\maketitle
+\section*{D13a $\cdot$ From initial energy to dispersion}
+\subsection*{1. The estimate on a given graph}
+Consider a smooth timelike minimal graph in the normalized harmonic chart of the conventions at the end. Assume $|p|\le A_1$, $Q_p\ge q_1>0$, $q=dF\in C_JH^\infty$ on a closed interval $0<|J|\le1$. Let $t_0$ be either time face. Write $e_a$ for the D08a orthonormal frame, $e_0$ future, and $w_{ab}=\Theta(e_a,e_b)$ for $\Theta=a_q\partial q$. Put
+
+\fitmath{V=(w,\Theta,\partial q),\qquad
+ E_{\sigma,0}=\|q(t_0)\|_{H^{1+\sigma}},\qquad
+ \mu_j=2^j,\qquad q_j=P_j q .}{}
+All projections are spatial. Use positive component norms in $dt,dx$. For a closed subinterval $K$ let
+
+\fitmath{\begin{aligned}
+ \|U\|_{X_a(K)}^2&=\sum_{j\ge0}\mu_j^{2a}
+                       \sup_{t\in K}\|P_jU(t)\|_2^2,\\
+ \|U\|_{Y_a(K)}^2&=\sum_{j\ge0}\mu_j^{2a}
+                         \|P_j U\|_{L^4_KL^\infty_x}^2 .
+\end{aligned}}{}
+\textbf{Proposition.} If $E_{1/3,0}\le c$ for sufficiently small $c$, then for every $1/3\le\sigma\le7/8$ and $K\subset J$ of length $h>0$,
+
+\fitmath{\begin{aligned}
+ \|q\|_{X_{1+\sigma}(J)}+\|V\|_{X_\sigma(J)}
+        &\lesssim E_{\sigma,0},\\
+ \|q\|_{Y_{\sigma+1/6}(K)}+\|V\|_{Y_{\sigma-5/6}(K)}
+        &\lesssim h^{1/12} E_{\sigma,0}.
+\end{aligned}}{(1)}
+In particular, with $B^2=\sum_{j\ge0}\mu_j\|q_j\|_\infty^2$,
+
+\fitmath{\|B\|_{L^4(K)}\lesssim h^{1/12}E_{1/3,0},\qquad
+ \mathcal I(K)=\int_K B^2\,dt\lesssim h^{2/3}E_{1/3,0}^2 .}{(2)}
+Constants depend on the plane bounds and fixed smooth cutoffs. They are uniform in the solution, higher norms, time direction, intervals, regularity in the stated range, dyadic frequency and truncation levels. The derivative $\partial$ includes time.
+
+The proof in D13a--c uses D08--D12. Parts D13d--e give a second argument using a single fixed profile for each time direction. We test the powers on smooth graphs in D13f and examine the interval count in D13g. Existence on a common interval is a separate assertion.
+
+\subsection*{2. One sequence for all subintervals}
+Start with the temporary bounds
+
+\fitmath{E=\sup_J\|q\|_{H^{4/3}}\le e_*,\qquad \mathcal I(J)\le m_* .}{(3)}
+Take the thresholds of D12a sufficiently small also for the short interval estimates below. Put
+
+\fitmath{\begin{aligned}
+ b_l&=\mu_l\sup_J\|q_l\|_2+
+                 \sum_{\alpha=0}^2\sup_J\|\partial_\alpha q_l\|_2,
+ & h_l&=\mu_l^\sigma b_l,\\
+ \mathfrak d_j&=\sum_{l\ge0}\min(1,\mu_l/\mu_j)b_l,
+ &\Omega_j&=\mu_j^\sigma\mathfrak d_j .
+\end{aligned}}{(4)}
+These are numbers computed on $J$. D12c (4) gives the first line of (1) under (3) and $\|(h_l)\|_{\ell^2}\lesssim E_{\sigma,0}$. The two tails in $\Omega_j$ have weights $2^{-(1-\sigma)(j-l)}$ for $l\le j$ and $2^{-\sigma(l-j)}$ otherwise. Hence
+
+\fitmath{\|(\Omega_j)_{j\ge0}\|_{\ell^2}\lesssim E_{\sigma,0}.}{(5)}
+The tails are summable uniformly in $\sigma$.
+
+Fix $j\ge1$, $\lambda=\mu_j$, $r=1/\lambda$. For any origin $t_{\rm o}$ and $k\in\mathbb Z$ set
+
+\fitmath{C_k=[t_{\rm o}+kr,t_{\rm o}+(k+1)r],\qquad
+ \mathcal N_D(U)=\lambda^{-1}
+ \left(\sum_k\sup_{t\in D\cap C_k}\|U(t)\|_\infty^4\right)^{1/4}.}{}
+Use zero for empty intersections. For a finite cover of $D$ the fourth power is at most the sum of the fourth powers on the covering pieces. This follows by taking the maximum in each cell, including common endpoints.
+
+\textbf{Short interval estimate.} If $I\subset J$ is closed, $|I|>0$ and $\max(|I|,\mathcal I(I))\le\delta\lambda^{-1/3}$ with $\delta$ sufficiently small, then
+
+\fitmath{\mathcal N_I(P_j V,\lambda q_j)\lesssim\mathfrak d_j .}{(6)}
+For $U=(P_jV,\lambda q_j)$ this implies
+
+\fitmath{\|U\|_{L^4_I L^\infty_x}
+ \lesssim\lambda^{3/4-\sigma}
+       \min(1,(\lambda |I|)^{1/4})\,\Omega_j .}{(7)}
+Indeed each cell has intersection of length at most $\min(r,|I|)$. Equation (7) implies D02 (12) with $\Omega_j$ alone. We prove (6) under (3) before removing either bound.
+
+\subsection*{3. Spatial products at the output scale}
+Write $s_j=S_jq$. D11b (3)--(5) give $w^{[j]}=\mathsf F(s_j,e^{(j)})\partial_x s_j$ with a bounded coefficient and
+
+\fitmath{\begin{aligned}
+ \|w^{[j]}(t)\|_\infty+\|\partial_xw^{[j]}(t)\|_2
+       &\lesssim\sum_{l\le j}\mu_l b_l\le\lambda\mathfrak d_j,\\
+ \|w(t)-w^{[j]}(t)\|_2
+       &\lesssim\sum_{l>j}b_l\le\mathfrak d_j .
+\end{aligned}}{(8)}
+Use spatial Bernstein on $\partial_x q_l$ for the supremum. For the other two bounds sum respectively the derivatives and values of the increments. This includes $l=0$ and allows frequencies above $2\lambda$ in $w^{[j]}$. In particular $\|P_j w(t)\|_2\lesssim\mathfrak d_j$ by one spatial derivative on the first part. Whenever $\lambda |I|$ is bounded by a fixed constant, Bernstein on the output and the cell count $2+\lambda|I|$ give (6) for $P_jw$.
+
+D11a \S{}\S{}3--4 give $(\Theta,\partial q)=A w$ with a smooth matrix function of $q,e$ satisfying $\|A\|_\infty\lesssim1$, $[A]_{C_x^{1/3}}\lesssim E$. Explicitly, $\Theta=e^{-T}w e^{-1}$ and $\partial q=a_q^{-1}\Theta$. For any smooth annular output $Q_\lambda=Q_{\rm out}(D_x/\lambda)$, $D_x=-i\partial_x$, the commutator at a fixed time obeys
+
+\fitmath{\|[Q_\lambda,A]w\|_\infty
+   \lesssim_Q E\left(\lambda^{-1/3}\|w^{[j]}\|_\infty+
+            \lambda^{2/3}\|w-w^{[j]}\|_2\right)
+   \lesssim_Q E\lambda^{2/3}\mathfrak d_j .}{(9)}
+Indeed multiply the Schwartz kernel $\lambda^2 k(\lambda z)$ by $|z|^{1/3}$ and take its $L^1$ and $L^2$ norms in that order. This estimates all inputs, including two large frequencies producing the annular output. The number of cells meeting $I$ is at most $2+\delta\lambda^{2/3}$. Thus the cost in $\mathcal N_I$ for $Q_\lambda=P_j$ is at most $CE\lambda^{-1/6}\mathfrak d_j$.
+
+Consequently (6) for $P_jw$ suffices for $P_jV$. It also gives the last entry $\lambda q_j$. On the support of $P_j$ invert a spatial derivative by summing the multipliers $-i\zeta_i/|\zeta|^2$, $\zeta=\xi/\lambda$, applied to $P_j\partial_i q$. Insert a fixed annular cutoff equal to one on that support. Their kernels have bounded $L^1$ norms. This works on every component of $q$, including $\partial_t F$.
+
+\clearpage
+\section*{D13b $\cdot$ Recovery on one short interval}
+\subsection*{1. A fixed profile}
+Use D13a (3)--(5) with the hypotheses on $I$ in (6). We prove (6) for $P_j w$. By D13a \S{}3 it remains to treat $r\le c_* |I|$. Use $I'$ for either closed half, with $\iota=1$ on the first and $-1$ on the second. At $P=(t,x)$ in this half put $v=S_j q(P)$, $\widehat e=e^{(j)}(P)$. For $R=P+h$, $h=(\tau,z)$, set
+
+\fitmath{r\widehat e\vartheta=h+U_v(F(R)-F(P)-v(h)).}{}
+Use a fixed smooth profile $K$ supported in $|\vartheta|\le H$, $\iota\vartheta^0\ge c_0>0$ and a fixed smooth nonnegative unit mass $\kappa$ there. Choose $C_0$ for the supports and then $c_*$ with $C_0c_*\le1/4$ as in D08b \S{}5. Both kernels use only times interior to $I$. Each sign is used up to the midpoint. Define
+
+\fitmath{\begin{aligned}
+ B_K f(P)&=\int_{I\times\mathbb R^2} r^{-3}K(\vartheta)
+                              f(R)\,dV_{\mathbf g}(R),\\
+ \mathcal T[K]&=B_K-\alpha B_\kappa,\qquad
+          \alpha=B_K1/B_\kappa1,\\
+ G_{K,b}[w]&=(\mathcal T[K]w_{ab})e^a,\qquad
+ \mathcal L G=(\mathbf D^\alpha G_\alpha,dG).
+\end{aligned}}{}
+Here $e^a$ is the full dual coframe and $dV_{\mathbf g}=\varrho\,dt\,dx=n\,dt\,d\mu_g$. The signed divergence is $\varrho^{-1}\partial_\alpha(\varrho H_q^{\alpha\beta}G_\beta)$. We claim
+
+\fitmath{\begin{aligned}
+ \sum_b\sup_{I'}\|G_{K,b}[w]\|_2
+       &\lesssim\|K\|_{C^1}\mathfrak d_j,\\
+ \sum_b\|\mathcal L G_{K,b}[w]\|_{L^1_{I'}L^2_x}
+       &\lesssim\|K\|_{C^1}\mathfrak d_j\mathcal I(I).
+\end{aligned}}{(1)}
+This is D13 (3) with the source separated.
+
+Fix $b$ and write $w_a=w_{ab}$. Use $\mathcal P_e w=(m^{ca}e_c w_a,e_c w_a-e_a w_c)$. Since $\mathbf D\Theta$ is totally symmetric and the mean curvature vanishes, $\mathcal S=\mathcal P_e w$ is the same list of contractions on
+
+\fitmath{\Theta(\mathbf D_{e_c}e_a,e_b)+\Theta(e_a,\mathbf D_{e_c}e_b).}{}
+By D08c (8) and D11b (1),
+
+\fitmath{(\mathcal L G_{K,b}[w])_e
+   =\mathcal T[K]\mathcal S+
+       [\mathcal P_e,\mathcal T[K]]w-\mathfrak C\mathcal T[K]w .}{(2)}
+In $\mathfrak C$ replace $e_c w_a$ by the component of the column applied to $\mathbf D_{e_c}e_a$. This corrects the first slot only, at cost $CB(t)^2$.
+
+The kernel of $[e_c,B_K]$ is $(e_c^P+e_c^R)k_K+(\operatorname{div}_{\mathbf g}e_c)(R)k_K$ relative to $dV_{\mathbf g}(R)$, for $k_K=r^{-3}K(\vartheta)$. Include the analogous term times $-\alpha$ and $-(e_c\alpha)k_\kappa$ in the normalized commutator. D08c (4)--(7) give $B_\kappa 1\ge1/2$ and the majorant
+
+\fitmath{C\|K\|_{C^1}\mathcal B_r(h)
+       \big(B(t)^2+B(t+\tau)^2+\mathcal A_r(B^2)(t)\big),
+ \quad \mathcal B_r=r^{-3}\mathbf1_{|h|\le C_0r},}{}
+where $\mathcal A_r f(t)=r^{-1}\int_{I\cap[t-C_0r,t+C_0r]} f$. The bound for $\mathcal T[K]$ has weight one.
+
+Both $\mathcal T[K]$ and its commutator kill constants. Subtract $\mathcal S(P)$ in the first term of (2), and $w(P)$ in the others and in $G_{K,b}$ itself. Dominate the kernels and density before taking spatial norms. For every fixed $h$ in the box, D11c (1) gives
+
+\fitmath{\begin{aligned}
+ \sup_{t,t+\tau\in I}\|\delta_h w(t)\|_2
+          &\lesssim\mathfrak d_j,\\
+ \int_{I\cap(I-\tau)}\|\delta_h\mathcal S(t)\|_2\,dt
+          &\lesssim\mathfrak d_j\mathcal I(I),
+\end{aligned}}{}
+with $\delta_h w(P)=w(P+h)-w(P)$. The time integral of the weight over $I'\cap(I-\tau)$ is at most $(2+2C_0)\mathcal I(I)$ by Fubini. Integration in $h$ now costs only $\int\mathcal B_r\lesssim1$. This proves (1). The fixed-profile forms are locally $C^1$ at both faces by the support property and smoothness.
+
+\subsection*{2. The spatial test and the source at the face}
+Let $\psi=-\Delta\psi_0$ with $\psi_0$ a smooth even nonnegative unit mass supported in $|z|<1/4$. The convolution $P_r^\psi w(P)=\int\psi(z)w(t,x+rz)\,dz$ has symbol $m_\psi(r\xi)$ with
+
+\fitmath{m_\psi(\zeta)=|\zeta|^2\int\cos(z\cdot\zeta)\psi_0(z)\,dz
+       \ge|\zeta|^2\cos(1/2)\quad (1/2\le|\zeta|\le2).}{}
+Use one smooth annular output $Q_\lambda$ whose symbol is that of $P_j$ divided by $m_\psi$ on the rescaled support. Division is smooth on a neighborhood by positivity, and the quotient is extended by zero. Hence $P_j=Q_\lambda P_r^\psi$.
+
+Use D09d (2) on $I$ with $J$ of D13a as the ambient interval. With the one-sided profile $K_{\widehat e}$ of D09a (8),
+
+\fitmath{\begin{aligned}
+ P_r^\psi w&=\varrho^{-1}\mathcal T[K_{\widehat e}]w+\mathcal R_j,\\
+ \|\mathcal R_j(t)\|_2
+   &\lesssim\mathfrak d_j\big(E r^{1/3}+r\mathcal A_r(B^2)(t)\big).
+\end{aligned}}{(3)}
+Indeed the factor $\|U_{S_jq(t)}\|_\infty$ in D09d is bounded on the plane family. We recall the two cancellations required to keep $\mathfrak d_j$. Freeze $\widehat e$ at $P$ and use $w(R)-w(P)$ in D09b (4). This leaves $\mathcal P_e w$ unchanged under differentiation in $R$. The trace of the frozen kernel times the time matrix is $-\iota r^{-2}\psi(z/r)I_3$ on the active side by D09a (5)--(6). The outward conormal $-\iota\,dt'$ gives the full test for both signs. The variable trace matrix of D09b (6) differs from $\varrho(P)I_3$ by $O(E r^{1/3})$.
+
+The remaining source is exactly
+
+\fitmath{\int H_{\widehat e,r}(\tau,z)
+  \big((\varrho\mathcal S)(t+\tau,x+z)-
+            (\varrho\mathcal S)(t+\tau,x)\big)\,dz\,d\tau .}{}
+Here $H_{\widehat e,r}$ is the source kernel of D09b (3). It has zero spatial integral at each $\tau$ by D09a (7) in the original variables $h/r$, before the change of variables in the remote profile. Its bound by $Cr\mathcal B_r$ and the spatial difference in D11c (1) yield the last term of (3). The variation of the density is included in that difference. The remaining geometric errors of D09b (4) use the field translation at fixed $h$. This recovers D02 (13) with $B^2$ in the time average.
+
+Since $r\mathcal A_r(B^2)(t)\le\mathcal I(I)\le\delta r^{1/3}$, the output $L^2$ to $L^\infty$ cost $C\lambda$ and the cell count give
+
+\fitmath{\mathcal N_{I'}(Q_\lambda\mathcal R_j)
+ \lesssim (E+\delta)\lambda^{-1/6}\mathfrak d_j .}{(4)}
+\subsection*{3. Freezing before differentiation}
+Expand $A\mapsto K_A$ first, as in D10b (5). All profiles for $A$ near $I_3$ are supported in one box for the chosen sign. Insert a smooth parameter cutoff equal to one on the range of $\widehat e$ and supported inside a cube about $I_3$. Extend periodically in the nine entries. For a fixed period factor $c_1$,
+
+\fitmath{K_A=\sum_{\nu\in\mathbb Z^9} z_\nu(A)K_\nu,\qquad
+ z_\nu(A)=e^{ic_1\nu\cdot(A-I_3)},\qquad
+ \sum_\nu\langle\nu\rangle\|K_\nu\|_{C^1}<\infty .}{(5)}
+Here $\langle\nu\rangle=(1+|\nu|^2)^{1/2}$. Eleven integrations by parts in a largest frequency coordinate give decay $\langle\nu\rangle^{-11}$ also after one profile derivative by D09a \S{}4. On a dyadic shell of radius $R\ge1$ the weighted sum is $O(R^{-1})$.
+
+The normalization in \S{}1 is linear in $K$ for a fixed denominator. Thus for column $b$ the first term in (3) is the sum of
+
+\fitmath{A_\nu G_{K_\nu,b}[w],\qquad
+ A_\nu(P)=\varrho(P)^{-1}z_\nu(\widehat e(P))\,e(P)^T .}{}
+The last matrix converts the coordinate form to the frame column. By D08a \S{}5, $\|A_\nu\|_\infty\lesssim1$ and $[A_\nu]_{C^{1/3}_x}\lesssim E\langle\nu\rangle$. The series converges in the time supremum of $L^2_x$ by (1), (5), so for fixed $\lambda$ the output passes through the sum. Only the fixed $G_{K_\nu,b}$ enter the derivative estimate (1).
+
+Commute $Q_\lambda$ through $A_\nu$. The $L^2$ kernel moment in D13a (9), (1) here and the cell count give
+
+\fitmath{\mathcal N_{I'}([Q_\lambda,A_\nu]G_{K_\nu,b})
+ \lesssim E\lambda^{-1/6}\langle\nu\rangle
+                     \|K_\nu\|_{C^1}\mathfrak d_j .}{}
+Apply D10a (3) with energy interval $I'$, ambient slab $I$ and the same $Q_\lambda$ for all $\nu$. The input one-form has no frequency restriction. By (1),
+
+\fitmath{\mathcal N_{I'}(A_\nu Q_\lambda G_{K_\nu,b})
+    \lesssim\|K_\nu\|_{C^1}\mathfrak d_j(1+\mathcal I(I)).}{}
+Sum by (5), use (4) and add the fourth powers for both closed halves. This proves D13a (6) for $P_j w$ and hence for all entries by D13a \S{}3. The argument uses the estimates of D10 on a given smooth slab, independently of the initial-data assertion in D02.
+
+\clearpage
+\section*{D13c $\cdot$ The count and the moving time face}
+\subsection*{1. The last interval}
+Keep D13a (3). For a closed interval $K\subset J$ put $h=|K|>0$ and $m_K=\mathcal I(K)$. Fix $\lambda=2^j\ge2$. Cut $K$ at successive masses $\delta\lambda^{-1/3}$ of $(1+B^2)dt$, retaining a last positive remainder if needed. This gives closed intervals with disjoint interiors. Each is allowed in D13a (6). Their number satisfies
+
+\fitmath{N_K\le1+\delta^{-1}\lambda^{1/3}(h+m_K).}{}
+In particular $N_J\lesssim_\delta\lambda^{1/3}$. The sequence in (4) of D13a is computed once on $J$ for every interval in the partition.
+
+For $U_j=(P_j V,\lambda q_j)$ use the fourth powers in D13a (7), first with the upper bound one for the minimum and then with the factor $(\lambda |I|)^{1/4}$. We obtain
+
+\fitmath{\lambda^{\sigma-5/6}\|U_j\|_{L^4_KL^\infty_x}
+ \lesssim_\delta
+ \min\big(h^{1/4}\lambda^{1/6},
+         (\lambda^{-1/3}+h+m_K)^{1/4}\big)\Omega_j .}{(1)}
+Indeed $3/4+1/12=5/6$. The term $\lambda^{-1/3}$ in the fourth power allows one interval even for very small $h$. For $K=J$ the second bound gives D02 (14) with $\Omega_j$. The slope weight is $\lambda^{\sigma+1/6}$ because $U_j$ contains $\lambda q_j$.
+
+For $\lambda\le h^{-1}$ the first bound in (1) is at most $h^{1/12}\Omega_j$ up to a fixed constant. For $\lambda>h^{-1}$ the second costs at most $C_\delta(h^{1/3}+m_K)^{1/4}\Omega_j$. For the ball, Bernstein and the first line of D13a (1) under the temporary assumptions give
+
+\fitmath{\|P_0(q,V)\|_{L^4_KL^\infty_x}
+       \lesssim h^{1/4} E_{\sigma,0}.}{}
+Sum the squares using D13a (5). For the sum of norms on the second line of D13a (1), denoted by $\mathcal Y_\sigma(K)$ in this part, it follows that
+
+\fitmath{\mathcal Y_\sigma(K)\lesssim E_{\sigma,0}(h^{1/3}+m_K)^{1/4}.}{(2)}
+\subsection*{2. The lowest order controls the time integral}
+Let $a=E_{1/3,0}\le1$. At $\sigma=1/3$ the slope weight in (1) is exactly $\lambda^{1/2}$. By the triangle inequality in $L^2(K)$,
+
+\fitmath{\|B\|_{L^4(K)}^2
+ =\left\|\sum_{j\ge0}\mu_j\|q_j(t)\|_\infty^2\right\|_{L^2(K)}
+ \le\|q\|_{Y_{1/2}(K)}^2 .}{}
+First use (2) with $m_K\le m_*\le1$. This gives $\|B\|_{L^4(K)}\lesssim a$ and $m_K\le h^{1/2}\|B\|_{L^4(K)}^2\lesssim h^{1/2}a^2$. Thus $h^{1/3}+m_K\lesssim h^{1/3}$ uniformly. Use (2) again at every $\sigma$ to get the second line of D13a (1). Its lowest order yields D13a (2). This proof places the time norm of each individual block inside the square sum.
+
+\subsection*{3. Strict improvement}
+Fix the tests and the small constants in D13b and D10 before choosing the data threshold. Decrease $e_*,m_*$ to meet D12 and all the short interval hypotheses on the slope. The budget $\delta$ is fixed independently of $J$ and the data. By D12c (4), finite overlap and Plancherel, $E\le C_1 a$ under the two temporary bounds. By \S{}2, $\mathcal I(J)\le C_2 |J|^{2/3}a^2$. Choose $c>0$ so
+
+\fitmath{c\le1,\qquad C_1 c<e_*/2,\qquad C_2 c^2<m_*/2}{}
+with $C_1\ge1$. These choices involve no higher initial norm.
+
+Move the opposite face from $t_0$ in the chosen direction. For each resulting positive interval use the entire argument with that interval as $J$, recomputing (4) of D13a there. Both quantities in (3) of D13a are continuous in the moving face. Indeed $q$ is continuous in $H^{4/3}$, and the tail of $B^2$ above $l$ is bounded by $C2^{-l}\sup_J\|q\|_{H^2}^2$ by spatial Bernstein. This last norm is used only for qualitative continuity. At length zero the quantities are $a$ and zero. A first contact with either threshold contradicts the strict improvement. The same proof works from the later face. This establishes D13a (1)--(2) on the given interval and reproduces D02 (1) with no temporary bounds left.
+
+\subsection*{4. Absolute sums above the lowest order}
+For $\sigma<\alpha<\sigma+1/6$ we can improve the time factor for the unweighted sum of block norms. In fact
+
+\fitmath{\sum_{j\ge0}
+ \big(\mu_j^\alpha\|q_j\|_{L^4_K L^\infty_x}
+ +\mu_j^{\alpha-1}\|P_jV\|_{L^4_K L^\infty_x}\big)
+ \lesssim_{\alpha,\sigma} h^{1/4+\sigma-\alpha} E_{\sigma,0}.}{(3)}
+For $2\le\lambda\le h^{-1}$ use the first term in (1). The coefficient on $\Omega_j$ is $h^{1/4}\lambda^{\alpha-\sigma}$. For $\lambda>h^{-1}$ use the second term and \S{}2. The coefficient is at most $C h^{1/12}\lambda^{\alpha-\sigma-1/6}$. Their $\ell^2$ norms are bounded by geometric sums at $\lambda=h^{-1}$, of size $O_{\alpha,\sigma}(h^{1/4+\sigma-\alpha})$. Apply Cauchy--Schwarz and D13a (5), then add the ball.
+
+At $\sigma=3/8$ and $\alpha=1/2+\beta$ for $0\le\beta<1/24$, (3) gives the time factor $h^{1/8-\beta}$ in the slope sum of D02 \S{}8. At $\sigma=1/3$, $\alpha=1/2$ the high frequency coefficient would have no decay in $\lambda$. Section 2 needs only the square sum.
+
+At $\sigma=7/8$ take $\alpha=1$ and use Hölder in time. This strengthens D02 (15) to
+
+\fitmath{\|\partial q\|_{L^1_KL^\infty_x}
+      \lesssim h^{7/8}\|q(t_0)\|_{H^{15/8}} .}{(4)}
+This higher norm is allowed to grow along smooth approximations. A local construction and a continuation argument are still needed to turn (4) into a common smooth lifespan.
+
+\clearpage
+\section*{D13d $\cdot$ Recovery with one fixed profile}
+\subsection*{1. Two inputs to the same estimate}
+There is another way to recover the spatial output. Keep the time thickness a fixed small fraction of $r$. The equations control variation over this time at the \textbf{output} frequency. We give the argument for both the graph columns and general one-forms. D13e will use the second case to give an independent proof of the required one-form estimate.
+
+On a smooth graph let $I$ satisfy the hypotheses of D10a (1) and write $E=\sup_I\|q\|_{H^{4/3}}$ or any sufficiently small upper bound. Let $Z\subset I$ be a closed interval, $r=\lambda^{-1}\le c_*|Z|$. Use both halves $Z^\iota$ of $Z$, with signs as in D13b. Let $Q_\lambda$ be a fixed smooth annular output at scale $\lambda$. Use $\mathcal N$ of D13a. We consider two choices of input $U$, a size $D$ and a nonnegative function $f$ on $Z$.
+
+\textbf{Coordinate case.} Take $U=G$ in coordinates, a one-form locally $C^1$ up to the faces with finite $\mathcal E_Z(G)$ as in D10a. Set $D=\sup_Z\|G(t)\|_2$ and $f(t)=\|\mathcal LG(t)\|_2$. Write $v=e^T G$.
+
+\textbf{Frame case.} Take $U=v=w_{\cdot b}$, a frame column of the second form under D13a (3). Set $D=\mathfrak d_j$ on the ambient interval $J$ as in D13a (4), $f(t)=B(t)^2D$. Here $Z\subset I\subset J$.
+
+In both cases for any bounded ball of radius $C_0r$ or Schwartz majorant at scale $r$, we have, for $s\in Z$,
+
+\fitmath{\int r^{-2}(1+|y-x|/r)^{-4}|U(s,y)|\,dy
+                   \lesssim\lambda D .}{(1)}
+The box version replaces the decaying factor by the indicator of the ball about $x$. For $G$ use the $L^2$ kernel norm. For $w$ use the $L^1$ kernel norm on $w^{[j]}$ and the $L^2$ norm on its remainder by D13a (8). The same bound holds after bounded matrix multiplications and for the full array of $w$.
+
+As in D12b \S{}1 choose a smooth even nonnegative spatial unit mass $\psi_0$ supported in $|z|<1/4$, with $|z\cdot\zeta|\le1/2$ on its support for the rescaled output annulus. For $\psi=-\Delta\psi_0$, $P_r^\psi U=\int\psi(z)U(t,x+rz)\,dz$ has symbol $m_\psi(r\xi)$ with $m_\psi(\zeta)\ge|\zeta|^2\cos(1/2)$ there by D12c \S{}1. Fix $0<\eta<1/16$. Let $k$ be a nonnegative smooth unit mass supported in $(1,2)$. Define
+
+\fitmath{K_\iota(\vartheta)=\eta^{-1}k(\iota\vartheta^0/\eta)
+                  \psi(\vartheta_{\rm sp}),\qquad
+ G_\iota^*=(\mathcal T[K_\iota]v_a)e^a .}{}
+Use D13b \S{}1 with input times in $Z$. The normalizing bump is the same profile with $\psi_0$ in place of $\psi$. Fix $\eta$ sufficiently small, then $E$ sufficiently small depending on $\eta$. We claim
+
+\fitmath{\mathcal N_Z(Q_\lambda U)
+ \lesssim \sum_{\iota=\pm1}\mathcal N_{Z^\iota}(Q_\lambda G_\iota^*)
+         + E\lambda^{-1/6}D+\int_Z f .}{(2)}
+This estimate uses neither the frozen disk formula nor any spacetime estimate for $G$.
+
+\subsection*{2. Variation of the projected input}
+Write the equations of $U$ in the form
+
+\fitmath{\partial_\mu(M^\mu U)=S .}{}
+For coordinates let $M^\mu U$ have divergence row $\varrho H_q^{\mu\beta}U_\beta$ and curl rows $\delta_\alpha^\mu U_\beta-\delta_\beta^\mu U_\alpha$. Then $S=(\varrho\mathbf D^\alpha G_\alpha,dG)$. For frame entries set
+
+\fitmath{\mathsf P(\zeta)v=(m^{ca}\zeta_c v_a,\zeta_c v_a-\zeta_a v_c),
+ \qquad M^\mu=\varrho\mathsf P(e^T dx^\mu).}{}
+By the product rule and D11b (1),
+
+\fitmath{S=\varrho\big(\mathcal S+\mathsf P(d_e)w_{\cdot b}\big),
+ \quad (d_e)_c=\operatorname{div}_{\mathbf g}e_c,\qquad
+ |S|\lesssim B^2 |w| .}{}
+Here the full frame array occurs on the right. Thus in both cases $\|Q_\lambda S(s)\|_\infty\lesssim_Q\lambda f(s)$ by the spatial kernel bound or (1). All $M^\mu$ are bounded, with spacetime $C^{1/3}$ seminorm at most $CE$ by D08a \S{}5. In both systems $M^0$ has a uniformly bounded left inverse. The divergence and the two $0i$ curl rows give $\operatorname{diag}(-1,1,1)$ at zero perturbation.
+
+For $V_\lambda=Q_\lambda U$, $t,t'\in Z$, $|t'-t|\le r$, put $L=[t,t']_*$ in increasing order. Then
+
+\fitmath{\begin{aligned}
+ \|V_\lambda(t')-V_\lambda(t)\|_\infty
+ &\lesssim_Q \lambda |L|\sup_L\|V_\lambda\|_\infty\\
+ &\quad+\lambda\left(E r^{1/3} D+\int_L f\right).
+\end{aligned}}{(3)}
+To verify this, convolve the divergence system in space and integrate from $t$ to $t'$. At each observation point $P=(t,x)$ freeze the matrices to $M^\mu(P)$. Both endpoint errors cost $CEr^{1/3}\lambda D$ by (1), since for $s\in L$
+
+\fitmath{|M^\mu(s,y)-M^\mu(P)|
+       \lesssim Er^{1/3}(1+|y-x|/r)^{1/3}.}{}
+In the spatial terms the derivative falls on the convolution kernel. The additional $\lambda$ is paid by $|L|\le r$, with rapid decay absorbing the displayed spatial weight. The frozen terms are $M^0(P)(V_\lambda(t',x)-V_\lambda(t,x))$ and $\int_t^{t'} M^i(P)\partial_i V_\lambda(s,x)\,ds$. Use the left inverse and Bernstein on $V_\lambda$. This proves (3). The integrated formula follows also by spatial truncation, since (1) controls the tails against the Schwartz kernels and the coordinate source is in $L^1_Z L^2_x$. Local continuity gives the endpoint values. No derivative of the full coefficient matrices was estimated.
+
+\subsection*{3. Commuting the output before undoing the tilt}
+Fix a sign. At $P=(t,x)$ put $A=\widehat e(P)$ and set
+
+\fitmath{L_A U(P)=\int r^{-3}K_\iota(A^{-1}h/r)\,U(P+h)\,dh .}{}
+Here $A$ varies with the center. For $E$ small compared to $\eta$, the supports of $L_A$ and the graph kernel have $|\tau|\le3\eta r$, $|z|\le C_0r$, $t+\tau\in Z$ by D08b \S{}5 or D12a \S{}4. In the coordinate case let $C(P)= \varrho(P)^{-1}I_3$. In the frame case let $C(P)=\varrho(P)^{-1}e(P)^T$. We have
+
+\fitmath{\|C G_\iota^*(t)-L_A U(t)\|_\infty
+       \lesssim_\eta E r^{1/3}\lambda D .}{(4)}
+In fact the kernels relative to $dh$ differ by at most $C_\eta E r^{1/3}\mathcal B_r(h)$. The chord argument differs from $A^{-1}h/r$ by $O(E r^{1/3})$ by D08b (5), (7). The ratio $\varrho(P+h)/\varrho(P)$ and, in coordinates, the conversion $e(P)^{-T}e(P+h)^T$ have errors of the same size from their constant values. The subtracted mass costs $C_\eta E^2r^{2/3}$ by D08c (4), since $\int K_\iota=0$. Apply (1) at each $t+\tau$, then integrate $r^{-1}d\tau$. This gives (4).
+
+Write $\widetilde Q_\lambda=R_\lambda Q_\lambda$ with $R_\lambda$ the smooth annular inverse of $m_\psi$ on the output support. For the commutator with $L_A$, the two profiles at centers $x-z'$ and $x$ differ by at most $C_\eta E|z'|^{1/3}$ on the common bounding box. Estimate the input by (1) at the shifted center. The absolute $1/3$ moment of the outer kernel is $O(r^{1/3})$, giving
+
+\fitmath{\|[\widetilde Q_\lambda,L_A]U(t)\|_\infty
+       \lesssim_\eta E r^{1/3}\lambda D .}{}
+Also $\sup_{Z^\iota}\|G_\iota^*\|_2\lesssim_\eta D$ by D08c (9) for the slice bound in coordinates and by D13b (1) in the frame case. Therefore $[\widetilde Q_\lambda,C]G_\iota^*$ satisfies the same bound by the $L^2$ kernel moment of D13a (9).
+
+Now replace $A$ by $I_3$ in $L_A\widetilde Q_\lambda U$. This change costs only
+
+\fitmath{C_\eta E\sup_{s\in Z,\ |s-t|\le r}\|V_\lambda(s)\|_\infty}{}
+by $|A-I_3|\lesssim E$ and the bounded $L^1$ kernel of $R_\lambda$. The use of the projected input at this step is essential. Changing the profile earlier with (1) alone could cost $C_\eta E\lambda^{1/6}D$ in the grid norm. The resulting flat expression is precisely $\int k(s)V_\lambda(t+\iota\eta r s)\,ds$. By (3), for $L_t=Z\cap[t-r,t+r]$,
+
+\fitmath{\begin{aligned}
+ \|V_\lambda(t)\|_\infty
+ &\le C\|Q_\lambda G_\iota^*(t)\|_\infty
+      +(C\eta+C_\eta E)\sup_{L_t}\|V_\lambda\|_\infty\\
+ &\quad+C_\eta E r^{1/3}\lambda D+
+                             C\lambda\int_{L_t} f .
+\end{aligned}}{(5)}
+Here the coefficient of $\eta$ uses only (3) and $\int k=1$.
+
+\subsection*{4. Absorption on the input interval}
+For $t\in C_k$, $L_t$ lies in the union of $C_k$ and its two neighbors. The fourth power sum of the enlarged suprema costs at most three times the original sum. The integrals of $f$ on the enlarged cells have $\ell^4$ norm bounded by their $\ell^1$ norm, at most $3\int_Z f$. Each $t$ in $Z$ can use its own half in (5). Sum in the grid and divide by $\lambda$. The constant error costs $C_\eta Er^{1/3}(2+\lambda|Z|)^{1/4}D  \lesssim C_\eta E\lambda^{-1/6}D$. Take $\eta$ sufficiently small, then $E$ sufficiently small so $3^{1/4}(C\eta+C_\eta E)<1/2$ on $\mathcal N_Z(V_\lambda)$. This norm is finite by smoothness or the slice bound. Absorption proves (2) on $Z$ before any subsequent partition.
+
+\clearpage
+\section*{D13e $\cdot$ A second route from scalar waves to the graph}
+\subsection*{1. The one-form estimate to be recovered}
+We show how D13d replaces the disk identity and the expansion in the nine frame entries in both applications. First consider only a smooth graph on a slab $I$ as in D10a (1). Fix the output symbol, frequency and grid. For a closed interval $K\subset I$ and a coordinate one-form $G$ of the class in D10a \S{}1 put
+
+\fitmath{E_*=\mathcal E_K(G)=\sup_K\|G\|_2+\int_K\|\mathcal LG(t)\|_2\,dt,
+ \quad
+ \mathfrak S=\sup_{K,G,\ 0<E_*<\infty}
+                  \frac{\mathcal N_K(Q_\lambda G)}{E_*}.}{}
+Our aim is D10a (3), a uniform bound on $\mathfrak S$. The spatial kernel gives the initial finite bound $C_Q(2+\lambda|I|)^{1/4}$. Use only the coordinate case of D13d, D08a--c and the scalar estimates obtained in D05--D07 and D10a \S{}3. In particular there is no graph energy hypothesis D13a (3) in this part.
+
+Fix $\eta$ and the two profiles of D13d. Partition $K$ at successive masses $\kappa E_*$ of $\|\mathcal LG(t)\|_2\,dt$, $0<\kappa<1$. There are at most $1+\kappa^{-1}$ closed pieces $Z$ with disjoint interiors. Use just one if the source vanishes. Put
+
+\fitmath{\beta_Z=E_*^{-1}\int_Z\|\mathcal LG(t)\|_2\,dt,\qquad
+ \beta_Z\le\kappa,\quad \sum_Z\beta_Z\le1 .}{}
+If $r>c_*|Z|$ then the number of grid cells is bounded and $\mathcal N_Z(Q_\lambda G)\lesssim E_*$ by the spatial kernel. This includes singletons. On every other piece, D13d (2) reduces the estimate to $Q_\lambda G_\iota^*$ on $Z^\iota$. By D08c (9),
+
+\fitmath{\sup_{Z^\iota}\|G_\iota^*\|_2\le C_\eta E_*,
+ \qquad
+ \|\mathcal L G_\iota^*\|_{L^1_{Z^\iota}L^2_x}
+       \le C_\eta(\beta_Z+\delta) E_* .}{(1)}
+\subsection*{2. The trace for the fixed time profile}
+For either half let
+
+\fitmath{Z_\iota^0(t)=\int k(s)P_r^\psi G(t+\iota\eta r s)\,ds .}{}
+In this part write $\varepsilon$ for the assumed upper bound on the slope norm on $I$. At every time in $Z^\iota$,
+
+\fitmath{\|G_\iota^*(t)- Z_\iota^0(t)\|_2\le C_\eta\varepsilon E_* .}{(2)}
+Indeed in the unprojected comparison with the flat profile one can pay $O_\eta(\varepsilon)$ in the kernel by D08a \S{}5 and D08b (7), including the density and both frames. The normalized mass correction in D08c (4) is smaller. Take the $L^2$ norm at fixed displacement and integrate. Only the slice estimate is required here.
+
+Let $\Pi$ be the sharp projection on $a_0\lambda\le|\xi|\le A_0\lambda$, $0<a_0<1<A_0$, and $\mathsf P^\perp(\xi)=I_2-\xi\xi^T/|\xi|^2$ away from zero. By D12c \S{}1, $|m_\psi(\zeta)|\lesssim\min(|\zeta|^2,|\zeta|^{-2})$. Consequently
+
+\fitmath{\begin{aligned}
+ \|(1-\Pi)Z_\iota^0(t)\|_2&\lesssim (a_0^2+A_0^{-2})E_*,\\
+ \|\mathsf P^\perp (Z_\iota^0)_{\rm sp}(t)\|_2
+ &\lesssim r\int |k(s)|\|(dG)_{12}(t+\iota\eta r s)\|_2\,ds
+       \lesssim_\eta\beta_Z E_* .
+\end{aligned}}{(3)}
+For the second line resolve the two spatial entries parallel and perpendicular to $\xi\ne0$. Then $|\mathsf P^\perp(\xi)\widehat G_{\rm sp}|= |\widehat{(dG)_{12}}|/|\xi|$ and $\sup_{\xi\ne0}|m_\psi(r\xi)|/|\xi|\lesssim r$. The time substitution removes any null exceptional set. The integral is defined on both faces by slice continuity. The constants in (2)--(3) are independent of the band.
+
+At any $s_1\in Z^\iota$ put $H=G_\iota^*(s_1)$ and take $w_1=\Pi H_0$, $\widehat w_0=-i\mathbf1_{\rm band}|\xi|^{-2}\xi^i\widehat H_i$. Equations (2)--(3) give
+
+\fitmath{\|H-(w_1,\partial_xw_0)\|_2
+  \le C_\eta(\varepsilon+\beta_Z+a_0^2+A_0^{-2})E_* .}{(4)}
+In particular all frequencies below the band, including the ball, have been accounted for.
+
+\subsection*{3. The scalar comparison and the finite supremum}
+Apply D05b (5)--(6) to these band data. Take a real radial smooth annular scalar cutoff equal to one on the band, and the two phases $\pm|\xi|\widetilde u(t,x,\pm\xi/|\xi|)$ on the original $I$. Write $\psi_f$ for the scalar operator there, $\mathcal A_t f=(\lambda\psi_f,i\partial_t\psi_f)(t)$ and $D_0=\operatorname{diag}(1,|D_x|/\lambda)$ on the band. Use
+
+\fitmath{f=\mathcal A_{s_1}^*(2D_0^2)^{-1}(\lambda w_0,iw_1).}{}
+The two flat time rows have opposite signs. Their paired matrix on the band sends the inverse data to $(\lambda w_0,iw_1,\partial_xw_0)$, including the spatial rows, by D05b (5). With $C_{\rm band}$ also allowed to depend on the fixed profiles, D05b \S{}\S{}4--5, D06c (7) and D10a (9) give
+
+\fitmath{\begin{aligned}
+ \|f\|_2+\mathcal N_I(d\psi_f)&\le C_{\rm band} E_*,\\
+ \|d\psi_f(s_1)-(w_1,\partial_x w_0)\|_2
+      +\|\square_{\mathbf g}\psi_f\|_{L^1_I L^2_x}
+ &\le C_{\rm band}(\varepsilon+\delta)E_* .
+\end{aligned}}{(5)}
+The factor $\lambda\|w_0\|_2\lesssim_\eta a_0^{-1}E_*$ has gone into this constant. The scalar grid estimate D10a (9) uses only D07c and duality at finitely many points. No trace inverses are composed across the pieces.
+
+The residual $R=G_\iota^*-d\psi_f$ has derivative list $\mathcal L G_\iota^*-(\square_{\mathbf g}\psi_f,0)$ by exactness. It belongs to the same one-form class by the fixed profile and the compact scalar frequency support. Indeed D05b \S{}5 gives the gradient slice bounds, and differentiation through order two under the scalar integral is justified locally by smoothness and compact support. Use the current D08c (1) in both time directions from $s_1$ and (1), (4)--(5) here. This gives
+
+\fitmath{\mathcal E_{Z^\iota}(R)
+ \le\big(C_\eta(\beta_Z+a_0^2+A_0^{-2})
+                   +C_{\rm band}(\varepsilon+\delta)\big)E_* .}{}
+Use the finite supremum for $Q_\lambda R$ and the bounded spatial kernel on $d\psi_f$. D13d (2), already absorbed on $Z$, therefore gives
+
+\fitmath{\frac{\mathcal N_Z(Q_\lambda G)}{E_*}
+ \le C_{\rm band}+
+  \big(C_\eta(\beta_Z+a_0^2+A_0^{-2})
+             +C_{\rm band}(\varepsilon+\delta)\big)\mathfrak S .}{}
+Constants include the two halves and the short pieces. In the $\ell^4$ sum over $Z$ use $\sum_Z\beta_Z^4\le\kappa^3$. The coefficient of $\mathfrak S$ after taking the supremum is at most
+
+\fitmath{C_\eta\kappa^{3/4}+
+ (1+\kappa^{-1})^{1/4}
+   \big(C_\eta(a_0^2+A_0^{-2})+
+                       C_{\rm band}(\varepsilon+\delta)\big).}{}
+With $\eta$ fixed choose $\kappa$ small, then the band wide, then $\varepsilon,\delta$ small, putting each of the three costs below $1/6$. This proves D10a (3). In this order the coefficient in the local absorption of D13d never acquires a factor $(1+\kappa^{-1})^{1/4}$.
+
+\subsection*{4. Return to the graph columns}
+Use D13d (2) in the frame case with $Z=I$, $Q_\lambda=P_j$ and $D=\mathfrak d_j$. The fixed-profile bound D13b (1) and the coordinate estimate just proved give
+
+\fitmath{\mathcal N_{I^\iota}(P_j G_\iota^*)
+       \lesssim_\eta (1+\mathcal I(I))\mathfrak d_j .}{}
+The other terms in D13d (2) cost at most $C_\eta(E\lambda^{-1/6}+\mathcal I(I))\mathfrak d_j$. This proves the desired bound for $P_j w$ on long intervals. D13a \S{}3 supplies the short intervals and the coordinate products. Thus D13a (6) follows again, using D13b \S{}1 alone from the first recovery argument. Both proofs then use the same interval count and continuity argument of D13c.
+
+\clearpage
+\section*{D13f $\cdot$ Tests on smooth timelike graphs}
+\subsection*{1. A packet of prescribed duration}
+Take $p=0$. Let $\lambda=2^j\ge2$, $0<h\le1$ and $1/3\le\sigma\le7/8$. Put
+
+\fitmath{L=\lambda h,\qquad
+ \rho=c_0(1+L)^{-1/2},\qquad a=\epsilon\lambda^{-\sigma},
+ \qquad b_0=a\sqrt{\rho}.}{}
+Here $\rho$ is an angular width and $b_0$ denotes an amplitude only in this part. Take $c_0,\epsilon>0$ sufficiently small. We construct a smooth graph on $[0,h]$ with $E_{\sigma,0}\simeq\epsilon$ and
+
+\fitmath{\|P_j q(t)\|_\infty\simeq b_0,\qquad
+ \|P_j U(t)\|_\infty\simeq\lambda b_0
+ \quad (U=\partial_{11}F,\ \Theta_{11},\ w_{11}).}{(1)}
+Each comparison holds at every time, separately for all three choices of $U$. Constants are independent of $h,\lambda,\sigma$ and $\epsilon$. We use the exact smooth equation to realize the angular concentration of D07c \S{}5.
+
+Use variables $(s,z)=(\lambda t,\lambda x)$ and write $F(t,x)=\lambda^{-1}f(s,z)$, $v=df$. The minimal graph equation in these variables is unchanged. Let $P$ be the symbol of $P_j$ in the rescaled frequency $\xi$. By the cutoff convention $P(e_1)=1$, where here $e_1=(1,0)$ is the first coordinate direction in the spatial plane. Use a smooth nonnegative bump $A_\rho$ supported in $||\xi|-1|<c_1$ and $|\angle(\xi,e_1)|<\rho$, with $P(\xi)>1/2$ and $\xi_1>1/2$. Take the product of fixed nonzero radial and rescaled angular bumps. Thus $\|A_\rho\|_1\simeq\rho$ and $\|A_\rho\|_2\simeq\sqrt\rho$. Use the flat wave
+
+\fitmath{f_{\rm lin}(s,z)=
+ a\rho^{-1/2}\operatorname{Re}\left((1-i)
+      \int e^{i(z\cdot\xi-s|\xi|)} A_\rho(\xi)\,d\xi\right).}{}
+Choose its initial data for $f$. The reflected sector is included by the real part and $P$ is even. Along $z=se_1$ the phase has absolute value at most $C L\rho^2\le Cc_0^2$. For small $c_0$ the real parts after one and two spatial derivatives in direction one have opposite fixed signs, with magnitudes bounded below on the support after factoring out the amplitude. Thus both $P(D)\partial_1 f_{\rm lin}$ and $P(D)\partial_{11}f_{\rm lin}$ have absolute value at least $c b_0$ there. In unit variables the initial slope has $L^2$ norm comparable to $a$ by Plancherel. Physical rescaling then gives $E_{\sigma,0}\simeq\lambda^\sigma a$.
+
+\subsection*{2. Existence for the packet}
+We justify the comparison uniformly even for $L\gg1$. For the spatial Fourier transform in the unit variables set
+
+\fitmath{\|u\|_{\mathcal A_\rho}=\|\widehat u\|_1+
+                        \sqrt\rho\,\|\widehat u\|_2 .}{}
+This is an algebra with a constant independent of $\rho$ by Young's inequalities. Let $M=C_1 b_0$ bound the initial norm of $v$, with $C_1$ fixed, and choose a fixed support radius $R\ge2$. The linear part of $\partial_s v=J^i(v)\partial_i v$ has a unitary Fourier flow because the flat matrices are symmetric. At $p=0$, $H_v=m^{-1}+O(|v|^2)$, so the analytic nonlinear terms start at degree three, with one derivative. The sum of coefficients and multiplication costs at degree $k$ is bounded by $C^k$.
+
+Use the degree expansion $v=\sum_{N\ge1}v_N$ of D11d \S{}1 with $v_1=df_{\rm lin}$, zero data in the other degrees, and linear Duhamel integration. Spatial support in degree $N$ lies in $|\xi|\le NR$. For a fixed sufficiently large $C_2$ the induction gives
+
+\fitmath{\|v_N(s)\|_{\mathcal A_\rho}
+       \le M\,2^{1-N} N^{-2}
+                     \exp(C_2 M^2 NR |s|).}{(2)}
+Indeed the derivative costs $NR$. Integrating it with the exponential costs at most $(C_2M^2)^{-1}$ times the final exponential. For $k$ positive summands $n_i$ of $N$, the sum of $\prod n_i^{-2}$ is at most $C_3^{k-1}N^{-2}$ by splitting a two-factor convolution at the midpoint and iterating. After dividing by the proposed bound, the remaining majorant is
+
+\fitmath{C_2^{-1}\sum_{k\ge3} C^k(2C_3)^{k-1}M^{k-3}<1}{}
+for $C_2$ large and then $M$ small.
+
+Since $L\le\lambda$,
+
+\fitmath{M^2 L\lesssim \epsilon^2\lambda^{-2\sigma}\sqrt L
+                   \lesssim\epsilon^2\lambda^{-1/6}.}{}
+Take $\epsilon$ small so that $C_2 M^2 R L<(\log 2)/2$. Then (2) sums with every fixed number of spatial derivatives in $\mathcal A_\rho$ by the support bound. The equation recovers all time derivatives. The lower two rows give $v=df$ by integrating its time entry from the given initial height. The graph is real and $Q(v)\ge1/2$ by smallness. In particular the smooth slope lies in $C_sH^\infty$ for each packet. Applying the linear evolution integral once to the nonlinear terms gives, for every fixed $m\ge0$,
+
+\fitmath{\sup_{0\le s\le L}
+ \big\|(1+|D|)^m(v-df_{\rm lin})(s)\big\|_{\mathcal A_\rho}
+ \lesssim_m L M^3 .}{(3)}
+For example, distribute the weight over the factors using $(1+|\sum\xi_i|)^m\le k^m\sum_i(1+|\xi_i|)^m$. The extra polynomial in $k$ is summable for small $M$. This argument uses no lifespan assertion of D02.
+
+\subsection*{3. Returning to physical frequencies}
+At each time $q(t,x)=v(\lambda t,\lambda x)$. Equations (2)--(3) give in the unit variables an $O_m(b_0)$ bound in $W^{m,\infty}$ and $O_m(a)$ in $H^m$. Thus $E\lesssim\lambda^{1/3}a$. Also
+
+\fitmath{\sum_l\|P_l q(t)\|_\infty\lesssim b_0,\qquad
+ \sum_l\mu_l\|P_l q(t)\|_\infty^2\lesssim\lambda b_0^2 .}{}
+For the first use finite overlap inside the Fourier $L^1$ integral. For the second use the same argument with weight $(1+|\xi|)^{1/2}$ in unit variables and $\ell^1\subset\ell^2$. Each frame transition in D11a (3) contains $U_{s_l}=H_{s_l}s_l$ multiplying $q_l$ in its difference from identity. Thus the frame and $a_q$ differ from their flat values by $O(b_0^2)$. The solved equation gives $\|\partial q\|_\infty\lesssim\lambda b_0$. The errors for $P_j\Theta_{11}$ and $P_j w_{11}$ compared to the projected linear Hessian are consequently $O(\lambda b_0^3(1+L))$ by (3) and the $L^1$ output kernel. They are small compared to $\lambda b_0$ uniformly. The first derivative comparison uses (3) directly. This proves (1). In particular
+
+\fitmath{B(t)^2\simeq\lambda b_0^2,\qquad
+ \mathcal I([0,h])\simeq L b_0^2,\qquad
+ \Omega_j\simeq\epsilon .}{(4)}
+For the last comparison the temporary bounds follow from the preceding estimates by smallness. Apply D12c (4) and D13a (5) for the upper bound. For the lower bound retain $l=j$ in D13a (4) and use $\|P_jq(0)\|_2\gtrsim\lambda^{-1}a$ on the initial sectors.
+
+\subsection*{4. Which powers are tested}
+When $h\le\delta\lambda^{-1/3}$, $L b_0^2\lesssim\epsilon^2\sqrt\delta\,\lambda^{-1/3}$. Fix $\epsilon$ small relative to $\delta^{1/4}$. This is an admissible slab. For $U_j=(P_j V,\lambda q_j)$ on this slab, (1) gives
+
+\fitmath{\begin{aligned}
+ \mathcal N_{[0,h]}(U_j)&\simeq (1+L)^{1/4} b_0\simeq a,\\
+ \|U_j\|_{L^4_{[0,h]}L^\infty_x}
+     &\simeq \lambda^{3/4-\sigma}
+                  \min(1,L^{1/4})\,\epsilon .
+\end{aligned}}{}
+The upper comparisons use the same derivative and frame bounds as in \S{}3. This attains the powers of D13a (6)--(7) from a single frequency on actual smooth solutions. Time reflection interchanges the two faces. Indeed with $R_0=\operatorname{diag}(-1,1,1)$, replacing $F(t,x)$ by $F(h-t,x)$ replaces $q,e,w$ by $R_0q,R_0e R_0,R_0wR_0$ at the reflected time. This follows from D11a (3) since $p=0$ and the spatial cutoffs commute with reflection. The time column remains future pointing.
+
+Take $h=\lambda^{-1}$ and $\lambda$ large. At the lowest order $\sigma=1/3$, (4) gives
+
+\fitmath{\|B\|_{L^4([0,h])}\simeq\epsilon h^{1/12},\qquad
+ \mathcal I([0,h])\simeq\epsilon^2 h^{2/3}.}{}
+At any $\sigma$ the single block attains the $h^{1/12}$ of D13a (1) and $h^{1/4+\sigma-\alpha}$ of D13c (3). At $\sigma=7/8$, (1) and the bounded output kernel also give $\|\partial q\|_{L^1_{[0,h]}L^\infty_x} \gtrsim \epsilon h^{7/8}$. Thus the short time powers cannot increase uniformly.
+
+For $h=1$ the construction still gives a smooth graph satisfying D13a (3). It gives a lower bound $c\lambda^{3/4-\sigma}\epsilon$ on the full interval. The counting argument gives the upper power $5/6-\sigma$. This test leaves that gap open.
+
+\clearpage
+\section*{D13g $\cdot$ What follows from counting short intervals}
+\subsection*{1. Observation on an arbitrary set of times}
+Assume D13a (1) with the small initial norm. We use the short interval estimate (6) there, now available on every admissible subinterval of $J$. Fix a closed interval $K\subset J$ of length $h>0$ and any finite positive Borel measure $\mu$ on $K$. Continue to measure the equation and the energy budgets using $dt$. For $\lambda=2^j\ge2$ write
+
+\fitmath{r=\lambda^{-1},\qquad a_*=\delta\lambda^{-1/3},\qquad
+ \nu=(1+B^2)dt,\qquad m_r(\mu)=\sup_s\mu([s,s+r]).}{}
+Partition $K$ by $\nu$ as in D13c \S{}1. Use closed pieces $I_i$ for the equations and assign their common endpoints once to obtain disjoint Borel pieces $I_i^*$ for observations. With $U_j=(P_j V,\lambda q_j)$,
+
+\fitmath{\begin{aligned}
+ \|U_j\|_{L^4(d\mu)L^\infty_x}
+  &\lesssim\lambda^{1-\sigma}\Omega_j S^{1/4},\\
+ S&=\sum_i m_r(\mu|_{I_i^*})
+      \le\min\big(\mu(K),N_K m_r(\mu)\big).
+\end{aligned}}{(1)}
+Indeed in each piece integrate over grid cells using its largest window mass and D13a (6). The cells may be made half open for integration. All suprema in (6) include the faces. In particular a point mass causes no ambiguity.
+
+On one admissible interval the factor $m_r(\mu)^{1/4}$ is sharp uniformly over smooth graphs. To see this take $K=J=I$ and a window of length $r$ carrying at least half the supremum, assuming $\mu\ne0$. Center the packet of D13f at a time of this window in $I$ and use a fixed small angular width, independent of $L=\lambda |I|$. Only within the window is coherence needed, so the phase bound there is $O(c_0^2)$. Translate the origin of the construction to the chosen time, solving on both sides. In D13f replace $\epsilon$ by $\epsilon_\lambda=\epsilon\lambda^{-1/6}$. Then
+
+\fitmath{L b_0^2\lesssim \delta\lambda^{2/3}
+          \epsilon_\lambda^2\lambda^{-2\sigma}
+       \lesssim\delta\epsilon^2\lambda^{-1/3}.}{}
+The series, upper bounds and both budgets of D13f hold on $I$. The retained block at the chosen time gives $\Omega_j\gtrsim\epsilon_\lambda$. The uniform $H^{1+\sigma}$ bound on the slope from the series is $O(\epsilon_\lambda)$, so D13a (5) also gives the reverse inequality. On the chosen window in $I$ the output is bounded below by $c\lambda^{1-\sigma}\epsilon_\lambda$. This tests the ratio in (1), allowing the graph to depend on the measure and frequency.
+
+\subsection*{2. Optimality for the numerical inequalities}
+Let $S_*$ be the supremum of $\mu(\bigcup_i[t_i-r,t_i+r])$ over finite sets of times $t_i\in K$ such that the $\nu$ mass between any two distinct times exceeds $a_*$. Then
+
+\fitmath{S_*\lesssim S\lesssim S_* .}{(2)}
+In fact at most one center can lie in each $I_i$. Its window costs at most two restricted window masses. All centers outside that piece contribute only in two edge strips of length $r$ there. This gives $S_*\le4S$. Conversely choose in each piece of positive observation mass a window of length $r$ carrying at least half its restricted supremum. Recenter it at a point in the intersection with the piece, increasing the radius to $r$. Separate the indices into three residue classes modulo three. In each class successive centers have at least two full intervening pieces, since only the last piece may have smaller mass. Each class qualifies for $S_*$. As the original restricted pieces are disjoint, $S\le6S_*$.
+
+To isolate the counting issue, consider scalar nonnegative functions $g$ on $K$ with
+
+\fitmath{\sum_k\sup_{D\cap C_k}g^4\le1
+ \quad\text{for every grid origin and interval }D\subset K
+                 \text{ with }\nu(D)\le a_* .}{(3)}
+These are the numerical constraints used in (1) after division by a constant times $\lambda^{1-\sigma}\Omega_j$. The supremum of $\int g^4\,d\mu$ for Borel $g$ satisfying (3) is comparable to $S$. The upper bound is the same partition argument. For the lower bound use a small constant times the indicator of a union in (2). Any such $D$ sees at most one center in $D$ and two exterior edge strips. This portion of the union meets at most ten closed cells of any one grid. The same proof works for a larger fixed multiple of $a_*$ in (3), with a changed constant, since the number of centers then remains bounded. In particular the two separate bounds on $|D|$ and $\mathcal I(D)$ in D13a imply $\nu(D)\le2a_*$.
+
+For $\mu=dt$ and $\nu=dt$ on $K=[0,1]$ we have $S\simeq_\delta\lambda^{1/3}r$ for large $\lambda$. This forces the cost $\lambda^{1/12}$ over the single interval bound when using only (3).
+
+\subsection*{3. Repeated concentrations}
+One can also make the example consistent with the scalar budget computed from the size of the output. Use one frequency, $\sigma=1/3$, and take $\simeq_\delta\lambda^{1/3}$ smooth bumps $g$ of height one, width $r$, separated by $3a_*$ on $[0,1]$, with a fixed rescaled shape. Prescribe only the numbers
+
+\fitmath{\|q_j(t)\|_\infty=\epsilon\lambda^{-1/3}g(t),\qquad
+ \|P_j V(t)\|_\infty=\lambda\|q_j(t)\|_\infty .}{}
+Set the other output sizes to zero. Each allowed interval meets at most one bump for large $\lambda$, so (6) of D13a holds numerically with $\Omega_j=\epsilon$ up to constants for that block. The resulting $B^2=\epsilon^2\lambda^{1/3}g^2$ has integral $O_\delta(\epsilon^2\lambda^{-1/3})$. Yet $\|P_j V\|_{L^4_t L^\infty_x}\simeq_\delta \epsilon\lambda^{5/6-1/3}$. These numbers test the budget and summation alone. They do not provide a graph or solve the equations. D13f leaves open whether the dynamics permit this concentration on many successive intervals.
+
+\subsection*{4. Measures with a growth bound}
+As a consequence of (1), assume $\mu([s,s+u])\le M u^\alpha$ for $0<u\le1$, $0\le\alpha\le1$. Write $Y_a(\mu)$ for the square sum of D13a with time measure $d\mu$ on $K$ and put $\theta=\max(0,\alpha-1/3)/4$. Then
+
+\fitmath{\begin{aligned}
+ &\|q\|_{Y_{\sigma+\theta}(\mu)}
+       +\|V\|_{Y_{\sigma-1+\theta}(\mu)}\\
+ &\hspace{12mm}\lesssim
+ M^{1/4} h^{\min(\alpha/4,1/12)} E_{\sigma,0}.
+\end{aligned}}{(4)}
+For $\alpha\le1/3$ this is spatial Bernstein and the energy estimate. Otherwise the coefficient in (1) after weighting, apart from $C_\delta M^{1/4}\Omega_j$, is bounded by
+
+\fitmath{\min\left(h^{\alpha/4}\lambda^\theta,
+              (\lambda^{-1/3}+h+\mathcal I(K))^{1/4}\right).}{}
+Indeed $4\theta-\alpha=-1/3$. Split at $\lambda=h^{-1}$ and apply D13a (2). Use $\mu(K)\le M h^\alpha$ for the ball. The result follows from D13a (5). At $\alpha=1$ this recovers the time factor in D13a (1). This statement uses positive observations only, without changing the time measure in the source norm.
+
+The exponent of $h$ at these weights is sharp. Take $h=\lambda^{-1}$ in D13f and $d\mu=h^{\alpha-1}\mathbf1_{[0,h]}\,dt$. Every interval of length $u$ has mass at most $h^{\alpha-1}\min(u,h)\le u^\alpha$. The retained slope block costs at least $c\epsilon h^{\alpha/4-\theta}$ in the weighted norm, giving exactly the exponent in (4).
+
+Here $h$ measures the enclosing interval. Using the Lebesgue measure of a possibly disconnected observation set instead would fail. For $0<\alpha<1$, take $n$ equally spaced intervals of length $b=n^{-1/\alpha}$ in $[0,1]$, with mass $1/n$ uniformly on each. The growth constants stay bounded. For $u\le b$ use the density $1/(nb)$, for $b<u<1/n$ at most two intervals are met, and for $u\ge1/n$ at most $nu+2$ are met. The union has length $nb\to0$. A fixed D13f packet with $\lambda=2$ on $[0,1]$ has a projected slope bounded below in $L^\infty_x$ at every time. Hence the left hand side stays bounded below while a positive power of $nb$ vanishes.
+
+\clearpage
+\section*{Timelike graphs with two spatial variables}
+Work in harmonic graph coordinates. Write $m=\operatorname{diag}(-1,1,1)$, $\bar m=m+dz^2$, $X=(t,x,\phi)$, $Q(p)=1+m^{-1}(p,p)$ and $\mathbf g=m+d\phi\otimes d\phi$. The upward normal is $\nu=Q(d\phi)^{-1/2}(-m^{-1}d\phi,1)$. Use $\mathbf D,\mathbf R$ on spacetime, $g,\nabla,k$ on a slice, $T=-n\mathbf g^{-1}dt$, $n^{-2}=-\mathbf g^{00}$. The second form of the graph is $\Theta=Q(d\phi)^{-1/2}\partial^2\phi$. Greek indices run from $0$ to $2$, spatial indices from $1$ to $2$. The orthonormal frame $e_a$ has $a=0,1,2$ and $e_0$ future pointing. A component norm is positive. The contraction $\Theta_{\alpha\beta}\Theta^{\alpha\beta}$ is signed.
+
+Use $u=x\cdot\omega-t$ in the flat model, $\omega\in\mathbb S^1$. For a future optical function $L'=\mathbf g^{-1}du$, $b^{-1}=-T(u)$, $L=bL'=T+N$. A section has dimension one. Its outgoing second form has zero trace-free part, and the coefficient of $(\operatorname{tr}\chi)^2$ in Raychaudhuri is one. With $\mathbf R(X,Y,U,V)=\mathbf g(X,([\mathbf D_U,\mathbf D_V]-\mathbf D_{[U,V]})Y)$, Gauss gives $\mathbf R_{\alpha\beta\mu\nu}=\Theta_{\alpha\mu}\Theta_{\beta\nu}-\Theta_{\alpha\nu}\Theta_{\beta\mu}$. Keep $\mathbf{Ric}_{LL}=-\mathbf g^{-1}(\Theta(L,\cdot),\Theta(L,\cdot))$ on a minimal graph. The corrected phase $\widetilde u$ need not be optical.
+
+\subsection*{Coordinates near a plane}
+Allow $|p|\le A_1$, $Q_p=Q(p)\ge q_1>0$. Write $\phi=c_0+p\cdot(t,x)+f$. Define $D_p=(I_2+p_{\rm sp}p_{\rm sp}^T)^{1/2}$, $n_p=\sqrt{Q_p}/\det D_p$ and $\beta_p=p_0D_p^{-2}p_{\rm sp}$. Set
+
+\fitmath{y=C(t,x)=(n_pt,D_p(x+\beta_pt)),\quad
+ F=f\circ C^{-1},\quad q=d_yF,\qquad \ell=C^{-T}p .}{}
+Thus $C^TmC=m+p\otimes p$, $\det C=\sqrt{Q_p}$. This preserves the slices. Rename $y=(t,x)$. Here $q$ denotes the \textbf{perturbation slope}. For $p=0$ it is $d\phi$. The ambient unit vertical is $Z$. Suppressing a constant translation, set
+
+\fitmath{X(y)=Ey+ZF(y),\qquad Ey=(C^{-1}y,\ell(y)),\qquad E_v=E+Z\otimes v.}{}
+Taking ambient inner products and resolving $Z$ into its tangent and normal components gives
+
+\fitmath{\begin{aligned}
+ \mathbf g_v &=m+\ell\otimes v+v\otimes\ell+v\otimes v,\quad H_v=\mathbf g_v^{-1},\\
+ U_v &=H_v(\ell+v),\qquad a_v=Q(p+C^Tv)^{-1/2},\\
+ Z&=E_vU_v+a_v\nu_v,\qquad 1-(\ell+v)(U_v)=a_v^2 .
+\end{aligned}}{}
+Here $\nu_v$ is the upward normal at physical slope $p+C^Tv$. Use $\mathbf g=\mathbf g_q$, $\varrho=\sqrt{|\det\mathbf g|}=Q_p^{-1/2}/a_q$, $dV_{\mathbf g}=\varrho\,dt\,dx=n\,dt\,d\mu_g$. Resolving $\partial^2X$ gives $\Theta=a_q\partial q$, $\mathbf\Gamma^\alpha_{\mu\nu}=U_q^\alpha\partial_\mu q_\nu$. Minimality is $H_q^{\mu\nu}\partial_{\mu\nu}F=0$, hence $\square_{\mathbf g}w=H_q^{\mu\nu}\partial_{\mu\nu}w$ for a scalar. Solving for $\partial_t q_{\rm t}$ and using $\partial_t q_i=\partial_i q_{\rm t}$ gives $\partial_t q=J^i(q)\partial_iq$ with analytic coefficients on a uniform small ball. No minimality equation is imposed on a smoothed graph.
+
+\subsection*{Norms}
+Use $s=2+\gamma$ for \textbf{height} regularity. Slope order is $1+\gamma$. Use smooth inhomogeneous spatial blocks $P_j$, $j\ge0$, with the ball at zero and $\mu_j=2^j$, $S_j=\sum_{k\le j}P_k$, $q_j=P_jq$. Take $S_j$ from dilates of a smooth real even cutoff equal to one on the unit ball and zero outside the ball of radius two. Use $S_{-1}=0$. Spatial Fourier transform is unitary. Unless a geometric measure is specified use $dt\,dx$ with time norm outermost and the full spatial plane.
+
+\fitmath{B(t)^2=\sum_{j\ge0}\mu_j\|q_j(t)\|_\infty^2,\qquad
+ \mathcal I(J)=\int_J B(t)^2\,dt,\qquad
+ \varepsilon=\sup_J\|q(t)\|_{H^{1+\gamma}} .}{}
+An upper bound may replace $\varepsilon$. Dependence on the compact plane family, $\gamma$ and fixed smooth cutoffs is allowed. Bounds in D01 must be independent of higher smooth norms, dyadic frequencies, the length of the interval and the trace time.
+
+\end{document}

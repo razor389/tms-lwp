@@ -1,0 +1,342 @@
+\section{Construction from physical data}\label{sec:assembly}
+
+Localizing the initial data leads to two distinct estimates.
+Each perturbation of a plane must be small in
+the lower norm. The sum of the squared norms, which need
+not be small, must be finite even at the highest order of
+the data. We keep the dependence on the radius in both estimates.
+
+\begin{proposition}\label{prop:assembly}
+Under \eqref{eq:data} there is a dyadic $R_*\le1/2$,
+$R_*>0$, depending only on $M,q_0,r$ and the fixed profiles,
+with the following property. For every dyadic $0<R\le R_*$
+put
+\[
+ J=[-R/2,R/2],\qquad
+ D_b=\|G\|_{\dot H^b}+R^{-b}\|G\|_2,\qquad \rho=2r-3 .
+\]
+On $J$ there is a solution of \eqref{eq:graph} with the
+regularity, timelike margin and uniqueness of
+Theorem~\ref{thm:flow}. For $b=r,a$ and every closed interval
+$K\subseteq J$ of positive length,
+\begin{equation}\label{eq:physical-bounds}
+ \begin{aligned}
+ \|P\|_{X_b(J)}+\|\partial_XP\|_{X_{b-1}(J)}&\lesssim_b D_b,\\
+ \|\phi\|_{X_s(J)}&\lesssim_a\|P_0\phi_0\|_2+D_a,\\
+ \mathcal I(P,K)&\lesssim |K|^\rho D_r^2 .
+ \end{aligned}
+\end{equation}
+Here and below constants may depend on the parameters
+of $R_*$ and are uniform in $R$.
+\end{proposition}
+
+\subsection{Localization of compatible traces}\label{subsec:lattice}
+
+Write $z_i=Ri$, $i\in\mathbb Z^3$, $V(y)=G(Ry)$ and
+$p_i=V(i)$. In the variables $\sigma=\tau/R$, $y=(z-z_i)/R$
+take the traces from \eqref{eq:cone-cutoff},
+\begin{equation}\label{eq:lattice-data}
+ \begin{aligned}
+ H_i(y)&=R^{-1}(\phi_0(z_i+Ry)-\phi_0(z_i))-p_i'\cdot y,\\
+ f_{i,0}&=\chi_* H_i,\qquad
+ f_{i,1}=\chi_*(V_{\rm t}(i+\cdot)-p_{i,0}),\\
+ E_i&=(f_{i,1},\partial_y f_{i,0}).
+ \end{aligned}
+\end{equation}
+Thus $p_i+E_i=V(i+\cdot)$ on $B_2$. For a set of indices
+$\mathcal D\subset\mathbb Z^3$ write
+\[
+ A_b(\mathcal D)^2=
+ \sum_{i\in\mathcal D}(|p_i|^2+\|E_i\|_{H^b}^2).
+\]
+
+\begin{lemma}\label{lem:lattice}
+The traces satisfy
+\begin{equation}\label{eq:lattice}
+ \begin{aligned}
+ \sup_i\|E_i\|_{H^r}&\lesssim R^{r-3/2}\|G\|_{\dot H^r},\\
+ A_b(\mathbb Z^3)&\lesssim_b\|V\|_{H^b}
+                  \lesssim_b R^{b-3/2}D_b,\qquad b=r,a .
+ \end{aligned}
+\end{equation}
+The same estimates hold on differences at fixed $R$.
+\end{lemma}
+
+\begin{proof}
+The first line is \eqref{eq:cone-small}, since the slope
+at the center is the chosen plane. The last inequality is
+spatial scaling. For any fixed smooth compact cutoff $\xi$
+and any $b>0$ we have
+\begin{equation}\label{eq:translate}
+ \sum_i\|\xi W(i+\cdot)\|_{H^b}^2\lesssim_{b,\xi}
+                                           \|W\|_{H^b}^2 .
+\end{equation}
+Indeed for $W_l=P_l W$ the square sum of the $L^2$ norms
+of these products is bounded by $C\|W_l\|_2^2$ by bounded
+overlap. For their derivatives of an even order $d>b$
+the square root of the sum costs at most $C_d\mu_l^d\|W_l\|_2$
+by the product rule and the support of the Fourier transform.
+After $P_j$ and multiplication by $\mu_j^b$ the bound is
+therefore
+\begin{equation}\label{eq:return-kernel}
+ C_d\,\omega_{b,d}(j-l)\mu_l^b\|W_l\|_2,\qquad
+ \omega_{b,d}(u)=2^{-(d-b)u_+-b(-u)_+},\quad u_+=\max(u,0).
+\end{equation}
+For $j>l$ we used the inverse of $(-\Delta_y)^{d/2}$ on
+the output annulus. All lower outputs use just the $L^2$
+bound. Convolution by $\omega_{b,d}\in\ell^1(\mathbb Z)$
+and the dyadic characterization of $H^b$ prove
+\eqref{eq:translate}, first for truncated inputs and then
+by completion. The characterization follows from Plancherel
+and bounded overlap of the symbols summing to one.
+
+Use \eqref{eq:translate} with a cutoff equal to one near
+$\overline B_3$. Since $b>3/2$ for $b=r,a$, the numbers
+$B_i=\|V(i+\cdot)\|_{L^\infty(B_3)}$ have $\ell^2$ norm
+bounded by $C_b\|V\|_{H^b}$, by Sobolev embedding. This
+handles $p_i$ and, with \eqref{eq:translate}, the terms
+$\chi_*(V(i+\cdot)-p_i)$. It remains to estimate
+$H_i\partial_y\chi_*$. Integration from the center gives
+$|H_i|\le6 B_i$ on $B_3$. Derivatives of orders one
+through $m_b=\lceil b\rceil$ are derivatives of
+$V'(i+\cdot)-p_i'$ of orders at most $m_b-1\le b$,
+where $V'$ is the spatial row. Their $L^2(B_3)$ norms
+are square summable by the same larger cutoff estimate.
+The product is thus bounded in $\ell_i^2 H^{m_b}$ by
+$C_b\|V\|_{H^b}$. All operations defining the traces are
+linear in the data.
+\end{proof}
+
+\subsection{The common slab}\label{subsec:slab}
+
+By Sobolev embedding we can take the plane family of
+\eqref{eq:chart} with $A_1=C(M+1)$ and $q_1=q_0$. For
+$p=p_i$ prescribe the normalized traces
+\begin{equation}\label{eq:cell-chart}
+ \begin{aligned}
+ F_{i,0}&=f_{i,0}\circ D_p^{-1},\\
+ F_{i,1}&=n_p^{-1}(f_{i,1}-\beta_p\cdot\partial_y f_{i,0})
+                                                     \circ D_p^{-1},\\
+ v_i&=(F_{i,1},\partial_xF_{i,0})=(C_p^{-T}E_i)\circ D_p^{-1}.
+ \end{aligned}
+\end{equation}
+In particular $F_{i,0}\in H^{a+1}$ by compact support and
+the gradient bound. The linear spatial maps and their inverses
+are bounded on $H^b$ uniformly in the planes, with constants
+depending on $b$. Indeed $\xi_y=D_p^T\xi_x$ and
+$dx=(\det D_p)\,dy$ on the slices. Thus
+$\|v_i\|_{H^b}\lesssim_b\|E_i\|_{H^b}$. Choose $R_*$ so that
+by \eqref{eq:lattice}
+\begin{equation}\label{eq:cell-small}
+ \sup_i e_i\le C_0 (M+1)R_*^{r-3/2}\le c\Delta^{3/4},
+ \qquad e_i=\|v_i\|_{H^r},\qquad \Delta=r-5/3 .
+\end{equation}
+Here $c$ is sufficiently small for Proposition~\ref{prop:completion}
+since $\Delta\le1/12$. The extra quarter power ensures that
+$\Delta^{-3}e_i^4\le c^4$.
+
+Let $F_i$ be the resulting height perturbation on $|t|\le1$
+and $q^{(i)}=dF_i$. On $|\sigma|\le1/2$ put
+\begin{equation}\label{eq:cell-pullback}
+ \begin{aligned}
+ \phi^{(i)}(\tau,z)
+   &=\phi_0(z_i)+R\big(p_i\cdot(\sigma,y)+F_i(C_{p_i}(\sigma,y))\big),\\
+ d_X\phi^{(i)}&=p_i+U_i(\sigma,y),\qquad
+ U_i=C_{p_i}^T q^{(i)}\circ C_{p_i}.
+ \end{aligned}
+\end{equation}
+This uses $t=n_{p_i}\sigma$, with $0<n_{p_i}\le1$.
+We have $Q(d_X\phi^{(i)})\ge3Q_{p_i}/4$ and the weak
+equation holds by Proposition~\ref{prop:completion} and
+dilation. Explicitly the flux $Q^{-1/2}m^{-1}d_X\phi^{(i)}$
+paired with a test gradient acquires the matrix $C_{p_i}$
+and the integral the constant $R^3/\det C_{p_i}$ in $(t,x)$.
+The volume density $\sqrt Q\,d\tau\,dz$ becomes
+$R^4\sqrt{Q/Q_{p_i}}\,dt\,dx$.
+
+The Cauchy data on $B(z_i,2R)$ are precisely
+$(\phi_0,\phi_1)$ by \eqref{eq:lattice-data}
+and \eqref{eq:cell-chart}. Hence we can use $\phi^{(i)}$
+wherever
+\[
+ |\tau|\le R/2,\qquad |z-z_i|<2R-|\tau| .
+\]
+Indeed at a point in two such regions, take a ball centered
+at $z$ of radius strictly larger than $|\tau|$ with closure
+in both initial balls. Apply Proposition~\ref{prop:cones}
+on the shrinking cone from this ball in the indicated time
+direction. Its hypotheses follow locally from \eqref{eq:strong},
+\eqref{eq:strong-height} and the margin. The initial heights
+fix the constant of integration. The regions cover the slab
+since each point is within $\sqrt3 R/2$ of a center. They
+therefore define a distributional solution $\phi$
+on the entire slab, with $Q(P)\ge3q_0/4$. The same proposition
+on any compact cone based at time zero compares it with every
+competitor of Theorem~\ref{thm:flow}, by Lemma~\ref{lem:trace}.
+This includes both time faces.
+
+\subsection{Summing the localized solutions}\label{subsec:synthesis}
+
+Fix $\zeta\in C_c^\infty(B_{5/4})$ with
+$\sum_i\zeta(y-i)=1$. Divide a nonnegative bump positive
+on $\overline B_1$ by the sum of its translates. Thus even at
+$|\tau|=R/2$ each translated support is strictly inside a
+region of agreement. For a family $W_i$ on $J/R$ define
+\begin{equation}\label{eq:synthesis}
+ \mathcal T_R^{\mathcal D}W(\tau,z)=
+ \sum_{i\in\mathcal D}\zeta(z/R-i)W_i(\tau/R,z/R-i).
+\end{equation}
+Projection can spread the supports. We use overlap before
+projecting and keep the time norm inside the frequency sum.
+
+\begin{lemma}\label{lem:synthesis}
+Let $R=2^{-k}\le1$, $Y(K)=L^{p_t}_K L^{p_x}$ with
+$(p_t,p_x)=(\infty,2)$ or $(2,\infty)$. Use the actual
+time supremum for continuous $L^2$ paths.
+Take spatially tempered distributions with measurable blocks. For $b>0$ and
+even $d>b$ put
+\[
+ B_l^2=\sum_{i\in\mathcal D}\|P_l W_i\|_{Y(K/R)}^2,
+ \qquad l\ge0 .
+\]
+If $W_i=p_i+\widetilde W_i$ with constant $p_i$, use
+$\widetilde W_i$ in this definition and add
+$(|K|/R)^{1/p_t}\|(p_i)_{i\in\mathcal D}\|_{\ell^2}$ to $B_0$.
+Assume $\sum_l\mu_l^{2b}B_l^2<\infty$. Then
+\begin{equation}\label{eq:synthesis-bound}
+ \begin{aligned}
+ &\mu_j^b\left(\|P_j\mathcal T_R^{\mathcal D}W\|_{Y(K)}
+   +\Big(\sum_{i\in\mathcal D}
+      \|P_j\mathcal T_R^{\{i\}}W\|_{Y(K)}^2\Big)^{1/2}\right)\\
+ &\hspace{12mm}\lesssim_{b,d}
+ R^{1/p_t+3/p_x-b}
+ \sum_{l\ge0}\omega_{b,d}(j-k-l)\mu_l^b B_l .
+ \end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Take a finite set of cells and one input block $l$.
+Before projection the separate products have square sum of
+norms bounded, after taking its square root, by
+$C R^{1/p_t+3/p_x}B_l$ by change of variables. For a
+constant use the finite volume of the cutoff support.
+The sum of the products obeys the same bound. At each time
+use bounded overlap for $L^2$, or bound the supremum by a
+constant times the $\ell^2$ norm of the spatial suprema.
+Then use $p_t\ge2$. For spatial derivatives of order $d$
+these bounds acquire the factor $C_d(\mu_l/R)^d$, including
+the derivatives of the cutoff, by the product rule and Bernstein.
+
+All $P_j$ have uniformly bounded kernel $L^1$ norms.
+For $j>k+l$ apply instead $P_j(-\Delta_z)^{-d/2}$ to
+$(-\Delta_z)^{d/2}$ of the products. Its kernel has $L^1$
+norm $O_d(\mu_j^{-d})$ by rescaling a smooth annular symbol.
+Multiplication by $\mu_j^b$ now gives precisely the two
+sides of the kernel in \eqref{eq:return-kernel}, including
+$j=0$ in the lower range. The input blocks sum after cutoff
+in the unweighted norm by $b>0$ and Cauchy--Schwarz. For
+the weighted estimate extend the sequence by zero and take
+$\ell^2_j$ using the $\ell^1$ kernel, with the shift by $k$
+harmless. The same bound for every omitted set of indices
+gives convergence for infinite families.
+\end{proof}
+
+\subsection{Physical bounds}\label{subsec:physical-bounds}
+
+We finish the proof of Proposition~\ref{prop:assembly}.
+
+\begin{proof}
+For $p=p_i$ the time derivative of $U_i$ is
+\[
+ \partial_\sigma U_i=C_p^T
+   \big((n_p\partial_t+(D_p\beta_p)\cdot\partial_x)q^{(i)}\big)
+                                                        \circ C_p .
+\]
+Spatial derivatives use the columns of $D_p$. These formulas
+hold in distributions and the derivatives are continuous in
+$H^{a-1}$ by \eqref{eq:strong} and strong continuity of
+translations on each Sobolev space. The dyadic blocks in $y$
+and $x$ have indices within bounded distance whenever their
+symbols meet under $\xi_y=D_p^T\xi_x$. This includes the
+ball, which meets only bounded indices. Decompose first in
+$x$, apply the spatial affine map at each time and then the
+$y$ projection by its kernel bound. Thus for $I_0=J/R$
+and $K_i=n_p K/R$ we obtain
+\begin{equation}\label{eq:cell-bounds}
+ \begin{aligned}
+ \|U_i\|_{X_b(I_0)}+
+ \|\partial_{\sigma,y}U_i\|_{X_{b-1}(I_0)}
+   &\lesssim_b\|E_i\|_{H^b},\\
+ \mathcal I(U_i,K/R)
+   &\lesssim n_p^{-1}\mathcal I(q^{(i)},K_i).
+ \end{aligned}
+\end{equation}
+Here we used \eqref{eq:strong} and $dt=n_p\,d\sigma$.
+The spatial translation depending on $\sigma$ preserves
+the spatial norms before time integration.
+
+Write $p+U$ for the family $(p_i+U_i)_i$. By agreement
+on the supports we have, with $\mathcal T_R$ denoting
+the full sum,
+\begin{equation}\label{eq:full-sums}
+ P=\mathcal T_R(p+U),\qquad
+ \partial_XP=R^{-1}\mathcal T_R(\partial_{\sigma,y}U).
+\end{equation}
+In the second identity the terms differentiating the
+partition cancel since they multiply a common slope.
+For partial sums we estimate the two expressions separately.
+Lemma~\ref{lem:synthesis} for $(\infty,2)$ at orders
+$b,b-1>0$ and \eqref{eq:cell-bounds} give
+\begin{equation}\label{eq:cell-energy}
+ \begin{aligned}
+ &\|\mathcal T_R^{\mathcal D}(p+U)\|_{X_b(J)}
+  +R^{-1}\|\mathcal T_R^{\mathcal D}(\partial_{\sigma,y}U)
+                                      \|_{X_{b-1}(J)}\\
+ &\hspace{15mm}\lesssim_b R^{3/2-b}A_b(\mathcal D).
+ \end{aligned}
+\end{equation}
+The same bound holds on taking the $\ell^2$ norm of
+the individual product norms. In particular no interchange
+of a time supremum with an outer square sum was required.
+
+For $(2,\infty)$ at order $1/2$ the scaling factor in
+\eqref{eq:synthesis-bound} is one. Put $H=|K|/R\le1$.
+Counting each plane in the ball before multiplication gives
+\begin{equation}\label{eq:cell-mass}
+ \begin{aligned}
+ \mathcal I(\mathcal T_R^{\mathcal D}(p+U),K)
+ &\lesssim\sum_{i\in\mathcal D}
+   \big(H |p_i|^2+n_{p_i}^{-1}\mathcal I(q^{(i)},K_i)\big)\\
+ &\lesssim H^\rho A_r(\mathcal D)^2 .
+ \end{aligned}
+\end{equation}
+This also bounds the sum of the individual observations.
+Indeed $|K_i|=n_{p_i}H$ and \eqref{eq:strong} applies on
+either side of zero and across zero. In its last term use
+\eqref{eq:cell-small} and $1+6\Delta-\rho=2/3+4\Delta>0$.
+Also $H\le H^\rho$ and $n_{p_i}$ is bounded below. For the
+full sum use \eqref{eq:lattice} in \eqref{eq:cell-energy}
+and \eqref{eq:cell-mass}. Since $H^\rho R^{2r-3}=|K|^\rho$
+this proves both slope estimates of \eqref{eq:physical-bounds}.
+
+Finite sums in \eqref{eq:full-sums} are continuous in
+$H^a$ and $H^{a-1}$ respectively. The tails tend to zero
+uniformly in these spaces by \eqref{eq:cell-energy}, since
+$X_b$ controls the time supremum of the $H^b$ norm.
+Thus the distributional derivative gives
+$P\in C(J,H^a)\cap C^1(J,H^{a-1})$ with one-sided derivatives
+at the faces. The local height equals
+$\phi_0+\int_0^\tau P_{\rm t}(v)\,dv$, so lies in
+$C^1(J,H^a)$. Its spatial gradient $P'$ is continuous in
+$H^a$, giving continuity into $H^{a+1}$. Finally
+\[
+ \sup_J\|P_0\phi\|_2\le\|P_0\phi_0\|_2+
+             (R/2)\sup_J\|P_0P_{\rm t}\|_2,\qquad
+ \mu_j\|P_j\phi\|_2\le2\|P_jP'\|_2\quad(j\ge1).
+\]
+This gives the height estimate.
+\end{proof}
+
+Taking $T_*=R_*/2$ yields \eqref{eq:flow-estimates} since
+$\|G\|_{H^r}\le\|G\|_{H^a}$.

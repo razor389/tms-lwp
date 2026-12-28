@@ -1,0 +1,127 @@
+\section{The equation near a plane}\label{sec:plane}
+
+We now work towards Proposition~\ref{prop:plane}. Smallness
+will always concern the perturbation of the slope. A linear
+change preserving the time slices makes the cone of the
+reference plane the standard Minkowski cone.
+
+\subsection{The shift and the volume density}\label{sec:chart}
+Fix $p$ with $Q_p=Q(p)>0$ and write $\phi=\Phi_p+f$
+in physical coordinates $(\sigma,y)$. Define
+\begin{equation}\label{eq:chart}
+\begin{aligned}
+ D_p&=(I_2+p_{\rm sp}p_{\rm sp}^T)^{1/2},&
+ n_p&=\sqrt{Q_p}/\det D_p,&
+ \beta_p&=p_0D_p^{-2}p_{\rm sp},\\
+ (t,x)&=C_p(\sigma,y)=(n_p\sigma,D_p(y+\beta_p\sigma)).
+\end{aligned}
+\end{equation}
+Expanding the square gives $C_p^T m C_p=m+p\otimes p$,
+$\det C_p=\sqrt{Q_p}$ and $0<n_p\le1$.
+Put $F=f\circ C_p^{-1}$ and $q=dF$. At corresponding points
+\begin{equation}\label{eq:shift}
+ d\phi=p+C_p^Tq,\qquad
+ \partial_tF=n_p^{-1}(\partial_\sigma-\beta_p\cdot\partial_y)f .
+\end{equation}
+In particular the second component of an ordinary pair changes
+by a spatial derivative as well as a constant factor.
+
+Use Greek indices from zero to two, spatial indices from one
+to two and $\langle\ ,\ \rangle$ for the signed ambient product
+$\bar m=m+dz^2$. With $Z$ the unit vertical, the immersion is
+$X=C_p^{-1}(t,x)$ in its first three components and has last
+component $\ell(t,x)+F$, where $\ell=C_p^{-T}p$ is a covector.
+Put $X_\alpha=\partial_\alpha X$. For a slope $q$ let
+\[
+ V=p+C_p^Tq,\quad a=Q(V)^{-1/2},\quad
+ \nu=a(-m^{-1}V,1),\quad
+ \bg_{\alpha\beta}=\langle X_\alpha,X_\beta\rangle,\quad H=\bg^{-1}.
+\]
+The upward normal $\nu$ has squared length one. The determinant
+in physical coordinates is $-Q(V)$ by the rank one formula.
+Consequently
+\begin{equation}\label{eq:density}
+ \varrho=\sqrt{|\det\bg|}=Q_p^{-1/2}a^{-1},\qquad
+ dV_{\bg}=\varrho\,dt\,dx=n\,dt\,d\mu_g .
+\end{equation}
+Here $g$ is the metric induced on $\Sigma_t$, $n^{-2}=-H^{00}$
+and $T=-nH\,dt$ is the future unit normal. At $q=0$ the metric
+is $m$ and $\varrho=1$. In a fixed small neighborhood all coefficients used
+below are smooth with bounded derivatives and $-H^{00}$
+is bounded below. Constants may depend on $p$.
+
+\subsection{The two linear operators}\label{sec:operators}
+The transformed current and its derivative with respect to
+the perturbation slope are
+\begin{equation}\label{eq:linear}
+ \mathcal C(q)=(\det C_p)^{-1}C_p\mathcal J(V),\qquad
+ D\mathcal C(q)=\varrho a^2 H .
+\end{equation}
+Indeed $D\mathcal J(V)=a(m+V\otimes V)^{-1}$ and the
+contravariant metric transforms by $C_p$ on both indices.
+The factor in the divergence follows by changing variables
+in the weak equation. Thus for a smooth solution
+$H^{\alpha\beta}\partial_\alpha q_\beta=0$. Since
+$\partial_\alpha X_\beta=Z\partial_\alpha q_\beta$,
+the normal and tangential projections give
+\[
+ \Theta_{\alpha\beta}=a\partial_\alpha q_\beta,\qquad
+ \mathbf\Gamma^\gamma_{\alpha\beta}
+       =H^{\gamma\delta}(\ell+q)_\delta\partial_\alpha q_\beta .
+\]
+In particular $\tr_{\bg}\Theta=0$ and the coordinates are
+harmonic. For an exact graph set
+\begin{equation}\label{eq:operators}
+ \begin{aligned}
+ P y&=\partial_\alpha(\varrho H^{\alpha\beta}\partial_\beta y)
+       =\varrho\wave y
+       =\varrho H^{\alpha\beta}\partial_{\alpha\beta}y,\\
+ P_V v&=\partial_\alpha(\varrho a^2 H^{\alpha\beta}\partial_\beta v).
+ \end{aligned}
+\end{equation}
+The second line is the linearized graph equation in the
+vertical direction. We use densities with respect to $dt\,dx$
+on the right of both equations.
+
+Resolving the equation for the acceleration and writing
+$q_{\rm t},q_{{\rm sp},i}$ for the time and spatial entries,
+we use $\partial_t q_{{\rm sp},i}=\partial_i q_{\rm t}$ to get
+\begin{equation}\label{eq:solved}
+ \partial_t q_{\rm t}=-\frac{2H^{0i}\partial_i q_{\rm t}+
+                    H^{ij}\partial_i q_{{\rm sp},j}}{H^{00}},
+ \qquad \partial_t q=A^i(q)\partial_i q .
+\end{equation}
+The last equality defines the matrices $A^i$ by these rows.
+
+\subsection{The equation for the normal}\label{sec:normal}
+Let $\bD$ be the Levi-Civita connection of $\bg$.
+Differentiating $\langle\nu,X_\beta\rangle=0$ gives
+$\partial_\alpha\nu=-\Theta_\alpha{}^\beta X_\beta$.
+Taking the normal part of
+$\partial_\gamma\partial_\alpha X_\beta
+=\partial_\alpha\partial_\gamma X_\beta$
+gives $\bD_\gamma\Theta_{\alpha\beta}
+=\bD_\alpha\Theta_{\gamma\beta}$, since the tangential
+terms on each side contribute
+$\mathbf\Gamma^\delta_{\alpha\beta}\Theta_{\gamma\delta}$
+and $\mathbf\Gamma^\delta_{\gamma\beta}\Theta_{\alpha\delta}$.
+Consequently $\bD^\alpha\Theta_{\alpha\beta}=0$.
+Taking a covariant divergence of the formula for
+$\partial_\alpha\nu$ componentwise in the ambient space gives
+\begin{equation}\label{eq:normal}
+ (\wave+\mathcal V)\nu=0,\qquad
+       \mathcal V=\Theta_{\alpha\beta}\Theta^{\alpha\beta}.
+\end{equation}
+Indeed the tangential term vanishes by the contracted identity,
+and $\bD_\alpha X_\beta=\Theta_{\alpha\beta}\nu$.
+The contraction in $\mathcal V$ is signed.
+
+Since $a=\langle Z,\nu\rangle$, the same equation holds for
+$a$. Expanding the product $av$ yields the useful identity
+\begin{equation}\label{eq:jacobi}
+            P_Vv=\varrho a(\wave+\mathcal V)(av).
+\end{equation}
+This identity relates the two operators through a potential
+quadratic in the derivatives of the slope. Estimating the
+absolute value of that potential too early would discard
+the cancellation in Section~\ref{sec:pairing}.

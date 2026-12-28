@@ -1,0 +1,570 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{../../tex/krs}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Comparison of smooth graphs and real slope orders}}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\title{Comparison of smooth graphs and real slope orders}
+\author{}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We compare two smooth timelike minimal graphs at the same
+reference plane in the energy norm. We use the vertical
+equation along finite increments of the initial data. A second
+increment started at the observation time gives the dual
+estimate one order lower by the symplectic identity. Together
+with the integer bounds these estimates control the separate
+time suprema of the slope blocks at every real order above
+$-1$, including order zero.
+\end{abstract}
+
+\section{A common plane and interval}\label{sec:cmp-data}
+
+In $X=(\tau,z)$ take $m=\operatorname{diag}(-1,1,1,1)$,
+$Q(P)=1+m^{-1}(P,P)$, $P=d_X\phi$. Consider smooth real
+solutions
+\[
+ \partial_{X^\alpha}(Q(P)^{-1/2}m^{\alpha\beta}P_\beta)=0,\qquad
+ \phi=c_0+p\cdot X+f,\quad |p|\le A_1,\quad Q_p=Q(p)\ge q_1>0.
+\]
+Use the original slices as in
+\href{construction.tex}{the smooth construction, Section 1}.
+With $p'$ the spatial part of $p$, set
+\begin{equation}\label{eq:cmp-chart}
+ \begin{aligned}
+ D_p&=(I_3+p'p'^T)^{1/2},\qquad
+ \beta_p=p_0D_p^{-2}p',\qquad n_p=\sqrt{Q_p}/\det D_p,\\
+ y&=C_pX=(t,x)=(n_p\tau,D_p(z+\beta_p\tau)),\qquad
+ F=f\circ C_p^{-1},\qquad q=dF .
+ \end{aligned}
+\end{equation}
+Use $d,\partial$ in all four chart coordinates, $dx,dt$
+and positive component norms. At a slope $w$ write
+\begin{equation}\label{eq:cmp-flux}
+ \begin{aligned}
+ P_w&=p+C_p^Tw,\quad a_w=Q(P_w)^{-1/2},\quad
+ H_w=C_p(m+P_w\otimes P_w)^{-1}C_p^T,\\
+ \mathcal P(w)&=C_p a_w m^{-1}P_w,\qquad
+ d_w\mathcal P(w)=a_w H_w,\qquad
+ \partial_\alpha\mathcal P^\alpha(q)=0 .
+ \end{aligned}
+\end{equation}
+These identities follow by constant change of coordinates
+and differentiation. Set $\bg=H_q^{-1}$, $H=H_q$.
+The future normal and volume satisfy
+\[
+ T=-nHdt,\quad n=(-H^{00})^{-1/2},\quad
+ \partial_t=nT+\beta_{\rm sh},\quad\beta_{\rm sh}^i=n^2H^{0i},
+ \quad dV_{\bg}=n\,dt\,d\mu_g=(a_0/a_q)\,dt\,dx.
+\]
+
+Take smooth real traces $(F_0,F_1)=(F,\partial_t F)|_{t=0}$
+with compatible slope
+$q_*=(F_1,\partial_x F_0)\in H^\infty(\mathbb R^3)$
+at time zero, allowing an arbitrary constant in $F_0$.
+Use $H^\infty$ for the intersection of all nonnegative
+integer Sobolev spaces and the unitary spatial Fourier
+transform. Write $\mu_j=2^j$ for $j\ge0$,
+$\mathsf S_j=\chi(-\mathrm i\partial_x/\mu_j)$,
+$\mathsf S_{-1}=0$ and $P_j=\mathsf S_j-\mathsf S_{j-1}$,
+with smooth real even $\chi$ equal to one on the unit ball
+and zero outside radius two. Include $P_0$ in the sums.
+
+Set $I=[-1,1]$, $2/3\le\gamma\le3/4$, $\Delta=\gamma-2/3$.
+Impose on $w=q_*$ the applicable smallness condition
+\begin{equation}\label{eq:cmp-small}
+ \begin{aligned}
+ e(w)&=\|w\|_{H^{1+\gamma}},\qquad
+ Z(w)=\|(\sqrt{1+j}\,\mu_j^{5/3}\|P_jw\|_2)_j\|_{\ell^6},\\
+ &e(w)\le c\sqrt{\Delta}\quad(\Delta>0),\qquad
+ e(w)+Z(w)\le c\quad(\Delta=0).
+ \end{aligned}
+\end{equation}
+Take $c$ sufficiently small depending only on the plane
+bounds and fixed cutoffs. Constants in the conclusions have
+these same dependencies and may also use the indicated orders.
+They are uniform in $\gamma$, higher norms, height constants,
+frequency truncations and time direction. In intermediate
+estimates a subscript $\rm pair$ allows dependence on higher
+norms of the two fixed smooth traces.
+
+By \href{construction.tex}{the smooth construction, Lemma 4}
+the exact solution exists on $I$, $Q(P_q)\ge3Q_p/4$,
+$-H^{00}\ge1/2$, with
+\begin{equation}\label{eq:cmp-common}
+ \begin{aligned}
+ \sup_I e(q(t))&\lesssim e(q_*),\qquad
+ \sup_I\|q(t)\|_{\dot H^k}\lesssim_k\|q_*\|_{\dot H^k}
+                      \quad(k=0,1,\ldots),\\
+ \mathcal I(K)&=\int_K\sum_{j\ge0}\mu_j\|P_jq(t)\|_\infty^2\,dt
+ \lesssim e(q_*)^2+
+ \begin{cases}
+ \Delta^{-3}e(q_*)^6 &\Delta>0,\\
+ Z(q_*)^6 &\Delta=0
+ \end{cases}
+ \end{aligned}
+\end{equation}
+for each closed half $K$. The mass is at most one since
+$\Delta^{-3}e(q_*)^6\le c^6$ in the strict case.
+We keep $q$ in the small ball of that construction.
+These conclusions apply also to a new data face, with the
+interval translated. We use successively smaller fixed
+thresholds for changing the data face and truncating the
+initial trace.
+
+\section{Finite increments of the data}\label{sec:cmp-increments}
+
+\begin{lemma}\label{lem:cmp-energy}
+For two smooth solutions as above at the same plane,
+\begin{equation}\label{eq:cmp-energy}
+ \sup_I\|q^1-q^0\|_2\lesssim\|q_*^1-q_*^0\|_2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Interpolate both initial heights and velocities linearly.
+Denote by $q_\theta$, $0\le\theta\le1$, the exact slopes.
+Convexity of the norms in \eqref{eq:cmp-small} gives
+\eqref{eq:cmp-common} along the entire segment. For
+$0<\delta\le1-\theta$ write
+\[
+ q=q_\theta,\qquad \widetilde q=q_{\theta+\delta},\qquad
+ h=\widetilde q-q=dv .
+\]
+Here $v$ is the height increment in the normalized chart.
+
+\textbf{A preliminary estimate.}
+In the solved system of
+\href{construction.tex}{the smooth construction, Section 1.1},
+the difference satisfies
+\begin{equation}\label{eq:cmp-solved}
+ \begin{aligned}
+ \partial_t h&=\mathsf A^i(q)\partial_i h+B h,\qquad
+ B h=\int_0^1 d\mathsf A^i_{q+\rho h}[h]\,d\rho\ \partial_i\widetilde q,\\
+ \mathsf S(q)&=\operatorname{diag}(-H^{00},(H^{lj})),\qquad
+ \mathsf S\mathsf A^i=
+ \begin{pmatrix}
+ 2H^{0i}&H^{ij}\\ H^{li}&0
+ \end{pmatrix}.
+ \end{aligned}
+\end{equation}
+The spatial block uses the full inverse. The spatial
+rows include $\partial_t h_i=\partial_i h_{\rm t}$.
+The matrix $\mathsf S$ is uniformly positive.
+The $H^5$ bounds from \eqref{eq:cmp-common} control the
+coefficients, including $B$, and their first two spatial
+derivatives along this segment. Indeed $H^5$ controls
+three spatial derivatives in $L^\infty$, and the slope ball
+is convex. The solved equation bounds $\partial_t\mathsf S$
+as well. These bounds may depend on the pair.
+
+For spatial multi-indices $|\alpha|\le2$ put
+$w_\alpha=\partial_x^\alpha h$. In
+$\partial_t w_\alpha=\mathsf A^i(q)\partial_i w_\alpha+f_\alpha$
+each commutator has at least one derivative on a coefficient.
+Thus $\sum_\alpha\|f_\alpha\|_2\lesssim_{\rm pair}\|h\|_{H^2}$.
+By symmetry and spatial integration by parts,
+\[
+ \frac{d}{dt}\int w_\alpha^T\mathsf S w_\alpha\,dx
+ =\int \left(w_\alpha^T
+   \big(\partial_t\mathsf S-\partial_i(\mathsf S\mathsf A^i)\big)
+        w_\alpha+2w_\alpha^T\mathsf S f_\alpha\right)dx .
+\]
+Smooth Sobolev bounds allow exhaustion by spatial cutoffs
+here. Sum and use Gronwall in both directions, then
+\eqref{eq:cmp-solved}. Since $h(0)=\delta(q_*^1-q_*^0)$,
+\begin{equation}\label{eq:cmp-pre}
+ \sup_I(\|h\|_{H^2}+\|\partial_t h\|_2)\lesssim_{\rm pair}\delta .
+\end{equation}
+
+\textbf{The source in the vertical equation.}
+Let $A_q=a_q H_q$, $L_qv=\partial_\alpha(A_q^{\alpha\beta}
+\partial_\beta v)$, and define the remainder and its divergence by
+\begin{equation}\label{eq:cmp-source}
+ \begin{aligned}
+ \mathcal R(q,h)&=\mathcal P(q+h)-\mathcal P(q)-A_qh,\\
+ L_qv&=-D(q,h),\qquad D(q,h)=\partial_\alpha\mathcal R^\alpha(q,h).
+ \end{aligned}
+\end{equation}
+Both full fluxes have zero coordinate divergence by
+\eqref{eq:cmp-flux}. The integral
+Taylor remainder has integrand
+$(1-\rho)d^2\mathcal P_{q+\rho h}[h,h]$. Differentiating in
+all coordinates gives
+\[
+ |\partial\mathcal R|\lesssim |h||\partial h|
+                       +|h|^2(|\partial q|+|\partial h|).
+\]
+By \eqref{eq:cmp-pre}, $\partial h$ costs $O_{\rm pair}(\delta)$
+in $L^\infty_I L^2_x$ and $h$ costs the same in $L^\infty_I L^p_x$
+for $p=3,\infty$. Hence
+\begin{equation}\label{eq:cmp-remainder}
+ \|D(q,h)\|_{L^1_I L^2_x}+\|D(q,h)\|_{L^1_I L^{6/5}_x}
+                 \lesssim_{\rm pair}\delta^2 .
+\end{equation}
+The second bound uses $1/3+1/2=5/6$ and will serve in duality.
+
+Subtract one constant from $v$ to give $v(0)\in L^6$,
+as in \href{jacobi.tex}{the Jacobi estimate, Section 3}.
+This is possible by spatial gradient inversion. Since
+$\partial_t v=h_{\rm t}$ is continuous in $H^1$, the same
+choice works throughout $I$. By that section, with
+$\Theta=a_q\partial q$, the normal field satisfies
+\[
+ (\square_{\bg}+H^{\alpha\mu}H^{\beta\nu}
+      \Theta_{\alpha\beta}\Theta_{\mu\nu})(a_q v)=L_qv.
+\]
+The factor $\varrho=a_0/a_q$ of the graph volume has already
+entered this identity. There is no further density on $D$.
+By \eqref{eq:cmp-common} and the
+\href{jacobi.tex}{vertical bound following Lemma 3}
+on each half from zero,
+\begin{equation}\label{eq:cmp-mesh}
+ \sup_I\|h\|_2\le C\delta\|q_*^1-q_*^0\|_2+C_{\rm pair}\delta^2 .
+\end{equation}
+Use the triangle inequality on $N$ successive increments
+of size $1/N$. The second term sums to $C_{\rm pair}/N$.
+Let $N$ tend to infinity at fixed endpoints. This proves
+\eqref{eq:cmp-energy} without a differentiability assumption
+on the solution map.
+\end{proof}
+
+\section{Comparison one order lower}\label{sec:cmp-dual}
+
+For an $L^2$ row $G$ write
+$\|G\|_{\dot H^{-1}}=\||\xi|^{-1}\widehat G(\xi)\|_2$,
+allowing infinity. This equals the supremum of the absolute
+pairing with smooth compactly supported tests $\psi$ of
+$\|\partial_x\psi\|_2\le1$. Indeed Cauchy--Schwarz gives
+one direction. For the reverse test with transform
+$|\xi|^{-2}\widehat G$ on $1/N<|\xi|<N$, zero elsewhere.
+Approximate each such $H^1$ test in $H^1$ by compactly
+supported smooth functions, normalize and take the limit.
+
+\begin{lemma}\label{lem:cmp-dual}
+After a fixed reduction of $c$, suppose the two initial
+slopes of Lemma 1 also have difference in $\dot H^{-1}$.
+Then
+\begin{equation}\label{eq:cmp-dual}
+ \sup_I\|q^1-q^0\|_{\dot H^{-1}}
+           \lesssim\|q_*^1-q_*^0\|_{\dot H^{-1}}.
+\end{equation}
+No separate negative order norm of either trace is required.
+\end{lemma}
+
+\begin{proof}
+\textbf{The pairing on one slice.}
+For $h=dv$ in Section 2 set $\pi_q(v)=-A_q^{0\beta}h_\beta$.
+Each entry $B_0$ of $A_q$ and the reciprocal of $A_q^{00}$ satisfy
+\begin{equation}\label{eq:cmp-mult}
+ \|B_0\|_\infty+\|\partial_x B_0\|_3\lesssim1,\qquad
+ \|\partial_x(B_0\psi)\|_2\lesssim\|\partial_x\psi\|_2 .
+\end{equation}
+Indeed $-A_q^{00}$ is uniformly positive and
+$\|\partial_x q\|_3\lesssim e(q)$ by Bernstein since
+$\gamma-1/2\ge1/6$. Apply the product rule and
+$\|\psi\|_6\lesssim\|\partial_x\psi\|_2$, proved in
+\href{jacobi.tex}{the Jacobi estimate, Lemma 1}.
+Duality now controls multiplication on $\dot H^{-1}$.
+The initial spatial gradient of $v$ has finite $\dot H^{-1}$
+norm. Its primitive from the Fourier inverse gradient is
+in $L^2$, hence in $H^1$ and $L^6$, so it is the representative
+already fixed. Integrating $\partial_t v$ in $L^2$ retains
+$v(t)\in L^2$ throughout. Therefore
+\begin{equation}\label{eq:cmp-momentum}
+ \|dv(t)\|_{\dot H^{-1}}\simeq
+ \|v(t)\|_2+\|\pi_q(v)(t)\|_{\dot H^{-1}} .
+\end{equation}
+Use $\|\partial_x v\|_{\dot H^{-1}}=\|v\|_2$ and solve
+the momentum relation for the time component. The comparison
+holds also with infinite norms.
+
+\textbf{Restart of the background.}
+Fix $s_0\in I$ and let $K$ join zero and $s_0$, taking
+$s_0\ne0$. We need the trace of $q=q_\theta$ at $s_0$ to
+satisfy \eqref{eq:cmp-small} with room for a further smooth
+perturbation. For $\Delta>0$ use \eqref{eq:cmp-common}.
+For $\Delta=0$ use the propagation step of
+\href{counting.tex}{the counting estimate, proof of Lemma 3}
+at $\sigma=1/2$ on the original half with initial face
+zero. Its envelope $c_j$ dominates the block on the left
+before squaring, so
+\begin{equation}\label{eq:cmp-weight}
+ \mu_j^{10/3}\|P_j q(s_0)\|_2^2
+ \lesssim\sum_{l\ge0}2^{-|l-j|/4}
+                  \mu_l^{10/3}\|P_lq(0)\|_2^2 .
+\end{equation}
+Multiply by $1+j\le(1+l)(1+|j-l|)$ and sum in $\ell^3$
+by convolution. Thus $Z(q(s_0))\lesssim Z(q(0))$.
+A fixed reduction of $c$ gives the claimed room for Lemma 1
+at $s_0$ in either case.
+
+\textbf{A second finite increment.}
+For real compactly supported smooth $f_*,g_*$ set
+$N_*=\|\partial_x f_*\|_2+\|g_*\|_2$. Prescribe at $s_0$
+a test height and velocity
+\begin{equation}\label{eq:cmp-test}
+ f_*,\qquad f_1'=
+     -\frac{g_*+A_q^{0i}\partial_i f_*}{A_q^{00}} .
+\end{equation}
+Their slope norm in $L^2$ is at most $C N_*$. Add $\eta$
+times these data to the exact traces of the background at
+$s_0$, for sufficiently small $\eta>0$. The added data are
+smooth with finite norms in \eqref{eq:cmp-small}. For fixed
+tests and background take $\eta$ small enough for the new
+trace. Construct its exact solution from $s_0$ and take the
+difference of heights from the background, divided by $\eta$,
+denoted by $w$. On $K$ smooth uniqueness identifies the
+restarted background with $q$. The height constants are
+chosen so $w(s_0)=f_*$. Thus $\pi_q(w)(s_0)=g_*$.
+By Lemma 1 from $s_0$ and \eqref{eq:cmp-remainder},
+\begin{equation}\label{eq:cmp-approx}
+ \sup_K\|dw\|_2\lesssim N_*,\qquad
+ \|L_qw\|_{L^1_K L^{6/5}_x}=O_{q,f_*,g_*}(\eta).
+\end{equation}
+For the second bound one can fix an admissible perturbation
+of size $\eta_0>0$ and use the segment to that trace with
+step $\eta/\eta_0$, dividing the source by $\eta$.
+Also $w\in C(K,H^1)$ by time integration. No limit of $w$
+is required.
+
+\textbf{Symplectic identity.}
+By symmetry of $A_q$,
+\begin{equation}\label{eq:cmp-pair}
+ \begin{aligned}
+ \Omega(t)&=\int_{\mathbb R^3}\big(v\pi_q(w)-w\pi_q(v)\big)(t)\,dx,\\
+ \Omega(s_0)-\Omega(0)
+   &=\int_0^{s_0}\int_{\mathbb R^3}
+                      (w L_qv-v L_qw)\,dx\,dt .
+ \end{aligned}
+\end{equation}
+Indeed the current is $w A_q dv-v A_q dw$, with time
+component equal to the integrand of $\Omega$. Its spatial
+components are integrable on $K\times\mathbb R^3$ by the
+$H^1$ and energy bounds. Exhaustion proves the identity
+with the integral oriented also for $s_0<0$.
+
+By \eqref{eq:cmp-momentum} and \eqref{eq:cmp-approx},
+using $w(0)\in H^1$ in the dual pairing,
+\[
+ |\Omega(0)|\lesssim N_*\|h(0)\|_{\dot H^{-1}}.
+\]
+Use the slice $L^6$ inequality in the bulk integral.
+The term containing $L_qv$ is bounded by
+$C_{\rm pair}\delta^2 N_*$ by \eqref{eq:cmp-remainder}.
+The other tends to zero as $\eta\to0$ for fixed increment,
+time and tests, by \eqref{eq:cmp-approx}. The terminal
+expression is independent of $\eta$. Thus
+\begin{equation}\label{eq:cmp-dualstep}
+ \left|\int_{\mathbb R^3}
+   \big(v(s_0)g_*-f_*\pi_q(v)(s_0)\big)\,dx\right|
+ \le N_*\left(C\|h(0)\|_{\dot H^{-1}}+C_{\rm pair}\delta^2\right).
+\end{equation}
+Take the two test suprema separately, then use
+\eqref{eq:cmp-momentum}. The remaining constants are uniform
+in $s_0,\theta,\delta$. Sum the norms of the slope increments
+and let the mesh tend to zero as in Lemma 1. The different
+momenta along the path need no common coefficient for this
+last step. This proves \eqref{eq:cmp-dual}.
+\end{proof}
+
+\section{Summation over the initial trace}\label{sec:cmp-orders}
+
+For a real order $a$ write
+\[
+ \|G\|_{X_a(I)}^2=\sum_{j\ge0}\mu_j^{2a}\sup_I\|P_j G(t)\|_2^2,
+ \qquad d_l=\mu_l^a\|P_lq_*\|_2 .
+\]
+
+\begin{lemma}\label{lem:cmp-orders}
+With one threshold in \eqref{eq:cmp-small}, for every
+$a>-1$ and integer $k>\max(a,0)$,
+\begin{equation}\label{eq:cmp-tail}
+ \mu_j^{2a}\sup_I\|P_jq\|_2^2\lesssim_k
+  \sum_{l\le j}2^{-2(k-a)(j-l)}d_l^2
+   +\sum_{l>j}2^{-2(1+a)(l-j)}d_l^2 .
+\end{equation}
+Consequently
+\begin{equation}\label{eq:cmp-orders}
+ \begin{aligned}
+ \|q\|_{X_a(I)}&\lesssim_a\|q_*\|_{H^a},\\
+ \|F\|_{X_{1+a}(I)}&\lesssim_a\|P_0 F_0\|_2+\|q_*\|_{H^a}
+                         \qquad (P_0 F_0\in L^2).
+ \end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $q^{[j]}$ solve the exact equation with initial slope
+$\mathsf S_j q_*$. The full data can be taken as
+$(\mathsf S_j F_0,\mathsf S_j F_1)$ since the spatial
+derivatives commute with the convolution. The height grows
+at most linearly by the bounded spatial gradient, so this
+operation is well defined. The smallness norms increase
+by at most $\max(1,\|\chi\|_\infty)$ by Plancherel and
+commutation with each $P_l$. Decrease the initial threshold
+once more for Lemma 2 on every such pair.
+
+For any $j\ge0$ the initial difference is
+$\sum_{l>j}P_l q_*$, supported at $|\xi|\ge\mu_j$.
+Lemma 2, the output support and bounded input overlap give
+\begin{equation}\label{eq:cmp-high}
+ \sup_I\|P_j(q-q^{[j]})\|_2^2
+ \lesssim\mu_j^2\|(1-\mathsf S_j)q_*\|_{\dot H^{-1}}^2
+ \lesssim\sum_{l>j}(\mu_j/\mu_l)^2\|P_lq_*\|_2^2 .
+\end{equation}
+Even the ball gains from separated high frequencies.
+For $j\ge1$ use \eqref{eq:cmp-common} at order $k$,
+\begin{equation}\label{eq:cmp-low}
+ \sup_I\|P_j q^{[j]}\|_2^2
+ \lesssim_k\mu_j^{-2k}\|\mathsf S_j q_*\|_{\dot H^k}^2
+ \lesssim_k\sum_{l\le j}(\mu_l/\mu_j)^{2k}\|P_l q_*\|_2^2 .
+\end{equation}
+The bound by the final sum holds for $j=0$ by order zero with
+input $P_0q_*$. Combining the two bounds proves
+\eqref{eq:cmp-tail}. Summing uses the geometric series
+in $k-a$ and $1+a$ and spatial Plancherel. The supremum
+is taken separately on each output block.
+
+For $j\ge1$, spatial gradient inversion gives
+$\mu_j\|P_j F\|_2\le2\|P_jq\|_2$. On the ball integrate
+$P_0\partial_t F=P_0q_{\rm t}$ using \eqref{eq:cmp-tail}
+with $j=0$. This proves the second bound, including the
+range where $H^a$ of the data does not control their $L^2$
+norm.
+\end{proof}
+
+\textbf{Uniform tails.}
+For $J\ge1$ summing \eqref{eq:cmp-tail} first in $j\ge J$
+yields
+\begin{equation}\label{eq:cmp-uniform}
+ \sum_{j\ge J}\mu_j^{2a}\sup_I\|P_jq\|_2^2
+ \lesssim_{a,k} \sum_{l\ge J}d_l^2+
+                    \sum_{l<J}2^{-2(k-a)(J-l)}d_l^2 .
+\end{equation}
+The right side tends to zero uniformly on bounded families
+of traces with uniformly small high tails in $H^a$, by splitting
+the second sum at $J/2$. For example, on the smooth class,
+if the slopes at zero converge in $H^a$ for $a\ge0$, the
+solutions are Cauchy in $X_a(I)$ by Lemma 1 on the finitely
+many low blocks and \eqref{eq:cmp-uniform} on the tails.
+For $-1<a<0$, convergence in $H^a$ and the common
+$H^{1+\gamma}$ bound give convergence in $L^2$ by first
+discarding the uniformly small $L^2$ tails. The same argument
+then applies. If also the initial height balls are Cauchy
+in $L^2$, so are the heights in $X_{1+a}(I)$ by inversion
+and time integration.
+
+\textbf{Physical variables.}
+The physical interval corresponding to $I$ is
+$[-1/n_p,1/n_p]$ with $n_p\le1$. Since
+$d_Xf=C_p^T q(C_pX)$, the two comparisons transfer to
+physical slopes on the same plane, using $\det D_p$ in
+the spatial measure and $\xi_z=D_p^T\xi_x$ in frequency.
+The spatial translation on each slice preserves both
+norms. The singular values of $D_p$ and $C_p$ are bounded
+above and away from zero, so the homogeneous negative
+norm also transfers. An output block in either chart
+meets only indices within a fixed distance, including
+the ball. Thus \eqref{eq:cmp-tail} transfers to the physical
+slope with constants depending also on $a$, by inserting
+the finite input and output overlaps and using the triangle
+inequality before each time supremum. The weighted trace
+transfers since $1+j$ is comparable on those overlaps.
+A fixed reduction of the physical smallness threshold
+suffices. Apply the height argument directly to the physical
+slope and the physical initial ball, using $1/n_p\lesssim1$.
+This treats time derivatives including the shift.
+
+\section{Tests of the estimates}\label{sec:cmp-tests}
+
+\subsection{Concentration on a spatial tilt}\label{sec:cmp-tilt}
+
+A constant in \eqref{eq:cmp-remainder} multiplying the
+squared initial $L^2$ distance cannot be uniform. Take
+a spatial tilt $p=(0,p_1,0,0)$ with $p_1\ne0$ and set
+$\ell=C_p^{-T}p$. Compare the plane $q=0$ to the solution
+$h$ with height zero and initial velocity $w=\delta_*\psi$
+where $\psi$ is smooth of compact support and
+$\psi\partial_1\psi$ is nonzero somewhere. Use $\delta_*>0$
+small. On that slice $(\bg_h)_{ij}=\delta_{ij}$ and
+$(\bg_h)_{0i}=w\ell_i$, so $H_h^{0i}=-H_h^{00}w\ell_i$.
+The solved system gives $\partial_t h_{\rm t}=2w\ell_i\partial_i w$.
+By \eqref{eq:cmp-source},
+\begin{equation}\label{eq:cmp-jet}
+ D(0,h)(0)=-a_0 m^{\alpha\beta}\partial_\alpha h_\beta(0)
+          =2a_0\delta_*^2\ell_1\psi\partial_1\psi .
+\end{equation}
+On a fixed interval about zero, \eqref{eq:cmp-common} at
+fixed integer orders gives bounds $O(\delta_*)$ on $h$,
+also with two time derivatives by the solved system.
+In particular $\|\partial_t D(0,h)\|_2\lesssim\delta_*^2$
+by differentiating the quadratic remainder. Hence
+$\|D(0,h)\|_2\gtrsim\delta_*^2$ on $[0,c_*]$ with $c_*>0$
+independent of $\delta_*$.
+
+Dilate the height by $R^{-1}F(Rt,Rx)$ with $R\ge2$
+dyadic, giving slope $h_R=h(Rt,Rx)$. Take
+$\delta_*=\varepsilon R^{1/2-\gamma}$ in the strict case,
+dividing also by $\sqrt{1+\log R}$ at equality.
+The initial $H^{1+\gamma}$ norm costs $C\delta_* R^{\gamma-1/2}$.
+At equality the weighted $\ell^6$ trace is bounded by its
+weighted $\ell^2$ counterpart, of square at most
+$C\delta_*^2 R^{1/3}(1+\log R)$ by Plancherel, finite overlap
+and $\log(2+R|\xi|)\le\log R+\log(2+|\xi|)$.
+Fix $\varepsilon$ sufficiently small for the chosen
+$\gamma$. Smooth uniqueness identifies the rescaled
+solution on the short interval with the one constructed
+from its rescaled trace. One derivative and the space and
+time measures yield
+\begin{equation}\label{eq:cmp-concentration}
+ \|D(0,h_R)\|_{L^1_{[0,c_*/R]} L^2_x}
+      \gtrsim\delta_*^2 R^{-3/2},\qquad
+ \|h_R(0)\|_2^2\simeq\delta_*^2 R^{-3}.
+\end{equation}
+The ratio grows at least as fast as $R^{3/2}$. This is a test
+of the source before using the mesh limit.
+
+\subsection{The two summation edges}\label{sec:cmp-edges}
+
+For $0<a<k$, interpolation of the two integer estimates
+at orders zero and $k$ on one graph costs
+$\|q_*\|_2^{1-a/k}\|q_*\|_{H^k}^{a/k}$.
+Take a unit low input and a separated input of size $2^{-ja}$
+at frequency $2^j$, both in the velocity. The $H^a$ norm
+is comparable to one while this cost grows like
+$2^{ja(1-a/k)}$. A common small factor preserves the
+ratio and gives admissible smooth traces.
+
+Using only Lemma 1 in \eqref{eq:cmp-high} would give
+$\sum_{l>j}\|P_l q_*\|_2^2$ there, with no frequency
+ratio. A single unit block at index $l$ would contribute
+order $l$ to this sum over $j<l$ at $a=0$. Lemma 2 repairs
+that loss. The same numerical obstruction now occurs at
+$a=-1$ in \eqref{eq:cmp-tail} with a single unit $d_l$.
+This last test concerns a majorant only. It gives no failure
+of propagation at $-1$.
+
+\section{The remaining localization}\label{sec:cmp-next}
+
+For smooth solutions in physical coordinates one still
+needs comparison from local data, allowing different reference
+planes. With $B_R$ a physical ball, $d_*=|\tau-\tau_0|<R$
+and $W=\phi^1-\phi^0$, the desired estimate is
+\[
+ \|d_X W(\tau)\|_{L^2(B_{R-d_*})}
+                \lesssim\|d_X W(\tau_0)\|_{L^2(B_R)}
+\]
+under the corresponding small trace hypotheses.
+Lemma 1 compares global data on one plane. A localized
+argument must control the cost of extending a height
+increment modulo constants, the timelike margin along
+the comparison path and agreement on the physical cone.
+Passage to distributional solutions and the uniqueness
+class are separate questions.
+
+\end{document}

@@ -1,0 +1,982 @@
+\section{Comparison at a time face}\label{sec:facecomparison}
+
+We prove \eqref{eq:tfnext}. At the common midpoint the
+two fields can differ to first order in $\eta$. The
+difference of their norms gains an additional factor
+measuring the perturbation of the plane. We will identify
+the same leading correction on both sides.
+
+Keep the smooth graph of Section~\ref{sec:reconstruction}
+in normalized harmonic coordinates, $E\le e_*$,
+$\mathcal I(J)\le1$, $0<|J|\le1$. Let $0<\eta<1/16$ and
+\begin{equation}\label{eq:fctilt}
+ \delta_{\rm t}=E(|\ell_0|+E)\le c\eta,\qquad
+ \delta_p=E(|p|+E).
+\end{equation}
+For $j\ge1$ put $r=r_j=2^{-j}$, $\mu_j=1/r$, $d=\eta r$,
+$D_j=\mathfrak d(r)$ and $\mathcal A=\{j\ge1:8d\le |J|\}$.
+For $j\in\mathcal A$ take $\iota=1$ on the earlier closed
+half $J^+$ and $\iota=-1$ on the later half $J^-$,
+including both choices at the midpoint $t_m$.
+Use $w_{ab}=\Theta(e_a,e_b)$ and \eqref{eq:tftests},
+\[
+ V_j^\iota=\mathcal T_j^\iota w,\qquad
+ U_j=\Psi_r w,\qquad
+ U_j^\iota(t)=\int k(b) U_j(t+\iota d b)\,db .
+\]
+Here $\Psi_r w(t,x)=\int\psi(Z)w(t,x+rZ)\,dZ$.
+
+\begin{proposition}\label{prop:fcfirst}
+For $j\in\mathcal A$ we have
+\begin{equation}\label{eq:fcfirst}
+ \sup_{J^\iota}\|V_j^\iota-U_j^\iota\|_2\lesssim\delta_p D_j,\qquad
+ \sup_{J^\iota}\|U_j^\iota-U_j\|_2\lesssim\eta D_j .
+\end{equation}
+If $j\ge1$ and $8d>|J|$ then for either face $t_0$,
+\begin{equation}\label{eq:fcshort}
+ \sup_{t\in J}\|P_j(w(t)-w(t_0))\|_2\lesssim\eta D_j .
+\end{equation}
+\end{proposition}
+
+All norms are positive with $dx$ on the slice.
+Constants are uniform in $J,j,\eta$, both signs and
+all higher norms for fixed plane bounds, cutoffs and
+profiles. In particular $\delta_p$ may exceed $\eta$.
+
+\subsection{The two norms at the midpoint}\label{sec:fcnorms}
+
+\begin{proposition}\label{prop:fcnorms}
+With $U_j^\pm,V_j^\pm$ evaluated at $t_m$,
+\begin{equation}\label{eq:fcnorms}
+\begin{aligned}
+ \|V_j^+-V_j^-\|_2+\|U_j^+-U_j^-\|_2
+      &\lesssim\eta D_j,\\
+ \big|\|V_j^+\|_2-\|V_j^-\|_2\big|
+     +\big|\|U_j^+\|_2-\|U_j^-\|_2\big|
+      &\lesssim\eta\delta_p D_j,\\
+ \big|\sqrt{\mathcal E_j^+(t_m)}-\sqrt{\mathcal E_j^-(t_m)}\big|
+      &\lesssim\eta\delta_p D_j .
+\end{aligned}
+\end{equation}
+Here $\mathcal E_j^\iota$ is the mass in \eqref{eq:tfmass}.
+The norm comparison also holds for each complete column.
+For $j\ge1$ with $8d>|J|$,
+\begin{equation}\label{eq:fcshortnorm}
+ \sup_{t,t'\in J}\big|\|P_j w(t)\|_2-\|P_j w(t')\|_2\big|
+       \lesssim\eta\delta_p D_j .
+\end{equation}
+\end{proposition}
+
+In either proposition one may multiply by $\mu_j^\sigma$
+and take the square sum over the indicated indices,
+replacing $D_j$ on the right by $H_\sigma$. Indeed
+\begin{equation}\label{eq:fcsum}
+ \left(\sum_{j\ge1}\mu_j^{2\sigma}D_j^2\right)^{1/2}
+     \lesssim H_\sigma
+\end{equation}
+by \eqref{eq:trbounds} uniformly for $1/3\le\sigma\le7/8$.
+Each supremum precedes the square sum. In particular
+the sum of the absolute mass differences with weights
+$\mu_j^{2\sigma}$ costs $C\eta\delta_p H_\sigma^2$ by
+\eqref{eq:tfsource}. The norm estimate will hold even if
+one of the two masses vanishes.
+
+\subsection{Testing the error in the flat equations}\label{sec:fctest}
+
+Use the real symmetric symbol $A$ and skew-adjoint
+operator $\mathcal D$ given by
+\[
+ A(\xi)=\begin{pmatrix}0&\xi^T\\ \xi&0_{2\times2}\end{pmatrix},
+ \qquad \mathcal D=\mathrm i A(D_x),\qquad
+ \mathcal R=\partial_t w-\mathcal D w .
+\]
+They act on each column. We use spatial tests at one
+radius. For an operator $L$ with smooth kernel assume
+\begin{equation}\label{eq:fckernel}
+\begin{aligned}
+ |L(x,y)|&\le M r^{-2}\chi((y-x)/r),\\
+ |\partial_y L(x,y)|&\le M r^{-2}\chi((y-x)/r)
+                                  (r^{-1}+\beta(y)),
+ \qquad \|\beta\|_2\le1 .
+\end{aligned}
+\end{equation}
+Here $\beta\ge0$ and $\chi(Z)=(1+|Z|)^{-4}$.
+A bounded profile supported on the unit ball works
+as well, up to a constant.
+
+\begin{lemma}\label{lem:fctest}
+With the kernel held fixed at every evaluation time $s\in J$,
+\begin{equation}\label{eq:fctest}
+ \|L\partial_s w(s)\|_2\lesssim M r^{-1}D_j,\qquad
+ \|L\mathcal R(s)\|_2\lesssim M\delta_p r^{-1}D_j .
+\end{equation}
+\end{lemma}
+
+The first estimate is Lemma~\ref{lem:tctest} with $l=j$.
+Its proof applies here since $r^{-2}\chi(z/r)$ has
+$L^1$ norm $O(1)$ and $L^2$ norm $O(r^{-1})$.
+In particular both \eqref{eq:fcshort} and the second
+bound in \eqref{eq:fcfirst} follow by integration over
+length at most $8d$, testing respectively with the
+Schwartz kernel of $P_j$ and the kernel of $\Psi_r$.
+
+To obtain the small factor in the second estimate we
+use the dependence of the frame on the tilt. On each slice
+\begin{equation}\label{eq:fcframe}
+ \|e-I_3\|_\infty+\|\partial e\|_2
+    +\|\varrho-1\|_\infty+\|\partial\varrho\|_2\lesssim\delta_p,
+ \qquad \|\bD e\|_2\lesssim E^2 .
+\end{equation}
+
+\subsection{Coefficients in the first order system}\label{sec:fcresidual}
+
+Indeed $\sum_l\|q_l\|_\infty\lesssim E$ and
+$\|\partial q\|_2\lesssim E$ including time by the solved
+equation. In \eqref{eq:projectstep} use $|U_{s_l}|\lesssim|p|+E$
+and in \eqref{eq:gramframe} use the quadratic Gram error.
+This proves the frame supremum bound, including each
+partial frame. For $\bD e$ use the $L^2$ recurrence in
+Lemma~\ref{lem:tctest}, then \eqref{eq:normalized} for
+$\partial e$ and the density.
+
+In \eqref{eq:tfslots} use the divergence and the $0i$
+differences. At $e=I_3$ the left sides are
+$-\partial_t w_{0b}+\sum_i\partial_i w_{ib}$ and
+$\partial_t w_{ib}-\partial_i w_{0b}$. The time matrix
+remains invertible. Solving gives
+\begin{equation}\label{eq:fcresidual}
+ \mathcal R=C^i(e)\partial_i w+G w,\qquad
+ \|C^i\|_\infty+\|\partial_x C^i\|_2\lesssim\delta_p,\quad
+ \|G\|_2\lesssim E^2 .
+\end{equation}
+Here $C^i(I_3)=0$ and $G$ includes both differentiated
+slots, with bounded coefficients times $\bD e$.
+
+Split $w=w^-+w^+$ in \eqref{eq:reconmaps} according to
+$\partial_x s_j$ and $\partial_x(q-s_j)$. By the proof
+of Lemma~\ref{lem:tctest},
+\[
+ \|w^-\|_\infty+\|\partial_x w^-\|_2\lesssim r^{-1}D_j,\qquad
+ \|w^+\|_2\lesssim D_j .
+\]
+Here $\|\partial_x^2 s_j\|_2\lesssim\sum_{l\le j}\mu_l b_l$
+by spatial Bernstein, just as for the time derivative.
+The lower part of \eqref{eq:fcresidual} costs
+$C\delta_p r^{-1}D_j$ in $L^2$. Integrate the derivative
+on $w^+$ by parts. The terms with $G,\partial_x C^i$
+or $\beta C^i$ cost $C\delta_p D_j$ in $L^1$ before
+the positive convolution. The remaining term uses
+$r^{-1}\|C^i\|_\infty\|w^+\|_2$. This proves
+Lemma~\ref{lem:fctest}, including low outputs.
+
+\subsection{The two rows of the chord}\label{sec:fcrows}
+
+Fix $P=(t,x)$, $t\in J^\iota$, $R=(t+\tau,y)$,
+$z=y-x$ and $j\in\mathcal A$. In \eqref{eq:thinresolve}
+put $v=s_j(P)$, $\widehat e=e^{(j)}(P)$. Write
+\begin{equation}\label{eq:fcrows}
+\begin{aligned}
+ (\zeta_\tau,Z_\tau)^T&=r\vartheta
+      =M(\tau,z)^T+\mathsf b(F(R)-F(P)),\\
+ M&=\widehat e^{-1}(I_3-U_v\otimes v),\qquad
+ \mathsf b=\widehat e^{-1}U_v .
+\end{aligned}
+\end{equation}
+Use $S=\zeta_0$ and $\lambda_\tau=\partial_\tau\zeta_\tau$.
+On $|z|\le r$, $|\tau|\le3d$ in the slab we have
+\begin{equation}\label{eq:fcbounds}
+\begin{aligned}
+ r^{-1}|\zeta_\tau-\tau|+|\partial_{P,R}(\zeta_\tau-\tau)|
+       &\lesssim\delta_{\rm t},\\
+ r^{-1}|Z_\tau-z|+|\partial_{P,R}(Z_\tau-z)|
+       &\lesssim\delta_p .
+\end{aligned}
+\end{equation}
+The endpoint derivatives here keep the other point fixed.
+
+Indeed $|M-I_3|+r|\partial_P M|\lesssim\delta_p$
+and $|\mathsf b|\lesssim |p|+E$, $r|\partial_P \mathsf b|\lesssim E$.
+Use \eqref{eq:thinlow}, the partial frame connection and
+\eqref{eq:normalized}. In the time row replace $\delta_p$
+by $\delta_{\rm t}$ and $|p|$ by $|\ell_0|$.
+For this use \eqref{eq:thinrow} also on the inverse,
+and $\partial\widehat e=\widehat e\mathsf A_j-
+(U_v\otimes\partial v)\widehat e$ with $|U_v^0|\lesssim
+|\ell_0|+E$. Since $|q|\lesssim E$, this proves
+\eqref{eq:fcbounds}. In particular $\lambda_\tau=1+O(\delta_{\rm t})$.
+
+We will use two more derivatives of $S$, with $y$ fixed
+in the $x$ derivative. By \eqref{eq:fcrows},
+\begin{equation}\label{eq:fcshift}
+ r|\partial_x\partial_y S|\lesssim\delta_{\rm t},\qquad
+ |\partial_y^2 S|\lesssim(|\ell_0|+E)|\partial_y q(t,y)|.
+\end{equation}
+
+\subsection{Integrating in time at fixed spatial displacement}\label{sec:fcmass}
+
+At fixed $P,z$, $|z|\le r$, set $b=\iota\zeta_\tau/d$.
+By \eqref{eq:fcbounds}, as $\tau$ goes from zero to
+$3\iota d$, $b$ increases from $O(\delta_{\rm t}/\eta)$
+to $3+O(\delta_{\rm t}/\eta)$. It covers $[1,2]$ once.
+The absolute Jacobian is $d/\lambda_\tau$ for either sign.
+All contributing times are interior by \eqref{eq:thinsupport}.
+
+For $f=\psi,\psi_0$ the integrated kernel of $B_f$ in
+\eqref{eq:thinkernels}, relative to $r^{-2}dy$, is thus
+\begin{equation}\label{eq:fcmass}
+ \bar H_f^\iota=\int k(b)H_f(\tau(b))\,db,\qquad
+ H_f(\tau)=\frac{\varrho(t+\tau,y)}{\lambda_\tau}\, f(Z_\tau/r).
+\end{equation}
+The graph volume $\varrho\,ds\,dy=n\,ds\,d\mu_g$ occurs
+once. Extend by zero outside $|z|\le r$.
+By \eqref{eq:fcframe} and \eqref{eq:fcbounds},
+\[
+ |H_f(0)-f(z/r)|+r|\partial_x(H_f(0)-f(z/r))|
+      \lesssim\delta_p .
+\]
+Here $\lambda_0=M^0{}_0+\mathsf b^0 q_{\rm t}(t,y)$, so its
+$x$ derivative costs $C\delta_{\rm t}/r$.
+
+For $|\tau|\le3d$ in the slab we also have
+\begin{equation}\label{eq:fcmasserror}
+ |H_f(\tau)-H_f(0)|\lesssim\eta\delta_p+\beta_t(y),
+ \quad
+ \beta_t(y)=(|p|+E)\int_{J\cap[t-3d,t+3d]}|\partial_s q(s,y)|\,ds .
+\end{equation}
+Indeed $|Z_\tau-Z_0|\lesssim d\delta_p$. The density
+and $\lambda_\tau$ change by at most $C\beta_t$ using
+\eqref{eq:normalized} and \eqref{eq:fcrows}. We have
+$\|\beta_t\|_2\lesssim d\delta_p$. This estimate also
+applies at the variable displacement $\tau(b)$.
+
+\subsection{The spatial correction}\label{sec:fcspatial}
+
+For the fixed time profiles define
+\[
+ m_f^*=\int H_f(0)\,r^{-2}dy,\qquad
+ \alpha^*=m_\psi^*/m_{\psi_0}^*,\qquad
+ H^*=H_\psi(0)-\alpha^* H_{\psi_0}(0).
+\]
+The denominator differs from one by $O(\delta_p)$
+and $|\alpha^*|+r|\partial_x\alpha^*|\lesssim\delta_p$
+by integration of the preceding difference bounds.
+Write $\bar H^\iota=\bar H^\iota_\psi-\alpha^\iota\bar H^\iota_{\psi_0}$
+using the true quotient. By \eqref{eq:fcmasserror}
+\[
+ |m_f^\iota-m_f^*|+|\alpha^\iota-\alpha^*|
+      \lesssim\eta\delta_p,\qquad
+ |\bar H^\iota-H^*|\lesssim\eta\delta_p+\beta_t(y)
+\]
+on the box. Indeed $r^{-2}\int_{|z|\le r}\beta_t(y)\,dy
+\lesssim r^{-1}\|\beta_t\|_2$.
+
+Each of $\bar H^\iota,H^*,\psi(z/r)$ has zero integral in
+$y$. Define the correction
+\begin{equation}\label{eq:fcspatial}
+ C_{\rm sp}(t,x)=\int (H^*-\psi(z/r))w(t,y)\,r^{-2}dy .
+\end{equation}
+The difference kernel, also after $r\partial_x$ with
+$y$ fixed, has size $C\delta_p$ before $r^{-2}$.
+Subtract $w(t,x)$ after differentiation. By
+\eqref{eq:trbounds} at fixed $z$,
+\[
+ \|C_{\rm sp}\|_2+r\|\partial_x C_{\rm sp}\|_2
+             \lesssim\delta_p D_j .
+\]
+Replacing $H^*$ by $\bar H^\iota$ in \eqref{eq:fcspatial}
+costs $C\eta\delta_p D_j$ in $L^2_x$. For the part with
+$\beta_t$ apply Cauchy--Schwarz in $y$ to its product
+with $w(t,y)-w(t,x)$ as in \eqref{eq:tcdensity}.
+This costs $C r^{-1}\|\beta_t\|_2 D_j$.
+Only spatial translations at constant displacement enter.
+
+\subsection{The time displacement}\label{sec:fctime}
+
+The preceding comparison accounts for $w(t,y)$ in
+$V_j^\iota-U_j^\iota$. For $w(t+\tau,y)-w(t,y)$
+the kernel difference relative to $d\tau\,dy/(d r^2)$ is
+\begin{equation}\label{eq:fctime}
+\begin{aligned}
+ K_\tau&=k(\iota\zeta_\tau/d)F_\tau-k(\iota\tau/d)\psi(z/r),\\
+ F_\tau&=\varrho(t+\tau,y)(\psi-\alpha^\iota\psi_0)(Z_\tau/r) .
+\end{aligned}
+\end{equation}
+It suffices to use $0\le\iota\tau\le3d$, $|z|\le r$.
+The time argument can change by $C\delta_{\rm t}/\eta$.
+Retain the shift $S$ of \eqref{eq:fcshift} and put
+\[
+ K_\tau^*=\big(k(\iota(\tau+S)/d)-k(\iota\tau/d)\big)\psi(z/r).
+\]
+It has the same support restriction since $|S|\le d/2$.
+
+We claim that $r^{-2}(K_\tau-K_\tau^*)$ satisfies
+\eqref{eq:fckernel} with $M=C\delta_p$. First
+$F_\tau-\psi(z/r)$ has size $C\delta_p$ and spatial
+derivative bounded by $C\delta_p/r+C|\partial_y\varrho|$
+by \eqref{eq:thinmasses}, \eqref{eq:fcframe} and
+\eqref{eq:fcbounds}. The differentiated time profile
+costs $C/r$. For the remaining difference use
+\[
+ |\zeta_\tau-\tau-S|\lesssim|\tau|\delta_{\rm t},\qquad
+ \partial_y(\zeta_\tau-\tau-S)
+  =\mathsf b^0(q_{\rm sp}(t+\tau,y)-q_{\rm sp}(t,y)).
+\]
+Thus the two $k$ factors and likewise their first
+derivatives in the argument differ by $O(\delta_{\rm t})$.
+The last display after division by $d$ gives a spatial
+derivative majorized by $C\beta_t(y)/d$. This and
+$|\partial_y\varrho|$ cost $C\delta_p$ in $L^2_y$.
+Normalize their sum in \eqref{eq:fckernel}, using the
+zero difference directly when $E=0$.
+
+\subsection{A common first moment}\label{sec:fcmoment}
+
+By Lemma~\ref{lem:fctest} the replacement of $K_\tau$
+by $K_\tau^*$ on the field difference costs
+$C(d/r)\delta_p D_j$ in $L^2_x$. Indeed integrate
+$\partial_s w$ over $[t,t+\tau]_*$ with the spatial
+test at the original times, then integrate with
+$d\tau/d$. For the remaining kernel let
+$\epsilon=\delta_{\rm t}/\eta$. The tests $r^{-2}K_\tau^*$
+and $r^{-2}\partial_y K_\tau^*$ satisfy \eqref{eq:fckernel}
+with $M=C\epsilon$ and $C\epsilon/r$, respectively.
+For the second derivative of $K_\tau^*$ use
+\[
+ |\partial_y^2 K_\tau^*|
+  \lesssim r^{-2}(\epsilon+\epsilon^2)
+                 +d^{-1}(|\ell_0|+E)|\partial_y q(t,y)|
+\]
+by \eqref{eq:fcshift}. Here $\epsilon\le c$.
+
+Since $d\epsilon/r=\delta_{\rm t}\lesssim\delta_p$,
+one application of Lemma~\ref{lem:fctest} already proves
+Proposition~\ref{prop:fcfirst}. To separate the signs,
+expand only to first order in the flat system,
+\begin{equation}\label{eq:fcexpand}
+\begin{aligned}
+ w(t+\tau)-w(t)={}&\tau\mathcal D w(t)
+        +\int_0^\tau\mathcal R(t+s)\,ds\\
+        &+\int_0^\tau\mathcal D(w(t+s)-w(t))\,ds .
+\end{aligned}
+\end{equation}
+The integrals are oriented. The residual costs
+$C\epsilon\eta\delta_p D_j$ after testing and averaging.
+In the last term integrate the spatial derivative by
+parts in $y$ and apply Lemma~\ref{lem:fctest} with
+the differentiated kernel to the time difference. The
+two integrations cost $C\epsilon d^2 r^{-2}D_j
+=C\eta\delta_{\rm t}D_j$. This avoids any estimate
+of a second time derivative of $w$.
+
+\subsection{The correction at a single time}\label{sec:fccorrection}
+
+For either sign the first moment in the remaining term is
+\begin{equation}\label{eq:fcmoment}
+ \int \tau K_\tau^*\,\frac{d\tau}{d}=-S\psi(z/r).
+\end{equation}
+Indeed the two time means are $\iota d\int b k(b)\,db-S$
+and $\iota d\int b k(b)\,db$. Thus put
+\begin{equation}\label{eq:fccorrection}
+ C_{\rm t}(t,x)=-\int \psi(z/r) S(x,y)\mathcal D w(t,y)\,r^{-2}dy,
+ \qquad C_j=C_{\rm sp}+C_{\rm t}.
+\end{equation}
+Integrate by parts in $y$ once. The resulting kernel
+has zero integral in $y$ and size $C\delta_{\rm t}r^{-2}$.
+The same holds after $r\partial_x$ at fixed $y$ by
+\eqref{eq:fcshift}. As in Section~\ref{sec:fcspatial},
+subtract $w(t,x)$ from the input to both kernels.
+
+Combining the estimates gives
+\begin{equation}\label{eq:fccommon}
+\begin{aligned}
+ \sup_J\big(\|C_j(t)\|_2+r\|\partial_x C_j(t)\|_2\big)
+       &\lesssim\delta_p D_j,\\
+ \sup_{J^\iota}\|V_j^\iota-U_j^\iota-C_j\|_2
+       &\lesssim\eta\delta_p D_j .
+\end{aligned}
+\end{equation}
+Both terms of $C_j$ are defined on a single slice
+without reference to a choice of time direction. At
+$t_m$ they cancel in the difference, giving
+\[
+ \|(V_j^+-V_j^-)-(U_j^+-U_j^-)\|_2
+               \lesssim\eta\delta_p D_j .
+\]
+With \eqref{eq:fcfirst} this proves the first line of
+\eqref{eq:fcnorms}. Estimating each graph correction
+by its size alone would leave $C\delta_p D_j$, which
+may be larger than $\eta D_j$.
+
+\subsection{Equality for the flat evolution}\label{sec:fcflat}
+
+For the rest of Proposition~\ref{prop:fcnorms} define
+\begin{equation}\label{eq:fcmultiplier}
+ M_j^\iota(\xi)=\int k(b)\exp(\mathrm i\iota d b A(\xi))\,db .
+\end{equation}
+The eigenvalues of $A$ are $0,\pm|\xi|$. In a common
+orthonormal eigenbasis the entries of the two integrated
+matrices on the diagonal are complex conjugates.
+Consequently for any $L^2$ column $Y$,
+\begin{equation}\label{eq:fcequal}
+ \|M_j^+(D_x)Y\|_2=\|M_j^-(D_x)Y\|_2\le\|Y\|_2 .
+\end{equation}
+These statements include the zero eigenvalue and all
+frequencies outside the annulus.
+
+For $t\in J^\iota$ the flat evolution integral starting
+at $t$ gives
+\[
+ \|U_j^\iota(t)-M_j^\iota(D_x)U_j(t)\|_2
+      \le 2d\sup_J\|\Psi_r\mathcal R\|_2
+      \lesssim\eta\delta_p D_j .
+\]
+Use unitarity at every intermediate time and
+\eqref{eq:fctest}. With $P_j$ in place of $\Psi_r$
+the same argument over length at most $8d$ proves
+\eqref{eq:fcshortnorm}. Moreover
+$\|M_j^\iota(\xi)-I_3\|\lesssim d|\xi|$. Using the
+derivative in \eqref{eq:fccommon} we obtain
+\begin{equation}\label{eq:fcflat}
+ \|V_j^\iota(t)-M_j^\iota(D_x)(U_j(t)+C_j(t))\|_2
+       \lesssim\eta\delta_p D_j .
+\end{equation}
+At $t_m$ these two approximations use the same input
+for both signs in each case. Apply \eqref{eq:fcequal}
+and the triangle inequality to prove the second line
+of \eqref{eq:fcnorms}. This argument does not divide
+by an output norm.
+
+\subsection{The stress norm and the single spatial test}\label{sec:fcstress}
+
+The density in \eqref{eq:slicedensity} for a column $Y$
+with frame entries $Y_a$ is
+\[
+ \varrho\left(\tfrac12 e_0^0 |Y|^2-\sum_i e_i^0 Y_0Y_i\right).
+\]
+Its matrix differs from $I_3/2$ by $O(\delta_p)$
+by \eqref{eq:fcframe}. At $t_m$ the matrix is the
+same for both signs. Thus
+\begin{equation}\label{eq:fcstress}
+\begin{aligned}
+ |\mathcal E_j^+-\mathcal E_j^-|
+ &\lesssim (\|V_j^+\|_2+\|V_j^-\|_2)\\
+ &\quad\cdot\left(\big|\|V_j^+\|_2-\|V_j^-\|_2\big|
+                  +\delta_p\|V_j^+-V_j^-\|_2\right).
+\end{aligned}
+\end{equation}
+If both fields vanish the claim is immediate. Otherwise
+divide by the sum of the two square roots and use
+coercivity. This proves Proposition~\ref{prop:fcnorms}.
+
+Two further consequences will be useful. The spatial
+multiplier is
+\[
+ m_\psi(\zeta)=|\zeta|^2\int\cos(Z\cdot\zeta)\psi_0(Z)\,dZ .
+\]
+On $1/2\le r|\xi|\le2$ this gives $m_\psi(r\xi)\gtrsim1$.
+The real part of every eigenvalue in \eqref{eq:fcmultiplier}
+is at least $\cos(1/4)$ there. On any slice
+\begin{equation}\label{eq:fctestnorm}
+ \|P_j w\|_2\lesssim\|M_j^\iota(D_x)U_j\|_2\le\|U_j\|_2 .
+\end{equation}
+Also $1-|\int k(b)e^{\mathrm i b s}\,db|\lesssim s^2$
+by the real part. Hence the difference of the last two
+norms costs $C d^2\|\Delta U_j\|_2\lesssim\eta^2 D_j$
+by Plancherel and \eqref{eq:trbounds} on the differentiated
+zero integral kernel. Thus
+$\big|\|U_j^\iota\|_2-\|U_j\|_2\big|\lesssim
+(\eta^2+\eta\delta_p)D_j$ on its half.
+
+\subsection{Tests on short intervals}\label{sec:fctests}
+
+We test the estimates on exact graphs. The positive
+norm throughout the examples uses all entries with
+the mixed entries counted twice. Fix $j=1$, $r=1/2$,
+$J=[-4d,4d]$. Use real Schwartz data $(h,g)$ of fixed
+compact Fourier support and set
+\begin{equation}\label{eq:fcdata}
+ F(0)=a h,\qquad q_{\rm t}(0)=a g,\qquad a>0 .
+\end{equation}
+In each test take $\eta$ sufficiently small and
+$a(|\ell_0|+a)\le c_1\eta$ with $c_1$ small depending
+on the profiles. Section~\ref{sec:reconrealize}
+gives the smooth graph on a fixed interval about zero
+containing $J$, with $Q\ge Q_p/2$ and
+\begin{equation}\label{eq:fcsize}
+ E\simeq a,\qquad \mathcal I(J)\lesssim d a^2,\qquad
+ D_j\simeq H_\sigma\simeq a .
+\end{equation}
+Indeed use \eqref{eq:reconseries} at a fixed small
+amplitude, then reduce $a$ as in Section~\ref{sec:massleading}.
+The estimates in each fixed Sobolev order and for any
+fixed number of time derivatives follow by the solved
+system. A nonzero initial block gives the lower bounds.
+
+Write $f$ for the flat wave with data $(h,g)$ and
+$D=\partial^2 f$ for its spacetime Hessian. Use the
+expansion
+\[
+ w=a a_0 D+O(a^2),\qquad a_0=Q_p^{-1/2},
+\]
+with error $O(a^3)$ for $p=0$ by oddness in the
+amplitude. At $p=0$ the coordinate matrices $P,Y_l$ in
+\eqref{eq:projectstep} and $C_l,e^{(l)}$ in \eqref{eq:gramframe}
+are even under $q\mapsto-q$. These expansions for $w$
+hold in $L^2$ and $L^\infty$
+through fixed derivatives. For the frame, expand the
+transition products and the Gram series. The sums of
+the block supremum norms with any fixed number of
+derivatives are $O(a)$ by the higher Sobolev estimates,
+so the expansions converge absolutely at small $a$.
+
+\subsection{The pure time shift}\label{sec:fcpure}
+
+Put $P_r=\Psi_r$ and $m_1=\int b k(b)\,db>0$.
+First take $p=0$, $h=0$, with $g$ nonzero supported
+in Fourier space in $2<r|\xi|<3$ away from $\xi_1=0$.
+For $a=\eta^2$ at the midpoint,
+\begin{equation}\label{eq:fcpure}
+ (U_j^\iota)_{11}
+    =\iota d m_1 a P_r\partial_{11}g+O_{L^2}(a d^2+a^3).
+\end{equation}
+Indeed the flat $11$ entry initially vanishes and its
+time derivative is $\partial_{11}g$. The spatial
+multiplier is positive on the support by $\cos(3/4)>0$.
+The graph comparison costs $C a^3$. Thus the field
+differences across signs, as well as the differences
+from $U_j$ for each sign, can be at least $c\eta D_j$.
+The same order occurs in \eqref{eq:fcshort} by choosing
+$J=[0,4d]$ and a profile with $P_j\partial_{11}g\ne0$.
+
+If instead $h=g$ with the original support, the leading
+entry in \eqref{eq:fcpure} becomes
+$a(1+\iota d m_1)P_r\partial_{11}g$. Even the difference
+of the two norms of this single entry can therefore
+cost $c\eta D_j$. A complete column is essential in
+the second line of \eqref{eq:fcnorms}.
+
+For a full column the $\eta^2$ in the comparison of
+$\|U_j^\iota\|_2$ with $\|U_j\|_2$ is also necessary.
+For $h=0$ the initial flat Hessian in column zero is
+$(0,\partial_xg)$, with no zero mode of $A(\xi)$ on
+the support. On either nonzero mode
+\[
+ \left|\int k(b)e^{\mathrm i b s}\,db\right|^2
+ =1-s^2\int (b-m_1)^2 k(b)\,db+O(s^4) .
+\]
+Use $s=\pm d|\xi|$ and \eqref{eq:fctest} as in
+Section~\ref{sec:fcflat}. The variance is positive.
+The norm decrement is at least $c\eta^2 a$ for small
+$\eta$.
+
+\subsection{Sharpness tests for the norms}\label{sec:fcsharp}
+
+\begin{proposition}\label{prop:fcsharp}
+On each fixed allowed plane there are data
+\eqref{eq:fcdata} for which at the midpoint, for both
+signs and $a,\eta$ sufficiently small as in
+Section~\ref{sec:fctests},
+\begin{equation}\label{eq:fcsharp}
+\begin{aligned}
+ \big|\|V_j^\iota\|_2-\|U_j^\iota\|_2\big|
+      &\gtrsim \delta_p D_j,\\
+ \big|\|V_j^+\|_2-\|V_j^-\|_2\big|,\quad
+ \big|\|U_j^+\|_2-\|U_j^-\|_2\big|
+      &\gtrsim\eta\delta_p D_j .
+\end{aligned}
+\end{equation}
+For $p=0$ one can also attain
+$|\sqrt{\mathcal E_j^+}-\sqrt{\mathcal E_j^-}|
+\gtrsim\eta E^2 D_j$.
+The smallness thresholds and lower bound constants
+may depend on the fixed plane and profiles.
+\end{proposition}
+
+We first describe two conventions for the tests.
+For a signed length $v$ near zero use
+\[
+ \mathcal B_v D=\int k(b) P_r D(v b)\,db.
+\]
+Write $U(v)=\mathcal B_v w$ and $V(v)$ for the graph
+average at $P=(0,x)$ with $\vartheta=(v b/r,Z)$,
+using \eqref{eq:thinvolume} and the corresponding
+quotient. Thus $v=\iota d$ gives the desired values.
+In this representation the kernel in $db\,dZ$ uses
+$k(b)$, $\psi(Z)-\alpha(v)\psi_0(Z)$ and $\mathfrak J$.
+It is regular even at $v=0$.
+
+For fixed profiles the expansions in $a$ have remainders
+in $L^2_x$ through one $v$ derivative, uniformly near
+zero. Indeed the inverse of \eqref{eq:fcrows} near
+$(v b,r Z)$ is smooth in $a,v$ by \eqref{eq:thinvolume}
+on the fixed interval of existence. Its required derivatives
+are bounded by the smooth estimates following
+\eqref{eq:fcsize}. For $L^2_x$ use local suprema of the
+field derivatives over fixed boxes about $(0,x)$,
+bounded in $L^2_x$ by Sobolev on larger boxes and
+integration in $x$.
+
+\subsection{The quadratic term on a tilted plane}\label{sec:fcvariation}
+
+For the second convention we compute spatial integrals
+first as means of periodic functions of $x^1$. To realize
+them on the whole plane multiply the two initial profiles
+by $\chi_*(x/L)$, where $\chi_*$ is nonnegative Schwartz
+with compact Fourier support and is nonzero. One can
+square a real function to make this choice. Divide the
+integrals by $L^2$ and let $L$ tend to infinity before
+fixing a large finite $L$ for the data.
+
+For a product of degree $k$ in the linear profiles,
+with derivatives and fixed smooth spatial multipliers,
+the limit is the periodic mean times $\int\chi_*^k$.
+Indeed each input is a finite sum of modulated envelopes.
+A multiplier acting on one product can be evaluated at
+the sum of its frequencies up to $o(1)$ in the scaled
+variable $x/L$, in $L^2$ and $L^\infty$ by Fourier
+inversion and Plancherel on compact supports. This works
+also for zero output. The nonconstant final harmonics
+integrate to zero in the limit. All spatial block sums
+in this calculation have a bounded number of terms.
+
+Take $p\ne0$ and put $\mathcal V=U_0^\alpha\partial_\alpha$
+with $U_0=m^{-1}\ell$. Write
+$F=a f+a^2 f_2+O(a^3)$. The equation gives
+\[
+ \square_m f_2=2\partial^\alpha f\,\partial_\alpha(\mathcal V f)
+           =\square_m(f\mathcal V f),
+\]
+raising by $m$. Indeed the first variation of $H_q$
+is $-U_0\otimes(df)^\sharp-(df)^\sharp\otimes U_0$.
+Consequently $D_2=\partial^2(f_2-f\mathcal V f)$
+is also a flat wave Hessian. Since
+$e=I_3-a U_0\otimes df+O(a^2)$ and
+$a_q=a_0(1-a\mathcal V f)+O(a^2)$, the two frame
+slots in \eqref{eq:reconmaps} give
+\begin{equation}\label{eq:fcvariation}
+ w/a_0=a D+a^2(D_2+f\mathcal V D)+O(a^3).
+\end{equation}
+
+\subsection{The two quadratic coefficients}\label{sec:fcquadratic}
+
+From \eqref{eq:projectstep} and \eqref{eq:gramframe},
+$\widehat e=I_3-U_0\otimes s_j(P)+O(a^2)$. Hence
+\[
+ r\vartheta=R-P+a U_0(f(R)-f(P))+O(a^2),\qquad
+ \mathfrak J=1+O(a^2)
+\]
+by \eqref{eq:fcrows} and \eqref{eq:thinvolume}.
+The quotient is $O(a^2)$. Inverting the first formula
+subtracts the displacement at $R=(v b,x+rZ)$.
+With $D_v=\mathcal B_v D$ we obtain
+\begin{equation}\label{eq:fcquadratic}
+\begin{aligned}
+ U(v)/a_0 &= a D_v+a^2(\mathcal B_v D_2+Y_U(v))+O(a^3),\\
+ V(v)/a_0 &= a D_v+a^2(\mathcal B_v D_2+Y_V(v))+O(a^3),\\
+ Y_U(v)&=\mathcal B_v(f\mathcal V D),\qquad
+ Y_V(v)=h\,\mathcal B_v(\mathcal V D).
+\end{aligned}
+\end{equation}
+In particular both errors allow one $v$ derivative.
+The norms of the flat part
+$\mathcal B_v(aD+a^2 D_2)$ agree at $v$ and $-v$ by
+\eqref{eq:fcequal}, since each column solves the flat
+system.
+
+For $Y=Y_U,Y_V$ write $I_Y(v)=\langle D_v,Y(v)\rangle$
+with all entries paired using $dx$. Then the cubic
+contribution to the squared norm difference between
+$d$ and $-d$ is
+\[
+ 4 a_0^2 a^3 d\,I_Y'(0)+O(a^3d^2+a^4 d),
+\]
+including the error from \eqref{eq:fcquadratic}.
+For the squared norm of $V(v)$ minus that of $U(v)$
+at $v=\pm d$ the corresponding expression is
+$2a_0^2 a^3(I_{Y_V}(0)-I_{Y_U}(0))+O(a^3 d+a^4)$.
+
+\subsection{Two spatial harmonics}\label{sec:fcharmonics}
+
+Choose a spatial axis so that $\mathcal V=\tau_0\partial_t+
+\tau_1\partial_1$ with $\tau_0\tau_1\ge0$. This only
+chooses the direction of the profiles, with the given
+cutoffs kept fixed. Use periodic data, with primes here
+denoting $x^1$ derivatives,
+\[
+ H=h''=\cos x^1+\cos(2x^1)+\sin(2x^1),\qquad
+ g=\nu h',\qquad \nu=1/2,
+\]
+taking $h$ of mean zero. At time zero the nontrivial
+two by two blocks are
+\[
+ D=L H,\quad \partial_t D=N H',\quad
+ L=\begin{pmatrix}1&\nu\\ \nu&1\end{pmatrix},\qquad
+ N=\begin{pmatrix}\nu&1\\ 1&\nu\end{pmatrix}.
+\]
+Thus $\mathcal V D=B H'$ and
+$\mathcal V\partial_tD=B_1 H''$, where
+$B=\tau_0 N+\tau_1 L$, $B_1=\tau_0 L+\tau_1 N$.
+Write $L:B=\sum_{a,b}L_{ab}B_{ab}$ and use
+$\langle\cdot\rangle$ for periodic mean. Put
+\[
+ J_1=\langle P_r H\,P_r(h'H')\rangle,\quad
+ J_2=\langle H(P_rH)^2\rangle,\quad
+ J_3=\langle P_rH\,[h\partial_1,P_r]H\rangle .
+\]
+In the mean convention the three coefficients are
+\begin{equation}\label{eq:fcharmonics}
+\begin{aligned}
+ I_{Y_U}'(0)/m_1&=(\nu L:B-N:B)J_1,\\
+ I_{Y_V}'(0)/m_1&=\tfrac12(N:B)J_2,\\
+ I_{Y_V}(0)-I_{Y_U}(0)&=(L:B)J_3 .
+\end{aligned}
+\end{equation}
+Indeed $N:B=L:B_1$. In the first line integrate the
+derivative of $P_rH$ by parts, canceling the term with
+$hH''$. In the second combine the two terms into
+$(N:B)\langle h\,\partial_1(P_rH\,P_rH')\rangle$
+and integrate twice. The last line follows by subtraction.
+
+\subsection{Nonvanishing of the three means}\label{sec:fcmeans}
+
+Let $\omega$ denote the chosen direction,
+$\gamma_n=m_\psi(n r\omega)$. Multiplication gives
+\begin{equation}\label{eq:fcmeans}
+\begin{aligned}
+ J_1&=\gamma_2^2/4-5\gamma_1^2/8,\\
+ J_2&=(\gamma_1^2+2\gamma_1\gamma_2)/4,\\
+ J_3&=(\gamma_1-\gamma_2)(\gamma_1+\gamma_2/2)/2 .
+\end{aligned}
+\end{equation}
+For example, in $J_1$ the projections of $h'H'$ against
+$\cos x^1$ and $\cos(2x^1)+\sin(2x^1)$ have means
+$-5/8$ and $1/4$. In $J_3$ only products that change
+the frequency magnitude contribute. Since $r=1/2$,
+$\gamma_1>0$ and $\gamma_2/\gamma_1\ge4\cos(1/4)$.
+Thus all three means are nonzero. Moreover
+\[
+\begin{aligned}
+ \nu L:B-N:B&=2(\nu^2-1)(\tau_0+\nu\tau_1),\\
+ N:B&=2(1+\nu^2)\tau_0+4\nu\tau_1,\\
+ L:B&=4\nu\tau_0+2(1+\nu^2)\tau_1 .
+\end{aligned}
+\]
+All have magnitude comparable to $|p|$ by the choice
+of axis and \eqref{eq:chart}.
+
+Pass to the whole plane as in Section~\ref{sec:fcvariation}
+with degree three. Fix the envelope radius sufficiently
+large that the three coefficients remain nonzero.
+Both norms are comparable to $a$ since $P_rD(0)\ne0$.
+Divide the differences of squares by the corresponding
+sums and use \eqref{eq:fcsize}. This proves
+\eqref{eq:fcsharp} for $p\ne0$. For purely spatial tilt
+one may take $a=c_2\sqrt\eta$ with $c_2>0$ small.
+Then $\eta=o(\delta_p)$, ruling out a bound by
+$C\eta D_j$ in the first line even for the difference
+of norms.
+
+\subsection{A horizontal plane}\label{sec:fchorizontal}
+
+For $p=0$ the linear change in the chord vanishes.
+The following test detects the $E^2$ in $\delta_p$.
+Take the flat solution in the mean convention with
+$S=x^1+t$, $\underline S=x^1-t$ and
+\[
+ df=A(S)\,dS+B(\underline S)\,d\underline S,\qquad
+ A=\sin(\lambda S),\quad
+ B=\epsilon(\sin(\lambda \underline S)+\cos(\lambda \underline S)) .
+\]
+Here $\lambda r=2.1$, $\epsilon>0$ is small and fixed
+below. Use mean zero primitives for the height. Write
+$H=A'$ and $G=B'$ with primes on functions denoting
+ordinary derivatives. Take the two initial profiles
+from this solution, multiplying each by the envelope
+of Section~\ref{sec:fcvariation}. For all sufficiently
+large envelope radii they are supported in $|\xi|>2/r$.
+
+At $P=(0,x)$ the slope blocks through $j$ vanish
+exactly. Hence $r\vartheta=R-P$ and the volume factor
+is $\varrho(R)$, for every amplitude. Put
+$P_0^\psi Y=\int\psi_0(Z)Y(x+rZ)\,dZ$. At signed length
+zero the averaged field and its first derivative are
+the value and $m_1$ times the time derivative at $s=0$
+of the spatial expression
+\begin{equation}\label{eq:fchorizontal}
+ P_r(\varrho w)
+     -\frac{P_r\varrho}{P_0^\psi\varrho}P_0^\psi(\varrho w).
+\end{equation}
+Indeed each averaged factor has this derivative rule,
+which passes through products and quotients. For $U(v)$
+the corresponding expression is $P_r w$.
+
+At the carrier $m^{-1}(df,df)=-(A-B)^2+(A+B)^2=4AB$,
+so $\varrho=1+2a^2AB+O(a^4)$. Also
+\begin{equation}\label{eq:fchframe}
+ e=I_3-\tfrac12 a^2(df)^\sharp\otimes df+O(a^4).
+\end{equation}
+All linear blocks are scalar multiples of $df$ by evenness
+at the two frequencies. Thus the ordered quadratic
+product of \eqref{eq:projectstep} with the Gram correction
+reduces to half the ordinary product. In fact for block
+weights $c_l$ with $\sum_l c_l=1$ the factor is
+$\sum_l c_l\sum_{k\le l}c_k-\tfrac12\sum_l c_l^2=1/2$.
+
+\subsection{The cubic residual at the carrier}\label{sec:fccubic}
+
+Write $F=a f+a^3 f_3+O(a^5)$ and
+$w=a D+a^3 W_3+O(a^5)$.
+Since $\square_m f_3=\partial^\alpha f\partial^\beta f\,
+\partial_{\alpha\beta}f$, in the two null variables
+\[
+ \partial_S\partial_{\underline S} f_3=B^2 H+A^2G .
+\]
+The arrays $dS^2$ and $d\underline S^2$ are orthogonal
+for the positive component pairing, each of squared
+length four. The coefficient on $dS^2$ in $W_3$ equals
+$\partial_S^2 f_3-4ABH$ by \eqref{eq:fchframe} and
+$a_q=1-2a^2 AB+O(a^4)$. Applying
+$\partial_t-\partial_1=-2\partial_{\underline S}$
+gives
+\begin{equation}\label{eq:fccubic}
+ (\partial_t-\partial_1)(W_3)_{SS}
+             =-2 B^2 H'+4 A G H .
+\end{equation}
+On $d\underline S^2$ the corresponding residual is
+$(\partial_t+\partial_1)(W_3)_{\underline S\underline S}
+ =2 A^2 G'-4B H G$.
+
+For the $SS$ component let $C_U,C_V$ denote the cubic
+coefficients of the two spatial expressions at time $s$.
+From \eqref{eq:fchorizontal},
+\begin{equation}\label{eq:fcquotient}
+\begin{aligned}
+ C_U&=P_r((W_3)_{SS}),\\
+ C_V&=C_U+2P_r(ABH)-2P_r(AB)P_0^\psi H,\\
+ (\partial_t-\partial_1)C_V
+    &=-2P_r(B^2 H')+4P_r(AG)P_0^\psi H .
+\end{aligned}
+\end{equation}
+Thus the density cancels the $4P_r(AGH)$ in the
+residual for $C_U$. The quotient supplies a different
+term of the same order in $\epsilon$.
+
+\subsection{The fourth order terms in the norms}\label{sec:fcfourth}
+
+In this test set $n_l=\int\psi_0(Z)\cos(l\lambda r Z_1)\,dZ$,
+$\gamma_l=(l\lambda r)^2 n_l$ for $l=1,2$. Both $n_l$
+are positive. At zero signed length the derivative of
+the squared norm has no quadratic term, by flat evolution.
+For $U,V$ respectively its coefficient at $a^4$ divided
+by $8m_1$ in the periodic mean is
+\[
+ \langle P_r H\,(\partial_t-\partial_1) C_{U,V}\rangle
+                   +O(\epsilon^2).
+\]
+Indeed $\partial_t H=\partial_1H$, so we can move
+the spatial derivative in the mean onto the cubic term.
+The other null square pairs a linear term of order
+$\epsilon$ with a residual of order $\epsilon$.
+Let $K_0=\epsilon\lambda^3/8$. By \eqref{eq:fccubic}
+and \eqref{eq:fcquotient} the two values are
+\begin{equation}\label{eq:fcfourth}
+ -4K_0\gamma_1^2+O(\epsilon^2),\qquad
+ 4K_0\gamma_1\gamma_2 n_1+O(\epsilon^2).
+\end{equation}
+For the first use self-adjointness of $P_r$ and
+$\langle\cos^2(\lambda x^1)\sin^2(\lambda x^1)\rangle=1/8$.
+For the second, $P_r(AG)$ at time zero is
+\[
+ \tfrac12\epsilon\lambda\gamma_2
+  \big(\sin(2\lambda x^1)+\cos(2\lambda x^1)\big).
+\]
+
+At zero signed length the coefficient of $a^4$ in
+$\|V(0)\|_2^2-\|U(0)\|_2^2$ is
+\begin{equation}\label{eq:fcgap}
+ 16\left\langle P_r H\,\big(P_r(ABH)-P_r(AB)P_0^\psi H\big)\right\rangle
+       +O(\epsilon^2)
+ =2\epsilon\lambda^2(\gamma_1^2+\gamma_1\gamma_2 n_1)
+       +O(\epsilon^2).
+\end{equation}
+Here the cosine of twice the frequency in $P_r(AB)$
+has the opposite sign to that in $P_r(AG)$.
+
+\subsection{The change in the stress norm}\label{sec:fcmasssharp}
+
+For the stress norm the matrix in Section~\ref{sec:fcstress}
+is taken at the common center. By \eqref{eq:fchframe},
+\[
+ \varrho e_0^0=1+\tfrac12 a^2(A+B)^2+O(a^4),\qquad
+ \varrho e_1^0=\tfrac12 a^2(A^2-B^2)+O(a^4).
+\]
+On $dS^2$ the quadratic correction to the density is
+$\tfrac12 B(A+B)$ times the squared length. The two
+null arrays remain orthogonal in this pairing because
+of the positive sum in the column index. Thus the
+coefficient at $a^4$ in the derivative of the mass
+at zero signed length is
+\begin{equation}\label{eq:fcmasssharp}
+\begin{aligned}
+ 4m_1\big(4K_0\gamma_1\gamma_2 n_1+
+       \langle AB\,P_r H\,P_r H'\rangle\big)+O(\epsilon^2)
+   &=4m_1 K_0\gamma_1^2(16 n_2-1)+O(\epsilon^2).
+\end{aligned}
+\end{equation}
+Indeed the mean is $-K_0\gamma_1^2$ and
+$n_2\ge\cos(1.05)>1/16$.
+
+Choose $\epsilon$ small and then fix the envelope
+radius large. The periodic calculations pass to the
+whole plane with degree four. Only jets at time zero
+are used. The cubic height has zero data, with its
+second and third time derivatives there given by its
+inhomogeneous flat equation and one time derivative.
+All resulting terms are products of linear jets and
+fixed multipliers, including the finitely many linear
+frame blocks. Thus the argument of Section~\ref{sec:fcvariation}
+applies without assuming any one-dimensional symmetry
+of the localized graph.
+
+The odd field expansions give squared norm errors
+$O(a^6)$ through one signed length derivative. Differences
+between $d$ and $-d$ therefore have errors
+$O(a^6d+a^4d^2)$ after the leading terms. At either
+sign the error after \eqref{eq:fcgap} is $O(a^6+a^4d)$.
+All norms are comparable to $a$. This proves
+Proposition~\ref{prop:fcsharp} on the horizontal plane.
+
+\subsection{The next bound from a single face}\label{sec:fcnext}
+
+The lower bounds at the one fixed index also apply
+to the weighted estimates by \eqref{eq:fcsize}.
+In the tilted example the stress density at the center
+can affect the cubic coefficient in the difference of
+squared norms. We have proved a lower bound for the
+stress difference only on the horizontal plane.
+
+We now have the separate comparisons needed to estimate
+$W_\sigma$ from either face. Indeed \eqref{eq:fcflat}
+and \eqref{eq:fctestnorm} give on $J^\iota$
+\[
+ \|P_jw(t)\|_2\lesssim\|V_j^\iota(t)\|_2+\delta_p D_j,\qquad
+ \|V_j^\iota(t)\|_2\le\|U_j(t)\|_2+C\delta_p D_j .
+\]
+There is no error of size $\eta D_j$ independent of
+the plane perturbation in this comparison. In passing
+between the two halves the third line of \eqref{eq:fcnorms}
+controls the square roots at their common time.
+
+For $t_0$ either face, let $E_{\sigma,0}=\|q(t_0)\|_{H^{1+\sigma}}$
+as in Section~\ref{sec:reconstruction}. The next estimate
+to prove under the same smooth assumptions is
+\begin{equation}\label{eq:fcnext}
+ W_\sigma\lesssim E_{\sigma,0}
+            +\big(\delta_p+\mathcal I(J)^{1/2}\big)H_\sigma .
+\end{equation}
+The mass bound \eqref{eq:tfenergy} is available separately
+on each half. One must compare the two traces, account
+for the ball and the shorter intervals, and then use
+\eqref{eq:reconface} with a small integrated norm.
+Control of that integrated norm from the data remains
+a further step.

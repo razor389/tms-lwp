@@ -1,0 +1,167 @@
+\section{The Cauchy problem}\label{sec:intro}
+
+Let $\phi$ be a real function of $(t,x)\in I\times\mathbb R^2$.
+Write $m=\operatorname{diag}(-1,1,1)$ and, for a covector $V$, set
+\[
+ Q(V)=1+m^{-1}(V,V),\qquad
+ \mathcal J^\alpha(V)=Q(V)^{-1/2}m^{\alpha\beta}V_\beta .
+\]
+We consider the timelike minimal graph equation
+\begin{equation}\label{eq:graph}
+ \partial_\alpha\mathcal J^\alpha(d\phi)=0,\qquad
+ Q(d\phi)>0,\qquad \phi[0]=D .
+\end{equation}
+Here $\phi[t]=(\phi,\partial_t\phi)(t)$ denotes the ordinary
+Cauchy data. We write $\cH^s=H^s(\mathbb R^2)\times H^{s-1}(\mathbb R^2)$
+with the sum norm. In particular $s$ measures the regularity of the height.
+
+\begin{theorem}[Local well-posedness, proposed]\label{thm:cauchy}
+Let $s\ge7/3$, $D=(\phi_0,\phi_1)\in\cH^s$ and
+$P=(\phi_1,\partial_x\phi_0)$. Suppose
+\begin{equation}\label{eq:data}
+ \|P\|_\infty\le A,\qquad Q(P)\ge q_*>0,\qquad
+ \|P\|_{\dot H^{4/3}}\le M .
+\end{equation}
+There is a constant $0<c=c(A,q_*)\le1$, independent of $s$,
+such that, for $R=c(1+M)^{-3}$ and $I_R=[-R,R]$,
+\eqref{eq:graph} admits a solution with
+\begin{equation}\label{eq:regularity}
+ Q(d\phi)\ge q_*/2,\qquad
+ \phi\in C(I_R,H^s)\cap C^1(I_R,H^{s-1})\cap C^2(I_R,H^{s-2}).
+\end{equation}
+The data map is continuous at $D$ in these spaces on the same interval.
+
+Uniqueness holds among distributional solutions with ordinary
+pairs locally bounded in $L^\infty_t\cH^{7/3}_x$ up to the time
+faces, $Q>0$ almost everywhere and $\mathcal J(d\phi)$ locally
+integrable in the interior. Such pairs have canonical weakly
+continuous local traces in $\cH^{7/3}$ and strongly continuous
+traces at every lower order. Agreement of two pairs on a ball
+$B(x_0,r)$ at time $t_0$ propagates to $B(x_0,r-|t-t_0|)$
+in either time direction for $|t-t_0|<r$, provided the first
+graph stays strictly timelike on the region of comparison.
+\end{theorem}
+
+Local spatial statements use smooth cutoffs inside the common
+domain. For the assertion on balls it suffices that for each
+$|t-t_0|<r'<r$ the graphs be defined in a relative neighborhood
+of the closed truncated cone of radii $r'-|\tau-t_0|$ between
+$t_0$ and $t$, including its time faces.
+
+The scaling $\phi\mapsto R^{-1}\phi(Rt,Rx)$ leaves the size
+of the slope invariant and multiplies its homogeneous $H^{4/3}$
+norm by $R^{1/3}$. This accounts for the exponent in $R$.
+The proposed theorem includes $s=19/8$. We make no assertion
+of sharpness of $7/3$.
+
+\subsection{Stability at half a derivative}\label{sec:stability}
+Write $D_x=-i\partial_x$ and $\langle\xi\rangle=(1+|\xi|^2)^{1/2}$.
+For $J\subset I_R$ set
+\begin{equation}\label{eq:norms}
+\begin{aligned}
+ W_R(f,v)&=\|\langle RD_x\rangle^{1/2}f\|_2+
+                  R\|\langle RD_x\rangle^{-1/2}v\|_2,\\
+ S(J)&=L^{20/3}_J L^5_x,\qquad S_0(J)=L^8_J L^{14/3}_x .
+\end{aligned}
+\end{equation}
+All function norms use $dt,dx$, with time outermost, unless a
+geometric measure is displayed.
+
+\begin{proposition}[Stability, proposed]\label{prop:stability}
+Consider the solutions in Theorem~\ref{thm:cauchy} for two
+data sets in $\cH^s$, $s\ge7/3$, satisfying \eqref{eq:data} with
+common bounds. Write $\Delta$ for the first minus the second.
+With the same
+choice of $c$ sufficiently small, for every closed interval
+$J\subset I_R$ with $0<h=|J|/R\le1$ we have
+\begin{equation}\label{eq:scaled}
+\begin{aligned}
+ &\sup_{t\in I_R} W_R(\Delta\phi[t])
+       +R^{9/20}h^{-1/20}\|\Delta\phi\|_{S(J)}\\
+ &\qquad+R^{25/56}h^{-3/56}\|\Delta\phi\|_{S_0(J)}
+       \lesssim_{A,q_*} W_R(\Delta D).
+\end{aligned}
+\end{equation}
+\end{proposition}
+
+Under the same hypotheses and for the same intervals $J$,
+a separate proposed strengthening is
+\begin{equation}\label{eq:ordinary}
+\begin{aligned}
+ &\sup_{t\in I_R}\|\Delta\phi[t]\|_{\cH^{1/2}}
+                  +|J|^{-1/20}\|\Delta\phi\|_{S(J)}\\
+ &\qquad+|J|^{-3/56}\|\Delta\phi\|_{S_0(J)}
+       \lesssim_{A,q_*}\|\Delta D\|_{\cH^{1/2}} .
+\end{aligned}
+\end{equation}
+Sections~\ref{sec:general} and~\ref{sec:ordinarybounds} prove
+\eqref{eq:scaled} and \eqref{eq:ordinary} uniformly in $R$.
+Section~\ref{sec:weighted} gives the sharp loss at order zero.
+Sections~\ref{sec:densities} and~\ref{sec:second} classify the second data with no loss.
+
+\subsection{Plan of the argument}\label{sec:plan}
+The main estimate on a given smooth graph concerns
+the slope $q$ after subtracting and normalizing an affine plane.
+With the spatial projections of Section~\ref{sec:scales}, put
+\[
+ B(t)^2=\sum_{j\ge0}2^j\|P_j q(t)\|_\infty^2,\qquad
+ \mathcal I(K)=\int_K B(t)^2\,dt .
+\]
+For $0<|I|\le1$, $t_0$ either face of $I$ and sufficiently small
+initial norm, we prove
+\begin{equation}\label{eq:goal}
+ \sup_I\|q(t)\|_{H^{4/3}}+
+ \sup_{K\subset I,\ |K|>0}|K|^{-1/3}\mathcal I(K)^{1/2}
+       \lesssim\|q(t_0)\|_{H^{4/3}},
+\end{equation}
+where $K$ ranges over closed intervals.
+
+At frequency $\lambda$ the comparison wave will be constructed
+on intervals on which both time and the integral of $B^2$ are
+at most $\delta\lambda^{-1/3}$. Cutting at that mass of
+$(1+B^2)dt$ gives at most $1+\delta^{-1}\lambda^{1/3}(|I|+\mathcal I(I))$
+pieces. Adding fourth powers costs $\lambda^{1/12}$ on a unit
+interval with bounded $\mathcal I(I)$. Together with the local
+$L^4_tL^\infty_x$ cost $\lambda^{3/4}$, this gives
+$\lambda^{5/6}$. The difference $4/3-5/6=1/2$ is precisely
+the weight in the square sum defining $B$.
+
+To use this count, one needs to transfer a scalar estimate to
+the Codazzi equations and propagate a square sum from one time
+face. We form an orthonormal frame by successive projections.
+We use this frame to project chords of the immersion.
+Estimate \eqref{eq:goal} gives a common smooth lifespan.
+The normal Jacobi equation gives stability in $\cH^{1/2}$.
+The smooth comparisons give a continuous extension near a plane.
+The momentum equation then gives uniqueness in one chart.
+The general problem still requires localization.
+
+Sections~\ref{sec:fixed} and~\ref{sec:traces} give fixed-time
+bounds under phase hypotheses. Sections~\ref{sec:coarse}--\ref{sec:error}
+verify them and estimate the wave error.
+Sections~\ref{sec:angles}--\ref{sec:packets} prove the angular
+and spacetime estimates and test sharpness.
+Sections~\ref{sec:frame} and~\ref{sec:current} construct the
+frame and estimate the energy of one-forms.
+Sections~\ref{sec:immersionchord} and~\ref{sec:formaverage}
+control the chord, the mass of a profile and the divergence
+and curl of an average. Sections~\ref{sec:frozen} and~\ref{sec:recovery}
+recover a spatial test first in a constant frame and then
+on the graph. Sections~\ref{sec:projection} and~\ref{sec:scalartrace}
+compare projected averages with a fixed profile and match
+its trace to scalar wave data. Sections~\ref{sec:oneforms}
+and~\ref{sec:exactwaves} prove the spacetime estimate for
+projected one-forms and test it on exact waves.
+Section~\ref{sec:reconstruction} estimates the initial frame
+components and recovers graph derivatives.
+Sections~\ref{sec:src} and~\ref{sec:translations} estimate
+source increments and translations. Sections~\ref{sec:thin}--\ref{sec:thincomm}
+treat thin averages and their commutators. Section~\ref{sec:thinforms}
+estimates their sources and the variation of their energies.
+Sections~\ref{sec:facecomparison}--\ref{sec:initialbounds} prove \eqref{eq:goal} by grid recovery.
+Sections~\ref{sec:smoothgraphs}--\ref{sec:ordinaryorders} give smooth existence
+and stability. Section~\ref{sec:limits} tests the range of trace orders.
+Sections~\ref{sec:truncations} and~\ref{sec:extension} construct
+the limit of smooth solutions in one chart.
+Sections~\ref{sec:comparison}--\ref{sec:assembly} treat comparison,
+contact and general data.

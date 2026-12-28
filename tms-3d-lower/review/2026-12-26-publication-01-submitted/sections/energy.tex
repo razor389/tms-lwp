@@ -1,0 +1,211 @@
+\section{Energy on the original slices}\label{sec:energy}
+
+We use the same current for a scalar gradient, for a column of
+$\Theta$ and for a frequency localized error. The last two forms
+can have nonzero curl, including its mixed time components.
+A point of the estimate below is that a finite energy at one
+time suffices. This permits its use before global integrability
+of the differentiated field has been proved.
+
+\subsection{Divergence and curl}\label{subsec:current}
+
+Assume \eqref{eq:smooth-class}, and let $e$ be the frame of
+Proposition~\ref{prop:frame}. For a one-form $G$ set
+\[
+ \widehat G=(G(e_a))_{a=0}^3,\qquad
+ \mathscr L G=(f,\Omega)=(\bD^\alpha G_\alpha,dG).
+\]
+Here the hat denotes frame components. For a real form write
+\begin{equation}\label{eq:stress}
+ S=G\otimes G-\tfrac12\bg H(G,G),\qquad
+ \mathfrak j^\alpha=-S^\alpha{}_\beta e_0^\beta,\qquad
+ \mathcal E(t)=2\int_{\Sigma_t} S(T,e_0)\,d\mu_g .
+\end{equation}
+For complex forms or finite arrays add the stresses of the
+real components, using Euclidean array lengths inside all norms.
+
+\begin{lemma}\label{lem:energy}
+Suppose $G$ is locally $C^1$ up to the faces, $G(s)\in L^2_x$
+for some $s\in J$, and $\mathscr L G\in L^1_J L^2_x$.
+Then $G\in C(J,L^2_x)$ and
+\begin{equation}\label{eq:energy}
+ \sup_J\|G(t)\|_2\lesssim
+ e^{C\mathcal I(q,J)}\big(\|G(s)\|_2+\|\mathscr L G\|_{L^1_J L^2_x}\big).
+\end{equation}
+For the interval $I$ between $t,t'\in J$, in either order,
+\begin{equation}\label{eq:unit}
+ \begin{aligned}
+ \|\widehat G(t)\|_2
+ &\le\|\widehat G(t')\|_2+
+ C(\delta_p+\mathcal I(q,I))\sup_I\|G\|_2\\
+ &\quad+C\|\mathscr L G\|_{L^1_I L^2_x}.
+ \end{aligned}
+\end{equation}
+The constants are independent of the number of forms.
+\end{lemma}
+
+\begin{proof}
+Metric compatibility and zero torsion imply
+$\bD^\alpha S_{\alpha\beta}=fG_\beta+G^\alpha\Omega_{\alpha\beta}$.
+Thus, per column,
+\begin{equation}\label{eq:divergence}
+ \varrho^{-1}\partial_\alpha(\varrho\mathfrak j^\alpha)
+ =-fG(e_0)-G^\alpha e_0^\beta\Omega_{\alpha\beta}
+               -S^\alpha{}_\beta\bD_\alpha e_0^\beta .
+\end{equation}
+Write $D=2\varrho\mathfrak j^0$, $V=2\varrho\mathfrak j^{\rm sp}$
+and $W=\partial_t D+\partial_i V^i$. Summing the identities and
+using \eqref{eq:frame-control} gives
+\[
+ |W|\lesssim B^2|G|^2+|G||\mathscr L G|,\qquad
+ D\,dx=2S(T,e_0)\,d\mu_g .
+\]
+The face sign follows from $n\mathfrak j^0=-\bg(T,\mathfrak j)$.
+For positivity write $e_0=\eta T+v E_1$ in a slice orthonormal
+basis, $\eta=\sqrt{1+v^2}$, $v\ge0$. With $h=G(T)$, $h_i=G(E_i)$,
+\[
+ 2S(T,e_0)=\tfrac12(\eta+v)(h+h_1)^2+
+       \tfrac12(\eta-v)(h-h_1)^2+\eta(h_2^2+h_3^2).
+\]
+In particular $D\simeq |G|^2$ by \eqref{eq:frame-first}.
+In the $e$ frame, for $z_a=G(e_a)$,
+$2\mathfrak j=|z|^2 e_0-2z_0\sum_{i=1}^3 z_i e_i$.
+Since $2|z_0||z_{\rm sp}|\le |z|^2$, this vector is future
+causal or zero, as is the sum. Splitting along $T$ and using
+\eqref{eq:slices} gives
+\begin{equation}\label{eq:speed}
+ |V|\le (|\beta_{\rm sh}|+n\|g^{-1}\|_{\rm op}^{1/2})D\le2D,
+ \qquad \big|D-|\widehat G|^2\big|\lesssim\delta_p|G|^2 .
+\end{equation}
+The second estimate follows by taking the time component and
+using \eqref{eq:frame-first}. Speed two is used here only for
+spatial exhaustion in normalized coordinates.
+
+For $t=s+\epsilon u$, $\epsilon=\pm1$, $u\ge0$, take
+$\eta_R(u,x)=\vartheta(|x|-R+2u)$, $R>3$, with $\vartheta$
+smooth, nonincreasing, one on $(-\infty,0]$ and zero on
+$[1,\infty)$. The cutoff is constant near the origin.
+In the derivative of $M_R(u)=\int\eta_R D\,dx$, the boundary
+integrand is
+$\vartheta'(2D+\epsilon V\cdot x/|x|)\le0$ by \eqref{eq:speed}.
+Consequently, for $\zeta>0$,
+\[
+ \partial_u\sqrt{M_R+\zeta^2}\le
+ C B^2\sqrt{M_R+\zeta^2}+C\|\mathscr L G\|_2 .
+\]
+Integrate in $u$, let $\zeta$ decrease to zero and then $R$
+increase to infinity. Monotone convergence proves \eqref{eq:energy}
+at every time using only the initial finite trace.
+
+Now $W,V$ are integrable on the whole slab. Fixed spatial cutoffs
+equal to one on $B_R$ and vanishing outside $B_{2R}$ cost at most
+$C R^{-1}\int_J\|G\|_2^2\,dt$ in the flux term. Hence
+\[
+ \mathcal E(t)-\mathcal E(t')=\int_{t'}^t\int W\,dx\,dt''.
+\]
+In particular the energy is absolutely continuous. Differentiating
+$\sqrt{\mathcal E+\zeta^2}$ gives an absolute bound
+$C(B^2\|G\|_2+\|\mathscr L G\|_2)$ independent of $\zeta>0$.
+Integrate before passing to $\zeta=0$. The same majorant controls
+increments of $\sqrt{\mathcal E}$ and proves its absolute continuity.
+The second estimate in \eqref{eq:speed} gives
+$\big|\sqrt{\mathcal E}-\|\widehat G\|_2\big|\lesssim\delta_p\|G\|_2$,
+proving \eqref{eq:unit} with coefficient one at the starting face.
+
+Finally, the integral of $D$ on a fixed ball is continuous, as is
+its integral on the whole slice. At any fixed time take the ball
+so large that the remaining mass is arbitrarily small. It stays
+small at nearby times. Coercivity and local continuity then give
+strong $L^2$ continuity, including at the faces.
+\end{proof}
+
+\subsection{The differentiated and undifferentiated energies}\label{subsec:columns}
+
+Set $G^{(b)}=\Theta(\cdot,e_b)$ and $w_{ab}=\Theta(e_a,e_b)$.
+Here the parenthesized superscript is a column index.
+The variables $w_{ab}$ are scalars, whereas $G^{(b)}$ is a
+one-form. Their equations differ by a connection term.
+
+\begin{proposition}\label{prop:columns}
+Under \eqref{eq:smooth-class}, for every $s\in J$,
+\begin{equation}\label{eq:basic-energy}
+ \begin{aligned}
+ \sup_J\|w(t)\|_2&\lesssim
+     e^{C\mathcal I(q,J)}\|\partial_x q(s)\|_2,\\
+ \sup_J\|q(t)\|_2&\le (1+C\delta_p)\|q(s)\|_2.
+ \end{aligned}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The tensor $\bD\Theta$ is symmetric in all three slots and
+trace free by \eqref{eq:gauss}. Differentiation gives
+\begin{equation}\label{eq:column-source}
+ \begin{aligned}
+ \bD^\alpha G^{(b)}_\alpha
+    &=H^{\alpha\beta}\Theta(\partial_\beta,\bD_\alpha e_b),\\
+ (dG^{(b)})_{\alpha\beta}
+    &=\Theta(\partial_\beta,\bD_\alpha e_b)
+                     -\Theta(\partial_\alpha,\bD_\beta e_b).
+ \end{aligned}
+\end{equation}
+In contrast, the scalar derivative is
+\begin{equation}\label{eq:scalar-source}
+ e_c w_{ab}=(\bD_{e_c}\Theta)(e_a,e_b)
+      +\Theta(\bD_{e_c}e_a,e_b)+\Theta(e_a,\bD_{e_c}e_b).
+\end{equation}
+Contracting or antisymmetrizing in $c,a$ removes the first
+term. The second cancels only upon restoring the covector
+connection, through $G^{(b)}(\bD_{e_c}e_a)$ in the derivative
+or $G^{(b)}([e_c,e_a])$ in the curl.
+
+By \eqref{eq:solved}, \eqref{eq:connection} and \eqref{eq:frame-first},
+$|w|\simeq|\Theta|\simeq|\partial_xq|$.
+Thus these forms are in $L^\infty_J L^2_x$ by hypothesis and
+their combined source is bounded by $C B^2 |w|$.
+Apply \eqref{eq:divergence} simultaneously to the four columns.
+Their total energy satisfies $|\mathcal E'|\le C B^2\mathcal E$,
+which gives the first bound of \eqref{eq:basic-energy} in both
+directions by integration.
+
+The second bound comes directly from the area density. Subtract
+its affine Taylor polynomial, writing $c=Q_p^{-1}$ and
+\[
+ A(v)=1+m^{-1}(\ell,v),\qquad R(v)=\varrho_v-A(v).
+\]
+The inverse of \eqref{eq:chart} gives $m^{-1}(\ell,\ell)=1-c$.
+Taking the determinant of the rank two perturbation in
+\eqref{eq:coefficients} yields
+$\varrho_v^2=A(v)^2+c\,m^{-1}(v,v)$. In fact the update
+has columns $\ell+v,v$ and rows $v^T,\ell^T$ before raising
+the first index by $m^{-1}$. Hence
+\begin{equation}\label{eq:area-density}
+ R(v)=\frac{c\,m^{-1}(v,v)}{\varrho_v+A(v)},\qquad
+ R_{v_\alpha}(v)=\frac{c\,m^{\alpha\beta}v_\beta-
+                          (\ell^\sharp)^\alpha R(v)}{\varrho_v}.
+\end{equation}
+
+The vector of first derivatives of $R$ at $q$ equals
+$C_p m^{-1}P(q)/(\sqrt{Q_p}\sqrt{Q(P(q))})-\ell^\sharp$
+by the chain rule. Its coordinate divergence vanishes by
+\eqref{eq:graph}. Since $dq=0$, the density
+\[
+ \mathfrak h^\alpha=\delta^\alpha_0 R(q)-q_{\rm t} R_{v_\alpha}(q)
+\]
+therefore satisfies $\partial_\alpha\mathfrak h^\alpha=0$.
+There is no further volume factor. By \eqref{eq:area-density},
+$\varrho_q,A(q)=1+O(\delta_p)$ and
+$R(q)=c\,m^{-1}(q,q)/2+O(\delta_p)|q|^2$. It follows that
+\[
+ \mathfrak h^0=\tfrac c2|q|^2+O(\delta_p)|q|^2,\qquad
+ |\mathfrak h^{\rm sp}|\lesssim |q|^2 .
+\]
+Spatial exhaustion as above conserves $\int\mathfrak h^0\,dx$.
+Since $c$ is bounded below, this proves the second bound.
+\end{proof}
+
+These estimates control the bottom of the frequency scale.
+The difficulty in propagating fractional regularity is that a
+spatial projection commutes neither with the frame nor with the
+time component of a divergence. In particular \eqref{eq:column-source}
+cannot simply be applied to projected columns with projected sources.

@@ -1,0 +1,630 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{../../tex/krs}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Strong completion at a fixed plane}}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\title{Strong completion at a fixed plane}
+\author{}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct the continuous extension of the smooth solution
+map for small perturbations of a fixed timelike plane. We
+propagate high frequency tails through the time derivative
+and the observations on all subintervals. This gives strong
+convergence in the mass norm even on intervals shrinking
+with the approximation. At height order $8/3$ we use a
+weighted data space. The weight gives a sharp logarithmic
+improvement at short times. We pass comparison on physical
+balls for the resulting limits.
+\end{abstract}
+
+\section{Setting and statement}\label{sec:lim-setting}
+
+Write $X=(\tau,z)$ for the original coordinates,
+$m=\operatorname{diag}(-1,1,1,1)$ and
+$Q(P)=1+m^{-1}(P,P)$. Fix a covector $p=(p_0,p')$ with
+$|p|\le A_1$, $Q_p=Q(p)\ge q_1>0$. Use the chart and flux
+of \href{comparison.tex}{smooth comparison, Section 1},
+\begin{equation}\label{eq:lim-chart}
+ \begin{aligned}
+ D_p&=(I_3+p'p'^T)^{1/2},\qquad
+ \beta_p=p_0 D_p^{-2}p',\qquad n_p=\sqrt{Q_p}/\det D_p,\\
+ y&=C_pX=(t,x)=(n_p\tau,D_p(z+\beta_p\tau)),\\
+ \phi&=c_0+p\cdot X+F(C_p X),\qquad
+ q=dF,\qquad P_w=p+C_p^T w .
+ \end{aligned}
+\end{equation}
+Here $d,\partial$ act on all four chart coordinates. Put
+\begin{equation}\label{eq:lim-flux}
+ \begin{aligned}
+ H_w&=C_p(m+P_w\otimes P_w)^{-1}C_p^T,\qquad \bg=H_q^{-1},\\
+ \mathcal P(w)&=C_p Q(P_w)^{-1/2}m^{-1}P_w,\qquad
+ \partial_\alpha\mathcal P^\alpha(q)=0 .
+ \end{aligned}
+\end{equation}
+The equation is in coordinate divergence form. The chart
+preserves slices, with $T=-nH_qdt$, $n=(-H_q^{00})^{-1/2}$,
+$\partial_t=nT+n^2H_q^{0i}\partial_i$ and
+$dV_{\bg}=n\,dt\,d\mu_g=\sqrt{Q(P_q)/Q_p}\,dt\,dx$.
+The norms below use $dt,dx$ and positive component lengths.
+
+Let $I=[-1,1]$. Use the unitary spatial Fourier transform,
+$\mu_j=2^j$,
+$\mathsf S_j=\chi(-\mathrm i\partial_x/\mu_j)$,
+$\mathsf S_{-1}=0$, $P_j=\mathsf S_j-\mathsf S_{j-1}$,
+with $\chi$ smooth, real, even, equal to one on the unit ball
+and zero outside radius two. Include $j=0$. For a field $w$
+and any closed interval $K\subseteq I$ of length $h>0$ set
+\begin{equation}\label{eq:lim-blocks}
+ \begin{aligned}
+ d_j^b(w)&=\mu_j^b\sup_I\|P_j w(t)\|_2,\qquad
+ \|w\|_{X_b(I)}=\|(d_j^b(w))_j\|_{\ell^2},\\
+ Z_I(w)&=\|(\sqrt{1+j}\,d_j^{5/3}(w))_j\|_{\ell^6},\\
+ X_j(w,K)&=\mu_j\|P_j w\|_{L^2_K L^\infty_x}^2,\qquad
+ \mathcal I(w,K)=\sum_j X_j(w,K).
+ \end{aligned}
+\end{equation}
+For a trace $v$ omit the time supremum in $d_j^b(v)$ and
+write $Z(v)$ for the resulting weight. Fix the finite
+slope order $a=s-1$ and parameters
+\begin{equation}\label{eq:lim-orders}
+ a\ge5/3,\quad \gamma=\min(a-1,3/4),\quad r=1+\gamma,\quad
+ \Delta=\gamma-2/3,\quad \vartheta=2\gamma-1 .
+\end{equation}
+The data are real, $v=(F_1,\partial_x F_0)\in H^a(\mathbb R^3)$.
+An initial height modulo a constant suffices. Put $e=\|v\|_{H^r}$
+and require
+\begin{equation}\label{eq:lim-small}
+ e\le c\sqrt{\Delta}\quad(\Delta>0),\qquad
+ e+Z(v)\le c\quad(\Delta=0).
+\end{equation}
+Use the $H^a$ topology with $Z$ added only at equality.
+
+\begin{lemma}\label{lem:lim-flow}
+For one sufficiently small $c$ the smooth solution map at
+$p$ has a unique continuous extension from compatible smooth
+traces to these data. It gives a distributional solution of
+\eqref{eq:lim-flux} with $q(0)=v$, $Q(P_q)\ge3Q_p/4$ and
+\begin{equation}\label{eq:lim-regularity}
+ \begin{aligned}
+ q&\in C(I,H^a)\cap C^1(I,H^{a-1}),\\
+ \|q\|_{X_b(I)}+\|\partial q\|_{X_{b-1}(I)}
+    &\lesssim_b\|v\|_{H^b}\qquad (b=r,a),\\
+ Z_I(q)&\lesssim Z(v)\qquad(\Delta=0).
+ \end{aligned}
+\end{equation}
+For all $K$,
+\begin{equation}\label{eq:lim-mass}
+ \mathcal I(q,K)\lesssim h^\vartheta e^2+
+ \begin{cases}
+  \Delta^{-3}h^{1+6\Delta}e^6&\Delta>0,\\
+  h Z(v)^6&\Delta=0 .
+ \end{cases}
+\end{equation}
+The map is continuous in all the norms of
+\eqref{eq:lim-regularity} and in
+\begin{equation}\label{eq:lim-topology}
+ \mathcal M_\gamma(w)=
+    \sup_{K\subseteq I} h^{-\vartheta/2}\mathcal I(w,K)^{1/2}.
+\end{equation}
+If $P_0F_0\in L^2$, including this block in the initial
+topology gives continuity also in $X_{a+1}(I)$ for $F$, with
+\begin{equation}\label{eq:lim-height}
+ \|F\|_{X_{a+1}(I)}\lesssim_a\|P_0 F_0\|_2+\|v\|_{H^a},
+ \qquad F\in C(I,H^{a+1})\cap C^1(I,H^a).
+\end{equation}
+\end{lemma}
+
+Here smooth slopes belong to $H^\infty$, the intersection
+of all nonnegative integer Sobolev spaces. The threshold
+depends only on the plane bounds and fixed profiles.
+Constants marked by orders may depend on them, uniformly
+for $b=r$ in \eqref{eq:lim-regularity}. The continuity
+statements fix $p,a$. We prove Lemma 1 in Sections 2 and 3.
+Its uniqueness assertion concerns limits of smooth solutions.
+
+\section{Propagation of tails}\label{sec:lim-tail}
+
+\subsection{Slope and time derivative}\label{sec:lim-derivative}
+
+Begin with smooth solutions on $I$ from
+\href{construction.tex}{smooth construction, Lemma 4}.
+That lemma gives \eqref{eq:lim-mass} on either closed half.
+For a crossing interval split at zero, add the squared
+costs and bound each length by $h$. In particular on
+either half $\mathcal I(q,K)\le C(c^2+c^6)h^\vartheta$
+since $\Delta^{-3}e^6\le c^6$ in the strict case.
+Take $c$ small enough for mass at most one and for the
+smooth estimates below. The margin and the small slope
+ball are uniform on $I$.
+
+For $b=r,a$ and an integer $k>b$,
+\href{comparison.tex}{smooth comparison, Lemmas 1 and 3}
+gives, with brackets denoting differences at one plane,
+\begin{equation}\label{eq:lim-envelope}
+ \begin{aligned}
+ \sup_I\|[q]\|_2&\lesssim\|[v]\|_2,\\
+ d_j^b(q)^2&\lesssim_k
+  \sum_{l\le j}2^{-2(k-b)(j-l)}d_l^b(v)^2
+   +\sum_{l>j}2^{-2(1+b)(l-j)}d_l^b(v)^2 .
+ \end{aligned}
+\end{equation}
+Choose $k=2$ for $b=r$. The kernels are summable. For any
+bounded family with uniformly small $H^b$ tails at high
+frequencies, $d_j^b(q)$ has the same uniform tail property
+in $\ell^2$. Indeed for $j\ge J$, $l<J/2$ gives a
+geometrically small kernel tail. For $l\ge J/2$ use the
+full kernel on the small input tail.
+
+Here is a bound at the full derivative order, including the
+time row. By \href{construction.tex}{smooth construction, Section 1.1},
+\begin{equation}\label{eq:lim-solved}
+ \partial_t q=\mathsf A^i(q)\partial_i q,\qquad
+ \mathsf A^i(w)=
+ \begin{pmatrix}
+ -2H_w^{0i}/H_w^{00}&-H_w^{ij}/H_w^{00}\\
+ \delta_l^i&0
+ \end{pmatrix}.
+\end{equation}
+Write $\mathcal F(w)=\mathsf A^i(w)\partial_i w$,
+$s_l=\mathsf S_lq$, $s_{-1}=0$. By the uniform spatial
+kernel bound and smallness, $s_l$ and all segments between
+successive truncations stay in a fixed coefficient ball
+where $-H_w^{00}\ge1/2$. For $0\le u\le k$ integral,
+\begin{equation}\label{eq:lim-telescope}
+ \sup_I\|\partial_x^u(\mathcal F(s_l)-\mathcal F(s_{l-1}))\|_2
+    \lesssim_k \mu_l^{1+u}\sup_I\|P_lq\|_2 .
+\end{equation}
+Indeed the difference is the sum of
+$\mathsf A^i(s_l)\partial_i P_l q$ and the averaged
+coefficient differential on $P_l q$, times
+$\partial_i s_{l-1}$. Place the single displayed block
+with its derivatives in $L^2$. Every spatial derivative of
+order $v'$ on a truncated slope costs at most
+$C_{v'}\mu_l^{v'}\|q\|_\infty$ by its kernel. This proves
+\eqref{eq:lim-telescope} by the product rule, including $l=0$.
+
+Project the telescoping series in \eqref{eq:lim-solved}.
+For $j>l$ use $u=k$ and annular inversion, and for $j\le l$
+use $u=0$. Thus
+\begin{equation}\label{eq:lim-time}
+ d_j^{b-1}(\partial_t q)\lesssim_k
+   \sum_{l<j}2^{-(k+1-b)(j-l)}d_l^b(q)
+     +\sum_{l\ge j}2^{-(b-1)(l-j)}d_l^b(q).
+\end{equation}
+The series converges first for smooth data. The bound
+keeps high inputs into the ball. The spatial rows follow
+directly by the block frequency bound. This proves the
+second line of \eqref{eq:lim-regularity} and uniform tails
+of the derivative by the same split at $J/2$.
+
+\subsection{A tail uniform on every subinterval}\label{sec:lim-mass}
+
+Take $K$ in one half and use the zero face of the whole
+half in \href{counting.tex}{the counting estimates, Lemmas 1--3}
+at $\sigma=1/2$. In their notation set
+\begin{equation}\label{eq:lim-count}
+ \begin{aligned}
+ b_l(K)&=\mu_l\sup_K\|P_l q\|_2+
+                       \sum_{\alpha=0}^3\sup_K\|P_l\partial_\alpha q\|_2,\\
+ D_j(K)&=\sum_l\min(1,\mu_l/\mu_j)b_l(K),\qquad
+ c_j(K)=\mu_j^\gamma D_j(K),\\
+ C_j^2&=\sum_l2^{-|l-j|/4}d_l^r(v)^2,\qquad
+ z_j=\sqrt{1+j}\,\mu_j^{-\Delta}C_j .
+ \end{aligned}
+\end{equation}
+The propagation estimate in the proof of Lemma 3 there gives
+$c_j(K)\lesssim C_j$. In particular the $l=j$ summand
+controls every derivative block on the half. We have
+\begin{equation}\label{eq:lim-weight}
+ \begin{aligned}
+ \|C\|_{\ell^2}&\lesssim e,\qquad
+ z_j^2\le\sum_l(1+|j-l|)2^{-|j-l|/12}
+                              (1+l)d_l^{5/3}(v)^2,\\
+ \|z\|_{\ell^6}&\lesssim
+ \begin{cases}
+  \Delta^{-1/2}e & \Delta>0,\\
+  Z(v) & \Delta=0 .
+ \end{cases}
+ \end{aligned}
+\end{equation}
+Indeed $2\Delta\le1/6$ and $(1+j)/(1+l)\le1+|j-l|$.
+Use convolution on $\ell^3$ and in the strict case
+$\sup_l\sqrt{1+l}\,\mu_l^{-\Delta}\lesssim\Delta^{-1/2}$.
+Thus $C,z$ have uniformly small tails in the indicated
+spaces for a Cauchy family in the data topology. At equality
+this also bounds $Z_I(q)$ and its tails by taking $K$ equal
+to each half in turn.
+
+Write $X=\mathcal I(q,K)$. The optimized count and the
+block calculation in the proof of Lemma 2 there give for
+$j\ge1$
+\begin{equation}\label{eq:lim-block}
+ \begin{aligned}
+ X_j(q,K)&\lesssim
+ \mu_j^{-\vartheta}c_j(K)^2 N_j\log(1+\mu_jh/N_j),\\
+ 1\le N_j&\lesssim1+\mu_j^{1/3} R_j,\qquad R_j\ge0,\qquad
+ \|R\|_{\ell^{3/2}}\lesssim h^{1/3}X^{2/3}.
+ \end{aligned}
+\end{equation}
+This uses the projected slope after division by $\mu_j$,
+with both signs and the one-form transfer already included.
+For any output set $U$ define
+$g_\vartheta(y)=y^{-\vartheta}\log(1+y)$. Then
+\begin{equation}\label{eq:lim-tail}
+ \begin{aligned}
+ h^{-\vartheta}\sum_{j\in U}X_j(q,K)
+ &\lesssim \sum_{j\in U}g_\vartheta(\mu_jh) C_j^2\\
+ &\quad+h^{(1-\vartheta)/3}(h^{-\vartheta}X)^{2/3}
+                   \|(z_j)_{j\in U}\|_{\ell^6}^2 .
+ \end{aligned}
+\end{equation}
+To see this, keep $\log(1+\mu_jh)$ for the constant in
+the count. For $j=0$ use $X_0\lesssim h C_0^2$ and
+$\log(1+h)\simeq h$. The excess uses
+$1/3-\vartheta=-2\Delta$ and $\log(1+\mu_jh)\lesssim1+j$.
+Apply sequence Hölder to $\sum_{j\in U} R_jz_j^2$.
+The power after normalization is
+$1/3-\vartheta+2\vartheta/3=(1-\vartheta)/3$.
+
+The function $g_\vartheta$ is uniformly bounded for
+$1/3\le\vartheta\le1/2$. Hence for $U=\{j\ge J\}$ the
+right side goes to zero uniformly on all subintervals
+and on Cauchy families of traces. For intervals crossing zero
+add the estimates on the two parts with factors
+$(h_\pm/h)^\vartheta\le1$, omitting a part of zero length.
+The tail bound for differences follows by summing twice
+the individual bounds. At fixed $J$, Bernstein and
+\eqref{eq:lim-envelope} give
+\begin{equation}\label{eq:lim-low}
+ h^{-\vartheta}\sum_{j<J}X_j([q],K)
+ \lesssim h^{1-\vartheta}\mu_J^4\|[v]\|_2^2 .
+\end{equation}
+First take $J$ large and then take the data close. This
+proves the Cauchy assertion for \eqref{eq:lim-topology},
+including intervals depending on the two approximations.
+
+\section{The limit and its traces}\label{sec:lim-limit}
+
+\textbf{Proof of Lemma 1.}
+Use a smooth real even multiplier $\eta(\xi/N)$ with
+$0\le\eta\le1$, equal to one near zero and compactly
+supported. Applied identically to the four rows of $v$,
+it preserves compatibility, \eqref{eq:lim-small} even
+at the threshold, and reality. The given block profile
+$\chi$ need not be contractive. The smoothed traces converge
+by dominated convergence in $H^a$ and on the sixth powers
+at equality. A spatially curl-free continuous gradient has
+a $C^1$ primitive modulo a constant. Indeed mollify it, use
+integration along segments from the origin and pass locally
+uniformly in both the values and the gradients. This gives
+at most linear growth here. Thus the common cutoff may also
+act on the initial height, including its prescribed ball.
+
+For any smooth Cauchy sequence in the data topology the
+input tails used in Section 2 are uniformly small. To see
+this, compare all late terms with one fixed trace, then
+take a common tail index for that trace and the finite
+initial set. By \eqref{eq:lim-envelope} the solutions are
+Cauchy in $X_a(I)$, using the $L^2$ comparison on the
+finite blocks. The same argument with \eqref{eq:lim-weight}
+works in $Z_I$ at equality. Finite overlap, sum one and
+Plancherel give
+\[
+ \sup_I\|w\|_{H^b}\lesssim_b\|w\|_{X_b(I)} .
+\]
+Thus the solutions converge in $C(I,H^a)$ to some $q$,
+also uniformly in $t,x$ since
+$\langle\xi\rangle^{-5/3}\in L^2_\xi$. For example, the
+finite sums of the blocks converge in the indicated norms
+to the corresponding blocks of $q$, and the infinite tails
+inherit the bounds by finite partial sums.
+
+For the time row use \eqref{eq:lim-solved}. On the fixed
+coefficient ball
+\begin{equation}\label{eq:lim-timediff}
+ \sup_I\|[\mathcal F(q)]\|_2
+ \lesssim \sup_I\|\partial_x[q]\|_2+
+       \sup_I\|[q]\|_\infty\sup_I\|\partial_x q^0\|_2 .
+\end{equation}
+Consequently the derivatives are Cauchy on the finite
+blocks too. Equation \eqref{eq:lim-time} then gives
+convergence in $X_{a-1}(I)$. Integrating in time gives
+$q\in C^1(I,H^{a-1})$ with the asserted derivative and
+$q(0)=v$. The spatial derivatives have the same convergence
+directly. For each fixed $K$ and block, convergence in
+$C(I,L^2)$ gives convergence of that observation by
+Bernstein. Pass to finite sums, then all blocks, in the
+Cauchy bound of Section 2. Its uniformity in $K$ gives
+convergence in \eqref{eq:lim-topology}. The bounds in
+\eqref{eq:lim-regularity} and \eqref{eq:lim-mass} pass.
+At equality the uniform $Z_I$ tails and continuity on
+finite blocks give continuity in $Z$ also as a function
+of time.
+
+\textbf{Equation and height.}
+The timelike margin passes pointwise. In
+\eqref{eq:lim-flux}, $\mathcal P(q)-\mathcal P(0)$ is
+the $C(I,L^2)$ limit of the corresponding smooth flux
+differences since the slope values stay in a fixed ball.
+Thus the divergence equation passes in distributions, as
+does $dq=0$. With the time component denoted by $q_{\rm t}$,
+\begin{equation}\label{eq:lim-primitive}
+ F(t)=F_0+\int_0^t q_{\rm t}(s')\,ds',\quad
+ \partial_x F=q_{\rm sp},\qquad \partial_t F(0)=F_1 .
+\end{equation}
+The second equality uses the mixed rows of the curl and
+the spatial trace. This fixes the height up to the same
+constant at all times. The constant linear change of
+variables gives the physical equation
+$\partial_{X^\alpha}(Q(P)^{-1/2}m^{\alpha\beta}P_\beta)=0$
+for $P=d_X\phi$.
+
+For $j\ge1$, $\mu_j\|P_j F\|_2\le2\|P_j q_{\rm sp}\|_2$.
+For the ball use
+\[
+ \sup_I\|P_0 F\|_2\le\|P_0 F_0\|_2+\sup_I\|P_0 q_{\rm t}\|_2 .
+\]
+These estimates, also on differences, prove
+\eqref{eq:lim-height}. The ball cannot be dropped even for
+compact smooth data. At $F_1=0$ use
+$F_0(x)=R^{-3/2}\psi(x/R)$ with $0\ne\psi$ smooth and
+compactly supported. As $R\to\infty$, the gradient tends
+to zero even in $H^2$, hence also in $Z$ by the exponential
+gap between orders. For any fixed higher order the gradient
+likewise tends to zero. The ball norm tends to $\|\psi\|_2$.
+
+\textbf{Independence and continuity.}
+Interleave any two smooth sequences tending to the same
+trace. The Cauchy conclusion identifies their limits.
+For any sequence of admissible traces converging to a trace,
+select a smooth approximation of the $n$th term within
+$1/n$ both in the input and in the finitely many asserted
+output norms. This is possible by the convergence just proved
+for that one trace. The resulting smooth sequence has the
+same limiting input and so converges in all the stated norms.
+This proves continuity, and density gives uniqueness of the
+extension. This finishes the proof of Lemma 1.
+
+\section{Comparison for constructed graphs}\label{sec:lim-compare}
+
+\begin{lemma}\label{lem:lim-compare}
+For two limits of Lemma 1 with common $a,p$,
+\begin{equation}\label{eq:lim-comparison}
+ \begin{aligned}
+ \sup_I\|[q]\|_2&\lesssim\|[v]\|_2,\\
+ \sup_I\|[q]\|_{\dot H^{-1}}&\lesssim\|[v]\|_{\dot H^{-1}}
+                       \qquad ([v]\in\dot H^{-1}).
+ \end{aligned}
+\end{equation}
+In the second case $[q]\in C(I,\dot H^{-1})$.
+
+For possibly different planes, with common $a$ and the
+threshold in \eqref{eq:lim-small} chosen sufficiently small,
+put $W=\phi^1-\phi^0$. For any physical ball $B_R=B(z_*,R)$,
+$\tau,\tau_0\in[-1,1]$ and $d_*=|\tau-\tau_0|<R$,
+\begin{equation}\label{eq:lim-balls}
+ \begin{aligned}
+ \|d_X W(\tau)\|_{L^2(B_{R-d_*})}
+    &\lesssim \|d_X W(\tau_0)\|_{L^2(B_R)},\\
+ \|W(\tau)-W(\tau_0)\|_{L^2(B_{R-d_*})}
+    &\lesssim d_*\|d_X W(\tau_0)\|_{L^2(B_R)} .
+ \end{aligned}
+\end{equation}
+Use $dz$ and the full physical slopes here.
+\end{lemma}
+
+\begin{proof}
+The first estimate passes directly. For the second use
+the same multiplier from Section 3 for both traces.
+The initial differences then converge also in $\dot H^{-1}$,
+with norm $\||\xi|^{-1}\widehat w\|_2$. Apply
+\href{comparison.tex}{smooth comparison, Lemma 2}
+to each pair. Neither initial trace needs a separate
+homogeneous norm.
+
+In fact $q(t)-v$ is continuous with values in $\dot H^{-1}$
+and depends continuously there on the data. Write
+\begin{equation}\label{eq:lim-neg}
+ \mathcal F(q)=\partial_i(\mathsf A^i(0)q)
+       +(\mathsf A^i(q)-\mathsf A^i(0))\partial_i q .
+\end{equation}
+The first term is a derivative of a $C(I,L^2)$ field.
+The second varies continuously in $C(I,L^1\cap L^2)$ by
+the $L^2$ and supremum bounds on the coefficient difference.
+For $w\in L^1\cap L^2$,
+$\|w\|_{\dot H^{-1}}\lesssim\|w\|_1+\|w\|_2$ by splitting
+at unit frequency and integrating $|\xi|^{-2}$ on the
+unit ball in dimension three. Now integrate
+\eqref{eq:lim-neg} from zero. This proves strong passage
+for the paired approximations. For arbitrary approximations
+one must check the initial homogeneous difference separately.
+For instance velocities supported in frequency at
+$|\xi|\simeq 2^{-N}$ with $L^2$ size $2^{-N/2}$ converge
+to zero in the data topology for each fixed order, while
+their negative norms grow like $2^{N/2}$.
+
+For \eqref{eq:lim-balls}, the slice map in
+\eqref{eq:lim-chart} has $0<n_p\le1$ and Jacobian
+$\det D_p$ in space. Both $C_p$ and $D_p$ and their
+inverses are uniformly bounded. Since $\xi_z=D_p^T\xi_x$,
+a fixed number of adjacent input blocks covers each output
+including the ball. Thus the two trace smallness norms for
+the physical perturbation $C_p^Tv(D_p z)$ are controlled
+uniformly by the chart norms, using comparability of $1+j$
+for the weight.
+Choose $c$ once for
+\href{balls.tex}{comparison on physical balls, Lemma 3}.
+Conversely a sufficiently small physical threshold suffices
+by the inverse maps. The time-dependent translation preserves
+the convergence of slopes uniformly in physical time in
+$L^2$ after subtraction of their own fixed planes.
+Pass the smooth estimates on each ball by restriction, and
+pass the height increments by integrating the physical time
+component on the final ball. This works in either time order
+and allows arbitrary height constants.
+\end{proof}
+
+\section{The short interval power}\label{sec:lim-short}
+
+\begin{lemma}\label{lem:lim-short}
+For $0<h\le1$ put $\ell(h)=1+\log_2(1/h)$. The constructed
+graphs satisfy
+\begin{equation}\label{eq:lim-rate}
+ \mathcal I(q,K)\lesssim
+ \begin{cases}
+  h^{1/3} Z(v)^2/\ell(h)& a=5/3,\\
+  C_a h^{2a-3}\|v\|_{H^a}^2&5/3<a<2,\\
+  h\|v\|_{H^2}^2 &a\ge2 .
+ \end{cases}
+\end{equation}
+For $a<2$ the mass divided by the displayed time factor
+tends to zero uniformly on compact sets of admissible
+traces. The rates are sharp on bounded trace balls.
+\end{lemma}
+
+\begin{proof}
+It suffices to consider smooth graphs on a half, with
+passage to fixed $K$ as before. When splitting at zero the
+time factors are increasing in the length. For $a=5/3$,
+put $n_h=\log_2(1/h)$. Then
+\[
+ g_{1/3}(\mu_jh)\lesssim
+   (1+|j-n_h|)2^{-|j-n_h|/3},\qquad
+ \frac{\ell(h)}{1+j}\le1+|j-n_h|.
+\]
+Thus in \eqref{eq:lim-tail} the first term costs at most
+$C\ell(h)^{-1}\sup_{j\in U}z_j^2$ and the second at most
+$C h^{2/9}\|(z_j)_{j\in U}\|_{\ell^6}^2$. Use
+\eqref{eq:lim-weight} and $U$ the whole index set.
+
+For $5/3<a<2$ let $\theta_a=2a-3$ and put
+$C'_j=\mu_j^{a-1}D_j(I)$, using \eqref{eq:lim-count} on
+the full interval for this definition alone. On the sequence
+$\mu_l^{a-1}b_l(I)$ the resulting kernel is
+$2^{-(2-a)(j-l)}$ for $l\le j$ and
+$2^{-(a-1)(l-j)}$ for $l>j$. Hence by
+\eqref{eq:lim-regularity} with its uniform tails,
+\begin{equation}\label{eq:lim-top}
+ \|C'\|_{\ell^2}\lesssim (2-a)^{-1}\|v\|_{H^a},\qquad
+ \mu_j^{-\vartheta}c_j(K)^2
+          \le\mu_j^{-\theta_a}(C'_j)^2 .
+\end{equation}
+Here one may take $k=3$ throughout the slope and derivative
+estimates. Use $N_j\lesssim1+(\mu_j h)^{1/3}$ from
+\href{counting.tex}{the count, Lemma 1}. At $y=\mu_j h$
+\[
+ y^{-\theta_a}(1+y^{1/3})\log(1+y)\lesssim
+                         1+(a-5/3)^{-1}.
+\]
+Use $\log(1+y)\le y$ below one and $\theta_a>1/3$ above.
+This proves the middle bound from \eqref{eq:lim-block}
+including the separate ball estimate, with
+$C_a=C(2-a)^{-2}(1+(a-5/3)^{-1})$.
+
+In both ranges $a<2$ the corresponding normalized tails
+are uniformly small on compact families by the $\ell^6$
+tails of $z$ or the $\ell^2$ tails of $C'$. Compactness
+gives uniform input tails by finite covers. For any fixed
+number of outputs Bernstein gives $O(h)$, proving the
+little-oh assertion. When $a\ge2$ the full sum costs
+$C h\|q\|_{X_2(I)}^2$ by Bernstein. Use
+\eqref{eq:lim-envelope} at order two, valid for every
+order above $-1$ by the cited smooth lemma. This bound
+passes by approximation also for $a>2$.
+
+\textbf{Sharpness on exact graphs.}
+For $5/3\le a<2$ choose a real Schwartz function $\psi$
+with transform supported in a fixed annulus and
+$|P_j(\psi(\mu_j\,\cdot))(0)|\ge c_1>0$ for $j\ge1$.
+An even nonnegative transform near a pair of antipodal unit
+vectors works since the block symbol there is one. Use
+zero initial perturbation height and velocity
+\begin{equation}\label{eq:lim-pulse}
+ F_1(x)=\delta_j\mu_j^{3/2-a}\psi(\mu_j x),\qquad
+ \delta_j=
+ \begin{cases}
+  \delta/\sqrt{1+j}& a=5/3,\\
+  \delta & a>5/3 .
+ \end{cases}
+\end{equation}
+The $H^b$ size for $b=r,a$ is comparable to
+$\delta_j\mu_j^{b-a}$, and the weight at equality costs
+$O(\delta)$. Fix $\delta>0$ sufficiently small for the
+chosen $a$ and use the exact smooth construction. By
+\eqref{eq:lim-time}, \eqref{eq:lim-envelope} and Bernstein,
+\[
+ \sup_I\|P_j\partial_t q\|_\infty
+                   \lesssim_a \delta_j \mu_j^{5/2-a}.
+\]
+The projected velocity at the origin retains at least half
+its initial absolute value for $0\le t\le h=c_a/\mu_j$
+with $c_a>0$ small. Hence
+\begin{equation}\label{eq:lim-lower}
+ \mathcal I(q,[0,h])\gtrsim_a
+       h\mu_j\,\delta_j^2\mu_j^{3-2a}
+                  \simeq_a h^{2a-3}\delta_j^2 .
+\end{equation}
+This gives both lower rates including the logarithm.
+For $a\ge2$, one fixed smooth trace with a nonzero block
+gives a lower bound of order $h$ by continuity.
+If only \eqref{eq:lim-small} is bounded for $a>7/4$,
+use the smooth family at order $7/4$ in
+\eqref{eq:lim-pulse}. It has unbounded $H^a$ norm and
+shows sharpness of the lower-order power $1/2$.
+\end{proof}
+
+\subsection{What a whole-half estimate misses}\label{sec:lim-test}
+
+For $a=r$ take $0<\eta<1/3$, $\lambda=2^j$,
+$H_*=\lambda^{-1+\eta}$ and
+$u_j=\lambda^{-\eta(1-\vartheta)/2}$.
+Use a smooth time cutoff $\rho$ equal to one on $[-1,1]$
+and supported on $[-2,2]$. Consider the gradients of
+\begin{equation}\label{eq:lim-array}
+ F(t,x)=u_j\lambda^{1/2-a}\psi(\lambda x)\rho(t/H_*),
+\end{equation}
+using an annular $\psi$ with nonzero projected spatial
+gradient. These are tests of norm implications only, with
+no equation imposed. As $\lambda H_*\ge1$, the slope and
+derivative norms in \eqref{eq:lim-regularity} cost $O(u_j)$
+and the weighted slope at equality costs
+$O(\sqrt{1+j}\,u_j)$. Even the mass on each whole half
+is of order $H_*^\vartheta=o(u_j^2)$.
+Nevertheless
+\[
+ H_*^{-\vartheta}\mathcal I(dF,[0,H_*])
+ \simeq H_*^{1-\vartheta}u_j^2\lambda^{1-\vartheta}=1
+\]
+by the spatial gradient alone and bounded output overlap.
+Indeed the whole-half size follows from the same computation
+and time support. The normalized mass stays bounded on all
+intervals by using the shorter of their length and $4H_*$.
+Thus the slice estimates, a vanishing whole-half mass tail
+and bounded normalized mass alone cannot replace the local
+tail in \eqref{eq:lim-tail}.
+
+\section{The remaining comparison}\label{sec:lim-next}
+
+Lemma 2 concerns limits of smooth solutions. For a compatible
+distributional competitor $w$ solving \eqref{eq:lim-flux}
+with $w$ in place of $q$, suppose only that
+$w\in C(J,H^r)$ is small there, with the weight at equality,
+on a closed $J\subset I$. We have yet to justify the
+time equation from the signed flux in this class. For
+$w_j=\mathsf S_j w$ and $E=\sup_J\|w\|_{H^r}$ a first test is
+\[
+ \sup_J\|\partial_t w_j-\mathsf A^i(w_j)\partial_i w_j\|_2
+ \stackrel{?}{\lesssim}
+        (|p|+E)E^2\mu_j^{-(2\gamma-1/2)} .
+\]
+Even with this estimate, comparison of an approximate path
+with the solution from its trace, localization to arbitrary
+competitors and the physical covering require further work.
+
+\end{document}

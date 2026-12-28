@@ -1,0 +1,881 @@
+\section{A common interval for smooth graphs}\label{sec:smoothgraphs}
+
+We prove \eqref{eq:ibnext} and \eqref{eq:ibrestart}.
+The local construction uses the coordinate equation.
+The estimate of Section~\ref{sec:initialbounds} enters
+only when continuing an exact solution.
+
+Work in the normalized coordinates of \eqref{eq:chart}
+with $|p|\le A_1$ and $Q_p\ge q_1>0$. Fix smooth $F_0$
+and compatible data
+\[
+ q^{\rm in}=(F_1,\partial_x F_0)\in H^\infty(\mathbb R^2),
+ \qquad E_{\sigma,0}=\|q^{\rm in}\|_{H^{1+\sigma}} .
+\]
+
+\begin{theorem}[Smooth existence]\label{thm:sgexist}
+For $E_{1/3,0}\le c$ there is a smooth solution of
+$H_q^{\alpha\beta}\partial_{\alpha\beta}F=0$, $q=dF$,
+with $(F,\partial_t F)|_{t=0}=(F_0,F_1)$ and
+\begin{equation}\label{eq:sgexist}
+ q\in C([-1,1],H^\infty),\qquad
+ Q(p+C_p^Tq)\ge Q_p/2 .
+\end{equation}
+It is unique among smooth solutions with slope in this
+class in the coefficient ball below. On either closed
+half $J$ from zero, for every closed subinterval $K$
+of length $h>0$ and $1/3\le\sigma\le7/8$,
+\begin{equation}\label{eq:sgbounds}
+\begin{aligned}
+ \|q\|_{X_{1+\sigma}}+\|V\|_{X_\sigma}&\lesssim E_{\sigma,0},\\
+ \|q\|_{Y_{\sigma+1/6}(K)}+\|V\|_{Y_{\sigma-5/6}(K)}
+     &\lesssim h^{1/12} E_{\sigma,0},\\
+ \mathcal I(K)&\lesssim h^{2/3} E_{1/3,0}^2 .
+\end{aligned}
+\end{equation}
+Here $X$ is taken on $J$ and $V=(w,\Theta,\partial q)$
+as in Theorem~\ref{thm:ibdata}. Subscripts on a slope
+in this section denote components. We write $P_j$ for blocks.
+The threshold and constants depend only on the plane
+bounds and fixed choices of cutoffs and profiles.
+\end{theorem}
+
+\subsection{The symmetric system in coordinates}\label{sec:sgsystem}
+
+For a column $v=(v_0,v_1,v_2)$ use $H_v$ in \eqref{eq:plane}.
+The matrices in \eqref{eq:solved} and a symmetrizer are
+\begin{equation}\label{eq:sgsystem}
+\begin{aligned}
+ \mathsf A^i(v)&=
+ \begin{pmatrix}
+   -2H_v^{0i}/H_v^{00} & -H_v^{ij}/H_v^{00}\\
+   \delta_k^i&0
+ \end{pmatrix},\\
+ \mathsf S(v)&=\operatorname{diag}(-H_v^{00},(H_v^{kj})_{k,j=1,2}),\\
+ \mathsf B^i(v)&=\mathsf S(v)\mathsf A^i(v)
+      =\begin{pmatrix}2H_v^{0i}&H_v^{ij}\\ H_v^{ki}&0\end{pmatrix}.
+\end{aligned}
+\end{equation}
+The last matrix is symmetric. The spatial block of
+$\mathsf S$ is taken from the spacetime inverse.
+By compactness of the plane family and $H_0=m^{-1}$,
+we can choose $d_*>0$ uniformly so that
+on $|v|\le d_*$ the coefficients are smooth with
+\[
+ \tfrac12 I_3\le\mathsf S\le2 I_3,\qquad
+ Q(p+C_p^T v)\ge Q_p/2,\qquad (\bg_v)_{00}<0 .
+\]
+With $\zeta=p+C_p^T v$, inversion in the original
+coordinates gives $H_v^{00}=-n_p^2(1+|\zeta_{\rm sp}|^2)/Q(\zeta)$.
+On a graph $T=-nH_q\,dt$ has $T(t)=1/n>0$.
+The chart preserves this orientation since $n_p>0$.
+We use $\partial_t$ and the positive $dx$ pairing in
+this section. The geometric density in \eqref{eq:normalized}
+is $\varrho=Q_p^{-1/2}/a_q$.
+
+Differentiating the inverse yields
+\[
+ D H_v[z]=-H_v\big((\ell+v)\otimes z+z\otimes(\ell+v)\big)H_v .
+\]
+Thus first derivatives in $v$ of all three matrices
+cost $C(|p|+|v|)$ since $|\ell|\lesssim |p|$.
+Higher derivatives of each fixed order are bounded.
+
+\subsection{The energy with two spatial cutoffs}\label{sec:sgenergy}
+
+Let $J_R=\chi(D_x/R)$ for $1\le R<\infty$ with $\chi$
+smooth, real, even, equal to one on the unit ball and
+zero outside the ball of radius two. Set $J_\infty=I$.
+For a smooth Sobolev solution in the ball consider
+\begin{equation}\label{eq:sgregular}
+ \partial_t v=J_R(\mathsf A^i(v)\partial_i J_Rv).
+\end{equation}
+For integer order $m\ge0$ put
+\[
+ \mathcal H_m(v)=\sum_{|\alpha|\le m}
+    \langle\partial_x^\alpha v,\mathsf S(v)\partial_x^\alpha v\rangle,
+ \qquad \langle f,g\rangle=\int_{\mathbb R^2} f^Tg\,dx .
+\]
+Write $\Delta=|p|+\|v\|_\infty$, $U(v)=\|\partial_x v\|_\infty$.
+We will prove uniformly in $R$,
+\begin{equation}\label{eq:sgenergy}
+ \mathcal H_m\simeq_m\|v\|_{H^m}^2,\qquad
+ |\partial_t\mathcal H_m|\lesssim_m\Delta U(v)\mathcal H_m .
+\end{equation}
+
+For $f=\partial_x^\alpha v$ set
+$r_\alpha=[\partial_x^\alpha,\mathsf A^i(v)]\partial_i J_Rv$.
+By self-adjointness of $J_R$ and symmetry,
+\begin{equation}\label{eq:sgidentity}
+\begin{aligned}
+ \frac{d}{dt}\langle f,\mathsf S f\rangle
+  ={}&\langle f,(\partial_t\mathsf S)f\rangle
+      -\langle J_R f,(\partial_i\mathsf B^i)J_R f\rangle\\
+   &+2\langle[J_R,\mathsf S]f,\mathsf A^i\partial_i J_R f\rangle\\
+   &+2\langle J_R(\mathsf S f),r_\alpha\rangle .
+\end{aligned}
+\end{equation}
+Indeed move the outer cutoff onto $\mathsf S f$ and
+integrate the term with $\mathsf S J_R f$ by parts.
+The boundary error with a spatial cutoff of radius $L$
+is $O(L^{-1}\|J_R f\|_2^2)$.
+
+\subsection{The outer commutator and a product estimate}\label{sec:sgouter}
+
+Uniform $L^1$ kernel bounds in \eqref{eq:sgregular} give
+$\|\partial_t v\|_\infty\lesssim U(v)$. Consequently
+\[
+ \|\partial_t\mathsf S\|_\infty+\|\partial_x\mathsf S\|_\infty
+        +\|\partial_i\mathsf B^i\|_\infty
+       \lesssim\Delta U(v).
+\]
+At finite $R$ the kernel of $[J_R,\mathsf S]$ contains
+$\mathsf S(x-z)-\mathsf S(x)$. Using the first absolute
+moment of the kernel of $J_R$ gives
+\begin{equation}\label{eq:sgouter}
+ \|[J_R,\mathsf S]f\|_2\lesssim R^{-1}\Delta U(v)\|f\|_2,
+ \qquad \|\partial_i J_R f\|_2\lesssim R\|f\|_2 .
+\end{equation}
+These are full $L^2$ bounds, including returns to the
+ball. At $R=\infty$ the commutator is zero.
+
+To estimate $r_\alpha$, for a smooth Sobolev array $g$
+and integer $k\ge1$ put $Z_j=\|\partial_x^j g\|_{2k/j}$
+for $1\le j\le k$ and $Z_0=\|g\|_\infty$. Then
+\begin{equation}\label{eq:sginterpolate}
+ Z_j\lesssim_k Z_0^{1-j/k} Z_k^{j/k}.
+\end{equation}
+For $0<j<k$ integrate one derivative by parts in
+$\int |\partial_x^j g|^b\,dx$, $b=2k/j$. Hölder gives
+$Z_j^b\le C_k Z_{j-1}Z_j^{b-2}Z_{j+1}$. This follows
+first for compact support and then by approximation in
+every required Sobolev order. The sequence
+$\log Z_j-\tfrac12j(k-j)\log C_k$ is convex, proving
+\eqref{eq:sginterpolate}. If any norm vanishes, $g=0$
+by square integrability.
+
+\subsection{Derivatives of the coefficients}\label{sec:sgproducts}
+
+Write $l=|\alpha|\ge1$, $M_l=\|\partial_x^l v\|_2$.
+A term with $b$ differentiated factors in
+$\partial_x^l\mathsf A^i(v)$ has orders $l_\nu\ge1$
+of sum $l$. By \eqref{eq:sginterpolate} with exponents
+$2l/l_\nu$ their product costs
+$C_l\|v\|_\infty^{b-1}M_l$ in $L^2$. For $b=1$ use
+$D\mathsf A^i=O(\Delta)$ and for $b\ge2$ keep one
+power of $\|v\|_\infty$. Thus
+\[
+ \|\partial_x^l\mathsf A^i(v)\|_2\lesssim_l \Delta M_l .
+\]
+
+For $l>1$, let $a$ derivatives fall on the matrix in
+$r_\alpha$, $1\le a\le l$, and put $\theta=(a-1)/(l-1)$.
+Apply \eqref{eq:sginterpolate} to $\partial_x\mathsf A^i$
+and $\partial_x J_R v$ with $k=l-1$. Suppressing the
+argument of $U$, we obtain
+\begin{equation}\label{eq:sgproducts}
+\begin{aligned}
+ &\|\partial_x^a\mathsf A^i\|_{2/\theta}
+   \|\partial_x^{l+1-a}J_R v\|_{2/(1-\theta)}\\
+ &\quad\lesssim_l(\Delta U)^{1-\theta}(\Delta M_l)^\theta
+                      U^\theta M_l^{1-\theta}=\Delta U M_l .
+\end{aligned}
+\end{equation}
+The extreme exponents are $\infty,2$. At $l=1$
+use $\|\partial_x\mathsf A^i\|_\infty M_1$ and at
+$l=0$ the remainder is zero. This proves
+\eqref{eq:sgenergy} by \eqref{eq:sgidentity} and
+\eqref{eq:sgouter}, even for a single homogeneous
+derivative order summed over its multi-indices.
+At $R=\infty$, integration in either time direction
+with $m=3$ proves \eqref{eq:ibrestart}.
+
+\subsection{A local interval independent of the cutoff}\label{sec:sglocal}
+
+For the local construction assume only
+$\|q^{\rm in}\|_\infty\le d_*/2$ in addition to smoothness
+and compatibility. Put $M=1+\|q^{\rm in}\|_{H^3}$.
+For finite $R$ start \eqref{eq:sgregular} at
+$v_R(0)=J_R q^{\rm in}$. Fourier Cauchy--Schwarz gives
+\[
+ U(v)\lesssim\|v\|_{H^3},\qquad
+ \|(I-J_R)q^{\rm in}\|_\infty\lesssim R^{-2}M .
+\]
+Take $R$ large enough that $\|v_R(0)\|_\infty\le5d_*/8$.
+
+On $\|v\|_{H^3}\le A$ inside the coefficient ball,
+the vector field in \eqref{eq:sgregular} is bounded by
+$C R^3 A$ and Lipschitz with constant $C R^3(1+A)$
+in $H^3$. Use the outer cutoff from $L^2$ to $H^3$.
+In $L^2$ the difference uses one derivative of the
+difference or the $L^\infty$ coefficient difference
+times $C A$. Thus time integration contracts a small
+closed ball in $C_t H^3$ about the initial value into
+itself for short time. For fixed $R$ the same holds
+at any restart with a uniform norm bound and interior
+margin. The integral equation keeps the Fourier support
+in $|\xi|\le2R$.
+
+Under $\|v_R\|_{H^3}\le C_0 M$, $\|v_R\|_\infty\le7d_*/8$,
+\eqref{eq:sgenergy} and \eqref{eq:sgregular} give
+\[
+ \|v_R(t)\|_{H^3}\le CM e^{C C_0 M|t|},\qquad
+ \|v_R(t)-v_R(0)\|_\infty\le C C_0 M|t| .
+\]
+Take $C_0>4C$, then $c_*>0$ small. These bounds improve
+the two assumptions to $C_0 M/2$ and $3d_*/4$ for
+$|t|\le c_*/M$. Continuity and restart cover this
+closed interval $I_*$ in both directions.
+
+\subsection{The constraint at finite radius}\label{sec:sgconstraint}
+
+On $I_*=[-c_*/M,c_*/M]$ we have $\int_{I_*}U(v_R)\,dt\lesssim1$.
+Thus for every integer $m\ge0$, \eqref{eq:sgenergy} gives
+\begin{equation}\label{eq:sglocal}
+ \sup_{I_*}\|v_R\|_{H^m}\lesssim_m\|J_R q^{\rm in}\|_{H^m}.
+\end{equation}
+The lower rows of \eqref{eq:sgregular} yield
+\begin{equation}\label{eq:sgconstraint}
+ \partial_t(v_R)_i=\partial_i J_R^2(v_R)_0,\qquad
+ F_R=J_RF_0+\int_0^t J_R^2(v_R)_0\,ds .
+\end{equation}
+The initial gradient is bounded so $F_0$ grows at most
+linearly and the convolution exists. Spatial curl stays
+zero and $\partial_i F_R=(v_R)_i$, but the time component
+of $dF_R$ is $J_R^2(v_R)_0$.
+
+Write $v=v_R$. Its residual in the exact system is
+\begin{equation}\label{eq:sgresidual}
+\begin{aligned}
+ f_R&=\partial_t v-\mathsf A^i(v)\partial_i v\\
+    &=(J_R-I)(\mathsf A^i(v)\partial_i J_R v)
+          +\mathsf A^i(v)\partial_i(J_R-I)v ,\\
+ \sup_{I_*}\|f_R\|_2&\le C(M) R^{-2}.
+\end{aligned}
+\end{equation}
+Indeed $\|(J_R-I)g\|_2\lesssim R^{-2}\|g\|_{H^2}$.
+In the first product put two spatial derivatives
+of the coefficient in $L^2$ against $\partial_i J_R v$
+in $L^\infty$. With at most one derivative on the
+coefficient use $L^\infty$ against $L^2$. These bounds
+all follow from \eqref{eq:sglocal} at orders through three.
+
+\subsection{Comparison below both cutoffs}\label{sec:sgcompare}
+
+Let $v=v_R$, $v'=v_{R'}$ arise from the same data
+on a common closed interval $I$ containing zero in
+the coefficient ball. Allow one cutoff to be the identity
+when an exact solution is already available. Put
+\[
+ r=\min(R,R')<\infty,\qquad P=\chi(2D_x/r),\qquad
+ z=P(v-v'),\qquad W=J_Rv-J_{R'}v' .
+\]
+Since $PJ_R=PJ_{R'}=P$, we have $PW=z$ and $z(0)=0$.
+Applying $P$ to the difference of \eqref{eq:sgregular}
+gives
+\begin{equation}\label{eq:sgcompare}
+\begin{aligned}
+ \partial_t z&=\mathsf A^i(v)\partial_i z+G ,\\
+ G&=[P,\mathsf A^i(v)]\partial_i W\\
+  &\quad+P\big((\mathsf A^i(v)-\mathsf A^i(v'))
+                    \partial_i J_{R'}v'\big).
+\end{aligned}
+\end{equation}
+For the first term write $A=\mathsf A^i(v)$ and let
+$K_r$ be the kernel of $P$. Integrate in $y$ by parts in
+\[
+ \int K_r(x-y)(A(y)-A(x))\partial_i W(y)\,dy .
+\]
+Differentiation of the kernel costs
+$\||y|\partial_i K_r\|_1\|\partial_x A\|_\infty$
+and differentiation of the difference costs
+$\|K_r\|_1\|\partial_x A\|_\infty$. Both kernel norms
+are uniform. Including all returns to low output, we get
+\begin{equation}\label{eq:sgdifference}
+ \|G\|_2\lesssim U(v)\|W\|_2+U(v')\|v-v'\|_2 .
+\end{equation}
+
+\subsection{The rate of convergence}\label{sec:sgrate}
+
+Set $L_I=\int_I(U(v)+U(v'))\,dt$ and
+$D^2=\langle z,\mathsf S(v)z\rangle$.
+Use \eqref{eq:sgcompare} for $z$ and the actual
+\eqref{eq:sgregular} for the time derivative of the
+coefficient. Integration by parts as in \eqref{eq:sgidentity}
+gives for $\epsilon>0$
+\[
+ \left|\partial_t\sqrt{D^2+\epsilon^2}\right|
+     \lesssim U(v)\|z\|_2+\|G\|_2 .
+\]
+For integer $m\ge0$ put
+$A_m=\|J_R q^{\rm in}\|_{H^m}+\|J_{R'}q^{\rm in}\|_{H^m}$.
+By \eqref{eq:sgenergy}, since the multiplier $1-P$
+vanishes on $|\xi|\le r/2$,
+\[
+ \|W-z\|_2+\|v-v'-z\|_2
+    \lesssim_m e^{C_m L_I} r^{-m} A_m .
+\]
+Insert this bound in \eqref{eq:sgdifference}, integrate
+from zero in either direction and let $\epsilon$ decrease
+to zero. Gronwall's inequality gives the same bound for
+$\|z\|_2$, increasing $C_m$ to absorb $L_I$.
+
+Adding the part above $r/2$ and interpolating with
+the $H^m$ bound gives, for $0\le a\le m$,
+\begin{equation}\label{eq:sgrate}
+ \sup_I\|v-v'\|_{H^a}\lesssim_m e^{C_m L_I} r^{a-m} A_m .
+\end{equation}
+In particular for $m=3$ we gain $r^{-3}$ in $L^2$.
+A direct estimate by \eqref{eq:sgresidual} would
+give only $r^{-2}$.
+
+\subsection{Passage to the graph}\label{sec:sglimit}
+
+On $I_*$ we have $L_{I_*}\lesssim1$ for every pair of
+sufficiently large cutoffs. Taking $m>a$ in \eqref{eq:sgrate}
+gives convergence to $q$ in $C(I_*,H^a)$ at every finite
+order $a\ge0$. In particular $\sup_{I_*}\|q\|_\infty
+\le3d_*/4$. Pass through the time integral in $L^2$
+using \eqref{eq:sgresidual}. Strong convergence in $H^3$
+gives convergence of the coefficients in $L^\infty$ and
+of $\partial_i v_R$ in $L^2$, uniformly in time. Thus
+\begin{equation}\label{eq:sglimit}
+ q=q^{\rm in}+\int_0^t \mathsf A^i(q)\partial_i q\,ds,
+ \qquad F=F_0+\int_0^t q_0\,ds .
+\end{equation}
+The first integrand is continuous in every $H^k$ by
+the higher spatial bounds. Indeed one can use $H^{k+3}$
+for $q$ to put all but one factor in $L^\infty$.
+Iterating in time now gives smoothness. The lower rows
+give $\partial_i F=q_i$ by compatibility at zero.
+The first row is then $H_q^{\alpha\beta}\partial_{\alpha\beta}F=0$.
+
+For two exact graphs let $z=q-\widetilde q$. The principal
+part in \eqref{eq:sgcompare} uses $q$ and the source
+is just $(\mathsf A^i(q)-\mathsf A^i(\widetilde q))
+\partial_i\widetilde q$. Hence on any common closed
+interval $I$ in the ball, $t_0\in I$,
+\begin{equation}\label{eq:sgunique}
+ \sup_I\|z\|_2\lesssim e^{C\int_I(U(q)+U(\widetilde q))dt}
+                   \|z(t_0)\|_2 .
+\end{equation}
+This follows by the energy for $D$ above with $v=q$.
+Equal slopes on one slice give identical slopes, and
+the height there fixes the additive constant.
+
+\subsection{Restart from either face}\label{sec:sgrestart}
+
+For any smooth compatible data at $t_0$ with slope at
+most $d_*/2$ in $L^\infty$, translation gives the local
+construction in both directions with radius
+$c_*/(1+\|q(t_0)\|_{H^3})$. Choose $c$ in
+Theorem~\ref{thm:sgexist} small enough for this margin
+at zero, by $H^{4/3}\subset L^\infty$. Join the exact
+solutions using \eqref{eq:sgunique}.
+
+Take any existing closed half interval $J$ from zero
+of length at most one. Now apply Theorem~\ref{thm:ibdata}
+and Corollary~\ref{cor:ibabsolute} on the exact solution.
+Decreasing $c$ just in terms of the fixed parameters,
+\[
+ \sup_J\|q\|_\infty\lesssim E_{1/3,0},\qquad
+ \sup_J\|q\|_\infty\le d_*/2,\qquad
+ \int_J U(q)\,dt\lesssim |J|^{7/8} E_{7/8,0} .
+\]
+Consequently \eqref{eq:sgenergy} gives
+\begin{equation}\label{eq:sgrestart}
+ \sup_J\|q\|_{H^3}\le M_*,
+ \qquad M_*=C\|q^{\rm in}\|_{H^3}\exp(C E_{7/8,0}) .
+\end{equation}
+This is finite for the fixed smooth datum.
+
+If a maximal endpoint were at distance at most one
+from zero, restart at an interior slice within
+$c_*/(2(1+M_*))$ of that endpoint, using the actual
+height and slope on the slice. The new graph agrees
+throughout the overlap and extends strictly past the
+endpoint. This includes distance exactly one and
+either sign of time. Applying Theorem~\ref{thm:ibdata}
+on each full half proves \eqref{eq:sgbounds} and
+completes the proof of Theorem~\ref{thm:sgexist}.
+
+\subsection{The ball of the height}\label{sec:sgheight}
+
+Let $J,K,h,\sigma$ be as in Theorem~\ref{thm:sgexist}
+and suppose in addition $F_0\in L^2$. Then
+\begin{equation}\label{eq:sgheight}
+\begin{aligned}
+ &\|F\|_{X_{2+\sigma}(J)}
+       +h^{-1/12}\|F\|_{Y_{\sigma+7/6}(K)}\\
+ &\hspace{16mm}\lesssim\|P_0 F_0\|_2+E_{\sigma,0} .
+\end{aligned}
+\end{equation}
+In fact on each spatial annulus $j\ge1$ we have
+\[
+ \widehat{P_j F}(\xi)
+   =\sum_{i=1}^2\frac{-i\xi_i}{|\xi|^2}\widehat{P_j q_i}(\xi).
+\]
+Insert a smooth cutoff to a slightly larger annulus.
+The resulting kernels have $L^1$ norm at most
+$C\mu_j^{-1}$ by scaling. This gives both square sums
+above the ball directly from \eqref{eq:sgbounds}.
+
+In the ball, apply $P_0$ to \eqref{eq:sglimit}. We obtain
+\[
+ \sup_J\|P_0 F\|_2\le \|P_0 F_0\|_2+|J|\sup_J\|P_0 q_0\|_2,
+ \qquad
+ \|P_0 F\|_{L^4_K L^\infty_x}
+     \lesssim h^{1/4}\sup_J\|P_0 F\|_2 .
+\]
+Since $h^{1/4}\le h^{1/12}$ this suffices. The same
+integration gives $F\in C(J,H^{2+\sigma})$ here by the
+smooth slope bounds. At $\sigma=1/3$ we obtain uniform
+control of $(F,\partial_t F)$ in $H^{7/3}\times H^{4/3}$
+for smooth solutions. Without control of the initial
+ball even $q=0$ allows a nonzero constant height.
+
+\subsection{Regularizations on the common interval}\label{sec:sgglobal}
+
+Fix the smooth data of Theorem~\ref{thm:sgexist}. Put
+$E=E_{7/8,0}$, $I=[-1,1]$. With a sufficiently large
+fixed constant $C$ set
+\begin{equation}\label{eq:sgcutoff}
+ R_0=C(1+\|q^{\rm in}\|_{H^3})\exp(C E).
+\end{equation}
+For every real $R\ge R_0$ the regularization $v_R$
+also exists on $I$.
+
+Indeed on either half from zero bootstrap
+$\sup\|v_R-q\|_{W^{1,\infty}}\le\eta=\min(d_*/4,1)$.
+Then $\|v_R\|_\infty\le3d_*/4$ and the integral $L$
+of $U(v_R)+U(q)$ on this portion is at most $1+C E$.
+Put $w=v_R-q$. With $R'=\infty$, \eqref{eq:sgrate}
+and \eqref{eq:sgenergy} give
+\begin{equation}\label{eq:sgfourier}
+\begin{aligned}
+ \|w\|_\infty+R^{-1}\|\partial_x w\|_\infty
+    &\lesssim R\|w\|_2+R^{-2}\|w\|_{H^3}\\
+    &\lesssim R^{-2} e^{C E}\|q^{\rm in}\|_{H^3}.
+\end{aligned}
+\end{equation}
+Split Fourier inversion at $R$. For $i=0,1$ use
+$\||\xi|^i\langle\xi\rangle^{-3}\mathbf1_{|\xi|>R}\|_2
+\lesssim R^{i-2}$ above the split. At zero only this
+last estimate is needed.
+
+Taking $C$ in \eqref{eq:sgcutoff} large improves
+the assumption to $\eta/2$, also at zero.
+The $H^3$ bound and the interior margin allow fixed
+$R$ restart, proving the assertion by continuity.
+
+\subsection{A bound in terms of the initial Fourier tail}\label{sec:sgtail}
+
+For $\rho\ge0$ and integer $n>\rho$ set
+\[
+ T_{\rho,n}(R)^2=\int_{\mathbb R^2}\langle\xi\rangle^{2\rho}
+  \min(1,\langle\xi\rangle/R)^{2(n-\rho)}
+                  |\widehat{q^{\rm in}}(\xi)|^2\,d\xi .
+\]
+This tends to zero for each fixed datum by dominated
+convergence. The part below $R$ is included.
+
+\begin{proposition}\label{prop:sgtail}
+With $I,E,R_0$ as above, for $R\ge R_0$ and $0\le a\le\rho$,
+\begin{equation}\label{eq:sgtail}
+\begin{aligned}
+ &\|v_R-q\|_{X_\rho(I)}
+        +R^{\rho-a}\sup_I\|v_R-q\|_{H^a}\\
+ &\hspace{16mm}\lesssim_{\rho,n} e^{C_{\rho,n} E} T_{\rho,n}(R) .
+\end{aligned}
+\end{equation}
+\end{proposition}
+
+First take $\rho>0$. Put $R_k=2^kR$ for $k\ge0$,
+$d_k=v_{2R_k}-v_{R_k}$ and
+\[
+ b_k=R_k^{\rho-n}
+       \|\mathbf1_{|\xi|\le4R_k}\langle\xi\rangle^n
+                            \widehat{q^{\rm in}}\|_2 .
+\]
+Both regularizations have the preceding integral bound.
+Thus \eqref{eq:sgrate} with $m=n$ gives
+\[
+ R_k^\rho\sup_I\|d_k\|_2\lesssim_n e^{C_n E} b_k .
+\]
+Also $\|b\|_{\ell^2}\lesssim_{\rho,n}T_{\rho,n}(R)$.
+Indeed for each $\xi$, sum $R_k^{-2(n-\rho)}$ starting
+at the first $k$ with $4R_k\ge|\xi|$. This costs at most
+$C_{\rho,n}\max(R,\langle\xi\rangle)^{-2(n-\rho)}$.
+
+\subsection{Summing with the time supremum in each block}\label{sec:sgsum}
+
+The Fourier support of $d_k$ lies in $|\xi|\le4R_k$.
+Consequently for the ball and every annulus,
+\begin{equation}\label{eq:sgsum}
+ \mu_j^\rho\sup_I\|P_jd_k\|_2
+ \lesssim_n e^{C_nE}\mathbf1_{\mu_j\le8R_k}
+               (\mu_j/R_k)^\rho b_k .
+\end{equation}
+For fixed $j$ the ratios decrease geometrically in $k$
+from at most eight. For fixed $k$ they increase
+geometrically up to at most eight. Both sums of the
+weights are bounded for $\rho>0$. Cauchy--Schwarz
+first in $k$ with these weights, followed by summation
+in $j$, proves convergence of the series in $X_\rho$
+and the first bound of \eqref{eq:sgtail}. Its sum is
+$q-v_R$ by \eqref{eq:sgrate} with one cutoff infinite.
+
+For the other bound use
+\[
+ \sum_{k\ge0}\sup_I\|d_k\|_2
+   \lesssim_n e^{C_n E}\sum_{k\ge0}R_k^{-\rho}b_k
+   \lesssim_{\rho,n} e^{C_n E}R^{-\rho} T_{\rho,n}(R)
+\]
+and interpolate with $\sup_I\|q-v_R\|_{H^\rho}
+\lesssim_\rho\|q-v_R\|_{X_\rho(I)}$.
+The last inequality uses finite overlap in the spatial
+Fourier variable at each time. This proves
+Proposition~\ref{prop:sgtail} for $\rho>0$.
+
+At $\rho=0$ neither sum of weights is uniformly bounded.
+We give a separate argument using only the coefficients
+of the exact graph in the principal part.
+
+\subsection{A block estimate at order zero}\label{sec:sgzero}
+
+Let $A^i=\mathsf A^i(q)$ on $I$. We first show
+\begin{equation}\label{eq:sgcoeff}
+ \int_I\sum_{l\ge0}\mu_l\|P_l(A^i-\mathsf A^i(0))\|_\infty\,dt
+    \lesssim E .
+\end{equation}
+By \eqref{eq:sgbounds} with $\sigma=7/8$ the $Y$ order
+for $q$ is $25/24$. On each half sum with
+$\mu_k^{-1/24}$ by Cauchy--Schwarz and use Hölder in time.
+Thus $\int_I\sum_k\mu_k\|P_kq\|_\infty\,dt\lesssim E$.
+
+Telescope the matrix along $\mathsf S_k q$ starting
+at $\mathsf S_{-1}q=0$, using the spatial multipliers
+of Section~\ref{sec:scales}. Decrease $c$ uniformly if
+necessary so all arguments stay in the ball by the
+kernel bounds. The increment $a_k$ is $P_k q$ times
+the integral of the differential along the segment
+between the two consecutive truncations. By the product
+rule and Bernstein, for $b=0,2$,
+\[
+ \|\partial_x^b a_k\|_\infty\lesssim\mu_k^b\|P_k q\|_\infty .
+\]
+For $l\le k$ use the first bound. For $l>k$ invert
+the spatial Laplacian on the annulus and use the
+second. Summing $\mu_l\|P_l a_k\|_\infty$ costs at
+most $C\mu_k\|P_kq\|_\infty$, proving \eqref{eq:sgcoeff}.
+
+\subsection{Commuting the output projections}\label{sec:sgblock}
+
+For $A_l=P_l(A^i-\mathsf A^i(0))$ and any smooth
+Sobolev array $Z$ at fixed time,
+\begin{equation}\label{eq:sgblock}
+ \left(\sum_j\|[P_j,A_l]\partial_i Z\|_2^2\right)^{1/2}
+   \lesssim \mu_l\|A_l\|_\infty\|Z\|_2 .
+\end{equation}
+For $\mathsf S_{l+5}Z$ use Plancherel on the output
+projections of the product and on those of the input
+separately, paying $\mu_{l+5}$ for the derivative.
+For $P_k Z$, $k>l+5$, either term requires $j=k+O(1)$.
+The first moment of the kernel of $P_j$ gives a bound
+$C\mu_j^{-1}\mu_l\|A_l\|_\infty\mu_k\|P_k Z\|_2$.
+Sum using the bounded overlap. This accounts also
+for high inputs returning to the ball in the first case.
+
+For $\partial_t Z=A^i\partial_i Z+G$, use the energy
+of $P_j Z$ with $\mathsf S(q)$ as for \eqref{eq:sgcompare}.
+Integrate the absolute derivative of its square root
+from zero, regularizing first and taking the limit in
+each block. Take the supremum before summing squares.
+By the triangle inequality in $\ell^2$, Plancherel,
+\eqref{eq:sgcoeff}, \eqref{eq:sgblock} and
+$\int_I U(q)\,dt\lesssim E$ we obtain
+\begin{equation}\label{eq:sgXzero}
+ \|Z\|_{X_0(I)}\lesssim\|Z(0)\|_2+\|G\|_{L^1_I L^2_x}
+                   + E\sup_I\|Z\|_2 .
+\end{equation}
+
+\subsection{Completing the estimate at order zero}\label{sec:sgfinish}
+
+Write $T_*=T_{0,n}(R)$, $P=\chi(2D_x/R)$, and take
+the exact graph $q^R$ from the sharp spatial truncation
+of $q^{\rm in}$ to $|\xi|\le R$. This preserves curl and
+contracts every Sobolev norm. A smooth initial height
+exists by integrating the spatial gradient. Thus
+Theorem~\ref{thm:sgexist} applies with the same bounds.
+By \eqref{eq:sgenergy},
+\[
+ R^{-n}\sup_I(\|v_R\|_{H^n}+\|q^R\|_{H^n})
+      \lesssim_n e^{C_nE} T_* .
+\]
+Indeed $J_R$ uses frequencies at most $2R$.
+The proof of \eqref{eq:sgrate} for $v_R,q^R$ still
+has $z(0)=0$ and uses these same tails. By this comparison
+and \eqref{eq:sgunique} for $q^R,q$,
+\[
+ \sup_I(\|v_R-q\|_2+\|q^R-q\|_2)\lesssim_n e^{C_nE} T_* .
+\]
+
+Apply \eqref{eq:sgXzero} to $q^R-q$ with principal
+coefficient at $q$. The source costs
+$C U(q^R)\|q^R-q\|_2$ at each time. Apply it also
+to $P(q-v_R)$, using \eqref{eq:sgcompare} with $v=q$,
+$v'=v_R$. In \eqref{eq:sgdifference} use
+$\|W\|_2\le\|q-v_R\|_2+C_n R^{-n}\|v_R\|_{H^n}$.
+The integrals of all three $U$ are $O(1+E)$.
+Both $X_0$ bounds are therefore $C_n e^{C_n E}T_*$.
+
+For $(1-P)(v_R-q^R)$ only $\mu_j\ge R/4$ occur.
+Sum $\mu_j^{-2n}$ using the displayed $H^n$ bounds.
+Adding $(1-P)(q^R-q)$ and the low projection proves
+\eqref{eq:sgtail} also at zero.
+
+\subsection{Tests at the transition of the cutoff}\label{sec:sgtests}
+
+Take a fixed nonzero real Schwartz function $\psi$ with
+Fourier support in a small ball at zero. Choose
+$1<\kappa<2$ with $\chi(\kappa,0)=1/2$ by continuity.
+Let $F_0=0$, $F_1=R^{-3}\psi(x)\cos(\kappa R x_1)$.
+The $H^3$ slope norm stays bounded, and the $H^{4/3}$
+norm tends to zero. By \eqref{eq:sgconstraint},
+\[
+ (f_R)_1(0)=\partial_1(J_R^3-J_R)F_1,\qquad
+ \lim_{R\to\infty}R^2\|(f_R)_1(0)\|_2
+     =\frac{3\kappa}{8\sqrt2}\|\psi\|_2 .
+\]
+Indeed the Fourier translates are disjoint, and the
+two limiting absolute multipliers after dividing by
+$R$ both equal $3\kappa/8$. This forces the power of
+$R$ in \eqref{eq:sgresidual}.
+
+Even the reconstructed $F_R$ can fail the graph
+equation. Fix $p=0$ and $R$, and let $F_0=F_1=\eta g$
+with $g$ real nonzero Schwartz supported in Fourier
+space where $\chi(\xi/R)-\chi(\xi/R)^5\ne0$ near
+the two transition points. At zero,
+$\mathsf A^i(v_R)=\mathsf A^i(0)+O_{R,g}(\eta^2)$.
+By \eqref{eq:sgregular} and \eqref{eq:sgconstraint}
+we get $\partial_{tt} F_R=\eta J_R^5\Delta_x g+O_{R,g}(\eta^3)$.
+Since $H_{dF_R}=m^{-1}+O_{R,g}(\eta^2)$, at this slice
+\[
+ H_{dF_R}^{\alpha\beta}\partial_{\alpha\beta} F_R
+    =\eta(J_R-J_R^5)\Delta_x g+O_{R,g}(\eta^3)
+\]
+in $L^2$. The linear term is nonzero.
+
+\subsection{Two tests of the tail bound}\label{sec:sgtailtests}
+
+Take $F_0=0$, $F_1=R^{-b}\psi(x)\cos(3R x_1)$ with
+$b\ge\max(3,\rho)$. For large $R$ the cutoff $J_R$
+kills both translates and $J_{4R}$ keeps them.
+The thresholds $R_0$ stay bounded. At time zero
+\[
+ \|v_R-q\|_{H^a}\simeq R^{a-b},\qquad
+ T_{\rho,n}(R)\simeq R^{\rho-b} .
+\]
+This forces the relative power in \eqref{eq:sgtail},
+and taking $b=m\ge3$ tests \eqref{eq:sgrate}
+with $R'=4R$. These are families of data.
+
+Replacing $T_{\rho,n}$ by the initial norm above $R$
+alone would also fail. At $p=0$ take $F_0=0$ and
+$f=F_1=R^{-3}\psi(x)\cos(\omega x_1)$, $\omega=3R/4$.
+All input lies below $R$. At zero the spatial entries
+of $q$ vanish and their time derivatives equal
+$\partial_x f$. Differentiating the first solved row gives
+\begin{equation}\label{eq:sgharmonic}
+ \partial_t^2 q_0=\Delta_x f+2f|\partial_x f|^2-f^2\Delta_x f .
+\end{equation}
+Write $f=f_++\overline{f_+}$ with
+$f_+=R^{-3}\psi e^{i\omega x_1}/2$. Near $3\omega$
+in the first frequency only the product of three
+positive translates contributes. It equals
+$-\omega^2 f_+^3$ up to $O_\psi(R^{-8})$ in $L^2$
+from derivatives on $\psi$. The leading norm is
+comparable to $R^{-7}$. This gives nonzero output
+above $2R$ for arbitrarily small positive times by
+Taylor expansion, whereas $v_R$ stays below $2R$.
+
+\subsection{Testing the coordinate energy}\label{sec:sgtilt}
+
+We next test whether $B^2$ can replace $\Delta U$
+in \eqref{eq:sgenergy} on exact graphs. The following
+calculation treats both a fixed nonzero temporal tilt
+and the horizontal plane.
+
+Take $p=(p_0,0,0)$ with $|p_0|<1$, so
+$\ell=(\ell_0,0,0)$, $d=1+\ell_0^2=Q_p^{-1}$.
+Write $q=(v,r)$ with $v$ scalar. Inverting
+\eqref{eq:plane} gives
+\begin{equation}\label{eq:sginverse}
+\begin{aligned}
+ D&=1-2\ell_0 v-v^2+d|r|^2,\\
+ -H_q^{00}&=(1+|r|^2)/D,\qquad H_q^{0i}=(\ell_0+v)r_i/D,\\
+ H_q^{ij}&=\delta_{ij}-d\,r_i r_j/D .
+\end{aligned}
+\end{equation}
+In particular this verifies the row used for
+\eqref{eq:sgharmonic} when $\ell_0=0$.
+
+Expand near $v=b_0$, $r=0$, with $b_0\ge0$ a small
+constant. Put $w=v-b_0$, $z=(w,r)$,
+$c_0=1-2\ell_0 b_0-b_0^2$ and $\kappa=\ell_0+b_0$.
+By \eqref{eq:sgsystem},
+\begin{equation}\label{eq:sgexpansion}
+\begin{aligned}
+ \mathsf S_{00}&=c_0^{-1}+2\kappa w/c_0^2+O(|z|^2),
+     \qquad \mathsf S_{\rm sp}=I_2+O(|z|^2),\\
+ \partial_t w&=c_0\operatorname{div} r+
+       2\kappa(r\cdot\partial_x w-w\operatorname{div}r)
+       +O(|z|^2|\partial_x z|),\\
+ \partial_t r&=\partial_x w .
+\end{aligned}
+\end{equation}
+At the horizontal plane we will choose $b_0$ tending
+to zero more slowly than the oscillation about it.
+
+\subsection{Disjoint copies on a constant region}\label{sec:sgcopies}
+
+Fix a real nonzero $f_0\in C_c^\infty(\mathbb R)$,
+$\tau(y)=f_0(y_1)f_0(2y_2)$, and real compactly supported
+smooth $\psi$ equal to $y_1^2/2$ near $\operatorname{supp}\tau$.
+Let $\eta$ be smooth and compactly supported, equal to
+one on a fixed ball. For $\lambda=2^{2j}$ tending to
+infinity and $\epsilon>0$ fixed small use
+\[
+\begin{array}{c|ccc}
+ &b_0&M_\lambda&A\\ \hline
+ \ell_0\ne0&0&1&\epsilon\lambda^{-1/3}\\
+ \ell_0=0&\epsilon\lambda^{-1/3}&\sqrt\lambda&b_0/\sqrt{M_\lambda}
+\end{array}
+\]
+With $y^{(i)}=\lambda(x-x^{(i)})$ take
+\[
+ F_1=b_0\eta(x)+A\sum_{i=1}^{M_\lambda}\tau(y^{(i)}),
+ \qquad F_0=\frac A\lambda\sum_{i=1}^{M_\lambda}\psi(y^{(i)}).
+\]
+The rescaled supports fit disjointly inside the ball
+along a segment of length $O(M_\lambda/\lambda)$.
+
+Interpolating the $H^1,H^2$ bounds for the sum of
+copies, obtained by disjointness, gives
+\[
+ E_{1/3,0}\lesssim b_0+\sqrt{M_\lambda} A\lambda^{1/3}
+             \lesssim\epsilon .
+\]
+Thus Theorem~\ref{thm:sgexist} applies. For $m\ge1$,
+since $b_0^2\le M_\lambda A^2$,
+\begin{equation}\label{eq:sgcopies}
+ \mathcal H_m(0)\simeq_m M_\lambda A^2\lambda^{2m-2},
+ \qquad B(0)^2\lesssim b_0^2+\lambda A^2 .
+\end{equation}
+Indeed the sum of slope copies in block $l$ costs
+$C A\min(1,\lambda/\mu_l)$ in $L^\infty$ by its
+supremum and first derivative bounds before projection.
+
+\subsection{The cubic term in the derivative}\label{sec:sgcubic}
+
+Consider one copy and one multi-index $\alpha$ of
+order $k\ge1$. Write $R_*=\partial_y\psi$,
+$D_*=\operatorname{div}_y R_*$ and $f=\partial_y^\alpha\tau$.
+In the derivative of the corresponding summand of
+$\mathcal H_m$ the quadratic contribution integrates
+to zero by symmetry for the constant system at $b_0$.
+Divide the remaining contribution by $A^3\lambda^{2k-1}$,
+using $dx=\lambda^{-2}dy$. By \eqref{eq:sgexpansion}
+the quotient is
+\begin{equation}\label{eq:sgcubic}
+\begin{aligned}
+ \frac{4\kappa}{c_0}\int_{\mathbb R^2}
+   \big(&f\partial_y^\alpha(R_*\cdot\partial_y\tau-\tau D_*)\\
+        &+ f\tau\partial_y^\alpha D_*+\tfrac12 f^2 D_*\big)\,dy
+               +O_k(A).
+\end{aligned}
+\end{equation}
+The first term comes from the quadratic evolution.
+The second pairs the linear change of $\mathsf S_{00}$
+with the linear evolution, the third comes from
+$\partial_t\mathsf S_{00}$. The remainders gain a
+power of $A$ even after the fixed number of $y$
+derivatives by Taylor expansion on fixed profiles.
+
+Where $f$ is supported, $R_*=(y_1,0)$ and $D_*=1$.
+The differentiated expression in the first term
+equals $y_1\partial_1 f+(\alpha_1-1)f$. Integration
+of the transport term cancels the last term, leaving
+$(\alpha_1-1)\|f\|_2^2$ for the integral.
+
+\subsection{One profile for all positive integer orders}\label{sec:sgsign}
+
+On the transition of $\eta$ we have $r=0$ locally,
+$\partial_t v=0$ and $\partial_t\mathsf S=0$ at zero.
+Its contribution vanishes even though $\partial_t r$
+can be nonzero. In a copy, order zero costs at most
+$C(b_0+A)A/\lambda$ by \eqref{eq:sgexpansion}. Summing
+\eqref{eq:sgcubic} and the lower orders gives
+\begin{equation}\label{eq:sgsign}
+\begin{aligned}
+ \frac{\mathcal H_m'(0)}{M_\lambda A^3\lambda^{2m-1}}
+  &=\frac{4\kappa}{c_0}
+    \sum_{|\alpha|=m}(\alpha_1-1)\|\partial^\alpha\tau\|_2^2\\
+  &\quad+O_m\left(A+|\kappa|\lambda^{-2}
+                   +\frac{b_0+A}{A^2\lambda^{2m}}\right).
+\end{aligned}
+\end{equation}
+The error is $o(|\kappa|)$ for each fixed $m\ge1$.
+In the horizontal case $A=\epsilon\lambda^{-7/12}$
+and the last term divided by $|\kappa|$ is
+$O(\epsilon^{-2}\lambda^{7/6-2m})$.
+
+Put $C_i=\|f_0^{(i)}\|_2^2$. For $\alpha_1=i$ the
+squared norm is $2^{2(m-i)-1} C_i C_{m-i}$. By Hölder
+in Fourier space $C_i C_{m-i}\le C_0 C_m$. Each
+multi-index occurs once in $\mathcal H_m$. Relative
+to the absolute value of the negative term $i=0$,
+the positive terms cost at most
+\[
+ \sum_{i=2}^\infty (i-1)4^{-i}=1/9 .
+\]
+Thus one choice of profiles works for every fixed $m$.
+
+\subsection{Instantaneous growth and the next energy}\label{sec:sgnext}
+
+From \eqref{eq:sgcopies} and \eqref{eq:sgsign} we obtain
+at zero for every fixed integer $m\ge1$
+\begin{equation}\label{eq:sgfailure}
+ \frac{|\mathcal H_m'|}{\mathcal H_m}
+       \simeq_m|\kappa| A\lambda\simeq_m \Delta U(q).
+\end{equation}
+The constants here may depend on the profiles and
+fixed plane. For $\ell_0\ne0$ the size is comparable
+to $|\ell_0|\epsilon\lambda^{2/3}$ while
+$B^2\lesssim\epsilon^2\lambda^{1/3}$.
+For $\ell_0=0$ the size is comparable to
+$\epsilon^2\lambda^{1/12}$ while
+$B^2\lesssim\epsilon^2\lambda^{-1/6}$.
+Hence $B^2$ cannot replace $\Delta U$ for this
+instantaneous coordinate energy even at the horizontal
+plane. This tests neither integrated growth nor the
+regularity threshold for well-posedness.
+
+On exact smooth graphs with $\sup_J\|q\|_{H^{4/3}}$
+small the next objective is a different family of
+energies, for every integer $m\ge1$,
+\begin{equation}\label{eq:sgnext}
+ \mathcal E_m(t)\simeq_m\|q(t)\|_{H^m}^2,\qquad
+ |\partial_t\mathcal E_m(t)|\lesssim_m B(t)^2\mathcal E_m(t).
+\end{equation}
+We propose to commute $\bD^{m-1}\Theta$ before taking frame
+components, accounting for curvature on every derivative
+slot. Already at the first commutation one must check
+the signed contraction
+\[
+ \bD^\nu\bD_\alpha\Theta_{\nu\beta}
+     =-(\Theta_{\rho\sigma}\Theta^{\rho\sigma})\Theta_{\alpha\beta}.
+\]
+The construction in Theorem~\ref{thm:sgexist} uses only
+the coordinate estimate for restart.

@@ -1,0 +1,143 @@
+\lecture{From a height function to curvature}
+
+\subsection{A travelling wave with arbitrary profile}
+
+Imagine looking at a sheet that oscillates in one extra spatial direction. At time $t$ its height above $x\in\mathbb R^3$ is $\phi(t,x)$. Its history is the graph $X(t,x)=(t,x,\phi(t,x))$ in flat spacetime with metric $\bar m=m+dz^2$, where $m=\operatorname{diag}(-1,1,1,1)$. We use the original variables $(t,x)$ to describe the motion. Write
+\[
+ q=d\phi=(v,W)=(\partial_t\phi,\partial_x\phi),\qquad
+ Q=1+m^{-1}(q,q)=1+|W|^2-v^2.
+\]
+Two tangent vectors to the graph have their original spacetime pairing plus the product of their changes in height. Thus the induced metric is $\bg=m+q\otimes q$. The rank one determinant formula gives $\det\bg=-Q$. Its spatial block is positive definite, so $Q>0$ is exactly the condition that the graph have one timelike direction.
+
+Vary the spacetime volume $\int\sqrt Q\,dt\,dx$ on a compact set, using a height variation supported in its interior. The first variation pairs $Q^{-1/2}m^{-1}q$ with the differential of the variation. Integration by parts gives the equation in \paper{(1.1)},
+\[
+ \partial_\alpha\!\left(Q^{-1/2}m^{\alpha\beta}q_\beta\right)=0 .
+\]
+Here Greek indices run from 0 to 3 and repeated indices are summed. The word minimal refers to this stationarity condition.
+
+Take any smooth profile $f$ and put $\phi=f(x^1-t)$. With $\zeta=d(x^1-t)$ we have $m^{-1}(\zeta,\zeta)=0$, so $q=f'\zeta$, $Q=1$ and the left hand side is $f''m^{-1}(\zeta,\zeta)=0$. The equation allows even a sharply bent travelling profile. This is a local example since the profile is constant in the transverse directions. Keep it in mind when we compare the bending of the graph with its intrinsic curvature.
+
+\subsection{The claim and the meaning of endpoint}
+
+Write $\cH^l=H^{l+1}(\mathbb R^3)\times H^l(\mathbb R^3)$, $s=7/4$, $D=(\phi_0,\phi_1)$ and $q[D]=(\phi_1,\partial_x\phi_0)$. All slice Sobolev spaces use Euclidean coordinates. Norms of arrays use positive sums of component squares.
+
+\textbf{The proposed result.} In \paper{Theorem 1.1}, real data with $\|D\|_{\cH^s}\le A<\infty$ and $Q(q[D])\ge q_*>0$, $q_*\le1$, have a common existence interval $I=[-R,R]$ with $Q(d\phi)\ge q_*/2$. The solution is unique among pointwise timelike distributional solutions in $C_IH^{11/4}\cap C_I^1H^{7/4}$. The draft asserts continuous dependence, strong convergence of arbitrary convergent smooth Sobolev approximations and persistence for every real $l\ge s$. It includes estimates in stronger norms that we will unpack below.
+
+For two such solutions there is an especially useful lower order estimate. Let $\Delta$ denote their difference. For $t,t_0\in I$, $h=|t-t_0|<\rho$, on concentric Euclidean balls, \paper{(1.4)} reads
+\[
+ \|\Delta q(t)\|_{L^2(B_{\rho-h})}
+   \le C(P,q_*)\,\|\Delta q(t_0)\|_{L^2(B_\rho)} .
+\]
+Here $P$ bounds both initial slope suprema. The right side involves neither a height difference nor a higher derivative. In Lecture 6 we will see how to use such a weak comparison to get strong convergence at the top order.
+
+To locate the scaling threshold, zoom in on a region of size $R$. The height $R^{-1}\phi(Rt,Rx)$ has slope $q(Rt,Rx)$, which satisfies the same divergence equation. On a slice,
+\[
+ \|q(t,R\,\cdot)\|_{\dot H^s}=R^{s-3/2}\|q(t)\|_{\dot H^s}.
+\]
+The scale invariant height order is $5/2$. At $11/4$ the slope norm gains $R^{1/4}$. The opening of the draft uses “endpoint” for the boundary of a previously strict range of height exponents. It makes no assertion here that $11/4$ is the lowest possible regularity.
+
+\subsection{Which curvature?}
+
+Write $q^\sharp=m^{-1}q$. The upward unit normal is $\nu=Q^{-1/2}(-q^\sharp,1)$. Orthogonality to every tangent vector and unit length follow by substitution. The second fundamental form of the graph records the normal component of its acceleration. Since $\partial_{\alpha\beta}X$ is vertical, we find
+\[
+ \Theta_{\alpha\beta}=Q^{-1/2}\partial_{\alpha\beta}\phi,\qquad
+ \bg^{-1}=m^{-1}-Q^{-1}q^\sharp\otimes q^\sharp .
+\]
+On a smooth solution, expanding the derivative in the divergence equation gives $\bg^{\alpha\beta}\partial_{\alpha\beta}\phi=0$. This is precisely $\tr_{\bg}\Theta=0$. The tangential component gives $\mathbf\Gamma^\gamma_{\alpha\beta}=Q^{-1}q^{\sharp\gamma}\partial_{\alpha\beta}\phi$. Its contracted trace vanishes as well. Thus the graph coordinates are harmonic, and $\wave w=\bg^{\alpha\beta}\partial_{\alpha\beta}w$ for scalars on this solution. This last simplification requires care after smoothing the graph.
+
+There is a small issue hidden in saying that $\Theta$ has $3/4$ of a derivative. The initial state directly gives only spatial derivatives of $q$. Set $D_W=1+|W|^2$. Since $\bg^{00}=-D_W/Q$, solving for the missing time derivative yields \paper{(2.2)},
+\[
+ \partial_t W_i=\partial_i v,\qquad
+ D_W\partial_t v=Q\partial_iW_i-W_iW_j\partial_iW_j+2vW_i\partial_i v .
+\]
+Every entry of $\Theta$ is now a smooth coefficient in $q$ times a spatial derivative of $q$. On bounded $H^{7/4}$ sets with timelike margin, the Sobolev product estimate $H^{7/4}\cdot H^{3/4}\subset H^{3/4}$ gives $\|\Theta\|_{H^{3/4}}\lesssim\|q\|_{H^{7/4}}$. The coordinate connection satisfies the same bound. For a distributional competitor the time calculation will require a separate justification.
+
+\subsection{How flat space produces curvature}
+
+There is a useful calculation behind \paper{(2.4)}. Write $X_\alpha=\partial_\alpha X$ for the coordinate tangent vectors. Decompose their ambient derivative by projecting onto the tangent space and onto $\nu$. Differentiating $\bar m(\nu,X_\beta)=0$ and $\bar m(\nu,\nu)=1$ determines the derivative of the normal as well,
+\[
+ \begin{aligned}
+ \bar{\mathbf D}_\alpha X_\beta
+     &=\mathbf\Gamma^\rho_{\alpha\beta} X_\rho+\Theta_{\alpha\beta}\nu,\\
+ \bar{\mathbf D}_\alpha\nu&=-\Theta_\alpha{}^\rho X_\rho .
+ \end{aligned}
+\]
+In the second line the index is raised with $\bg$, even when the differentiating direction happens to be spatial. In the first line the tangential projection defines the spacetime covariant derivative $\bD$.
+
+To see the projection in two dimensions, freeze time at a point with $v=0$, suppress two horizontal directions and let the slope in the remaining direction be $p$. The tangent and normal in the $(x^1,z)$ plane are proportional to $(1,p)$ and $(-p,1)$. Write $Z=(0,1)$ for the unit vertical. Its two components are
+\[
+ Z=\frac{p}{1+p^2}(1,p)+\frac{1}{1+p^2}(-p,1).
+\]
+This elementary picture already explains the factor $Q^{-1/2}$ in $\Theta$. The normal coefficient of a vertical acceleration is its length times the vertical component of the unit normal, with the sign of the acceleration retained.
+
+\diagram{lift}{A spatial section where the time slope vanishes. The displacement along the tangent and the displacement along the normal add to the vertical vector. The dotted parallelogram records the two possible orders of addition.}
+
+Stay in graph coordinates and apply the ambient commutator to $X_\beta$ in coordinate directions $\gamma,\delta$. In its tangential part the terms with a derivative of the connection and the products of two connection coefficients combine to give the intrinsic curvature operator. Differentiating the normal terms gives
+\[
+ -\Theta_{\delta\beta}\Theta_\gamma{}^\rho X_\rho
+ +\Theta_{\gamma\beta}\Theta_\delta{}^\rho X_\rho .
+\]
+Their sum with the intrinsic term must vanish. Pair with $X_\alpha$ and use $\bR(A,B,C,D)=\bg(A,([\bD_C,\bD_D]-\bD_{[C,D]})B)$. The normal part of the same commutator gives $\bD_\gamma\Theta_{\delta\beta}-\bD_\delta\Theta_{\gamma\beta}=0$. These are Gauss and Codazzi,
+\[
+ \begin{aligned}
+ \bR_{\alpha\beta\gamma\delta}
+   &=\Theta_{\alpha\gamma}\Theta_{\beta\delta}
+          -\Theta_{\alpha\delta}\Theta_{\beta\gamma},\\
+ \bD_\alpha\Theta_{\beta\gamma}&=\bD_\beta\Theta_{\alpha\gamma}.
+ \end{aligned}
+\]
+Neither calculation used minimality. Now contract the Codazzi equation and use the trace condition. Metric compatibility gives $\bD^\alpha\Theta_{\alpha\beta}=\bD_\beta\tr_{\bg}\Theta=0$. Thus bending has both a curl and a divergence equation. This is why it is useful to keep track of which part of the commutator one has used.
+
+\diagram{gauss}{One ambient identity has two outputs. The divergence of the graph form needs the trace equation as well. The column errors in the last row arise when a variable frame vector is inserted in a tensor slot.}
+
+For our travelling wave, $\Theta=f''\zeta\otimes\zeta$ has rank at most one. Every minor in Gauss vanishes. A bound on $\bR$ alone could miss this entire family of large second forms.
+
+For comparison, consider initial height $\phi_0=\kappa((x^1)^2-(x^2)^2)/2$ near the origin and zero initial velocity, with a smooth spatial cutoff equal to one there. At the origin the metric is $m$. The solved equation forces $\partial_t^2\phi=0$ at this point. The nonzero entries of $\Theta$ are $\Theta_{11}=\kappa$ and $\Theta_{22}=-\kappa$. The mean curvature vanishes but $\bR_{1212}=-\kappa^2$. Bending in two directions can survive in the intrinsic curvature even if their traces cancel.
+
+\diagram{bending}{Two initial sections with $x^3=0$. On the left take $f(z)=\kappa z^2/2$ near zero. On the right subtract $\kappa(x^2)^2/2$ from the initial height and take zero velocity. The colored curves follow the two coordinate axes. At the center the first graph has $\mathbf R_{1212}=0$ and the second has $\mathbf R_{1212}=-\kappa^2$.}
+
+There is a subtlety about what the pictures show. Time has been frozen. The straight transverse line on the left explains why the spatial minor vanishes, but we also used the travelling profile to conclude that \emph{every} spacetime minor vanishes. A spatial picture by itself would miss mixed derivatives. In the next lecture we will compare the intrinsic curvature of the slice with the restriction of spacetime curvature.
+
+In the other direction Gauss is very useful. In three spatial dimensions $H^{3/4}\subset L^4$, so
+\[
+ \|\bR\|_{L^2(\Sigma_t)}
+ \lesssim\|\Theta\|_{L^4(\Sigma_t)}^2
+ \lesssim\|\Theta\|_{H^{3/4}(\Sigma_t)}^2 .
+\]
+This explains the number $11/4=2+3/4$ on a slice. An $L^2$ trace of curvature on a null hypersurface would be a different estimate. Moreover $\bRic_{\beta\delta}=-\Theta_\beta{}^\gamma\Theta_{\gamma\delta}$ on the solution. Even its contraction with a null vector twice can be nonzero.
+
+\subsection{Working backwards from the energy}
+
+Why does \paper{Proposition 5.1} aim for $\Theta$ in $L^3_tL^6_x$? Commuting a covariant derivative through the Codazzi equations produces curvature times $\Theta$. By Gauss this is cubic in $\Theta$. Three factors in $L^6_x$ give an $L^2_x$ source, and three factors in $L^3_t$ make it integrable in time. At higher orders two factors pay for the coefficient of the energy in \paper{(9.21)}. Indeed
+\[
+ \int_J\|\Theta\|_6^2\,dt
+ \le |J|^{1/3}\|\Theta\|_{L^3_JL^6_x}^2.
+\]
+A single slice only gave $L^4_x$. To reach $L^6_x$ from Sobolev alone would take a full derivative on $\Theta$. The missing quarter derivative is the first reason to look for dispersion. The second difficulty is finding a usable frame in which to see the waves.
+
+\diagram{argument}{The two inputs to the comparison. All estimates up to the energy return concern a given smooth graph.}
+
+\textbf{Watch the cubic source appear.} On a smooth minimal graph compute the covariant wave operator on $\Theta$. Codazzi moves the derivative to a different slot, then the divergence vanishes after commuting. With the curvature sign above,
+\[
+ \begin{aligned}
+ \bD^\alpha\bD_\alpha\Theta_{\beta\gamma}
+ &=\bD^\alpha\bD_\beta\Theta_{\alpha\gamma}\\
+ &=\bRic^\rho{}_\beta\Theta_{\rho\gamma}
+   -\bg^{\alpha\mu}\bR^\rho{}_{\gamma\mu\beta}\Theta_{\alpha\rho}.
+ \end{aligned}
+\]
+The first term comes from commuting on the contracted index. The second comes from commuting on the free index $\gamma$. Set $\Theta^3=\Theta\bg^{-1}\Theta\bg^{-1}\Theta$ and $\mathcal V=\Theta_{\alpha\rho}\Theta^{\alpha\rho}$. Gauss makes the two terms
+\[
+ -(\Theta^3)_{\beta\gamma}
+ \quad\text{and}\quad
+ -\mathcal V\Theta_{\beta\gamma}+(\Theta^3)_{\beta\gamma}.
+\]
+Thus $\bD^\alpha\bD_\alpha\Theta=-\mathcal V\Theta$, as in the calculation just before \paper{(9.17)}. For a travelling profile $\mathcal V=0$ even at points where $\Theta$ is large. The contraction is signed. For estimates we use $|\mathcal V\Theta|\lesssim|\Theta|^3$ in positive component norms. The left side still differentiates a tensor, so expanding it in arbitrary components would bring connection terms back into the equation.
+
+There is a useful way to remember the strategy. Codazzi lets us describe bending by four one-forms. A scalar wave supplies a model one-form, its gradient. If at some time a form $G$ is close to $d\psi$, what keeps the two close later? The answer involves the divergence and curl of their difference. This question guides the next three lectures.
+
+\problem{Test the exponent on a single slice}
+Let $5/2<S<11/4$, $\lambda\ge1$, and take $\phi_0(x)=\eta\lambda^{3/2-S}f(\lambda x)$, $\phi_1=0$ for small fixed $\eta>0$. Choose $f$ smooth and compactly supported with $f_{11}f_{22}-f_{12}^2$ nonzero somewhere. Estimate $\|\bR_{1212}(0)\|_2$ and explain what this example rules out.
+
+\solution
+The data are bounded in $\cH^{S-1}$, the slope is $O_f(\eta\lambda^{5/2-S})$ and $Q\ge1$. Each Hessian costs $\eta\lambda^{7/2-S}$. The $L^2$ volume factor is $\lambda^{-3/2}$, so Gauss gives $\|\bR_{1212}(0)\|_2\simeq_f\eta^2\lambda^{11/2-2S}$. This grows. In a uniformly bounded orthonormal frame with bounded inverse, an $H^1_x$ bound for the spatial connection would control $\partial A+A A$ in $L^2_x$ by $H^1_x\subset L^4_x$. This contradicts the example. The argument in \paper{§5.3} tests that particular slice bound. It leaves open what one can do with spacetime estimates.

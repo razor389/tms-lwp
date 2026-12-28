@@ -1,0 +1,658 @@
+\section{From scalar waves to one-forms and the slope}\label{sec:transfer}
+
+The input of the dispersive estimate is a pair of scalar
+amplitudes. The equations we need to estimate have four components
+and can have nonzero curl. We first recover a spatial projection
+from an average of these components. On the averaged form the
+transverse part of the Cauchy data can be paid for by the curl
+integrated in time. After comparison with a scalar wave we apply
+the same estimate to the remainder. For this reason the spatial
+localization must be on the output alone.
+
+Use the smooth exact graph of \eqref{eq:smooth-class}. For
+$\lambda=2^j$, $j\ge1$, put $a=\lambda^{-1}$ and fix
+$\Pi=\pi(D_x/\lambda)$ with $\pi$ smooth and supported on
+$1/2\le|\eta|\le2$ in its argument $\eta$.
+On a closed interval $K$ write
+\[
+ E_G(K)=\sup_K\|G(t)\|_2,\qquad
+ \mathcal F_G(K)=\|\mathfrak L G\|_{L^1_K L^2_x},\qquad
+ \mathcal E_K(G)=E_G(K)+\mathcal F_G(K)
+\]
+with $\mathfrak L$ as in Section~\ref{sec:energy}. Recall
+$\mathfrak D_j(K)$ from \eqref{eq:propagation-norms} and
+$W_{p_t}$ from \eqref{eq:disp-cost}.
+
+\begin{proposition}\label{prop:transfer}
+Take $I\subseteq J$ closed with $d=|I|>0$ and assume
+\eqref{eq:op-scales}. Let $2\le p_t<\infty$,
+$1/p_t+1/p_x=1/2$. There is an $\eta>0$ such that if
+\begin{equation}\label{eq:transfer-budget}
+ E,\ D,\ \mathcal V=(\lambda/M)\mathcal J_k(I),\
+ \mathcal I(q,I)\le\eta ,
+\end{equation}
+the following holds on every closed interval $K\subseteq I$ of
+positive length, for every measurable $S'\subseteq K$ of length
+$d'$. For a locally $C^1$ complex one-form through the faces of
+$K$ with $\mathcal E_K(G)<\infty$, and for the array
+\[
+ V_j=\big((G^{(b)})_{b=0}^3,w,\Theta,\partial_{t,x}q,\lambda q\big),
+ \qquad G^{(b)}=\Theta(\cdot,e_b),
+\]
+we have
+\begin{equation}\label{eq:transfer-goal}
+ \begin{aligned}
+ \|\Pi G\|_{L^{p_t}_{S'}L^{p_x}_x}&\lesssim W_{p_t}(d')\mathcal E_K(G),\\
+ \|\Pi V_j\|_{L^{p_t}_{S'}L^{p_x}_x}&\lesssim W_{p_t}(d')\mathfrak D_j(K).
+ \end{aligned}
+\end{equation}
+The constants and threshold allow the plane bounds, $C_0$ in
+\eqref{eq:op-scales}, the fixed profiles and the exponents.
+They are uniform in the scales, intervals, observation sets and
+higher graph norms.
+\end{proposition}
+
+We first prove the estimate for $G$ by comparison with a wave.
+To absorb the remainder we choose the number of pieces for
+splitting the source, then the frequency band for the comparison
+wave, and only then the smallness threshold in
+\eqref{eq:transfer-budget}. In particular the coefficient of
+the source in \eqref{eq:transfer-error} must be uniform in that
+band.
+
+\subsection{Local control by the relative area current}\label{subsec:transfer-cells}
+
+In this and the next subsection we need only small $E$ and
+$a\le|K|$. Take the closed cells $C$ of a uniform time grid of
+step $a$ that meet $K$. Choose
+\begin{equation}\label{eq:transfer-cells}
+ W_C=(C+[-4a,4a])\cap K,\qquad
+ s_C\in\operatorname*{arg\,min}_{W_C}\Lambda_j,\qquad
+ \omega_C=a\Lambda_j(s_C).
+\end{equation}
+Since $a\le|W_C|\le9a$, bounded overlap gives
+\[
+ \sum_C\omega_C^2\lesssim\int_K a\Lambda_j^2\,dt
+ \lesssim\mathcal I(q,K).
+\]
+Indeed $\sqrt a\,\Lambda_j$ is the $j$th entry of the convolution
+of $(\sqrt{\mu_l}d_l)_l$ with $2^{-|l|/2}$. Thus the square
+bound holds even after summing over such $j$ on a common $K$.
+
+For each $x$ define spatial means in the variable $y$ by
+\begin{equation}\label{eq:transfer-mean}
+ \Gamma_x(y)=a^{-3}(1+|x-y|/a)^{-12},\qquad
+ [f]_x=\int\Gamma_x|f|\,dy,\qquad
+ \mathcal A_a f(x)=[|f|^2]_x^{1/2}.
+\end{equation}
+Both means allow translations by $O(a)$ and convolution with
+uniformly Schwartz kernels at scale $a$, or any smaller scale.
+Indeed the weight increases under translation by $z$ by a factor
+at most $(1+|z|/a)^{12}$. Convolution on $|f|^2$ gives
+\[
+ \|\mathcal A_a f\|_{p_x}\lesssim
+ \min(\lambda^{3/p_t}\|f\|_2,\|f\|_{p_x}).
+\]
+
+\begin{lemma}\label{lem:transfer-freeze}
+For a cell $C$ and an evaluation point $x$ put
+$v=s_j(s_C,x)$, $A=e^{(j)}(s_C,x)$ and $L_p=|p|+E$.
+For every $s\in W_C$,
+\begin{equation}\label{eq:transfer-freeze}
+ \begin{aligned}
+ \mathcal A_a(q(s)-v)(x)+\mathcal A_a(s_j(s)-v)(x)
+   &\lesssim\omega_C,\\
+ \mathcal A_a(e(s)-A)(x)+\mathcal A_a(e^{(j)}(s)-A)(x)
+   &\lesssim L_p\omega_C .
+ \end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+At $s_C$ use $\sum_{l>j}d_l\le\omega_C$ and
+$\|\partial_xs_j\|_\infty\lesssim\Lambda_j(s_C)$.
+For the other slices subtract the affine Taylor polynomial of
+the area density at $v$. With $z=q-v$ put
+\[
+ R_v(q)=\varrho_q-\varrho_v-d\varrho_v[z],\qquad
+ \mathfrak h^\alpha=\delta^\alpha_0 R_v(q)
+                  -z_0\partial_{q_\alpha}R_v(q).
+\]
+As in \eqref{eq:area-density}, the coordinate divergence vanishes
+by $dq=0$ and the graph equation, since $v$ is constant here.
+The Hessian of the density at zero is $Q_p^{-1}m^{-1}$, so
+\[
+ \mathfrak h^0=(2Q_p)^{-1}|z|^2+O(E|z|^2),\qquad
+ |\mathfrak h^{\rm sp}|\lesssim |z|^2.
+\]
+Integrate against $\Gamma_x$ and use
+$|\partial_y\Gamma_x|\le12\Gamma_x/a$ almost everywhere.
+One may truncate the weight first and pass to the limit since
+$z$ is bounded and the weight integrable. Gronwall on $W_C$
+in both directions gives the first bound for $q$, and convolution
+preserving constants gives it for $s_j$.
+
+We detail why there is no loss from the number of projections
+forming the frame. For the difference $\Delta$ between two
+slices, in $X=L^2(\Gamma_x\,dy)$ we claim
+\begin{equation}\label{eq:transfer-telescope}
+ \|\Delta e^{(n)}\|_X
+ \lesssim L_p\sup_{0\le l\le n}\|\Delta s_l\|_X .
+\end{equation}
+Expand the difference of the products in \eqref{eq:frame}.
+All partial products have norm at most
+$\exp(C L_p\sum_l d_l)=O(1)$. Differences on $U_{s_l}$ cost
+in total $O(E\sup_l\|\Delta s_l\|_X)$. The remaining sum is
+$-\sum_{l=0}^n M_l(\Delta s_l-\Delta s_{l-1})$, where for slices
+numbered $1,2$,
+\[
+ M_l h=R_n^{(1)}\cdots R_{l+1}^{(1)}
+       (U_{s_l^{(1)}}\otimes h)Y_{l-1}^{(2)} .
+\]
+We have $\|M_l\|_\infty\lesssim L_p$ and
+$\|M_{l+1}-M_l\|_\infty\lesssim d_{l+1}^{(1)}+d_l^{(2)}$
+by changing the adjacent factors. Sum by parts. The smooth
+normalization in \eqref{eq:frame} preserves the bound since
+the slope derivative of $\bg_v$ costs $O(L_p)$.
+This proves \eqref{eq:transfer-telescope}.
+
+Apply this with $s,s_C$. The first bound gives
+$\sup_x\mathcal A_a(\Delta q)(x)\lesssim\omega_C$, as $v$ cancels
+in the difference. Thus $\|\Delta s_j\|_\infty\lesssim\omega_C$
+by the kernel bound. For $l<j$ use
+$\mathsf S_l\mathsf S_j=\mathsf S_l$ and for $l>j$ use convolution
+at the smaller scale in $X$. This gives the required bound for
+the frame difference at $n=j$ and in the limit. On the slice
+$s_C$ itself, \eqref{eq:coefficient-increments} summed through
+$j$ gives $\|\partial_x e^{(j)}\|_\infty\lesssim L_p\Lambda_j(s_C)$.
+The remaining tail has supremum $O(L_p\omega_C)$. This proves
+\eqref{eq:transfer-freeze}.
+\end{proof}
+
+\subsection{Recovering an annulus from a spacetime average}\label{subsec:transfer-recovery}
+
+Use $\mathcal T=\mathcal T_j^\iota$ of \eqref{eq:graph-average}
+on $K^\iota$, the earlier or later closed half of $K$ for
+$\iota=+1,-1$ respectively. We give the recovery for two systems
+at once. The first uses coordinate components of a one-form,
+the second scalar entries of a frame column. For a four-vector
+$Z$ their time and space matrices are specified by
+\begin{equation}\label{eq:transfer-matrices}
+ \begin{aligned}
+ D^0(q)Z&=(-\varrho H^{0\beta}Z_\beta,Z_i),\\
+ D^l(q)Z&=(-\varrho H^{l\beta}Z_\beta,-\delta_i^l Z_0)
+                          &&(1\le l\le3),\\
+ C^\alpha(q,e)Z
+ &=\varrho\big(-m^{cb}e_c^\alpha Z_b,\
+                     e_0^\alpha Z_i-e_i^\alpha Z_0\big).
+ \end{aligned}
+\end{equation}
+Use $(\mathcal M^\alpha,Z_*)$ equal to
+$(D^\alpha,e^{-T}\mathcal T(e^T Z))$ or
+$(C^\alpha,\mathcal T Z)$, where the superscript $-T$ denotes
+inverse transpose. For $\mathfrak L G=(f,\Omega)$,
+$\partial_\alpha(D^\alpha G)=(-\varrho f,\Omega_{0i})$.
+The second system will allow a low frequency subtraction before
+writing the divergence.
+
+\begin{lemma}\label{lem:transfer-recovery}
+Suppose $Z\in C(K,L^2)$,
+$\partial_\alpha(\mathcal M^\alpha Z)=\mathcal H$ in distributions
+with $\mathcal H\in L^1_K L^2_x$. Fix $t\in C\cap K^\iota$ and put
+$W=W_C\cap[t-a,t+a]$. For each $x$ there is a spatial multiplier
+$\mathcal R_x$ frozen at the parameters of
+Lemma~\ref{lem:transfer-freeze}, with uniformly Schwartz kernel
+at scale $a$, such that at $x$
+\begin{equation}\label{eq:transfer-recovery}
+ \begin{aligned}
+ |\Pi Z(t)-\mathcal R_x\Pi Z_*(t)|
+ &\lesssim L_p\omega_C
+ \left(\mathcal A_a Z(t)+a^{-1}\int_W\mathcal A_a Z(s)\,ds\right)\\
+ &\quad+\int_W [\Pi\mathcal H(s)]_x\,ds .
+ \end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\textbf{Comparison of kernels.}
+Keep $v,A$ fixed in the spatial integration variable $y$. At
+$P=(t,y)$, $h=(\tau,z)$ in \eqref{eq:average-support}, comparison
+with the frozen chord gives
+\[
+ \|\theta_j(P,P+h)-A^{-1}h/a\|_X+
+ \|\varrho(P+h)-\varrho_v\|_X\lesssim L_p\omega_C,
+ \qquad X=L^2(\Gamma_x\,dy).
+\]
+Indeed integrate $q(P+\sigma h)-s_j(P)$ along $0\le\sigma\le1$.
+Translations by $\sigma z$ cost a bounded factor and all times
+lie in $W$. Thus $\|\epsilon_F\|_X\lesssim a\omega_C$ in
+\eqref{eq:chord}. Use \eqref{eq:transfer-freeze},
+$|U_{s_j}|\lesssim L_p$ and $|d\varrho_v|\lesssim L_p$.
+
+Set $L_A(h)=a^{-4}K^\iota(A^{-1}h/a)/\det A$.
+Since $(\det A)^{-1}=\varrho_v$, this kernel has integral zero,
+and the one with $K_*^\iota$ has integral one. Both satisfy
+\eqref{eq:average-support} by \eqref{eq:frame-first}.
+The corresponding kernels $\varrho(P+h)Z_i(P,P+h)$ in
+\eqref{eq:average-profiles} differ from the frozen kernels by
+$O(a^{-4}L_p\omega_C)$ in $X$. Integrating first by Minkowski
+and using $\mathcal N_0\ge1/2$ gives
+$\|\alpha(t,\cdot)\|_X\lesssim L_p\omega_C$.
+Consequently the kernel in $dh$ for $Z_*(t)$ differs from
+$L_A(h)I_4$ in $X$ by $O(a^{-4}L_p\omega_C)$, also with the
+factor $e(P)^{-T}e(P+h)^T$ by \eqref{eq:transfer-freeze}.
+Apply Cauchy--Schwarz in $y$ before integrating the displacement.
+Since the projection acts boundedly in the first mean of
+\eqref{eq:transfer-mean}, for $U=\Pi Z$ we have
+\begin{equation}\label{eq:transfer-kernel}
+ \left[\Pi Z_*(t)-\int L_A(h) U(t+\tau,\cdot+z)\,dh\right]_x
+ \lesssim \frac{L_p\omega_C}{a}\int_W\mathcal A_a Z(s)(x)\,ds .
+\end{equation}
+
+\textbf{The conservative time row.}
+Write $M^\alpha$ for $\mathcal M^\alpha$ at $v,A$ and set
+\[
+ R^\alpha=\Pi\big((\mathcal M^\alpha-M^\alpha)Z\big),\qquad
+ U'=U+(M^0)^{-1}R^0 .
+\]
+Both choices have $M^0=I_4+O(\delta_p)$. Projecting the equation
+gives
+\begin{equation}\label{eq:transfer-time}
+ M^0\partial_t U'+M^l\partial_l U'
+  =\Pi\mathcal H+\partial_l\big(M^l(U'-U)-R^l\big).
+\end{equation}
+All products before differentiation are continuous in $L^2$
+by boundedness and pointwise continuity of the coefficients.
+The distributional identity extends to spatial Schwartz tests
+by exhaustion. Compact frequency support now gives absolute
+continuity of $U'$ in $L^2$, including both faces.
+
+Let $\mathcal U(\tau)$ have symbol
+$\exp(-\mathrm i\tau(M^0)^{-1}M^l\xi_l)$.
+For $|\tau|\le a$, after a smooth enlargement of the annulus,
+its kernel is uniformly Schwartz at scale $a$, also after
+applying $a\partial_x$. This follows by differentiating the
+smooth symbol in $a\xi$ on a fixed compact set. By
+\eqref{eq:transfer-freeze} and the slope derivatives of the
+coefficients at fixed frame,
+\[
+ [R^\alpha(s)]_x\lesssim L_p\omega_C\mathcal A_a Z(s)(x).
+\]
+Integrate \eqref{eq:transfer-time} from $t$ to $s=t+\tau$
+and restore $U$ at both ends. Then
+$[U(s)-\mathcal U(\tau)U(t)]_x$ is bounded by the right hand
+side of \eqref{eq:transfer-recovery} plus
+$C' L_p\omega_C\mathcal A_a Z(s)(x)$. The two endpoint
+contributions arise from $R^0$. Only the spatial divergence in
+\eqref{eq:transfer-time} costs $a^{-1}$. In
+\eqref{eq:transfer-kernel} the extra end term is integrated in
+$s$ with density at most $C'/a$.
+
+\textbf{Inversion.}
+Replacing the time shift in \eqref{eq:transfer-kernel} by this
+evolution leaves a multiplier on $U(t)$. At $\eta=a\xi$ it is
+\begin{equation}\label{eq:transfer-inverse}
+ \int\frac{K^\iota(A^{-1}(\sigma,z))}{\det A}\,
+ e^{\mathrm i z\cdot\eta}
+ e^{-\mathrm i\sigma(M^0)^{-1}M^l\eta_l}\,d\sigma\,dz .
+\end{equation}
+For $v=0,A=I_4$ both systems give exactly \eqref{eq:flat-symbol},
+since the negative of the spatial matrix is the symbol of
+$\mathsf D$ divided by $\mathrm i$. On $1/4\le|\eta|\le3$
+the smallest singular value is at least
+$|\eta|^2\cos(3/4)\cos(3/16)$, by the same support argument,
+including the two zero modes. By smooth dependence on $v,A$
+the inverse persists for small $E$, with every fixed derivative
+bounded. Cut off the inverse smoothly inside this annulus,
+keeping it on the support of $\pi$. This gives $\mathcal R_x$.
+Its evaluation at $x$ costs at most a constant times the first
+mean in \eqref{eq:transfer-mean}. Applying it to the errors proves
+\eqref{eq:transfer-recovery}. In particular the variable evaluation
+$f\mapsto(\mathcal R_x f)(x)$ is bounded on every spatial $L^z$,
+$1\le z\le\infty$, by convolution majorization.
+\end{proof}
+
+\subsection{Comparison for a general one-form}\label{subsec:transfer-form}
+
+We prove the first estimate in Proposition~\ref{prop:transfer}.
+Fix the graph, $I,\lambda,\Pi$ and the exponents. Take
+$\mathfrak S$ to be the supremum of the ratio of the left to
+the right hand expression in that estimate over $K,S',G$ with
+positive denominator. Zero denominators are trivial. The
+supremum is finite before any absorption. Indeed Bernstein
+gives the cost $\lambda^{3/p_t}(d')^{1/p_t}E_G(K)$, and
+$\lambda d'\le\lambda d$ is bounded for the fixed parameters.
+This already suffices uniformly if $|K|\le a$.
+
+For a closed subinterval $P\subseteq K$ of positive length
+write $\mathcal O_P(Z)=\|Z\|_{L^{p_t}_{S'\cap P}L^{p_x}_x}$.
+Its square is subadditive over covers since $p_t\ge2$.
+Use throughout the cost $W=W_{p_t}(d')$ for the original
+observation set. It dominates the cost of every restriction.
+Moreover
+\begin{equation}\label{eq:transfer-cell-cost}
+ \lambda^{3/p_t}\min(a,d')^{1/p_t}\lesssim W
+\end{equation}
+by \eqref{eq:disp-cost}, using $\log(1+x)\gtrsim\min(1,x)$
+at two.
+
+Suppose first $|P|\ge a$ and form
+$G_*=e^{-T}\mathcal T(e^T G)$ on each $P^\iota$, using $P$
+in place of $K$. The kernel estimates of
+Lemma~\ref{lem:average-kernel} give
+\begin{equation}\label{eq:transfer-average}
+ \begin{aligned}
+ E_{G_*}(P^\iota)&\lesssim E_G(P),\\
+ E_{G_*-\mathcal T^0G}(P^\iota)&\lesssim\delta_p E_G(P),\\
+ \mathcal F_{G_*}(P^\iota)&\lesssim
+       \mathcal F_G(P)+\mathcal I(q,P)E_G(P).
+ \end{aligned}
+\end{equation}
+For the first two inequalities use \eqref{eq:average-majorants}
+and $e=I_4+O(\delta_p)$ at both points. For the last one set
+$g_b=G(e_b)$. The combinations
+\[
+ m^{cb}e_c g_b=f+m^{cb}G(\bD_{e_c}e_b),\qquad
+ e_cg_b-e_bg_c=\Omega(e_c,e_b)+G([e_c,e_b])
+\]
+use all components of the connection.
+To apply \eqref{eq:average-coframe} to $\mathcal T g$, commute
+each $e_c$ through $\mathcal T$. The input and output connection
+terms cost $O(B^2|G|)$ and $O(B^2|G_*|)$ at their respective
+points. In the commutator take the spatial norm at fixed
+displacement and integrate in $t$ first. The three coefficients
+in \eqref{eq:average-majorants} have integrals at most
+$\mathcal I(q,P)$ each by translation and Fubini. Integrating
+over $|h|\le a/3$ cancels the kernel factor $a^{-4}$, also for
+the input source. This proves \eqref{eq:transfer-average}.
+The support margins give local $C^1$ regularity through the
+faces of each half.
+
+Lemma~\ref{lem:energy} gives the continuity required to apply
+Lemma~\ref{lem:transfer-recovery} to $G$. It follows that
+\begin{equation}\label{eq:transfer-piece}
+ \mathcal O_{P^\iota}(\Pi G)\lesssim
+ \mathcal O_{P^\iota}(\Pi G_*)+
+ W\big(L_p\sqrt{\mathcal I(q,P)}E_G(P)+\mathcal F_G(P)\big).
+\end{equation}
+Indeed on each cell the error in spatial $L^{p_x}$ is at most
+a constant times
+$\lambda^{3/p_t}(L_p\omega_C E_G(P)+\mathcal F_G(W_C))$
+by \eqref{eq:transfer-mean} and Cauchy--Schwarz.
+Use \eqref{eq:transfer-cell-cost} and sum squares, using bounded
+overlap for the sources.
+
+\textbf{Transverse data.}
+We prescribe scalar data using the flat average $H_*=\mathcal T^0G$
+at any time $s\in P^\iota$. We need to approximate $G_*(s)$ only
+in energy at this step. For $0<b_0<1/4$, $b_1>4$, let $\mathsf P$
+be the sharp projection to $b_0\le|\xi|/\lambda\le b_1$ in each
+component. Let $\mathsf P_\perp$ project a spatial vector to
+$\xi^\perp$ at $\xi\ne0$. Set
+\[
+ w_1=\mathsf P H_{*,0}(s),\qquad
+ \partial_x w_0=(1-\mathsf P_\perp)\mathsf P H_{*,{\rm sp}}(s).
+\]
+
+Uniformly in this band,
+\begin{equation}\label{eq:transfer-curl}
+ \begin{aligned}
+ \|(\lambda w_0,w_1)\|_2&\lesssim E_G(P),\\
+ \|H_*(s)-(w_1,\partial_x w_0)\|_2
+ &\lesssim(b_0^2+b_1^{-2})E_G(P)+\mathcal F_G(P).
+ \end{aligned}
+\end{equation}
+In fact $H_*(s)$ is the average with weight $\zeta(v)\,dv$ of
+$\psi_a*G(s+\iota av)$, with the profiles of
+\eqref{eq:average-profiles}. Its spatial multiplier at each shift
+is $p_*(a\xi)$ of \eqref{eq:flat-symbol}, with
+\[
+ |p_*(\eta)|\lesssim\min(|\eta|^2,|\eta|^{-2}).
+\]
+Thus $\lambda/|\xi|$ from the longitudinal inverse is harmless,
+and the part outside the band costs $O(b_0^2+b_1^{-2})$
+times $E_G(P)$, including frequencies down to zero.
+For a vector $z$,
+$|\xi|^2|\mathsf P_\perp(\xi)z|^2
+=\sum_{i<l}|\xi_i z_l-\xi_l z_i|^2$. Hence
+\[
+ \|\mathsf P_\perp H_{*,{\rm sp}}(s)\|_2
+ \lesssim a\int\zeta(v)\|\Omega_{\rm sp}(s+\iota av)\|_2\,dv
+ \lesssim\mathcal F_G(P),
+\]
+where $\Omega_{\rm sp}$ consists of all spatial curls.
+The factor $a$ from the multiplier cancels the cost of averaging
+in time. This step estimates a trace of the average, with no
+pointwise bound assumed on the curl of $G$.
+
+\textbf{The scalar wave and the remainder.}
+Choose a smooth radial profile as in Section~\ref{sec:waves}
+for this band. Keep one common time $t_*$ on $I$ throughout
+the proof. We allow dependence on the band and this profile
+only in constants marked accordingly. Assume $\eta\le1$ small
+enough for \eqref{eq:wave-lift}, in particular
+$\eta_*=C_\vartheta(E+D)\le b_0^2$. With data
+$d_s=(\lambda w_0,\mathrm i w_1)$ let $\psi=\psi_{f_s}$ be the
+comparison wave, using both signs.
+By \eqref{eq:wave-comparison}, \eqref{eq:disp-time} and
+\eqref{eq:transfer-curl},
+\begin{equation}\label{eq:transfer-wave}
+ \begin{aligned}
+ \|d\psi(s)-(w_1,\partial_x w_0)\|_2+
+ \|\wave\psi\|_{L^1_I L^2_x}
+   &\lesssim_{\rm band}(E+D+\mathcal V)E_G(P),\\
+ \mathcal O_{P^\iota}(\Pi d\psi)&\lesssim_{\rm band} W E_G(P).
+ \end{aligned}
+\end{equation}
+In the second line $\|f_s\|_2\le b_0^{-1}\|d_s\|_2$ and only
+the smooth projection $\Pi$ acts on the wave. The first line
+charges the entire complementary output as well.
+
+For $R=G_*-d\psi$ one has
+$\mathfrak L R=\mathfrak L G_*-(\wave\psi,0)$.
+The wave is locally smooth by compact frequency support in the
+integral, so the remainder belongs to the class of the proposition
+on this half. Apply \eqref{eq:energy} from $s$ in both directions,
+using \eqref{eq:transfer-average}, \eqref{eq:transfer-curl}
+and \eqref{eq:transfer-wave}. With uniform $C$,
+\begin{equation}\label{eq:transfer-error}
+ \begin{aligned}
+ \mathcal E_{P^\iota}(R)&\le C\mathcal F_G(P)+\beta_* E_G(P),\\
+ \beta_*&=C(b_0^2+b_1^{-2}+\delta_p+\mathcal I(q,I))
+           +C_{\rm band}(E+D+\mathcal V).
+ \end{aligned}
+\end{equation}
+In particular the coefficient of the source is independent
+of the band.
+
+\textbf{Absorption.}
+Apply the definition of $\mathfrak S$ on $P^\iota$ to $R$,
+whose input frequencies are unrestricted. From
+\eqref{eq:transfer-piece} and \eqref{eq:transfer-wave} we obtain
+\[
+ \mathcal O_{P^\iota}(\Pi G)
+ \le W\left(C_{\rm band}\mathcal E_K(G)
+     +C\mathfrak S\big(\mathcal F_G(P)+\beta_* E_G(K)\big)\right).
+\]
+This also holds for $|P|<a$ by Bernstein and
+\eqref{eq:transfer-cell-cost}. Divide $K$ into $N$ consecutive
+closed pieces $P$ of equal source integral by continuity, or
+equal lengths if the total vanishes. Sum the squares over the
+$2N$ halves and take the supremum. We get
+\begin{equation}\label{eq:transfer-absorb}
+ \mathfrak S\le C_{\rm band}\sqrt{2N}
+      +C\big(\sqrt{2/N}+\sqrt{2N}\,\beta_*\big)\mathfrak S .
+\end{equation}
+Choose $N$ large, then $b_0$ small and $b_1$ large, then the
+threshold $\eta$ small for the fixed band and profile. This
+makes the last coefficient less than $1/2$, proving the first
+bound of \eqref{eq:transfer-goal}.
+
+\subsection{Recovery at the size of a slope block}\label{subsec:transfer-slope}
+
+We complete the proof of Proposition~\ref{prop:transfer}.
+The full energy of a column $G^{(b)}$ includes lower frequencies
+whose size is too large for the desired $\mathfrak D_j(K)$.
+The averaged columns of Lemma~\ref{lem:averaged-columns} already
+have the right size. We now recover the spatial projection with
+an error at that size by subtracting a low part of the scalar
+array $w$.
+
+Write $D_j=\mathfrak D_j(K)$. At each fixed $t\in K$ put
+$w^0=\mathsf S_{j-4}w(t)$ for $j\ge4$ and $w^0=0$ otherwise.
+Hold this spatial field fixed in time. For $s\in K$, $|s-t|\le a$,
+\begin{equation}\label{eq:transfer-subtract}
+ \begin{aligned}
+ \|w(s)-w^0\|_2+a\|\partial_x w^0\|_2&\lesssim D_j,\\
+ \|\Pi(\varrho\mathcal S)(s)\|_2&\lesssim B(s)^2 D_j .
+ \end{aligned}
+\end{equation}
+Indeed \eqref{eq:increments} controls the difference of each
+field increment between the two times by
+$C\min(1,a\mu_l)b_l(K)$. The same estimate holds for the spatial
+high pass and the scaled derivative of the low pass at $t$,
+by the symbols and the bound on one spatial derivative.
+For $j<4$ use $\min(1,a\mu_l)\ge1/8$. For the second line use
+\eqref{eq:increments} with $\rho_*=\varrho$, gaining
+$\lambda^{-1}$ times one spatial derivative on the output
+annulus for $l\le j$, and using the undifferentiated estimate
+for $l>j$. The increments need no frequency support.
+
+We will use coefficients $A'(q,e)$ expressing the entries of
+$V_j$ other than $\lambda q$ as $A'(q,e)w$. By
+\eqref{eq:reconstruction-maps} and $G^{(b)}=e^{-T}w_{\cdot b}$,
+these are among the products allowed in
+\eqref{eq:coefficient-cost}. In particular for $j\ge4$,
+\begin{equation}\label{eq:transfer-tail}
+ \|(1-\mathsf S_{j-4})A'\|_2
+ \lesssim L_p\sum_l\min(1,(a\mu_l)^2)\|q_l\|_2
+ \lesssim L_p a D_j .
+\end{equation}
+Use \eqref{eq:coefficient-increments} with zero or two spatial
+derivatives, discarding the constant. For the last inequality
+$\min(1,x^2)\le x\min(1,x)$. Also
+$\|\partial_x\mathsf F(q,e)\|_3\lesssim1$ by
+\eqref{eq:coefficient-regularity} and spatial Sobolev embedding.
+
+For any length we have $\|\Pi V_j(t)\|_2\lesssim D_j$.
+Indeed project $A'(w-w^0)$ directly. For the product with $w^0$
+the part $(\mathsf S_{j-4}A')w^0$ has frequency at most
+$\lambda/4$, so use \eqref{eq:transfer-tail} with
+$\|w^0\|_\infty\lesssim a^{-1}\|w\|_3\lesssim a^{-1}E$
+by Bernstein, \eqref{eq:reconstruction-maps} and the proof of
+Proposition~\ref{prop:frame}.
+For the last entry recover $\lambda\Pi q$ from
+$\Pi\partial_x q$ by the multipliers
+$-\mathrm i\eta_i/|\eta|^2$ at $\eta=a\xi$ summed over $i$,
+with a smooth enlargement of the annulus. They act boundedly
+also on $L^{p_x}$ including infinity. Thus for $|K|<a$ the
+second bound of \eqref{eq:transfer-goal} follows from Bernstein
+and \eqref{eq:transfer-cell-cost}.
+
+\textbf{The scalar column.}
+Assume $|K|\ge a$ and take $t\in C\cap K^\iota$. Fix a column
+$b$ and write $Z=w_{\cdot b}-w^0_{\cdot b}$. With $C^\alpha$
+from \eqref{eq:transfer-matrices} and $\mathcal S'_b$ obtained
+from \eqref{eq:scalar-system} by negating the trace and keeping
+the $0i$ curls, we have
+\begin{equation}\label{eq:transfer-column}
+ \partial_\alpha(C^\alpha Z)=
+ \varrho\mathcal S'_b+(\partial_\alpha C^\alpha)Z
+                      -C^l\partial_l w^0_{\cdot b}.
+\end{equation}
+Here $\partial_\alpha C^\alpha=O(B^2)$ since
+$\partial_\alpha(\varrho e_c^\alpha)=
+\varrho\operatorname{div}_{\bg}e_c$. The subtraction makes this
+divergence multiply the small difference $Z$.
+
+Use the second system of Lemma~\ref{lem:transfer-recovery}.
+The projected first two source terms in \eqref{eq:transfer-column}
+cost $O(B(s)^2 D_j)$ in $L^2$ for $s\in W$, by
+\eqref{eq:transfer-subtract}. For the last term,
+$\Pi(C^l(v,A)\partial_l w^0_{\cdot b})=0$ by support.
+The remaining product after projection costs at most
+$C' L_p\omega_C\mathcal A_a(\partial_x w^0)(x)$ in the first
+mean, by \eqref{eq:transfer-freeze} and Cauchy--Schwarz.
+The integration time is at most $2a$.
+We have $\Pi Z(t)=\Pi w_{\cdot b}(t)$. To replace
+$\Pi\mathcal T Z(t)$ by $\Pi\mathcal T w_{\cdot b}(t)$,
+compare the scalar averaging kernel on $w^0$ with $L_A$ in
+\eqref{eq:transfer-kernel}. The frozen convolution vanishes
+after projection. Both kernels have zero integral, so in the
+difference use $w^0(y+z)-w^0(y)$, bounded in $L^2(\Gamma_x\,dy)$
+by $C'a\mathcal A_a(\partial_x w^0)(x)$ by integration on the
+segment. Thus $[\Pi\mathcal T w^0(t)]_x$ is bounded by
+$C'a L_p\omega_C\mathcal A_a(\partial_x w^0)(x)$.
+Applying \eqref{eq:transfer-recovery}, taking spatial norms
+and summing the columns gives
+\begin{equation}\label{eq:transfer-gain}
+ \|\Pi w(t)\|_{p_x}\lesssim \|\Pi\mathcal T w(t)\|_{p_x}
+  +\lambda^{3/p_t}\big(L_p\omega_C+\mathcal I(q,W_C)\big)D_j .
+\end{equation}
+
+\textbf{The coefficients outside the average.}
+Put $\widetilde G_b=e^{-T}\mathcal T w_{\cdot b}$.
+Lemma~\ref{lem:averaged-columns} on $K$ gives
+$\mathcal E_{K^\iota}(\widetilde G_b)\lesssim D_j$.
+In projecting $e^T\widetilde G_b$ freeze $e$ at $A$ inside
+the convolution at $x$. The main term costs $C'|\Pi\widetilde G_b|$
+pointwise and the error costs
+$C' L_p\omega_C\mathcal A_a\widetilde G_b(x)$.
+Thus in \eqref{eq:transfer-gain} we can replace the first term
+on the right by $\sum_b\|\Pi\widetilde G_b(t)\|_{p_x}$
+up to the same error bound.
+
+For the other products freeze $A'$ at $v,A$ in
+$\Pi(A'(w(t)-w^0))$. This produces a bounded multiple of
+$\Pi w(t)$ and an error of $L^{p_x}$ norm at most
+$C'\lambda^{3/p_t}L_p\omega_C D_j$ by
+\eqref{eq:transfer-freeze} and \eqref{eq:transfer-subtract}.
+For the product with $w^0$, we need the stronger trace bound
+\[
+ \|w^0\|_\infty\lesssim a^{-1}\omega_C .
+\]
+For $j\ge4$, let $k_0$ be the kernel of $\mathsf S_{j-4}$.
+At each $x$ use $w=\mathsf F(q,e)\partial_x(q-v)$ with $v$
+fixed. Integrate by parts in the convolution. The two kernel
+bounds
+\[
+ \|\Gamma_x^{-1/2}\partial k_0(x-\cdot)\|_2+
+ \|\Gamma_x^{-1/2}k_0(x-\cdot)\|_6\lesssim a^{-1}
+\]
+follow by scaling. For the derivative on the kernel use
+Cauchy--Schwarz, and for the derivative on $\mathsf F$ use
+$1/6+1/3+1/2=1$, in both cases with
+$\mathcal A_a(q(t)-v)(x)\lesssim\omega_C$. This proves the
+trace bound. Now \eqref{eq:transfer-tail}, the vanishing of the
+low product after projection and Bernstein give the same
+$L^{p_x}$ error for $\Pi(A'w^0)$.
+
+Recovering $\lambda\Pi q$ as above, we conclude that
+\[
+ \|\Pi V_j(t)\|_{p_x}\lesssim
+ \sum_b\|\Pi\widetilde G_b(t)\|_{p_x}
+ +\lambda^{3/p_t}\big(L_p\omega_C+\mathcal I(q,W_C)\big)D_j .
+\]
+Apply the first part of the proposition on each half for the
+first sum, with observation set $S'\cap K^\iota$. For the error
+take time norms on cells, using \eqref{eq:transfer-cell-cost}
+and summing squares. We have $\sum_C\omega_C^2\lesssim\mathcal I(q,K)$
+and $\sum_C\mathcal I(q,W_C)\lesssim\mathcal I(q,K)$. This
+proves the second estimate of \eqref{eq:transfer-goal}.
+
+In particular, taking $\Pi=P_j$ and $p_t=2$ gives
+\begin{equation}\label{eq:transfer-slope}
+ \lambda\|P_jq\|_{L^2_K L^\infty_x}^2
+ \lesssim \lambda\log(1+\lambda |K|)\mathfrak D_j(K)^2 .
+\end{equation}
+One threshold works for any fixed finite list of exponents.
+For the ball $j=0$ use $\lambda=1$ in $V_0$. Without any
+optical hypotheses, Bernstein and
+$\|q(t)\|_2+\|\partial_x q(t)\|_2\lesssim\sum_l b_l(K)$
+give
+\[
+ \|P_0 V_0\|_{L^{p_t}_{S'} L^{p_x}_x}
+ \lesssim (d')^{1/p_t}\mathfrak D_0(K)
+\]
+by \eqref{eq:reconstruction-maps}. The same argument gives
+$(d')^{1/p_t}E_G(K)$ up to a constant for $P_0G$.

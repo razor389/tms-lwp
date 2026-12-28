@@ -1,0 +1,162 @@
+\section{Derivatives of the smoothed graph}\label{sec:coarse}
+
+We now construct the phases on a given smooth solution under
+\eqref{eq:slab}. The metric in the optical equation will be
+$\bg_v$, where $v=da$ and $a=\mathsf S F$ with
+$\mathsf S=\mathsf S_{\log_2 M_c}$. The wave equation for the
+comparison uses $\bg_q$, where $q=dF=v+dh_c$. We first estimate
+the time derivatives of $a$. The smoothing acts in space alone.
+
+\subsection{Derivatives through order three}\label{sec:jets}
+
+At time $t$ put
+\begin{equation}\label{eq:rates}
+\begin{aligned}
+ A_0(t)&=\min\{M_c^{1/2}B(t),\varepsilon M_c^{2/3}\},\\
+ A_c(t)&=\min\{M_c^{1/2}(B(t)+\varepsilon),\varepsilon M_c^{2/3}\},\\
+ \alpha_c(t)&=\|dh_c(t)\|_\infty+M_c\|h_c(t)\|_\infty .
+\end{aligned}
+\end{equation}
+Keeping $A_0$ in the second derivative bound will give a
+refinement of the wave error in Section~\ref{sec:error}.
+
+\begin{lemma}[Spatial smoothing and time derivatives]\label{lem:coarse}
+Under \eqref{eq:slab}, for each integer $k\ge0$,
+\begin{equation}\label{eq:coarse}
+\begin{aligned}
+ M_c\alpha_c(t)&\lesssim A_0(t),\qquad |v|_k\lesssim_k\varepsilon,\\
+ |J|_k&\lesssim_k A_0(t),\\
+ |\partial J|_k&\lesssim_k M_c A_0(t)+\varepsilon^2 M_c^{4/3}
+                  \lesssim M_c A_c(t).
+\end{aligned}
+\end{equation}
+Here $J=\partial^2a$ and $\partial$ denotes any spacetime
+derivative. The norm of Section~\ref{sec:optical} uses only
+scaled spatial derivatives for functions independent of the
+label. All bounds include the two time faces.
+\end{lemma}
+
+\begin{proof}
+Write $\mu=2^l$, $l\ge0$. By \eqref{eq:slab} and the definition
+of $B$,
+\[
+ \|P_l q\|_\infty\lesssim
+       \min\{\mu^{-1/2}B,\varepsilon\mu^{-1/3}\},\qquad
+ \|\partial_x P_lq\|_2\lesssim\varepsilon\mu^{-1/3}.
+\]
+Indeed passing from $L^2$ to $L^\infty$ on the frequency
+ball of radius $2\mu$ costs $C\mu$ by Fourier inversion.
+This includes the block $l=0$. Summing gives
+$\|q\|_\infty+\|v\|_\infty\lesssim\varepsilon$, so both
+metrics are uniformly close to $m$ in the normalized chart.
+
+On $\mu\le M_c$ sum after one spatial derivative. On
+$\mu>M_c$ sum without the derivative, gaining another
+$\mu^{-1}$ for the height by inversion of the spatial gradient
+on each annulus. Thus
+\begin{equation}\label{eq:slopesplit}
+ \|\partial_x v\|_\infty+M_c\alpha_c\lesssim A_0,\qquad
+ \|\partial_x(q-v)\|_2\lesssim\varepsilon M_c^{-1/3}.
+\end{equation}
+The derivative and inverse derivative bounds on the blocks
+follow by scaling the integrable kernels of smooth multipliers
+equal to the desired symbols there. In particular each further
+spatial derivative on an output in $|\xi|\le2M_c$ costs $C M_c$
+in $L^\infty$.
+
+For the time entries use compatibility and the exact equation,
+\begin{equation}\label{eq:solved}
+ \partial_tq_i=\partial_i q_0,\qquad
+ \partial_tq_0=-\frac{2H_q^{0i}\partial_iq_0+H_q^{ij}\partial_iq_j}
+                         {H_q^{00}} .
+\end{equation}
+Write this system as $\partial_t q=\mathsf A^i(q)\partial_i q$.
+Since $H_0^{00}=-1$, its matrices are smooth with uniform bounds
+on the small slope ball. The equation also justifies commuting
+time derivatives with the spatial cutoff. Indeed we can iterate
+\eqref{eq:solved} in spatial Sobolev spaces for our smooth
+solution in $C(I,H^\infty)$.
+
+Let $W_c(z)=M_c^2\langle M_cz\rangle^{-6}$, which dominates
+the absolute kernel of $\mathsf S$ up to a constant. We have
+\begin{equation}\label{eq:localmean}
+ \sup_x\left(\int W_c(z)|\partial_xq(x-z)|^2\,dz\right)^{1/2}
+ \lesssim \|\partial_xv\|_\infty+M_c\|\partial_x(q-v)\|_2
+ \lesssim\varepsilon M_c^{2/3}.
+\end{equation}
+This uses the $L^1$ and $L^\infty$ norms of $W_c$ on the two
+parts. For any of the coefficient matrices $G$ below, including
+their products, we claim
+\begin{equation}\label{eq:frozen}
+ \|\mathsf S(G(q)\partial_i q)\|_\infty\lesssim A_0.
+\end{equation}
+Freeze $G$ at $q(x)$. The frozen term is bounded by
+\eqref{eq:slopesplit}. For the difference use
+\[
+ |q(x-z)-q(x)|\le |z|\,\|\partial_x v\|_\infty+2\|q-v\|_\infty
+        \lesssim A_0(|z|+M_c^{-1}).
+\]
+By Cauchy--Schwarz against $W_c(z)\,dz$ and \eqref{eq:localmean}
+the difference costs at most
+$C A_0 M_c^{-1}\varepsilon M_c^{2/3}$. This proves
+\eqref{eq:frozen} and the estimate for $\partial_t v$.
+All second derivatives of $a$ and all third derivatives with
+a spatial entry now have the stated bounds.
+
+The pure time derivative is $\partial_t^3a=\mathsf S(\partial_t^2q)_0$.
+Differentiate \eqref{eq:solved} before smoothing. Keeping the
+order of the matrices gives
+\begin{equation}\label{eq:twicetime}
+\begin{aligned}
+ \partial_t^2q&=\partial_i(\mathsf A^i\mathsf A^j\partial_j q)+R,\\
+ R&=D\mathsf A^i(q)[\partial_tq]\,\partial_iq
+            -D\mathsf A^i(q)[\partial_iq]\,\partial_tq .
+\end{aligned}
+\end{equation}
+After projection the divergence costs $C M_c A_0$ by
+\eqref{eq:frozen}. Since $|R|\lesssim|\partial_xq|^2$,
+\eqref{eq:localmean} gives
+$\|\mathsf S R\|_\infty\lesssim\varepsilon^2 M_c^{4/3}$.
+This includes products of two high frequencies returning to
+the output ball. Finally $A_c\ge\varepsilon M_c^{1/2}$ and
+$M_c\ge1$. Further scaled spatial derivatives cost a constant
+at each order on the output. This proves \eqref{eq:coarse}.
+\end{proof}
+
+\subsection{A common initial slice}\label{sec:anchor}
+Let $d_I=|I|$ and choose a single $t_*\in\operatorname{int}I$
+with $B(t_*)^2\le\mathcal I(I)/d_I$. Such a point exists by
+averaging. The choice works for both signs, every label and
+every time at which we take traces. Define
+\begin{equation}\label{eq:anchor}
+\begin{aligned}
+ X_I&=\int_I(B+\varepsilon)^2\,dt,\qquad
+ K=A_c(t_*)+M_c X_I,\qquad E_1(t)=A_c(t)+K,\\
+ D_1&=(M_cd_I X_I)^{1/2},\qquad \Delta_1=D_1+D_1^2,\qquad
+ P_*=1+M_cd_I .
+\end{aligned}
+\end{equation}
+The following inequalities are uniform even as $d_I$ tends
+to zero,
+\begin{equation}\label{eq:budgets}
+\begin{aligned}
+ X_I&\lesssim\delta\lambda^{-1/3},\qquad D_1\lesssim\delta,
+       \qquad \int_I A_c^2\,dt\le M_c X_I,\\
+ d_I K+\int_I E_1\,dt&\lesssim\Delta_1,\qquad
+ \int_I E_1^2\,dt\lesssim M_c X_I,\qquad
+ \int_I\alpha_c^2\,dt\lesssim\mathcal I(I)/M_c,\\
+ E_1(t)/M_c&\lesssim\varepsilon M_c^{-1/3}+\delta M_c^{-1/2},
+       \qquad M_c P_*\le M_c+\delta\lambda .
+\end{aligned}
+\end{equation}
+Indeed $X_I\le2\mathcal I(I)+2\varepsilon^2d_I$ and
+$M_c\le\lambda^{2/3}$. By the choice of $t_*$,
+$d_I(B(t_*)+\varepsilon)^2\le2X_I$. Hence
+\[
+ d_I K\le\sqrt2 D_1+D_1^2,\qquad
+ d_I K^2\lesssim M_c X_I(1+D_1^2).
+\]
+Use Cauchy--Schwarz in time for $A_c$ and \eqref{eq:coarse}
+for $\alpha_c$. The pointwise estimate follows from the second
+branch in \eqref{eq:rates}, also at $t_*$. Finally
+$M_c^2d_I\le\delta\lambda$.

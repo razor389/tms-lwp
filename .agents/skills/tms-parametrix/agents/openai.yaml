@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rough Parametrix"
+  short_description: "Test optical phases and wave packet error bounds"
+  default_prompt: "Use $tms-parametrix to audit the corrected phase on one frequency interval."

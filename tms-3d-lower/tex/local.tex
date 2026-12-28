@@ -1,0 +1,894 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{../../tex/krs}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Comparison of rough timelike graphs on physical cones}}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\title{Comparison of rough timelike graphs on physical cones}
+\author{}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We compare distributional solutions on shrinking balls by
+launching smooth graphs toward a fixed physical time.
+The tangent planes may change at every launch. We obtain
+local comparison in the slope energy and strong local time
+traces. At height order $8/3$ this estimate uses a frequency
+weight. For propagation of equality it suffices to impose
+the weight on one solution. We prove this last assertion
+using an extension of the difference that also controls a
+negative norm on the ball.
+\end{abstract}
+
+\section{The local problem}\label{sec:loc-data}
+
+Take physical coordinates $X=(\tau,z)$, $m=\operatorname{diag}(-1,1,1,1)$
+and real heights $\phi$. Use the full slope $P=d_X\phi$.
+The graph equation and the timelike margin are
+\begin{equation}\label{eq:loc-graph}
+ \partial_\alpha\mathcal P^\alpha(P)=0,\qquad
+ \mathcal P(P)=Q(P)^{-1/2}m^{-1}P,\qquad
+ Q(P)=1+m^{-1}(P,P)\ge q_*>0 .
+\end{equation}
+The equation is distributional and the margin holds almost
+everywhere. Use $d\tau,dz$ and positive component norms.
+Write $P=(v,w)$ with $v$ the increasing-time velocity,
+$w=\partial_z\phi$. For $\bg=m+P\otimes P$, $H=\bg^{-1}$,
+$P^\sharp=m^{-1}P$ and $g$ the slice metric,
+\begin{equation}\label{eq:loc-metric}
+ \begin{aligned}
+ H&=m^{-1}-Q^{-1}P^\sharp\otimes P^\sharp,\qquad
+ g=I_3+w\otimes w,\qquad n=\sqrt{Q/(1+|w|^2)},\\
+ T&=-nH\,d\tau,\qquad \partial_\tau=nT+\frac{vw}{1+|w|^2},
+ \qquad n\,d\tau\,d\mu_g=\sqrt Q\,d\tau\,dz .
+ \end{aligned}
+\end{equation}
+These formulas follow by rank one inversion and determinants.
+All coefficients here and $1/n$ are bounded in terms of the
+margin and a bound on $|P|$.
+
+Fix the spatial blocks $\mu_l=2^l$, $l\ge0$,
+$\mathsf S_l=\chi(-\mathrm i\partial_z/\mu_l)$,
+$\mathsf S_{-1}=0$, $P_l=\mathsf S_l-\mathsf S_{l-1}$,
+where $\chi$ is real, even, smooth, one on the unit ball and
+zero outside radius two. Include the ball. Set
+\begin{equation}\label{eq:loc-norm}
+ \begin{aligned}
+ &5/3\le r\le7/4,\quad \rho=r-3/2,\quad \Delta=r-5/3,
+ \qquad d_l^r(V)=\mu_l^r\|P_l V\|_2,\\
+ &Z_K(V)=\|(\sqrt{1+K+l}\,d_l^{5/3}(V))_{l\ge0}\|_{\ell^6},
+ \qquad Z=Z_0,\\
+ &A_r(V)=\|V\|_{H^r}+1_{\{\Delta=0\}}Z(V),\qquad
+ \varepsilon_r=\begin{cases}\sqrt\Delta&\Delta>0,\\1&\Delta=0.\end{cases}
+ \end{aligned}
+\end{equation}
+Here $K$ in $Z_K$ is a nonnegative integer shift. Omit the
+weight altogether at positive gap. The local hypothesis is
+an essential uniform bound on $A_r(\zeta P)$ for each smooth
+spatial cutoff $\zeta$ compactly supported in a working
+cylinder. We work on compact subcylinders, up to included
+time faces, with the margin in \eqref{eq:loc-graph}. No time
+supremum inside the frequency sum is assumed.
+
+For two such solutions put $W=\phi^1-\phi^0$. Write
+$B_R=B(z_*,R)$ and $d=|\tau_1-\tau_0|<R$. We prove
+\begin{equation}\label{eq:loc-target}
+ \begin{aligned}
+ \|d_X W(\tau_1)\|_{L^2(B_{R-d})}
+   &\le C\|d_X W(\tau_0)\|_{L^2(B_R)},\\
+ \|W(\tau_1)-W(\tau_0)\|_{L^2(B_{R-d})}
+   &\le C d\,\|d_X W(\tau_0)\|_{L^2(B_R)} .
+ \end{aligned}
+\end{equation}
+Take $R$ sufficiently small, with a common cutoff equal to
+one on $B_{4R}$ and both solutions on the intervening
+cylinder. The radius threshold will depend on the two local
+bounds, $q_*$, fixed profiles and $\varepsilon_r$. The
+comparison constant is uniform in the radius, both time
+directions and the higher norms.
+For propagation of equality on arbitrary common cones,
+the second solution may satisfy just a local
+$L^\infty_\tau H^{5/3}_z$ bound when the first satisfies
+the weighted hypothesis. Sections 6--8 treat this assertion.
+
+\section{The physical time row}\label{sec:loc-trace}
+
+\begin{lemma}\label{lem:loc-trace}
+Suppose only the local $L^\infty_\tau H^r_z$ bound and
+\eqref{eq:loc-graph}. There is a unique representative of
+$P$ continuous into local $L^2$, including both faces. It
+is weakly continuous in local $H^r$, continuous in local
+$H^b$ for $3/2<b<r$ and continuously differentiable in
+local $L^2$. The local bounds hold at every time, including
+the weight when assumed. The height has a $C^1$ representative.
+The solved equation is
+\begin{equation}\label{eq:loc-solved}
+ \partial_\tau P=\mathcal F(P)=\mathsf A^i(P)\partial_i P,\qquad
+ \mathsf A^i(P)=
+ \begin{pmatrix}
+ -2H^{0i}/H^{00}&-H^{ij}/H^{00}\\
+ \delta_l^i&0
+ \end{pmatrix}.
+\end{equation}
+Here $\partial_i$ is spatial, and $l=1,2,3$ indexes the
+lower rows. Time derivatives at the faces are one-sided.
+\end{lemma}
+
+\begin{proof}
+On an interior ball the bounds give a compact state range
+with a positive margin by Sobolev embedding on a larger
+cutoff. The spatial chain rule follows by smooth extension
+of the flux off this range and approximation in $H^1$ and
+uniformly in space on almost every slice. With
+$\pi=-v/\sqrt Q$ the equation and mixed curls yield
+\begin{equation}\label{eq:loc-momentum}
+ \partial_\tau(\pi,w)=
+ (-\operatorname{div}_z(w/\sqrt Q),\partial_z v)
+                    \in L^\infty_\tau L^2_z .
+\end{equation}
+The inverse $v=-\pi\sqrt{1+|w|^2}/\sqrt{1+\pi^2}$
+is Lipschitz on bounded sets. Integrate \eqref{eq:loc-momentum}
+in time and invert to get a Lipschitz $L^2$ trace.
+These traces agree on overlaps. For any smaller cutoff,
+recover the bounds by truncating the Sobolev integral and
+the block list before taking a limit from good times.
+Approximate top dual tests by smooth tests for weak
+continuity. Interpolation below $r$ gives joint continuity
+and the pointwise margin. In particular the spatial curl
+vanishes on every slice.
+
+The right side of \eqref{eq:loc-momentum} is now continuous
+in $L^2$. The flux differential is $Q^{-1/2}H$. Average
+the derivative of $P\mapsto(\pi,w)$ along the segment of
+two nearby values in time, which retains half the margin
+by uniform closeness. Its matrix is triangular, with first
+diagonal entry the average of $-(1+|w|^2)Q^{-3/2}$.
+The inverse converges uniformly to the pointwise inverse.
+Applying it to the time difference quotient recovers the
+claimed time derivative. Substituting the mixed curls
+gives both copies of $H^{0i}\partial_i v$ in the time row
+of \eqref{eq:loc-solved}. Continuous gradients give the
+height by integration on small convex cylinders. Indeed
+interior mollifications converge in their gradients
+uniformly on compact subsets, so after subtraction of
+one constant they converge to a primitive. The original
+distribution fixes that constant. Continuity of the gradient
+extends the primitive to the included faces.
+\end{proof}
+
+At $r=5/3$ a uniform bound on $Z$ already gives continuity
+in $H^{5/3}$ after cutoff. The $\ell^2$ tail from index $k$
+is bounded by $C(1+k)^{-1/6}Z$ by Hölder. Strong continuity
+in the entire local data norm will follow by comparison.
+
+\section{Spatial extension at the tangent plane}\label{sec:loc-ext}
+
+Rescale by $\tau=\tau_0+R s$, $z=z_*+R y$, dividing
+the height by $R$. Slopes are unchanged in value and
+\eqref{eq:loc-solved} holds with $s,y$. In the rescaled
+variables balls are centered at zero. Take $0<R\le1/2$,
+$K=\lfloor\log_2(1/R)\rfloor$, $\zeta=1$ on $B_{4R}(z_*)$.
+
+\begin{lemma}\label{lem:loc-ext}
+On one physical slice set $V=\zeta P$, $p=P(\tau,z_*)$.
+There is a compactly supported compatible slope perturbation
+$E=(E_1,\partial_y E_0)$ with
+$p+E=P(\tau,z_*+R\,\cdot)$ on $B_2$ and
+\begin{equation}\label{eq:loc-block}
+ d_i^r(E)\le C R^\rho
+    \sum_{l\ge0}2^{-|l-K-i|/6}d_l^r(V).
+\end{equation}
+In particular
+\begin{equation}\label{eq:loc-shift}
+ \begin{aligned}
+ \|E\|_{H^r}&\lesssim R^\rho\|V\|_{H^r},\\
+ Z_K(E)+(1+K)^{1/6}\|E\|_{H^{5/3}}
+      +\sqrt{1+K}\|E\|_\infty&\lesssim R^{1/6}Z(V)
+                                          \qquad(r=5/3).
+ \end{aligned}
+\end{equation}
+Only the first line is used for unweighted data.
+\end{lemma}
+
+\begin{proof}
+Fix $\chi_*$ equal to one on $B_2$ and smooth with compact
+support in $B_3$. Use
+\begin{equation}\label{eq:loc-height}
+ \begin{aligned}
+ H_0(y)&=R^{-1}\big(\phi(\tau,z_*+Ry)-\phi(\tau,z_*)\big)
+                         -p_{\rm sp}\cdot y,\\
+ E_0&=\chi_* H_0,\qquad E_1=\chi_*(v(\tau,z_*+R\,\cdot)-p_0).
+ \end{aligned}
+\end{equation}
+First estimate a scalar centered cutoff
+$\chi_*(V(z_*+Ry)-V(z_*))$ componentwise. Write $d_l=d_l^r(V)$.
+If $l<K$, the $H^2_y$ cost of the $l$th block after centering
+and cutoff is bounded by
+$C R^\rho 2^{-(1-\rho)(K-l)}d_l$.
+Indeed the mean value formula and Bernstein give
+$C R\mu_l\mu_l^{-\rho}d_l$ with up to two derivatives
+since $R\mu_l\le1$. For $l\ge K$ the subtracted constant
+costs $C R^\rho 2^{-\rho(l-K)}d_l$ in $H^2_y$.
+Any such $H^2$ bound buys $2^{-(2-r)i}$ at output $i$
+in \eqref{eq:loc-block}.
+
+For the uncentered term $l=K+n$, $n\ge0$, the rescaled
+$L^2$ bound is $C R^\rho 2^{-rn}d_l$. Two derivatives of
+the product cost an additional $C2^{2n}$. Thus the weighted
+block is bounded by
+\begin{equation}\label{eq:loc-product}
+ C R^\rho d_l\,2^{-(2-r)(i-n)_+-r(n-i)_+},
+ \qquad x_+=\max(x,0).
+\end{equation}
+Use the undifferentiated estimate at zero. With $R=1$,
+$K=0$ this also proves boundedness of fixed smooth compact
+cutoffs on $A_r$, by summing with at most a further
+$\sqrt{1+|i-n|}$.
+
+The remaining term $H_0\partial_y\chi_*$ has $H^2$ cost
+at most
+\[
+ C R^\rho\sum_l 2^{-\rho|l-K|}d_l .
+\]
+Indeed $H_0(0)=0$ and its gradient on $B_3$ is a centered
+difference. Use the preceding low estimate and the high
+Bernstein bound $C\mu_l^{-\rho}d_l$ in supremum, integrating
+on radii for $H_0$. In $L^2(B_3)$ one derivative of the
+high gradient block costs at most
+$C R^\rho 2^{-(r-1)(l-K)}d_l$ by scaling. The product rule
+now gives the claim. Since $2-r\ge1/4$ and $\rho\ge1/6$
+these estimates imply \eqref{eq:loc-block}.
+
+Use Young in $\ell^2$ and $\ell^6$, observing that
+$(1+K+i)/(1+l)\le1+|l-K-i|$. Hölder with
+$\sum_i(1+K+i)^{-3/2}\lesssim(1+K)^{-1/2}$ gives the
+Sobolev bound at equality. Finally sum
+$2^{-i/6}d_i^{5/3}(E)$ for the supremum estimate.
+\end{proof}
+
+\textbf{Sharpness on trace balls.}
+Take $R=2^{-K}$, zero initial height and velocity packets
+$g_l(z)=2^{-\rho l}\psi(2^l z)$ about the origin, with
+a nonzero smooth bump supported in $1/4<|z|<1/2$.
+Their order $r$ blocks satisfy
+\[
+ d_l^r(g_l)\gtrsim 1,\qquad
+ d_i^r(g_l)\lesssim 2^{-|i-l|}\quad(i\ge0).
+\]
+Use dilation and the nonvanishing of the Fourier transform
+on part of the multiplier support for the first assertion.
+For the second use $L^2$ below $l$ and four derivatives
+above it. After rescaling, $g_l(Ry)=R^\rho g_{l-K}(y)$
+for $l\ge K$. Any extension must reproduce these data
+when multiplied by a fixed cutoff equal to one on $B_1$
+and supported in $B_2$. The plane at the center is zero.
+
+At positive gap take $l=K$. At equality take
+$(1+K)^{-1/2}g_{2K}$ for the full weight and
+$(1+K)^{-1/2}g_K$ for the supremum and a fixed low block.
+These tests attain the powers in the respective bounds.
+For the individual block assertion use the specified
+extension or apply the interior cutoff first.
+For the Sobolev estimate at equality take
+$(1+K)^{-2/3}\sum_l g_l$ on a regularly spaced list in
+$[2K,3K]$ with sufficiently large fixed integer spacing.
+The input has bounded $Z$ by convolution in $\ell^6$.
+Each selected output sees its central packet up to an
+arbitrarily small relative error by geometric summation.
+There are order $K$ of them, giving the lower bound
+$cR^{1/6}(1+K)^{-1/6}$ in $H^{5/3}$. For each fixed $r$
+one common small factor makes all these traces admissible
+for \href{construction.tex}{smooth construction, Lemma 4}.
+The tests are on the initial face of exact smooth graphs.
+
+\section{Interior smoothing}\label{sec:loc-error}
+
+Use a nonnegative smooth kernel $\kappa$ supported in the
+unit ball with integral one. Put $\eta=2^{-j}$, $j\ge2$,
+$\kappa_\eta(y)=\eta^{-3}\kappa(y/\eta)$ and
+$S V=\kappa_\eta*V$. In this section $p$ lies in a fixed
+family $|p|\le A_1$, $Q_p\ge q_1>0$. The negative norm is
+$\|f\|_{\dot H^{-1}}=\||\xi|^{-1}\widehat f\|_2$, dual to
+the homogeneous gradient norm in three dimensions.
+
+\begin{lemma}\label{lem:loc-error}
+Suppose $e=\|V\|_{H^r}$ is sufficiently small. Put
+$D_j(V)=\sum_k2^{-|j-k|/8}d_k^r(V)$ and
+$f_j=S\mathcal F(p+V)-\mathcal F(p+SV)$. Then
+\begin{equation}\label{eq:loc-error}
+ \begin{aligned}
+ \|f_j\|_2&\lesssim (|p|+e) D_j(V)^2 \eta^{2r-5/2},\\
+ \|f_j\|_{\dot H^{-1}}&\lesssim (|p|+e)e^2\eta^{11/6}.
+ \end{aligned}
+\end{equation}
+Only the time component can be nonzero. The first estimate
+suffices for \eqref{eq:loc-target}.
+\end{lemma}
+
+\begin{proof}
+Write brackets for the average in $y'$ against $\kappa_\eta$,
+$V'=V(y-y')$, $Z'=p+SV(y)$ and $\delta=V'-SV(y)$.
+The coefficient differential on the state range costs
+$C(|p|+e)$ by \eqref{eq:loc-metric} and its next derivative
+is bounded. Taylor expansion using $\langle\delta\rangle=0$
+gives
+\begin{equation}\label{eq:loc-covariance}
+ f_j=d\mathsf A^i_{Z'}[\langle\delta\otimes\partial_i\delta\rangle]
+              +F_*,\qquad
+ |F_*|\lesssim\langle|\delta|^2|\partial_y V'|\rangle .
+\end{equation}
+Brackets on the differential denote contraction in both
+state slots. For $k\ge0$ put $m_k=\min(1,2^{k-j})$.
+Translation and Bernstein on the $k$th block give a factor
+$C m_k$ in addition to the ordinary derivative and embedding
+costs. In particular
+\begin{equation}\label{eq:loc-increment}
+ \|\delta\|_\infty\lesssim\eta^\rho D_j(V),\qquad
+ \|\delta\|_6+\|\partial_y\delta\|_2
+      \lesssim\eta^{r-1}D_j(V).
+\end{equation}
+Indeed sum $m_k\mu_k^{-b}d_k^r$ with $b=\rho,r-1$,
+using $\min(b,1-b)>1/8$. Also
+$\|\partial_y V\|_3\lesssim e$ by summing with the factor
+$\mu_k^{-\rho}$. Use the first and third norms of
+\eqref{eq:loc-increment} on the covariance and exponents
+$\infty,6,3$ on $F_*$. This proves the first inequality
+even for $2r-5/2=1$. At equality in the data range,
+$D_j(V)\lesssim Z(V)/\sqrt{1+j}$ if the weight is finite.
+
+\textbf{Low output for a compact kernel.}
+For the second estimate use $r=5/3$, decreasing the order
+if necessary. By the product rule and $\dot H^1\subset L^6$,
+$d\mathsf A^i_{Z'}$ multiplies $\dot H^{-1}$ at cost
+$C(|p|+e)$ since its spatial gradient costs $C e$ in $L^3$.
+Also $\sum_k\|P_k\delta\|_4\lesssim\eta^{11/12}e$
+by summing $m_k\mu_k^{-11/12}d_k^{5/3}$. Thus $F_*$ costs
+$C\eta^{11/6}e^3$ in $L^{6/5}\subset\dot H^{-1}$ by
+exponents $4,4,3$.
+
+The Fourier multiplier of $S$ need not be constant near
+zero. For the covariance take two input indices $k\le l$.
+If the derivative acts on the higher index, move it to
+the lower one by the product rule. Total derivatives
+cost the $L^2$ norm of the product, summable to
+$C\eta^{11/6}e^2$ by the preceding $L^4$ sum. The other
+products in $L^{6/5}$ cost at most
+\begin{equation}\label{eq:loc-return}
+ C e^2 m_k m_l\,2^{-2k/3-7l/6}
+\end{equation}
+using $L^2$ on the differentiated block and $L^3$ on the
+other. For $l\le j$ divide the numerical factor by
+$2^{-11j/6}$ to get $2^{-(j-l)/6-(l-k)/3}$.
+For $l>j$ the quotient is at most
+$2^{-|k-j|/3-7(l-j)/6}$. Both sums converge uniformly,
+including the ball and arbitrarily small outputs. The
+calculation is justified by finite block approximation
+and these absolute bounds.
+\end{proof}
+
+\section{Comparison toward one target}\label{sec:loc-target}
+
+\begin{lemma}\label{lem:loc-target}
+Under the local hypotheses of Section 1 the estimates
+\eqref{eq:loc-target} hold. Each solution has slopes
+continuous into the local $A_r$ topology and continuously
+differentiable in local $H^{r-1}$.
+\end{lemma}
+
+\begin{proof}
+Let $M$ bound both local norms with the stated larger
+cutoff. At every launch take the plane given by the central
+slope at that time. It satisfies $|p|\le C M$, $Q_p\ge q_*$.
+In the rescaled physical coordinates the chart for a launch
+at $s_0$ is
+\begin{equation}\label{eq:loc-chart}
+ \begin{aligned}
+ &D_p=(I_3+p_{\rm sp}p_{\rm sp}^T)^{1/2},\quad
+ n_p=\sqrt{Q_p}/\det D_p,\quad \beta_p=p_0D_p^{-2}p_{\rm sp},\\
+ &(t,x)=C_p(s-s_0,y)=
+       (n_p(s-s_0),D_p(y+\beta_p(s-s_0))).
+ \end{aligned}
+\end{equation}
+The slope perturbation $V$ becomes $C_p^{-T}V$, with
+time component $n_p^{-1}(V_0-\beta_p\cdot V_{\rm sp})$.
+We have $dx=\det D_p\,dy$, $0<c_1\le n_p\le1$ and
+uniform bounds on the matrices and their inverses. Translation
+preserves the norms. The two spatial Fourier radii are
+comparable, giving finite overlap of blocks in both directions,
+including the ball. This bounds both slice maps on
+\eqref{eq:loc-norm} by a common $C_1$.
+
+Use \href{balls.tex}{comparison on physical balls, Section 4.1 and Lemma 3}
+with $\gamma=r-1$. Let $c_{30}\varepsilon_r$ be its physical
+trace threshold, reduced for Lemma 3 and the timelike margin,
+and $C_0\ge1$ its propagation constant in the
+display labeled eq:ball-room. Thus a smooth launch propagates
+its physical $A_r$ norm by at most $C_0$ through unit time,
+and two admissible launches on one face can be compared on
+any shrinking ball, even when their planes differ. Let
+$c_{31}\varepsilon_r$ be the chart trace threshold in
+\href{completion.tex}{strong completion, Lemma 1}.
+Choose the physical radius by
+\begin{equation}\label{eq:loc-size}
+ R\le1/2,\qquad
+ C_{\rm ext} M R^\rho\le \varepsilon_r
+       \min(c_{30}/C_0,c_{31}/C_1).
+\end{equation}
+Here $C_{\rm ext}$ bounds the extension in Lemma 2.
+The same smallness holds after convolution since it
+commutes with the blocks and has $L^1$ norm one.
+In particular one true smooth restart remains admissible.
+
+For $\epsilon=\pm1$ put $s=\epsilon a$,
+$0\le a\le b=d/R<1$. Fix one of the two graphs. Write
+$P_a(y)=P(\tau_0+\epsilon R a,z_*+R y)$.
+For fixed $\eta=2^{-j}$ on each face take the smooth data
+\[
+ V(a)=p(a)+S E(a),\qquad p(a)=P_a(0)
+\]
+from Lemma 2. The spatial row is a gradient since convolution
+commutes with differentiation. On $B_1$ these data equal
+$S P_a$, independently of the exterior. Thus on this ball
+$V$ is $C^1$ in $a$ into $L^2$ by Lemma 1. There,
+\begin{equation}\label{eq:loc-defect}
+ f(a)=\partial_a V(a)-\epsilon\mathcal F(V(a))
+       =\epsilon\big(S\mathcal F(P_a)-\mathcal F(SP_a)\big),
+ \qquad \sup_a\|f(a)\|_{L^2(B_1)}\lesssim\eta^{2r-5/2}.
+\end{equation}
+Indeed the interior convolution samples only $B_2$, so
+Lemma 3 applies to $E(a)$ on each slice. The residual is
+continuous on the interior ball in $L^2$. This step takes
+no time derivatives of the planes or of the extensions.
+
+Let $U^a$ be the full smooth physical slope launched at
+$\epsilon a$ with data $V(a)$. Fix
+$Y(a)=U^a(\epsilon b)|_{B_{1-b}}$. For signed $h$ with
+$a+h\in[0,b]$ compare $U^{a+h}$ to $U^a$ restarted at
+$\epsilon(a+h)$. Smooth uniqueness on their common interval
+follows from \href{balls.tex}{comparison on balls, Lemma 1}.
+The remaining duration $b-a-h$ takes the base of radius
+$1-a-h$ to the fixed target. Thus
+\begin{equation}\label{eq:loc-step}
+ \begin{aligned}
+ \|Y(a+h)-Y(a)\|_2
+ &\le C\|V(a+h)-U^a(\epsilon(a+h))\|_{L^2(B_{1-a-h})}\\
+ &\le C|h|\|f(a)\|_{L^2(B_1)}+o_a(|h|).
+ \end{aligned}
+\end{equation}
+For the last inequality differentiate the two traces on
+the fixed unit ball at $a$, using \eqref{eq:loc-solved}
+for the one smooth graph. The remainder can depend on
+$j$ and $a$. Both signs of the step are allowed, with
+one-sided limits at the faces.
+
+In particular $Y$ is continuous. For $\delta>0$ subtract
+$C\int_0^a\|f(c)\|_{L^2(B_1)}\,dc+\delta a$ from
+$\|Y(a)-Y(0)\|_2$. By \eqref{eq:loc-step} the upper right
+derivative of the resulting function is negative before
+$b$. A positive final value would force a minimum before
+$b$. Letting $\delta$ decrease to zero gives
+\begin{equation}\label{eq:loc-path}
+ \|V(b)-U^0(\epsilon b)\|_{L^2(B_{1-b})}
+ \le C\int_0^b\|f(c)\|_{L^2(B_1)}\,dc .
+\end{equation}
+The comparison constant occurs once. Apply this estimate to
+both graphs, using smooth comparison between their launches
+at zero on $B_1$. Now send $j$ to infinity by
+\eqref{eq:loc-defect} and strong convolution at both faces.
+After restoring the common factor $R^{3/2}$ this gives
+the slope estimate in \eqref{eq:loc-target}. The same
+bound applies at all intermediate times. Integration of
+the physical velocity on the fixed final ball proves the
+height estimate.
+
+To recover top continuity, keep one graph and consider
+only the launch at zero. Its traces converge after
+subtraction of $p(0)$ in $A_r$ by convolution and dominated
+convergence on the finite-exponent block sums. By strong
+completion the physical slopes converge to the completed
+flow in this topology, uniformly in time. The fixed change
+of plane preserves this convergence by \eqref{eq:loc-chart}
+and strong continuity of translations. The time derivative
+passes in $H^{r-1}$ since the time shear adds only a fixed
+spatial derivative. Equation \eqref{eq:loc-path} identifies
+the original slope with this flow throughout the open
+shrinking ball. On a smaller cylinder multiplication by
+smooth spatial cutoffs and fixed dilation preserve these
+topologies by \eqref{eq:loc-product} and finite overlap.
+Center the argument at each point, using both directions
+as available. A finite spatial partition on each compact
+slice gives the assertion locally in time up to the faces.
+\end{proof}
+
+\textbf{Sharpness of the radius and the time factor.}
+For $0\le v_*<1$ and nonzero $\psi$ smooth and supported
+compactly in $(1,1+(1-v_*)/2)$, compare the zero height with
+\[
+ R^4\psi((z_1+\epsilon\tau)/R).
+\]
+This is an exact null wave with $Q=1$. On any fixed compact
+spatial cutoff the slope has uniformly bounded $H^2$ norm,
+also controlling the weight. Initial agreement on $B_R$
+at the origin fails to propagate to the ball of radius
+$R-v_*R/2$ at $\tau=\epsilon R/2$, both for heights
+and for slopes. The radius can be arbitrarily small.
+The affine solutions $0$ and $\tau/2$ show the necessity
+of the factor $d$ in the height estimate as $d\to0$.
+
+\section{A distance on a ball}\label{sec:loc-dual}
+
+We now seek propagation of equality with one unweighted
+competitor at $r=5/3$. The global argument of
+\href{uniqueness.tex}{fixed-plane uniqueness, Section 7}
+controls a negative norm. For local agreement the distance
+must see only the base of the cone.
+
+In the rescaled space take $1/2\le b\le1$ and compatible
+rows $V=(f,\partial_y h)$ on $B_b$. For smooth data put
+\begin{equation}\label{eq:loc-distance}
+ \begin{aligned}
+ N_b(V)&=\|h-h_{B_b}\|_{L^2(B_b)}+
+ \sup_{\substack{\psi\in C_c^\infty(B_b)\\\|\partial_y\psi\|_2\le1}}
+                       \left|\int_{B_b}f\psi\,dy\right|,\\
+ h_{B_b}&=|B_b|^{-1}\int_{B_b}h\,dy .
+ \end{aligned}
+\end{equation}
+This is a norm on the rows. It is bounded by $C\|V\|_{L^2(B_b)}$
+by Poincaré. It depends continuously on $b$ and on the rows
+in $L^2(B_1)$, by dilation to the unit ball. For a global
+compatible row of finite negative norm,
+\begin{equation}\label{eq:loc-restrict}
+ N_b(V)\le C\|V\|_{\dot H^{-1}(\mathbb R^3)} .
+\end{equation}
+Indeed the spatial row has an $L^2$ primitive by Fourier
+inversion, with norm equal to the negative norm of that
+row, and the tests extend by zero.
+
+\begin{lemma}\label{lem:loc-reflect}
+There is a linear compatible extension $\mathsf E_b V$ equal to $V$
+in $B_b$, compactly supported in $B_2$, with
+\begin{equation}\label{eq:loc-reflect}
+ \|\mathsf E_b V\|_{\dot H^{-1}}\lesssim N_b(V),\qquad
+ \|\mathsf E_b V\|_{H^i}\lesssim\|V\|_{H^i(B_b)}\quad(i=0,2).
+\end{equation}
+For $V$ smooth on a neighborhood of the closed ball
+the extension can be approximated in $H^2$ and $\dot H^{-1}$
+by smooth compactly supported compatible rows agreeing
+exactly on $B_b$.
+\end{lemma}
+
+\begin{proof}
+Extend $f$ and $h-h_{B_b}$ separately, taking the gradient
+after extension of the latter. For either scalar $F$ keep
+its interior values. For $y=(b+t)\omega$ with $\omega\in
+\mathbb S^2$ and $0<t<1/32$ use
+\begin{equation}\label{eq:loc-seam}
+ \chi_0(t)\sum_{i=1}^4 c_i F((b-it)\omega),\qquad
+ (c_1,c_2,c_3,c_4)=(-10,40,-45,16).
+\end{equation}
+Here $i$ is an integer index and $\chi_0$ is smooth,
+one near zero and zero near and beyond $1/32$. Continue
+by zero. Direct summation gives
+\begin{equation}\label{eq:loc-moments}
+ \sum_{i=1}^4 c_i(-i)^k=1,\qquad k=-1,0,1,2 .
+\end{equation}
+The last three identities match the value and both normal
+derivatives. Tangential derivatives of the same equalities
+give matching of every derivative through order two.
+Each change of variables has uniformly bounded derivatives
+and inverse derivatives on the collar. Thus extension of a
+scalar costs a constant in $L^2$, $H^1$, $H^2$ and $H^3$,
+since no surface term occurs up to order three. Use
+Poincaré on the centered height to deduce the two
+inhomogeneous estimates. Its extended $L^2$ norm also
+controls the negative norm of the resulting spatial row.
+
+For a global test $\psi\in C_c^\infty$ the extended
+velocity paired with $\psi$ equals the original velocity
+paired on $B_b$ with $\psi$ plus the adjoint collar terms.
+At $y=(b-s)\omega$, $0\le s<i/32$, the $i$th such term is
+\[
+ \frac{c_i}{i}\chi_0(s/i)
+ \frac{(b+s/i)^2}{(b-s)^2}\,\psi((b+s/i)\omega).
+\]
+The combined boundary value vanishes by the moment $k=-1$.
+The combined test belongs to $H^1_0(B_b)$, as is seen by
+cutting off the linearly vanishing boundary layer. Its
+gradient costs $C\|\partial_y\psi\|_2$, by the changes of
+variables and $\|\psi\|_{L^2(B_2)}\lesssim\|\psi\|_6$.
+Density of compact tests proves the velocity estimate.
+
+For smooth data across the sphere replace the extension
+on an outer collar of thickness $\delta$ by the original
+values near its inner edge, interpolating with a smooth
+cutoff in $t/\delta$. The difference of the two smooth
+formulas vanishes to order three there at $t=0$.
+Its derivatives of order $i\le3$ on the collar cost
+$C_F\delta^{3-i}$, also after cutoff. Thus the corrections
+tend to zero in $H^3$ for each fixed pair of scalar data.
+For velocities use also $L^{6/5}\subset\dot H^{-1}$
+on the bounded support. This proves the approximation.
+\end{proof}
+
+\section{Short smooth comparison in the local distance}\label{sec:loc-short}
+
+Use the parameters of \href{uniqueness.tex}{fixed-plane
+uniqueness, Lemma 3}, with $j\ge2$,
+\begin{equation}\label{eq:loc-gap}
+ 16/9<\theta<11/6,\qquad 2/3<a_0<a_1<3\theta/8,\qquad
+ 1<b_0<3a_0/2,\qquad h_j=(1+j)^{-1} .
+\end{equation}
+The letters $a_0,a_1,b_0$ here stand for the three frequency
+parameters there. Put
+\begin{equation}\label{eq:loc-window}
+ \begin{aligned}
+ \omega_{jl}&=\max\big(1,\sqrt{1+l}\,2^{-(l-a_0j)_+/32},
+                               2^{(l-j)_+/32}\big),\\
+ R_j(V)&=\|V\|_{H^{5/3}}+\sup_{l\ge0}\omega_{jl}d_l^{5/3}(V).
+ \end{aligned}
+\end{equation}
+For the reflection of a global smooth compatible row,
+\begin{equation}\label{eq:loc-rwindow}
+ d_l^{5/3}(\mathsf E_b V)
+ \lesssim \sum_{k\ge0}2^{-(l-k)_+/3-5(k-l)_+/3}d_k^{5/3}(V),
+ \qquad R_j(\mathsf E_b V)\le C_2 R_j(V).
+\end{equation}
+In fact apply \eqref{eq:loc-reflect} to the restriction
+of each compatible block using two derivatives for $l>k$
+and zero otherwise. The sum recovers the extension by
+the $L^2$ bound. Use
+$\omega_{jl}/\omega_{jk}\le\sqrt{1+|l-k|}\,2^{|l-k|/32}$
+and sum. The same argument allows the weight $\sqrt{1+l}$
+alone or the order $5/3+1/32$ without a weight.
+
+\begin{lemma}\label{lem:loc-short}
+On one common plane in the bounded family, two compatible
+smooth perturbation traces with $R_j$ sufficiently small
+have smooth solutions on physical durations at most $h_j$
+in either direction. For full slopes $U^0,U^1$ with data
+at $s_0$, $d_*=|s-s_0|$, $1/2\le b-d_*\le b\le1$,
+\begin{equation}\label{eq:loc-short}
+ N_{b-d_*}((U^1-U^0)(s))\le C N_b((U^1-U^0)(s_0)).
+\end{equation}
+All constants are independent of $j,b$ and higher norms.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:loc-chart} the short smooth flow cited above
+applies for physical $R_j$ at most some $c_2>0$, propagates
+$R_j$ by a constant $C_3\ge1$, and compares differences
+in the global $\dot H^{-1}$ norm when finite initially.
+Indeed the block weights are comparable at bounded index
+distance. The homogeneous norms transfer by comparability
+of Fourier radii down to zero, with the fixed row matrix
+and the spatial determinant. Physical duration $h_j$ uses
+chart duration at most $h_j$.
+
+Take both initial norms at most $c_2/(2+4C_2)$.
+Write $V=(U^1-U^0)(s_0)$. Add to the first trace the
+smooth approximation of $\mathsf E_b V$ in Lemma 5. The result
+has $R_j$ at most $c_2$ by \eqref{eq:loc-rwindow} for
+sufficiently small collar thickness at fixed $j$, since
+$H^2$ controls $R_j$. The new solution agrees in slope
+with the second on the shrinking cone by
+\href{balls.tex}{comparison on physical balls, Lemma 1}.
+Compare the new and first solutions globally, restrict by
+\eqref{eq:loc-restrict} and let the collar thickness go to
+zero in the bound by \eqref{eq:loc-reflect}. No convergence
+of the new graphs is needed. This proves \eqref{eq:loc-short}.
+\end{proof}
+
+\section{Propagation of equality}\label{sec:loc-unique}
+
+\begin{lemma}\label{lem:loc-unique}
+Suppose \eqref{eq:loc-graph} for two solutions on a
+neighborhood of the compact cone
+\[
+ \{(\tau_0+\epsilon t,z):0\le t\le d<L,\ |z-z_*|\le L-t\},
+ \qquad \epsilon=\pm1,
+\]
+allowing one-sided time neighborhoods at the two faces.
+Suppose both slopes are locally essentially bounded in
+$H^{5/3}$ and the first has, for each local
+cutoff $\zeta$, a finite essential bound on
+$Z_\infty(\zeta P^0)=\sup_l\sqrt{1+l}\,d_l^{5/3}(\zeta P^0)$.
+If the full slopes agree on $B_L$ at $\tau_0$, they agree
+throughout the cone and $W$ is constant there.
+\end{lemma}
+
+\begin{proof}
+\textbf{A small cone.}
+Take a base of radius $R$ with equal initial slopes, a
+larger cylinder as in Section 1 and a common plane $p$
+equal to the shared central slope on the base. Use rescaled
+elapsed time $a\ge0$ as in Section 5. We will prove equality
+on $B_{1-a}$ for $a\le b_*$, where $b_*\le1/4$ is fixed
+independently of $R$. The argument includes every shorter
+duration inside the cylinder.
+
+At each time the two slopes on $B_2$ admit compatible
+extensions $p+V^i(a)$ with
+\begin{equation}\label{eq:loc-small}
+ \|V^0(a)\|_{H^{5/3}}+Z_\infty(V^0(a))+
+                 \|V^1(a)\|_{H^{5/3}}\le\delta_0 .
+\end{equation}
+Here $\delta_0$ can be prescribed sufficiently small by
+taking $R$ small uniformly on compact sets. Apply Lemma 2
+at the two current central slopes. For the first use
+\eqref{eq:loc-block} with the weighted supremum instead
+of the sixth power sum. The same kernel is summable. Add their differences
+from $p$ to the perturbations on $B_2$, using a cutoff
+on the constant velocity and on the linear spatial height
+as in \eqref{eq:loc-height}. This costs at most a constant
+times the two plane differences. Each is $O(R^{1/6})$
+uniformly on compact sets. Indeed Lemma 2 controls the
+spatial oscillation on $B_R$ by this amount and bounds
+$\|\partial_z P^i\|_{L^2(B_R)}$ by $C R^{1/2+1/6}$
+after undoing the rescaling. Lemma 1 gives the same
+derivative bound for $\partial_\tau P^i$. Thus the mean
+on $B_R$ varies by at most $C R^{-3/2}R R^{2/3}=C R^{1/6}$.
+Compare the center with this mean at both times. This choice
+does not require agreement at positive times.
+
+For $j\ge2$ smooth the extended rows at $\eta=2^{-j}$ and set
+\begin{equation}\label{eq:loc-smoothed}
+ V_j^i(a)=p+S V^i(a),\qquad b(a)=1-\eta-a,\qquad
+ D(a)=N_{b(a)}(V_j^1(a)-V_j^0(a)).
+\end{equation}
+These rows on $B_{3/2}$ are just the smoothed local slopes,
+continuously differentiable in time with every spatial
+derivative by Lemma 1.
+We have $1/2\le b(a)\le1$, $D$ continuous and $D(0)=0$
+by compact support of the kernel. The use of the smoothed
+distance avoids any tail error across the base.
+
+\textbf{Admissible launches.}
+On a segment where $D(a)\le2^{-\theta j}$ set
+$W^i_j=\mathsf E_{b(a)}(V_j^i(a)-p)$. Their $H^{5/3}$ sizes and
+$2^{-j/32}$ times their $H^{5/3+1/32}$ sizes cost
+$C\delta_0$ by \eqref{eq:loc-rwindow} and smooth convolution.
+Indeed the scaled Fourier transform of the kernel decays
+faster than every power. This controls the last weight in
+\eqref{eq:loc-window}. The first solution has
+$\sup_l\sqrt{1+l}\,d_l^{5/3}(W_j^0)\lesssim\delta_0$
+by \eqref{eq:loc-small} and the reflection sum. For the
+difference use Lemma 5 to obtain
+\begin{equation}\label{eq:loc-recover}
+ \sqrt{1+l}\,d_l^{5/3}(W_j^1-W_j^0)
+ \lesssim \sqrt{1+j}\,2^{(8a_1/3-\theta)j}
+                       \quad (l\le a_1 j).
+\end{equation}
+Indeed $\|P_l F\|_2\lesssim\mu_l\|F\|_{\dot H^{-1}}$
+even on the ball. For $l>a_1j$ the middle weight in
+\eqref{eq:loc-window} is uniformly bounded by $a_1>a_0$.
+By \eqref{eq:loc-gap} the right side of \eqref{eq:loc-recover}
+tends to zero.
+
+Choose $\delta_0$ small and then $j$ large. By Lemma 5
+choose smooth approximations of each $W_j^i$ with $R_j$
+small enough for Lemma 6 even after multiplication by
+$C_3$. Add $p$ for the full traces. These traces agree with
+$V_j^i(a)$ on $B_{b(a)}$ and on some outer collar by
+the construction in that proof.
+
+\textbf{One short step.}
+On $[a_-,a_+]$ of length at most $h_j$ inside the segment,
+launch from each of these smooth traces at $\epsilon a$.
+For one solution suppress its index and write $U^a$ for
+the resulting full smooth slope. Measure differences of
+$Y(a)=U^a(\epsilon a_+)|_{B_{b(a_+)}}$ by $N_{b(a_+)}$.
+For either sign of $h$ with $a+h\in[a_-,a_+]$, Lemma 6
+after a restart gives
+\begin{equation}\label{eq:loc-dualstep}
+ \begin{aligned}
+ N_{b(a_+)}(Y(a+h)-Y(a))
+ &\le C N_{b(a+h)}(V_j(a+h)-U^a(\epsilon(a+h)))\\
+ &\le C|h|\,2^{-11j/6}+o_{a,j}(|h|).
+ \end{aligned}
+\end{equation}
+In the first line future or past travel of length $a_+-a-h$
+uses exactly the available base radius. The short flow and
+its restart agree by smooth cone uniqueness. For the
+second line expand on a fixed slightly larger ball around
+$B_{b(a)}$ in the collar where the launch at $a$ is exact,
+taking the ball inside $B_{3/2}$. This includes the
+slightly larger base for negative $h$. The remainder in
+$L^2$ controls its $N_{b(a+h)}$ norm. The derivative
+difference there is the physical defect \eqref{eq:loc-defect}
+for this smoothed path, restricted from the global expression
+in Lemma 3 at this one time. Use \eqref{eq:loc-restrict}
+and \eqref{eq:loc-error}. No bound on the collar width
+uniform in $a$ or $j$ is needed.
+
+Apply the same upper right derivative argument as in
+Section 5 to the distance to $Y(a_-)$. This bounds the
+error at $a_+$ by $C(a_+-a_-)2^{-11j/6}$ for either path.
+Compare the two launches at $a_-$ by Lemma 6 to get
+\begin{equation}\label{eq:loc-dualiter}
+ D(a_+)\le C_4 D(a_-)+C_4(a_+-a_-)2^{-11j/6}
+\end{equation}
+with $C_4\ge2$ fixed. Choose $b_*>0$ at most $1/4$ with
+$b_*\log_2 C_4<11/6-\theta$. From zero distance, at most
+$1+(1+j)b_*$ steps suffice to reach any $a\le b_*$
+before or at a first exit from $D\le2^{-\theta j}$.
+Thus
+\begin{equation}\label{eq:loc-close}
+ D(a)\le C_4^{1+(1+j)b_*} b_*2^{-11j/6}
+                           =o(2^{-\theta j}).
+\end{equation}
+This excludes an exit for every sufficiently large $j$.
+Let $j$ grow on each fixed smaller ball inside $B_{1-a}$.
+Local $L^2$ convergence of convolution and the definition
+of $N_b$ give equality of the slopes there. Indeed the
+mean-free height norm and velocity test norm both decrease
+on smaller balls. Exhaustion and continuity include the side.
+
+\textbf{Subdivision.}
+On the given compact cone take a finite cover by smaller
+cylinders with larger working cylinders available. Choose
+a single $R>0$ small enough that every needed $4R$ ball
+and time step at most $b_*R$ fits in one working cylinder,
+using relative neighborhoods at the time faces. All smallness
+choices above can be made uniformly by the finite cover.
+Also take $R<L-d$. At elapsed time $t$ with agreement on
+$B_{L-t}(z_*)$, take every base of radius $R$ with center
+at distance at most $L-t-R$ from $z_*$. At any further
+duration $h\le b_*R$ within the cone their smaller balls
+of radius $R-h$ cover $B_{L-t-h}(z_*)$. Finitely many time
+steps prove agreement, hence constancy of $W$ by Lemma 1.
+\end{proof}
+
+\section{Scope and next estimates}\label{sec:loc-next}
+
+With $s>8/3$ take $r=\min(s-1,7/4)$. Continuous local
+$H^{s-1}$ slopes and pointwise timelikeness give the
+hypotheses on compact cylinders. Lemma 4 and subdivision
+give cone agreement also under the essential bounds of
+Section 1, using any fixed fraction of the small base
+radius as step size. At equality Lemma 7 allows the
+unweighted competitor. These subdivisions propagate zero
+distance. They do not preserve a single comparison constant
+for unequal data over arbitrary durations.
+
+The extra weight on the reference in Lemma 7 cannot be
+inferred from the unweighted local hypothesis. For instance
+take the exact null wave $\phi=f(z_1+\tau)$ with
+\[
+ f'(x)=\sum_{n\ge1}l_n^{-1/4}2^{-5l_n/3}\cos(2^{l_n} x),
+                       \qquad l_n=2^n .
+\]
+It has $Q=1$ and is $C^2$ by absolute convergence through
+the first derivative of the series. With a nonzero smooth
+compact spatial cutoff, the $i$th block of one term without
+$l_n^{-1/4}$ costs at most $C2^{-|i-l_n|}$ in $d_i^{5/3}$ by
+$L^2$ and four derivatives. At $i=l_n$ its cost is bounded
+below for large $n$, uniformly in time. Indeed the two
+translates of the cutoff transform have vanishing overlap
+in the limit by rapid decay, and the symbol tends to one
+on each translate. Thus the series is continuous in local
+$H^{5/3}$ by square summability, while the selected
+weighted blocks grow at least as $c l_n^{1/4}$ by the
+exponential separation of indices. A weighted extension
+on any ball would contradict this after a further interior
+cutoff. The example concerns the norm implication alone.
+
+With unequal traces and just the hypotheses of Lemma 7
+we leave the uniform slope estimate in \eqref{eq:loc-target}
+open. There is no new existence assertion at the unweighted
+endpoint. For the strict construction the next step is
+to sum the local data at distinct centers. For instance,
+for $G=(\phi_1,\partial_z\phi_0)$ in $H^a$, $a=s-1$,
+and $R$ fixed and small, with $p_i=G(Ri)$,
+$i\in\mathbb Z^3$, test
+\[
+ R^{3-2a}\sum_i \big(|p_i|^2+\|E_i\|_{H^a}^2\big)
+ \ \lesssim_a\ \|G\|_{\dot H^a}^2+R^{-2a}\|G\|_2^2 ,
+\]
+where $E_i$ are the compatible cutoff slopes of
+\eqref{eq:loc-height} at these centers. Uniform smallness
+at each center alone gives no such sum.
+
+\end{document}

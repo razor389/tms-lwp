@@ -1,0 +1,253 @@
+\section{Reconstruction of the slope}\label{sec:reconstruction}
+
+We next compare the separate frequency suprema of $w$ and
+$\partial q$. In one direction we have to fill in the time
+row of the Hessian. In both directions we have to move a
+spatial projection past the frame. The commutator has a gain
+of $\delta$ derivatives. For its proof it is important to
+measure the regularity of the coefficient on a single slice
+before taking any time suprema.
+
+Take a smooth exact graph on $J$ as in Section~\ref{sec:sources},
+with $I\subseteq J$ a nonempty closed interval, possibly a single
+point. Define $b_j(I)$ by \eqref{eq:displacement-sizes} also in
+that case. For this section allow the closed range of weights
+\begin{equation}\label{eq:closed-weights}
+ \begin{gathered}
+ 0<\omega_j\le1,\qquad
+ \omega_j/\omega_k\le2^{\nu_+(j-k)_++\nu_-(k-j)_+},\\
+ 0\le\nu_+\le1-\gamma,\qquad 0\le\nu_-\le\gamma .
+ \end{gathered}
+\end{equation}
+For $a\in\mathbb R$ put
+\[
+ \|v\|_{X_{a,\omega}(I)}
+   =\|(\omega_j\mu_j^a\sup_{t\in I}\|P_j v(t)\|_2)_j\|_{\ell^2}.
+\]
+For $\omega=1$ this is \eqref{eq:paths} in the normalized
+coordinates. We suppress $I$ on the norms below.
+
+\begin{proposition}\label{prop:reconstruction}
+Uniformly in \eqref{eq:closed-weights}, for every $t_*\in I$,
+\begin{equation}\label{eq:reconstruction}
+ \begin{aligned}
+ \|w\|_{X_{\gamma,\omega}}
+  &\simeq\|\Theta\|_{X_{\gamma,\omega}}
+   \simeq\|\partial q\|_{X_{\gamma,\omega}}
+   \simeq\|\partial_x q\|_{X_{\gamma,\omega}},\\
+ \|b(I)\|_{\gamma,\omega}
+  &\simeq\|q\|_{X_{1+\gamma,\omega}}
+   \simeq\omega_0\|P_0 q(t_*)\|_2+\|w\|_{X_{\gamma,\omega}} .
+ \end{aligned}
+\end{equation}
+Here $\partial q$ includes the time row.
+\end{proposition}
+
+\subsection{Coefficient increments}\label{subsec:coefficients}
+
+For a spatial array $D=(D_{i\beta})$, let $\mathsf C_v D$ have
+spatial rows $D$ and time row $A^i(v)D_{i\cdot}$ as in
+\eqref{eq:solved}. Write $\vartheta=e^{-1}$. The three
+reconstruction maps are given by
+\begin{equation}\label{eq:reconstruction-maps}
+ \begin{aligned}
+ w&=\mathsf F(q,e)\partial_xq
+    =e^T a_q(\mathsf C_q\partial_xq)e,\\
+ \Theta&=\mathsf T(q,e)w=\vartheta^T w\vartheta,\\
+ \partial q&=\mathsf G(q,e)w=a_q^{-1}\vartheta^T w\vartheta .
+ \end{aligned}
+\end{equation}
+The equalities use the equation for the full graph. The maps
+themselves can be evaluated on any nearby arguments.
+
+Let $A=A(q,e)$ be a matrix coefficient with bounded derivatives
+through order three on a fixed neighborhood of $(0,I_4)$,
+including order zero. Constants may also depend on these bounds.
+Write $A_*=A(0,I_4)$ and $A_l=A(s_l,e^{(l)})$, $A_{-1}=A_*$.
+Set
+\begin{equation}\label{eq:coefficient-cost}
+ D_A(t)=
+ \begin{cases}
+ |p|+E_t,& A=e,\vartheta,\varrho_q,\mathsf F,\mathsf T,\mathsf G,\\
+ 1,&\text{in general},
+ \end{cases}
+ \qquad K_A=\sup_{t\in I} D_A(t)E_t .
+\end{equation}
+We use the first bound also for fixed products of entries
+from the first line. In particular $K_A\le\delta_p$ in this
+case.
+
+\begin{lemma}\label{lem:coefficient-increments}
+On each slice there are matrix valued linear maps $M_l$ such that
+\begin{equation}\label{eq:coefficient-increments}
+ \begin{aligned}
+ A_l-A_{l-1}&=M_l q_l,\qquad
+ \sum_{d=0}^2\mu_l^{-d}\|\partial_x^d M_l\|_\infty\lesssim D_A(t),\\
+ \sum_{d=0}^2\mu_l^{-d}\|\partial_x^d(A_l-A_{l-1})\|_{p'}
+ &\lesssim D_A(t)\|q_l\|_{p'},\qquad p'=2,\infty .
+ \end{aligned}
+\end{equation}
+Consequently, with the spatial Hölder seminorm,
+\begin{equation}\label{eq:coefficient-regularity}
+ \|A-A_*\|_{H^{1+\gamma}}+[A]_{C^\delta}
+   \lesssim D_A(t) E_t .
+\end{equation}
+The same bound holds for every $A_l$ in place of $A$.
+\end{lemma}
+
+\begin{proof}
+Use the norm
+\[
+ |f|_l=\sum_{|\zeta|\le2}
+   \frac{\mu_l^{-|\zeta|}}{\zeta!}\|\partial_x^\zeta f\|_\infty
+\]
+with operator norms on matrices. It is submultiplicative by
+Leibniz's rule and decreases with $l$. Bernstein gives
+$|s_l|_l\lesssim E_t$, $|q_l|_l\lesssim d_l$. By
+\eqref{eq:coefficients} and the chain rule,
+$|U_{s_l}|_l\lesssim |p|+E_t$. Hence
+$|R_l-I_4|_l\lesssim (|p|+E_t)d_l$ in \eqref{eq:frame}.
+Expanding the product for $Y_l$ in this norm, using
+$\sum_{k\le l}d_k\lesssim E_t$, gives
+\[
+ |Y_l-I_4|_l\lesssim (|p|+E_t)E_t .
+\]
+
+Regard the frame as the smooth function
+$\mathcal O(v,Y)=Y(m^{-1}Y^T\bg_vY)^{-1/2}$.
+For $A(v,\mathcal O(v,Y))$ integrate the differential along
+the segment joining $(s_{l-1},Y_{l-1})$ to $(s_l,Y_l)$.
+Apply the integrated differential to
+\[
+ (h,-(U_{s_l}\otimes h)Y_{l-1})
+\]
+to define $M_l h$. At $h=q_l$ this gives the desired
+difference. All arguments stay in the chosen neighborhood
+after decreasing the fixed smallness threshold.
+For the first line of \eqref{eq:coefficient-cost}, the
+derivative in $v$ at fixed $Y$ is $O(|p|+E_t)$. Indeed
+$d\bg_v$ contains $\ell+v$, the inverse metric is smooth,
+$d\log a_v[h]=-h(U_v)$ by \eqref{eq:vertical}, and
+$\mathsf C_v$ depends only on $H_v$. The derivative
+in $Y$ is always paired with $U_{s_l}$. Every positive
+order scaled spatial derivative of a segment argument
+through order two costs $O(E_t)$. The chain rule therefore
+gives $|M_l|_l\lesssim D_A(t)$, also for the indicated
+products. Apply the product rule and Bernstein on $q_l$
+to finish \eqref{eq:coefficient-increments}.
+
+For $j>l$ put two derivatives on the output annulus. For
+$j\le l$ use the undifferentiated estimate. With
+$f_l=\mu_l^{1+\gamma}\|q_l\|_2$ this gives
+\[
+ \mu_j^{1+\gamma}\|P_j(A_l-A_{l-1})\|_2
+ \lesssim D_A(t) f_l
+ \begin{cases}
+ 2^{-(1+\gamma)(l-j)},&j\le l,\\
+ 2^{-(1-\gamma)(j-l)},&j>l .
+ \end{cases}
+\]
+The two tails are summable uniformly. Plancherel and
+$\|f\|_{\ell^2}\lesssim E_t$ give convergence in
+$H^{1+\gamma}$ after subtracting $A_*$. The uniform limit
+is identified by the frame construction. For spatial
+differences at distance $a>0$ sum the increments using
+$d_l\lesssim\mu_l^{-\delta} E_t$ and
+$\sum_l\mu_l^{-\delta}\min(1,a\mu_l)\lesssim a^\delta$.
+All estimates apply also to partial sums.
+\end{proof}
+
+\subsection{Moving a projection past the coefficient}\label{subsec:spatial-commutator}
+
+\begin{lemma}\label{lem:spatial-commutator}
+For $v\in C(I,H^\infty)$ put $[P_j,A]v=P_j(Av)-A P_jv$.
+Under \eqref{eq:closed-weights},
+\begin{equation}\label{eq:spatial-commutator}
+ \begin{aligned}
+ \|(\omega_j\mu_j^{\gamma+\delta}
+          \sup_I\|[P_j,A]v\|_2)_j\|_{\ell^2}
+    &\lesssim K_A\|v\|_{X_{\gamma,\omega}},\\
+ \|(A-A_*)v\|_{X_{\gamma,\omega}}
+    &\lesssim K_A\|v\|_{X_{\gamma,\omega}} .
+ \end{aligned}
+\end{equation}
+Both estimates hold with $A_l$ in place of $A$ uniformly in $l$.
+\end{lemma}
+
+\begin{proof}
+Put $v_k=P_k v$. When $|j-k|\le3$ take the difference of
+the coefficient inside the convolution integral. The absolute
+moment of order $\delta$ of the kernel of $P_j$ costs
+$C\mu_j^{-\delta}$, including for the ball. Thus
+\eqref{eq:coefficient-regularity} bounds the commutator on
+$v_k$ by $C K_A\mu_j^{-\delta}\|v_k\|_2$.
+
+For $|j-k|\ge4$ we have $P_jv_k=0$. In $P_j(Av_k)$ only the
+coefficient frequencies in
+\[
+ 3\mu_h/8\le|\xi|\le17\mu_h/8,\qquad h=\max(j,k)
+\]
+can contribute. Indeed the larger block has minimum frequency
+$\mu_h/2$ and the smaller one has maximum at most $\mu_h/8$.
+By \eqref{eq:coefficient-regularity} the restriction of $A$
+to this annulus costs $C K_A\mu_h^{-1-\gamma}$ in $L^2$.
+If $k<j$ use $\|v_k\|_\infty\lesssim\mu_k^{3/2}\|v_k\|_2$.
+If $k>j$ the product is in $L^1$ and the output kernel
+costs $C\mu_j^{3/2}$ in $L^2$, even at $j=0$.
+Inserting the powers of the frequencies, we obtain
+\begin{equation}\label{eq:commutator-kernel}
+ \mu_j^{\gamma+\delta}\|[P_j,A]v_k\|_2
+ \lesssim K_A\mu_k^\gamma\|v_k\|_2
+ \begin{cases}
+  2^{-(3/2-\gamma)(j-k)},&j-k\ge4,\\
+  1,&|j-k|\le3,\\
+  2^{-(1+2\gamma)(k-j)},&k-j\ge4 .
+ \end{cases}
+\end{equation}
+The weight quotient leaves decay rates at least $1/2$ and
+$1+\gamma$ on the two tails. The extra decay comes from
+localizing the coefficient when input and output are separated.
+Take the time supremum for each pair before summing by
+convolution on $\ell^2$. The expansion of $v$ converges in
+$C(I,L^2)$ by smoothness, so no lower bound on the weights
+is needed. Adding $(A-A_*)P_jv$ and using
+$\|A-A_*\|_\infty\lesssim K_A$ proves the second bound.
+\end{proof}
+
+\subsection{Recovery of the time row and the ball}\label{subsec:ball}
+
+We can now finish the proof of Proposition~\ref{prop:reconstruction}.
+
+\begin{proof}
+Adding the constant part in \eqref{eq:spatial-commutator}
+gives uniform boundedness of all three maps in
+\eqref{eq:reconstruction-maps} on the weighted norm.
+Use them in order, going from $\partial_xq$ to $w$ and
+then from $w$ to $\Theta$ and $\partial q$.
+To close the comparisons, $w=e^T\Theta e$ and restriction
+to the spatial rows bounds $\partial_x q$ by $\partial q$.
+This proves the first line of \eqref{eq:reconstruction}.
+
+For $j\ge1$, Plancherel gives
+$\mu_j\|q_j\|_2\simeq\|\partial_x q_j\|_2$.
+At $j=0$ only the upper bound for the derivative is available.
+Integrate the time row from the chosen slice to obtain
+\[
+ \omega_0\sup_I\|P_0q\|_2
+ \le\omega_0\|P_0q(t_*)\|_2+
+       |I|\omega_0\sup_I\|P_0\partial_t q\|_2 .
+\]
+The second term is controlled by the first line since
+$|I|\le1$. Conversely spatial Bernstein and the first line
+control all derivative terms by $\|q\|_{X_{1+\gamma,\omega}}$.
+Taking separate suprema in the finitely many rows costs only
+a fixed factor. This proves the second line, also on a single
+slice.
+\end{proof}
+
+It remains to propagate $\|w\|_{X_{\gamma,\omega}}$ from
+one slice. We shall use the equations for differences of
+the scalar entries of the second form. Applying a spatial projection to the
+differentiated equation directly would also produce
+commutators with derivatives of $w$, beyond the estimate
+\eqref{eq:spatial-commutator}.

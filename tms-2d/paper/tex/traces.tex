@@ -1,0 +1,115 @@
+\section{Ordinary traces at possible contact}\label{sec:contact}
+
+We return to physical coordinates $(t,x)$. An arbitrary
+solution in the comparison class need not have a lower bound
+for $Q$. The current therefore does not immediately supply
+a trace for the velocity. We first use its time component
+only after spatial testing. Work locally on a closed time
+interval times an open spatial set.
+
+\subsection{The tested momentum}\label{sec:testmomentum}
+Write
+\[
+ d\phi=(v,z),\quad h=\sqrt{1+|z|^2},\quad
+ w=v/h,\quad Y=z/h,\qquad Q=h^2-v^2 .
+\]
+By commutation of derivatives $\partial_t z_i=\partial_i v$.
+Thus after a spatial cutoff $z$ is Lipschitz in time into
+$H^{1/3}$. Here and below we use the primitive rule for
+distributional time derivatives with integrable values
+in a Hilbert space. Subtracting the time integral leaves
+a constant, as one sees by testing against a countable
+dense set. A uniform bound at a higher order extends to
+every time by weak compactness. Fourier interpolation now
+gives continuity of $z$ locally into $H^b$ for $b<4/3$,
+hence into $C^0_x$ by taking $b>1$.
+
+In the interior the equation is
+\begin{equation}\label{eq:momentum}
+ \partial_t M=\partial_i j^i,\qquad
+ M=\frac{w}{\sqrt{1-w^2}},\qquad j=\frac{Y}{\sqrt{1-w^2}} .
+\end{equation}
+In every rational ball compactly contained in the spatial
+domain choose one nonnegative smooth test $\eta$ supported
+there, of integral one. Since the current is locally
+integrable, each $\int M\eta\,dx$ has a locally absolutely
+continuous representative with derivative $-\int j^i\partial_i
+\eta\,dx$. Take a common full measure set of times when these
+representatives are given by the integrals, the spatial
+bounds hold on a countable exhaustion, $z$ agrees with its
+representative and $|w|<1$ almost everywhere in space.
+
+Approach any interior time along such good times. The uniform
+local $H^{4/3}$ bounds on the slopes give subsequential locally
+uniform limits by compactness. Indeed after each cutoff the
+Fourier tails above $L$ are $O(L^{-1/3})$ in the supremum
+norm, while bounded frequencies are equicontinuous.
+If two limits of $w$ differed, then on some rational ball
+the corresponding sequences, in one order, would eventually
+be separated by a positive constant. The function
+$s\mapsto s/\sqrt{1-s^2}$ has derivative at least one
+throughout $(-1,1)$. The tested momenta would have the
+same separation, contradicting their continuity. This uses
+the good times only and allows either limit to attain $1$
+or $-1$. It determines a unique limit of $w$ at each
+interior time. Approximating any sequence of times by good
+times with arbitrarily small local uniform errors proves
+continuity there. Thus $w$ and $v=hw$ are jointly continuous
+in the interior.
+
+\subsection{The time derivative through contact}\label{sec:through}
+In a smaller cylinder with $|w|\le1-\delta$, $\delta>0$,
+the spatial chain rule gives $\partial_i j^i\in L^\infty_t
+L^2_x$ locally. Hence $M_t$ has the same bound. Apply the
+chain rule to $w=M/\sqrt{1+M^2}$ on almost every time line
+using the time primitive and Fubini. From \eqref{eq:momentum},
+\begin{equation}\label{eq:through}
+  \partial_t w=wY^i\partial_i w+
+                      (1-w^2)\partial_i Y^i=:G .
+\end{equation}
+Spatial chain rules follow by mollifying on smaller
+cylinders, using convergence of the gradients in $L^2$ and
+bounded first derivatives of the smooth functions on the
+range. The expression $G$ is defined almost everywhere
+throughout the original cylinder and $|G|\lesssim|\partial_x
+(v,z)|$ there.
+
+A null set of contact could still support a singular time
+derivative. Choose $\rho_\epsilon(0)=0$ with smooth derivative
+between zero and one, equal to one on $|s|\le1-2\epsilon$
+and zero on $|s|\ge1-\epsilon$. In the entire interior
+\[
+          \partial_t\rho_\epsilon(w)=\rho_\epsilon'(w)G .
+\]
+On the strict set this follows from \eqref{eq:through}.
+Near every contact point $\rho_\epsilon(w)$ is constant
+by continuity. These open neighborhoods prove the identity
+by locality. Uniform convergence to $w$ on the left before
+differentiation and dominated convergence on the right,
+using $Q>0$ almost everywhere, prove \eqref{eq:through}
+in distributions. Since $h_t=Y^i\partial_i v$, expanding
+$v_t=hG+wh_t$ now gives
+\begin{equation}\label{eq:physicalrow}
+ \partial_t v=
+     \frac{2v z_i\partial_i v+
+                (Q\delta^{ij}-z_i z_j)\partial_i z_j}{1+|z|^2}.
+\end{equation}
+The denominator stays positive even at contact.
+
+\subsection{Traces at both faces}\label{sec:faces}
+The right side of \eqref{eq:physicalrow} belongs locally in
+space to $L^\infty_t L^2_x$ up to the faces by the original
+bounds, since the coefficients are bounded for $|w|\le1$.
+Integrating this identity and $\phi_t=v$ gives strong
+continuity of the pair at order one on the closed interval.
+Weak compactness with the top bound on each cutoff determines
+the unique weakly continuous top traces, since all weak limits
+agree at order one. Interpolation gives strong continuity at
+every lower order. In particular the slopes are continuous
+locally in the uniform norm and their spatial derivatives
+are continuous locally in $L^2$. Thus $Q\ge0$ everywhere
+and \eqref{eq:physicalrow} has a continuous local $L^2$
+right side. The ordinary pair is consequently locally $C^1$
+in time into $\cH^1$ with one-sided derivatives at the faces.
+These conclusions depend only on the hypotheses of the
+comparison class.

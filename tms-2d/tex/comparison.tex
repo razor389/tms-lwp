@@ -1,0 +1,912 @@
+\section{Distributional comparison in one chart}\label{sec:comparison}
+
+We prove \eqref{eq:exnext} and uniqueness near a plane.
+The first step estimates the difference of two momenta
+on a short interval. We then transport each error once
+by the solution map of Theorem~\ref{thm:ex}.
+
+Fix \eqref{eq:chart}, $|p|\le A_1$, $Q_p\ge q_1>0$,
+$I=[-1,1]$. Use the ordinary pair $G[t]=(G,\partial_tG)(t)$,
+$q=dG$, $q_0=\partial_tG$, $\mathsf J(v)=\varrho_v U_v$.
+Let $J\subset I$ be a closed interval of positive length
+containing zero. Suppose
+\begin{equation}\label{eq:dcdata}
+\begin{aligned}
+ G[\,\cdot\,]&\in L^\infty(J,\cH^{7/3}),\qquad
+       E=\|q\|_{L^\infty_J H^{4/3}}\le d_0,\\
+ \partial_\alpha\mathsf J^\alpha(q)&=f,\qquad
+                  f\in L^1(J,H^{-1}).
+\end{aligned}
+\end{equation}
+All derivatives are distributional in the interior.
+Use $dt\,dx$. The source is a divergence density.
+
+\begin{theorem}[Comparison with a constructed solution]\label{thm:dc}
+For $d_0>0$ sufficiently small there are canonical ordinary
+traces on $J$, weakly continuous in $\cH^{7/3}$ and
+strongly continuous at every lower order. For
+$D\in\mathcal U_{7/3}$ of Theorem~\ref{thm:ex}, let
+$F=F_D$ and $D_*=G[0]-D$. If $0\le b\le1$ and
+$f\in L^1(J,H^{b-1})$, then
+\begin{equation}\label{eq:dcglobal}
+ \sup_{t\in J}\|G[t]-F[t]\|_{\cH^b}
+       \lesssim\|D_*\|_{\cH^b}+\|f\|_{L^1_J H^{b-1}} .
+\end{equation}
+The threshold and constants depend only on the plane
+bounds and fixed cutoffs and profiles.
+\end{theorem}
+
+In particular, when $f=0$ and $G[0]=D$, the two graphs
+agree. No approximation property, spacetime estimate or
+acceleration bound is required of $G$.
+
+\subsection{The momentum and its inverse}\label{sec:dcmomentum}
+
+Keep the constant current separate and put
+\begin{equation}\label{eq:dcmomentum}
+ \mathsf M(v)=(-\mathsf J^0(v)+\mathsf J^0(0),v_1,v_2),
+ \qquad C(v)=D\mathsf J(v)=\varrho_v a_v^2 H_v .
+\end{equation}
+The second identity is \eqref{eq:jhessian}. At zero
+$D\mathsf M(0)=\operatorname{diag}(Q_p^{-1},1,1)$.
+Choose a fixed small convex ball of slopes as in
+Section~\ref{sec:sgsystem}. Then $-C^{00}(v)\gtrsim1$.
+For two points $v,w$ of this ball write
+\[
+ \bar C=\int_0^1 C(w+\theta(v-w))\,d\theta,\qquad
+ Z=\mathsf M(v)-\mathsf M(w).
+\]
+The spatial components of $Z$ equal $v_i-w_i$, and
+\begin{equation}\label{eq:dcinverse}
+ v_0-w_0=\frac{Z_0+\bar C^{0i}Z_i}{-\bar C^{00}} .
+\end{equation}
+This is the first row of a smooth matrix $B(v,w)$ with
+$v-w=B(v,w)Z$. It inverts the averaged derivative on the
+actual segment of slopes. No segment of momenta has to be
+lifted to the slope ball.
+
+In particular the ordinary velocity is recovered with
+the shift included. Indeed for $P=p+C_p^T v$ we have
+\[
+ \mathsf J^0(v)=-\frac{n_p}{\sqrt{Q_p}}
+                  \frac{P_0}{\sqrt{Q(P)}},\qquad
+ P_0=p_0+n_p v_0+(D_p\beta_p)\cdot v_{\rm sp}
+\]
+by Section~\ref{sec:plane}. The minus sign in
+\eqref{eq:dcmomentum} makes the first diagonal derivative
+of $\mathsf M$ positive.
+
+\subsection{Spatial composition on one slice}\label{sec:dccompose}
+
+We record a bound also used below to examine the low
+regularity limit of the comparison. Let $1\le r\le4/3$,
+let $z$ be an array of slopes and let $A$ be a smooth
+function on their fixed range. For $\|z\|_\infty\le a$
+with $a$ sufficiently small,
+\begin{equation}\label{eq:dccompose}
+       \|A(z)-A(0)\|_{H^r}\lesssim_A\|z\|_{H^r}.
+\end{equation}
+If $DA(0)=0$, the right side gains a factor $a$.
+
+Indeed telescope along $\mathsf S_jz$ from
+$\mathsf S_{-1}z=0$. The $j$-th increment is
+$A_j P_jz$ where $A_j$ averages the differential
+on the segment of successive cutoffs. Spatial derivatives
+of order $k\le2$ on the two arguments cost
+$C_k a\mu_j^k$ by the kernel bounds. Decrease the
+fixed range of $a$ once so the segments are admissible.
+Consequently
+\[
+ \|\partial_x^k A_j\|_\infty\lesssim_A \mu_j^k,\qquad
+ \|\partial_x^k(A_j P_jz)\|_2
+                 \lesssim_A\mu_j^k\|P_jz\|_2 .
+\]
+Both estimates gain $a$ if $DA(0)=0$. Project and invert
+the Laplacian when $i>j$. Relative to
+$\mu_j^r\|P_jz\|_2$, the cost at output $i$ with weight
+$\mu_i^r$ is at most a constant times
+\[
+                 2^{-r(j-i)_+-(2-r)(i-j)_+}.
+\]
+This is summable uniformly in $r$. The sum is identified
+in $L^2$ by the pointwise Lipschitz bound. This proves
+\eqref{eq:dccompose}.
+
+\subsection{The spatial multiplier bounds}\label{sec:dcmult}
+
+Return to $r=4/3$. Use the scaled norms
+\eqref{eq:cpweights} with $0<\tau\le1$.
+For $u\in H^{4/3}$ and $|\alpha|\le1$,
+\begin{equation}\label{eq:dcmult}
+        \|u z\|_{H_\tau^\alpha}
+               \lesssim\|u\|_{H^{4/3}}\|z\|_{H_\tau^\alpha}.
+\end{equation}
+At order zero use $H^{4/3}\subset L^\infty$. At order one,
+$\|(\partial_xu)z\|_2\le\|\partial_xu\|_{5/2}\|z\|_{10}$.
+Spatial Bernstein and Cauchy--Schwarz give
+$H^{1/3}\subset L^{5/2}$ and $H^1\subset L^{10}$,
+using the strict inequalities $1/5<1/3$, $4/5<1$.
+Use $\|z\|_{H^1}\le\|z\|_{H_\tau^1}$. Interpolate as
+in \eqref{eq:cpinf} and take duals.
+
+Thus for two slopes bounded by a fixed small constant
+in $H^{4/3}$, \eqref{eq:dccompose} applies to $\bar C$
+and $B(v,w)$. Apply \eqref{eq:dcmult} after removing
+their constant matrices, which act directly. We obtain
+\begin{equation}\label{eq:dcsecant}
+\begin{aligned}
+ \|\mathsf J(v)-\mathsf J(w)\|_{H_\tau^\alpha}
+                         &\lesssim\|v-w\|_{H_\tau^\alpha},\\
+ \|v-w\|_{H_\tau^\alpha}&\simeq
+            \|\mathsf M(v)-\mathsf M(w)\|_{H_\tau^\alpha}.
+\end{aligned}
+\end{equation}
+Only the pointwise matrix bounds are needed for
+$\alpha=0$. None of these estimates uses a time
+derivative of a coefficient.
+
+\subsection{Traces of a distributional graph}\label{sec:dctraces}
+
+Set $M=\mathsf M(q)$. The first equation below is
+\eqref{eq:dcdata} with the momentum sign. The other
+two follow by commutation of distributional derivatives.
+\begin{equation}\label{eq:dcevolution}
+ \partial_t M_0=\partial_i(\mathsf J^i(q)-\mathsf J^i(0))-f,
+ \qquad \partial_t M_i=\partial_i q_0 .
+\end{equation}
+By \eqref{eq:dccompose} the right side belongs to
+$L^1(J,H^{-1})$ and $\|M\|_{L^\infty_J H^{4/3}}\lesssim E$.
+Subtract a time primitive of the right side. The difference
+has zero time derivative and is constant in $H^{-1}$,
+as seen by spatial testing. This gives a unique absolutely
+continuous representative of $M$ in $H^{-1}$ on the
+closed interval, including both faces.
+
+Approach any time from the full measure set of the
+bounds. Each weakly convergent subsequence in $H^{4/3}$
+has the prescribed $H^{-1}$ limit. Weak compactness
+and lower semicontinuity give the bound at every time.
+The same argument for arbitrary sequences gives weak
+continuity in $H^{4/3}$. Interpolation gives strong
+continuity at every lower order.
+
+By \eqref{eq:dcinverse} on the full measure set, $q$
+therefore extends continuously in $L^2$. The same
+weak limit argument gives $\sup_J\|q(t)\|_{H^{4/3}}\le E$
+and the corresponding weak and strong continuities.
+In particular $q$ is continuous in $H^{7/6}$ and
+uniformly small pointwise. The identity $M=\mathsf M(q)$
+holds at every time. Integrating $G_t=q_0$ in $L^2$
+and using the given height bound in $H^{7/3}$ proves
+the stated trace properties for $G[t]$. The spatial
+constraint $\partial_i G=q_i$ persists by continuity.
+All integral identities from \eqref{eq:dcevolution}
+now hold between any two times with the oriented integral.
+
+\subsection{A single step in either direction}\label{sec:dcstep}
+
+Write $\Pi_a D=F_D[a]$ as in \eqref{eq:exrestart}.
+Choose $d_0$ in \eqref{eq:dcdata} so that for all
+$t\in J$ and $a\in I$,
+\begin{equation}\label{eq:dcrange}
+ G[t],\ \Pi_a G[t]\in\mathcal U_{7/3},\qquad
+ \|q[\Pi_a G[t]]\|_{H^{4/3}}\le C_0 E .
+\end{equation}
+Indeed use \eqref{eq:exgeo} at $s=7/3$ and take
+$C_0\ge1$, $C_0d_0<\varepsilon_0$. Also take $C_0d_0$
+small enough for the spatial estimates just proved.
+
+\begin{lemma}[Local comparison]\label{lem:dcstep}
+For $t,t+h\in J$, $0<H=|h|\le\tau\le1$, $0\le b\le1$,
+write $K$ for the unoriented segment between the times and
+$R=\|f\|_{L^1_K H_\tau^{b-1}}$. Then
+\begin{equation}\label{eq:dcstep}
+ \sup_{s\in K}\|G[s]-\Pi_{s-t}G[t]\|_{\cH_\tau^b}
+               \lesssim E H^{7/3-b}+R .
+\end{equation}
+\end{lemma}
+
+Assume $R$ finite. On $K$ compare $G$ with the
+constructed solution $W(s)=F_{G[t]}(s-t)$.
+Write $\delta$ for the first minus the second, in
+particular $\delta q=dG-dW$, $\delta M=\mathsf M(dG)-
+\mathsf M(dW)$. The initial differences at $t$ are zero.
+By \eqref{eq:dccompose} and \eqref{eq:dcrange},
+\begin{equation}\label{eq:dctop}
+        \sup_K\|\delta M\|_{H^{4/3}}\lesssim E .
+\end{equation}
+For zero source, integration of \eqref{eq:dcevolution}
+already gives $\sup_K\|\delta M\|_2\lesssim H E$.
+One can improve this by using the difference in the flux.
+
+\subsection{Splitting the momentum in spatial frequency}\label{sec:dcsplit}
+
+Put $X=\sup_K\|\delta M\|_{H_\tau^b}$, finite by
+\eqref{eq:dctop}. Take the spatial Fourier projections
+$P_{\le\lambda}$ and $P_{>\lambda}$ with sharp cut at
+$\lambda=c/H$ for a fixed $0<c<1$. They act only on
+the output of the difference identity. Integration of
+\eqref{eq:dcevolution} for both graphs and
+\eqref{eq:dcsecant} give
+\begin{equation}\label{eq:dclow}
+\begin{aligned}
+ \sup_K\|P_{\le\lambda}\delta M\|_{H_\tau^b}
+ &\lesssim H\lambda\sup_K\|\delta q\|_{H_\tau^b}
+                     +(\tau^{-1}+\lambda)R\\
+ &\lesssim c X+H^{-1}R .
+\end{aligned}
+\end{equation}
+The factor on the flux is $\lambda$ even for
+$\tau=H$, since only spatial derivatives occur.
+The factor on the source is at most $2/H$.
+For $|\xi|>\lambda$ we have $\tau^{-1}\le|\xi|/c$.
+Thus \eqref{eq:dctop} gives
+\begin{equation}\label{eq:dchigh}
+ \sup_K\|P_{>\lambda}\delta M\|_{H_\tau^b}
+             \lesssim_c \lambda^{b-4/3} E .
+\end{equation}
+This includes $\lambda<1$. Choose $c$ so that the
+first term in \eqref{eq:dclow} costs at most $X/2$.
+Consequently
+\[
+       \sup_K\|\delta q\|_{H_\tau^b}
+                    \lesssim X\lesssim E H^{4/3-b}+H^{-1}R .
+\]
+Integrate $G_t-W_t$ for the height. For the velocity,
+integrate the full difference in \eqref{eq:dcevolution}
+at order $b-1$ and apply \eqref{eq:dcsecant} there.
+Together these cost $C(H X+R)$, proving \eqref{eq:dcstep}.
+In particular \eqref{eq:exnext} follows with $H^{7/3}$
+in place of $H^2$. No time chain rule for the inverse
+momentum is needed.
+
+\subsection{Comparison at a common terminal time}\label{sec:dcterminal}
+
+Take a closed segment $K\subset J$ from $\sigma$ to $T$
+with $0<|K|\le\tau\le1$, and put $F(s)=F_D(s-\sigma)$
+on this segment. We claim
+\begin{equation}\label{eq:dcscaled}
+ \sup_{s\in K}\|G[s]-F[s]\|_{\cH_\tau^b}
+ \lesssim \|G[\sigma]-D\|_{\cH_\tau^b}
+                   +\|f\|_{L^1_K H_\tau^{b-1}} .
+\end{equation}
+Partition from $\sigma=t_0$ to $t_n=T$ in the chosen
+direction. Write $h_j=t_{j+1}-t_j$,
+$\delta=\max_j|h_j|$, $X_j=G[t_j]$ and
+$Y_{j+1}=\Pi_{h_j}X_j$. By \eqref{eq:dcrange} and
+\eqref{eq:exrestart},
+\begin{equation}\label{eq:dctelescope}
+ G[T]-\Pi_{T-\sigma}X_0
+    =\sum_{j=0}^{n-1}
+      \left(\Pi_{T-t_{j+1}} X_{j+1}
+               -\Pi_{T-t_{j+1}}Y_{j+1}\right).
+\end{equation}
+All elapsed times, including their required sums, lie in
+$I$. By \eqref{eq:oorestart} as extended in
+Section~\ref{sec:exidentify}, each term costs at most
+$C\|X_{j+1}-Y_{j+1}\|_{\cH_\tau^b}$. At the last node
+use the identity. By \eqref{eq:dcstep} the sum costs
+\[
+        C E |K|\delta^{4/3-b}
+                          + C\|f\|_{L^1_K H_\tau^{b-1}} .
+\]
+The stability constant enters once per summand.
+Let $\delta$ tend to zero, compare the two solutions
+from $X_0,D$ and repeat up to any intermediate time.
+This proves \eqref{eq:dcscaled}. Taking $\tau=1$ on
+each half from zero proves Theorem~\ref{thm:dc}.
+
+\subsection{Uniqueness with only initial smallness}\label{sec:dcunique}
+
+\begin{corollary}[Local well-posedness near a plane]\label{cor:dcunique}
+For real $s\ge7/3$, let $D\in\cH^s$ with
+$\|q[D]\|_{H^{4/3}}<c_0$. In the fixed normalized chart
+there is a solution on $I$ with the regularity, margin
+and continuity of Theorem~\ref{thm:ex}. On any closed
+subinterval $J\subset I$ containing zero it is unique
+among timelike distributional solutions $G$ with
+$G[0]=D$ and
+\begin{equation}\label{eq:dcunique}
+                   G[\,\cdot\,]\in C(J,\cH^{7/3}) .
+\end{equation}
+The constant $c_0>0$ is independent of $s$.
+\end{corollary}
+
+Take $c_0$ with $C_0c_0<d_0/2$ in \eqref{eq:dcrange}.
+The constructed slope stays below $d_0/2$ on $I$.
+If in either direction the competitor first reaches
+$d_0$ in $H^{4/3}$, Theorem~\ref{thm:dc} applies up to
+that time with $b=0$ and $f=0$. Its conclusion holds
+at the terminal face. This contradicts the constructed
+bound. Hence the theorem applies on all of $J$.
+This proves Corollary~\ref{cor:dcunique}.
+
+Under the small bound on $J$ in \eqref{eq:dcdata},
+equality itself recovers the strong top traces of
+an unforced graph. Weak continuity alone would not
+justify the first contact argument. In particular
+bounded sequences of slopes supported in annuli
+escaping to infinity can converge weakly to zero in
+$H^{4/3}$ with constant positive norm.
+
+The comparison with $f$ estimates a graph already
+given. Existence for a prescribed source is a
+different question.
+
+\subsection{Simultaneous observations with a source}\label{sec:dcobservations}
+
+Return to Theorem~\ref{thm:dc}. Use \eqref{eq:htnorms}
+restricted to $J$, with $M_i^*(h)$ and each interval
+supremum taken before summation. For a pair $Y$ set
+\begin{equation}\label{eq:dcJ}
+ J_i(Y)^2=\sum_{k\ge0}2^{-|i-k|}\|P_kY\|_{\cH^{1/2}}^2 .
+\end{equation}
+
+\begin{proposition}[Projected comparison]\label{prop:dcobserve}
+For $f\in L^1_J H^{-1}$ and every $i\ge0$,
+\begin{equation}\label{eq:dcobserve}
+ \mathcal W_{i,1/2}(G-F)
+       \lesssim J_i(D_*)+\int_J J_i(0,f(t))\,dt .
+\end{equation}
+For $f\in L^1_J H^{-1/2}$ and each closed subinterval $K\subset J$
+with $0<h=|K|\le1$, we also have
+\begin{equation}\label{eq:dcmixed}
+\begin{aligned}
+ h^{-1/20}\|G-F\|_{S(K)}+h^{-3/56}\|G-F\|_{S_0(K)}
+ \lesssim \|D_*\|_{\cH^{1/2}}+\|f\|_{L^1_J H^{-1/2}} .
+\end{aligned}
+\end{equation}
+\end{proposition}
+
+Put $\tau_i=\mu_i^{-1}$. By Plancherel and finite overlap
+\begin{equation}\label{eq:dcJscale}
+ J_i(Y)\lesssim\mu_i^{1/2}\|Y\|_{\cH_{\tau_i}^0},
+ \qquad J_i(0,g)\simeq\mu_i^{1/2}\|g\|_{H_{\tau_i}^{-1}} .
+\end{equation}
+Indeed the squared velocity weight on block $k$ is
+$2^{-|i-k|}\mu_k^{-1}=\mu_i/\max(\mu_i,\mu_k)^2$.
+The squared height weight $2^{-|i-k|}\mu_k$ is at most
+$\mu_i$. This is the reason to retain a scale in
+Lemma~\ref{lem:dcstep}.
+
+\subsection{Transport of a piecewise ordinary pair}\label{sec:dcpath}
+
+Take the partition of Section~\ref{sec:dcterminal}
+on a half of $J$ from $\sigma=0$. For any $t$ on the
+half define $P^\delta(t)=\Pi_{t-t_j}X_j$ with $t_j$
+the last node reached from zero, including the node
+itself. Use the specified second entry for its velocity
+and the gradient of its first entry for the spatial
+slope. We never differentiate a time restriction.
+Write $K_j$ for the closed segment from $t_{j+1}$ to $T$.
+The same telescoping gives
+\begin{equation}\label{eq:dcpath}
+\begin{aligned}
+ &P^\delta(t)-\Pi_t X_0\\
+ &\quad=\sum_{j=0}^{n-1}\mathbf 1_{K_j}(t)
+   \left(\Pi_{t-t_{j+1}}X_{j+1}
+               -\Pi_{t-t_{j+1}}Y_{j+1}\right).
+\end{aligned}
+\end{equation}
+Each summand is defined as zero off its segment.
+Multiplication by the indicator contracts each observation
+norm of the pair. The intersection of an observation
+interval with $K_j$ is an interval, a point or empty.
+The weight is nondecreasing in length, and a point
+contributes only to the trace.
+
+Fix $i$ and take $\delta\le\tau_i$. By \eqref{eq:expair}
+with the larger weight $M_i^*$, the cost of the sum
+in the projected norm is at most
+\begin{equation}\label{eq:dcsum}
+\begin{aligned}
+ C\sum_j J_i(X_{j+1}-Y_{j+1})
+  &\lesssim \mu_i^{1/2} E |T|\delta^{4/3}\\
+  &\quad+\int_{[0,T]_{\rm seg}} J_i(0,f(t))\,dt .
+\end{aligned}
+\end{equation}
+Here $[0,T]_{\rm seg}$ is unoriented. Use
+\eqref{eq:dcJscale} and \eqref{eq:dcstep} with
+$(\tau,b)=(\tau_i,0)$. Only the vanishing first term
+has an extra frequency factor.
+
+\subsection{Taking the mesh to zero}\label{sec:dclimit}
+
+Lemma~\ref{lem:dcstep} with $\tau=1$, $b=0$ gives
+uniform convergence of $P^\delta(t)$ to $G[t]$ in
+$\cH^0$ by absolute continuity of the source integral.
+For each fixed $i$ this implies uniform $L^2$ convergence
+of the projected entries and gradient, hence convergence
+of the interval norms by \eqref{eq:exfixed}. Let the
+mesh tend to zero in \eqref{eq:dcsum} at this $i$.
+Compare the graphs from $X_0,D$ by \eqref{eq:expair}.
+Adding the two half estimates proves \eqref{eq:dcobserve}
+also across zero.
+
+For \eqref{eq:dcmixed} use \eqref{eq:segbound} on
+the summands in \eqref{eq:dcpath} and on the two
+initial graphs. Apply \eqref{eq:dcstep} with
+$(\tau,b)=(1,1/2)$. The sum of the time errors is
+$O(E|T|\delta^{5/6})$. The heights converge in
+spacetime $L^2$, so along a subsequence they converge
+almost everywhere. Fatou in space and then in time
+on each $K$ proves \eqref{eq:dcmixed}, completing
+Proposition~\ref{prop:dcobserve}.
+
+Multiplying \eqref{eq:dcobserve} by $\mu_i^{b-1/2}$
+and using \eqref{eq:ookernel} on the data majorants gives
+\begin{equation}\label{eq:dcinterior}
+ \|G-F\|_{\mathcal W^b(J)}
+     \lesssim_b \|D_*\|_{\cH^b}+\|f\|_{L^1_J H^{b-1}},
+                   \qquad 0<b<1 .
+\end{equation}
+Indeed the kernel $2^{(b-1/2)(i-k)-|i-k|/2}$ is
+summable. Apply Minkowski to the source. At $b=0,1$
+the bound holds with $\sup_i\mathcal W_{i,b}$ on the
+left by the squared weights in \eqref{eq:dcJ}.
+The full ordinary estimate \eqref{eq:dcglobal} already
+includes both endpoints. The projected majorant alone
+does not give the independent square sum there.
+
+\subsection{The order of the residual}\label{sec:dcsource}
+
+The spatial order $b-1$ in \eqref{eq:dcglobal} cannot
+be lowered, even against the zero graph in the chart
+and with zero data. Fix $0\le b\le1$, $\sigma>0$,
+$J=[0,1]$, and any allowed plane. Take a real Schwartz
+function $\psi$ of unit $L^2$ norm supported in Fourier
+space in a fixed annulus. Choose
+$\chi\in C_c^\infty((-1,1))$ with $\chi(0)=0$,
+$\chi'(0)=1$. For $\lambda>4$ set
+\[
+ \psi_\lambda(x)=\lambda\psi(\lambda x),\qquad
+ Z_\lambda(t,x)=\lambda^{-1}\chi(\lambda(t-1/2))
+                                      \psi_\lambda(x).
+\]
+Apply the proposed estimate with source order
+$b-1-\sigma$ to $G=\epsilon Z_\lambda$, $D=0$ and
+$f=\partial_\alpha\mathsf J^\alpha(dG)$. At fixed
+$\lambda$ the hypotheses hold for all sufficiently
+small $\epsilon>0$. By \eqref{eq:dcmomentum},
+\begin{equation}\label{eq:dcsource}
+ \epsilon^{-1} f\longrightarrow
+       Q_p^{-1}(-\partial_t^2+\Delta_x)Z_\lambda
+                     \quad\text{in }L^1_J H^{b-1-\sigma}.
+\end{equation}
+Indeed the current derivative converges uniformly,
+the second derivatives of $Z_\lambda$ are integrable
+in time with values in $L^2$, and the target order
+is negative.
+
+At $t=1/2$ the ordinary velocity divided by $\epsilon$
+is $\psi_\lambda$. On the right of \eqref{eq:dcsource}
+the $L^1_J L^2$ cost is bounded since the time support
+has length at most $2/\lambda$. The spatial support
+in frequency is annular at scale $\lambda$. Thus the
+estimate would imply
+\[
+                   \lambda^{b-1}\lesssim\lambda^{b-1-\sigma}
+\]
+for arbitrarily large $\lambda$. This proves the claimed
+necessity for the linear bound in the residual.
+
+\subsection{Cost of comparison at lower slope regularity}\label{sec:dcloss}
+
+We isolate a second limitation, now in the order of
+the background slopes. Work on the horizontal plane
+$p=0$. Consider two smooth heights $G,W$ with smooth
+Sobolev traces on $[0,H]$, $0<H\le1$, and $G[0]=W[0]$.
+Write $\delta$ for their difference, $q=dG$, $v=dW$,
+$f=\partial_\alpha(\mathsf J^\alpha(q)-\mathsf J^\alpha(v))$.
+For $0\le\gamma\le1/3$ put $r=1+\gamma$ and assume
+\begin{equation}\label{eq:dclossdata}
+ E_r=\|q\|_{L^\infty_t H^r}+\|v\|_{L^\infty_t H^r}\le a,
+ \qquad \|q\|_\infty+\|v\|_\infty\le a .
+\end{equation}
+The second bound is explicit even at $\gamma=0$.
+Let $C_\gamma(a,H)$ be the least constant in
+\begin{equation}\label{eq:dclosstest}
+ \sup_{0\le t\le H}\|\delta G[t]\|_{\cH^0}
+  \le C_\gamma(a,H)
+            \left(\|f\|_{L^1_t H^{-1}}+E_r H^{2+\gamma}\right),
+\end{equation}
+where $\delta G=G-W$.
+
+\begin{proposition}[Loss in the ordinary velocity]\label{prop:dcloss}
+Uniformly for $0<a\le a_0$ sufficiently small,
+$0<H\le1$ and $0\le\gamma\le1/3$,
+\begin{equation}\label{eq:dcloss}
+ C_\gamma(a,H)\simeq 1+a^2
+          \sqrt{\min\{\log(2/H),\,1/\gamma\}} ,
+\end{equation}
+with $1/\gamma=+\infty$ at zero. The lower bound
+already holds with $W=0$.
+\end{proposition}
+
+This proposition compares two given paths. It assumes
+no rough solution map below the order of
+Theorem~\ref{thm:ex}. In particular the loss it detects
+is for a comparison allowing a divergence residual.
+
+\subsection{The momentum estimate down to order one}\label{sec:dcminterp}
+
+Put $Z=\mathsf M(q)-\mathsf M(v)$ and
+\[
+       D=\sup_{[0,H]}\|Z(t)\|_{H^{-1}},\qquad
+       U=\sup_{[0,H]}\|Z(t)\|_2,\qquad R=\|f\|_{L^1_tH^{-1}} .
+\]
+By \eqref{eq:dcinverse} the velocity and spatial gradient
+differences in $L^2$ are bounded by $C U$ at each time.
+Integrating \eqref{eq:dcevolution} in difference form
+and using the pointwise Lipschitz bound on the current gives
+\begin{equation}\label{eq:dcminterp}
+       D\lesssim R+H U,\qquad
+       U\lesssim D^{r/(r+1)} E_r^{1/(r+1)} .
+\end{equation}
+The second inequality follows by spatial interpolation
+and \eqref{eq:dccompose}. Young's inequality, uniform for
+$1\le r\le4/3$, yields
+\begin{equation}\label{eq:dcmabsorb}
+ D+H U+\sup_{[0,H]}\|\delta G(t)\|_2
+                     \lesssim R+H^{1+r}E_r .
+\end{equation}
+For the height integrate the ordinary velocity.
+At $r=4/3$ this also gives a direct proof of
+\eqref{eq:dcstep} at ordinary order zero on any allowed
+plane, using \eqref{eq:dcsecant} to recover the velocity
+in $H^{-1}$. The argument only requires the integral
+identities and the spatial slope bounds.
+
+It remains to convert momentum to velocity uniformly
+as $r$ decreases. For $p=0$, $\mathsf J$ is odd,
+$B(0,0)=I_3$ and $DB(0,0)=0$ for the inverse matrix
+of \eqref{eq:dcinverse}. Put $A=B(q,v)-I_3$.
+By \eqref{eq:dccompose} and \eqref{eq:dclossdata},
+\begin{equation}\label{eq:dceven}
+         \|A\|_\infty+\sup_{[0,H]}\|A\|_{H^{1+\gamma}}
+                                      \lesssim a^2 .
+\end{equation}
+
+\subsection{Two bounds for the velocity multiplier}\label{sec:dclog}
+
+For $\gamma>0$ and a spatial test $z$,
+\begin{equation}\label{eq:dcmultloss}
+       \|(\partial_x A)z\|_2
+           \lesssim\gamma^{-1/2}
+                \|A\|_{H^{1+\gamma}}\|z\|_{H^1}.
+\end{equation}
+Indeed by Cauchy--Schwarz in Fourier convolution
+the squared constant is bounded by a fixed multiple of
+\[
+ \sup_\xi\int_{\mathbb R^2}
+       \langle\eta\rangle^{-2\gamma}
+                    \langle\xi-\eta\rangle^{-2}\,d\eta .
+\]
+Use the smaller of the two radii $|\eta|,|\xi-\eta|$
+in both factors. Integrating on the two regions gives
+at most $2\int\langle\eta\rangle^{-2-2\gamma}d\eta
+=2\pi/\gamma$. The remaining weighted convolution
+of squares integrates to the product of squared norms.
+The product rule, \eqref{eq:dceven} and duality now give
+$\sup_t\|A Z\|_{H^{-1}}\lesssim a^2\gamma^{-1/2}D$.
+
+For a bound including $\gamma=0$ split $z$ at $H^{-1}$
+in spatial frequency, writing $z=z_-+z_+$. Fourier
+inversion and Cauchy--Schwarz give
+\[
+ \|z_-\|_\infty\lesssim\sqrt{\log(2/H)}\|z\|_{H^1},
+ \qquad \|z_+\|_2\le H\|z\|_{H^1}.
+\]
+Pair $Z$ with $A^T z_-$ in $H^1$ and with $A^T z_+$
+in $L^2$. By \eqref{eq:dceven} and the product rule,
+\begin{equation}\label{eq:dclog}
+ \sup_t\|A Z\|_{H^{-1}}
+       \lesssim a^2\big(\sqrt{\log(2/H)}D+H U\big).
+\end{equation}
+Since $q-v=Z+A Z$, the better of these bounds and
+\eqref{eq:dcmabsorb} give the upper bound of
+\eqref{eq:dcloss}.
+
+\subsection{A pulse with a mean zero leading term}\label{sec:dcpulse}
+
+Choose a real $\rho\in C_c^\infty(\mathbb R^2)$ with
+$\int\rho=0$ and $\int\rho^3\ne0$. For example take two
+disjoint translates of the same nonnegative nonzero bump
+and a third disjoint translate with coefficient $-2$.
+Fix a smooth $\chi$ on $[0,1]$ vanishing near zero with
+$\chi(1)=1$. Put
+\begin{equation}\label{eq:dcpulse}
+ \lambda=\min(H^{-1/2},2^{1/\gamma}),\qquad
+ \alpha=c_1 a,\qquad L(u,y)=\alpha\chi(u)\rho(y)
+\end{equation}
+using infinity for the second cutoff at zero. Then
+$1\le\lambda$, $H\lambda^2\le1$ and $\lambda^\gamma\le2$.
+Take $W=0$, $G(0)=0$ and prescribe
+\[
+ G_t(t,x)=\frac{L(u,y)}{\sqrt{1+L(u,y)^2}},
+                   \qquad u=t/H,\quad y=\lambda x .
+\]
+Both initial entries vanish. In the variables $(u,y)$
+we have $G_t=O(\alpha)$, $\partial_xG=O(\alpha H\lambda)$
+with fixed compact spatial support. These bounds hold
+with any fixed finite number of profile derivatives.
+Spatial rescaling costs at most $C\lambda^\gamma$ in
+$H^{1+\gamma}$ relative to the profile $H^2$ norm.
+Thus \eqref{eq:dclossdata} holds with one choice of
+$c_1>0$ sufficiently small.
+
+Writing $z=\partial_xG$, the exact momentum is
+\begin{equation}\label{eq:dcpulsem}
+ \mathsf M_0(q)
+       =\frac{L}{\sqrt{1+(1+L^2)|z|^2}}
+       =L+O(\alpha^3 H^2\lambda^2)
+\end{equation}
+also after one $u$ derivative on the error.
+The spatial current has size $O(\alpha H\lambda)$.
+These formulas retain the gradient created during
+the pulse.
+
+\subsection{The mean of the ordinary velocity}\label{sec:dcmean}
+
+The vanishing integral gives
+$\|\rho(\lambda\,\cdot)\|_{H^{-1}}\le
+\lambda^{-2}\|\rho\|_{\dot H^{-1}}$ with finite right
+side since $\widehat\rho(\xi)=O(|\xi|)$ near zero.
+Thus the time derivative of the first term in
+\eqref{eq:dcpulsem} costs $C\alpha\lambda^{-2}$ in
+$L^1_t H^{-1}$. For the error use $L^2$ after the
+time derivative, and for the spatial divergence use
+$L^2$ on the current. Hence
+\begin{equation}\label{eq:dcpulsecost}
+ R+E_r H^{2+\gamma}
+   \lesssim\alpha\lambda^{-2}+\alpha^3 H^2\lambda
+                     +\alpha H^2\lesssim\alpha\lambda^{-2}.
+\end{equation}
+
+At the last face the velocity profile is
+$\alpha\rho+\alpha^3 w_\alpha$ with
+\[
+ w_\alpha=\alpha^{-2}\rho\big((1+\alpha^2\rho^2)^{-1/2}-1\big)
+                       \longrightarrow-\rho^3/2 .
+\]
+Convergence is smooth on a fixed compact support.
+Therefore $|\widehat w_\alpha|$ is bounded below on
+a fixed ball about zero. Integrating there gives
+\begin{equation}\label{eq:dcmean}
+ \|w_\alpha(\lambda\,\cdot)\|_{H^{-1}}^2
+ =\lambda^{-4}\int\frac{|\widehat w_\alpha(\eta)|^2}
+                              {\lambda^{-2}+|\eta|^2}\,d\eta
+ \gtrsim\lambda^{-4}\log(2\lambda).
+\end{equation}
+The reverse triangle inequality and \eqref{eq:dcpulsecost}
+give $C_\gamma(a,H)\ge c\alpha^2\sqrt{\log(2\lambda)}-C$.
+Also $C_\gamma(a,H)\gtrsim1$, since on a fixed annulus
+where $\widehat\rho$ has positive $L^2$ mass the velocity
+profile has $L^2$ norm at least $c\alpha$.
+Combining these bounds proves Proposition~\ref{prop:dcloss}
+since $\log(2\lambda)\simeq\min(\log(2/H),1/\gamma)$.
+
+\subsection{Dependence of the loss on the plane}\label{sec:dctilt}
+
+Write $C_{\gamma,p}(a,H)$ for the best constant in
+\eqref{eq:dclosstest} with the normalized current
+of the plane $p$, keeping \eqref{eq:dclossdata}.
+
+\begin{proposition}[The tilted case]\label{prop:dctilt}
+Uniformly for the allowed planes and the parameters of
+Proposition~\ref{prop:dcloss},
+\begin{equation}\label{eq:dctilt}
+ C_{\gamma,p}(a,H)\simeq
+  1+a(|p|+a)\sqrt{\min\{\log(2/H),\,1/\gamma\}} .
+\end{equation}
+The lower bound holds even if $W$ is required to be an
+exact smooth solution.
+\end{proposition}
+
+For the upper bound \eqref{eq:dcminterp} and
+\eqref{eq:dcmabsorb} are unchanged. Separate the
+constant matrix $B(0,0)=\operatorname{diag}(Q_p,1,1)$
+from the inverse \eqref{eq:dcinverse}.
+The first derivatives of $B$ at zero are $O(|p|)$,
+since they vanish at the horizontal plane and depend
+smoothly on $p$. For uniformity near zero use the
+segment of planes from zero to $p$, along which
+$Q\ge\min(1,q_1)$. Away from zero use compactness.
+Separating the linear part and using
+\eqref{eq:dccompose} on the remainder gives
+\begin{equation}\label{eq:dctiltupper}
+ \|B-B(0,0)\|_\infty+\sup_t\|B-B(0,0)\|_{H^{1+\gamma}}
+                         \lesssim a(|p|+a) .
+\end{equation}
+Apply \eqref{eq:dcmultloss} and the proof of
+\eqref{eq:dclog} with this coefficient size to obtain
+the upper bound. The linear term in \eqref{eq:dctiltupper}
+can affect the mean of the velocity even for purely
+spatial tilt.
+
+\subsection{Expansion of the inverse velocity}\label{sec:dcvelocity}
+
+Write $U=U_0=m^{-1}\ell$ in the chart of the fixed plane,
+so $|U|\simeq |p|$. Given a spatial slope $z$, define
+$V_p(z,L)$ by
+\begin{equation}\label{eq:dcvelocity}
+      \mathsf M_0(V_p(z,L),z)-\mathsf M_0(0,z)=L .
+\end{equation}
+It is smooth on a uniform neighborhood of zero by
+\eqref{eq:dcmomentum}, with $V_p(z,0)=0$.
+
+By \eqref{eq:jdiff} and \eqref{eq:jhessian},
+\[
+ D\log(-C^{00})(0)[\eta]
+              =-3 U^0\eta_0-U^i\eta_i .
+\]
+Indeed the logarithmic derivative of $\varrho a_v^2$
+at zero is $-\eta(U)$ and that of $-H_v^{00}$ is
+$-2U^0\eta_0$. Integrating $-C^{00}$ in the time
+entry and inverting gives
+\begin{equation}\label{eq:dcexpansion}
+\begin{aligned}
+ V_p(z,L)&=Q_p L+Q_p U^i z_i L
+                 +\tfrac32 Q_p^2 U^0 L^2\\
+         &\quad+O\big(|L|(|z|+|L|)^2\big).
+\end{aligned}
+\end{equation}
+At $p=0$, $V_0(0,L)=L(1+L^2)^{-1/2}$.
+Consequently for small $|p|$ the odd part in $L$
+at $z=0$ equals
+\begin{equation}\label{eq:dcodd}
+ \tfrac12(V_p(0,L)-V_p(0,-L))
+      =Q_p L+c_p L^3+O(|L|^5),\qquad c_p=-\tfrac12+O(|p|).
+\end{equation}
+
+\subsection{Choosing the initial spatial slope}\label{sec:dctiltprofile}
+
+Use $\rho,\chi,\lambda,\alpha$ from
+Section~\ref{sec:dcpulse}, taking $c_1$ sufficiently small.
+We choose a smooth compactly supported $\zeta$ with uniform
+derivative bounds and a sign $\iota$ so that for
+\[
+ z_*=\alpha\partial_y\zeta,\qquad L_*=\iota\alpha\rho,\qquad
+ w=V_p(z_*,L_*)-Q_p L_*
+\]
+one has
+\begin{equation}\label{eq:dctiltprofile}
+       \left|\int w\,dy\right|\gtrsim \alpha^2(|p|+\alpha),
+       \qquad \|w\|_\infty\lesssim\alpha^2(|p|+\alpha).
+\end{equation}
+The upper bound follows from \eqref{eq:dcexpansion}.
+For $|p|\ge a$, take $\iota=1$. If $|U^0|\ge |U|/2$
+take $\zeta=0$. The quadratic mean has magnitude
+$\tfrac32 Q_p^2 |U^0|\alpha^2\int\rho^2$.
+Otherwise let $\omega$ be the unit vector along the
+spatial part of $U$ and take
+$\zeta=\pm\omega\cdot\partial_y\rho$. Then
+\[
+ \left|\int U^i\partial_i\zeta\,\rho\,dy\right|
+      =|U^{\rm sp}|\int|\omega\cdot\partial_y\rho|^2\,dy
+      \gtrsim |p|.
+\]
+The last integral has positive minimum on the circle
+since a nonzero compactly supported function cannot
+be constant in a direction. Choose the sign so the
+two quadratic means add in absolute value.
+The $O(\alpha^3)$ error is absorbed since
+$\alpha=c_1 a\le c_1 |p|$.
+
+For $|p|<a$ take $\zeta=0$. Use both signs in
+\eqref{eq:dcodd}. Half the difference of the means
+has magnitude at least $c\alpha^3$ by $\int\rho^3\ne0$,
+so one sign suffices. Here $|p|+\alpha\lesssim\alpha$
+for the fixed $c_1$. This proves \eqref{eq:dctiltprofile}.
+
+\subsection{An exact graph for the common initial data}\label{sec:dctiltexact}
+
+In $(u,y)=(t/H,\lambda x)$ put
+\begin{equation}\label{eq:dctiltexact}
+ G(0,x)=\alpha\lambda^{-1}\zeta(y),\qquad
+ G_t(t,x)=V_p(z_*(y),\chi(u)L_*(y)).
+\end{equation}
+The actual spatial slope differs from $z_*$ by
+$O(\alpha H\lambda)$, also after a profile time
+derivative. All profiles have fixed compact support
+and the bounds hold with two spatial profile derivatives.
+Thus $G$ has the required slope bounds for small $c_1$.
+
+Let $W^\circ$ denote the smooth solution of
+Theorem~\ref{thm:sgexist} from $(\alpha\zeta,0)$ in the
+same chart. Set $W(t,x)=\lambda^{-1}W^\circ(\lambda t,\lambda x)$.
+It is exact on $[0,H]$ since $H\lambda\le1$, with
+$W[0]=G[0]$. By \eqref{eq:sgbounds} the slope of
+$W^\circ$ costs $O(\alpha)$ in $H^{4/3}$, hence
+the slope of $W$ costs $O(\alpha\lambda^\gamma)$ in
+$H^{1+\gamma}$ and $O(\alpha)$ pointwise. Choose
+$c_1$ once to ensure \eqref{eq:dclossdata} for the pair.
+Also the solved row \eqref{eq:exaccel} gives
+\begin{equation}\label{eq:dctiltref}
+    \|W_t(H)\|_2\le H\sup_{[0,H]}\|W_{tt}\|_2\lesssim H\alpha
+\end{equation}
+by the scale invariant spatial $L^2$ norm of a slope
+derivative in two dimensions.
+
+The current of $G$ has momentum
+$\mathsf M_0(0,z_*)+\chi(u)L_*+O(\alpha H\lambda)$
+by \eqref{eq:dcvelocity}, including a $u$ derivative
+on the error. The spatial current minus its plane
+constant is $O(\alpha)$. Therefore
+\begin{equation}\label{eq:dctiltcost}
+ R+E_r H^{2+\gamma}
+    \lesssim\alpha(\lambda^{-2}+H+H/\lambda)
+                   \lesssim\alpha\lambda^{-2}
+\end{equation}
+by the same mean zero estimate as in \eqref{eq:dcpulsecost}.
+
+\subsection{The lower bound uniform in the tilt}\label{sec:dctiltend}
+
+The support of $w$ in \eqref{eq:dctiltprofile} lies in a
+fixed compact set. Thus its first absolute moment is
+at most $C\alpha^2(|p|+\alpha)$. It follows that
+$|\widehat w|$ is at least $c\alpha^2(|p|+\alpha)$ on
+a fixed ball about zero. Repeating \eqref{eq:dcmean}
+and subtracting the mean zero term $Q_p L_*$ and the
+reference velocity \eqref{eq:dctiltref}, we obtain
+\begin{equation}\label{eq:dctiltend}
+ \|G_t(H)-W_t(H)\|_{H^{-1}}\ge
+ \alpha\lambda^{-2}\left(
+    c\alpha(|p|+\alpha)\sqrt{\log(2\lambda)}-C\right).
+\end{equation}
+Here $H\lambda^2\le1$. Together with \eqref{eq:dctiltcost}
+this gives the growing term in \eqref{eq:dctilt} up to
+an additive constant.
+
+For a uniform positive lower bound take $W=0$ and
+$G=\alpha t^2\psi(x)/(2H)$ with a fixed nonzero real
+$\psi\in C_c^\infty$. Then $G_t(H)=\alpha\psi$,
+$E_r+\|q\|_\infty\lesssim\alpha$, and $R\lesssim\alpha$
+by the bounded current derivative and integration
+of the second derivatives in $L^2$. This test obeys
+\eqref{eq:dclossdata} with a fixed small $c_1$.
+Combining the two lower bounds proves
+Proposition~\ref{prop:dctilt}.
+
+The common initial data in \eqref{eq:dctiltexact} need not be small in $H^{7/3}$.
+The smooth construction was applied before rescaling.
+No slope bound below $H^{4/3}$ has been used to extend
+the lifespan in Theorem~\ref{thm:ex}.
+
+\subsection{The scope of the comparison}\label{sec:dcnext}
+
+On the horizontal plane at slope order one, even with
+uniform pointwise smallness,
+the constant of \eqref{eq:dclosstest} grows as the time
+interval shrinks. The pulse may also be placed on the
+last $H$ units of $[0,1]$ by extending it by zero to
+earlier times. Thus at this order even the estimate
+\[
+ \sup_{[0,1]}\|G[t]\|_{\cH^0}
+       \lesssim_a \|\partial_\alpha\mathsf J^\alpha(dG)\|_{L^1_tH^{-1}},
+ \qquad G[0]=0,
+\]
+fails on the smooth graphs of \eqref{eq:dclossdata} with
+$v=0$ and $\gamma=0$. This example uses a nonzero
+residual. It gives no lower threshold for well-posedness
+of the homogeneous equation.
+
+We turn next to the local uniqueness class in
+Theorem~\ref{thm:cauchy}. In the physical coordinates of
+\eqref{eq:graph}, suppose $\phi[t]$ is locally bounded in
+$\cH^{7/3}$ up to the time faces, $Q(d\phi)>0$ almost
+everywhere and $\mathcal J(d\phi)$ is locally integrable
+in the interior with zero divergence. An essential
+positive lower bound for $Q$ is not given.
+Put $v=\partial_t\phi$, $z=\partial_x\phi$, $A=1+|z|^2$.
+Can one recover continuous representatives of $d\phi$
+up to the faces, and prove throughout the interior
+\begin{equation}\label{eq:dcnext}
+ \partial_t v=
+ \frac{2v z_i\partial_i v+
+           (Q\delta^{ij}-z_i z_j)\partial_i z_j}{A}
+\end{equation}
+in distributions, even through the set $Q=0$?
+The division here is by $A\ge1$. One still has to
+exclude a singular time derivative supported on
+the contact set.

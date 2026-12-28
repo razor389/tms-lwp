@@ -1,0 +1,52 @@
+\documentclass[11pt,letterpaper,reqno,twoside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in,top=1.08in,headheight=14pt,headsep=18pt]{geometry}
+\usepackage{../../../tex/krs}
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Local well-posedness for timelike minimal graphs in two space dimensions}}
+\theoremstyle{plain}
+\newtheorem{theorem}[lemma]{Theorem}
+\newtheorem{corollary}[lemma]{Corollary}
+\numberwithin{lemma}{section}
+\numberwithin{equation}{section}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\title[Timelike minimal graphs]{Local well-posedness for timelike minimal graphs in two space dimensions}
+\author[Endpoint problem]{Verification draft}
+\date{25 December 2026}
+
+\begin{document}
+\begin{abstract}
+We give a proof of local well-posedness for timelike
+minimal graphs in two space dimensions with initial data in
+$H^{7/3}\times H^{4/3}$. We estimate the second fundamental
+form by averaging its components in a moving frame. A
+correction to the optical function of a smoothed graph
+provides the comparison waves. The equation for the unit
+normal yields a linearized energy estimate, and a local
+comparison argument gives uniqueness even when the competing
+solution is assumed timelike only almost everywhere.
+\end{abstract}
+\maketitle
+\tableofcontents
+
+\input{problem}
+\input{localization}
+\input{plane}
+\input{inputs}
+\input{closing}
+\input{observation}
+\input{operator}
+\input{optics}
+\input{waves}
+\input{codazzi}
+\input{propagation}
+\input{jacobi}
+\input{smooth}
+\input{flow}
+\input{traces}
+\input{comparison}
+\input{references}
+\end{document}

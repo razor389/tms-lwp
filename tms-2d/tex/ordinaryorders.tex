@@ -1,0 +1,1025 @@
+\section{Ordinary traces and the normal correction}\label{sec:ordinaryorders}
+
+We prove \eqref{eq:ptnext} and \eqref{eq:ptnextstar}
+using only smallness of the slopes in $H^{4/3}$.
+Keep the hypotheses and notation of Theorem~\ref{thm:segment}
+in the fixed chart \eqref{eq:chart}. In particular
+$I=[-1,1]$, $|p|\le A_1$, $Q_p\ge q_1>0$,
+$D,\widetilde D$ are smooth Sobolev pairs at zero and
+$E$ is given by \eqref{eq:segdata}. Write $\mu_i=2^i$,
+$D_*=D-\widetilde D$, $\Delta F=F-\widetilde F$.
+Use $dt\,dx$ and the common weight of \eqref{eq:segweight}.
+Set
+\[
+\begin{aligned}
+ a_i&=\|P_i D_*\|_{\cH^{1/2}},\\
+ V_i^*&=\sup_I\|P_i\Delta F[t]\|_{\cH^{1/2}}
+                   +\sup_K L_i(\Delta F;K)
+\end{aligned}
+\]
+over all closed subintervals $K\subset I$, $0<|K|\le1$.
+
+\begin{theorem}[Ordinary differences]\label{thm:oo}
+For $E$ sufficiently small, at $b=0,1$,
+\begin{equation}\label{eq:ooenergy}
+ \sup_I\|\Delta F[t]\|_{\cH^b}
+   +\sup_i\mu_i^{b-1/2}V_i^*\lesssim\|D_*\|_{\cH^b}.
+\end{equation}
+For every $i\ge0$,
+\begin{equation}\label{eq:oosquare}
+ (V_i^*)^2\lesssim\sum_{k\ge0}2^{-|i-k|}a_k^2 .
+\end{equation}
+For $0<b<1$ and $1\le\rho\le\infty$,
+\begin{equation}\label{eq:oosequence}
+ \|(\mu_i^{b-1/2}V_i^*)_i\|_{\ell^\rho}
+   \lesssim_b\|(\mu_i^{b-1/2}a_i)_i\|_{\ell^\rho}.
+\end{equation}
+\end{theorem}
+
+The threshold depends only on the plane bounds and
+fixed choices of cutoffs and profiles. No higher norm
+enters the estimates. In particular both Hilbert orders
+$1/6,5/6$ are included.
+
+\subsection{A forced estimate on one graph}\label{sec:ooforced}
+
+The triangular sum in Section~\ref{sec:pttriangle}
+arose from estimating a potential times an arbitrary
+height. For solutions we use the sign of the contraction.
+A scalar factor at each input frequency cancels the
+term with two high derivatives of the graph.
+
+Work first on a given smooth exact minimal graph with
+$q=dF\in C(J,H^\infty)$, $0<h=|J|\le1$, in the
+same normalized chart. For this part only, write
+$E=\|q(t_*)\|_{H^{4/3}}$ at either face and assume
+it small. Use the individual weights $M_i=M_i(J)$ of
+\eqref{eq:cpM}. Put
+\begin{equation}\label{eq:ooP}
+ P=\varrho\wave,\qquad B=\varrho\mathcal V,\qquad
+ \mathcal V=\Theta_{\alpha\beta}\Theta^{\alpha\beta}.
+\end{equation}
+For a smooth Sobolev density $G_j$ with spatial Fourier
+support in the $j$-th band and finite norm below, put
+\begin{equation}\label{eq:ootest}
+ \mathcal C_j(G_j)=\mu_j^{5/6}M_j
+                    \|G_j\|_{L^{4/3}_J L^1_x}.
+\end{equation}
+Include the ball and allow $G_j=0$.
+
+\begin{proposition}[Normal energy]\label{prop:ooforced}
+Let $(P+B)w=G_j$ with smooth Sobolev data at any
+$s\in J$. Then
+\begin{equation}\label{eq:ooforced}
+\begin{aligned}
+ &\sup_J\|Z_w(t)\|_{\cH^1}
+     +\sup_i\mu_i^{1/6}M_i^{-1}
+                      \|P_i w\|_{L^4_J L^\infty_x}\\
+ &\qquad\lesssim\|Z_w(s)\|_{\cH^1}+\mathcal C_j(G_j).
+\end{aligned}
+\end{equation}
+\end{proposition}
+
+We may take smooth compactly supported time tests
+projected in space. For existence and smoothness use
+Section~\ref{sec:jconstruct}. The cost of this construction
+may depend on the smooth graph.
+
+\subsection{The corresponding free norms}\label{sec:oofree}
+
+Write $\|f\|_{p,r}=\|f\|_{L^p_J L^r_x}$, with $d$
+the full coordinate derivative. For a scalar $y$ put
+\begin{equation}\label{eq:ooX}
+\begin{aligned}
+ \mathcal X(y)={}&\sup_J\|y[t]\|_{\cH^1}\\
+ &+\sup_k M_k^{-1}\big(
+       \mu_k^{1/6}\|P_k y\|_{4,\infty}
+        +\mu_k^{-5/6}\|P_k dy\|_{4,\infty}\big).
+\end{aligned}
+\end{equation}
+We use the ordinary velocity here. If $P y=0$, then
+\begin{equation}\label{eq:oofree}
+ \mathcal X(y)\lesssim\|y[s]\|_{\cH^1}.
+\end{equation}
+For the first two terms this is \eqref{eq:cpenergy},
+\eqref{eq:cpvelocity} and \eqref{eq:cpblock}. For
+$k\ge1$ repeat the proof of \eqref{eq:cpshort} before
+inverting the spatial derivative. On each piece $J'$
+of \eqref{eq:cpcount}, \eqref{eq:formgrid} applied
+to the closed, divergence-free one-form $dy$ gives
+\[
+ \|P_k dy\|_{L^4_{J'} L^\infty_x}
+   \lesssim\mu_k^{3/4}\min(1,\mu_k |J'|)^{1/4}
+                           \|y[s]\|_{\cH^1}
+\]
+by \eqref{eq:cpone}. Add fourth powers. The sum
+of the minima is bounded by $\mu_k h$ and by
+$1+C\mu_k^{1/3}(h+\mathcal I(J))$, yielding
+$\mu_k^{5/6}M_k$ after including $\mu_k^{3/4}$.
+At the ball use Bernstein and $M_0=h^{1/4}$.
+This argument includes the time component of $dy$
+and both wave signs.
+
+\subsection{A projected force and an integrable remainder}\label{sec:ooretarded}
+
+For $P y=G_j+f$ we claim
+\begin{equation}\label{eq:ooretarded}
+ \mathcal X(y)\lesssim
+  \|y[s]\|_{\cH^1}+\mathcal C_j(G_j)+\|f\|_{1,2}.
+\end{equation}
+Recall that the oriented momentum source is $-G_j-f$.
+For $f$ use \eqref{eq:oofree} and Minkowski in
+\eqref{eq:rtoriented}. When differentiating the
+height the moving endpoint contributes zero since
+the inserted height vanishes.
+
+For a fixed measurable $A\subset J$ pull the other
+source to $s$. By \eqref{eq:ptpull} with $d=1,\theta=1$,
+\[
+ \left\|\int_A U(s,l)(0,-G_j(l))\,dl\right\|_{\cH^1}
+                   \lesssim\mathcal C_j(\mathbf1_A G_j).
+\]
+Propagate by \eqref{eq:oofree}. Taking $A$ between $s$
+and $t$ with the orientation of \eqref{eq:rtoriented}
+gives the energy bound. For each of the fourth norms
+use the subdivision in Section~\ref{sec:ptmoving}.
+At generation $n$ at most two cells occur at any $t$
+and the restricted source norm on each is bounded by
+$2^{3(1-n)/4}\mathcal C_j(G_j)$. Taking the fourth
+sum over $2^n$ cells costs $O(2^{-n/2})$ in total.
+The remainders vanish at fixed output by energy and
+Bernstein. In the velocity component one evaluates
+the free first row of \eqref{eq:cprows} on the
+restricted states at $t$. No time derivative acts
+on a cell indicator. This proves \eqref{eq:ooretarded}
+for both orientations.
+
+\subsection{Pairing two unit normals}\label{sec:oonormal}
+
+Write $\langle\ ,\ \rangle=\bar m$ for the signed
+ambient pairing and $\nu=\nu(q)$ for the upward
+unit normal. By \eqref{eq:jnormal}--\eqref{eq:ja}
+with any constant ambient vector in place of the
+vertical,
+\begin{equation}\label{eq:oonormal}
+ (\wave+\mathcal V)\nu=0,\qquad
+ H^{\alpha\beta}\langle\partial_\alpha\nu,
+                                \partial_\beta\nu\rangle
+            =\mathcal V .
+\end{equation}
+Indeed each normal coefficient of a constant vector
+satisfies the same equation by contracted Codazzi.
+The second identity follows by differentiating
+$\langle\nu,\nu\rangle=1$ twice.
+
+Let $s_k=\mathsf S_k q$, $\nu^k=\nu(s_k)$ and set
+\begin{equation}\label{eq:oopair}
+\begin{aligned}
+ W_k&=\nu-\nu^k,\qquad h_k=\langle\nu,\nu^k\rangle,\\
+ r_k&=h_k-1=-\tfrac12\langle W_k,W_k\rangle .
+\end{aligned}
+\end{equation}
+Both normals have squared length one. The truncated
+slope lies in the same small coordinate neighborhood
+by the uniform kernel bound. No equation for this
+slope is assumed. All contractions of derivative
+indices below use the exact $H=H_q$. Write
+$H\langle dV,dY\rangle=H^{\alpha\beta}
+\langle\partial_\alpha V,\partial_\beta Y\rangle$.
+The product rule gives the exact cancellation
+\begin{equation}\label{eq:oocancel}
+\begin{aligned}
+ R_k&=(\wave+\mathcal V)h_k\\
+ &=H\langle d\nu^k,d\nu^k\rangle
+     +2H\langle dW_k,d\nu^k\rangle
+     +\langle W_k,\wave\nu^k\rangle .
+\end{aligned}
+\end{equation}
+Here $\langle\nu^k,\wave\nu^k\rangle
+=-H\langle d\nu^k,d\nu^k\rangle$. The product
+of two derivatives of $W_k$ has disappeared.
+
+\subsection{A mixed derivative test}\label{sec:oojettest}
+
+Take $p=0$ and prescribe
+\[
+ F(0,x)=0,\qquad \partial_t F(0,x)=g_<(x)+g_>(x)
+\]
+with real Schwartz functions odd in $x^2$. Put their
+Fourier supports in $|\xi|<\mu_k$ and $|\xi|>2\mu_k$,
+respectively. Thus $\mathsf S_k$ keeps only $g_<$.
+Write $A=\partial_2 g_<(0)$, $D=\partial_2 g_>(0)$.
+These numbers may both be nonzero, for instance
+by taking spatial derivatives in $x^2$ of even radial
+profiles with nonnegative Fourier transform in the
+respective bands. Take small multiples so that
+Theorem~\ref{thm:sgexist} applies.
+
+The time-time derivative of $F$ vanishes on the
+initial slice by \eqref{eq:solved}, since the spatial
+Hessian and shift vanish there. At the origin
+$q=s_k=0$ and $H=m^{-1}$. The only nonzero Hessian
+entries there can be the mixed entries $02,20$,
+both $A+D$. The corresponding entries of
+$\partial s_k$ equal $A$. Thus
+\begin{equation}\label{eq:oojettest}
+ \mathcal V=-2(A+D)^2,\qquad
+ \wave h_k=2D^2,\qquad R_k=-2A^2-4AD
+\end{equation}
+at this point. Indeed $W_k=0$ and
+$H\langle dW_k,dW_k\rangle=-2D^2$ by differentiation
+of the unit normal at zero slope. Apply \eqref{eq:oopair}
+for $\wave h_k$. This tests the cancellation with a
+nonzero signed potential, including the contribution
+of the time derivative of the truncated normal.
+
+\subsection{One sequence for the graph bounds}\label{sec:ooseq}
+
+Use \eqref{eq:ibdata} at $\sigma=1/3$ with
+\eqref{eq:reconnorm}. For $q_l=P_l q$ there is
+$a_l'\ge0$, $\|a'\|_{\ell^2}\lesssim E$, with
+\begin{equation}\label{eq:ooseq}
+\begin{aligned}
+ \mu_l\|q_l\|_{\infty,2}+\|dq_l\|_{\infty,2}
+                  &\le \mu_l^{-1/3}a_l',\\
+ \mu_l\|q_l\|_{4,\infty}+\|dq_l\|_{4,\infty}
+                  &\le \mu_l^{1/2}a_l'.
+\end{aligned}
+\end{equation}
+We used $h\le1$. Include also
+$\mu_l^{1/3}\|P_l(\mathsf A^i(q)\partial_t q)\|_{\infty,2}$
+in $a_l'$ for the matrices after \eqref{eq:solved}.
+This preserves the bound by the first estimate in
+Section~\ref{sec:ptforms} applied to the coefficients
+$\mathsf A^i(q)$ and input $\partial_t q$.
+Indeed the two multiplier orders give the summable
+kernel $\min_{d=0,1}2^{(1/3-d)(l-m)}$ on index $m$.
+
+Take
+\[
+ c_k=2^{-k/24}E+\sum_{l\ge0}2^{-|k-l|/24}a_l',
+ \qquad \|c\|_{\ell^2}\lesssim E .
+\]
+Summing the tails and using spatial Bernstein gives
+\begin{equation}\label{eq:ootails}
+\begin{aligned}
+ \|q-s_k\|_{\infty,\infty}
+     +\|d(q-s_k)\|_{\infty,2}&\lesssim\mu_k^{-1/3}c_k,\\
+ \|q-s_k\|_{4,\infty}&\lesssim\mu_k^{-1/2}c_k,\\
+ \|ds_k\|_{4,\infty}&\lesssim\mu_k^{1/2}c_k .
+\end{aligned}
+\end{equation}
+The same three bounds hold respectively for
+$W_k,dW_k$ in the first line, $W_k$ in the second,
+and $d\nu^k$ in the last. For $dW_k$ use also
+$\|q-s_k\|_{\infty,\infty}\|ds_k\|_{\infty,2}$.
+
+\subsection{Two derivatives of the truncated normal}\label{sec:oojets}
+
+With the same sequence,
+\begin{equation}\label{eq:oojets}
+ \|\partial^2\nu^k\|_{\infty,2}
+                       \lesssim\mu_k^{2/3}c_k .
+\end{equation}
+For $s_k$ and at least one spatial derivative, sum
+$\mu_l\|dq_l\|_{\infty,2}$ over $l\le k$. For the
+remaining entry differentiate \eqref{eq:solved} on
+the original graph before truncation. We have
+\begin{equation}\label{eq:oott}
+\begin{aligned}
+ \partial_t^2s_k
+  &=\partial_i\mathsf S_k(\mathsf A^i\partial_t q)\\
+  &\quad+\mathsf S_k\big((\partial_t\mathsf A^i)\partial_i q
+                  -(\partial_i\mathsf A^i)\partial_t q\big).
+\end{aligned}
+\end{equation}
+The first term costs at most $C\mu_k^{2/3}c_k$ by
+the additional terms in $a_l'$. By \eqref{eq:jsmall}
+and $H^{1/3}\subset L^3$, the last two products cost
+$O(E^2)$ in $L^\infty_J L^{3/2}_x$. Bernstein at the
+output costs $\mu_k^{1/3}$. This is acceptable since
+$E^2\mu_k^{-1/3}\lesssim c_k$.
+
+For the chain rule passing to $\nu^k$ the only new
+terms contain two factors of $ds_k$. Each costs
+$O(E\mu_k^{1/6})$ in $L^\infty_J L^4_x$ by the same
+embedding and Bernstein. This proves \eqref{eq:oojets}.
+In particular $\|\wave\nu^k\|_{\infty,2}$ satisfies
+this bound since the coordinates are harmonic for
+the exact graph. All component estimates use positive
+norms, regardless of the ambient signature.
+
+\subsection{The corrected height and its traces}\label{sec:oochange}
+
+For $y_k=P_k y$ define
+\begin{equation}\label{eq:oochange}
+ w=\mathcal A y=\sum_{k\ge0}h_k y_k
+          =y+\sum_{k\ge0}r_k y_k .
+\end{equation}
+The unknown on the right is $y$. The coefficient
+$h_k$ multiplies the input after projection. From
+\eqref{eq:oopair} and \eqref{eq:ootails},
+\begin{equation}\label{eq:oor}
+\begin{aligned}
+ \|r_k\|_{\infty,\infty}+\|dr_k\|_{\infty,2}
+                   &\lesssim\mu_k^{-2/3}c_k^2,\\
+ \|dr_k\|_{4,2}&\lesssim\mu_k^{-5/6}c_k^2 .
+\end{aligned}
+\end{equation}
+Indeed $dr_k=-\langle W_k,dW_k\rangle$.
+
+At every $t$, $\mathcal A-1$ on $L^2$ has norm
+$O(E^2)$ by absolute summation. The same holds for
+the action on ordinary pairs
+\[
+ (y,y_t)\longmapsto
+ \big((\mathcal A-1)y,(\mathcal A-1)y_t+(\partial_t\mathcal A)y\big)
+\]
+in $\cH^1$. Use \eqref{eq:oor} and
+$\|y_k(t)\|_\infty\lesssim\mu_k\|y_k(t)\|_2
+\lesssim\|y(t)\|_{H^1}$ whenever a derivative hits
+the coefficient. Thus \eqref{eq:oochange} is invertible
+for small $E$ and, by \eqref{eq:cpvelocity},
+\begin{equation}\label{eq:ootraces}
+ \|y[t]\|_{\cH^1}\simeq\|Z_w(t)\|_{\cH^1}.
+\end{equation}
+On each smooth graph $\mathcal A-1$ and its time
+derivatives map $L^2$ into every $H^m$. Indeed all
+fixed derivatives of $r_k$ decay faster than any
+power of $\mu_k$ by the smooth tails of $q$.
+The inverse is smooth in time on $L^2$. The identity
+$y=w-(\mathcal A-1)y$ then gives smooth Sobolev
+regularity for $y$ when $w$ is smooth.
+
+\subsection{The terms left by the cancellation}\label{sec:ooerrors}
+
+Solve \eqref{eq:oochange} for $y$ on the given Jacobi
+solution. Define $f=P y-G_j$. Expanding $(P+B)w=G_j$
+with \eqref{eq:oocancel} gives
+\begin{equation}\label{eq:ooerrors}
+ -f=\varrho\sum_{k\ge0}\big(
+      r_k\wave y_k+2H(dr_k,dy_k)+R_k y_k\big).
+\end{equation}
+All sums and their differentiated versions converge
+on the smooth graph. In particular the potential acts
+on $h_k y_k$ in the expansion. No potential times
+the error of a truncated inverse occurs.
+
+Write $\lambda=\mu_k$, $X=\mathcal X(y)$. From
+\eqref{eq:cpM} and \eqref{eq:cptime}, $h^{1/4}\le
+M_k\lesssim 1$. By \eqref{eq:ooX},
+\[
+ \lambda\|y_k\|_{\infty,2}
+ +\lambda^{1/6}\|y_k\|_{4,\infty}
+ +\lambda^{-5/6}\|dy_k\|_{4,\infty}\lesssim X .
+\]
+There are four products besides $r_k\wave y_k$.
+After bounding the metric, their $L^1_J L^2_x$ costs
+are at most $C c_k^2 X$ times the following factors,
+\begin{equation}\label{eq:oopowers}
+\begin{aligned}
+ |d\nu^k|^2 |y_k| &: \quad\lambda^{1/2+1/2-1},\\
+ |dW_k|\,|d\nu^k|\,|y_k| &: \quad\lambda^{-1/3+1/2-1/6},\\
+ |W_k|\,|\wave\nu^k|\,|y_k| &: \quad\lambda^{-1/2+2/3-1/6},\\
+ |dr_k|\,|dy_k| &: \quad\lambda^{-5/6+5/6}.
+\end{aligned}
+\end{equation}
+Use \eqref{eq:ootails}, \eqref{eq:oojets} and
+\eqref{eq:oor}. Each line uses two fourth norms in
+time and $h\le1$. All four exponents vanish. The sum
+costs $O(E^2 X)$.
+
+\subsection{Commuting the wave operator}\label{sec:oocomm}
+
+Normalize before commuting. Set
+\[
+ \mathcal D=(H^{00})^{-1}\wave
+     =\partial_t^2+A^{i\beta}(q)\partial_i\partial_\beta,
+ \qquad m_0=\varrho H^{00}.
+\]
+Thus $A^{i0}=2H^{i0}/H^{00}$ and
+$A^{il}=H^{il}/H^{00}$ for spatial $i,l$.
+The coefficients $m_0,m_0^{-1}$ are bounded.
+We have
+\begin{equation}\label{eq:oocomm}
+\begin{aligned}
+ \mathcal D y_k
+     &=P_k\big(m_0^{-1}(G_j+f)\big)
+              +[A^{i\beta},P_k]\partial_i\partial_\beta y,\\
+ \|[A^{i\beta},P_k]\partial_i\partial_\beta y\|_{\infty,2}
+     &\lesssim E\mu_k^{2/3} X .
+\end{aligned}
+\end{equation}
+There is a spatial derivative in every commutator.
+
+Indeed for one coefficient $A$, $Y=\partial_\beta y$
+and kernel $K_k$ of $P_k$, integrate by parts in
+\[
+ \int K_k(x-x')\big(A(x)-A(x')\big)
+                        \partial_iY(x')\,dx'.
+\]
+When the derivative hits the kernel,
+$[A]_{C^{1/3}_x}\lesssim E$ by \eqref{eq:recontail}
+and \eqref{eq:jsmall}. The $L^1$ norm of
+$|x|^{1/3}\partial_i K_k(x)$ is $O(\mu_k^{2/3})$.
+The other term is $P_k((\partial_i A)Y)$ up to sign.
+Use $\|\partial_i A\|_{\infty,3}\lesssim E$
+and Bernstein from $L^{6/5}$ to $L^2$. This costs
+the same power, including the ball. By \eqref{eq:oor}
+the sum of the commutators multiplied by $r_k$
+costs $O(E^3 X)$ in $L^1_J L^2_x$.
+
+\subsection{The projected source after multiplication}\label{sec:ooabsorb}
+
+For the $f$ term in \eqref{eq:oocomm} use the bounded
+coefficient and the $L^2$ projection bound, followed
+by \eqref{eq:oor}. For the given band source we have
+pointwise in time
+\begin{equation}\label{eq:oosrc}
+ \|P_k(m_0^{-1}G_j)\|_2
+        \lesssim\min(\mu_j,\mu_k)\|G_j\|_1 .
+\end{equation}
+Use Bernstein either on the input before multiplication
+or at the output after multiplication. This includes
+high inputs returning to the ball, with no restriction
+on the coefficient frequency. Consequently
+\[
+\begin{aligned}
+ &\sum_k\|r_k P_k(m_0^{-1}G_j)\|_{1,2}\\
+ &\quad\lesssim E^2 h^{1/4}\mu_j^{1/3}\|G_j\|_{4/3,1}
+     \lesssim E^2\mathcal C_j(G_j)
+\end{aligned}
+\]
+since $\mu_k^{-2/3}\min(\mu_j,\mu_k)\le\mu_j^{1/3}$
+and $M_j\ge h^{1/4}$. Thus \eqref{eq:ooerrors} gives
+\begin{equation}\label{eq:ooabsorb}
+ \|f\|_{1,2}\lesssim E^2
+       \big(\mathcal X(y)+\|f\|_{1,2}+\mathcal C_j(G_j)\big).
+\end{equation}
+By \eqref{eq:ooretarded} and \eqref{eq:ootraces} the
+quantity in parentheses is bounded by a fixed constant
+times $\|Z_w(s)\|_{\cH^1}+\mathcal C_j(G_j)+\|f\|_{1,2}$.
+Take $E$ small enough that the resulting coefficient of
+$\|f\|_{1,2}$ on the right is at most one half. It follows
+that
+\begin{equation}\label{eq:ooy}
+ \mathcal X(y)+\|f\|_{1,2}
+  \lesssim\|Z_w(s)\|_{\cH^1}+\mathcal C_j(G_j).
+\end{equation}
+All terms were finite before absorption.
+
+\subsection{Projection of the corrected height}\label{sec:oooutput}
+
+For $b=0,1$ write
+\[
+ L_i^b(z;J)=\mu_i^{b-5/6} M_i^{-1}\|P_i z\|_{4,\infty}.
+\]
+We give the transfer for coefficients $A_k$ that are
+fixed smooth functions of $(q,s_k)$, including $h_k$,
+$a$ and $a^{-1}$. Uniformly in the cutoff index,
+\begin{equation}\label{eq:oocoeff}
+ \|A_k\|_{\infty,\infty}\lesssim1,\qquad
+ \|P_l(A_k-A_*)\|_{\infty,2}\lesssim E\mu_l^{-4/3}
+\end{equation}
+where $A_*$ is the value at $(0,0)$. Indeed the
+arguments have $H^{4/3}$ norms $O(E)$ on every slice.
+The $L^2$ bound follows by smoothness. Differentiate
+once in space and apply the $H^{1/3}$ multiplier bound
+of Section~\ref{sec:jtraces} to the derivatives of
+the arguments. The proof there uses just boundedness
+and the spatial $L^3$ gradient of each multiplier.
+
+For $z_k=P_k z$, \eqref{eq:segbernstein}--\eqref{eq:segfactor}
+therefore give, with $\delta=b-1/2$,
+\begin{equation}\label{eq:oofourth}
+ L_i^b\left(\sum_k A_k z_k;J\right)
+    \lesssim\sum_{k\ge0}2^{-|i-k|/12}L_k^b(z;J).
+\end{equation}
+For $|i-k|\le3$ use boundedness. Otherwise frequency
+subtraction restricts $A_k$ to indices within two of
+$\max(i,k)$. The ratios \eqref{eq:ptratio} are the
+same for this individual weight. The two rates are
+$7/12-\delta$ for $i>k$ and $5/6+\delta$ for $i<k$.
+Both exceed or equal $1/12$. At $b=1$, take $A_k=h_k$
+in \eqref{eq:oofourth}. By \eqref{eq:ooy} and
+\eqref{eq:ootraces} this proves Proposition~\ref{prop:ooforced}.
+
+\subsection{The dual energy and the ordinary scales}\label{sec:oodual}
+
+Let $(P+B)w=0$. For $h\le\tau\le1$, $0\le b\le1$,
+we claim
+\begin{equation}\label{eq:oodual}
+ \sup_J\|Z_w(t)\|_{\cH_\tau^b}
+                    \lesssim\|Z_w(s)\|_{\cH_\tau^b}.
+\end{equation}
+At order one, \eqref{eq:ooforced} and \eqref{eq:cpvelocity}
+bound the velocity in $L^\infty_J L^2_x$ by the
+ordinary order one norm of the initial state. Hence
+\[
+ \tau^{-1}\|w(t)\|_2
+  \le\tau^{-1}\|w(s)\|_2+
+               (h/\tau)\|\partial_t w\|_{\infty,2}.
+\]
+This gives the estimate at scale $\tau$. Recall that
+the two states in the pairing \eqref{eq:cpcurrent}
+now have sources $-Bw,-By$ for heights $w,y$.
+These terms cancel. Pair against arbitrary smooth terminal
+data and propagate the test backwards by the same Jacobi
+equation. By \eqref{eq:cptest} the reversed order one
+estimate gives order zero. The same reasoning applies
+with the time order reversed.
+
+For intermediate $b$ use Section~\ref{sec:cpinterpolate}
+on the linear canonical evolution $U_B(t,s)$.
+It is bounded on the two completions by density and
+these extensions agree on their intersection.
+Conjugating by $(z,\pi)\mapsto(z,\Lambda_\tau^{-1}\pi)$
+identifies the endpoint norms with $L^2$ and $H^1_\tau$
+on both entries. The same infimum \eqref{eq:cpinf}
+therefore gives \eqref{eq:oodual} with uniform constant.
+Here and below all the solution comparisons are made
+first for smooth data.
+
+\subsection{Observation of the height at order zero}\label{sec:oozero}
+
+Let $J=[t_-,t_+]$. For the same homogeneous $w$,
+\begin{equation}\label{eq:oozero}
+ \sup_i L_i^0(w;J)\lesssim\|Z_w(s)\|_{\cH^0}.
+\end{equation}
+Take a smooth test $\psi$ compactly supported in
+$J^\circ\times\mathbb R^2$. Solve $(P+B)z=P_i\psi$
+with zero data at $t_+$. The alternating current
+\eqref{eq:cpcurrent} has derivative
+$-\int w P_i\psi\,dx$. Thus
+\begin{equation}\label{eq:ootestpair}
+ \int_J\!\int(P_i w)\psi\,dx\,dt
+                =\Omega(Z_w(t_-),Z_z(t_-)).
+\end{equation}
+We used that $P_i$ is self-adjoint. Starting the test
+at the left face gives minus the pairing at the right
+face. By \eqref{eq:oodual}, \eqref{eq:ooforced} and
+the $L^1$ kernel bound the integral costs at most
+\[
+ C\|Z_w(s)\|_{\cH^0}
+                 \mu_i^{5/6}M_i\|\psi\|_{4/3,1}.
+\]
+
+These tests suffice for the $L^4_J L^\infty_x$ norm.
+Indeed take finite maxima over a growing dense list of
+spatial points for the continuous function $P_i w$.
+Choose a maximizing point and sign measurably for each
+finite list, breaking ties by the first index. Multiply
+the corresponding signed point mass by a nonnegative
+$L^{4/3}$ function of time. Replace the masses by
+spatial mollifiers of integral one and approximate the
+finitely many time coefficients in $L^{4/3}$ by smooth
+interior tests. Pass to the limit, using boundedness
+of the fixed projected height. Time duality and then
+monotone convergence give \eqref{eq:oozero}.
+No identification of the full dual of $L^\infty_x$
+is needed.
+
+\subsection{Changing the data at both times}\label{sec:oover}
+
+For $P_V v=0$ put $w=av$. By \eqref{eq:jidentity},
+$(P+B)w=0$. At $s$ let $v[s]=(v_0,v_1)$.
+The two maps from \eqref{eq:jmomenta} are
+\begin{equation}\label{eq:oomaps}
+\begin{aligned}
+ w(s)&=a v_0,\\
+ \pi_w(s)&=a c^{-1}(v_1-\beta^i\partial_i v_0)+v_0\pi_a,\\
+ v(t)&=a^{-1} w,\\
+ \partial_t v(t)&=a^{-1}(c\pi_w+\beta^i\partial_i w)
+                                  -a^{-2}a_t w .
+\end{aligned}
+\end{equation}
+Here $c=n^2/\varrho$ and $\pi_a=c^{-1}(a_t-\beta^i\partial_i a)$.
+Use the graph coefficients at the indicated times.
+By Section~\ref{sec:jtraces} the two maps are uniformly
+bounded in $\cH_\tau^b$, including the terms with
+$\pi_a$ and $a_t$. In particular \eqref{eq:oodual} gives
+\begin{equation}\label{eq:ooscaled}
+ \sup_J\|v[t]\|_{\cH_\tau^b}
+           \lesssim\|v[s]\|_{\cH_\tau^b},\quad
+             0\le b\le1,\quad h\le\tau\le1 .
+\end{equation}
+
+At $b=0,1$ apply the height transfer \eqref{eq:oofourth}
+with $A_k=a^{-1}$ to \eqref{eq:oozero} and
+\eqref{eq:ooforced}. Together with \eqref{eq:ooscaled}
+at scale one this proves
+\begin{equation}\label{eq:oover}
+ \sup_J\|v[t]\|_{\cH^b}+\sup_i L_i^b(v;J)
+              \lesssim\|v[s]\|_{\cH^b},\qquad b=0,1 .
+\end{equation}
+The full trace was estimated before any output summation.
+Weighting \eqref{eq:segtraceblock} alone at either energy
+order would leave a constant tail in one direction.
+
+\subsection{Uniformity on the data segment}\label{sec:oopairpath}
+
+Return to $I$, $E$ and $D_*$ of \eqref{eq:segdata}.
+For $0\le\theta\le1$ the data $D_\theta=\widetilde D+
+\theta D_*$ have slope bounded by $E$ in $H^{4/3}$.
+Use the exact graphs $F_\theta$ of Section~\ref{sec:segpath}.
+For now let $v$ solve $P_{V,\theta}v=0$ with arbitrary
+smooth ordinary data $Y$ at zero.
+
+Apply \eqref{eq:oover} from zero on $[-1,0]$ and $[0,1]$.
+The two trace bounds agree at zero. On any observation
+interval $K$ lying in one half apply \eqref{eq:oover}
+again on $K$ from one of its faces. By \eqref{eq:sgbounds}
+the slope there is at most $CE$. Fix the initial
+threshold small enough for all these applications.
+By \eqref{eq:ibdata} the individual $M_i(K)$ of each
+graph is at most $C M_i(|K|)$ with the common weight
+\eqref{eq:segweight}. Thus for $b=0,1$,
+\begin{equation}\label{eq:oopairpath}
+ \sup_I\|v[t]\|_{\cH^b}
+   +\sup_{i,K}\mu_i^{b-1/2}L_i(v;K)\lesssim\|Y\|_{\cH^b}.
+\end{equation}
+For an interval crossing zero add fourth powers on
+the two nonempty parts of positive length, using
+monotonicity of $M_i(h)$ in $h$. The constants are
+uniform in $\theta$ and all output intervals.
+
+In particular \eqref{eq:oopairpath} gives for
+$V_i^*(v)=\sup_I\|P_i v[t]\|_{\cH^{1/2}}+
+\sup_K L_i(v;K)$,
+\begin{equation}\label{eq:ooeach}
+ V_i^*(v)\lesssim\mu_i^{1/2-b}\|Y\|_{\cH^b},
+                    \qquad b=0,1.
+\end{equation}
+Use the inhomogeneous weight one at the ball.
+
+\subsection{Splitting the input at the output frequency}\label{sec:oosplit}
+
+For each $i$ split the data of the variation in
+\eqref{eq:seglinear} at this output,
+\[
+ Y_{\le i}=\sum_{k\le i}P_k D_*,\qquad
+ Y_{>i}=\sum_{k>i}P_k D_* .
+\]
+The two solutions from these data on the same graph
+$F_\theta$ add to $v_\theta$ by linearity and smooth
+uniqueness. Both data are smooth Sobolev pairs.
+Applying \eqref{eq:ooeach} at order one below the split
+and order zero above gives
+\[
+ V_i^*(v_\theta)
+ \lesssim\mu_i^{-1/2}\|Y_{\le i}\|_{\cH^1}
+                 +\mu_i^{1/2}\|Y_{>i}\|_{\cH^0}.
+\]
+By Plancherel and finite overlap on the input,
+\begin{equation}\label{eq:oosplit}
+\begin{aligned}
+ V_i^*(v_\theta)^2
+  &\lesssim\sum_{k\le i}\frac{\mu_k}{\mu_i}a_k^2
+       +\sum_{k> i}\frac{\mu_i}{\mu_k}a_k^2 .
+\end{aligned}
+\end{equation}
+Both entries were split, including the ordinary velocity.
+In particular for a single input $P_k D_*$ the bound
+is $C2^{-|i-k|/2}a_k$ by \eqref{eq:ooeach} directly.
+The square sum in \eqref{eq:oosplit} uses orthogonality
+before propagation. It needs no commutation of a
+projection with the evolution. Splitting the nonlinear
+solution into solutions of separate data would not give
+this identity.
+
+\subsection{Integrating and summing}\label{sec:ooend}
+
+Use \eqref{eq:segintegral} in $C(I,\cH^2)$ on the
+original segment. For fixed $i,K$ the Riemann sums
+converge after projection in the trace and fourth
+norms. Apply the triangle inequality to those sums
+in \eqref{eq:oopairpath} with $Y=D_*$ and in
+\eqref{eq:oosplit}. The bounds are independent of
+$\theta$ and $K$. Thus they hold for the limit,
+including the full trace in $\cH^b$ at $b=0,1$.
+Taking the suprema proves \eqref{eq:ooenergy} and
+\eqref{eq:oosquare}. In particular different outputs
+may select their intervals independently.
+
+With $\delta=b-1/2$, bound the square root by the
+sum of the square roots to get
+\begin{equation}\label{eq:ookernel}
+ \mu_i^\delta V_i^*
+  \lesssim\sum_{k\ge0}2^{\delta(i-k)-|i-k|/2}
+                                  \mu_k^\delta a_k .
+\end{equation}
+For $0<b<1$ the kernel is summable in $i-k$.
+Convolution proves \eqref{eq:oosequence} including
+$\rho=1,\infty$. This completes Theorem~\ref{thm:oo}.
+In particular $d_\sigma=2\sigma-1/3\le1/2$ throughout
+the range of Section~\ref{sec:potential}. The proposed
+majorant with exponent $d_\sigma$ follows even when
+only the lowest slope order is controlled.
+
+At $b=1$ the squared kernel after weighting
+\eqref{eq:oosquare} is one for $i\ge k$. At $b=0$
+it is one for $i\le k$. Input at one index therefore
+leaves an infinite tail in the first majorant and
+an arbitrarily long tail in the second. Neither
+majorant proves an endpoint square sum over outputs
+with independent time suprema.
+
+\subsection{Comparison from any slice}\label{sec:oorestart}
+
+Fix a closed subinterval $K\subset I$ of length
+$0<h\le1$, $s\in K$
+and $h\le\tau\le1$. Reducing the threshold once,
+we obtain
+\begin{equation}\label{eq:oorestart}
+ \sup_{t\in K}\|\Delta F[t]\|_{\cH_\tau^b}
+     \lesssim\|\Delta F[s]\|_{\cH_\tau^b},\qquad 0\le b\le1 .
+\end{equation}
+Indeed take the segment at $s$, now solving on
+$[s-1,s+1]$ as in \eqref{eq:segscale}. The initial
+slope norms there are $O(E)$ by \eqref{eq:sgbounds}.
+Smooth uniqueness \eqref{eq:sgunique} identifies
+the two endpoints with the given solutions on the
+overlap with $I$. On each interpolating graph the
+slope bound at a face of $K$ is again $O(E)$.
+Integrate \eqref{eq:ooscaled} by the translated
+\eqref{eq:segintegral}. Convergence for each fixed
+$\tau$ suffices.
+
+Let
+\[
+ D_{b,\rho}(Y)=\|(\mu_k^{b-1/2}
+                        \|P_k Y\|_{\cH^{1/2}})_k\|_{\ell^\rho}.
+\]
+For $0<b<1$, $1\le\rho\le\infty$, \eqref{eq:oosequence}
+on the translated interval bounds
+$D_{b,\rho}(D_*)$ by $C_b D_{b,\rho}(\Delta F[s])$
+since $|s|\le1$. The reverse inequality follows on
+$I$. This gives two-sided comparison between any two
+slices by passing through zero. At $b=0,1$ the same
+conclusion for $\cH^b$ follows from \eqref{eq:ooenergy}.
+At every order $0\le b\le1$, Plancherel and finite
+overlap give $D_{b,2}(Y)\simeq\|Y\|_{\cH^b}$.
+
+\subsection{The fourth norm in a single band}\label{sec:oosharp}
+
+With $D_b=D_{b,2}(D_*)$, Theorem~\ref{thm:oo}
+gives
+\begin{equation}\label{eq:oosharp}
+ \sup_i\mu_i^{b-5/6}\|P_i\Delta F\|_{L^4_K L^\infty_x}
+                     \lesssim h^{1/12}D_b,\qquad 0\le b\le1 .
+\end{equation}
+Indeed the input square sum in \eqref{eq:oosquare}
+weighted by $\mu_i^{2b-1}$ costs at most $D_b^2$.
+Use $M_i(h)\lesssim h^{1/12}$.
+For $0<b<1$ one may replace the supremum by the
+$\ell^\rho$ norm and $D_b$ by $D_{b,\rho}(D_*)$,
+with constant depending on $b$, by \eqref{eq:oosequence}.
+
+These powers are sharp near each sufficiently small
+smooth background of Section~\ref{sec:segrestart}.
+Take exactly \eqref{eq:segtest} there at $s$, with
+$\lambda=\mu_j$, $1\le h\lambda\le2$ and perturbation
+size $\delta=e\lambda^{-11/6}$ in $\cH^{1/2}$.
+The two-sided comparison gives
+\[
+ D_{b,\rho}(D_*)\simeq_b
+ D_{b,\rho}(\Delta F[s])\simeq\lambda^{b-1/2}\delta
+\]
+for the indicated cases, including $\rho=2$ at the
+energy orders. The projected maximum persists for
+time $c/\lambda$ by Section~\ref{sec:seglower}.
+Thus at $i=j$ the left side of \eqref{eq:oosharp} is
+at least a constant times
+\[
+ \lambda^{b-5/6}\lambda^{-1/4}\lambda^{1/2}\delta
+      \simeq h^{1/12}\lambda^{b-1/2}\delta .
+\]
+This verifies the time exponent even for one output.
+It leaves the optimal decay between separated input
+and output frequencies open.
+
+\subsection{Summing the height in space}\label{sec:ooheight}
+
+For $5/6<b<1$ we get the strong estimate
+\begin{equation}\label{eq:ooheight}
+ \|\Delta F\|_{L^4_K L^\infty_x}\lesssim_b
+                   h^{b-3/4}\|D_*\|_{\cH^b}.
+\end{equation}
+Indeed below $\mu_i=h^{-1}$ use the trace bound
+and sum $h^{1/4}\mu_i^{1-b}$. Above this split
+sum $h^{1/12}\mu_i^{5/6-b}$ by \eqref{eq:oosharp}.
+Both geometric sums give the indicated power.
+At $b=5/6$ one obtains $h^{1/12}D_{5/6,1}(D_*)$
+directly from the sequence bound. The example of
+Section~\ref{sec:oosharp} attains these orders,
+since $P_j$ is bounded on $L^\infty_x$.
+
+At order one the estimate with $s\in K$,
+$h\le\tau\le1$ is
+\begin{equation}\label{eq:ooheightone}
+ \|\Delta F\|_{L^4_K L^\infty_x}\lesssim
+ h^{1/4}\sqrt{\log(2\tau/h)}\,\|\Delta F[s]\|_{\cH_\tau^1}.
+\end{equation}
+Sum the low frequencies before the spatial supremum.
+By \eqref{eq:oorestart} and Cauchy--Schwarz as in
+\eqref{eq:ptfree} the squared cost on a slice is
+bounded by a constant times
+\[
+ \int_{|\xi|\le2/h}\frac{d\xi}{\tau^{-2}+|\xi|^2}
+                 \lesssim\log(2\tau/h).
+\]
+For the high frequencies use \eqref{eq:oosharp}
+with $D_1\lesssim\|\Delta F[s]\|_{\cH_\tau^1}$
+by comparison through zero. Summing
+$h^{1/12}\mu_i^{-1/6}$ there costs $O(h^{1/4})$.
+
+\subsection{A lower bound for the sum}\label{sec:oolog}
+
+Fix the same background and $s\in K$. Let
+$m=\lfloor\log_2(\tau/h)\rfloor$, and take a real
+Schwartz function $\chi$ with nonnegative even
+nonzero Fourier transform supported in $1<|\xi|<3/2$.
+Set
+\begin{equation}\label{eq:oolog}
+\begin{aligned}
+ f(x)&=(m+1)^{-1/2}\sum_{l=0}^m\chi(2^l x/\tau),\\
+ \Delta F[s]&=(\epsilon f,0),\qquad \epsilon=e h^{4/3}.
+\end{aligned}
+\end{equation}
+The annuli are disjoint. Each summand before
+normalization has constant gradient norm in $L^2$
+and height norm $O(2^{-l}\tau)$ in $L^2$.
+Thus $\|f\|_{H_\tau^1}\simeq1$. Since the upper
+frequency is at most $2/h$, $\|\epsilon\partial_x f\|_{H^{4/3}}
+\lesssim e$. For fixed small $e$ the restart of
+Section~\ref{sec:segrestart} gives a smooth solution
+pair on $I$.
+
+Take $N$ with $2\le h\mu_N<4$. At $s$ the low
+projection $\mathsf S_N\Delta F$ equals the entire
+height difference, with value
+$\epsilon\sqrt{m+1}\chi(0)$ at zero. On $K$,
+\[
+ \|\mathsf S_N\partial_t\Delta F\|_{L^\infty_K L^\infty_x}
+       \lesssim h^{-1}\epsilon
+\]
+by \eqref{eq:oorestart} at order one and Bernstein.
+The value at zero therefore stays at least
+$c\epsilon\sqrt{m+1}$ for time $c'h$ on the longer
+side of $s$. The kernel norm of $\mathsf S_N$ is
+uniform in $N$. This proves the matching lower
+bound in \eqref{eq:ooheightone}, including $\tau=h$.
+The logarithm here is already visible in the
+ordinary data.
+
+\subsection{The fourth norm of the ordinary velocity}\label{sec:oonext}
+
+The time derivative enters Theorem~\ref{thm:oo}
+in the energy trace. The fourth norm there observes
+the height. Put
+\[
+ H_i=\left(\sum_{k\ge0}2^{-|i-k|}a_k^2\right)^{1/2}.
+\]
+\begin{corollary}[Ordinary velocity]\label{cor:oovelocity}
+Under the hypotheses of Theorem~\ref{thm:oo},
+with the same common weight and a sufficiently small
+threshold, for every $i\ge0$,
+\begin{equation}\label{eq:oonext}
+ \sup_K\frac{\mu_i^{-4/3}}{M_i(|K|)}
+    \|P_i\partial_t\Delta F\|_{L^4_K L^\infty_x}
+                        \lesssim H_i .
+\end{equation}
+\end{corollary}
+
+Here the supremum again runs over closed subintervals
+of $I$ with $0<|K|\le1$. The spatial entries of
+$d\Delta F$ satisfy this estimate by \eqref{eq:oosquare}
+and Bernstein.
+
+For the time entry put $f=\Delta F$, $R=df$ and write
+$\mathsf J(q)=\varrho_q U_q$ as in
+Section~\ref{sec:segaverage}. Define a vector $\mathcal E$
+by
+\[
+ Q_p\big(\mathsf J(q)-\mathsf J(\widetilde q)\big)
+              =m^{-1}R+\mathcal E,\qquad
+          q=dF,\quad\widetilde q=d\widetilde F .
+\]
+By \eqref{eq:jhessian}, $Q_p D\mathsf J(0)=m^{-1}$.
+The conservation law takes the form
+\begin{equation}\label{eq:oomomentum}
+ \partial_t(f_t-\mathcal E^0)
+                  =\partial_i(\partial_i f+\mathcal E^i).
+\end{equation}
+We use a first difference of the corrected momentum
+in \eqref{eq:oomomentum}. This keeps the two error
+components at the same derivative order.
+
+\subsection{Averaging the momentum}\label{sec:ooaverage}
+
+For any array $Y$ put
+\[
+ T_i(Y)=\sup_K\frac{\mu_i^{-4/3}}{M_i(|K|)}
+                       \|P_i Y\|_{L^4_K L^\infty_x}.
+\]
+Fix $i,K$ and choose $r=\pm(2\mu_i)^{-1}$ so that
+$K+z\subset I$ for $z$ between zero and $r$.
+One side of $K$ in $I$ has room at least $1/2$
+since $|K|\le1$. Integrate \eqref{eq:oomomentum}
+from $t$ to $t+z$ and then average in $z$.
+Writing spatial indices as $l$ gives
+\begin{equation}\label{eq:ooaverage}
+\begin{aligned}
+ f_t(t)={}&\frac{f(t+r)-f(t)}r+\mathcal E^0(t)
+          -\frac1r\int_0^r\mathcal E^0(t+z)\,dz\\
+ &-\int_0^r(1-z/r)
+            \partial_l(\partial_l f+\mathcal E^l)(t+z)\,dz .
+\end{aligned}
+\end{equation}
+Both integrals are oriented also for $r<0$. Apply
+$P_i$ and take the fourth norm on $K$. Every
+translate uses the same $M_i(|K|)$. The first term
+costs at most $4\mu_i$ times the largest height norm
+on these translates. The spatial derivatives in the
+last integral cost $O(\mu_i)$ each, with an overall
+factor $|r|$ by Minkowski. By \eqref{eq:oosquare}
+and the spatial derivative bound,
+\begin{equation}\label{eq:ooavgcost}
+ T_i(R)\lesssim H_i+T_i(\mathcal E),\qquad
+ \sup_I\|P_i R(t)\|_2\lesssim\mu_i^{1/2}H_i .
+\end{equation}
+The second estimate uses the ordinary velocity trace.
+
+\subsection{The product in the current}\label{sec:ooproduct}
+
+We have $\mathcal E=A R$ with
+\[
+ A=Q_p\int_0^1 D\mathsf J(\widetilde q+\theta R)\,d\theta
+              -m^{-1}.
+\]
+The interpolation here is between two slopes at the
+same point. By \eqref{eq:sgbounds} both slopes have
+$H^{4/3}$ norm $O(E)$ at each time. The proof of
+\eqref{eq:oocoeff} applied to $(q,\widetilde q)$ gives
+\[
+ \sup_I\|A(t)\|_\infty\lesssim E,\qquad
+ \sup_I\|P_l A(t)\|_2\lesssim E\mu_l^{-4/3}
+\]
+since the constant part vanishes. For $|k-i|\le3$
+it follows that $T_i(A P_k R)\lesssim E T_k(R)$.
+
+Otherwise let $v=\max(i,k)$. Only coefficient indices
+within two of $v$ occur. Use the product of two $L^2$
+norms, \eqref{eq:ooavgcost} and the $L^1$ to $L^\infty$
+kernel bound $O(\mu_i^2)$ at the output. Since
+$|K|^{1/4}\le M_i(|K|)$,
+\begin{equation}\label{eq:ooproduct}
+\begin{aligned}
+ T_i(A P_k R)
+ &\lesssim E\mu_i^{2/3}\mu_v^{-4/3}\mu_k^{1/2} H_k\\
+ &\lesssim E\mu_{\min(i,k)}^{-1/6}H_k
+  \begin{cases}
+   2^{-2(i-k)/3},&i>k,\\
+   2^{-5(k-i)/6},&i<k .
+  \end{cases}
+\end{aligned}
+\end{equation}
+Both rates exceed $1/2$. Since
+$H_k\le 2^{|i-k|/2}H_i$, the separated sum is
+$O(E H_i)$. This includes the return to the ball.
+The estimates hold on finite input sums and pass
+to the smooth limit at fixed output.
+
+\subsection{Absorption and the range of trace orders}\label{sec:oolimits}
+
+For $D_*\ne0$ the quantity
+$X_*=\sup_i T_i(R)/H_i$ is finite. Indeed
+$H_i\gtrsim_{D_*}2^{-i/2}$ by any one nonzero input,
+and $T_i(R)$ decays rapidly by smoothness, Bernstein
+and $|K|^{1/4}\le M_i(|K|)$. Combining
+\eqref{eq:ooavgcost} with the two frequency ranges
+gives
+\[
+ T_i(R)\le C H_i+CE\sum_{|k-i|\le3}T_k(R),
+ \qquad X_*\le C+7\cdot2^{3/2}CE X_* .
+\]
+Reduce the slope threshold so the coefficient of $X_*$
+is at most one half. For identical data use smooth
+uniqueness. This proves Corollary~\ref{cor:oovelocity}.
+One can thus include $T_i(d\Delta F)$ in $V_i^*$
+in all three bounds of Theorem~\ref{thm:oo}, using
+$\sup_i\mu_i^{b-1/2}H_i\le D_{b,2}(D_*)$ at the
+energy orders and \eqref{eq:ookernel} for the interior.
+
+This leaves the following question on smooth solution
+pairs. At the same small $H^{4/3}$ slope threshold,
+for which $b$ outside $[0,1]$ can one have
+\begin{equation}\label{eq:oolimits}
+ \sup_{t\in I}\|\Delta F[t]\|_{\cH^b}
+              \lesssim_b\|D_*\|_{\cH^b}
+\end{equation}
+uniformly in higher norms? The endpoint tails after
+\eqref{eq:ookernel} concern a majorant. A necessary
+condition for \eqref{eq:oolimits} requires a test on
+actual solutions. The passage to rough data and
+nonlinear uniqueness are separate questions.

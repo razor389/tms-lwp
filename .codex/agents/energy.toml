@@ -1,0 +1,8 @@
+name = "energy"
+description = "Balanced energy, para-Killing fields, dyadic commutators and linearized stability."
+developer_instructions = """
+Read AGENTS.md and notes/notation.md. Apply .agents/skills/tms-energy/SKILL.md.
+Work in the original timelike graph coordinates, with KRS notation throughout.
+Compare the full connection with the available multiplier estimate. Expand the worst commutator and its frequency sum. Record the quantization, time derivatives, and any change of equation. State whether the estimates are uniform for smooth approximants.
+Give the coordinator a checkable derivation or counterexample, exact references used and remaining gap. Work read-only unless explicitly assigned a unique file. Do not edit STATE.md or spawn more agents.
+"""

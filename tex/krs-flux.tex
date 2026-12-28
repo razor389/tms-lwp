@@ -1,0 +1,366 @@
+% Standalone source. Run pdflatex twice, or use latexmk -pdf krs-flux.tex.
+% The local definitions below allow the file to travel without krs.sty.
+% Bibliographic entries follow sources/refs.bib. Locators use the arXiv versions.
+\documentclass[11pt,letterpaper,reqno,twoside]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in,top=1.08in,headheight=14pt,headsep=18pt]{geometry}
+\IfFileExists{krs.sty}{\usepackage{krs}}{%
+  \usepackage{amsmath,amssymb,amsthm,mathtools}
+  \newcommand{\bg}{\mathbf g}
+  \newcommand{\bD}{\mathbf D}
+  \newcommand{\bR}{\mathbf R}
+  \newcommand{\bRic}{\mathbf{Ric}}
+  \newcommand{\wave}{\square_{\bg}}
+  \DeclareMathOperator{\tr}{tr}
+}
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Null curvature flux and bilinear estimates for timelike minimal graphs}}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title[Null curvature flux and bilinear estimates]{Null curvature flux and bilinear estimates\\
+for timelike minimal graphs}
+\author[Timelike minimal graphs]{A comparison with the bounded $L^2$ curvature argument}
+\date{22 December 2026}
+\begin{document}
+\begin{abstract}
+Null curvature flux serves two purposes in the proof of Klainerman,
+Rodnianski and Szeftel. It controls the optical geometry and supplies
+traces for bilinear estimates. We explain how the proposed
+$H^{11/4}\times H^{7/4}$ graph argument treats each problem using
+the Gauss equation, first on the exact immersion and then on a
+smoothed immersion. The endpoint proof remains under review.
+\end{abstract}
+\maketitle
+
+\section{The two uses of null flux in KRS}\label{sec:krs}
+
+In the Coulomb frame of Klainerman, Rodnianski and Szeftel (KRS),
+the spatial connection $A$ satisfies schematically
+\[
+ \wave A_i=-\partial_i\partial_0 A_0+
+ A^j\partial_j A_i+A^j\partial_i A_j+\cdots .
+\]
+At the level $A\in L^\infty_t H^1_x$, $\bR\in L^\infty_t L^2_x$,
+the estimates to be proved include, up to bootstrap constants,
+\begin{equation}\label{eq:bilinear}
+ \|A^j\partial_j A\|_{L^2(\mathcal M)}
+ +\|\bR_{\cdot\cdot j0}\partial^j B\|_{L^2(\mathcal M)}
+ \lesssim\epsilon^2,\qquad B=(-\Delta)^{-1}\operatorname{curl} A .
+\end{equation}
+Here $\epsilon$ measures the size of the rescaled data.
+Direct H\"older on the first product with $\partial A$ in
+$L^\infty_tL^2_x$ would require the missing $L^2_tL^\infty_x$
+estimate for $A$. See \cite[Section 2.4 and (5.9)--(5.11)]{krs}.
+
+\subsection{The bilinear argument}
+KRS expand one factor in scalar waves. For a fixed direction $\omega$,
+Plancherel in the radial frequency and coarea in the optical function
+$u$ reduce the estimate to a trace of the other factor on $\mathcal H_u$.
+In the curvature term of \eqref{eq:bilinear}, with $e_0=T$,
+$L=T+N$ and $\underline L=T-N$, this gives
+\begin{equation}\label{eq:slot}
+ N^j\bR_{\cdot\cdot j0}=\bR_{\cdot\cdot NT}
+   =\tfrac12\bR_{\cdot\cdot L\underline L}.
+\end{equation}
+The uniform $L^2(\mathcal H_u)$ control of $\bR\cdot L$ supplies
+this trace. See \cite[(5.4), (11.2)--(11.4) and Section 11.1.3]{krs}.
+
+\subsection{The optical argument}
+The same flux also enters the control of the null hypersurfaces
+themselves. In particular, control of $\wave u$ matters both for
+the geometry of the foliation and for the wave error of the
+parametrix. See \cite[Remark 2.12]{krs}.
+
+For the graph problem, Section~\ref{sec:energy} explains why the
+energy argument closes without the analogues of \eqref{eq:bilinear}.
+Sections~\ref{sec:optics} and~\ref{sec:phase} explain why one can
+work with a different optical function at each frequency.
+Throughout, the \emph{endpoint draft} refers to \emph{The scalar
+timelike minimal graph equation at the Sobolev endpoint in three
+space dimensions}, dated 22 December 2026. References to its equations
+are identified explicitly. References to the papers below use the
+indicated arXiv versions.
+
+\newpage
+\section{The Codazzi system and the energy estimate}\label{sec:energy}
+
+Consider a smooth timelike minimal graph $X=(t,x,\phi)$ over
+$J\times\mathbb R^3$, $|J|\le1$. In physical graph coordinates put
+\[
+ m=\operatorname{diag}(-1,1,1,1),\quad
+ Q=1+m^{-1}(d\phi,d\phi)>0,\quad
+ \bg=m+d\phi\otimes d\phi,\quad
+ \Theta=Q^{-1/2}\partial^2\phi .
+\]
+The second fundamental form $\Theta$ of the graph satisfies
+\begin{equation}\label{eq:gauss}
+ \begin{aligned}
+ \bD^\alpha\Theta_{\alpha\beta}&=0,\qquad
+ \bD_\alpha\Theta_{\beta\gamma}-\bD_\beta\Theta_{\alpha\gamma}=0,\\
+ \bR_{\alpha\beta\gamma\delta}
+ &=\Theta_{\alpha\gamma}\Theta_{\beta\delta}
+   -\Theta_{\alpha\delta}\Theta_{\beta\gamma}.
+ \end{aligned}
+\end{equation}
+For the estimates work in the slice-preserving coordinates of the
+draft, (2.5), near a fixed timelike plane. Write $F$ for the height
+perturbation and $q=dF$. Assume $\varepsilon=\sup_J\|q\|_{H^{7/4}}\ll1$.
+All slice norms use $dx$ and positive component norms in these
+coordinates. Constants allow fixed bounds for the plane slope and
+the inverse timelike margin.
+
+\subsection{One fewer derivative}
+Keep the first slot of $\Theta$ free and commute the divergence and
+curl equations with $j$ covariant derivatives. The first commutator
+is a contraction of $\bR$ with $\Theta$. By Gauss the sources at
+order $j\ge1$ are sums of contractions of the form
+\begin{equation}\label{eq:cubic}
+ \bD^i\Theta *\bD^k\Theta *\bD^l\Theta,
+ \qquad i+k+l=j-1 .
+\end{equation}
+This count leaves one derivative for spatial Sobolev embedding.
+Indeed, let $\mathcal E_j\simeq_j\|\bD^j\Theta\|_2$ be the energy
+norm with positive component squares. For $j>1$ the interpolation
+estimate of the endpoint draft, (9.11)--(9.12), gives
+\[
+ \|\bD^i\Theta\|_6\lesssim_j
+ \|\Theta\|_6^{1-i/(j-1)}\mathcal E_j^{i/(j-1)}
+ \qquad(0\le i\le j-1).
+\]
+The three exponents of $\mathcal E_j$ sum to one. H\"older with
+$6,6,6$ therefore bounds \eqref{eq:cubic} in $L^2_x$ by
+$C_j\|\Theta\|_6^2\mathcal E_j$. For $j=1$ use the spatial
+Sobolev estimate on one factor. For $j=0$ the sources vanish.
+
+\subsection{The frame terms}
+For inhomogeneous spatial blocks $P_k$ and $I\subset J$ put
+\[
+ B_\sigma(t)^2=\sum_{k\ge0}2^{2\sigma k}\|P_kq(t)\|_\infty^2,\qquad
+ \mathcal I_\sigma(I)=\int_I B_\sigma(t)^2\,dt .
+\]
+Successive tangent projections give a frame $Y$ and its
+orthonormalization $e$ with
+$\|\bD Y\|_\infty+\|\bD e\|_\infty\lesssim B_{1/2}^2$.
+This extends the balanced multiplier calculation of
+\cite[Lemma 7.4, (7.29)]{ait} to a basis.
+Contracting the remaining slots after commutation costs only
+one derivative of the frame. The one-form current yields
+\begin{equation}\label{eq:energy}
+ |\mathcal E_j'|\lesssim_j
+ \big(B_{1/2}^2+\|\Theta\|_6^2\big)\mathcal E_j .
+\end{equation}
+Thus $B_{1/2}\in L^2_t$ and $\Theta\in L^3_tL^6_x$ suffice.
+This is the integer energy calculation in (9.16)--(9.21) of the draft.
+The fractional estimate is discussed in Section~\ref{sec:sum}.
+
+\newpage
+\section{Optical geometry of the smoothed immersion}\label{sec:optics}
+
+The energy calculation leaves a separate question. How can we
+construct the comparison waves without assuming curvature flux
+on the very null hypersurfaces we are trying to construct?
+
+\subsection{The metric for the eikonal equation}
+At output frequency $\lambda=2^j\ge2$ split $F=a+h$, where $a$ is
+smoothly cut off in space at frequency $M$. Let $\ell$ denote the
+constant height covector of the reference plane in the normalized
+coordinates. Write
+\[
+ \bg_v=m+\ell\otimes v+v\otimes\ell+v\otimes v,\qquad
+ \bg=\bg_q .
+\]
+The coarse metric is $\bg_{da}$. We use $\bD_a,\bR_a,\Theta_a$ for
+the corresponding connection, curvature and second fundamental form.
+The exact graph is minimal. The coarse graph need
+not be minimal, but it still satisfies Gauss. In particular,
+\begin{equation}\label{eq:coarse}
+ \|\mathbf\Gamma_a\|_\infty+\|\Theta_a\|_\infty
+ \lesssim \|\partial^2a\|_\infty\lesssim A(t),\qquad
+ \|\bR_a\|_\infty\lesssim A(t)^2 ,
+\end{equation}
+where $A(t)=M^{1-\sigma}B_\sigma(t)$.
+The time derivatives of $a$ are estimated using the equation for
+$F$ before smoothing, as in Lemma 3.2 of the draft. The curvature
+bound contains no third derivative of $a$.
+
+\subsection{The quantity that controls focusing}
+Solve $\bg_{da}^{-1}(du,du)=0$ with $u(t_*,x,\omega)=x\cdot\omega$
+and $T_a(u)<0$. For the affine generator $V=L'_a=\bg_{da}^{-1}du$
+and $S=\bD_a^2u$ the Riccati equation reads
+\begin{equation}\label{eq:riccati}
+ \bD_{a,V} S=-S\bg_{da}^{-1}S-\bR_a(\cdot,V,\cdot,V).
+\end{equation}
+This includes the full Ricci contribution
+\[
+ \bRic_a(V,V)=(\tr_{\bg_{da}}\Theta_a)\Theta_a(V,V)
+ -\bg_{da}^{-1}\big(\Theta_a(V,\cdot),\Theta_a(V,\cdot)\big).
+\]
+Choose $t_*$ with $|I|B_\sigma(t_*)^2\le 2\mathcal I_\sigma(I)$.
+Since $V^0\simeq1$
+and $|S(t_*)|\lesssim A(t_*)$, the quantities to make small in
+\eqref{eq:riccati} are
+\begin{equation}\label{eq:raycost}
+ \begin{aligned}
+ |I|A(t_*)+\int_I A(t)\,dt
+ &\lesssim M^{1-\sigma}\sqrt{|I|\mathcal I_\sigma(I)},\\
+ |I|\int_I\|\bR_a(t)\|_\infty\,dt
+ &\lesssim M^{2-2\sigma}|I|\mathcal I_\sigma(I).
+ \end{aligned}
+\end{equation}
+The factor $|I|$ in the second line is essential. Curvature first
+changes the Hessian, which is integrated once more in controlling
+the ray map.
+
+For $\sigma=11/18$ take $M\simeq\lambda^{18/29}$ and
+$|I|+\mathcal I_\sigma(I)\le\delta\lambda^{-7/29}$ with $\delta\ll1$.
+Since $M^{1-\sigma}\simeq\lambda^{7/29}$, the two lines cost
+$O(\delta)$ and $O(\delta^2)$. This controls the rays directly on
+$I$ by the argument of Lemma 3.3 of the draft. We require no
+foliation by exact optical levels of the full metric over $J$.
+
+\newpage
+\section{Returning to the exact wave operator}\label{sec:phase}
+
+Smoothing is useful only if the resulting waves have a small error
+for $\wave$. On a tilted plane the change of metric from $\bg_{da}$
+to $\bg_q$ generally has a term linear in $dh$. For a wave at
+frequency $\lambda$ normalized by $\lambda^{-1}$, the corresponding
+absolute estimate would cost
+\begin{equation}\label{eq:linear}
+ \lambda\int_I\|dh\|_\infty\,dt
+ \lesssim \lambda M^{-\sigma}\sqrt{|I|\mathcal I_\sigma(I)}
+ \lesssim\delta\lambda^{11/29}.
+\end{equation}
+This upper bound loses a power of frequency.
+
+\subsection{Projecting an ambient null vector}
+Let $E_v$ be the tangent lift at slope $v$, $Z$ the unit vertical,
+$\nu_q$ the upward unit normal and $\bar m$ the ambient metric.
+Put $a_q=\bar m(Z,\nu_q)$ and $c=(\ell+da)(V)$. Since
+$E_q=E_{da}+Z\otimes dh$, the ambient null vector $E_{da}V$ has
+normal component $-a_q Vh$ on the exact graph. Its metric dual
+restricts there to $du+c\,dh$. Orthogonal projection gives
+\begin{equation}\label{eq:project}
+ \bg^{-1}(du+c\,dh,du+c\,dh)=-a_q^2(Vh)^2 .
+\end{equation}
+The one-form on the left need not be exact. Use instead the phase
+$\widetilde u=u+hc$. Writing $p_{\bg}(\zeta)=\bg^{-1}(\zeta,\zeta)$,
+we obtain both identities of (3.18) in the draft,
+\begin{equation}\label{eq:defects}
+ \begin{aligned}
+ p_{\bg}(d\widetilde u)
+   &=-a_q^2(Vh)^2+2h\bg^{-1}(du+c\,dh,dc)+h^2p_{\bg}(dc),\\
+ \wave\widetilde u
+   &=\bg^{\alpha\beta}
+       (S_{\alpha\beta}+2\partial_\alpha c\,\partial_\beta h)
+        +h\wave c .
+ \end{aligned}
+\end{equation}
+The second equality uses $\partial^2u=S+c\,\partial^2a$ and
+$\bg^{\alpha\beta}\partial_{\alpha\beta}(a+h)=0$ in harmonic graph
+coordinates. In particular the troublesome second derivatives of
+$h$ have disappeared.
+
+\subsection{The gain and its limitation}
+The first term in the eikonal defect now costs
+\begin{equation}\label{eq:quadratic}
+ \lambda\int_I\|dh\|_\infty^2\,dt
+ \lesssim\lambda M^{-2\sigma}\mathcal I_\sigma(I)
+ \lesssim\delta .
+\end{equation}
+Indeed $1-22/29-7/29=0$. The terms containing $h$ benefit from
+$M\|h\|_\infty+\|dh\|_\infty\lesssim M^{-\sigma}B_\sigma$.
+The phase $\widetilde u$ generally has nonzero null defect.
+
+\subsection{The operator estimate}
+Let $\psi_f$ be the sum of the two comparison waves with inputs
+$f=(f_+,f_-)$ and a smooth annular cutoff $\chi(\xi/\lambda)$.
+The required estimate in the draft, (3.6), is
+\[
+ \|\wave\psi_f\|_{L^1_I L^2_x}
+ \lesssim_\chi\delta
+ \big(\|f_+\|_{L^2_\xi}^2+\|f_-\|_{L^2_\xi}^2\big)^{1/2}.
+\]
+The pointwise calculation \eqref{eq:defects} still has to pass
+through the fixed-time Fourier integral operator estimates of the
+draft, (3.20)--(3.21). The factor $\lambda h$ can be large, so the
+correction stays in the oscillatory exponential. The paired operator
+estimate (3.21) at an arbitrary Cauchy time is a particularly useful
+point for independent verification.
+
+\newpage
+\section{Spatial outputs, summation and the earlier flux argument}\label{sec:sum}
+
+\subsection{From scalar waves to one-forms}
+Let $G_b=\Theta(\cdot,e_b)$ and $\mathcal L G=(\bD^\alpha G_\alpha,dG)$.
+The Codazzi equations give $|\mathcal L G_b|\lesssim B_{1/2}^2|\Theta|$.
+For an averaged form $G_*$ the comparison is based on
+\begin{equation}\label{eq:comparison}
+ \mathcal L(G_*-d\psi)=\mathcal L G_*-(\wave\psi,0).
+\end{equation}
+The average uses the ambient chord projected on the tangent
+plane of the partial frame. Differentiating at both endpoints
+pairs its large normal derivative with the small normal component
+of the chord. A frozen wave equation recovers a spatial convolution.
+At a time selected using the curl bound, the scalar Cauchy data
+approximate the relevant part of $G_*$. This transfers estimates
+for localized scalar inputs to a fixed spatial output. See the
+draft, (6.4), (6.9), (7.1) and (7.9).
+
+\subsection{The cost of short intervals}
+The angular measure argument follows \cite[Proposition 3.1 and
+Section 3.3]{szsharp}, with the corrected phase estimated separately.
+For $\lambda=2^j\ge2$ the one-interval estimate in (7.10) gives
+$\|P_j\Theta\|_{L^3_I L^6_x}\lesssim\varepsilon\lambda^{-1/12}$.
+Partition $J$ using $(1+B_\sigma^2)\,dt$. The number of pieces is
+$O_\delta((1+\mathcal I_\sigma(J))\lambda^{7/29})$.
+Adding squares for $q$ and cubes for $\Theta$ gives (8.1),
+\begin{equation}\label{eq:sums}
+ \begin{aligned}
+ \|P_jq\|_{L^2_JL^\infty_x}
+ &\lesssim_\delta\varepsilon(1+\mathcal I_\sigma(J))^{1/2}
+              \sqrt{1+j}\,\lambda^{-73/116},\\
+ \|P_j\Theta\|_{L^3_JL^6_x}
+ &\lesssim_\delta\varepsilon(1+\mathcal I_\sigma(J))^{1/3}
+              \lambda^{-1/12+7/87}.
+ \end{aligned}
+\end{equation}
+Since $73/116>11/18$, the first bound allows absorption of the
+initially finite mass for small $\varepsilon$. The second leaves
+$\lambda^{-1/348}$, enough for absolute summation. The separate
+fractional energy argument in (8.3)--(8.5) returns to the initial
+data. Together these steps provide the coefficients in \eqref{eq:energy}.
+
+\subsection{The transverse component}
+On smooth small graphs, the earlier weighted Codazzi current
+controls contractions with $L$ and the section vectors $e_A$.
+On regular optical levels with bounded lapse factors this gives
+access to $\bR_{ALBL}$ by Gauss. Taking the remaining slots of
+\eqref{eq:slot} to be $L,\underline L$ also requires
+\[
+ \bR_{L\underline L L\underline L}
+ =\Theta_{LL}\Theta_{\underline L\underline L}
+  -\Theta_{L\underline L}^2 .
+\]
+The first product contains a transverse factor outside that estimate.
+The argument above retains the frame and the averaging construction.
+Gauss gives a cubic source in \eqref{eq:cubic} and controls the full
+coarse curvature in \eqref{eq:coarse}. These two uses of Gauss
+allow the proof to proceed without the missing trace.
+
+\begin{thebibliography}{9}
+\bibitem{ait}
+A. Ai, M. Ifrim and D. Tataru,
+\emph{The time-like minimal surface equation in Minkowski space:
+low regularity solutions}, \href{https://arxiv.org/abs/2110.15296v2}{arXiv:2110.15296v2}.
+\bibitem{krs}
+S. Klainerman, I. Rodnianski and J. Szeftel,
+\emph{The bounded $L^2$ curvature conjecture},
+\href{https://arxiv.org/abs/1204.1767v3}{arXiv:1204.1767v3}.
+\bibitem{szsharp}
+J. Szeftel, \emph{Sharp Strichartz estimates for the wave equation
+on a rough background}, \href{https://arxiv.org/abs/1301.0112v1}{arXiv:1301.0112v1}.
+\end{thebibliography}
+\end{document}

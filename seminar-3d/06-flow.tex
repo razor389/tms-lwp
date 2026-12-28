@@ -1,0 +1,146 @@
+\lecture{From smooth graphs to the Cauchy problem}
+
+\subsection{One solution and two solutions}
+
+Return to physical graph coordinates and write $q=d\phi$ for the full slope. A common time of smooth existence does not yet tell us that two smooth approximations to the same data stay close. The missing estimate is the shrinking-ball comparison of Lecture 1. Its proof explains a second use of $\int\|\Theta\|_6^2\,dt$.
+
+\diagram{cauchy}{Two uses of comparison. It controls differences of smooth approximations in §11. Once the constructed solutions restart, it can also compare two ways of travelling for a short time in §12. This second use gives uniqueness in the stated class.}
+
+For nearby smooth data, join them by a short straight segment and solve the equation along it. Let $v$ denote the derivative of the height with respect to this parameter. Differentiating the flux with respect to the slope gives the vertical variation equation
+\[
+ \mathcal L^\phi v=\partial_\alpha(a\bg^{\alpha\beta}\partial_\beta v)=0,
+ \qquad a=Q^{-1/2}.
+\]
+An ambient vertical displacement $vZ$ has normal component $w=av$. There is a particularly clean equation for $w$. Indeed $Z=X_*U+a\nu$ with $U=\bg^{-1}q$. Differentiate this constant ambient vector to find
+\[
+ \bD_\mu U^\lambda=a\Theta_\mu{}^\lambda,\qquad
+ \partial_\mu a=-\Theta_{\mu\lambda}U^\lambda .
+\]
+Taking a divergence in the second identity and using Codazzi gives $\wave a=-a\mathcal V$, where $\mathcal V=\Theta_{\alpha\beta}\Theta^{\alpha\beta}$ is a signed Lorentzian contraction. As $\sqrt Q\,a=1$, the product rule gives \paper{(10.5)},
+\[
+ \mathcal L^\phi v=\wave(av)-v\wave a=(\wave+\mathcal V)w .
+\]
+In particular $\|\mathcal V w\|_2\lesssim\|\Theta\|_6^2\|w\|_6$. This is an estimate of the absolute value of the forcing. We need no positivity of the potential.
+
+\subsection{Why a Euclidean ball shrinks at speed one}
+
+If $(1,\dot x)$ is causal for the graph, then $-1+|\dot x|^2+(q(1,\dot x))^2\le0$, so $|\dot x|\le1$. A Euclidean backward cone contains the causal past of its tip. One can see the sign directly in the energy identity. For $\epsilon=\pm1$ and elapsed time $\sigma=\epsilon(t-t_0)$, put
+\[
+ \psi=\rho-\sigma-|x-x_*|,\qquad
+ \omega=\frac{x-x_*}{|x-x_*|},\qquad U_\sigma=B(x_*,\rho-\sigma).
+\]
+The side conormal satisfies $\bg^{-1}(d\psi,d\psi)=-(\epsilon q_0-q_{\rm sp}\cdot\omega)^2/Q\le0$. Here $q_0$ is the time component. In the base coordinates the side is a Minkowski null cone. Its lift to the graph can be spacelike. This is a different geometric object from an optical sheet in Lecture 3.
+
+\diagram{cone}{Local comparison in physical coordinates. Values on the smaller ball depend only on the larger initial ball. The straight sides show the unit speed bound.}
+
+For the sign, point $N=\nabla\psi/r_*$ toward increasing $\psi$, hence inward, with $r_*=|\nabla\psi|_g$. Keep $T$ future directed in both time directions. The computation in \paper{(10.2)} gives
+\[
+ \begin{aligned}
+ \sigma_*&=-\epsilon T\psi=(1-\epsilon\beta_{\rm sh}\cdot\omega)/n>0,\\
+ K&=\epsilon\bg^{-1}d\psi=\sigma_*T+\epsilon r_*N,
+ \qquad \sigma_*^2-r_*^2\ge0 .
+ \end{aligned}
+\]
+Indeed $|\beta_{\rm sh}|=|q_0||q_{\rm sp}|/(1+|q_{\rm sp}|^2)<1$ by the graph margin. For $S=S[dw]$ and multiplier $T$, completing squares exhibits the flux directly,
+\[
+ \begin{aligned}
+ S(K,T)&=\tfrac14(\sigma_*+\epsilon r_*)(Tw+Nw)^2\\
+       &\quad+\tfrac14(\sigma_*-\epsilon r_*)(Tw-Nw)^2
+            +\tfrac12\sigma_*|\nabla_\gamma w|_\gamma^2 .
+ \end{aligned}
+\]
+At a null point one square disappears. The derivatives remaining are exactly those along the generator and the two section directions. When $\sigma_*>r_*$ every square has positive coefficient. For any future timelike $Y$, choose an orthonormal frame with time direction $Y/\sqrt{-\bg(Y,Y)}$. In that frame the spatial part of the time row of $S$ has length at most its time entry by $2ab\le a^2+b^2$. Since $K$ is future causal this proves $S(K,Y)\ge0$.
+
+The measure can be checked on one time slice. Since $|\partial_x\psi|=1$, coarea and $n\,d\mu_g=\sqrt Q\,dx$ give $(n/r_*)\,d\mu_\gamma=\sqrt Q\,dA$ for Euclidean sphere area $dA$. Put $J^\alpha=-\epsilon S^\alpha{}_\beta Y^\beta$ and $\mathcal H(\sigma)=\int_{U_\sigma}S(T,Y)\,d\mu_g$. The integrand from the shrinking boundary is $-J(\psi)=S(K,Y)$. Integrating the divergence as in \paper{(10.3)} gives
+\[
+ \begin{aligned}
+ \mathcal H(d)+\int_0^d\!\int_{\partial U_\sigma}
+       S(K,Y)\frac{n}{r_*}\,d\mu_\gamma\,d\sigma
+ =\mathcal H(0)+\int_0^d\!\int_{U_\sigma}
+       \bD_\alpha J^\alpha\sqrt Q\,dx\,d\sigma .
+ \end{aligned}
+\]
+We may now drop the side term in an upper bound. This is the step that lets us compare solutions without knowing anything about the data outside the initial ball.
+
+There is a subtlety in bounding the normal displacement by the vertical gradient. Adding a constant to $v$ does not change $dv$, but changes $d(av)$ by that constant times $da$. On each ball let $c(\sigma)$ be the mean of $v$ and $M_*=\sup_{\sigma\in[0,d]}\|dv\|_{L^2(U_\sigma)}$ for $d<\rho$. Sobolev on the ball controls $\|v-c(\sigma)\|_6$ by $CM_*$. Differentiating the moving mean on a fixed unit ball gives
+\[
+ |c'(\sigma)|\lesssim(\rho-\sigma)^{-3/2}M_* .
+\]
+After integration the apparent divergence is cancelled by $|U_\sigma|^{1/6}\simeq(\rho-\sigma)^{1/2}$. Hence $\|v-c(0)\|_{L^6(U_\sigma)}\lesssim M_*$ uniformly. Subtract only the fixed constant $c(0)$ in the equation. A time-dependent subtraction would introduce new terms.
+
+On the small smooth graphs, the physical multiplier obtained from Lecture 2 obeys $\int(\|\bD Y\|_\infty+\|\Theta\|_6^2)\,dt\lesssim E^2$ and $\sup_t\|da\|_3\lesssim E$, where $E$ measures the initial perturbation slope. Apply the current to $w=a(v-c(0))$. The error in $dw-a\,dv$ costs $O(E M_*)$ on each ball. The potential and multiplier terms in the squared energy cost $O(E^2 M_*^2)$. Absorbing them proves the homogeneous case of \paper{(10.6)}.
+
+Integrating this inequality along the data segment gives smooth comparison. \paper{Lemma 10.3} justifies differentiation on that smooth path in a fixed chart. For widely separated plane slopes a small perturbation cannot cancel the plane difference, so comparison follows from pointwise size and inclusion of balls. Restart and subdivision then give \paper{Proposition 10.1}. This argument differentiates smooth families only.
+
+\subsection{How a low norm controls a strong limit}
+
+Fix the plane $p$ and use $D$ now for perturbation data inside the small open ball of §11. Let $r^{(i)}$ be the perturbation slope of the exact solution with data $S_iD$. The cutoff acts on the data. At positive times $r^{(i)}$ need not have compact Fourier support.
+
+For real $l\ge7/4$ and integer $m_1>l$, put $r^{(-1)}=0$, $w_i=r^{(i)}-r^{(i-1)}$, and define
+\[
+ c_i=2^{li}\|P_i r[D]\|_2,\qquad
+ a_i=\sum_{b=0}^i2^{-(m_1-l)(i-b)}c_b ,
+\]
+where $r[D]$ is the initial perturbation slope. Compare the two solutions on balls and exhaust space for the low norm. For the high norm simply bound them separately by their own smooth estimates. The two inequalities of \paper{(11.2)} are
+\[
+ \|w_i\|_{C_tL^2_x}\lesssim 2^{-li}c_i,\qquad
+ \|w_i\|_{C_tH^{m_1}_x}\lesssim_{m_1}2^{(m_1-l)i}a_i .
+\]
+At output $k\le i$, use the first bound. For $k>i$, use the second and remove $m_1$ derivatives at frequency $2^k$. Together they give
+\[
+ 2^{lk}\|P_kw_i\|_{C_tL^2_x}
+ \lesssim a_i\min\{2^{l(k-i)},\,2^{-(m_1-l)(k-i)}\}.
+\]
+Both sides of this discrete kernel decay. Summing first in $i$ at fixed $k$, then using Young's inequality in $k$, bounds the $X_l$ error after cutoff $J$ by $C\|{\bf1}_{i>J}a_i\|_{\ell^2}$. This is \paper{(11.3)}. It tends to zero because $a$ is itself the convolution of an $\ell^1$ kernel with $c\in\ell^2$. The time supremum has stayed inside every frequency norm.
+
+This also explains the continuity argument. Convergent data give uniformly small sequence tails. At each fixed cutoff use low energy comparison and the high bounds to get strong convergence. If planes vary, compare each solution with its own plane on the exterior and use local comparison on a bounded ball. The geometric decay from Lecture 5 supplies summable majorants for both spacetime norms. Integrating the time component recovers the low frequency height, including its $L^2$ norm. The strong limits and the product estimates in \paper{(11.5)} give the graph equation and persistence. This constructs a continuous solution map. A competing distributional solution need not have been produced by that map.
+
+\subsection{Uniqueness by moving the restart time}
+
+Suppose a competitor has the continuous endpoint state and is pointwise timelike. Locally write its slope as $(v,W)$, now with $v$ again the time derivative. It is tempting to solve directly for $\partial_t v$ as in Lecture 1. The equation in distributions initially differentiates a momentum. Start with that momentum,
+\[
+ \pi=\frac{v}{\sqrt Q},\qquad
+ \partial_t\pi=\partial_i(W_i/\sqrt Q),\qquad
+ \partial_t W_i=\partial_i v,\qquad
+ v=\frac{\pi\sqrt{1+|W|^2}}{\sqrt{1+\pi^2}} .
+\]
+On compact subcylinders $Q$ has a positive minimum and the two right sides are continuous in $L^2_x$ by the spatial chain rule. Thus $U=(\pi,W)$ is $C^1_t L^2_x$ locally. The remainder in the difference quotient of the inverse formula for $v$ is bounded by $C\|\Delta U\|_\infty\|\Delta U/h\|_2=o(1)$. The slope is therefore differentiable in local $L^2$, with derivative given by the solved system. The whole state has a tangent in $\cH^0=H^1\times L^2$ determined by the state itself.
+
+Here is the idea of \paper{Lemma 12.1} in forward time. Write $\mathcal S_t^p$ for the map constructed near a plane. First prove its restart law \paper{(12.2)} by smooth uniqueness and two applications of strong approximation, with both states in the open small ball. Using rough uniqueness at this step would be circular.
+
+Fix a small target time $\tau$. Follow the competitor to time $a$ and use the constructed flow for the remaining time. In the local proof the perturbation state $E(a)$ is extended by cutting off the competitor's increment on a slightly larger ball about a time of agreement. Continuity and a strict margin at restart keep these data admissible. With the affine height subtracted and on a common smaller observation ball, set
+\[
+ G(a)=\mathcal S_{\tau-a}^p E(a),\qquad 0\le a\le\tau .
+\]
+
+\diagram{restart}{Both paths start at the same state. The top one follows the competitor for time $h$ and the bottom one uses the constructed solution. On the right both use the same solution map for time $\tau-a-h$. Vertical separation represents a norm on the relevant ball.}
+
+Restart and the local $\cH^0$ comparison \paper{(12.1)} give, on the corresponding smaller and larger balls,
+\[
+ \|G(a+h)-G(a)\|_{\cH^0(B_{L-\tau})}
+ \lesssim\|E(a+h)-\mathcal S_h^p E(a)\|_{\cH^0(B_L)}
+ =o_a(h).
+\]
+The final equality uses matching tangents at the same state. The little-oh may depend on $a$. The exercise below shows why that suffices. Thus $G(0)=G(\tau)$, which identifies the constructed solution and the competitor. The argument extends agreement by continuity, in either time direction. The competitor was never asked to satisfy a dispersive estimate.
+
+\subsection{From one plane to all bounded data}
+
+Let $P$ and $M$ now bound the physical initial slope in $L^\infty$ and $\dot H^{7/4}$ respectively. At lattice points $x_i=Ri$ subtract the height and tangent plane of the data, rescale by $R$ and cut off the remainder inside the unit-scale ball of radius five, preserving it on the ball of radius four. The slope is continuous by Sobolev embedding, so these samples are meaningful.
+
+Two different estimates in \paper{(13.2)} are needed. The supremum over cells of the perturbation data norm is at most $C R^{1/4}M$. For high frequencies this is the scaling calculation. At low frequencies subtracting the Taylor polynomial puts at least one derivative on the slope in the remainder. The estimate uses the local square integrability of $|\xi|^{1-7/4}$ in three dimensions. Separately the square sum of the cell norms and plane slopes is controlled at fixed $R$ by $C_lR^{-3/2}\|q[D]\|_{H^l}$. This uses bounded overlap and sampling.
+
+Choose the largest dyadic $R\le1$ such that $CR^{1/4}(1+M)$ lies below the smallness threshold for the plane family. It follows that $R\ge c(P,q_*)(1+M)^{-4}$. Each chart gives a solution in both time directions on $[-R,R]$ with margin at least $q_*/2$. The graphs agree on the overlapping balls of radii $4R-|t|$ by local uniqueness. These balls cover space. One can now differentiate the common graph and use a partition of unity to estimate it.
+
+For comparison on an arbitrary physical ball the input may meet a cell in a very thin region. The proof of \paper{(13.4)} uses a mean on the convex intersection. Its Poincaré bound depends on diameter, with no inverse volume loss. Indeed write the variance as the integral of squared differences over pairs divided by twice the volume. Integrate the gradient along each chord. On either half change the variable of the nearer endpoint to the chord point, with inverse Jacobian at most eight. The remaining free endpoint integration cancels the volume denominator. A bounded overlap sum and, if necessary, two steps through the midpoint give (1.4).
+
+Finally, \paper{(13.6)} sums spatial outputs with a positive weight. The slope uses $11/18$. For $\Theta$ one can spend half the $1/348$ margin on the weight $1/696$ and still sum the rest. Dropping that weight on the output yields the unweighted series in \paper{(1.3)}. This last use of the small power gain is easy to miss when reading only the local construction.
+
+\problem{Can the tangent argument work without uniform remainders?}
+Let $G$ be a continuous Banach-space-valued curve on $[0,\tau]$ with $\|G(a+h)-G(a)\|=o_a(h)$ as $h\downarrow0$ at every $a<\tau$. Show $G(\tau)=G(0)$.
+
+\solution
+If the distance were positive, choose $\kappa>0$ smaller than that distance divided by $\tau$. Then $\|G(a)-G(0)\|-\kappa a$ has its minimum at some $a<\tau$, since the value at $\tau$ exceeds the value at zero. Its upper right derivative there is at most $-\kappa$ by the triangle inequality. This contradicts minimality. The proof uses the remainder at a single point.
+
+\subsection{Returning to the draft}
+
+A useful independent reading starts with four estimates. In \paper{(3.21)} keep the large height correction inside the phase. In \paper{(6.4)} account for both projected tails before dividing by $r$. In \paper{(7.1)} track which constants can multiply the supremum of the very ratio being estimated. In \paper{(8.5)} write down both midpoint traces before summing. These checks connect the scalar comparison, the geometry and the energy estimate. They are the places where a model calculation must give way to the full argument in the paper.

@@ -1,0 +1,679 @@
+\section{The limit in a fixed harmonic chart}\label{sec:extension}
+
+We prove \eqref{eq:htnext}. Fix the chart \eqref{eq:chart},
+$|p|\le A_1$, $Q_p\ge q_1>0$ and $I=[-1,1]$. Let
+$s\ge7/3$ be real, $r=s-1$ and
+\[
+ \mathcal U_s=\{D\in\cH^s:E=\|q[D]\|_{H^{4/3}}<\varepsilon_0\},
+ \qquad q[D]=(D_1,\partial_xD_0).
+\]
+Use $dt\,dx$, time outermost, and \eqref{eq:htnorms} with
+$M_i^*(h)=\mathcal M_i(h,1)$. Put
+\begin{equation}\label{eq:exnorm}
+ \|v\|_{\mathcal Z^b}=\|(Z_{i,b}(v))_{i\ge0}\|_{\ell^2},
+ \qquad
+ \|F\|_{\mathcal W^s}\simeq
+      \|F\|_{\mathcal Z^s}+\|dF\|_{\mathcal Z^r}.
+\end{equation}
+Each block takes its own trace supremum on $I$ and interval
+supremum over closed $K\subset I$ with $0<h=|K|\le1$.
+
+\begin{theorem}[Continuous extension]\label{thm:ex}
+For one $\varepsilon_0>0$ depending only on the plane bounds,
+cutoffs and profiles, the smooth solution map of
+Theorem~\ref{thm:sgexist} has a unique continuous extension
+$D\mapsto F_D$ on $\mathcal U_s$ into $\mathcal W^s$.
+With $F=F_D$, $q=dF$,
+\begin{equation}\label{eq:exlimit}
+\begin{aligned}
+ &F\in C(I,H^s)\cap C^1(I,H^r)\cap C^2(I,H^{r-1}),\\
+ &F[0]=D,\qquad Q(p+C_p^Tq)\ge Q_p/2,\qquad
+       \partial_\alpha(\varrho U_q^\alpha)=0 .
+\end{aligned}
+\end{equation}
+The equation holds in distributions in the interior.
+The maps agree at different orders. With $e$ the frame
+of Section~\ref{sec:frame}, put
+$V=(\partial q,\Theta,e^T\Theta e,\mathbf\Gamma,k)$.
+Then
+\begin{equation}\label{eq:exgeo}
+\begin{aligned}
+ \|q\|_{\mathcal Z^r}+\|V\|_{\mathcal Z^{r-1}}
+              &\lesssim_s \|q[D]\|_{H^r},\\
+ \|F\|_{\mathcal Z^s}&\lesssim_s \|D_0\|_2+\|q[D]\|_{H^r}.
+\end{aligned}
+\end{equation}
+All these maps are continuous in the displayed norms.
+\end{theorem}
+
+Uniqueness here is among continuous extensions of the
+smooth map. A distributional competitor need not be given
+by smooth approximation.
+
+\subsection{Comparison up to a prescribed output}\label{sec:exlow}
+
+First take smooth Sobolev data $D,\widetilde D\in\mathcal U_s$.
+Fix $\varepsilon_0$ small enough for
+Theorems~\ref{thm:segment}, \ref{thm:oo}, \ref{thm:httails},
+Corollary~\ref{cor:oovelocity} and Proposition~\ref{prop:htweight},
+including the reductions for comparison from any slice.
+Write $D_*=D-\widetilde D$, $\Delta F=F_D-F_{\widetilde D}$ and
+\begin{equation}\label{eq:exmajorant}
+ J_i^2=\sum_{k\ge0}2^{-|i-k|}\|P_kD_*\|_{\cH^{1/2}}^2,
+ \qquad L_i=\mu_i^{s-1/2}J_i .
+\end{equation}
+We use $L_i$ here for a number determined by the data.
+
+By \eqref{eq:oosquare} and \eqref{eq:oonext},
+\begin{equation}\label{eq:exblock}
+              \mathcal W_{i,s}(\Delta F)\lesssim_s L_i .
+\end{equation}
+Indeed the weight in \eqref{eq:segweight} is at most
+$M_i^*$. The powers for the height and ordinary velocity are
+$s-1/2-1/3=s-5/6$ and $s-1/2-4/3=r-5/6$.
+Use spatial Bernstein for the remaining derivatives and
+spatial support for the projected ordinary trace. This
+includes the ball.
+
+For $i\le N$ we have $J_i^2\le2^{N-i}J_N^2$. Thus
+\begin{equation}\label{eq:exsumlow}
+ \left(\sum_{i\le N} L_i^2\right)^{1/2}
+       \lesssim_s L_N
+       \lesssim_s \mu_N^{s-1}\|D_*\|_{\cH^1}.
+\end{equation}
+The first inequality uses $2^{-2(s-1)(N-i)}$.
+For the second use $\mu_N2^{-|N-k|}\le\mu_k$ and
+finite overlap on the input. At $s=1$ the first
+geometric decay would be lost. We have used no order one
+square sum with independent observation times.
+
+\subsection{A modulus at one datum}\label{sec:exmodulus}
+
+Fix an integer $m\ge2$, $d=m+1-s>0$ and use $H_i,T_N$
+of \eqref{eq:htkernel}. Above $N$ apply \eqref{eq:httails}
+to each smooth graph at infinite cutoff. Together with
+\eqref{eq:exblock}--\eqref{eq:exsumlow} this gives for all $N\ge0$
+\begin{equation}\label{eq:excut}
+ \|\Delta F\|_{\mathcal W^s}
+       \lesssim_{m,s} T_N(D)+T_N(\widetilde D)+L_N .
+\end{equation}
+By \eqref{eq:htuniform} the right side can be replaced by
+\begin{equation}\label{eq:exbase}
+ C_{m,s}\left(\|q[D_*]\|_{H^r}
+              +\inf_{N\ge0}\{T_N(D)+L_N\}\right).
+\end{equation}
+In particular no low height enters the tail. The difference
+of the low heights is included in $L_N$.
+
+One may also choose between the estimates at each output.
+For $i\ge1$ use \eqref{eq:htenvelope} on each graph and
+$H_i(\widetilde D)\le H_i(D)+H_i(D_*)$ to obtain
+\[
+ \mathcal W_{i,s}(\Delta F)
+ \lesssim_{m,s} H_i(D_*)+\min\{H_i(D),L_i\}.
+\]
+Using \eqref{eq:htsum} we conclude
+\begin{equation}\label{eq:expoint}
+ \|\Delta F\|_{\mathcal W^s}^2\lesssim_{m,s}
+ L_0^2+\|q[D_*]\|_{H^r}^2+\sum_{i\ge1}\min\{H_i(D)^2,L_i^2\}.
+\end{equation}
+For fixed $D$ the sum tends to zero by dominated convergence
+as $\widetilde D\to D$ in $\cH^s$. There is no uniform
+continuity on any nonempty open subset by
+Corollary~\ref{cor:limmodulus}.
+
+\subsection{Independence of smooth approximation}\label{sec:excomplete}
+
+Let $D^{(j)}\to D\in\mathcal U_s$ in $\cH^s$ with
+$D^{(j)}$ smooth Sobolev pairs. They eventually lie in
+$\mathcal U_s$. Such approximations exist by spatial cutoff
+in frequency. By \eqref{eq:htuniform} their tails tend
+uniformly to zero. First choose $N$ and then take both
+indices sufficiently large in \eqref{eq:excut}. Thus
+$F_{D^{(j)}}$ is Cauchy in $\mathcal W^s$.
+
+Plancherel and finite overlap bound the uniform $\cH^s$
+trace by this norm. Consequently the heights and slopes
+have limits $F$ in $C(I,H^s)$ and $q$ in $C(I,H^r)$.
+Integration in $H^r$ from zero gives $F_t=q_0$, the time
+entry, with one-sided derivatives at the faces. Spatial differentiation
+gives $\partial_i F=q_i$, and $F[0]=D$. At each fixed
+output, uniform $L^2$ convergence suffices even for the
+interval supremum. Indeed for $M_i(h)\ge h^{1/4}$,
+\begin{equation}\label{eq:exfixed}
+ Z_{i,b}(v)\lesssim\mu_i^{b+1/6}\sup_I\|P_i v(t)\|_2 .
+\end{equation}
+Keep the first index fixed in the Cauchy estimate and
+pass the second to the limit on any finite set of outputs.
+Increasing these sets proves strong convergence in
+$\mathcal W^s$. The cost $\mu_i^{1/6}$ in
+\eqref{eq:exfixed} has only been used at fixed $i$.
+
+Interleaving any two approximations proves independence.
+Constant sequences give agreement with smooth solutions.
+Common truncations and the continuous inclusions of the
+trace spaces identify the extensions at different orders.
+By \eqref{eq:htuniform}, \eqref{eq:excut} passes to any two
+data, as do \eqref{eq:exbase} and \eqref{eq:expoint}. For
+the latter pass the block bounds first and sum again.
+This proves continuity of the extension in $\mathcal W^s$.
+
+\subsection{Weights for a family of data}\label{sec:exweights}
+
+Let $\mathcal C$ be a nonempty subset of $\mathcal U_s$.
+Recall $\Phi_D$ and $\mathcal N_i$ from
+Section~\ref{sec:htweight}. Define
+\begin{equation}\label{eq:exweight}
+ R_{\mathcal C}(h)=\sup_{D\in\mathcal C}\Phi_D(h),\qquad
+ M_i(h)=\mathcal N_i(h,R_{\mathcal C}).
+\end{equation}
+
+\begin{proposition}[Common time weight]\label{prop:exweight}
+The estimates \eqref{eq:exblock}--\eqref{eq:expoint} on
+$\mathcal C$ hold with \eqref{eq:exweight}, uniformly in
+$\mathcal C$. So do the continuity and estimates in
+Theorem~\ref{thm:ex}. If $\mathcal C$ is compact in
+$\cH^s$ then
+\begin{equation}\label{eq:exlittle}
+                  R_{\mathcal C}(h)=o(h^{2/3}).
+\end{equation}
+\end{proposition}
+
+First use the weight of one datum. For $D\in\mathcal U_s$,
+the graphs from $\mathsf S_l D$ for large $l$ converge
+to $F_D$ by the construction. Use
+Proposition~\ref{prop:htweight} on the truncations, with
+$M_i(h)=\mathcal N_i(h,\Phi_D)$.
+At fixed output \eqref{eq:exfixed} permits passage to
+the limit. This gives \eqref{eq:htenvelope} and
+\eqref{eq:httails} including $F^\infty=F_D$, since one
+can take the supremum first over the finite levels and
+then include their limit. Finite sums also give
+\begin{equation}\label{eq:exmass}
+             \sup_{0<|K|\le h}\int_K B[q]^2\,dt
+                          \lesssim \Phi_D(h)
+\end{equation}
+by \eqref{eq:htphibound}. In particular \eqref{eq:htsum}
+proves the bounds on $q,F$ in \eqref{eq:exgeo} for this
+weight, choosing $m$ in terms of $s$. They hold also
+for \eqref{eq:exweight} since its denominator is larger.
+
+\subsection{Two endpoint data determine the weight}\label{sec:expair}
+
+For smooth endpoints put $D_\theta=(1-\theta)D+\theta\widetilde D$,
+$0\le\theta\le1$. By convexity of each squared block norm,
+\begin{equation}\label{eq:exconvex}
+ \Phi_{D_\theta}(h)\le(1-\theta)\Phi_D(h)+\theta\Phi_{\widetilde D}(h)
+              \le\max\{\Phi_D(h),\Phi_{\widetilde D}(h)\}.
+\end{equation}
+Every $D_\theta$ lies in $\mathcal U_s$. Thus
+\eqref{eq:exmass} controls the mass along the whole smooth
+segment by the two endpoints. The segment need not be
+contained in $\mathcal C$.
+
+Use \eqref{eq:exweight} first for the two-point set.
+By \eqref{eq:exconvex} this dominates \eqref{eq:cpM}
+on each segment graph up to a fixed factor.
+The argument of Sections~\ref{sec:htfamily}
+and~\ref{sec:htfamilyvelocity} now gives \eqref{eq:oosquare}
+and \eqref{eq:oonext} with this common denominator.
+Indeed only domination on the segment is needed for the
+height. For the velocity, the weight depends only on length,
+is nondecreasing and satisfies \eqref{eq:htratio}. Thus the
+same translation, separated sums and absorption apply.
+
+For general endpoints approximate both by smooth data.
+For fixed $h$, $\Phi_D(h)$ is continuous in $D$ by
+\eqref{eq:htphi} and finite overlap. For fixed $i,K$
+both outputs converge by the trace convergence and
+Bernstein, and $J_i$ converges by \eqref{eq:exmajorant}.
+Taking the suprema proves
+\begin{equation}\label{eq:expair}
+                 \mathcal W_{i,1/2}(\Delta F)\lesssim J_i
+\end{equation}
+with the two-point weight, hence with \eqref{eq:exweight}.
+This proves \eqref{eq:exblock}. The proof of
+\eqref{eq:excut}--\eqref{eq:expoint} now applies to any
+two members, giving continuity into the common norm.
+
+\subsection{Uniformity and the order of the slope}\label{sec:excompact}
+
+Let $b_j=b_j(D)$ as in \eqref{eq:htphi}. For compact
+$\mathcal C$, the tails $\sum_{j>N} b_j^2$ vanish
+uniformly by finite overlap and a finite net. Dividing
+the sum in \eqref{eq:htphi} by $h^{2/3}$ costs at most
+$2b_j^2$ at each index and gives convergence to zero
+uniformly at each fixed index. This proves \eqref{eq:exlittle}.
+In particular every convergent sequence together with
+its limit has such a common weight.
+
+More generally put $\vartheta=\min(1,2s-4)$. Then
+\begin{equation}\label{eq:exorder}
+                \Phi_D(h)\lesssim_s h^\vartheta\|q[D]\|_{H^r}^2.
+\end{equation}
+Indeed $b_j\lesssim_s\mu_j^{7/3-s}g_j$ in the notation
+of \eqref{eq:htdata}. Below $h\mu_j=1$ the cost in the
+sum relative to $g_j^2$ is at most $C_s h\mu_j^{5-2s}$.
+Above the split it is at most
+$C_s h^{2/3}\mu_j^{2(7/3-s)}$. These imply
+\eqref{eq:exorder}. For $s\ge5/2$ one can therefore use
+$\mathcal N_i(h,0)$ on bounded sets at bounded cost.
+
+At $7/3\le s<5/2$ one cannot justify the weight of the
+limit alone by domination. Take $D^{(j)}_0=0$ and
+$D^{(j)}_1=j^{-1/2}\mu_j^{2-s}\psi(\mu_j x)$ for
+a nonzero real annular Schwartz function $\psi$ as in
+Section~\ref{sec:htsharp}. These data tend to zero in
+$\cH^s$. At $h=\mu_j^{-1}$, $i=3j$,
+\[
+ \Phi_{D^{(j)}}(h)/h\gtrsim_s j^{-1}\mu_j^{5-2s},
+ \qquad \mu_i^{-1/3}=h .
+\]
+The ratio of the weights for $D^{(j)}$ and zero is unbounded.
+This tests only the comparison of the denominators.
+
+\subsection{The frame as a function of the slope}\label{sec:exframe}
+
+We prove the remaining assertions of
+Theorem~\ref{thm:ex} and Proposition~\ref{prop:exweight}
+for either weight. We use only
+\begin{equation}\label{eq:exratio}
+         h^{1/4}\le M_i(h),\qquad
+         M_j(h)/M_i(h)\le2^{|i-j|/6}
+\end{equation}
+from \eqref{eq:htratio} for the product estimates.
+Write $X_b$ for the trace norm \eqref{eq:reconnorm}
+on $I$. We have already proved
+$\|q\|_{X_{4/3}}\lesssim E$ by using $s=7/3$.
+In particular
+\[
+ u_j=\sup_I\|P_jq\|_\infty,\qquad
+ \sum_j u_j\lesssim\|q\|_{X_{4/3}}
+\]
+by spatial Bernstein and Cauchy--Schwarz with $\mu_j^{-1/3}$.
+
+Construct $Y_j,e^{(j)}$ on each slice by
+\eqref{eq:projectstep} and \eqref{eq:gramframe}.
+With $s_j=\mathsf S_jq$ and $Y_{-1}=I_3$,
+\begin{equation}\label{eq:exstep}
+ Y_j=(I_3-U_{s_j}\otimes P_jq)Y_{j-1},\qquad
+ e^{(j)}=Y_j(m^{-1}Y_j^T\bg_{s_j}Y_j)^{-1/2}.
+\end{equation}
+All partial products stay close to the identity by
+$\sum_j u_j\lesssim E$. Reduce $\varepsilon_0$ by
+a fixed factor so the partial slopes, matrix arguments
+and intermediate segments stay inside the smooth ranges
+of Sections~\ref{sec:gramframe} and~\ref{sec:sgsystem}.
+The uniform limit $e$ is orthonormal with future time
+column and $\det e=\varrho^{-1}$.
+
+For any fixed smooth coefficient $A=A(q,e)$ put
+$A^0=A(0,I_3)$, $A_j=A(s_j,e^{(j)})$, $A_{-1}=A^0$.
+As in Section~\ref{sec:reconincrements}, integration
+along the increment gives
+\begin{equation}\label{eq:exincrement}
+             A_j-A_{j-1}=M^{(j)}P_jq ,
+\end{equation}
+where $M^{(j)}$ is smooth in $(s_{j-1},Y_{j-1},P_jq)$.
+
+\subsection{Spatial derivatives of the coefficients}\label{sec:exjets}
+
+Choose an even integer $L>r$. For a matrix $G$ use
+the spatial derivative norm
+\[
+ |G|_{j,L}=\sum_{|\alpha|\le L}
+       \frac{\mu_j^{-|\alpha|}}{\alpha!}
+       \|\partial_x^\alpha G\|_{L^\infty_{t,x}}
+\]
+with the operator norm on matrices.
+Leibniz gives $|G_1G_2|_{j,L}\le |G_1|_{j,L}|G_2|_{j,L}$
+and $|I_3|_{j,L}=1$. For $k\le j$, Bernstein gives
+$|P_kq|_{j,L}\lesssim_L u_k$, hence
+$|s_k|_{j,L}\lesssim_L E$. Thus
+\[
+ |U_{s_k}\otimes P_k q|_{j,L}\lesssim_L u_k,\qquad
+ |Y_{j-1}|_{j,L}\le\exp\Big(C_L\sum_{k<j}u_k\Big).
+\]
+Only the order zero bounds have to be small.
+The chain rule gives $|M^{(j)}|_{j,L}\lesssim_{A,L}1$.
+
+For two slopes write $\Delta$ for the difference.
+In the same derivative norm the difference of the
+$k$-th transition matrices costs at most
+\[
+ C_L\big(u_k(\Delta q)+(u_k(q)+u_k(\widetilde q))
+                             \|\Delta q\|_{X_{4/3}}\big),
+ \qquad u_k(v)=\sup_I\|P_kv\|_\infty .
+\]
+Indeed integrate $DU$ along the segment and use the
+preceding derivative bounds. Telescoping the product
+of matrices and then differencing \eqref{eq:exincrement}
+at the level of its multiplier gives
+\begin{equation}\label{eq:exdiff}
+             |\Delta M^{(j)}|_{j,L}
+                   \lesssim_{A,L}\|\Delta q\|_{X_{4/3}} .
+\end{equation}
+This step requires no frequency support for $Y_{j-1}$
+or the partial frame.
+
+\subsection{Composition at every real order}\label{sec:excompose}
+
+Project \eqref{eq:exincrement} to output $i$. In either
+$C(I,L^2)$ or $L^4_K L^\infty_x$ the cost relative to
+the corresponding norm of $P_jq$ is
+\[
+                 C_{A,L}\min(1,2^{-L(i-j)}).
+\]
+For $i>j$ differentiate the product $L$ times and
+invert $(-\Delta_x)^{L/2}$ on the output annulus.
+For $i\le j$ use the integrable kernel, including at
+the ball. After weighting as in \eqref{eq:exnorm},
+\eqref{eq:exratio} gives
+\begin{equation}\label{eq:exkernel}
+ Z_{i,r}(A_j-A_{j-1})\lesssim_{A,L}
+ Z_{j,r}(q)
+ \begin{cases}
+  2^{-(r-1)(j-i)},& i\le j,\\
+  2^{-(L-r)(i-j)},&i>j .
+ \end{cases}
+\end{equation}
+Indeed for $i\le j$ the fourth norm loses at most
+$5/6+1/6=1$ from its trace exponent $r$. Both
+kernels are summable also at $r=4/3$.
+
+Convolution proves convergence of the series in
+$\mathcal Z^r$ by applying the same bound to its tails.
+The uniform limit already identifies the coefficient.
+Using \eqref{eq:exdiff} on the difference gives
+\begin{equation}\label{eq:excomposition}
+\begin{aligned}
+ \|A-A^0\|_{\mathcal Z^r}&\lesssim_{A,r}\|q\|_{\mathcal Z^r},\\
+ \|\Delta A\|_{\mathcal Z^r}&\lesssim_{A,r}
+    \|\Delta q\|_{\mathcal Z^r}
+       +\|\Delta q\|_{X_{4/3}}\|\widetilde q\|_{\mathcal Z^r}.
+\end{aligned}
+\end{equation}
+The second line follows by writing the difference
+of increments as $M^{(j)}P_j\Delta q+
+(\Delta M^{(j)})P_j\widetilde q$.
+
+\subsection{Multiplication after one derivative}\label{sec:exproduct}
+
+Let $\gamma=r-1\ge1/3$, $a_b=\|A-A^0\|_{X_b}$. We claim
+\begin{equation}\label{eq:exproduct}
+ \|Av\|_{\mathcal Z^\gamma}\lesssim_r
+   (|A^0|+a_{4/3})\|v\|_{\mathcal Z^\gamma}
+                        +a_r\|v\|_{X_{1/3}} .
+\end{equation}
+The constant part acts directly. Put $a=A-A^0$,
+$v_k=P_kv$. In $(\mathsf S_{k-4}a)v_k$ use zero
+when $k<4$. Only $|i-k|\le3$ occur. The low factor
+is bounded in $L^\infty_{t,x}$ by $C a_{4/3}$.
+The $L^1$ kernel bound and \eqref{eq:exratio} prove
+the first estimate with each interval chosen independently.
+
+All remaining products group into
+$(P_j a)\mathsf S_{j+3}v$ with $i\le j+5$. Bernstein gives
+\[
+ \|\mathsf S_{j+3}v\|_{L^\infty_{t,x}}
+      \lesssim\mu_j^{2/3}\|v\|_{X_{1/3}} .
+\]
+Use \eqref{eq:exfixed} on the output, putting the
+coefficient in $C(I,L^2)$. The resulting factor relative
+to $\mu_j^r\sup_I\|P_j a\|_2\,\|v\|_{X_{1/3}}$ is at most
+\begin{equation}\label{eq:exgain}
+  C\mu_i^{\gamma+1/6}\mu_j^{2/3-r}
+      =C\mu_j^{-1/6}2^{-(\gamma+1/6)(j-i)} .
+\end{equation}
+Thus even the full trace cost of the fourth norm
+is summable here. This includes arbitrarily high
+inputs returning to the ball. Young's inequality
+proves \eqref{eq:exproduct}. Finite sums identify the
+product by convergence of the coefficient in
+$L^\infty_{t,x}$ and of $v$ in $C(I,L^2)$ for the
+continuous traces in use.
+
+\subsection{The acceleration and the ordinary traces}\label{sec:exaccel}
+
+For smooth solutions \eqref{eq:sgsystem} gives
+\begin{equation}\label{eq:exaccel}
+ \partial_tq_0=-\frac{2H_q^{0i}\partial_i q_0+
+                         H_q^{ij}\partial_i q_j}{H_q^{00}},
+ \qquad
+ \partial_t q_i=\partial_i q_0 .
+\end{equation}
+The denominator is bounded above by $-1/2$. At zero
+slope the first row has principal part $\partial_i q_i$.
+Only spatial derivatives occur on the right. By Bernstein,
+$\|\partial_x q\|_{\mathcal Z^{r-1}}\lesssim\|q\|_{\mathcal Z^r}$
+and $\|\partial_x q\|_{X_{1/3}}\lesssim\|q\|_{X_{4/3}}$.
+Applying \eqref{eq:excomposition} at $r,4/3$ and
+\eqref{eq:exproduct} gives
+\begin{equation}\label{eq:exrow}
+ \|A(q,e)\partial_i q\|_{\mathcal Z^{r-1}}
+                 \lesssim_{A,r}\|q\|_{\mathcal Z^r}.
+\end{equation}
+In the second term of \eqref{eq:exproduct} the factor
+of high order is $a_r$, multiplied only by a low norm.
+The same estimates applied to the two terms in the
+difference of products give continuity in $\mathcal Z^r$
+of the argument, with values in $\mathcal Z^{r-1}$.
+
+For a smooth approximation first use the weight $M_i^*$.
+Both rows converge in $\mathcal Z^{r-1}$ and hence
+uniformly in $H^{r-1}$. On every oriented segment
+$[t_0,t]$ of $I$ pass to the limit in
+\[
+ q(t)-q(t_0)=\int_{t_0}^t \mathsf A^i(q)\partial_i q\,d\tau .
+\]
+Thus $q\in C^1(I,H^{r-1})$, and $F\in C^2(I,H^{r-1})$
+with both one-sided accelerations. Now \eqref{eq:exrow}
+also gives strong convergence of the accelerations for
+converging data in $\mathcal C$ with \eqref{eq:exweight}.
+
+\subsection{The current and the geometry}\label{sec:excurrent}
+
+The convergence in $C(I,H^{4/3})$ gives uniform convergence
+of the slopes by spatial Sobolev embedding. The margin
+in \eqref{eq:sgexist} therefore passes pointwise. By
+\eqref{eq:plane} and \eqref{eq:normalized} write
+\[
+ \mathsf J(q)=\varrho U_q,\qquad
+ \mathsf J(0)=m^{-1}\ell .
+\]
+It is $\mathsf J(q)-\mathsf J(0)$ that converges in
+$\mathcal Z^r$ by \eqref{eq:excomposition}. The constant
+may be nonzero on the whole plane. For smooth scalar
+tests $\psi$ compactly supported in space on $I$, we get
+\begin{equation}\label{eq:excurrent}
+ \int_I\!\!\int (\mathsf J(q)-\mathsf J(0))^\alpha
+               \partial_\alpha\psi\,dx\,dt
+    =\left[\int(\mathsf J(q)-\mathsf J(0))^0\psi\,dx\right]_{-1}^{1}
+\end{equation}
+by passing the smooth identities including the traces.
+This proves the equation in \eqref{eq:exlimit}.
+Indeed \eqref{eq:jhessian} and \eqref{eq:exrow} pass
+the differentiated current as well, giving
+\[
+ \partial_\alpha\mathsf J^\alpha(q)=
+      \varrho a_q^2 H_q^{\alpha\beta}\partial_\alpha q_\beta=0
+                   \quad\text{in }C(I,H^{r-1}) .
+\]
+
+For the geometry use
+\begin{equation}\label{eq:exfields}
+\begin{aligned}
+ \Theta&=a_q\partial q,\qquad w=e^T\Theta e,\qquad
+ \mathbf\Gamma^\lambda_{\alpha\beta}
+                   =U_q^\lambda\partial_\alpha q_\beta,\\
+ k_{ij}&=-n\mathbf\Gamma^0_{ij},\qquad n=(-H_q^{00})^{-1/2}.
+\end{aligned}
+\end{equation}
+Substitution of \eqref{eq:exaccel} expresses each entry
+in the form of \eqref{eq:exrow}. This proves \eqref{eq:exgeo}
+and all asserted convergences, completing the proofs of
+Theorem~\ref{thm:ex} and Proposition~\ref{prop:exweight}.
+
+\subsection{The full frame derivative in the limit}\label{sec:exconnection}
+
+There is also a strong limit at the level of the
+connection. Use the graph derivative
+$\bD_\alpha e=\partial_\alpha e+\mathbf\Gamma_\alpha e$
+in distributions, $(\mathbf\Gamma_\alpha)^\lambda{}_\beta
+=\mathbf\Gamma^\lambda_{\alpha\beta}$.
+
+\begin{proposition}[Frame derivative]\label{prop:exconnection}
+The map $D\mapsto\bD e$ on $\mathcal U_{7/3}$ is continuous
+into $L^2_I L^\infty_x$. Almost everywhere in time
+$\|\bD e(t)\|_\infty\lesssim B[q](t)^2$, including the time
+and skew entries. For each $K$ as in \eqref{eq:exnorm},
+\begin{equation}\label{eq:exconnection}
+ \|\bD e\|_{L^2_KL^\infty_x}
+   \lesssim\|B[q]\|_{L^4(K)}^2
+   \lesssim h^{-1/2}\Phi_D(h).
+\end{equation}
+\end{proposition}
+
+For the last inequality use the triangle inequality on
+the sum of squares defining $B^2$ in $L^2(K)$.
+With $M_i=\mathcal N_i(h,\Phi_D)$ the resulting bound is
+\begin{equation}\label{eq:exfourth}
+ \|B[q]\|_{L^4(K)}^2
+       \le\sum_i M_i^2 Z_{i,4/3}(q)^2
+       \lesssim\sum_j M_j^2 b_j^2 .
+\end{equation}
+Indeed \eqref{eq:htenvelope} at $s=7/3$, $m=2$ gives the
+kernel $2^{-4|i-j|/3}$ as an upper bound for the squared
+weights. Moving $M_i^2$ costs $2^{|i-j|/3}$.
+As in \eqref{eq:htabsorb}, the last sum multiplied by
+$h^{1/2}$ is at most
+\[
+ C\left(\Phi_D(h)+h^{1/2}\Phi_D(h)^{1/2}\sum_j b_j^2\right)
+                     \lesssim \Phi_D(h)
+\]
+by $h\sum b_j^2\le\Phi_D(h)$ and smallness of $E$.
+
+\subsection{Convergence of the connection matrices}\label{sec:extail}
+
+Return to $D_{\alpha,l}$ of Section~\ref{sec:projectionframe}.
+Use $d_l=\|P_lq(t)\|_\infty$, $c_l=\mu_l^{1/2}d_l$,
+$B=\|c\|_{\ell^2}$ and $B_{>N}=\|(c_l)_{l>N}\|_{\ell^2}$.
+From \eqref{eq:framerecurrence} and \eqref{eq:partialconnection}
+we have for smooth solutions
+\[
+ \|D_{\alpha,l}-D_{\alpha,l-1}\|_\infty
+       \lesssim d_l(B^2+\Lambda_l+\Lambda_{l-1}).
+\]
+By \eqref{eq:blocktime}, Cauchy--Schwarz and the summable
+kernel $2^{-|l-k|/2}$ give
+\begin{equation}\label{eq:extail}
+ \sum_{l>N}\|D_{\alpha,l}-D_{\alpha,l-1}\|_\infty
+      \lesssim E\,2^{-N/3} B^2+B B_{>N}.
+\end{equation}
+Here $\sum_{l>N}d_l\lesssim E\,2^{-N/3}$ by the slope bound.
+
+For any convergent sequence of smooth data in the open set
+with limit there, $\|B\|_{L^4(I)}$ is bounded and
+$\|B_{>N}\|_{L^4(I)}$ tends uniformly to zero. Apply
+the first inequality of \eqref{eq:exfourth} to the tail
+on both halves with $M_i^*$ and use convergence in
+$\mathcal Z^{4/3}$. Thus \eqref{eq:extail} tends uniformly
+to zero in $L^2(I)$. Each finite level converges in
+$C(I,C_0(\mathbb R^2))$ by \eqref{eq:exstep} and fixed cutoff
+convergence of $\partial q$, including $\partial_t q$.
+Indeed each differentiated term has a spatially vanishing
+factor by Bernstein. This gives strong measurability.
+
+After Gram normalization $\bD^{s_l}_\alpha e^{(l)}$
+is linear in $D_{\alpha,l}$ with coefficients smooth in
+$(s_l,Y_l)$ by the differentiated Gram matrix following
+\eqref{eq:gramframe}. These arguments converge uniformly
+as $l\to\infty$, uniformly along the sequence. Thus the
+full derivatives of the smooth frames are Cauchy in
+$L^2_I L^\infty_x$.
+
+\subsection{Identification and comparison on the interval}\label{sec:exidentify}
+
+By uniform convergence of $e$ and \eqref{eq:exfields},
+$\mathbf\Gamma_\alpha e$ converges in $C(I,L^2)$.
+Distributional differentiation therefore identifies the
+limit just obtained with $\bD_\alpha e$. The functions
+$B[q]$ also converge in $L^4(I)$ by the triangle
+inequality applied to the slope differences on the two
+halves in \eqref{eq:exfourth}, using $M_i^*$.
+Taking a subsequence converging almost everywhere in time
+in both norms proves the pointwise estimate by
+\eqref{eq:fullframe}. Integration gives
+\eqref{eq:exconnection}. Each rough datum now has an
+approximation-independent limit. For a convergent sequence
+of rough data, choose smooth approximations with both
+errors below $1/j$ at step $j$, in $\cH^{7/3}$ and
+$L^2_I L^\infty_x$ respectively. The smooth sequence
+statement gives continuity, proving
+Proposition~\ref{prop:exconnection}.
+
+For the constructed solutions the comparisons
+\eqref{eq:segbound}, \eqref{eq:segscale},
+\eqref{eq:ooenergy}--\eqref{eq:oosequence},
+\eqref{eq:oorestart} and \eqref{eq:oonext} persist.
+Indeed use smooth approximation with fixed times, interval
+and scale. The mixed norms $S,S_0$ converge by the height
+convergence in $C(I,H^s)$ and spatial embedding.
+Use finite sums first for \eqref{eq:rtfourth}.
+For the projected estimates one may use \eqref{eq:expair},
+or pass the original weights \eqref{eq:segweight}
+at each fixed $i,K$. The input sequences converge in
+every stated norm by $\cH^s$ convergence and geometric
+decay. Take all independent suprema and increase the
+finite sets of outputs. The estimates are uniform in the
+scales in their original ranges.
+
+In particular the ordinary pair at every $0\le b\le1$
+satisfies
+\begin{equation}\label{eq:exordinary}
+          \sup_I\|\Delta F[t]\|_{\cH^b}
+                     \lesssim_b\|D_*\|_{\cH^b}.
+\end{equation}
+Use \eqref{eq:ooenergy} at the endpoints and
+\eqref{eq:oosequence} with $\rho=2$ in the interior,
+followed by Plancherel and finite overlap.
+
+\subsection{Restarting the constructed solution}\label{sec:exrestart}
+
+Put $\Pi_t D=F_D[t]$. Whenever $a,b,a+b\in I$ and
+$D,\Pi_a D\in\mathcal U_s$ we have
+\begin{equation}\label{eq:exrestart}
+                       \Pi_b(\Pi_a D)=\Pi_{a+b}D .
+\end{equation}
+Indeed approximate $D$ by smooth data in $\cH^s$.
+Their ordinary pairs at $a$ converge in $\cH^s$ and
+eventually belong to the same open set. On smooth
+data use \eqref{eq:sgunique} and integrate the velocity
+on the overlap $I\cap[a-1,a+1]$, which contains both
+$a$ and $a+b$. Continuity at both starting data gives
+\eqref{eq:exrestart}. This argument uses only smooth
+uniqueness. By \eqref{eq:exgeo} at $s=7/3$, a fixed
+smaller initial slope bound ensures admissibility of
+all restarts from $I$.
+
+The next question concerns a distributional graph $G$
+on a closed subinterval of $I$ containing zero, in this
+same chart. Suppose $G[t]\in L^\infty_t\cH^{7/3}_x$,
+$q_G=dG$ is small in $L^\infty_t H^{4/3}_x$ and
+$\partial_\alpha\mathsf J^\alpha(q_G)=0$ in the
+interior. No approximation property
+or spacetime estimate is assumed.
+
+Can one identify ordinary traces and prove, in either
+time direction, for every sufficiently short step
+from $t$ to $t+h$,
+\begin{equation}\label{eq:exnext}
+                \|G[t+h]-\Pi_h G[t]\|_{\cH^0}
+                    \lesssim |h|^2\|q_G\|_{L^\infty_t H^{4/3}_x}?
+\end{equation}
+Here $\cH^0=L^2\times H^{-1}$. One can test this
+estimate first for the momentum and spatial gradient.
+An error of this size would sum at a common terminal
+time using \eqref{eq:exordinary} and \eqref{eq:exrestart}.
+Removing the smallness along the competitor and passing
+to physical domains are separate issues.

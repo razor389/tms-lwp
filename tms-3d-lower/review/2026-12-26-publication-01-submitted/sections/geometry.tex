@@ -1,0 +1,354 @@
+\section{Graph geometry and the choice of frame}\label{sec:geometry}
+
+At a nonhorizontal plane the coordinate connection has a term
+linear in the second derivatives of the height. Estimating that
+term in absolute value would require a Lipschitz bound on the
+slope integrable in time. We normalize the plane by a linear
+change of coordinates preserving the slices and change the tangent
+frame one spatial frequency at a time. In this frame the cost of
+differentiation is quadratic at the scale of half a derivative on
+each slope factor. We need the entire connection, since the
+equations for the components of the second fundamental form include curls.
+
+\subsection{A chart preserving the time slices}\label{subsec:chart}
+
+Use the ambient metric $\bar m=m+dw^2$. Greek coordinate and Latin
+frame indices run from zero to three, spatial component indices
+from one to three. Repeated tensor indices are summed.
+Vectors and covectors are columns in matrix formulas. For a vector
+$U$ and a covector $v$, $U\otimes v$ maps $h$ to $U v(h)$.
+
+For $P=d_X\phi=(v,w')$, the physical metric and its inverse are
+$m+P\otimes P$ and $m^{-1}-Q(P)^{-1}m^{-1}P\otimes m^{-1}P$.
+Their product is the identity and the metric determinant is $-Q(P)$.
+Write $T$ for the future unit normal to the slices, $g$ for the
+slice metric and $n$ for the lapse. In the physical chart
+\begin{equation}\label{eq:physical-geometry}
+ g=I_3+w'w'{}^T,\qquad n^2=\frac{Q(P)}{1+|w'|^2},\qquad
+ \partial_\tau=nT+\frac{v w'}{1+|w'|^2}\cdot\partial_z .
+\end{equation}
+In particular $n\,d\tau\,d\mu_g=\sqrt{Q(P)}\,d\tau\,dz$.
+A causal vector for the graph is causal for $m$, since the additional
+quadratic form is nonnegative. Thus its physical speed is at most one.
+
+Fix a constant covector $p=(p_0,p')$ with $|p|\le A_1$ and
+$Q_p=Q(p)\ge q_1>0$. Set $\phi=c_0+p\cdot X+f$, where the dot
+denotes evaluation on coordinates. Completing the square in
+$m+p\otimes p$ gives
+\begin{equation}\label{eq:chart}
+ \begin{gathered}
+ D_p=(I_3+p'p'{}^T)^{1/2},\qquad
+ \beta_p=p_0D_p^{-2}p',\qquad n_p=\sqrt{Q_p}/\det D_p,\\
+ y=(t,x)=C_p X=(n_p\tau,D_p(z+\beta_p\tau)),\\
+ C_p^T m C_p=m+p\otimes p,\qquad \det C_p=\sqrt{Q_p}.
+ \end{gathered}
+\end{equation}
+Indeed the mixed column is $D_p^2\beta_p$ and the time coefficient
+after completing the square is $-Q_p/(1+|p'|^2)$. Both $C_p,C_p^{-1}$
+are uniformly bounded, with $0<c\le n_p\le1$.
+In particular $t=\tau$ for a purely spatial tilt.
+
+Put $F=f\circ C_p^{-1}$, $q=dF$, $\ell=C_p^{-T}p$.
+For a covector $v$ near zero define
+\begin{equation}\label{eq:coefficients}
+ \begin{aligned}
+ P(v)&=p+C_p^T v, & a_v&=Q(P(v))^{-1/2},\\
+ \bg_v&=m+\ell\otimes v+v\otimes\ell+v\otimes v,
+      & H_v&=\bg_v^{-1},\\
+ U_v&=H_v(\ell+v),&\varrho_v&=a_0/a_v,\qquad a_0=Q_p^{-1/2}.
+ \end{aligned}
+\end{equation}
+Here $\bg_v$ is the pullback by $C_p^{-1}$ of the physical metric
+at $P(v)$, so $\det\bg_v=-\varrho_v^2$. Uniformly in the plane
+family there is a ball on which $Q(P(v))\ge3Q_p/4$,
+$-H_v^{00}\ge1/2$ and the spatial metric is comparable to $I_3$.
+All coefficient derivatives of fixed order are bounded there.
+On the graph write $\bg=\bg_q$, $H=H_q$, $\varrho=\varrho_q$.
+In this chart
+\begin{equation}\label{eq:slices}
+ \begin{gathered}
+ T=-nHdt,\qquad n=(-H^{00})^{-1/2},\qquad
+ \partial_t=nT+\beta_{\rm sh},\qquad \beta_{\rm sh}^i=n^2H^{0i},\\
+ dV_{\bg}=\varrho\,dt\,dx=n\,dt\,d\mu_g,\qquad
+ d\mu_g=\sqrt{\det g}\,dx .
+ \end{gathered}
+\end{equation}
+The lapse refers to the chart at hand. The unit normal is unchanged.
+Unless a metric or measure is displayed, norms use positive component
+lengths and Lebesgue measure.
+
+\subsection{The immersion and its normal variations}\label{subsec:immersion}
+
+For $Z=(0,1)$ in the ambient height direction put
+\[
+ \mathcal E_v h=(C_p^{-1}h,(\ell+v)(h)),\qquad
+ \nu_v=a_v(-m^{-1}P(v),1).
+\]
+Then $\mathcal E_v$ induces $\bg_v$ and $\nu_v$ is its upward
+unit spacelike normal. Resolving $Z$ gives
+\begin{equation}\label{eq:vertical}
+ Z=\mathcal E_v U_v+a_v\nu_v,\qquad 1-(\ell+v)(U_v)=a_v^2 .
+\end{equation}
+For a smooth closed covector field $v$, differentiating
+$\mathcal E_v$ produces $Z\otimes\partial_\alpha v$.
+Its tangential and normal projections yield
+\begin{equation}\label{eq:connection}
+ \mathbf\Gamma^\rho_{v,\alpha\beta}=U_v^\rho\partial_\alpha v_\beta,
+ \qquad \Theta_{v,\alpha\beta}=a_v\partial_\alpha v_\beta .
+\end{equation}
+Indeed the tangential connection preserves the induced metric and
+is torsion free by closedness. Denote it by $\bD^v$ and omit the
+superscript at $q$.
+
+On a smooth graph, expansion of \eqref{eq:graph} after multiplication
+by $\sqrt{Q(P)}$ gives the trace of the physical Hessian in the
+inverse graph metric. Thus $H^{\alpha\beta}\partial_\alpha q_\beta=0$.
+By \eqref{eq:connection} the coordinates are harmonic and
+$\wave=H^{\alpha\beta}\partial_\alpha\partial_\beta$ on scalars.
+The time equations for the entries $q_{\rm t},q_i^{\rm sp}$ are
+\begin{equation}\label{eq:solved}
+ \partial_t q_i^{\rm sp}=\partial_i q_{\rm t},\qquad
+ \partial_t q_{\rm t}
+ =-\frac{2H^{0i}\partial_i q_{\rm t}+H^{ij}\partial_i q_j^{\rm sp}}
+         {H^{00}} .
+\end{equation}
+We write this as $\partial_t q=A^i(q)\partial_iq$.
+
+Use $\bR(X,Y,U,V)=\bg(X,([\bD_U,\bD_V]-\bD_{[U,V]})Y)$.
+If $\mathcal X_\beta=\mathcal E_q\partial_\beta$ and $\nu=\nu_q$,
+then $\bD_\alpha\mathcal X_\beta=\Theta_{\alpha\beta}\nu$
+on the intrinsic index. Differentiating orthogonality gives
+$\partial_\alpha\nu=-\Theta_\alpha{}^\beta\mathcal X_\beta$.
+Commuting two derivatives on $\mathcal X_\beta$, taking the
+tangential and normal parts, then contracting using minimality gives
+\begin{equation}\label{eq:gauss}
+ \begin{aligned}
+ \bR_{\alpha\beta\mu\nu}
+ &=\Theta_{\alpha\mu}\Theta_{\beta\nu}
+       -\Theta_{\alpha\nu}\Theta_{\beta\mu},&
+ \bRic&=-\Theta H\Theta,\\
+ \bD_\mu\Theta_{\alpha\beta}&=\bD_\alpha\Theta_{\mu\beta},&
+ \bD^\alpha\Theta_{\alpha\beta}&=0 .
+ \end{aligned}
+\end{equation}
+For an optical function $u$ with $L'=Hdu$ future directed,
+$b^{-1}=-T(u)$ and $L=bL'=T+N$, $N$ the unit spatial
+normal to its levels, the term
+$\bRic(L,L)=-H(\Theta(L,\cdot),\Theta(L,\cdot))$ remains.
+The flat convention is $u=x\cdot\omega-t$.
+
+Two consequences distinguish the linear equations in the proof.
+Differentiating the physical flux in the slope gives $Q^{-1/2}$
+times the inverse physical metric. Conjugating by the constant
+chart therefore gives the vertical linearization
+$\mathcal L_q v=\partial_\alpha(a_q H^{\alpha\beta}\partial_\beta v)$.
+On the other hand differentiating the normal a second time gives
+$\wave\nu=-\Theta_{\alpha\beta}\Theta^{\alpha\beta}\nu$
+by \eqref{eq:gauss}. Its height component is $a_q$, so
+\begin{equation}\label{eq:jacobi}
+ \mathcal L_q v=(\wave+\Theta_{\alpha\beta}\Theta^{\alpha\beta})(a_q v).
+\end{equation}
+Indeed the right side reduces to $a_q\wave v+2H(da_q,dv)$,
+and $\varrho a_q=a_0$. The potential is a signed contraction.
+
+\subsection{Successive tangent projections}\label{subsec:frame}
+
+For the rest of this section and Section~\ref{sec:energy}, take a
+smooth exact graph on a closed interval $J$ of normalized length
+$0<|J|\le1$. Assume
+\begin{equation}\label{eq:smooth-class}
+ q\in C(J,H^\infty(\mathbb R^3)),\qquad
+ 5/3\le r=1+\gamma\le7/4,\qquad
+ E=\sup_J\|q(t)\|_{H^r}\le\varepsilon .
+\end{equation}
+Here $H^\infty$ means every finite spatial Sobolev order.
+The threshold and implicit constants in these sections depend only
+on $A_1,q_1$ and the fixed cutoff. Estimates include the two faces
+with inward derivatives. The closed lower range in
+\eqref{eq:smooth-class} will also be needed in a comparison argument.
+
+Apply the spatial blocks of \eqref{eq:blocks} in $x$. Put
+\begin{equation}\label{eq:frame-sizes}
+ \begin{gathered}
+ s_j=\mathsf S_jq,\quad q_j=P_jq,\quad d_j=\|q_j(t)\|_\infty,
+ \quad \Lambda_j=\sum_{k\ge0}\min(\mu_j,\mu_k)d_k,\\
+ B_{>l}^2=\sum_{j>l}\mu_j d_j^2,\quad B=B_{>-1},\qquad
+ \mathcal I(q,I)=\int_I B^2\,dt,\quad \delta_p=(|p|+E)E .
+ \end{gathered}
+\end{equation}
+Take $s_{-1}=0$ and $\Lambda_{-1}=0$. Every $s_j$ is closed.
+The idea is to transport columns by ambient orthogonal projection
+from the tangent space for $s_{j-1}$ to that for $s_j$. The
+increment of a projected column is normal to the new tangent
+space. This eliminates the derivative of the size of the
+increment on projecting once more.
+
+\begin{proposition}\label{prop:frame}
+Set $Y_{-1}=e^{(-1)}=I_4$. For $j\ge0$ define
+\begin{equation}\label{eq:frame}
+ \begin{aligned}
+ R_j&=I_4-U_{s_j}\otimes q_j,& Y_j&=R_jY_{j-1},\\
+ G_j&=Y_j^T\bg_{s_j}Y_j,&
+ e^{(j)}&=Y_j(m^{-1}G_j)^{-1/2}.
+ \end{aligned}
+\end{equation}
+Use the series at the identity. These are positively oriented
+orthonormal frames for $\bg_{s_j}$ with future time column.
+They converge smoothly to such a frame $e$ for $\bg$.
+Write $K_j=\bD^{s_j}e^{(j)}$ and $K_{-1}=0$. On every slice,
+\begin{equation}\label{eq:frame-control}
+ \begin{aligned}
+ \|\partial_{t,x}s_j\|_\infty&\lesssim\Lambda_j,&
+ \|K_j-K_{j-1}\|_\infty&\lesssim d_j\Lambda_j,\\
+ \|\bD e\|_\infty+\sup_j\|K_j\|_\infty&\lesssim B^2,&
+ \|\bD e-K_l\|_\infty&\lesssim B B_{>l}.
+ \end{aligned}
+\end{equation}
+With $\ell^\sharp=m^{-1}\ell$, uniformly including the limit,
+\begin{equation}\label{eq:frame-first}
+ \begin{aligned}
+ e^{(j)}&=I_4-\ell^\sharp\otimes s_j+O(E^2),\\
+ \|e^{(j)}-I_4\|_\infty+
+       \|\partial_{t,x}e^{(j)}\|_3&\lesssim\delta_p,\\
+ |\bg-m|+|H-m^{-1}|+|n-1|+|\beta_{\rm sh}|+|\varrho-1|
+       &\lesssim\delta_p .
+ \end{aligned}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We first control the time component of the truncated connection.
+For $a_k^*=\mu_k^r\|P_k q(t)\|_2$, finite overlap gives
+$\|(a_k^*)_k\|_{\ell^2}\lesssim E$. The spatial Bernstein
+inequalities give
+\[
+ d_k+\|\partial_x q_k\|_3\lesssim
+                 \mu_k^{1/2-\gamma}a_k^* .
+\]
+Indeed a smooth enlarged cutoff at $\mu_k$ has kernel of
+$L^p$ norm $O(\mu_k^{3(1-1/p)})$, also with an additional
+factor $\mu_k$ for a spatial derivative. The estimate sums since
+$\gamma-1/2\ge1/6$. Thus $\sum d_k+\|\partial_xq\|_3\lesssim E$,
+all slopes lie in the ball of \eqref{eq:coefficients}, and
+\eqref{eq:solved} gives $\|\partial_t q\|_3\lesssim E$.
+
+We also have $\sum_k\|\partial_t q_k\|_3\lesssim E$. To see
+this, multiplication by any component $A$ of $A^i(q)$ preserves
+$H^\gamma$ uniformly. It is bounded on $L^2$ and on $H^1$ by
+$\|A\|_\infty+\|\partial_x A\|_3$ and $H^1\subset L^6$.
+For completeness, the block from $k$ to $l\ge k$ thus costs
+$C2^{k-l}$ in $L^2$. The adjoint multiplication gives $C2^{l-k}$
+in the other direction, inserting a smooth identity on the input
+support. Multiplying by $2^{\gamma(l-k)}$ leaves a summable
+kernel. The block square norm is equivalent to the Sobolev norm
+by Plancherel, finite overlap and $\sum P_j=1$. Apply this to
+\eqref{eq:solved}, then sum the Bernstein bounds with
+$\mu_k^{1/2-\gamma}$ as above.
+
+For the supremum bound, apply $\mathsf S_j$ to the right side
+of \eqref{eq:solved}. Terms $A^i(q)\partial_i q_k$ with $k\le j$
+cost $C\mu_k d_k$. For $k>j$ use
+\[
+ \mathsf S_j(A^i(q)\partial_i q_k)
+ =\partial_i\mathsf S_j(A^i(q)q_k)
+       -\mathsf S_j((\partial_i A^i(q))q_k).
+\]
+The differentiated kernel in $L^1$ and the original kernel
+in $L^{3/2}$ both cost $C\mu_j$. Hence the right side costs
+$C\mu_j(1+\|\partial_x q\|_3)d_k$. This includes arbitrarily high
+inputs returning to the ball. Only the exact slope obeys the
+solved evolution used here. The spatial bound follows immediately
+by Bernstein. With $c_j=\sqrt{\mu_j}d_j$ we obtain
+\begin{equation}\label{eq:frame-sum}
+ d_j\Lambda_j=c_j\sum_{k\ge0}2^{-|j-k|/2}c_k,\qquad
+ \sum_{j>l}d_j\Lambda_j\lesssim B B_{>l}
+\end{equation}
+by Cauchy--Schwarz and convolution. In particular the sum from
+$j=0$ costs $CB^2$. The terms with $j>l\ge k$ are essential
+in the tail.
+
+We compute the transport law for one projection. Put $v=s_j$,
+$v_-=s_{j-1}$, $w=q_j$ and denote previous matrices by a minus
+subscript. Since $\mathcal E_{v_-}=\mathcal E_v-Z\otimes w$,
+\eqref{eq:vertical} gives
+\[
+ \mathcal E_vY_j-\mathcal E_{v_-}Y_-
+      =a_v\nu_v\otimes(w\circ Y_-).
+\]
+This is the asserted projection, and dropping a spacelike normal
+gives $G_j-G_-=-a_v^2(w\circ Y_-)^T(w\circ Y_-)$, writing the
+functional as a row. We have
+$\sum_j\|R_j-I_4\|_\infty\lesssim\delta_p$, since
+$|U_{s_j}|\lesssim |p|+E$. Every ordered subproduct is bounded
+by $\exp(C\delta_p)$. In particular $Y_j=I_4+O(\delta_p)$ and
+$G_j=m+O(E^2)$ by the Gram increments, starting with $G_{-1}=m$.
+
+For every coordinate derivative $\partial=\partial_\alpha$ write
+$D_j=\partial Y_j+(U_v\otimes\partial v)Y_j$, $D_{-1}=0$.
+We claim
+\begin{equation}\label{eq:transport}
+ D_j-R_jD_-=
+ \left[a_{v_-}^2(H_v w)\otimes\partial v_-
+       -a_v^2(H_v\partial v)\otimes w\right]Y_- .
+\end{equation}
+In fact $\bg_v R_j=\bg_{v_-}+w\otimes(\ell+v_-)$, so application
+to $U_{v_-}$ and \eqref{eq:vertical} give the first identity in
+\[
+ U_v-R_j U_{v_-}=a_{v_-}^2H_vw,\qquad
+ \partial U_v+(\partial v)(U_v)U_v=a_v^2H_v\partial v .
+\]
+The second follows by differentiating $\bg_v U_v=\ell+v$.
+In $\partial R_j+(U_v\otimes\partial v)R_j$ the terms with
+$\partial w$ cancel, leaving
+$U_v\otimes\partial v_- -a_v^2(H_v\partial v)\otimes w$.
+This proves \eqref{eq:transport} in every slot.
+Bounded products and \eqref{eq:frame-sum} now give
+\[
+ \|D_j\|_\infty\lesssim\sum_{k\le j} d_k\Lambda_k
+       \lesssim\min(B^2,E\Lambda_j).
+\]
+The second bound uses monotonicity of $\Lambda_j$ and pays
+for $(R_j-I_4)D_-$. Thus $\|D_j-D_-\|_\infty\lesssim d_j\Lambda_j$.
+
+Let $C(G)=(m^{-1}G)^{-1/2}$. Its defining series has bounded
+first and second derivatives for $\|m^{-1}G-I_4\|\le1/2$,
+as ensured here by smallness. Since $m^{-1}G$ is self-adjoint
+for $m$, $C(G)^Tm=mC(G)$ and $C(G)^T G C(G)=m$.
+Proximity to $I_4$ gives both orientations. Metric compatibility
+yields
+\[
+ \partial G_j=D_j^T\bg_vY_j+Y_j^T\bg_vD_j,\qquad
+ (K_j)_\alpha=D_j C(G_j)+Y_j\,dC_{G_j}[\partial G_j].
+\]
+The last expression is linear in $D_j$, with a smooth coefficient
+of $(v,Y_j)$ whose change is $O(d_j)$. Subtraction proves the
+increment bound in \eqref{eq:frame-control}.
+
+Expanding the product to first order, the terms of degree at least
+two in $R_k-I_4$ sum to $O(\delta_p^2)$. Replacing $U_{s_k}$ by
+$\ell^\sharp$ in the linear sum costs $O(E\sum d_k)$. Since
+$C(G_j)=I_4+O(E^2)$ this gives the first line of
+\eqref{eq:frame-first}. Also
+\[
+ \sum_j\|\partial R_j\|_3
+ \lesssim E\sum_j d_j+(|p|+E)\sum_j\|\partial q_j\|_3
+ \lesssim\delta_p .
+\]
+Differentiating the product gives the same bound on $\partial Y_j$.
+The differential of $\bg_v$ in $v$ costs $O(|p|+E)$ on these
+slopes. Thus normalization preserves this bound, and
+\eqref{eq:coefficients} and \eqref{eq:slices} give the metric estimates.
+
+Finally, on the given smooth graph, repeated use of
+\eqref{eq:solved} puts every time derivative of $q$ in
+$C(J,H^\infty)$, by the product rule and spatial Sobolev embedding.
+Each fixed mixed derivative of $q_j$ then decays faster than
+any power of $\mu_j$ in supremum. In the submultiplicative
+norm $\sum_{|\alpha|\le k}\|\partial^\alpha(\cdot)\|_\infty/\alpha!$
+we have $\sum_j\|R_j-I_4\|<\infty$ for every $k$.
+Telescoping gives smooth convergence of $Y_j$, hence of
+$e^{(j)}$ and its connection. Summing the increments gives
+\eqref{eq:frame-control} and the integrated tail
+$C\|B\|_{L^2(J)}\|B_{>l}\|_{L^2(J)}$. Higher norms were used
+only for convergence. No bound on $\mathcal I(q,J)$ was assumed.
+\end{proof}

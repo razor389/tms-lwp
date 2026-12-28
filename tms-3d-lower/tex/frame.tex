@@ -1,0 +1,508 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{../../tex/krs}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A frame estimate for timelike minimal graphs in three space dimensions}}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\title{A frame estimate for timelike minimal graphs in three space dimensions}
+\author{}
+\date{24 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct an orthonormal frame on a timelike minimal graph by
+projecting successively onto the tangent spaces of its spatial
+frequency truncations. Each change in the full covariant derivative
+costs one undifferentiated block times a sum of truncated first
+derivatives. We prove absolute summability, including the time
+direction, and quantify the error in stopping at a finite scale.
+An exact graph shows why the error involves frequencies on both
+sides of the truncation.
+\end{abstract}
+
+\section{The graph and its time slices}\label{sec:frame-graph}
+
+Write $X=(\tau,z)\in\mathbb R^{1+3}$, $m=\operatorname{diag}(-1,1,1,1)$,
+$P=d_X\phi$ and $Q(P)=1+m^{-1}(P,P)$. The physical equation is
+\begin{equation}\label{eq:frame-pde}
+ \partial_{X^\alpha}\big(Q(P)^{-1/2}m^{\alpha\beta}P_\beta\big)=0,
+ \qquad Q(P)>0 .
+\end{equation}
+Greek indices run from zero to three and spatial indices from
+one to three. We sum repeated coordinate indices. Vectors and
+covectors have their coordinate components displayed as columns.
+In $V\otimes w$ with $w$ a covector we mean the map $h\mapsto Vw(h)$.
+
+The application is local well-posedness for real data
+$(\phi_0,\phi_1)\in H^s\times H^{s-1}(\mathbb R^3)$, $s>8/3$.
+For $G=(\phi_1,\partial_z\phi_0)$ and $r=\min(s-1,7/4)$ the
+target is a common time depending only on $r$, an upper bound on
+$\|G\|_{H^r}$ and a positive lower bound on $Q(G)$. The solution
+should depend continuously on the data in $C_\tau H^s\cap C^1_\tau H^{s-1}$,
+with local uniqueness for distributional graphs with locally uniform
+timelike margin and locally bounded $H^r$ slope in time.
+See the \href{../work/L12-05-result.md}{proof of the physical statement, L12-05 (1)--(2)}.
+Here we prove one estimate on a given smooth graph.
+
+\subsection{Normalizing the plane}\label{sec:frame-chart}
+
+Take $\phi=c_0+p\cdot X+f$, where $p$ is a constant covector,
+$|p|\le A_1$ and $Q_p=Q(p)\ge q_1>0$. Put $p' = p_{\rm sp}$.
+Completing the square in $m+p\otimes p$ gives
+\begin{equation}\label{eq:frame-chart}
+ \begin{gathered}
+ D_p=(I_3+p'p'^T)^{1/2},\qquad
+ \beta_p=p_0 D_p^{-2}p',\qquad
+ n_p=\sqrt{Q_p}/\det D_p,\\
+ (t,x)=C_p X=(n_p\tau,D_p(z+\beta_p\tau)).
+ \end{gathered}
+\end{equation}
+Indeed the spatial block is $D_p^2$, the mixed column is
+$D_p^2\beta_p=p_0p'$ and the remaining coefficient of $d\tau^2$
+after completing the square is $-Q_p/(1+|p'|^2)=-n_p^2$.
+Thus $C_p^Tm C_p=m+p\otimes p$ and $\det C_p=\sqrt{Q_p}$.
+The chart and its inverse have uniform bounds. The slices and
+their time orientation are unchanged.
+
+Let $y=(t,x)$, $F=f\circ C_p^{-1}$, $q=d_yF$ and $\ell=C_p^{-T}p$.
+Then $P=p+C_p^Tq$. For a covector $v$ near zero define
+\begin{equation}\label{eq:frame-metric}
+ \begin{aligned}
+ P(v)&=p+C_p^T v,& a_v&=Q(P(v))^{-1/2},\\
+ \bg_v&=m+\ell\otimes v+v\otimes\ell+v\otimes v,&
+ H_v&=\bg_v^{-1},\\
+ U_v&=H_v(\ell+v),& \varrho_v&=Q_p^{-1/2}/a_v .
+ \end{aligned}
+\end{equation}
+Pullback by $C_p^{-1}$ of $m+P(v)\otimes P(v)$ gives $\bg_v$.
+Its determinant is $-Q(P(v))/Q_p=-\varrho_v^2$ by the
+rank-one determinant formula. A common small ball about zero
+ensures $Q(P(v))\ge Q_p/2$, $-H_v^{00}\ge1/2$ and positive
+spatial metric uniformly comparable to $I_3$. All fixed
+coefficient derivatives are bounded there by compactness.
+
+\subsection{Tangent projection and the time equation}\label{sec:frame-time}
+
+Use the ambient metric $\bar m=m+dw^2$ in physical base and
+height coordinates. For $Z=(0,1)$ in the height direction set
+\[
+ \mathcal E_v h=(C_p^{-1}h,(\ell+v)(h)),\qquad
+ \nu_v=a_v(-m^{-1}P(v),1).
+\]
+The normal $\nu_v$ is unit spacelike, perpendicular to
+$\mathcal E_v$, and $\bar m(Z,\nu_v)=a_v>0$. Pairing $Z$
+first with tangent vectors and then with itself gives
+\begin{equation}\label{eq:frame-vertical}
+ Z=\mathcal E_v U_v+a_v\nu_v,\qquad
+ 1-(\ell+v)(U_v)=a_v^2 .
+\end{equation}
+For a closed covector field $v$, the derivative of the tangent
+map is $Z\otimes\partial_\alpha v$. Its two projections give
+\begin{equation}\label{eq:frame-symbols}
+ \mathbf\Gamma^\sigma_{v,\alpha\beta}=U_v^\sigma\partial_\alpha v_\beta,
+ \qquad \Theta_{v,\alpha\beta}=a_v\partial_\alpha v_\beta .
+\end{equation}
+The tangential connection preserves the metric by the product
+rule and is torsion free since $dv=0$. We denote it by $\bD^v$.
+At $v=q$ write $\bg,\bD,\Theta$ without subscripts.
+The future normal to $\Sigma_t$ and the spatial shift are
+\[
+ T=-n H_q\,dt,\qquad n=(-H_q^{00})^{-1/2},\qquad
+ \beta_{\rm sh}=\partial_t-nT .
+\]
+For the induced metric $g$ on $\Sigma_t$ we have
+$d\mu_g=\sqrt{\det g}\,dx$ and
+$dV_{\bg}=\varrho_q\,dt\,dx=n\,dt\,d\mu_g$ by the block determinant.
+In particular $n=1+O(|q|)$ and $\beta_{\rm sh}=O(|q|)$ in the chart.
+
+Multiplying the expanded physical divergence by $\sqrt{Q(P)}$
+contracts $\partial_X P$ with
+$m^{-1}-Q(P)^{-1}(m^{-1}P)\otimes(m^{-1}P)$, the inverse
+physical graph metric. In the linear chart this says
+$H_q^{\alpha\beta}\partial_\alpha q_\beta=0$.
+It also makes the coordinate functions harmonic by
+\eqref{eq:frame-symbols}. Write $q_{\rm t}$ and $q_i^{\rm sp}$
+for slope components to distinguish them from frequency blocks.
+Solving with $dq=0$ gives
+\begin{equation}\label{eq:frame-solved}
+ \begin{aligned}
+ \partial_t q_i^{\rm sp}&=\partial_i q_{\rm t},\\
+ \partial_t q_{\rm t}
+   &=-\frac{2H_q^{0i}\partial_i q_{\rm t}
+                +H_q^{ij}\partial_i q_j^{\rm sp}}{H_q^{00}} .
+ \end{aligned}
+\end{equation}
+We abbreviate these rows by $\partial_t q=A^i(q)\partial_i q$.
+Only the exact slope has been used in this equation.
+
+\section{The frame estimate}\label{sec:frame-bound}
+
+Fix a smooth real even cutoff $\chi$ equal to one on the unit ball
+and supported on $|\xi|\le2$. Use $\mu_j=2^j$, $j\ge0$, and
+\[
+ \mathsf S_j=\chi(-\mathrm i\partial_x/\mu_j),\quad
+ \mathsf S_{-1}=0,\quad P_j=\mathsf S_j-\mathsf S_{j-1},\quad
+ s_j=\mathsf S_j q,\quad q_j=P_jq .
+\]
+Thus $s_{-1}=0$ and $P_0$ keeps the ball. Each $s_j$ is closed
+since the cutoffs commute with every coordinate derivative.
+At a fixed time let
+\begin{equation}\label{eq:frame-costs}
+ \begin{gathered}
+ d_j=\|q_j(t)\|_\infty,\qquad
+ \Lambda_j=\sum_{k\ge0}\min(\mu_j,\mu_k)d_k,\qquad \Lambda_{-1}=0,\\
+ B_{>l}^2=\sum_{j>l}\mu_j d_j^2,\qquad B=B_{>-1}.
+ \end{gathered}
+\end{equation}
+All function norms use $dx$ or $dt$ and positive component norms.
+
+Start with $Y_{-1}=I_4$. Define the unnormalized and normalized
+columns and the array of their covariant derivatives by
+\begin{equation}\label{eq:frame-definition}
+ \begin{aligned}
+ R_j&=I_4-U_{s_j}\otimes q_j,\qquad Y_j=R_jY_{j-1},\\
+ G_j&=Y_j^T\bg_{s_j}Y_j,\qquad
+ e^{(j)}=Y_j(m^{-1}G_j)^{-1/2},\qquad K_j=\bD^{s_j}e^{(j)} .
+ \end{aligned}
+\end{equation}
+Take the matrix function by its series at $I_4$. Set
+$e^{(-1)}=I_4$, $K_{-1}=0$. We compare arrays at the same
+point of the fixed chart, keeping every column and derivative index.
+
+\begin{lemma}\label{lem:frame}
+Let $q=dF\in C(J,H^\infty(\mathbb R^3))$ be the slope perturbation
+of a smooth exact solution of \eqref{eq:frame-pde} on a closed
+normalized interval $0<|J|\le1$. Suppose
+\[
+ 2/3\le\gamma\le3/4,\qquad
+ E=\sup_{t\in J}\|q(t)\|_{H^{1+\gamma}}\le\varepsilon .
+\]
+One can choose $\varepsilon>0$ and all estimate constants
+using only $A_1,q_1$ and $\chi$. Then $e^{(j)}$ is orthonormal
+for $\bg_{s_j}$, with positive determinant and future zeroth column.
+It converges smoothly to a frame $e$ for $\bg$ with the same
+orientation, including one-sided derivatives at both faces.
+At every time,
+\begin{equation}\label{eq:frame-main}
+ \begin{aligned}
+ \|\partial_{t,x}s_j\|_\infty&\lesssim\Lambda_j,\qquad
+     \sum_{j\ge0} d_j\Lambda_j\lesssim B^2,\\
+ \|e-I_4\|_\infty+\sup_{j\ge0}\|e^{(j)}-I_4\|_\infty&\lesssim E,\\
+ \|\bD e\|_\infty+\sup_{j\ge0}\|K_j\|_\infty&\lesssim B^2 .
+ \end{aligned}
+\end{equation}
+More precisely, for every $l\ge-1$,
+\begin{equation}\label{eq:frame-tail}
+ \begin{aligned}
+ \|\bD e-K_l\|_\infty
+ &\le\sum_{j>l}\|K_j-K_{j-1}\|_\infty\lesssim\sum_{j>l}d_j\Lambda_j\\
+ &\lesssim B_{>l}^2+
+     \left(\sum_{k\le l}\mu_k d_k\right)\left(\sum_{j>l}d_j\right)
+ \lesssim B B_{>l}.
+ \end{aligned}
+\end{equation}
+Consequently the series of connection increments converges
+absolutely in $L^1_J L^\infty_x$. Its tail costs at most
+$C\|B\|_{L^2(J)}\|B_{>l}\|_{L^2(J)}$.
+\end{lemma}
+
+\begin{proof}
+\textbf{Low spatial output.}
+Set $a_k^*=\mu_k^{1+\gamma}\|q_k(t)\|_2$ and
+$\delta=\gamma-1/2\ge1/6$. Plancherel and bounded frequency
+overlap give $\|(a_k^*)\|_{\ell^2}\lesssim E$. For spatial Fourier
+support in a ball of radius $2\mu_k$, passing from $L^2$ to $L^\infty$ costs
+$C\mu_k^{3/2}$, and passing from $L^2$ to $L^3$ costs
+$C\mu_k^{1/2}$. These follow by convolution with a smooth
+enlarged cutoff and scaling, also for a differentiated cutoff
+with one extra factor $\mu_k$. Thus
+\begin{equation}\label{eq:frame-slope}
+ d_k+\|\partial_x q_k\|_3\lesssim\mu_k^{-\delta} a_k^*,\qquad
+ \sum_k d_k+\|\partial_x q\|_3\lesssim E .
+\end{equation}
+Choose $\varepsilon$ so all $s_j$ and $q$ lie in the common
+coefficient ball. Spatial derivatives of $s_j$ cost at most
+$C\sum_{k\le j}\mu_k d_k$.
+
+For the time derivative apply $\mathsf S_j$ to the right side
+of \eqref{eq:frame-solved}. For $k\le j$ estimate
+$A^i(q)\partial_iq_k$ by $C\mu_k d_k$. For $k>j$ write
+\[
+ \mathsf S_j(A^i(q)\partial_i q_k)
+ =\partial_i\mathsf S_j(A^i(q)q_k)
+         -\mathsf S_j((\partial_i A^i(q))q_k).
+\]
+If $L_j$ is the convolution kernel of $\mathsf S_j$ then
+$\|L_j\|_1\lesssim1$ and
+$\|\partial_i L_j\|_1+\|L_j\|_{3/2}\lesssim\mu_j$.
+The two terms therefore cost at most
+$C\mu_j(1+\|\partial_x q\|_3)d_k$ together. This includes
+arbitrarily high frequencies of the coefficient paired with
+$q_k$ at low output. An $L^2$ kernel here would cost
+$\mu_j^{3/2}$. The calculation keeps the actual time
+derivative of the cutoff for every tilt, even $\ell_0\ne0$.
+
+Put $c_j=\mu_j^{1/2}d_j$, extended by zero at negative indices.
+Then
+\begin{equation}\label{eq:frame-convolution}
+ d_j\Lambda_j=c_j\sum_{k\ge0}2^{-|j-k|/2}c_k .
+\end{equation}
+Cauchy--Schwarz on each diagonal and the summability of
+$2^{-|j-k|/2}$ in the difference give the first line of
+\eqref{eq:frame-main}. Restricting both indices to $j,k>l$
+costs $C B_{>l}^2$. When $j>l\ge k$ the sum factors exactly
+as in \eqref{eq:frame-tail}. Restricting just $j>l$ and
+applying the same diagonal estimate gives $C B B_{>l}$.
+
+\textbf{One projection.}
+Use a minus subscript for index $j-1$. Put $v=s_j$,
+$v_-=s_{j-1}$ and $w=q_j$. Let
+$\Pi_v W=W-\nu_v\bar m(\nu_v,W)$. By
+$\mathcal E_{v_-}=\mathcal E_v-Z\otimes w$ and
+\eqref{eq:frame-vertical},
+\begin{equation}\label{eq:frame-projection}
+ \begin{aligned}
+ V_j:=\mathcal E_v Y_j&=\Pi_v V_-,\qquad V_{-1}=\mathcal E_0,\\
+ V_j-V_-&=a_v\nu_v\otimes(w\circ Y_-) .
+ \end{aligned}
+\end{equation}
+Indeed the tangent coordinate map of the projection is
+$R_j$ in \eqref{eq:frame-definition}. Its distance to $I_4$
+is at most $C d_j$. Consecutive products have operator norm
+at most $\exp(C\sum_k d_k)$, so
+$\|Y_j-Y_-\|_\infty\lesssim d_j$ and $\|Y_j-I_4\|_\infty\lesssim E$.
+
+For each $\alpha$ write $\partial=\partial_\alpha$ and
+$D_j=\partial Y_j+(U_v\otimes\partial v)Y_j$, with $D_{-1}=0$.
+Differentiating $V_j$ and using \eqref{eq:frame-vertical} gives
+\[
+ \partial V_j=\mathcal E_v D_j+
+        a_v\nu_v\otimes((\partial v)\circ Y_j).
+\]
+Pairing with $\mathcal E_v h$ for every $h$ gives the identities
+\[
+ \partial\nu_v=-a_v\mathcal E_v H_v\partial v,\qquad
+ \Pi_v\nu_{v_-}=a_{v_-}\mathcal E_v H_v w .
+\]
+For the first use the unit length of $\nu_v$ and differentiate
+its orthogonality. For the second use
+$\mathcal E_v=\mathcal E_{v_-}+Z\otimes w$. Now differentiate
+the second line of \eqref{eq:frame-projection} and project
+by $\Pi_v$. The derivative on the scalar row multiplying
+$\nu_v$ disappears. Removing $\mathcal E_v$ gives
+\begin{equation}\label{eq:frame-recurrence}
+ D_j-R_jD_-=
+ \big[a_{v_-}^2 (H_v w)\otimes\partial v_-
+       -a_v^2(H_v\partial v)\otimes w\big]Y_- .
+\end{equation}
+
+One can also check both coefficients in coordinates. Multiplying
+out gives $\bg_vR_j=\bg_{v_-}+w\otimes(\ell+v_-)$ as a
+bilinear form. Applying this to $U_{v_-}$, and separately
+differentiating $\bg_vU_v=\ell+v$, yields
+\[
+ U_v-R_jU_{v_-}=a_{v_-}^2 H_vw,\qquad
+ \partial U_v+(\partial v)(U_v)U_v=a_v^2H_v\partial v .
+\]
+In $\partial(R_jY_-)$ the term $-U_v\otimes\partial w$
+combines with the connection to give exactly
+\eqref{eq:frame-recurrence}. Both terms on its right carry
+one undifferentiated $w$, also for $\partial=\partial_t$.
+
+\textbf{Change of the connection.}
+The bounded products of $R_k$ and \eqref{eq:frame-recurrence}
+give
+\begin{equation}\label{eq:frame-before}
+ \|D_j\|_\infty\lesssim\sum_{k\le j}d_k\Lambda_k
+          \lesssim\min(B^2,E\Lambda_j).
+\end{equation}
+The second bound in the minimum uses the monotonicity of
+$\Lambda_j$ and \eqref{eq:frame-slope}. It pays for
+$(R_j-I_4)D_-$ upon subtracting $D_-$, so that
+$\|D_j-D_-\|_\infty\lesssim d_j\Lambda_j$.
+
+The discarded normal is spacelike. Consequently
+\[
+ G_j-G_-=-a_v^2(w\circ Y_-)^T(w\circ Y_-),\qquad
+ \|G_j-m\|_\infty\lesssim\sum_k d_k^2\lesssim E^2 ,
+\]
+where $w\circ Y_-$ is written as a row here.
+Take $\varepsilon$ small enough that
+$\|m^{-1}G_j-I_4\|\le1/2$. The series defining
+$C(G)=(m^{-1}G)^{-1/2}$ and its first two derivatives
+are bounded on this ball. Since $m^{-1}G$ is self-adjoint
+for $m$, we have $C(G)^Tm=m C(G)$ and $C(G)^TG C(G)=m$.
+Thus $e^{(j)}$ is orthonormal and $O(E)$ from $I_4$.
+Its determinant is positive by proximity, hence
+$\det e^{(j)}=\varrho_v^{-1}$. Its time column has positive
+$dt$ component. This choice of frame keeps the foliation
+fixed and allows $e_0$ to differ from $T$.
+
+By metric compatibility the contribution from normalization
+has the following form, for each coordinate derivative,
+\begin{equation}\label{eq:frame-normalization}
+ \begin{aligned}
+ \partial G_j&=D_j^T\bg_vY_j+Y_j^T\bg_vD_j,\\
+ (K_j)_\alpha&=D_j C(G_j)+Y_j\,dC_{G_j}[\partial G_j].
+ \end{aligned}
+\end{equation}
+Thus $(K_j)_\alpha$ is linear in $D_j$ with a smooth
+coefficient of $(v,Y_j)$ whose change from the preceding
+scale is $O(d_j)$. Subtracting the two formulas and using
+\eqref{eq:frame-before} gives
+\[
+ \|K_j-K_{j-1}\|_\infty
+ \lesssim d_j\Lambda_j+d_j E\Lambda_{j-1}\lesssim d_j\Lambda_j .
+\]
+In particular this controls every entry of the derivative,
+including the part invisible to a symmetric contraction.
+
+\textbf{Passage to the limit.}
+The following convergence argument alone uses the higher norms.
+By \eqref{eq:frame-solved}, every time derivative of $q$
+belongs to $C(J,H^b)$ for each nonnegative integer $b$.
+Indeed one differentiates the solved system, placing one
+differentiated slope in $L^2$ and the other factors in
+$L^\infty$ by the higher spatial bounds. Induct on the
+number of time derivatives. Integration in time identifies
+the continuous extensions as the inward derivatives at
+the faces. At every fixed derivative order the $q_j$ then
+decay faster than any power of $\mu_j$ in supremum by
+their spatial frequency support. All corresponding derivatives
+of $s_j$ are bounded uniformly in $j$.
+
+For any integer $b\ge0$ use the matrix norm
+$\sum_{|\alpha|\le b}\|\partial_{t,x}^\alpha\,\cdot\,\|_\infty/\alpha!$
+with the pointwise operator norm. It is submultiplicative by
+Leibniz's formula. In it $\sum_j\|R_j-I_4\|$ is finite,
+so the products $Y_j$ converge by telescoping. Composition
+in \eqref{eq:frame-definition} and \eqref{eq:frame-symbols}
+gives $e^{(j)}\to e$ and $K_j\to\bD e$ through every fixed
+order. We can now sum the increments using
+\eqref{eq:frame-convolution} and pass the orientation and
+normalization to the limit. Time integration of
+\eqref{eq:frame-tail} uses Cauchy--Schwarz and
+$\int_J B_{>l}^2\,dt\to0$ by summability. No smallness of
+$\int_J B^2\,dt$ was used.
+\end{proof}
+
+\section{Two tests on smooth graphs}\label{sec:frame-tests}
+
+For the examples take $A_1>0$ and $0<q_1<1$ so the plane
+family contains the horizontal plane and small pure time tilts.
+
+\subsection{Realizing the data}\label{sec:frame-series}
+
+For completeness we give a short existence argument just for
+these tests. Take compatible slopes $q(0)=(F_1,\partial_x F_0)$
+supported in Fourier space in $|\xi|\le R$, $R\ge1$, with
+$\|q(0)\|_{H^r}=\eta$ small, $r=1+\gamma$. The constant matrices
+$A^i(0)$ in \eqref{eq:frame-solved} are symmetric. The linear
+group is therefore unitary in $H^r$ by Fourier transformation.
+The remaining terms have convergent expansions in the slope,
+starting at degree two, with one spatial derivative and a sum
+of absolute coefficients at degree $m'$ bounded by $C^{m'}$.
+This follows by expanding the rational coefficients at zero.
+The $H^r$ product bound follows by putting the Fourier weight
+on either factor in the convolution and using
+$\|\widehat h\|_1\lesssim\|h\|_{H^r}$ for $r>3/2$.
+
+Let $v_1$ be the linear solution. For $n\ge2$ integrate the
+degree $n$ products of earlier terms with the linear group and
+zero data. Inductively,
+\begin{equation}\label{eq:frame-series}
+ \operatorname{supp}\widehat v_n(t)\subset\{|\xi|\le R n\},\qquad
+ \|v_n(t)\|_{H^r}\le\eta\,2^{1-n} n^{-2}\exp(Rn|t|).
+\end{equation}
+The supports add. For positive $n_i$ summing to $n$, the
+derivative costs at most $Rn$, canceled by integrating the
+exponential. The sum of $\prod_i n_i^{-2}$ over compositions
+of length $m'$ is at most $C_1^{m'-1}n^{-2}$, by splitting
+the two-factor sum at $n/2$ and iterating. Including the
+algebra constant in $C$, the induction closes when
+$\sum_{m'\ge2} C^{m'}(2C_1\eta)^{m'-1}\le1$.
+
+For $R|t|\le(\log 2)/2$ the series converges at every spatial
+Sobolev order by the support bound. Absolute convergence
+in the integral equation gives a solution, smooth in time
+by the solved rows. Integrating its time component from
+$F_0$ recovers $F$ with $dF=q$ by the mixed rows.
+The slope bound is $O(\eta)$, so the graph stays timelike
+and either half interval has zero as a face.
+
+\subsection{Two high inputs produce a low time derivative}\label{sec:frame-high}
+
+Take an admissible purely temporal plane with $0<|p_0|<1$, so
+$\ell=(\kappa,0,0,0)$, $\kappa\ne0$. Let $\psi$ be real
+Schwartz with $\psi(0)=1$ and Fourier support in $|\xi|<1/4$.
+Take initial data
+\[
+ V=a\psi(x)\cos(\lambda x_1),\qquad
+ F_1=V,\quad F_0=V/\lambda,\quad
+ a=c\lambda^{-1-\gamma},\qquad\lambda\ge8
+\]
+with fixed small $c>0$. The slope has $H^{1+\gamma}$ size
+$O(c)$ and $s_0=0$ on this face. Expanding the inverse in
+\eqref{eq:frame-metric} gives $H_q^{00}=-1-2\kappa V+O(a^2)$,
+$H_q^{0i}=\kappa\partial_i V/\lambda+O(a^2)$ and
+$H_q^{ij}=\delta^{ij}+O(a^2)$. Thus \eqref{eq:frame-solved} yields
+\[
+ \partial_t q_{\rm t}=\lambda^{-1}\Delta_x V+
+ \frac{2\kappa}{\lambda}(|\partial_x V|^2-V\Delta_x V)
+       +O(\lambda a^3).
+\]
+The parenthesis is $a^2\lambda^2\psi^2+O(a^2)$ in supremum.
+The ball kills the linear term and passes $\psi^2$, so
+\[
+ \partial_t(s_0)_{\rm t}
+   =2\kappa\lambda a^2\psi^2+O(a^2/\lambda+\lambda a^3).
+\]
+This excludes applying the solved equation directly to $s_0$.
+It agrees with \eqref{eq:frame-main} since $\Lambda_0$ is
+comparable to $a$ and $\lambda a\le c$.
+
+\subsection{Why the mixed term is needed}\label{sec:frame-mixed}
+
+Now take $p=0$, $F_0=A f$ and
+$F_1=\epsilon\psi(x)\cos(\lambda x_1)$ with the same $\psi$.
+Here $f$ is a real even Schwartz function supported in Fourier
+space in the unit ball, with $\partial_{11} f(0)=1$.
+An even nonnegative Fourier bump times a suitable constant
+gives such an $f$. Take $A>0$ and $\epsilon>0$ with
+$A+\epsilon\lambda^{1+\gamma}$ small. At time zero $s_0$ is
+purely spatial and every subsequent $q_j$ is purely temporal.
+The map $Y_0$ preserves the splitting into space and time,
+and $R_j$ fixes every spatial vector for $j>0$. Thus all
+spatial columns of $Y_j$ equal those of $Y_0$. Since $G_0$
+is block diagonal and $w\circ Y_-$ in each later Gram
+increment vanishes on spatial vectors, only the time block
+changes. Consequently the spatial columns of $e$ and
+$e^{(0)}$ agree on the entire face, as do their spatial
+partial derivatives.
+
+At the origin their common first spatial column is $\partial_1$.
+There $U_{s_0}=0$ and $U_q=-\epsilon(1-\epsilon^2)^{-1}\partial_t$.
+The connection term in \eqref{eq:frame-symbols} therefore gives
+\begin{equation}\label{eq:frame-witness}
+ (\bD_1 e_1-\bD^{s_0}_1 e^{(0)}_1)(0,0)
+       =-\frac{A\epsilon}{1-\epsilon^2}\,\partial_t .
+\end{equation}
+Only boundedly many high blocks at $\mu_j\simeq\lambda$
+occur on the face. Reconstruction and the uniform kernel
+bounds give $\sum_{j>0}d_j\simeq\epsilon$, whence
+$B_{>0}^2\simeq\lambda\epsilon^2$. Fixing $\lambda$ and
+sending $\epsilon$ to zero excludes a bound by $C B_{>0}^2$.
+Taking $\epsilon=A\lambda^{-3}$ instead and letting
+$\lambda$ grow realizes the order $A\epsilon$ of the mixed
+term in \eqref{eq:frame-tail} even at large separation.
+
+\begin{remark}
+The frame estimate uses a first time derivative. Differentiating
+a truncated Codazzi source also produces $\partial_t^2 s_j$.
+Its low spatial output needs a separate estimate. No claim
+about the unweighted $s=8/3$ Cauchy problem follows from the
+endpoint range of the frame lemma.
+\end{remark}
+\end{document}

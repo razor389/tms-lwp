@@ -1,0 +1,166 @@
+\lecture{From scalar inputs to spatial outputs}
+
+\subsection{What is being localized?}
+
+On flat space a wave with frequency $\lambda$ at time zero stays at that frequency. There is little reason there to distinguish a projection on the data from one on the observed wave. With a variable phase the distinction is unavoidable. Even $e^{i\lambda(x+\eta\sin x)}$ contains many spatial frequencies when $\eta\ne0$. A bound for waves built from an annulus of inputs does not yet estimate a spatial annulus of an arbitrary one-form.
+
+Here is the precise bridge sought in \paper{Proposition 7.1}. Under the short interval hypotheses of Lecture 3, let $K\subset I$ be a closed interval, $D\subset K$ a measurable set, $Q_\lambda$ a smooth spatial multiplier supported in a fixed rescaled annulus and $G$ a locally $C^1$ one-form. Set
+\[
+ \mathcal E_K(G)=\sup_{t\in K}\|G(t)\|_2+
+                  \|\mathcal LG\|_{L^1_K L^2_x}<\infty .
+\]
+The desired estimate \paper{(7.1)} is
+\[
+ \|Q_\lambda G\|_{L^p_D L^b_x}\lesssim W_p(|D|)\mathcal E_K(G),
+ \qquad (p,b)=(2,\infty),(3,6).
+\]
+The forcing is measured on the entire interval $K$. A source acting during a gap in $D$ can create a wave seen later in $D$. The projector is on the left. Nothing on the right requires $G$ to be frequency localized.
+
+\textbf{Check the cost on a very short set.} If $d=|D|\le\lambda^{-1}$, the observation lasts at most one period up to a fixed factor. At every time the projected form is band limited, so Bernstein alone gives
+\[
+ \begin{aligned}
+ \|Q_\lambda G\|_{L^2_D L^\infty_x}
+     &\lesssim d^{1/2}\lambda^{3/2}\sup_K\|G\|_2,\\
+ \|Q_\lambda G\|_{L^3_D L^6_x}
+     &\lesssim d^{1/3}\lambda\sup_K\|G\|_2 .
+ \end{aligned}
+\]
+These are exactly the sizes $W_2(d),W_3(d)$ since $\log(1+\lambda d)\simeq\lambda d$ in this range. For $d\gg\lambda^{-1}$ the second bound overshoots by $(\lambda d)^{1/3}$. The long pieces are where comparison with a dispersing wave earns its keep.
+
+\diagram{transfer}{Three contributions to an observed spatial frequency. The wave itself disperses. Its difference from the average is estimated by a small multiple of the quantity being proved. The trace recovery error is estimated directly after projection.}
+
+Why not apply $\mathcal L$ directly to $P_jG$? In frame components the principal part differentiates along the vector fields $e_a$. Commuting a spatial kernel past $e_a^\mu\partial_\mu$ encounters differences of the coordinate coefficients and a derivative. The full frame estimate controls $\bD e$, whereas here a coordinate derivative of $e$ can cost a derivative of the slope. The paper introduces a spacetime average for which the commutator naturally sees the tangential part of the ambient derivative.
+
+\subsection{A convolution that moves with the frame}
+
+Start with a flat convolution kernel $k(P,R)=r^{-4}K((R-P)/r)$, $r=\lambda^{-1}$. Translating both arguments by the same vector has zero derivative. This elementary identity explains the simultaneous derivative in \paper{(6.4)}. On the graph the direction at each endpoint should be its own frame vector. How should we compare two displacements?
+
+Let $P=(t,x)$ and $R=P+h$ with $h=(\tau,z)$, now a displacement. Write $X$ for the ambient immersion. At $P$ take $v=S_jq(P)$, the intermediate frame $\widehat e=e^{(j)}(P)$ from Lecture 2, and $\pi^{(j)}(P)$ for the components of ambient projection onto that tangent plane in the lifted frame. Define
+\[
+ \theta=r^{-1}\pi^{(j)}(P)\big(X(R)-X(P)\big),\qquad
+ \epsilon_F=F(R)-F(P)-v(h).
+\]
+Using the vertical decomposition again gives \paper{(6.1)},
+\[
+ X(R)-X(P)=E_v(h+U_v\epsilon_F)+a_v\nu_v\epsilon_F .
+\]
+Why project the chord? The first order part $E_vh$ is tangent. Only the Taylor error contributes to its normal part. A derivative of the lifted frame can be large in the normal direction, but now it is paired with a much smaller quantity.
+
+\diagram{chord}{A spatial section in the special case of a horizontal frozen plane. The green arrow gives the displacement used by the averaging kernel. The vertical component is precisely the part that can pair with a normal derivative. At a nonzero frozen slope the decomposition uses ambient Lorentzian projection.}
+
+Write $\bar e_b=E_q e_b$ for the full lifted frame vector. The product rule for $J_b=e_b^P+e_b^R$ gives the precise split
+\[
+ \begin{aligned}
+ J_b(r\theta)
+   &=(e_b\pi^{(j)})(P)\big(X(R)-X(P)\big)\\
+   &\quad+\pi^{(j)}(P)\big(\bar e_b(R)-\bar e_b(P)\big).
+ \end{aligned}
+\]
+In the first line the basis moves while the chord is held fixed. In the second the endpoints move while the basis is held fixed. A useful test is an affine graph. Its frame is constant and both endpoints have the same velocity, so each line vanishes separately.
+
+Here is the power count. Write $\overline B(t)$ for $r^{-1}$ times the integral of $B$ over $I\cap[t-Cr,t+Cr]$ for fixed large $C$. At spatial frequency $r^{-1}$ the slope tail is bounded by $\sqrt r B$ and the differentiated low slope by $r^{-1/2}B$, by \paper{(5.5)} and \paper{(5.7)}. Integrate along a time segment at $x$, then a spatial segment at $t'=t+\tau$. Over displacements of size $O(r)$ this gives
+\[
+ |\epsilon_F|\lesssim r^{3/2}\big(\overline B(t)+B(t')\big).
+\]
+The normal derivative of the partial frame costs $r^{-1/2}B(t)$. After multiplication the power is $r$. The tangential derivative already costs $B(t)^2$ and is paired with a chord of size $r$. Both terms can pay for the $r^{-1}$ in the definition of $\theta$.
+
+There is also a change of the endpoint vectors themselves. Each late frame increment is normal to its own plane up to a quadratic error from orthonormalization. Projection at $P$ therefore gains the difference of the normals. One $\sqrt r$ comes from summing the slope tail and another from this change of plane. Keeping both endpoint tails gives, on the support of a fixed smooth profile,
+\[
+ |(e_b^P+e_b^R)(r^{-4}K(\theta))|
+ \lesssim_K r^{-4}\big(B(t)^2+B(t')^2+\overline{B^2}(t)\big).
+\]
+This is the key commutator bound to check in §6. The right side can be integrated against a box of spacetime volume $O(r^4)$ and then in time.
+
+To see where the simultaneous derivative occurs, write $k_K=r^{-4}K(\theta)$ and $B_K f(P)=\int k_K f(R)\,dV_{\bg}(R)$. For a profile supported strictly inside the integration interval, integrate by parts in $R$ against $dV_{\bg}(R)=\varrho(R)\,dR$,
+\[
+ [e_b,B_K]f(P)=\int \big(J_b k_K+k_K(\Div_{\bg}e_b)(R)\big)
+                          f(R)\,dV_{\bg}(R).
+\]
+The plus sign comes from subtracting the integrated derivative. The extra divergence costs $B(t')^2$ by the covariant frame estimate. A flat zero-mean profile can acquire a small mass in the curved measure. With a fixed unit bump $\kappa$ on the same time side, the combination
+\[
+ \mathcal T_j[K]=B_K-\frac{B_K1}{B_\kappa1}B_\kappa
+\]
+annihilates constants exactly. The Jacobian identity \paper{(6.2)} makes $B_\kappa1$ bounded below. Profiles look ahead on the first half of the interval and back on the second, so all evaluations remain in the interval. Very short intervals will be treated directly.
+
+\subsection{Recovering a trace from an average}
+
+An average in spacetime could erase the value on a particular slice. The recovery in \paper{Lemma 6.2} uses the differential equations. To see how, freeze the frame and first use Minkowski coordinates. For components $w_a$, put $D'=\partial^c w_c$ and $C'_{da}=\partial_d w_a-\partial_a w_d$. Constant derivatives commute, hence
+\[
+ \square_m w_a=\partial_a D'+\partial^d C'_{da}.
+\]
+A wave test now moves the extra derivative onto a known kernel. Let $\psi$ be a smooth compactly supported spatial profile of mean zero. In dimensionless time $\tau$ solve the flat wave equation with displacement zero and velocity $-\psi$. Denote the solution by $V$. With $\chi_0=1$ near zero and compactly supported, put $W={\bf1}_{\tau>0}\chi_0 V$. Then
+\[
+ \square_m W=\delta_0(\tau)\psi-\Psi ,
+\]
+where $\Psi$ is smooth and supported away from zero. The positive sign comes from $\square_m=-\partial_\tau^2+\Delta$ and the velocity jump $-\psi$. Testing the equation for $w_a$ at scale $r$ gives a spatial convolution on the left, a spacetime average on the right, and an error with one power of $r$ multiplying the divergence and curl.
+
+The actual frozen frame includes a lapse and shift. The paper uses both time directions in \paper{(6.10)} and tests with $\varrho(R)$ times the components. Expanding the derivative of that product in \paper{(6.12)} turns the coefficient error into a divergence plus a controlled frame term. Integrating by parts also encounters the jump of the differentiated kernel at the middle slice. Omitting it changes the recovery formula.
+
+Denote the resulting averaged form by $G_{K_{\widehat e}}$, obtained by applying $\mathcal T_j$ to frame components and reconstructing with the dual frame. For fixed profile and $r\le c_*|K|$, the scale of \paper{(6.9)} on either half $K'$ is
+\[
+ \|P_r^\psi G-\varrho^{-1}G_{K_{\widehat e}}\|_{L^2_{K'}L^2_x}
+ \lesssim \sqrt r\big(\|\mathcal LG\|_{L^1_KL^2_x}
+            +\sqrt{\mathcal I_{1/2}(K)}\sup_K\|G\|_2\big).
+\]
+Here $P_r^\psi$ is spatial convolution at scale $r$. The $\sqrt r$ matters. Projecting this error to frequency $\lambda$ costs $\lambda^{3/2}$ from $L^2_x$ to $L^\infty_x$, leaving just $\lambda$. That fits $W_2$ for observation times at least a wavelength long.
+
+\subsection{Choosing a scalar wave at one good time}
+
+There are two reductions in §7. A compactly supported mean-zero convolution approximates a multiplier equal to one on the target band. An $L^1$ kernel error less than $1/4$ is absorbed by commuting the spatial convolutions. Next expand the frozen profile smoothly in the entries of $\widehat e$. The fixed profile at the identity gives the main averaged form $G_*$. The other profiles enter with small coefficients or commutators as in \paper{(7.5)}--\paper{(7.8)}. This allows the same output $Q_\lambda$ to be used at each step.
+
+Partition $K$ into at most $1+\kappa_0^{-1}$ pieces on which the integrated forcing is at most $\kappa_0\mathcal E_K(G)$. On a long half-piece $J'$ choose $s_1$ where the spatial curl of $G_*$ is bounded by its time average. Let $H=G_*(s_1)$. For the orthogonal data projection $\Pi$ to $\mathcal B=\{a_0\lambda\le|\xi|\le A_0\lambda\}$ put
+\[
+ w_1=\Pi H_0,\qquad
+ \widehat w_0=-i{\bf1}_{\mathcal B}|\xi|^{-2}\xi^i\widehat H_i .
+\]
+This just projects the spatial part onto the line spanned by $\xi$. By Plancherel the discarded part inside the band has squared norm
+\[
+ \|\Pi H_{\rm sp}-d_x w_0\|_2^2
+ =\int_{\mathcal B}\frac{\sum_{i<l}|\xi_i\widehat H_l-\xi_l\widehat H_i|^2}
+                            {|\xi|^2}\,d\xi .
+\]
+Thus the cost from the time average is divided by $a_0\lambda|J'|$, which is at least one by the long-piece condition. Short pieces are handled by Bernstein. This is where we need freedom to prescribe Cauchy data at $s_1$ rather than the optical anchor $t_*$.
+
+The even flat profile has zero spatial integral at every time, so its Fourier multiplier vanishes quadratically at zero. This explains both bounds in \paper{(7.9)}. The complement, including the low ball, costs $O(\varepsilon+a_0^2+A_0^{-2})\mathcal E_K(G)$. Inside the band the two weights $(\lambda/|D_x|)^m$, $m=1,2$, cost $O(1+\varepsilon/a_0^m)\mathcal E_K(G)$. These are exactly the weights needed for the potential and the trace inverse in \paper{(3.7)}. The sharp projection is on the prescribed data. The scalar input still uses a smooth cutoff equal to one on that band.
+
+Compare $G_*$ with $d\psi_f$ from those data. The energy inequality of Lecture 2 controls the difference by its full initial error and the integral of $\mathcal LG_*-(\wave\psi_f,0)$. Small energy alone does not yield the desired spacetime bound. Instead take the supremum $\mathfrak S$ of the ratio in \paper{(7.1)} for this fixed graph, frequency and output, over all eligible intervals, observation sets and forms. Bernstein makes it finite at fixed frequency. Apply that same ratio to the difference, and use dispersion directly on the wave. The resulting inequality has the form
+\[
+ \mathfrak S\le C_{\psi,a_0,A_0,\chi}\kappa_0^{-1/p}
+ + C_\psi\kappa_0^{-1/p}
+ \big(\kappa_0+a_0^2+A_0^{-2}+(1+C_\chi)(\varepsilon+\delta)\big)\mathfrak S .
+\]
+Choose $\kappa_0$ small, then $a_0^2,A_0^{-2}\le\kappa_0$, then the smooth cutoff, and finally $\varepsilon,\delta$ small enough that the last coefficient is below $1/2$. The order would fail if $C_\psi$ depended on the band endpoints. This is the reason to track both inverse weights.
+
+\subsection{Where the three quarters of a derivative enter}
+
+For an arbitrary form (7.1) sees the full energy. For $\Theta[e]=(\Theta(e_a,e_b))$ we can do better on the mean-zero averages. Subtract the value at the center. A spatial translation by $z$ has the bound
+\[
+ \|U(\cdot+z)-U\|_2\lesssim |z|^{3/4}\|U\|_{\dot H^{3/4}},
+\]
+by $|e^{iz\cdot\xi}-1|\lesssim|z|^{3/4}|\xi|^{3/4}$. This individual bound alone would give the same upper bound at every scale after weighting. To sum squares we need to remember which input scales pay for each translation.
+
+For $\gamma=3/4$, let $A_k=2^{\gamma k}\|P_kU\|_2$ on a fixed slice. At $|z|\le2^{-j}$ use a derivative on a low input and the triangle inequality on a high input. This gives
+\[
+ 2^{\gamma j}\|U(\cdot+z)-U\|_2
+ \lesssim\sum_{k\ge0}2^{\gamma(j-k)}\min(1,2^{k-j})A_k .
+\]
+For $k\le j$ the coefficient is $2^{-(1-\gamma)(j-k)}$. For $k>j$ it is $2^{-\gamma(k-j)}$. Both tails are summable, so the output sequence has $\ell^2$ norm controlled by that of $A$. This small calculation is worth remembering for the thin profiles in Lecture 5.
+
+The actual translations include time. \paper{Lemma 5.5} supplies the nearby-time version, and \paper{Lemma 5.4} gives the corresponding integrated translation estimate for the source. After weighting by $r^{-3/4}$, the nearby-time bounds in \paper{(5.16)} are square summable at a common comparison time. This avoids interchanging a supremum with a square sum.
+
+Using these bounds in \paper{(6.5)} and the second recovery estimate in \paper{(6.9)} gives the factor $r^{3/4}$ in \paper{(7.11)}. Passing back to coordinate components also requires the commutators in \paper{(7.12)}. Thus for $U=\Theta$ or $\partial_i q$ with $i$ spatial, on an observation set $D\subset I$ of measure $d$, \paper{Lemma 7.2} gives
+\[
+ \begin{aligned}
+ \|P_jU\|_{L^2_D L^\infty_x}&\lesssim\varepsilon\lambda^{1/4}
+                                  \sqrt{\log(1+\lambda d)},\\
+ \|P_jU\|_{L^3_D L^6_x}&\lesssim\varepsilon\lambda^{-1/12}
+                                \min(1,(\lambda d)^{1/3}).
+ \end{aligned}
+\]
+These are the prices anticipated in Lecture 3. We must still count how many times we pay them.
+
+\problem{How can a compactly supported average detect an entire annulus?}
+Let $\kappa$ be a smooth even nonnegative bump of mass one supported in $|x|<1/4$. Set $\psi=-\Delta\kappa$. Show why $P_j$ can be factored through $P_r^\psi$ at $r=2^{-j}$, $j\ge1$.
+
+\solution
+The convolution symbol at unit scale is $|\xi|^2\int\cos(x\cdot\xi)\kappa(x)\,dx$. For $1/2\le|\xi|\le2$ it is at least $|\xi|^2\cos(1/2)>0$. Divide the annular symbol by this expression on a neighborhood of its support to obtain a smooth multiplier with a uniformly integrable rescaled kernel. The zero at $\xi=0$ is useful for cancellation and prevents this argument at the bottom block.

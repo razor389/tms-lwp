@@ -1,0 +1,25 @@
+\overview{Three uses of one geometric idea}
+
+A smooth wave travels at a speed determined by the slope of the graph. To estimate an oscillation of wavelength $\lambda^{-1}$, we might freeze the slope at its average in a small region. The dilemma is that a tiny error in speed can shift a crest by a whole wavelength. Following the exact slope instead would require controlling its rapidly changing derivatives. At the regularity of this paper the slope has only a quarter of a derivative beyond the threshold for continuity.
+
+The graph has a useful feature. All its tangent spaces sit in the same flat ambient space. A vector tangent here can be compared with one tangent there by projecting along a unit normal. If $\nu$ is spacelike and unit, write $\Pi_\nu V=V-\bar m(V,\nu)\nu$. Then
+\[
+ \bar m(\Pi_\nu V,\Pi_\nu V)=\bar m(V,V)-\bar m(V,\nu)^2.
+\]
+When $V$ is almost tangent, the change in its squared length is quadratic in the mismatch. This elementary observation guides three different calculations.
+
+\textbf{A basis for measuring bending.} Add the frequencies of the slope one at a time. Project the old basis onto each successive tangent plane. Its inner products change only quadratically. When the new basis is differentiated, the worst single derivative cancels against the connection. Lecture 2 explains why this makes the equations for bending close to scalar wave equations.
+
+\textbf{A phase for a travelling wave.} First follow rays on a smoother graph. Project a null ray onto the actual tangent plane. The error in nullness is a square. The resulting covector need not be the differential of a phase, so one corrects it again. Lecture 3 shows how an undifferentiated height helps control the new error.
+
+\textbf{An average for comparing the two.} Join two nearby graph points by a straight ambient chord. Its normal component measures the error in approximating the graph by a plane. When both ends move, that small error multiplies the large part of the derivative of the frame. Lecture 4 uses this to estimate a spatial frequency of the bending by scalar waves.
+
+The rest of the proof asks how long this comparison lasts and what can be recovered from it. Lecture 5 counts time intervals. Lecture 6 compares solutions, passes to rough data and assembles the local graphs. On a first reading, follow these three projections and the interval count before trying to reproduce the operator estimates.
+
+\subsection{How to follow the arrows}
+
+An arrow means the later step uses the earlier output. At a junction, cover one incoming arrow and ask which term in the conclusion would lose its estimate. For instance, the scalar branch can predict where a wave goes. The frame branch tells us why one of those waves can represent a piece of the bending in the first place.
+
+\diagram{route}{The main dependencies in the review draft. Follow both branches to the spatial estimate in §7. Proposition 5.1 is announced in §5 and proved at the end of §8.}
+
+There is an important change of quantifiers at §9. Before that point the question is what must hold \emph{if} a smooth solution exists on an interval and stays small there. After that point the question is whether every datum in a specified family produces such a solution for a common time. The first statement prevents a first exit in the second argument.

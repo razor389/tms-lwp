@@ -1,0 +1,1164 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{../../tex/krs}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Sharp stability for timelike minimal graphs in three space dimensions}}
+\theoremstyle{plain}
+\newtheorem{theorem}[lemma]{Theorem}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\title{Sharp stability for timelike minimal graphs in three space dimensions}
+\author{}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the physical Cauchy flow of a timelike minimal graph we
+prove Lipschitz dependence one derivative below the controlled
+slope regularity. The comparison takes the time supremum
+separately in every spatial frequency band. We remove the
+highest derivatives in the Jacobi potential by pairing the
+exact unit normal with normals of truncated graphs. We then
+localize the comparison by grouping spatially separated traces.
+This preserves the additional sixth-power frequency sum at
+height order $8/3$. Compact data agreeing locally with tilted
+null waves show the sharp derivative loss.
+\end{abstract}
+
+\section{The stability statement}\label{sec:st-data}
+
+Use $X=(\tau,z)\in\mathbb R^{1+3}$,
+$m=\operatorname{diag}(-1,1,1,1)$ and $P=d_X\phi$.
+Consider the solutions of
+\begin{equation}\label{eq:st-graph}
+ \begin{aligned}
+ \partial_\alpha(Q(P)^{-1/2}m^{\alpha\beta}P_\beta)&=0,\qquad
+ Q(P)=1+m^{-1}(P,P)>0,\\
+ (\phi,\partial_\tau\phi)|_{\tau=0}&=(\phi_0,\phi_1),\qquad
+ G=(\phi_1,\partial_z\phi_0).
+ \end{aligned}
+\end{equation}
+We use the \href{flow.tex}{physical flow, Lemma 1},
+also stated in the \href{overview.tex}{overview, Theorem 1}.
+This supplement uses its construction and uniqueness.
+Neither requires the estimates proved here.
+
+Fix finite $s\ge8/3$, $r=\min(s-1,7/4)$,
+$\gamma=r-1$, $\Delta=\gamma-2/3$, $\rho=r-3/2$.
+Take $\mu_j=2^j$, $\mathsf S_j=\chi(-\mathrm i\partial_z/\mu_j)$
+for a smooth real even cutoff equal to one on the unit ball
+and zero outside the ball of radius two.
+Set $\mathsf S_{-1}=0$, $P_j=\mathsf S_j-\mathsf S_{j-1}$
+for $j\ge0$. Include $P_0$ throughout. For any order $b$
+and compact time interval $J$ define
+\begin{equation}\label{eq:st-path}
+ \begin{aligned}
+ d_j^b(f;J)&=\mu_j^b\sup_J\|P_jf\|_2,\qquad \varpi_j=\sqrt{1+j},\\
+ \|c\|_{\mathcal S}&=\|c\|_{\ell^2}
+       +1_{\{\Delta=0\}}\|(\varpi_jc_j)_j\|_{\ell^6},\\
+ \|f\|_{X_b(J)}&=\|d^b(f;J)\|_{\ell^2},\qquad
+ \|f\|_{Y_b[J]}=\|d^b(f;J)\|_{\mathcal S}.
+ \end{aligned}
+\end{equation}
+Omit the supremum on traces and write $Y_b$. The switch in
+$\mathcal S$ depends on $r$ even for a lower order $b$.
+Use positive component norms with Lebesgue measure in the
+displayed coordinates on each slice and in time.
+
+\begin{theorem}\label{thm:st-main}
+Take two real data sets satisfying
+\begin{equation}\label{eq:st-data}
+ (\phi_0,\phi_1)\in H^s\times H^{s-1},\qquad
+ Q(G)\ge q_0>0,\qquad \|G\|_{Y_r}\le M .
+\end{equation}
+For a fixed dyadic $R=R(M,q_0,r)>0$ sufficiently small,
+let $J=[-R/2,R/2]$, $W=\phi^1-\phi^0$, $D_*=G^1-G^0$.
+Then
+\begin{equation}\label{eq:st-main}
+ \begin{aligned}
+ \|d_X W\|_{Y_\gamma[J]}&\le C\|D_*\|_{Y_\gamma},\\
+ \|W\|_{Y_{1+\gamma}[J]}&\le
+ C\big(\|P_0W(0)\|_2+\|D_*\|_{Y_\gamma}\big).
+ \end{aligned}
+\end{equation}
+At $\Delta=0$, for each $0<a<2/3$ one also has
+\begin{equation}\label{eq:st-lower}
+ \begin{aligned}
+ \|d_XW\|_{X_a(J)}&\le C_a\|D_*\|_{H^a},\\
+ \|W\|_{X_{1+a}(J)}
+ &\le C_a\big(\|P_0 W(0)\|_2+\|D_*\|_{H^a}\big).
+ \end{aligned}
+\end{equation}
+Constants allow $M,q_0,r$, the fixed profiles and, in
+\eqref{eq:st-lower}, $a$. They are independent of higher norms,
+spatial placement and restriction to a shorter observation interval.
+\end{theorem}
+
+At strict order the first line of \eqref{eq:st-main} uses
+$H^\gamma$ on the right up to equivalence. At equality the
+weight on the input is significant. Section 5 gives a weaker
+input for a square sum and Section 7 tests the loss.
+All claims for $s>11/4$ in Theorem 1 use $r=7/4$.
+
+\section{One plane and the free scalar}\label{sec:st-free}
+
+For $|p|\le A_1$, $Q_p=Q(p)\ge q_1>0$, write $p=(p_0,p')$,
+\begin{equation}\label{eq:st-chart}
+ \begin{aligned}
+ D_p&=(I_3+p'p'^T)^{1/2},\quad
+ n_p=\sqrt{Q_p}/\det D_p,\quad \beta_p=p_0D_p^{-2}p',\\
+ (t,x)&=C_p(\sigma,y)=(n_p\sigma,D_p(y+\beta_p\sigma)),\\
+ q&=dF,\quad P=p+C_p^Tq,\quad \ell=C_p^{-T}p,\quad
+ a_q=Q(P)^{-1/2},\\
+ \bg&=m+\ell\otimes q+q\otimes\ell+q\otimes q,\quad H=\bg^{-1}.
+ \end{aligned}
+\end{equation}
+Here $(\sigma,y)$ denotes physical coordinates after translation
+and a common dilation of all lengths and the height. In these
+coordinates the height is affine of slope $p$ plus $F\circ C_p$.
+The time slices are unchanged. In $(t,x)$ use
+\[
+ T=-nHdt,\quad n=(-H^{00})^{-1/2},\quad
+ \partial_t=nT+\beta_{\rm sh},\quad
+ dV_{\bg}=\sqrt{Q(P)/Q_p}\,dt\,dx=n\,dt\,d\mu_g .
+\]
+The inverse metric and shift, $n$ and $1/n$ are bounded
+uniformly on the small slope ball. The second form for the
+upward normal is $\Theta=a_q\partial q$ and
+$\mathbf\Gamma^\alpha_{\mu\nu}=(H(\ell+q))^\alpha\partial_\mu q_\nu$.
+Use \eqref{eq:st-path} in $x$.
+
+\begin{lemma}\label{lem:st-plane}
+Let $I=[-1,1]$ and
+$\epsilon_r=\sqrt\Delta$ if $\Delta>0$, $\epsilon_r=1$
+otherwise. Consider the small compatible solutions on this
+plane with $\|q(0)\|_{Y_r}\le c\epsilon_r$ for a sufficiently
+small uniform $c$. On a smooth such graph put
+$L_qv=\partial_\alpha(a_qH^{\alpha\beta}\partial_\beta v)$.
+For smooth Sobolev gradients $dv$ and for two constructed
+solutions on the same plane, respectively,
+\begin{equation}\label{eq:st-plane}
+ \begin{aligned}
+ \|dv\|_{Y_\gamma[I]}&\lesssim
+      \|dv(0)\|_{Y_\gamma}+\|L_qv\|_{L^1_I Y_\gamma},\\
+ \|q^1-q^0\|_{Y_\gamma[I]}&\lesssim
+      \|q^1(0)-q^0(0)\|_{Y_\gamma}.
+ \end{aligned}
+\end{equation}
+The second estimate includes the rough limits. Constants
+depend only on the plane bounds and profiles, uniformly in
+$\gamma$. At $\Delta=0$ both estimates hold also with
+$X_a$ on the left and $H^a$ on the right for $0<a<2/3$,
+with constants depending additionally on $a$.
+\end{lemma}
+
+We prove the lemma in Sections 2--5. Smooth gradients here
+have all derivatives continuous into every spatial Sobolev
+order. A single additive constant gives the $L^6$ representative
+of the height as in \href{jacobi.tex}{Jacobi forcing, Section 3}.
+By \href{construction.tex}{smooth construction, Lemma 4},
+\href{counting.tex}{counting, Lemma 3} and
+\href{completion.tex}{completion, Lemma 1}, the margin is
+$Q(P)\ge3Q_p/4$ and on each closed half $K$ of $I$,
+\begin{equation}\label{eq:st-sizes}
+ \begin{aligned}
+ E&=\|q\|_{Y_r[K]}+\|\partial q\|_{Y_\gamma[K]}
+           \lesssim c\epsilon_r,\\
+ b_j(t)&=\sqrt{\mu_j}\|P_jq(t)\|_\infty,\quad
+ B(t)=\|(b_j(t))_j\|_2,\quad b_*=\|B\|_{L^2_K}\lesssim c+c^3 .
+ \end{aligned}
+\end{equation}
+Indeed the strict mass contribution $\Delta^{-3}\|q(0)\|_{H^r}^6$
+is $O(c^6)$. All optical estimates below apply to this given
+graph.
+
+\subsection{The covariant Hessian}\label{sec:st-hessian}
+
+Put $A^{\alpha\beta}=H^{\alpha\beta}/H^{00}$ and
+$D=(H^{00})^{-1}\square_{\bg}=A^{\alpha\beta}\partial_{\alpha\beta}$
+by harmonicity. For a scalar $y$ put
+$Z_j(t)=\mu_j^{-1/2}\|P_jdy(t)\|_\infty$,
+$Z(t)=\|(Z_j(t))_j\|_2$. For $t_0\in K$ we claim
+\begin{equation}\label{eq:st-free}
+ \|dy\|_{Y_\gamma[K]}+\epsilon_r\|Z\|_{L^2_K}
+ \lesssim \|dy(t_0)\|_{Y_\gamma}+\|Dy\|_{L^1_KY_\gamma}.
+\end{equation}
+
+Start with $Dy=0$ and $E_i=\|dy(t_0)\|_{H^i}$ for $i=0,1$.
+The \href{current.tex}{one-form current, Lemma 1} gives
+$\sup_K\|dy\|_2\lesssim E_0$. With $M'=\bD dy$ use
+$G_{b,\alpha}=M'_{\alpha\beta}e_b^\beta$ for the orthonormal
+frame of \href{frame.tex}{the frame estimate, Lemma 1}.
+The covector commutator gives
+\begin{equation}\label{eq:st-hessian}
+ \begin{aligned}
+ \bD^\alpha G_{b,\alpha}
+  &=\mathbf{Ric}_{\beta}{}^\mu\partial_\mu y\,e_b^\beta+
+                 M'_{\alpha\beta}\bD^\alpha e_b^\beta,\\
+ (dG_b)_{\alpha\eta}
+  &=-\bR^\mu{}_{\beta\alpha\eta}\partial_\mu y\,e_b^\beta+
+             M'_{\eta\beta}\bD_\alpha e_b^\beta
+                  -M'_{\alpha\beta}\bD_\eta e_b^\beta .
+ \end{aligned}
+\end{equation}
+The curvature comes from Gauss, with
+$\mathbf{Ric}=-\Theta H\Theta$. The entire frame derivative
+costs $C B^2$. In the spatial rows the Christoffel symbols
+cost $C E$ in $L^3$ by Sobolev embedding. Absorb their
+product with $dy$ using $\|dy\|_6\lesssim\|\partial_xdy\|_2$.
+The trace equation gives the last row, so
+$\|M'\|_2\simeq\|\partial_xdy\|_2$.
+
+Let $U$ sum $\sup_K\|G_b\|_2$ and the $L^1_K L^2$ norms of
+the sources in \eqref{eq:st-hessian} over $b$. We need
+\begin{equation}\label{eq:st-triple}
+ \||\Theta|^2 |dy|\|_{L^1_K L^2}\lesssim E^2 U.
+\end{equation}
+Set $w_b=e_b y$, so $\partial_iw_b=G_{b,i}+dy(\bD_i e_b)$.
+For $\theta\in\{11,12,13\}/28$ put
+$V(\theta)=L^{1/\theta}_K L^{1/(1/2-\theta)}_x$.
+On an annulus $\lambda=\mu_j$ use
+\href{counting.tex}{counting, Section 3.1} on $G_b$ and
+invert the spatial derivative. The cost in $V(\theta)$
+is $C\lambda^{7\theta/3-1}U$. The inverted error on a slice
+costs
+\[
+ C\lambda^{3\theta-1}\min(1,\lambda^{-1}B^2)U .
+\]
+Indeed $\|\bD_i e_b\|_3\lesssim E$ by
+\href{higher.tex}{higher energy, Section 4}, and the
+supremum bound is $CB^2$. Use Bernstein from two and six
+respectively. The minimum costs $O(\lambda^{-\theta})$ in
+$L^{1/\theta}_K$. Thus the first bound holds for $P_jw_b$,
+also on the ball by the $L^6$ estimate.
+
+Use $|dy|\lesssim\sum_b|w_b|$. Expand the three factors
+$\Theta,\Theta,w_b$ at indices $i,l,j$. Start their time
+reciprocals at $(2,2,3)/7$, add $1/28$ at the lowest
+frequency and subtract it at the highest, breaking ties by
+position. Spatial reciprocals are one half minus the time
+reciprocals. The projected bounds in the proof of
+\href{jacobi.tex}{Jacobi forcing, Lemma 1} give
+$C\mu_i^{7\theta/3-\gamma}c_i$ for a graph row and likewise
+at $l$, with $\|c\|_{\ell^2}\lesssim E$ by the graph envelope.
+Thus each product costs at most
+$C c_i c_l 2^{-(\max(i,l,j)-\min(i,l,j))/12} U$.
+Summing in $j$ leaves a summable kernel in $i-l$.
+This proves \eqref{eq:st-triple}. The current on each column
+now gives $U\lesssim E_1+(E^2+b_*^2)U$. Hence $U\lesssim E_1$.
+
+\subsection{The squared observation}\label{sec:st-obs}
+
+For $j\ge1$ take the optimized cuts on $K$ of
+\href{counting.tex}{counting, Lemmas 1 and 2} at $\sigma=1/2$.
+These cuts and the \href{transfer.tex}{one-form transfer, Lemma 2}
+give
+\begin{equation}\label{eq:st-count}
+ \begin{aligned}
+ N_j&\lesssim 1+\lambda^{1/3}R'_j,\qquad
+       \|R'\|_{\ell^{3/2}}\lesssim b_*^{4/3},\\
+ \|P_jdy\|_{L^2_K L^\infty}
+   &\lesssim\lambda \varpi_j\sqrt{N_j}\min(E_0,\lambda^{-1}E_1).
+ \end{aligned}
+\end{equation}
+Indeed the same pieces work for $dy,G_b$ including both signs,
+the stationary modes and all inputs and returns. Sum squares
+in time on the original forms. This gives the $E_0$ estimate
+and the analogous bound for $G_b$ with $U$ in place of $E_0$.
+
+To gain $\lambda^{-1}$ recover $\partial_xdy$ from
+$G e^{-1}$ and $\mathbf\Gamma dy$, where $G$ here denotes
+the array of columns. The commutator $[P_j,e^{-1}]G$
+costs $C\lambda B U$ in supremum by the $B|h|^{1/2}$
+modulus of the frame at displacement $h$ and the kernel
+$L^2$ norm. By \eqref{eq:st-coeff} below,
+$\|P_l\mathbf\Gamma\|_\infty\lesssim\sqrt{\mu_l}B$.
+The part through $j+5$ times $dy$ costs $C\lambda BU$
+after projection from $L^6$. Above $j+5$ only indices of
+$dy$ within four of $l$ return. Their $L^2$ cost is
+$C\mu_l^{-1}U$, and
+$\lambda^{3/2}\sum_{l>j+5}\mu_l^{-1/2}\lesssim\lambda$.
+Take $L^2_K$ and invert the spatial derivative on the annulus.
+This proves \eqref{eq:st-count}. On the ball use $E_0$ directly.
+
+Apply $P_k$ to both Cauchy entries at $t_0$. The minimum
+in \eqref{eq:st-count} and the $L^\infty_K L^2$ cost on
+output $j$ are then at most
+$C\min(1,2^{k-j})\|P_kdy(t_0)\|_2$.
+Multiplying by $\mu_j^\gamma$ gives a convolution with
+decay exponents $\gamma,1-\gamma\ge1/4$. It preserves
+$\mathcal S$ since $\varpi_j/\varpi_k\le\sqrt{1+|j-k|}$.
+Consequently for some $d$ with
+$\|d\|_{\mathcal S}\lesssim\|dy(t_0)\|_{Y_\gamma}$,
+\begin{equation}\label{eq:st-observe}
+ \begin{aligned}
+ \mu_j^\gamma\sup_K\|P_jdy\|_2&\lesssim d_j,\\
+ \|Z_j\|_{L^2_K}
+ &\lesssim \varpi_j\big(\mu_j^{-1/6-\Delta}
+                     +\mu_j^{-\Delta}\sqrt{R'_j}\big)d_j .
+ \end{aligned}
+\end{equation}
+Take $R'_0=0$. At strict order use
+$\sup_j \varpi_j\mu_j^{-\Delta}\lesssim\Delta^{-1/2}$.
+At equality use $\|\sqrt{R'}\|_{\ell^3}\|(\varpi_jd_j)_j\|_{\ell^6}$.
+Initial truncations converge by the order zero energy and
+Bernstein on each fixed output.
+
+For $Dy=f$ integrate homogeneous waves with height zero and
+velocity $f(\tau')$ at $\tau'$, oriented from $t_0$ to $t$.
+The time coefficient is $A^{00}=1$ and the moving endpoint
+has zero height. Bound the restriction of each impulse by
+its estimate on all of $K$ before applying Minkowski.
+This proves \eqref{eq:st-free} with the indicated outer $L^1$.
+
+For clarity, smooth solvability used here follows from the
+symmetric system of \href{construction.tex}{smooth construction,
+Sections 1 and 2} with $q$ prescribed and bottom equations
+$\partial_t z_i=\partial_i z_0$. Conjugate by the square
+root of the positive time matrix. The spatial principal matrices
+are symmetric with bounded derivatives on the fixed smooth
+graph. Put real even low cutoffs at $2^N$ on both sides of the
+spatial operator. Successive integrals converge by the exponential
+series at each cutoff. Energy through $m$ spatial derivatives
+is uniform in $N$ by self-adjointness of the cutoff, integration
+by parts and the product rule. In $H^m$ the defect in the uncut
+equation is $O(2^{-N})$ by the uniform $H^{m+2}$ bound.
+Apply the uncut energy to differences. The bottom equations
+recover the height, and uniqueness and short-time integration
+give continuity in the starting time. This justifies the
+impulse formula, also for the vertical equation after division
+by $a_qH^{00}$ with its smooth lower terms. These fixed-graph
+constants play no role in \eqref{eq:st-free}.
+
+\section{Products and spatial commutation}\label{sec:st-products}
+
+We record the estimates needed to change unknown. Put
+$\sigma_0=19/12$, $\rho_0=r-\sigma_0\ge1/12$,
+$w_j=1$ if $\Delta>0$ and $w_j=\varpi_j$ otherwise. In this
+section $q_j=P_jq$, $\lambda=\mu_j$ and
+\[
+ B_j=\sum_{k\ge0}2^{-|j-k|/16}b_k,\qquad
+ \|(B_j)_j\|_2\lesssim B .
+\]
+For $b=\gamma,r$ the tame estimate for $Y_b$ is
+\[
+ \|fg\|_{Y_b}\lesssim
+ \|f\|_\infty\|g\|_{Y_b}+\|g\|_\infty\|f\|_{Y_b}.
+\]
+Also $H^{\sigma_0}$ multiplies $Y_\gamma$. Both rules hold
+on paths with block suprema, using $X_{\sigma_0}$ for the
+multiplier. Telescope products of low cutoffs. An increment
+at $j$ contributes only at $k\le j+C$ with summable kernel
+$2^{b(k-j)}$. For the multiplier in the higher band, the
+other lower sum costs at most
+$C\mu_j^{3/2-\gamma}\|g\|_{Y_\gamma}$ in supremum. The
+remaining $\mu_j^{3/2-\sigma_0}$ is summable even with $w_j$.
+The reverse ordering uses the bounded multiplier supremum.
+A scalar $y$ with the chosen representative multiplies
+$Y_\gamma$ at cost $C\|dy\|_{Y_\gamma}$. Its upper bands
+give $H^{\sigma_0}$ and its ball is bounded by convolution
+from $L^6$, with finite overlap on high products.
+
+Smooth coefficients of $q,\mathsf S_jq$, after subtracting
+their constant part, cost $CE$ in $Y_r[K]$ and after any
+first derivative in $Y_\gamma[K]$, uniformly in $j$.
+Telescope the input cutoffs simultaneously. The increment
+at $k$ costs $C\mu_k^a\|P_kq\|_2$ after $a\le3$ spatial
+derivatives by Bernstein on the lower factors. This gives
+additional decay $2^{-(3-r)(l-k)}$ for $l>k$. Use the
+multiplier rule after a time derivative. The same composition
+argument holds in $H^{\sigma_0}$.
+
+For such a coefficient $C$ including its constant part, put
+$F'=\partial q$. We will use
+\begin{equation}\label{eq:st-coeff}
+ \|P_l(CF',C\mathsf S_jF')\|_\infty
+ \lesssim\sqrt{\mu_l} B_l .
+\end{equation}
+The spatial difference of $C$ at $h$ is bounded by a
+constant times $\sum_k\min(1,\mu_k|h|)\|q_k\|_\infty$.
+In the commutator kernel of $P_l$ this gives
+$C'\sqrt{\mu_l}B_l$ in $L^{3/2}$, to pair with
+$\|F'\|_3\lesssim E$. Apply first to the spatial
+derivatives in the solved time row of the graph, which
+gives the bound for $P_l\partial_t q$. A cutoff on $F'$
+costs a bounded convolution on each block. Commuting
+again proves \eqref{eq:st-coeff}. On annuli the same difference
+gives $\|P_l C\|_\infty\lesssim\mu_l^{-1/2} B_l$.
+
+For $R'=P_j$ or $\mathsf S_j$ and $M_y=\|dy(t)\|_{Y_\gamma}$,
+\begin{equation}\label{eq:st-commute}
+ \|[D,R']y\|_{Y_\gamma}
+ \lesssim\sqrt\lambda\,(B M_y+E Z).
+\end{equation}
+Each term has the form $[A,R']\partial_i dy$ with a spatial
+index $i$, because $A^{00}=1$. With the coefficient through
+$j+4$ only $dy$ through $j+9$ contributes. The kernel moment
+and \eqref{eq:st-coeff} give an $L^2$ cost
+$C\lambda^{-1/2} B\|\partial_x\mathsf S_{j+9}dy\|_2$.
+The last norm is at most $C\lambda^{1-\gamma}M_y/w_j$.
+For output below $j+C$, passage to $Y_\gamma$ costs at
+most $C\lambda^\gamma w_j$.
+
+For coefficient indices $l>j+4$ inside the projection only
+comparable indices return. The bound is
+\[
+ C\lambda^\gamma w_j B M_y
+       \sum_{l>j+4}\mu_l^{1/2-\gamma}/w_l
+ \lesssim\sqrt\lambda B M_y .
+\]
+Outside the projection put the $l$ coefficient in $L^2$ at
+cost $CE\mu_l^{-r}/w_l$. Use
+$\|\partial_i R' dy\|_\infty\lesssim\lambda^{3/2}Z$ and sum
+$\mu_l^{-1}$ after weighting. This proves \eqref{eq:st-commute}
+also at zero. For $y=q_\alpha$, \eqref{eq:st-coeff} yields
+$Z\lesssim B$, so the cost is $O(\sqrt\lambda BE)$.
+
+\section{Pairing the two normals}\label{sec:st-normal}
+
+For the momentum in the chart,
+$\pi=-a_qH^{0\beta}\partial_\beta v$, define
+$R_j^\alpha=[P_j,a_qH^{\alpha\beta}]\partial_\beta v$.
+Then $P_j\pi=-a_qH^{0\beta}P_j\partial_\beta v-R_j^0$ and
+\[
+ L_qP_jv=P_j L_qv-\partial_t R_j^0-\partial_iR_j^i .
+\]
+To retain the time term without differentiating this
+commutator, use \href{jacobi.tex}{Jacobi forcing, Lemma 2}
+and the signed ambient pairing for $m+dz_4^2$. Put
+\begin{equation}\label{eq:st-jacobi}
+ \begin{aligned}
+ \mathfrak n(q)&=a_q(-m^{-1}P,1),\qquad
+ V=(H^{00})^{-1}\Theta_{\alpha\beta}\Theta^{\alpha\beta},\\
+ (D+V)\mathfrak n(q)&=0,\qquad
+ (D+V)(a_qv)=(H^{00})^{-1}L_qv .
+ \end{aligned}
+\end{equation}
+Here $H$ raises both indices. Put $\nu=\mathfrak n(q)$,
+$\nu_j=\mathfrak n(\mathsf S_jq)$, $f_j=\nu-\nu_j$,
+$h_j=\nu\cdot\nu_j=1+c'_j$. Both normals have unit square,
+so $c'_j=-f_j\cdot f_j/2$. For $y_j=P_jy$,
+\begin{equation}\label{eq:st-cancel}
+ \begin{aligned}
+ (D+V)(h_j y_j)&=h_j D y_j+\mathcal B_j y_j+
+                2A^{\alpha\beta}\partial_\alpha c_j'\partial_\beta y_j,\\
+ \mathcal B_j
+ &=\nu\cdot D\nu_j+2A^{\alpha\beta}\partial_\alpha\nu\cdot\partial_\beta\nu_j\\
+ &= f_j\cdot D\nu_j+
+      A^{\alpha\beta}(2\partial_\alpha\nu-\partial_\alpha\nu_j)
+                  \cdot\partial_\beta\nu_j .
+ \end{aligned}
+\end{equation}
+The last equality uses $D(\nu_j\cdot\nu_j)=0$. The potential
+has canceled without any equation for the truncated graph.
+
+\subsection{Two coefficient estimates}\label{sec:st-table}
+
+The tail $f_j$ is $(1-\mathsf S_j)q$ times a smooth matrix.
+The product rules of Section 3 give
+\begin{equation}\label{eq:st-tail}
+ \begin{aligned}
+ \|f_j\|_{X_{\sigma_0}(K)}&\lesssim E\lambda^{-\rho_0},
+ &\|df_j\|_{Y_\gamma[K]}&\lesssim E,\\
+ \|c_j'\|_{X_{\sigma_0}(K)}&\lesssim E^2\lambda^{-2\rho_0},
+ &\|dc_j'\|_{Y_\gamma[K]}&\lesssim E^2\lambda^{-\rho_0}.
+ \end{aligned}
+\end{equation}
+On a slice $\|f_j\|_\infty\lesssim\lambda^{-1/2}B_j$ by the
+tail sum, and $\|c_j'\|_{H^{\sigma_0}}\lesssim
+E\lambda^{-1/2-\rho_0}B_j$ by the tame estimate.
+With $\widehat B_j=B_j+\mu_j^{-\rho_0}B$ we have
+$\|(\widehat B_j)_j\|_2\lesssim B$. We claim
+\begin{equation}\label{eq:st-split}
+ \begin{aligned}
+ \|\mathcal B_j\|_{Y_\gamma}&\lesssim E\sqrt\lambda\,\widehat B_j,
+ &\|\mathsf S_j\mathcal B_j\|_\infty&\lesssim\lambda B^2,\\
+ \|dc_j'\|_{Y_\gamma}&\lesssim E\lambda^{-1/2}\widehat B_j,
+ &\|\mathsf S_jdc_j'\|_\infty&\lesssim B^2 .
+ \end{aligned}
+\end{equation}
+
+First $\|D\nu_j\|_{Y_\gamma}\lesssim\sqrt\lambda BE$.
+Indeed differentiate $DF=0$ to obtain
+$Dq_\alpha=-(\partial_\alpha A^{\mu\nu})\partial_\mu q_\nu$.
+In $\mathsf S_jDq$ both inputs through $j+5$ have supremum
+$O(\sqrt\lambda B)$ by \eqref{eq:st-coeff} and $Y_\gamma$
+size $O(E)$. If either exceeds that range only comparable
+indices contribute. As in \eqref{eq:st-commute} they cost
+\[
+ C\lambda^\gamma w_j B E
+ \sum_{l>j+5}\mu_l^{1/2-\gamma}/w_l
+ \lesssim\sqrt\lambda BE .
+\]
+Commute $D$ past $\mathsf S_j$ by \eqref{eq:st-commute}.
+The chain rule adds products of two $\mathsf S_j F'$ with
+smooth multipliers at the same cost. Thus $f_j\cdot D\nu_j$
+fits the first estimate of \eqref{eq:st-split} by its
+$H^{\sigma_0}$ multiplier. After the low cutoff its supremum
+is at most $C\lambda\|f_j\|_\infty\|D\nu_j\|_3\lesssim\lambda B^2$.
+
+Each remaining product in $\mathcal B_j$ has the form
+$H'\mathsf S_jF'$ with $H'$ satisfying \eqref{eq:st-coeff}
+and of $Y_\gamma$ size $O(E)$. Through $j+5$ the low
+suprema cost $C\sqrt\lambda B_j$ by geometric summation,
+giving both bounds. For higher blocks of $H'$ the outputs
+are annular at the higher frequency. Only the first bound
+is needed and the low supremum suffices.
+
+For $dc_j'=-f_j\cdot df_j$ use
+$\|f_j\|_{Y_\gamma}\lesssim E/\lambda$ and the supremum
+bound for $f_j$. The part of $df_j$ through $j+5$ costs
+$C\sqrt\lambda B_j$ in supremum, so the tame estimate applies.
+For $l>j+5$ pair $P_l df_j$ first with $\mathsf S_{l-5}f_j$.
+These outputs are annular at $l$. In the rest group by the
+index $k\ge l-4$ of $f_j$. Its total $Y_\gamma$ cost is
+\[
+ C\sum_{k\ge j+2}\mu_k^\gamma w_k
+ \|P_k f_j\|_2\sqrt{\mu_k}B_k
+ \lesssim E\sum_{k\ge j+2}\mu_k^{-1/2}B_k
+ \lesssim E\lambda^{-1/2}B_j .
+\]
+Only comparable high frequencies return to $\mathsf S_j$.
+Here use $\|P_k f_j\|_\infty\lesssim\mu_k^{-1/2}B_k$
+on annuli and \eqref{eq:st-coeff} for $df_j$. The resulting
+sum is at most $C\sum_{k\ge j} B_k^2\lesssim B^2$.
+This square summation is essential at the half derivative.
+
+\subsection{Inversion and absorption}\label{sec:st-absorb}
+
+Write $\mathcal P y=\sum_j h_j P_jy$. By \eqref{eq:st-tail}
+on a slice and with the corresponding path norms,
+\[
+ \|(\mathcal P-1)g\|_{Y_\gamma}\lesssim E^2\|g\|_{Y_\gamma},
+ \qquad
+ \|d(\mathcal P-1)y\|_{Y_\gamma}\lesssim E^2\|dy\|_{Y_\gamma}.
+\]
+For $dc_j'$ use $P_jy$ as multiplier, summing
+$\mu_j^{-\rho_0}$. The same rules for $a_q$ and its reciprocal
+give $\|d(a_qv)\|_{Y_\gamma}\simeq\|dv\|_{Y_\gamma}$.
+To solve $\mathcal P y=a_qv$ on a fixed smooth graph,
+$\sum_j\|c'_j\|_\infty\lesssim E^2$ permits inversion on $L^2$.
+The coefficients $c'_j$ and their time derivatives decay
+rapidly in $j$ in every Sobolev order. Thus $\mathcal P-1$
+maps $L^2$ into all spatial orders. Even for just $L^6$
+height, $(\mathcal P-1)a_qv$ has all these orders by the
+same decay and bounded derivatives of the smooth height.
+Solve for $y-a_qv$ in $L^2$, then differentiate the identity.
+This justifies the following computation with smooth Sobolev
+gradients without any uniform higher estimate.
+
+Summing \eqref{eq:st-cancel} and using $\sum_j[D,P_j]y=0$ gives
+\begin{equation}\label{eq:st-source}
+ \begin{aligned}
+ \mathcal P Dy&=(H^{00})^{-1}L_qv-\mathcal R(y),\\
+ \mathcal R(y)&=\sum_j\left(c_j'[D,P_j]y+
+ \mathcal B_j y_j+2A^{\alpha\beta}\partial_\alpha c_j'
+                                      \partial_\beta y_j\right).
+ \end{aligned}
+\end{equation}
+The commutators cost $CEB(B M_y+EZ)$ in $Y_\gamma$ by
+\eqref{eq:st-commute} and the slice multiplier bound for
+$c_j'$. For the other terms keep $A$ outside the sum.
+Split $\mathcal B_j,dc_j'$ at $\mathsf S_j$.
+The low coefficients give products supported below $j+C$,
+of $L^2$ cost $CB^2\|P_jdy\|_2$ for $j\ge1$ by
+\eqref{eq:st-split} and inversion on annuli. Sum in the
+output norm using $2^{\gamma(k-j)}$ for $k\le j+C$,
+at cost $CB^2 M_y$.
+
+For the complementary coefficients the product with a
+factor supported below $2\lambda$ costs the coefficient's
+$Y_\gamma$ norm times the factor's supremum, up to a constant.
+Expand the coefficient above $j$ and use the same output
+kernel. Now $\|y_j\|_\infty\lesssim\lambda^{-1/2}Z_j$
+on annuli and $\|dy_j\|_\infty=\sqrt\lambda Z_j$.
+Thus the cost is $CE\sum_j\widehat B_jZ_j\lesssim EBZ$.
+The derivative on the ball obeys the same bounds.
+For $\mathcal B_0y_0$ use the height multiplier at cost
+$CEBM_y$.
+
+By the multiplier estimate for $(H^{00})^{-1}$, inversion
+of $\mathcal P$ and time integration,
+\begin{equation}\label{eq:st-absorb}
+ \begin{aligned}
+ \|Dy\|_{L^1_KY_\gamma}
+ &\lesssim \|L_qv\|_{L^1_KY_\gamma}
+       +(b_*^2+E b_*)\|dy\|_{Y_\gamma[K]}
+       +E b_*\|Z\|_{L^2_K}.
+ \end{aligned}
+\end{equation}
+By \eqref{eq:st-sizes}, $b_*^2+Eb_*/\epsilon_r=O(c^2)$.
+Decrease $c$ once to absorb less than half in \eqref{eq:st-free}.
+Convert on the initial slice and on each half. This proves
+the forced estimate of Lemma 2.
+
+\section{Trace norms and finite differences}\label{sec:st-diff}
+
+\textbf{Lower orders at equality.}
+For a single initial or source block $k$, use the minimum
+of \href{jacobi.tex}{Jacobi forcing, Lemma 3} and the first
+line of \eqref{eq:st-plane}. The bound at output $j$ in
+$L^\infty_I L^2$ is
+\[
+ C\min(1,(\varpi_k/\varpi_j)2^{\gamma(k-j)})
+ \big(\|P_kdv(0)\|_2+\|P_kL_qv\|_{L^1_I L^2}\big).
+\]
+Here we solve the linear equation with the two projected
+Cauchy entries and projected divergence source on the fixed
+graph. Summation with weights $\mu_j^a$ costs at most
+$C(a^{-1}+(\gamma-a)^{-1})$ for $0<a<\gamma$, by Young
+and Minkowski. At $a=\gamma$ the upper tail loses its
+geometric decay.
+
+\textbf{An intermediate input at equality.}
+For $0\le\alpha<1/6$ put $\delta=1/6-\alpha$ and
+$B_m^*=\{j:2^m\le1+j<2^{m+1}\}$, $m\ge0$. Set
+\begin{equation}\label{eq:st-groups}
+ \begin{aligned}
+ g_m(f)&=2^{(\alpha+1/3)m}\|(d_j^\gamma(f))_{j\in B_m^*}\|_6,
+ &\|f\|_{G_\alpha}&=\|(g_m(f))_m\|_2,\\
+ \|f\|_{X_{b,\alpha}(J)}
+ &=\|((1+j)^\alpha d_j^b(f;J))_j\|_2 .
+ \end{aligned}
+\end{equation}
+The linear assertion extends to
+\begin{equation}\label{eq:st-grouped}
+ \|dv\|_{X_{\gamma,\alpha}(I)}
+ \lesssim\delta^{-1/3}
+ \big(\|dv(0)\|_{G_\alpha}+\|L_qv\|_{L^1_I G_\alpha}\big).
+\end{equation}
+Indeed a sum of projected inputs in $B_m^*$ has $L^2$ norm
+at most $C2^{-\gamma(2^m-1)}2^{-\alpha m}g_m$ by finite
+overlap and the conversion from sixth to second powers.
+For an output group $i<m$ the order zero estimate followed
+by a geometric sum in the output index thus has coefficient
+\[
+ C2^{\alpha(i-m)}2^{\gamma(2^{i+1}-1-2^m)}
+\]
+on the input $g_m$. This is summable in the distance.
+
+Group the $m$ indices into consecutive sets $J_h$ of
+$N=\lceil1/\delta\rceil$ indices starting at $hN$.
+Apply \eqref{eq:st-plane} once to all inputs of $J_h$.
+On each input slice their $Y_\gamma$ norm costs at most
+\[
+ C\|(2^{\delta m}g_m)_{m\in J_h}\|_6
+ \lesssim 2^{\delta hN}\|(g_m)_{m\in J_h}\|_2
+\]
+by finite overlap and $(\varpi_j^{-1})_j\in\ell^3$.
+For $i\in J_k$ with $k\ge h$, conversion of the output sixth
+norm to the desired square norm on $J_k$ costs at most
+$C N^{1/3}2^{-\delta k N}$ by Hölder within and then between
+the groups. The kernel is bounded by $CN^{1/3}2^{-(k-h)}$.
+For $k<h$ use the previous individual estimates.
+Integrate the source bounds after taking the input norms
+on each slice. Young and Minkowski prove \eqref{eq:st-grouped}.
+Finite decompositions suffice by smooth convergence and
+passage on finite sets of outputs.
+
+The same result for $Y_\gamma$ input follows directly from
+\eqref{eq:st-plane} since
+$\|((1+j)^{\alpha-1/2})_j\|_3\lesssim\delta^{-1/3}$.
+At $\alpha=0$ the space $G_0$ lies strictly between
+$Y_\gamma$ and $H^\gamma$. Use Hölder with
+$(2^{-m/6})_m\in\ell^3$ for the first inclusion and the size
+$2^m$ for the second. One isolated coefficient $d_j^\gamma$
+in each large group of size $2^{-m/3}/m$, respectively
+$1/m$, witnesses strictness. Use real velocity bumps in
+frequency near $\pm 2^j(1,0,0)$ inside each group.
+
+\textbf{From sources to differences.}
+For smooth endpoints take the straight segment of compatible
+data on the same plane. It remains in the small ball.
+For an increment of length $\eta$ in its parameter let
+$dv=q_{\theta+\eta}-q_\theta$. Uniform smooth bounds of
+order eight along this fixed segment follow from
+\href{construction.tex}{smooth construction, Lemma 4}.
+The difference equation of \href{comparison.tex}{comparison,
+Section 2}, differentiated in space through order four,
+gives
+\[
+ \sup_I(\|dv\|_{H^4}+\|\partial_tdv\|_{H^3})\le C_{\rm pair}\eta .
+\]
+Indeed the symmetric energy uses the full spatial matrix
+$(H^{ij})$ and all differentiated coefficients including the
+first derivative of the second solution are bounded by the
+fixed higher norms. Apply Gronwall, then the solved equation.
+The Taylor remainder of the physical flux in the chart
+contains two factors of $dv$. After one derivative including
+the time row and up to two more spatial derivatives both
+factors still cost $O_{\rm pair}(\eta)$ by the product rule.
+Consequently $\|L_{q_\theta}v\|_{L^1_I H^2}\le C_{\rm pair}\eta^2$.
+This controls each source norm above. Sum the estimates over
+equal increments and let the mesh tend to zero. The higher
+constants disappear. Compatible smooth truncations with a
+fixed reserve in $c$ converge by
+\href{completion.tex}{completion, Lemma 1} in $C_I H^r$.
+This suffices for all input norms here. Pass on finitely
+many output blocks first, then increase the set. This proves
+Lemma 2 and the corresponding finite comparison in
+\eqref{eq:st-grouped}, without differentiating the rough flow.
+
+\section{Returning to physical slices}\label{sec:st-physical}
+
+We prove Theorem 1 and, at equality, the additional estimate
+\begin{equation}\label{eq:st-physical-group}
+ \|d_XW\|_{X_{\gamma,\alpha}(J)}
+       \lesssim_{M,q_0}\delta^{-1/3}\|D_*\|_{G_\alpha}.
+\end{equation}
+Take $R=2^{-k}\le1/2$ within the interval of
+\href{flow.tex}{the physical flow, Lemma 1}. We can require
+$\|D_*\|_\infty\le\tau_0$ for any fixed small tolerance used
+below. Indeed splitting the Fourier integral at $\Lambda$
+gives
+\[
+ \|D_*\|_\infty\lesssim
+ \Lambda^{3/2}\|D_*\|_2+\Lambda^{-\rho}\|D_*\|_{\dot H^r}
+ \lesssim (1+2M)^{3/(2r)}\|D_*\|_2^{\rho/r}
+\]
+with the balancing choice. If the tolerance fails, $\|D_*\|_2$
+has a fixed positive lower bound. All our input norms control
+it and the individual $Y_r[J]$ bounds on the slopes from the
+physical flow suffice, uniformly in $\alpha$. This is the
+only use of smallness of the difference in supremum norm.
+
+\subsection{Compatible localization}\label{sec:st-cut}
+
+Use $\sigma=\tau/R$, $y=z/R$,
+$V^\nu(y)=G^\nu(Ry)$ and $h^\nu(y)=R^{-1}\phi_0^\nu(Ry)$
+for $\nu=0,1$. This superscript labels data sets. Choose
+$p_i=0$ if $|V^0(i)|\le\tau_0$ and $p_i=V^0(i)$ otherwise,
+$i\in\mathbb Z^3$. Thus $|p_i|\le C(M+1)$ and
+$Q_{p_i}\ge\min(1,q_0)$. Consider groups $D'$ of indices
+with a common plane $p$, separated by at least $20$ within
+each group. Nonzero planes will occur only in singleton groups.
+
+Write $B_i=B_8(i)$ and $\langle\cdot\rangle_i$ for its mean.
+Let $\eta_i=\eta(y-i)$ be supported in $B_i$ and one on
+$B_4(i)$, with a fixed smooth profile. In each group set
+\begin{equation}\label{eq:st-trace}
+ \begin{aligned}
+ H^\nu&=h^\nu-p'\cdot y,\qquad
+ f_{D',0}^\nu=\sum_{i\in D'}\eta_i(H^\nu-\langle H^\nu\rangle_i),\\
+ f_{D',1}^\nu&=\sum_{i\in D'}\eta_i(V^\nu_{\rm t}-p_0),\qquad
+ E_{D'}^\nu=(f_{D',1}^\nu,\partial_y f_{D',0}^\nu).
+ \end{aligned}
+\end{equation}
+Write $\mathcal L_{D'}V$ for this last operator at $p=0$
+on $V=(v,\partial_y h)$. The difference of the two traces
+is exactly $\mathcal L_{D'}(V^1-V^0)$. There is no sampled
+difference in this formula.
+
+For $0\le b\le7/4$, $e_+=\max(0,e)$, put
+$K_b(e)=2^{-(2-b)e_+-(1+b)(-e)_+}$. Then
+\begin{equation}\label{eq:st-analysis}
+ \left(\sum_{D'}d_l^b(\mathcal L_{D'}V)^2\right)^{1/2}
+ \lesssim\sum_{n\ge0}K_b(l-n)d_n^b(V).
+\end{equation}
+For an input $V_n=P_n V$ use disjointness within a group,
+bounded overlap of all $B_i$ and Poincaré for the primitive
+minus its mean. The $\ell^2_{D'}L^2$ cost before projection
+is $C\|V_n\|_2$. Two derivatives cost an additional $C2^{2n}$,
+so invert on the output annulus if $l>n$. If $l<n$ write
+each component of $V_n$ as a divergence using the multiplier
+$-\mathrm i\xi/|\xi|^2$. The vector has $L^2$ cost
+$C2^{-n}\|V_n\|_2$. Moving the derivative to the output
+or cutoff gives the factor $C2^{l-n}$. In the term with
+$\partial_y\eta_i$, the annular primitive itself has the same
+$2^{-n}$ gain and subtracting its mean is bounded on each
+ball. This includes $l=0$. Truncation and local convergence
+of the centered primitives justify infinite sums.
+Young applies in both sequence norms since the ratio
+$\varpi_l/\varpi_n\le\sqrt{1+|l-n|}$ preserves summability.
+
+\subsection{Finitely many common planes and groups}\label{sec:st-finite}
+
+For $n\ge1$, $P_nV^\nu=(P_{k+n}G^\nu)(R\,\cdot)$.
+Thus the entire high part in \eqref{eq:st-analysis} at
+$b=r$ costs $C R^\rho M$ in $\mathcal S$ applied to the
+spatial square sum, for every grouping. Indeed sum on
+$n\ge1$ and use $\varpi_n\le \varpi_{k+n}$. For $V_0^\nu=P_0V^\nu$
+one also has
+\[
+ \|V^\nu-V_0^\nu\|_\infty+
+ \sum_{a=1}^2\|\partial_y^a V_0^\nu\|_\infty\lesssim R^\rho M .
+\]
+Use Bernstein and sum the high tail. For the low derivatives
+the Fourier Cauchy--Schwarz factor is
+$R^a(\int_{|\xi|\le2/R}|\xi|^{2a-2r}\,d\xi)^{1/2}\lesssim R^\rho$.
+Hence with $c_i^2=\sum_{\nu=0,1}\|V_0^\nu-p_i\|_{H^2(B_i)}^2$,
+\begin{equation}\label{eq:st-charges}
+ \sup_i c_i\lesssim R^\rho M+2\tau_0,\qquad
+ \sum_{i:p_i=0} c_i^2\lesssim R^{-3}M^2 .
+\end{equation}
+The first assertion uses the common tolerance and centering
+at $i$, the second uses overlap and the bounded Fourier
+support of $V_0^\nu$.
+
+The low contribution to $E_{D'}^\nu$ costs at most
+$C(\sum_{i\in D'}c_i^2)^{1/2}$ in $H^2$ by disjointness
+and Poincaré. This controls $Y_r$ since $2-r\ge1/4$.
+Choose $\varepsilon>0$ small enough that the low and high
+bounds with $(\sum_{i\in D'}c_i^2)^{1/2}\le\varepsilon$ and
+$R^\rho M\le\varepsilon$ give the threshold of Lemma 2
+and \href{completion.tex}{completion, Lemma 1}, including
+the chart costs below. Fix $\tau_0$ small and then $R$
+small to ensure $\sup_i c_i\le\varepsilon/2$ and, on each
+nonzero plane cell, $|V_0^0|\ge\tau_0/2$ on $B_1(i)$.
+There are at most $C R^{-3}M^2/\tau_0^2$ such cells.
+
+For zero planes use the residue classes modulo $20$ in each
+coordinate. Enumerate each class. End a group as soon as
+$\sum c_i^2$ reaches $\varepsilon^2/2$. The sum is then at
+most $3\varepsilon^2/4$. A last group can be infinite.
+In all there are at most
+\begin{equation}\label{eq:st-number}
+ N_*\lesssim 20^3+R^{-3}M^2(\varepsilon^{-2}+\tau_0^{-2})
+\end{equation}
+groups by \eqref{eq:st-charges}. The heights in
+\eqref{eq:st-trace} are in $L^2$ by Poincaré, hence in
+$H^{1+r}$ by the gradient estimate. An affine slope at infinity
+never enters a perturbation norm.
+
+\subsection{Comparison before reconstruction}\label{sec:st-sum}
+
+In each group apply Lemma 2 to the launch
+\[
+ \begin{aligned}
+ q_{D'}^\nu(0)&=C_p^{-T}E_{D'}^\nu\circ D_p^{-1},\\
+ (F_{D',0}^\nu,F_{D',1}^\nu)&=
+ \big(f_{D',0}^\nu,n_p^{-1}(f_{D',1}^\nu-
+       \beta_p\cdot\partial_y f_{D',0}^\nu)\big)\circ D_p^{-1}.
+ \end{aligned}
+\]
+On $I_0=[-1/2,1/2]$ the corresponding physical slopes
+are $p+U_{D'}^\nu$, $U_{D'}^\nu=C_p^T q_{D'}^\nu\circ C_p$.
+Here $0<c'\le n_p\le1$, $dt=n_p\,d\sigma$ and
+$dx=\det D_p\,dy$. The returned time row includes
+$(D_p\beta_p)\cdot\partial_x F_{D'}^\nu$.
+The change $\xi_y=D_p^T\xi_x$ gives uniform finite overlap
+of indices in both directions, including the ball. Slice
+translations preserve all slice norms.
+
+The chart flux is $C_p Q(P)^{-1/2}m^{-1}P$ with factor
+$R^3/\sqrt{Q_p}$ in the weak integral, as in
+\href{assembly.tex}{assembly, Section 4}. In physical
+coordinates with $P=(v,w)$ the lapse and shift are
+$\sqrt{Q(P)/(1+|w|^2)}$ and $vw/(1+|w|^2)$,
+and the density is $\sqrt{Q(P)}$. The margin is at least
+$3Q_p/4$. Apply \href{local.tex}{physical cones, Lemma 7}
+for each trace and each $i\in D'$. Both slopes are locally
+bounded in $H^{5/3}$, with the needed weighted block supremum
+on the physical solution by the $Y_r[J]$ bound. Smooth
+localization preserves it by the kernel estimate below.
+The initial slopes agree on $B_{4R}(Ri)$, so they agree on
+$B_{4R-|\tau|}(Ri)$ in both time directions. Height constants
+can differ from cell to cell.
+
+Let $\sum_i\zeta(y-i)=1$ for a smooth profile supported in
+$B_2$, $\Pi_{D'}=\sum_{i\in D'}\zeta(y-i)$ and
+$U_{D'}=U_{D'}^1-U_{D'}^0$. Then
+\begin{equation}\label{eq:st-synthesis}
+ \begin{aligned}
+ U(\sigma,y)&=d_XW(R\sigma,Ry)=\sum_{D'}\Pi_{D'} U_{D'}(\sigma,y),\\
+ d_l^b(U;I_0)&\lesssim\sum_n K_b(l-n)
+       \left(\sum_{D'}d_n^b(U_{D'};I_0)^2\right)^{1/2}.
+ \end{aligned}
+\end{equation}
+Indeed $\sum_{D'}|\partial^m\Pi_{D'}|^2\lesssim1$ pointwise
+through two derivatives. Apply Cauchy--Schwarz before
+projection at each input frequency, two derivatives for
+$l>n$ and the divergence argument for $l<n$. The time
+supremum of the squared spatial cost is at most the sum of
+the separate suprema. This proves the displayed estimate
+including all returns.
+
+Use \eqref{eq:st-analysis}, Lemma 2 and \eqref{eq:st-synthesis}.
+For the square norms the two sums commute. At equality
+the output first has order $\ell_j^6\ell_{D'}^2$ with the
+weight on $j$. Pass to $\ell_{D'}^2\ell_j^6$ by Minkowski,
+apply Lemma 2, then return to $\ell_j^6\ell_{D'}^2$ by
+Hölder at cost $N_*^{1/3}$. The count \eqref{eq:st-number}
+makes this uniform. The scaled input ball costs
+$CR^{-3/2}\|D_*\|_2$. On the physical output $j>k$ the
+cost is $R^{3/2-b}d_{j-k}^b(U;I_0)$ and $\varpi_j\le \varpi_k\varpi_{j-k}$.
+For $j\le k$ use $C2^{bj} R^{3/2}\sup_{I_0}\|U\|_2$.
+These constants are allowed since $R$ is fixed.
+
+For \eqref{eq:st-physical-group} use \eqref{eq:st-grouped}
+on the two traces, interchanging the two square sums and using
+the same $N_*^{1/3}$ inequality within each group $B_m^*$.
+A shift by $h$ in the index $j$ changes $m$ by at most
+$1+\log_2(1+|h|)$. The ratio of group weights is at most
+$(2+2|h|)^{1/2}$. Thus the shift on $G_\alpha$ costs at most
+$C(1+|h|)^{1/2}(1+\log(1+|h|))$ by summing over neighboring
+groups, harmless for the kernels and the fixed dilation.
+The output weight ratio is at most $(1+|h|)^\alpha$.
+This proves \eqref{eq:st-physical-group}.
+
+Finally, $\mu_j\|P_j W\|_2\le2\|P_j\partial_zW\|_2$ on annuli.
+On the ball integrate $P_0\partial_\tau W$ from zero, at cost
+$(R/2)\sup_J\|P_0\partial_\tau W\|_2$ plus the initial ball.
+This proves Theorem 1. The ball datum is necessary already
+at time zero. The height $\epsilon^{3/2}g(\epsilon z)$ with
+nonzero smooth $g$ of unit ball Fourier support in $L^2$
+and zero velocity has fixed ball norm and slope of size
+$O(\epsilon)$.
+
+\textbf{Why individual cells do not suffice.}
+At $r=5/3$ take zero height and compare the zero slope with
+a velocity
+\[
+ t_N\sum_{m=1}^N \varpi_{j_m}^{-1}2^{(3/2-\gamma)j_m}
+          \psi(2^{j_m}(z-Ri_m)),\quad
+ j_m=2k+4m,\quad i_m=(20m,0,0),\quad
+ t_N=\epsilon 2^{-j_N}.
+\]
+Take a nonzero smooth bump in $1/4<|z|<1/2$ with nonzero
+unit annular projection. The weighted top norm is $O(\epsilon)$.
+The global $Y_\gamma$ cost is $O(t_N N^{1/6})$ by geometric
+decay of the projected bumps from $L^2$ and four derivatives,
+and $\sum_{m\le N}\varpi_{j_m}^{-2}\lesssim\log(2+N)$.
+On the separate cells the weighted square sum of local
+$Y_\gamma$ norms, after taking its square root, is at least
+$c_R t_N\sqrt N$ by the single index $j_m-k$ on each cell.
+This tests the order of summation even when both top norms
+are bounded. It is consistent with the finite grouping above.
+
+\section{Sharpness on physical solutions}\label{sec:st-sharp}
+
+Fix $M>0$, $0<q_0\le1$ and $0<|\tau_*|\le R/2$. Lower constants
+may depend on them. If $q_0>1$ the data class is empty by
+decay of the slope, and if $M=0$ both traces vanish.
+
+\subsection{A compact velocity change}\label{sec:st-tilt}
+
+Take $c>0$ small, $A_0=1+c^2$ and $|h|\ll c$. In a local model set
+\begin{equation}\label{eq:st-null}
+ \begin{aligned}
+ v(h)&=(\sqrt{A_0-h^2}-ch)/A_0,\qquad
+ u_h=z_1-v(h)\tau,\\
+ \Phi_h&=cz_1+h\tau+f(u_h),\qquad
+ f(y)=\sum_{j\in\mathcal J}\delta_j\mu_j^{-1-r}\sin(\mu_j y).
+ \end{aligned}
+\end{equation}
+Take finite positive indices separated by at least four,
+$\delta_j>0$, $\|(\delta_j)_j\|_{\mathcal S}\le2\varepsilon$.
+Thus $\|f'\|_\infty+\|f''\|_\infty\lesssim
+\varepsilon 2^{-\gamma\min\mathcal J}$. Since
+$v(h)^2+(h+cv(h))^2=1$, the metric in $(\tau,u_h,z_\perp)$ is
+\[
+ 2D_h\,d\tau\,du_h+E_h\,du_h^2+|dz_\perp|^2,\quad
+ D_h=v(h)+(h+cv(h))(c+f'),\quad E_h=1+(c+f')^2 .
+\]
+Here $D_h>0$, $Q=D_h^2$, $H(du_h,du_h)=0$ for the physical
+inverse metric. The future generator $L'=Hdu_h$ has
+$b^{-1}=-T(u_h)=n/D_h$, $n=D_h/\sqrt{E_h}$, $bL'=T+N$.
+The second form $D_h^{-1} f''du_h\otimes du_h$ has zero trace.
+This verifies the exact equation and the optical sign.
+
+Let $\eta,\zeta$ be smooth cutoffs, respectively one on
+$B_3,B_5$ and supported in $B_4,B_6$, between zero and one.
+Use two launches with common height,
+\begin{equation}\label{eq:st-launch}
+ \begin{aligned}
+ \phi_0^h=\widetilde\phi_0^h&=cz_1\zeta+\eta f(z_1),\\
+ \phi_1^h&=\eta(h-v(0)f'(z_1)),\qquad
+ \widetilde\phi_1^h=\eta(h-v(h)f'(z_1)).
+ \end{aligned}
+\end{equation}
+In $B_4$ keep the wave slope and both velocities below $c/4$.
+Outside, both velocities vanish. Thus $Q(G)\ge1$ even in
+the cutoff regions. The first data differ from their $h=0$
+values only by the fixed velocity direction $h\eta$.
+
+The two slope traces have $Y_r$ norm $O(c+\varepsilon+|h|)$.
+Indeed a cutoff exponential at $\pm\mu_j e_1$ costs $O(1)$
+in projected $L^2$ near $j$, and at $|l-j|>3$ costs
+$C_N\mu_l^{3/2}\max(\mu_l,\mu_j)^{-N}$ by translation
+of the Fourier transform. The weighted kernels are summable.
+Choose $c$, then $\varepsilon$ and $|h|$ small enough for
+\eqref{eq:st-data} and small slopes on $J$ by the physical
+flow bound at the fixed $R$. At fixed $\mathcal J$ smooth
+norms stay bounded as $h\to0$ by higher persistence on $J$.
+
+For a smooth comparison field $\Psi$ matching the data on
+$B_3$ let $e=\phi-\Psi$. Its equation is
+$\partial_\alpha(\mathcal A^{\alpha\beta}\partial_\beta e)=F$,
+where $F$ is minus the divergence residual of $\Psi$ and
+$\mathcal A$ is the average of $Q^{-1/2}H$ along the segment
+of slopes. For small slopes this matrix is close to $m^{-1}$.
+With $e_\alpha=\partial_\alpha e$ write
+\[
+ \begin{aligned}
+ \mathcal E&=(-\mathcal A^{00}e_0^2+\mathcal A^{ij}e_i e_j)/2,\\
+ \partial_\tau\mathcal E&=\partial_i(\mathcal A^{i\beta}e_\beta e_0)
+ +(\partial_\tau\mathcal A^{\alpha\beta})e_\alpha e_\beta/2-F e_0 .
+ \end{aligned}
+\]
+The side of $B_{3-2|\tau|}$ contributes at most zero in
+both time directions since the absolute spatial flux is at
+most $2\mathcal E$. Thus $\widetilde\phi^h=\Phi_h$ on $B_2$
+by Gronwall. For $F=O_{\mathcal J}(h^2)$ with bounded smooth
+coefficients at fixed $\mathcal J$, the same calculation gives
+$\sup_J\|d_X e\|_{L^2(B_2)}=O_{\mathcal J}(h^2)$.
+
+When projecting onto $B_1$ we may replace a globally bounded
+$L^2$ field outside $B_2$ by a bounded model at error
+$O_N(\mu_j^{-N})$ by the Schwartz kernel tails in $L^1,L^2$.
+The difference quotient $d_X(\phi^h-\phi^0)/h$ has this global
+bound by exhausting the balls of \href{flow.tex}{the physical
+comparison, Lemma 1}. On the model $P_j$ equals one on
+$\pm\mu_j e_1$ and kills all other chosen frequencies.
+The $L^2(B_1)$ norm of any translated sine tends uniformly to
+$(|B_1|/2)^{1/2}$ by integration at twice its frequency.
+
+Use one frequency, $\delta_j=\varepsilon$ at strict order
+and $\delta_j=\varepsilon/\varpi_j$ at equality, $h=2^{-j}$.
+In the matched model the first spatial derivative of the
+difference is
+$\delta_j\mu_j^{-r}(\cos(\mu_j u_h)-\cos(\mu_j u_0))$.
+Since $v'(0)=-c/A_0$, at $\tau_*$ the phase shift tends
+to a nonzero number of magnitude less than $\pi$.
+Removing the mismatch of velocities in \eqref{eq:st-launch}
+costs $C|h|\delta_j\mu_j^{-r}$ in global slope $L^2$ by the
+same ball estimate. Thus for $W=\phi^h-\phi^0$,
+\begin{equation}\label{eq:st-power}
+ \|P_j\partial_1W(\tau_*)\|_2\gtrsim_*\delta_j\mu_j^{-r},
+ \qquad
+ \frac{\|d_XW(\tau_*)\|_{H^b}}{|h|^\theta}
+ \gtrsim_{*,b}\delta_j\mu_j^{b-r+\theta}.
+\end{equation}
+This excludes a Lipschitz estimate at any $b>\gamma$ under
+\eqref{eq:st-data}, even measuring the trace difference at
+an arbitrarily high fixed Sobolev order. For larger $s$ the
+individual higher norms may grow. It also excludes any
+positive extra logarithmic power in the strict square norm
+or an increase of the weight $\varpi_j$ in the sixth norm at equality.
+
+\subsection{The limiting square sum}\label{sec:st-log}
+
+At equality we need many frequencies at once. A global $L^2$
+estimate on the mismatch need not be accurate on the highest
+ones. Instead compute the vertical variation on $\Phi_0$
+with initial height zero and velocity one. Put $u=u_0$,
+$S=f'(u)$, $\kappa=c/A_0$, $B=1+\kappa S$ in this calculation,
+so $D_0=\sqrt{A_0}B$. Dots denote time differentiation at
+fixed $u$, hence $\partial_\tau+v(0)\partial_1$ on physical
+fields. The density $Q^{-1/2}H$ has zero $uu$ entry,
+$\tau u$ entry $D_0^{-2}$ and $\tau\tau$ entry $-E_0D_0^{-3}$.
+Consequently for $U=\dot V$ the vertical equation reads
+\[
+ -E_0D_0^{-3}\dot U+2D_0^{-2}\partial_u U+
+                    (D_0^{-2})'U=0 .
+\]
+Choose $\omega'(u)=E_0/(2D_0)$, $\omega(0)=0$ and
+$F'(\omega(u))=1/B(u)$, using $F$ here only for this
+one-dimensional primitive. Then
+\begin{equation}\label{eq:st-opposite}
+ V=B \mathcal I_0,\qquad \mathcal I_0=F(\tau+\omega(u))-F(\omega(u)).
+\end{equation}
+Indeed $U=BF'(\tau+\omega)$ solves the equation since
+$2D_0^{-2}B'+(D_0^{-2})'B=0$ and the $F''$ terms cancel.
+Initially $V=0$ and $U=1$. We have $|\mathcal I_0|\simeq|\tau|$,
+and $\mathcal I_0,\partial_u \mathcal I_0,B$ are uniformly bounded and Lipschitz
+in $u$ using only $S,S'$ and the bounded reciprocal of
+$\omega'$. In particular $d_X V$ is bounded.
+For each fixed finite set of indices, $\Phi_0+hV$ matches
+the first launch on $B_3$. Its full divergence residual
+is $O_{\mathcal J}(h^2)$ by Taylor's formula. Apply the
+cone estimate above.
+
+At $\tau_*$ project
+\[
+ P_j\partial_1 V
+ =\kappa \mathcal I_0 P_j S'+\kappa[P_j,\mathcal I_0]S'+P_j(B\partial_u \mathcal I_0) .
+\]
+The last two terms cost $C\mu_j^{-1}$ in supremum by the
+kernel moment and zero mean. Hence for $j\in\mathcal J$,
+\begin{equation}\label{eq:st-many}
+ |h|^{-1}\|P_j\partial_1 W(\tau_*)\|_{L^2(B_1)}
+ \ge c_* \delta_j\mu_j^{-\gamma}
+       -C\mu_j^{-1}-C_{\mathcal J}|h|.
+\end{equation}
+Take $\mathcal J=[K,K^2]\cap4\mathbb Z$ for large integers
+$K$, $D_K=\sum_{j\in\mathcal J}(1+j)^{-1}\simeq\log K$,
+$\delta_j=\varepsilon D_K^{-1/6}(1+j)^{-2/3}$.
+The weighted sixth norm is $\varepsilon$ and the square norm
+is $O(\varepsilon D_K^{-1/6}K^{-1/6})$. The first error
+in \eqref{eq:st-many} is uniformly negligible. Choose $|h|$
+sufficiently small last. At $\delta=1/6-\alpha\ge0$ this gives
+\[
+ |h|^{-1}\|d_XW\|_{X_{\gamma,\alpha}(J)}
+ \gtrsim_* \varepsilon D_K^{1/3}(1+K^2)^{-\delta}.
+\]
+Thus $\alpha=1/6$ fails. For small positive $\delta$ take
+$K=\lceil\exp(1/\delta)\rceil$. The factor $\delta^{-1/3}$
+in \eqref{eq:st-physical-group} is sharp, also for $Y_\gamma$
+input by the direct Hölder bound, since the initial direction
+has bounded norms uniformly in $\alpha$.
+
+\subsection{Moduli above the comparison order}\label{sec:st-modulus}
+
+Let $D_*'=\|D_*\|_{Y_\gamma}$, $0<D_*'\le1/2$ and put
+$L_*=1+\log_2(1/D_*')$. Interpolation of
+\eqref{eq:st-main} with the individual $Y_r[J]$ bounds gives
+$\|d_XW\|_{Y_b[J]}\lesssim (D_*')^{r-b}$ for $\gamma<b<r$.
+This power is sharp by \eqref{eq:st-power}.
+At equality in the height threshold,
+\begin{equation}\label{eq:st-modulus}
+ \|d_XW\|_{X_{b,\alpha}(J)}
+ \lesssim_{b,\alpha}
+ \begin{cases}
+ (D_*')^{r-b}L_*^{\alpha-1/2} & \gamma<b<r,\\
+ L_*^{\alpha-1/6} & b=r
+ \end{cases}
+ \qquad (0\le\alpha<1/6).
+\end{equation}
+Indeed $\varpi_jd_j^b(d_XW;J)\lesssim
+\min(D_*'2^{(b-\gamma)j},2^{(b-r)j})$. Sum geometrically
+about $j=L_*-1$. For $b=r$ use instead the full sixth
+norm on the upper tail and
+$\|((1+j)^{\alpha-1/2})_{1+j\ge L_*}\|_3
+\lesssim_\alpha L_*^{\alpha-1/6}$.
+
+The single wave attains the first line up to constants.
+For the second take $\mathcal J=[K,5K/4]\cap4\mathbb Z$,
+$\delta_j=\varepsilon K^{-2/3}$ and choose $h$ by
+$(v(h)-v(0))\tau_*=(2\pi/3)2^{-K}$. Then $|h|\asymp_*2^{-K}$.
+Every half phase difference has sine of magnitude $\sqrt3/2$
+since $2^{j-K}$ is nonzero modulo three. The global mismatch
+in \eqref{eq:st-launch} costs $O_*(2^{-(1+r)K})$, negligible
+even against $K^{-2/3}2^{-5rK/4}$. Project as in
+\eqref{eq:st-power}. Summing the squares gives a lower
+bound of order $K^{\alpha-1/6}$ along this sequence.
+All tests use a spatial derivative, so the corresponding
+annular height bounds are sharp as well.
+
+\section{Remaining questions}\label{sec:st-scope}
+
+The comparison is global in space. Only propagation of equality
+on cones entered the localization. A fractional comparison in
+restriction norms on arbitrary balls shrinking at speed one
+would need another argument. For $s>11/4$ the corresponding
+comparison at order $s-2$ with higher data control is separate.
+
+At equality, even with weighted backgrounds, it remains open
+here whether $H^{2/3}$ input suffices for $X_{2/3}$ output.
+The grouping would transfer such a common-plane comparison.
+A sufficient step there is
+\[
+ \|\mathcal R(y)\|_{L^1_K H^{2/3}}
+ \le o_{c\to0}(1)\big(\|dy\|_{X_{2/3}(K)}
+                       +\|Dy\|_{L^1_K H^{2/3}}\big)
+\]
+for the sum in \eqref{eq:st-source}. The free energy bound
+in \eqref{eq:st-observe} is available without the weight.
+The observation factor $\varpi_j\sqrt{R'_j}$ need not be bounded
+from the sequence norm of $R'$ alone. A single nonzero entry
+at large $j$ shows this logical gap. It supplies no graph
+counterexample. Construction from general unweighted endpoint
+data is a further question.
+
+\end{document}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "KRS Manuscript"
+  short_description: "Write and check proofs in the project notation"
+  default_prompt: "Use $tms-manuscript to turn the audited lemma into a self-contained LaTeX note."

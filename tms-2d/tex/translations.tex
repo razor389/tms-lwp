@@ -1,0 +1,685 @@
+\section{Translations of the Codazzi field and source}\label{sec:translations}
+
+We prove \eqref{eq:srcnext} on the given smooth graph
+of Sections~\ref{sec:reconstruction} and~\ref{sec:src}.
+Use the same plane bounds and smallness threshold,
+$0<|J|\le1$, $E\le e_*$ and $\mathcal I(J)\le1$.
+Write $w_a=\Theta(e_a,e_b)$ for one column and take
+either $F_{\rm src}=\mathcal S$ or $F_{\rm src}=\varrho\mathcal S$
+as in \eqref{eq:srcslots}--\eqref{eq:srcapprox}.
+The two choices are estimated in $dt,dx$ with positive
+component norms. The volume factor in the second choice
+is $\varrho=Q_p^{-1/2}/a_q$, so $\varrho\,dt\,dx=n\,dt\,d\mu_g$.
+
+For $h=(\tau,z)$ put
+$\delta_h V(t,x)=V(t+\tau,x+z)-V(t,x)$. Recall
+$b_l=\mu_l^{-\sigma}h_l$ from \eqref{eq:srcnorm}, with
+each time supremum in \eqref{eq:reconnorm} taken over
+the entire interval $J$. For $0<a\le1$ define
+\begin{equation}\label{eq:trmodulus}
+ \omega_l(a)=\min(1,a\mu_l),\qquad
+ \mathfrak d(a)=\sum_{l\ge0}\omega_l(a)b_l,\qquad
+ \Omega_j(\theta)=\mu_j^\sigma\mathfrak d(\theta/\mu_j).
+\end{equation}
+
+\begin{proposition}\label{prop:translations}
+Let $1/3\le\sigma\le7/8$, $0<\theta\le1$.
+For any interval $I\subset J$ and any fixed $|h|\le C_0a$,
+writing $I_\tau=I\cap(I-\tau)$, we have
+\begin{equation}\label{eq:trbounds}
+\begin{aligned}
+ \|(\Omega_j(\theta))_{j\ge0}\|_{\ell^2}
+   &\lesssim\theta^\sigma H_\sigma,\\
+ \sup_{t\in I_\tau}\|\delta_h w(t)\|_2
+   &\lesssim\mathfrak d(a),\\
+ \|\delta_{(0,z)}F_{\rm src}(t)\|_2
+   &\lesssim B(t)^2\mathfrak d(a)\qquad(t\in J),\\
+ \int_{I_\tau}\|\delta_h F_{\rm src}(t)\|_2\,dt
+   &\lesssim\mathcal I(I)\mathfrak d(a).
+\end{aligned}
+\end{equation}
+An empty intersection contributes zero. Constants may
+depend on $C_0$ and are uniform in $\sigma$, the intervals,
+scales and higher norms.
+\end{proposition}
+
+The last bound uses the full source. We give two proofs.
+The first sums the two high inputs in \eqref{eq:srctail}.
+The second changes the explicit time rows in the partial
+sums. It will also give a way to measure the cost of
+letting the displacement depend on time.
+
+\subsection{Summing the tail}\label{sec:trsum}
+
+\begin{proof}[Proof of Proposition~\ref{prop:translations}]
+Set $h_l=0$ for negative indices. In the sum defining
+$\Omega_j(\theta)$ the weight of $h_l$ is, for $v=l-j$,
+\[
+ \min\big(\theta 2^{(1-\sigma)v},\,2^{-\sigma v}\big).
+\]
+Split at $v=\log_2(1/\theta)$. The two geometric sums
+cost $C\theta^\sigma$ since $1-\sigma\ge1/8$ and
+$\sigma\ge1/3$. Discrete Young proves the first bound.
+
+On a fixed slice let $\alpha_m=\mu_m\|q_m(t)\|_2$. We have
+$\alpha_m\le b_m$ and $\alpha_m\lesssim E\mu_m^{-1/3}$.
+Let $\omega_l$ be any nonnegative increasing weights,
+allowing equality. With $d_l$ and $\Lambda_l^x$ from
+Section~\ref{sec:srcreg}, we have
+\begin{equation}\label{eq:trtail}
+\begin{aligned}
+ \sum_l\omega_l d_l\Lambda_l^x\mathcal T_l
+   &=\sum_{m\ge1}\alpha_m^2\sum_{0\le l<m}
+                                  \omega_l d_l\Lambda_l^x\\
+   &\lesssim B^2 E\sum_{m\ge1}\omega_m\mu_m^{-1/3} b_m .
+\end{aligned}
+\end{equation}
+Indeed $\sum_l d_l\Lambda_l^x\lesssim B^2$ by
+\eqref{eq:blocksum}. This includes the return to the
+ball. Use \eqref{eq:srctail} with $j=l$ to obtain
+\begin{equation}\label{eq:trweighted}
+ \sum_l\omega_l[\Delta_l F]_{l,2}
+     \lesssim B(t)^2\sum_l\omega_l b_l .
+\end{equation}
+For $\omega_l=1$ the sum on the right is finite by
+Cauchy--Schwarz. Thus the source series converges
+absolutely in $L^1_I L^2_x$ and on each slice. By
+\eqref{eq:srcbasic} the field series converges absolutely
+in $C(J,L^2)$. Section~\ref{sec:srcslots} identifies the limits.
+
+For an increment $V$ at $l$ with $a\mu_l\le1$ use
+\[
+ \delta_h V(t,x)=\int_0^1
+   (\tau\partial_t+z\cdot\partial_x)V(t+s\tau,x+sz)\,ds .
+\]
+For either sign, $I_\tau+s\tau\subset I$ with Jacobian
+one. Spatial translation preserves $L^2$. For $a\mu_l>1$
+use the two values. Consequently
+\[
+ \int_{I_\tau}\|\delta_h V(t)\|_2\,dt
+     \lesssim\omega_l(a)\int_I[V]_{l,2}\,dt .
+\]
+Use \eqref{eq:trweighted}. The same argument with a time
+supremum for the field, or on a fixed slice with spatial
+derivatives for the source, gives the other two bounds by
+\eqref{eq:srcbasic}. No extension across a face is used.
+\end{proof}
+
+\subsection{A common final cutoff for the time rows}\label{sec:trrows}
+
+The bound $[\Delta_l F]_{l,2}\lesssim B^2 b_l$ for the
+original approximants fails at nonzero time tilt by
+Proposition~\ref{prop:srcsharp}. We now obtain it for
+a different series with the same limit.
+
+Fix the final level $l\ge0$. Write
+$A_l^i=\mathsf A^i(s_l)$ using \eqref{eq:solved} and put
+\begin{equation}\label{eq:trrows}
+ V_l=A_l^i\partial_i s_l,\qquad
+ Z_{0,k}^{[l]}=\mathsf S_k V_l,\qquad
+ Z_{i,k}^{[l]}=\partial_i s_k\qquad(0\le k\le l).
+\end{equation}
+Use zero rows at $k=-1$. In \eqref{eq:framerecurrence}
+change both explicit derivative rows at every level.
+Thus starting at zero, for $v=s_k,v_-=s_{k-1}$ put
+\begin{equation}\label{eq:trrec}
+\begin{aligned}
+ \widehat D_{\alpha,k}^{[l]}
+    &=(I_3-U_v\otimes q_k)\widehat D_{\alpha,k-1}^{[l]}\\
+    &\quad+\big(a_{v_-}^2(H_v q_k)\otimes Z_{\alpha,k-1}^{[l]}
+           -a_v^2(H_v Z_{\alpha,k}^{[l]})\otimes q_k\big)Y_{k-1}.
+\end{aligned}
+\end{equation}
+Keep the coefficients and the solved form of
+\eqref{eq:srcapprox}. For either choice of density take
+\[
+ \widehat F_l=\mathfrak A(s_l,Y_l)
+                   [\widehat D_l^{[l]},\Theta^{[l]}],
+              \qquad \widehat F_{-1}=0 .
+\]
+The arrays in \eqref{eq:trrec} are algebraic approximations.
+In general $\mathsf S_k V_l\ne\partial_t s_k$. All
+differentiations still use $\partial_t s_k=\mathsf S_k\partial_t q$.
+In particular
+\[
+ \partial_t V_l=D\mathsf A^i(s_l)[\partial_t s_l]\,\partial_i s_l
+                     +A_l^i\partial_i\partial_t s_l .
+\]
+
+\begin{lemma}\label{lem:trmodified}
+We have $\widehat F_l\to F_{\rm src}$ in $C(J,L^2)$ and
+\begin{equation}\label{eq:trmodified}
+ [\widehat F_l-\widehat F_{l-1}]_{l,2}\lesssim B(t)^2 b_l .
+\end{equation}
+\end{lemma}
+
+For convergence, $V_l\to\partial_t q$ in $C(J,L^2)$ by
+smoothness. Each difference of rows costs at most
+$C\|V_l-\partial_tq\|_2$ and carries a block $q_k$.
+The bounded transition products and $\sum d_k\lesssim E$
+give
+\[
+ \|\widehat D_l^{[l]}-D_l\|_2
+            \lesssim E\|V_l-\partial_tq\|_2 .
+\]
+Use the uniform boundedness of $\Theta^{[l]}$ for the
+given smooth graph and Section~\ref{sec:srcslots}.
+This identification alone can use higher norms.
+
+\subsection{Bounds for the retained rows}\label{sec:trretained}
+
+Fix a slice and use $[\,\cdot\,]_p=[\,\cdot\,]_{l,p}$
+from \eqref{eq:srcnorm} throughout, even at earlier
+levels. Write $\mu=\mu_l$ and set
+\[
+ d_n^*=[q_n]_\infty,\qquad \mathfrak B_l^2=\sum_{n\le l}\mu_n(d_n^*)^2,
+ \qquad R_k=\sum_{n\le l}\min(\mu_k,\mu_n)d_n^*
+                         \quad(0\le k\le l).
+\]
+By \eqref{eq:blocktime}--\eqref{eq:blocksum},
+$d_n^*\lesssim d_n+\Lambda_n/\mu\lesssim E\mu_n^{-1/3}$
+for $n\le l$, since $\Lambda_{n-1}\le\Lambda_n$.
+Thus $\sum_{n\le l}d_n^*\lesssim E$ and $\mathfrak B_l\lesssim B$,
+using $\sum_{n\le l}\mu_n\Lambda_n^2\lesssim\mu^2 B^2$.
+As in \eqref{eq:blocksum},
+\begin{equation}\label{eq:trkernel}
+ R_l\lesssim\min(\mu^{1/2}\mathfrak B_l,E\mu^{2/3}),\qquad
+ \sum_{k\le l}d_k^*R_k\lesssim \mathfrak B_l^2 .
+\end{equation}
+The kernel in the second bound on the sequence
+$\mu_n^{1/2}d_n^*$ is $2^{-|k-n|/2}$.
+
+For $A=A_l^i$ the chain rule gives
+\[
+ [A]_\infty\lesssim1,\qquad [\partial_i A]_2\lesssim E,
+ \qquad [\partial_i A]_\infty\lesssim R_l .
+\]
+Indeed $[\partial_x s_l]_\infty\lesssim R_l$ by spatial
+Bernstein on the blocks including their time derivatives.
+For $[\partial_x s_l]_2$ use $\|\partial q\|_2\lesssim E$
+by \eqref{eq:solved} and spend $\mu$ on the extra spatial
+derivative. In particular $[\partial_i A]_2$ needs no
+additional slope regularity.
+
+We claim
+\begin{equation}\label{eq:trretained}
+ [Z_{\alpha,k}^{[l]}]_\infty\lesssim R_k .
+\end{equation}
+For spatial rows use Bernstein. For the time row sum
+$\mathsf S_k(A\partial_i q_n)$ over $n\le l$.
+At $n\le k$ the cost is $C\mu_n d_n^*$. At $k<n\le l$
+write
+\[
+ \mathsf S_k(A\partial_i q_n)=
+ \partial_i\mathsf S_k(Aq_n)-\mathsf S_k((\partial_i A)q_n).
+\]
+The output derivative costs $C\mu_k d_n^*$. The other
+term costs $C\mu_k E d_n^*$ by the $L^2$ kernel norm,
+also for the ball. This proves \eqref{eq:trretained}.
+
+\subsection{Changing all the earlier rows}\label{sec:trchange}
+
+Use operator norms for matrices in products. In the
+scaled supremum norm the departures from the identity
+in \eqref{eq:trrec} cost $C d_k^*$ since $[s_k]_\infty\lesssim E$.
+All consecutive products are bounded by
+$\exp(C\sum_{k\le l}d_k^*)$ by the product rule.
+This includes $Y_k$, by \eqref{eq:projectstep}.
+Each additive term costs $C d_k^*R_k$. Hence
+\begin{equation}\label{eq:trd}
+ [\widehat D_m^{[l]}]_\infty\lesssim\min(\mathfrak B_l^2,E R_l)
+                                    \qquad(m\le l).
+\end{equation}
+This uses \eqref{eq:trkernel} and $\sum_{k\le l}d_k^*\lesssim E$.
+
+Set $\beta_l=\mu[q_l]_2\le b_l$. For the last transition
+put $q_l$ in scaled $L^2$ to get
+\[
+ [\widehat D_l^{[l]}-\widehat D_{l-1}^{[l]}]_2
+       \lesssim (\beta_l/\mu)R_l .
+\]
+If $l=0$ this suffices. Otherwise at every $k<l$ we also
+change the two time rows. In
+\[
+ V_l-V_{l-1}=A_l^i\partial_i q_l+
+                   (A_l^i-A_{l-1}^i)\partial_i s_{l-1}
+\]
+the coefficient increment costs $C\beta_l/\mu$ in
+scaled $L^2$. In the first term integrate by parts as
+in Section~\ref{sec:trretained}, using $[\partial_i A_l^i]_\infty$
+and the $L^1$ kernel bound. Thus
+\begin{equation}\label{eq:trchange}
+ [\mathsf S_k(V_l-V_{l-1})]_2
+      \lesssim(\beta_l/\mu)(\mu_k+R_l).
+\end{equation}
+The transitions through $l-1$ are unchanged. By linearity
+in the two rows at $k$ and $k-1$ the additional cost is
+\[
+ [\widehat D_{l-1}^{[l]}-\widehat D_{l-1}^{[l-1]}]_2
+ \lesssim\frac{\beta_l}{\mu}\sum_{k<l}d_k^*(\mu_k+R_l)
+ \lesssim\frac{\beta_l}{\mu}R_l .
+\]
+
+The form costs $C R_l$ in scaled supremum norm.
+The coefficient and form increments cost $C\beta_l/\mu$
+and $C\beta_l$ in scaled $L^2$ by the argument of
+\eqref{eq:srcform}. Subtracting the products and using
+\eqref{eq:trd} gives
+\begin{equation}\label{eq:trstrong}
+ [\Delta_l\widehat F]_2\lesssim
+ \beta_l\big(\mu^{-1}\mathfrak B_l^2R_l+\mu^{-1}R_l^2+\mathfrak B_l^2\big)
+ \lesssim\beta_l \mathfrak B_l^2 .
+\end{equation}
+This proves Lemma~\ref{lem:trmodified}. The segment
+argument now gives \eqref{eq:srcnext} term by term.
+
+\subsection{The source on a single slice}\label{sec:trslice}
+
+The last proof also gives an estimate in ordinary Sobolev
+spaces. At each $t\in J$ we claim
+\begin{equation}\label{eq:trslice}
+\begin{aligned}
+ \|F_{\rm src}(t)\|_{H^\sigma}
+    &\lesssim B(t)^2\|q(t)\|_{H^{1+\sigma}},\\
+ \|F_{\rm src}(t)-\widehat F_l(t)\|_2
+    &\lesssim \mu_l^{-\sigma} B(t)^2\|q(t)\|_{H^{1+\sigma}} .
+\end{aligned}
+\end{equation}
+Indeed \eqref{eq:solved} and the multiplier estimate of
+Section~\ref{sec:reconcomm} give
+$\|\partial_t q(t)\|_{H^\sigma}\lesssim\|q(t)\|_{H^{1+\sigma}}$.
+The coefficient $\mathsf A^i(q)$ is smooth on the fixed
+slope ball. Thus by finite overlap
+\[
+ \|(\mu_l^\sigma\beta_l)_{l\ge0}\|_{\ell^2}
+     \lesssim\|q(t)\|_{H^{1+\sigma}} .
+\]
+For the second bound of \eqref{eq:trslice} sum
+\eqref{eq:trstrong} above $l$ by Cauchy--Schwarz. For
+the first bound project in space. For $j>l$ trade the
+one spatial derivative in \eqref{eq:trstrong} against
+the output frequency on the annulus. For $j\le l$,
+including the ball, use the value. This gives
+\[
+ \mu_j^\sigma\|P_j\Delta_l\widehat F(t)\|_2
+ \lesssim B(t)^2\mu_l^\sigma\beta_l
+ \begin{cases}
+  2^{-(1-\sigma)(j-l)} & j>l,\\
+  2^{-\sigma(l-j)} & j\le l .
+ \end{cases}
+\]
+The kernel is uniformly summable. The argument requires
+no support assertion for $\Delta_l\widehat F$.
+
+In particular the tail in $L^1_I L^2_x$ costs at most
+$C E\mu_l^{-1/3}\mathcal I(I)$ at the lowest index.
+Passing to separate time suprema on the $\beta_l$ requires
+more than an interchange of norms, as in
+Section~\ref{sec:reconenergy}. In \eqref{eq:trbounds}
+that order is accounted for by $H_\sigma$.
+
+The improvement over the time derivative in
+\eqref{eq:srcmain} for each modified increment comes
+from \eqref{eq:trrows}. A derivative of $V_l$ contains
+only one time differentiation of the slope, and
+\eqref{eq:trchange} accounts for all rows that change.
+Proposition~\ref{prop:srcsharp} concerns the original
+connection of the truncated graph.
+
+\subsection{Control by the two endpoint times}\label{sec:trends}
+
+The localized bound \eqref{eq:trstrong} retains only
+the first $l+1$ blocks in $\mathfrak B_l$. This gives a
+pointwise version of the last line of \eqref{eq:trbounds}.
+Write $t'=t+\tau$ and assume $t,t'\in J$, $|h|\le C_0a$.
+Then
+\begin{equation}\label{eq:trends}
+\begin{aligned}
+ \|\delta_h F_{\rm src}(t)\|_2
+ &\lesssim \min\{B(t)^2,B(t')^2\}
+                   \sum_{a\mu_l\le1}a\mu_l b_l\\
+ &\quad+(B(t)^2+B(t')^2)\sum_{a\mu_l>1}b_l .
+\end{aligned}
+\end{equation}
+The same formula holds for both choices of density.
+
+To see this, take $s,v\in J$ with $|s-v|\le C_0/\mu_l$.
+For every $0\le n\le l$ use \eqref{eq:nearby} at levels
+$n$ and $n-1$. This gives
+\[
+ \mu_n\|q_n(s)\|_\infty+
+ \|\partial q_n(s)\|_\infty\lesssim\Lambda_n(v).
+\]
+At zero use $s_{-1}=0$. The comparison with a constant
+slope in Section~\ref{sec:constantslope} requires only
+the time separation here. Indeed the enlargements of the
+balls in \eqref{eq:ballcompare} are at most $C/\mu_n$.
+There is no requirement that $J$ contain a window of
+length $\mu_n^{-1}$.
+
+By \eqref{eq:blocktime} and the summable kernel there,
+\begin{equation}\label{eq:trlocal}
+ \mathfrak B_l(s)^2\lesssim
+       \sum_{n\le l}\mu_n^{-1}\Lambda_n(v)^2\lesssim B(v)^2 .
+\end{equation}
+Together with \eqref{eq:trstrong} this yields
+\[
+ [\Delta_l\widehat F]_{l,2}(s)\lesssim b_l B(v)^2 .
+\]
+For $a\mu_l\le1$ take $s$ anywhere between $t,t'$ and
+$v$ either endpoint. Integrate along the segment as in
+Section~\ref{sec:trsum}. For $a\mu_l>1$ bound the two
+values separately. Summing proves \eqref{eq:trends}.
+This argument controls the cost of the low levels even
+if the time map concentrates on a set of measure zero.
+
+\subsection{Time dependent displacements}\label{sec:trmoving}
+
+Let $D\subset I$ be measurable and $s:D\to I$ measurable
+with $|s(t)-t|\le C_0a$. Set
+\[
+ \rho=s_\#(\mathbf1_D\,dt),\qquad
+ m_r(\rho)=\sup_{v\in\mathbb R}\rho([v,v+r]),\qquad
+ r_l=\mu_l^{-1}.
+\]
+Thus $m_r$ is the window mass of Section~\ref{sec:observation}.
+The spatial displacement can depend on time, with its
+supremum taken outside the spatial norm. Write
+\[
+ \mathcal N_s(V;t)=\sup_{|z|\le C_0a}
+              \|V(s(t),\cdot+z)-V(t,\cdot)\|_2 .
+\]
+Continuity in $z$ reduces this supremum to a countable
+dense set, giving a measurable function. We have
+\begin{equation}\label{eq:trmoving}
+ \int_D\mathcal N_s(F_{\rm src};t)\,dt
+ \lesssim\mathcal I(I)\sum_l
+       \min\big(a\mu_l,\,1+\mu_l m_{r_l}(\rho)\big)b_l .
+\end{equation}
+
+Indeed, for $V=\Delta_l\widehat F$, take the spatial
+difference at $t$ and estimate the change in time by
+\begin{equation}\label{eq:trwindow}
+ \mathcal N_s(V;t)
+ \le C_0a\|\partial_x V(t)\|_2+
+       \int_{I\cap[t-C_0a,t+C_0a]}\|\partial_t V(v)\|_2\,dv .
+\end{equation}
+Integration in $t$ costs $C a\mu_l\int_I[V]_{l,2}$ by
+Fubini. Alternatively use the two values. To bound the
+one at $s(t)$ integrate $\|V\|_2$ against $\rho$. When
+$|I|\ge r_l$, divide $I$ into $\lceil |I|/r_l\rceil$
+equal cells. On each cell $K$ its supremum is at most
+\[
+ 2\mu_l\int_K\|V(v)\|_2\,dv+\int_K\|\partial_t V(v)\|_2\,dv .
+\]
+Multiply by $m_{r_l}(\rho)$ and sum. For $0<|I|<r_l$
+take the mean on $I$ and use $\rho(I)\le|I|$.
+Zero length gives zero. This proves \eqref{eq:trmoving}
+by \eqref{eq:trmodified}.
+
+If $\rho\le K\,dt$ this costs at most
+$C(1+K)\mathcal I(I)\mathfrak d(a)$, even without
+control of any intermediate time map. Also
+\eqref{eq:trwindow} alone permits a supremum over
+$s(t)$ at each $t$ with cost
+$C\mathcal I(I)\sum_l a\mu_l b_l$. We next test the
+distinction on exact graphs.
+
+\subsection{Sharpness for the full source}\label{sec:trtest}
+
+We test the time variable alone with the divergence in
+column zero. The following statements apply with or
+without the density. The test evaluates the full source of the exact graph.
+
+\begin{proposition}\label{prop:trtest}
+On every plane of Section~\ref{sec:plane} the following
+hold under the hypotheses of Proposition~\ref{prop:translations}.
+
+For arbitrarily large dyadic $\lambda$ there are smooth
+graphs on $J=[0,1]$ and an interval $I\subset J$ for which,
+simultaneously for $0<a\le1$,
+\begin{equation}\label{eq:trfixedlower}
+ \sup_{0<\tau\le a}\int_{I_\tau}
+    \|\delta_{(\tau,0)} F_{\rm src}(t)\|_2\,dt
+       \gtrsim \mathcal I(I)\mathfrak d(a)>0 .
+\end{equation}
+The power $\theta^\sigma$ in \eqref{eq:trbounds} is sharp.
+
+For $0\le\gamma_0<1$ consider maps $s:J\to J$ with
+$m_r(s_\#dt)\le r^{\gamma_0}$ for $0<r\le1$. At $a=C_0=1$
+the bound
+\begin{equation}\label{eq:trtrial}
+ \int_J\|F_{\rm src}(s(t))-F_{\rm src}(t)\|_2\,dt
+       \lesssim\mathcal I(J)\sum_l\mu_l^\xi b_l
+\end{equation}
+holds uniformly for $\xi=1-\gamma_0$ and fails for every
+smaller power. In particular a supremum over $|\tau|\le1$,
+$t+\tau\in J$ inside the integral in \eqref{eq:srcnext}
+fails with the cost $\mathcal I(J)\mathfrak d(1)$.
+\end{proposition}
+
+The upper bound follows from \eqref{eq:trmoving}. For
+the tests take $r_*=3/2$ and a real even Schwartz function
+$g_0$ with $g_0(0)=1$ and smooth nonnegative Fourier
+transform supported in the unit ball. With $0<\epsilon<1/8$
+fixed sufficiently small, let
+\[
+ f(y)=g_0(\epsilon y)(\cos(r_*y^1)+\sin(r_*y^1)).
+\]
+Thus the two Fourier bumps lie in $1<|\xi|<2$. For
+$\lambda=2^j$ prescribe
+\begin{equation}\label{eq:trdata}
+ F(0,x)=0,\qquad q_{\rm t}(0,x)=\delta f(\lambda x).
+\end{equation}
+The amplitude $\delta>0$ will be chosen sufficiently
+small for each $\lambda$.
+
+\subsection{A family on a common interval}\label{sec:trfree}
+
+For each fixed $\lambda$ use Section~\ref{sec:reconrealize}
+with bandwidth $2\lambda$. In \eqref{eq:reconseries}
+replace $2^{1-N}$ by $R^{1-N}$ with $R>2e^{2\lambda}$.
+The same division in the induction leaves
+$\sum_{m\ge2}C^m(R C_1d)^{m-1}$, less than one for
+$d=\|q(0)\|_{H^{4/3}}$ small depending on $\lambda$.
+This gives convergence on $J$ in every fixed Sobolev norm.
+By homogeneity of the terms, for each fixed order $k$,
+\[
+ q=\delta q^{\rm lin}+O_{\lambda,k}(\delta^2)
+                         \quad\hbox{in }C^1(J,H^k).
+\]
+For the time derivative use \eqref{eq:solved} after
+convergence in higher spatial norms. Here $q^{\rm lin}$
+is the flat solution for unit amplitude. The graphs are
+timelike with $Q\ge Q_p/2$ by further decreasing $\delta$.
+The order of choices is essential. We use no uniform
+lifespan at a fixed data size.
+
+The linear slope has just the two blocks $j,j+1$,
+and $\|q^{\rm lin}\|_2\lesssim\lambda^{-1}$,
+$\|\partial q^{\rm lin}\|_2\lesssim1$ by flat energy.
+Each block obeys
+\[
+ \|P_l q^{\rm lin}(t)\|_\infty\lesssim(1+\lambda t)^{-1/2}.
+\]
+Indeed in $y=\lambda x$ and $v=\lambda t$ the phases are
+$\rho(y\cdot\omega\pm v)$ with smooth fixed amplitudes
+in $1<\rho<2$. For $v\ge1$, $|y|<v/2$ integrate once
+in $\rho$. Otherwise when $|y|\ge v/2$ remove arcs of
+length $O(|y|^{-1/2})$ around the two stationary angles.
+On each dyadic angular range of distance $d_0$ from
+these angles integration by parts costs $C/(|y|d_0)$.
+The sum is $O(|y|^{-1/2})$. For bounded $v$ use absolute
+values.
+
+Consequently we can choose $\delta$ so that
+\begin{equation}\label{eq:trlinear}
+\begin{aligned}
+ B(t)^2&\lesssim\delta^2\lambda(1+\lambda t)^{-1},
+       &\mathcal I(J)&\lesssim\delta^2\log(2+\lambda),\\
+ \sum_l b_l&\lesssim\delta,
+       &\sum_l\mu_l b_l&\lesssim\delta\lambda .
+\end{aligned}
+\end{equation}
+Indeed the errors in $B$ and both sums are bounded by
+$C_\lambda\delta^2$ using $C^1(J,H^4)$ and Bernstein.
+Take $\delta$ still smaller to meet the hypotheses of
+Section~\ref{sec:reconstruction}. All implicit constants
+in \eqref{eq:trlinear} are independent of $\lambda$.
+
+\subsection{The first nonzero term on the face}\label{sec:trcubic}
+
+Write $\mathcal D$ for the divergence in column zero
+of the chosen source, $f_0=\chi_0(D_y)f$ and
+$a_*=Q_p^{-1/2}$. With spatial covectors in the $y$
+variables put
+\begin{equation}\label{eq:trprofile}
+ R_f=f\,\partial_y f+f\,\partial_y f_0-f_0\,\partial_y f .
+\end{equation}
+We claim at $y=\lambda x$ that
+\begin{equation}\label{eq:trcubic}
+ \mathcal D(0,x)=a_*^3\lambda^2\delta^3
+         (R_f\cdot\partial_y f)(y)+O(\lambda^2\delta^4).
+\end{equation}
+
+Only $q_j=\delta f_0\,dt$ and $q_{j+1}=\delta(f-f_0)\,dt$
+are present. By \eqref{eq:solved}, the time derivative
+of the slope is $\lambda\delta(0,\partial_y f)+
+O(\lambda\delta^2)$. Thus at $k=j,j+1$ the spatial
+part of $\partial_t s_k$ is $\lambda\delta\partial_y f_0$
+and $\lambda\delta\partial_y f$, respectively. Earlier
+spatial parts vanish. By \eqref{eq:framerecurrence} the
+terms quadratic in the slope in the time row are
+\[
+ -a_*^2\lambda\delta^2
+     \big(\partial_t\otimes R_-+R_+^\sharp\otimes dt\big),
+ \quad
+ \begin{aligned}
+ R_-&=(f-f_0)\partial_y f_0,\\
+ R_+&=f_0\partial_y f_0+(f-f_0)\partial_y f .
+ \end{aligned}
+\]
+Here spatial covectors have zero time entry and
+$\sharp$ uses $m^{-1}$. This uses $m^{-1}dt=-\partial_t$.
+In each spatial row the quadratic term is a multiple of
+$\partial_t\otimes dt$. Further transitions have zero
+block. Coefficient errors in these rows are $O(\lambda\delta^3)$
+by smooth dependence and $Y_k=I_3+O(\delta)$.
+
+The Lorentzian skew part in \eqref{eq:srck} kills the
+spatial terms and replaces both $R_-,R_+$ by
+$(R_-+R_+)/2=R_f/2$. In \eqref{eq:srcslots}, $c=a=b=0$
+gives two equal contributions since
+$\Theta_{0i}=a_*\lambda\delta\partial_i f+O(\lambda\delta^2)$.
+The trace contributes $m^{00}=-1$. The frame and density
+differ from their plane values by $O(\delta)$, proving
+\eqref{eq:trcubic}.
+
+At zero $\partial_y f=r_*(1,0)$ and
+$\partial_y f_0=f_0\partial_y f+O(\epsilon)$ there by
+the two Fourier bumps and evenness of $\chi_0$.
+Thus $R_f\cdot\partial_y f$ is positive on a fixed ball.
+Using $dx=\lambda^{-2}dy$ gives
+$\|\mathcal D(0)\|_2\gtrsim\lambda\delta^3$.
+
+\subsection{A fixed shift and a concentration of times}\label{sec:trlower}
+
+Use \eqref{eq:trmodified} and \eqref{eq:trlinear} to obtain
+\begin{equation}\label{eq:trpeak}
+ \|\mathcal D(t)\|_2\lesssim\frac{\lambda\delta^3}{1+\lambda t},
+ \qquad \|\partial_t\mathcal D(t)\|_2\lesssim\lambda^2\delta^3 .
+\end{equation}
+For the derivative sum $\mu_l b_l$ and use convergence
+of the series, uniform in time for this smooth graph.
+
+Take $I=[0,L/\lambda]$ with $L$ large and fixed,
+$\lambda\ge L$. On $[0,c/\lambda]$ the component stays
+within a quarter of $\|\mathcal D(0)\|_2$ of its initial
+value in $L^2$ for $c>0$ small. On $[(L-c)/\lambda,L/\lambda]$
+its norm is below that quarter by \eqref{eq:trpeak}.
+For $\tau=\min(a,c/\lambda)$, integrate the signed
+difference first. We find
+\[
+\begin{aligned}
+ \int_{I_\tau}\|\delta_{(\tau,0)}\mathcal D(t)\|_2\,dt
+ &\ge\left\|\int_{L/\lambda-\tau}^{L/\lambda}\mathcal D(t)\,dt
+                    -\int_0^\tau\mathcal D(t)\,dt\right\|_2\\
+ &\gtrsim \delta^3\min(1,a\lambda).
+\end{aligned}
+\]
+This proves \eqref{eq:trfixedlower} since
+$\mathcal I(I)\lesssim\delta^2$ and
+$\mathfrak d(a)\lesssim\delta\min(1,a\lambda)$ by
+\eqref{eq:trlinear}. Both factors are positive by the data.
+Also $H_\sigma\lesssim\delta\lambda^\sigma$ by interpolation
+of the two sums. Given $\theta$, take $\theta\lambda\ge1$
+and $1\le\theta\lambda/\mu_k<2$. Both weights at $j,j+1$
+equal one and the trace gives
+$b_j+b_{j+1}\ge\lambda\|q(0)\|_2=\delta\|f\|_2$.
+Thus $\Omega_k(\theta)\gtrsim\theta^\sigma H_\sigma$.
+
+Now fix $0<\gamma_0<1$ and set $s(t)=t^{1/\gamma_0}$
+on $J$. The window mass is at most $r^{\gamma_0}$ by
+concavity of the inverse. On $L/\lambda\le t\le(c/\lambda)^{\gamma_0}$
+we have $s(t)\le c/\lambda$, so
+\begin{equation}\label{eq:trcollapse}
+ \int_J\|\mathcal D(s(t))-\mathcal D(t)\|_2\,dt
+        \gtrsim_{\gamma_0}\lambda^{1-\gamma_0}\delta^3 .
+\end{equation}
+For $\gamma_0=0$ use $s(t)=0$. For $0\le\xi<1-\gamma_0$
+the proposed right side in \eqref{eq:trtrial} costs at most
+$C\lambda^\xi\delta^3\log(2+\lambda)$ by interpolation.
+Negative powers are bounded by the cost at zero. This proves
+Proposition~\ref{prop:trtest}. The test distinguishes powers
+and leaves a logarithmic gap.
+
+\subsection{Averages at the time faces}\label{sec:traverage}
+
+For the application let $P=(t,x)$, $R=P+h$ and
+$0<\eta<1/16$, $r=2^{-j}$, $j\ge1$. Suppose a Borel
+kernel satisfies
+\[
+ |\mathcal K(P,R)|\le C(\eta r^3)^{-1}
+         \mathbf 1_{\{|\tau|\le 3\eta r,\ |z|\le r\}},
+              \qquad h=(\tau,z).
+\]
+For $t\in J$ put
+\[
+ \mathcal E_{\mathcal K} V(P)=\int_{t+\tau\in J}
+          \mathcal K(P,P+h)\delta_h V(P)\,d\tau\,dz .
+\]
+By \eqref{eq:trbounds},
+\begin{equation}\label{eq:traverage}
+ \|\mathcal E_{\mathcal K}w\|_{L^\infty_J L^2_x}
+   \lesssim\mathfrak d(r),\qquad
+ \|\mathcal E_{\mathcal K} F_{\rm src}\|_{L^1_J L^2_x}
+   \lesssim\mathcal I(J)\mathfrak d(r) .
+\end{equation}
+Indeed take absolute values of the kernel and use
+Minkowski. In the second estimate integrate first in
+$t\in J_\tau$ at fixed $h$. The displacement box has
+volume $O(\eta r^3)$. An additional bounded density
+can be included in the kernel. No supremum over time
+shifts inside the integral occurs.
+
+To use these estimates we need the geometry of the
+projected chord on shorter intervals than those in
+Section~\ref{sec:immersionchord}. Suppose $8\eta r\le|J|$,
+$E\le c_1\eta$ with $c_1$ small. For $P,R$ with times
+$t,t'\in J$ and $|R-P|\le C_0r$, put
+$v=s_j(P)$, $\widehat e=e^{(j)}(P)$ and define
+$\vartheta$ by \eqref{eq:chordresolve},
+\[
+ r\widehat e\vartheta=h+U_v(F(R)-F(P)-v(h)).
+\]
+The next bound to prove, uniformly as $\eta$ tends to
+zero, is
+\begin{equation}\label{eq:trnext}
+ |(e_c^P+e_c^R)\vartheta|\lesssim
+ \min\left(E^2r^{-1/3},\, B(t)^2+B(t')^2+
+            r^{-1}\int_{[t,t']_*}B(s)^2\,ds\right),
+\end{equation}
+where $[t,t']_*$ is the interval between the two times.
+In particular $|J|=8\eta r$ is allowed. The window in
+\eqref{eq:windowminimum} can then have length much less
+than $r$.

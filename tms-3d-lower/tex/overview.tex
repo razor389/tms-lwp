@@ -1,0 +1,699 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{../../tex/krs}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Local well-posedness and concentration for timelike minimal graphs in three space dimensions}}
+\theoremstyle{plain}
+\newtheorem{theorem}[lemma]{Theorem}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\title{Local well-posedness and concentration for timelike minimal graphs in three space dimensions}
+\author{}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We give a direct local theory for the scalar timelike minimal
+surface equation in three space dimensions. The height data
+have order $s>8/3$. At equality we impose an additional
+frequency weight on the slope trace. We describe how the
+dyadic energy and the optical interval count close together,
+and how their estimates pass to a physical flow. We then
+localize the continuation criterion. At a finite maximal time
+there is a fixed spatial point where, as long as the slope and
+timelike margin at that point stay controlled, the slope must
+concentrate on each ball whose radius is the time remaining.
+\end{abstract}
+
+\section{The physical Cauchy problem}\label{sec:ov-data}
+
+Let $X=(\tau,z)\in\mathbb R^{1+3}$,
+$m=\operatorname{diag}(-1,1,1,1)$ and $P=d_X\phi=(v,w)$.
+For a real height $\phi$ we solve
+\begin{equation}\label{eq:ov-graph}
+ \begin{aligned}
+ \partial_\alpha(Q(P)^{-1/2}m^{\alpha\beta}P_\beta)&=0,
+ & Q(P)&=1-v^2+|w|^2>0,\\
+ (\phi,\partial_\tau\phi)|_{\tau=0}&=(\phi_0,\phi_1),
+ &G&=(\phi_1,\partial_z\phi_0).
+ \end{aligned}
+\end{equation}
+The equation is distributional. These are harmonic graph
+coordinates for the smooth equation. With $\bg=m+P\otimes P$
+and $H=\bg^{-1}$, rank one inversion gives
+\begin{equation}\label{eq:ov-geometry}
+ \begin{aligned}
+ H&=m^{-1}-Q^{-1}P^\sharp\otimes P^\sharp,\qquad
+ P^\sharp=m^{-1}P,\qquad g=I_3+w\otimes w,\\
+ T&=-nH\,d\tau,\quad n=\sqrt{Q/(1+|w|^2)},\quad
+ \partial_\tau=nT+\frac{vw}{1+|w|^2},\\
+ n\,d\tau\,d\mu_g&=\sqrt Q\,d\tau\,dz .
+ \end{aligned}
+\end{equation}
+Thus bounds on $|P|$ and $1/Q$ control these coefficients
+and $1/n$. The estimates use $d\tau,dz$ and positive component
+norms. The spatial shift stays in the evolution.
+
+Use the unitary spatial Fourier transform. For a smooth real
+even profile $\chi$, one on the unit ball and zero outside the
+ball of radius two, put $\mu_j=2^j$,
+$\mathsf S_j=\chi(-\mathrm i\partial_z/\mu_j)$,
+$\mathsf S_{-1}=0$, $P_j=\mathsf S_j-\mathsf S_{j-1}$
+for $j\ge0$. Keep the ball $j=0$. On a compact interval $J$ put
+\begin{equation}\label{eq:ov-norms}
+ \begin{aligned}
+ d_j^\sigma(V;J)&=\mu_j^\sigma\sup_{\tau\in J}\|P_jV(\tau)\|_2,
+ & w_j&=\sqrt{1+j},\\
+ \|V\|_{X_\sigma(J)}&=\|(d_j^\sigma(V;J))_j\|_{\ell^2},
+ & Z_J(V)&=\|(w_jd_j^{5/3}(V;J))_j\|_{\ell^6}.
+ \end{aligned}
+\end{equation}
+On a trace omit the time supremum and write $Z(V)$. Fix
+finite $s$ and take
+\begin{equation}\label{eq:ov-data}
+ \begin{aligned}
+ a&=s-1\ge5/3,\qquad r=\min(a,7/4),\quad
+ \rho=r-3/2,\quad\Delta=r-5/3,\\
+ &(\phi_0,\phi_1)\in H^s(\mathbb R^3)\times H^a(\mathbb R^3),
+ \qquad Q(G)\ge q_0>0,\\
+ A_r(G)&=\|G\|_{H^r}+1_{\{\Delta=0\}}Z(G)\le M.
+ \end{aligned}
+\end{equation}
+Use the stated Sobolev norms on differences and add $Z$ on
+the slope difference only at equality. The time integral of
+the squared spatial observations is measured on every closed
+interval $K\subseteq J$ of length $0<h\le1$. Write
+\begin{equation}\label{eq:ov-mass}
+ \begin{aligned}
+ \mathcal I(V,K)&=\sum_{j\ge0}\mu_j\|P_jV\|_{L^2_K L^\infty_z}^2,\\
+ F_\sigma(h)&=\begin{cases}
+ h^{1/3}/(1+\log_2(1/h))&\sigma=5/3,\\
+ h^{\min(2\sigma-3,1)}&\sigma>5/3,
+ \end{cases}\\
+ \mathcal M_\sigma(V;J)^2&=\sup_K\mathcal I(V,K)/F_\sigma(|K|).
+ \end{aligned}
+\end{equation}
+
+\begin{theorem}\label{thm:ov-flow}
+Under \eqref{eq:ov-data} there is a dyadic $R_*>0$
+depending only on $M,q_0,r$ and the profiles such that for
+each dyadic $0<R\le R_*$ there is a unique solution of
+\eqref{eq:ov-graph} on $J=[-R/2,R/2]$. It satisfies
+$Q(P)\ge3q_0/4$ and
+\begin{equation}\label{eq:ov-flow}
+ \begin{aligned}
+ \phi&\in C(J,H^s)\cap C^1(J,H^a),\\
+ P&\in C(J,H^a)\cap C^1(J,H^{a-1}),\\
+ D_\sigma&=\|G\|_{\dot H^\sigma}+R^{-\sigma}\|G\|_2,\\
+ \|\phi\|_{X_s(J)}&\lesssim_s \|P_0\phi_0\|_2+D_a,\\
+ \|P\|_{X_\sigma(J)}+\|\partial_X P\|_{X_{\sigma-1}(J)}
+ &\lesssim_\sigma D_\sigma\qquad(\sigma=r,a).
+ \end{aligned}
+\end{equation}
+The observation bounds are
+\begin{equation}\label{eq:ov-observe}
+ \begin{aligned}
+ \mathcal M_\sigma(P;J)&\lesssim_{M,q_0,r,\sigma}\|G\|_{H^\sigma}
+ &&(\sigma=r,a,\ \sigma>5/3),\\
+ Z_J(P)+\mathcal M_{5/3}(P;J)&\lesssim_{M,q_0} Z(G)
+ &&(\Delta=0).
+ \end{aligned}
+\end{equation}
+The energy constants allow the indicated orders, bounded
+plane family and fixed profiles. The solution map is continuous
+in all the stated norms. Uniqueness holds among timelike
+distributional graphs with a positive margin and essentially
+bounded $H^{5/3}$ slopes locally on compact subcylinders up to
+included time faces. These local bounds can depend on the
+subcylinder. Competitors need no frequency weight.
+
+For two constructed solutions with common bounds as in
+\eqref{eq:ov-data}, let $W=\phi^1-\phi^0$. On any physical
+ball $B_L=B_L(x)$ and for $\tau,\tau'\in J$, $h=|\tau-\tau'|<L$,
+\begin{equation}\label{eq:ov-balls}
+ \begin{aligned}
+ \|d_XW(\tau)\|_{L^2(B_{L-h})}
+   &\lesssim\|d_XW(\tau')\|_{L^2(B_L)},\\
+ \|W(\tau)-W(\tau')\|_{L^2(B_{L-h})}
+   &\lesssim h\|d_XW(\tau')\|_{L^2(B_L)} .
+ \end{aligned}
+\end{equation}
+The constants here depend only on the plane bounds and profiles.
+
+The data determine a continuous local flow. On every compact
+subinterval of its maximal interval the same convergence holds
+for nearby data, which exist throughout that subinterval.
+Higher Sobolev regularity persists on the same maximal interval.
+At either finite maximal end $\tau_*$,
+\begin{equation}\label{eq:ov-restart}
+ A_r(P(\tau))+\big(\inf_z Q(P(\tau,z))\big)^{-1}
+      \longrightarrow\infty\qquad(\tau\to\tau_*).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Apply \href{flow.tex}{The physical flow, Lemma 1} with the
+orders and topology in \eqref{eq:ov-data}. Its equations
+(1.1)--(1.9) use the same profiles, physical derivatives
+and measures. The quantitative estimate \eqref{eq:ov-balls}
+is used only within the constructed class.
+\end{proof}
+
+\section{How the estimates fit together}\label{sec:ov-route}
+
+The links below lead to the component proofs. There are two
+localizations. We first work around a constant slope $p$ with
+$|p|\le A_1$ and $Q_p=Q(p)\ge q_1>0$. We localize that theory
+in physical space only after proving comparison.
+For a perturbation of the affine plane use
+\begin{equation}\label{eq:ov-chart}
+ \begin{aligned}
+ D_p&=(I_3+p_{\rm sp}p_{\rm sp}^T)^{1/2},\quad
+ n_p=\sqrt{Q_p}/\det D_p,\quad
+ \beta_p=p_{\rm t}D_p^{-2}p_{\rm sp},\\
+ (t,y)&=C_p(\sigma,\xi)=(n_p\sigma,D_p(\xi+\beta_p\sigma)),\\
+ q&=d_{t,y}F,\qquad P=p+C_p^Tq .
+ \end{aligned}
+\end{equation}
+Here $F$ is the affine remainder in the chart, after any common
+scaling of height and coordinates. The chart preserves slices,
+$C_p^TmC_p=m+p\otimes p$, and the graph density in the
+normalized coordinates is $\sqrt{Q(P)/Q_p}$. Use spatial blocks in $y$
+on these same time slices.
+
+\subsection{Energy before subdivision}\label{sec:ov-energy}
+
+Take a smooth exact graph with $q\in C(I,H^\infty)$, $|I|\le1$.
+Temporarily assume a small $\sup_I\|q\|_{H^r}$ and
+$\mathcal I(q,I)\le1$. Write $q_*=q(t_*)$ at either face.
+The hard direction is to recover separate suprema in time
+from this one trace. The
+\href{frame.tex}{orthonormal frame, Lemma 1} satisfies
+$\|\bD e_a(t)\|_\infty\lesssim\sum_j\mu_j\|P_jq(t)\|_\infty^2$,
+including the time row. The
+\href{source.tex}{source identities, Lemmas 1 and 2} and
+\href{translations.tex}{translation estimates, Lemmas 1 and 2}
+control the differentiated equations for the graph second form
+$\Theta=Q(P)^{-1/2}\partial q$. The
+\href{current.tex}{one-form current, Lemmas 1 and 2}
+sees both trace and curl. This is where the full frame
+derivative is needed.
+
+Use \href{reconstruction.tex}{weighted reconstruction, Lemma 1},
+\href{chords.tex}{projected differences, Lemmas 1 and 2}
+and \href{propagation.tex}{propagation, Lemma 3} with the
+weights $2^{-|l-j|/8}$ for each center $j$. A consequence
+used below is the squared envelope
+\begin{equation}\label{eq:ov-envelope}
+ C_j^2=\sum_{l\ge0}2^{-|j-l|/4}2^{2rl}\|P_lq_*\|_2^2,
+ \qquad d_j^r(q;I)\lesssim C_j .
+\end{equation}
+In the count we use the stronger estimate for the full
+derivative sum, including its time row, in
+\href{counting.tex}{Interval counting, (4.3)}.
+The separate treatment of the ball also controls low outputs
+of products with high inputs.
+
+\subsection{The observation and its count}\label{sec:ov-optics}
+
+Fix a closed $K\subseteq I$, $h=|K|>0$, and frequency
+$\lambda=2^j$, $j\ge1$. At a spatial cutoff $M_k=2^k\le\lambda$
+we subdivide $K$ by small increments of the additive quantity
+\begin{equation}\label{eq:ov-budget}
+ \begin{aligned}
+ &M_k^2|D|/\lambda+(\lambda/M_k)\mathcal J_k(D)+\mathcal I(q,D),\\
+ &\mathcal J_k(D)=\int_D
+  \frac{1}{M_k}\left(\sum_l\min(\mu_l,M_k)\|P_l q(t)\|_\infty\right)^2dt .
+ \end{aligned}
+\end{equation}
+On a piece $D$ use the metric of the cutoff graph
+$\mathsf S_kF$. For the exact optical function $u$ there,
+$L'=\bg_{\rm cut}^{-1}du$ is affine and
+$L=bL'=T_{\rm cut}+N$, $b^{-1}=-T_{\rm cut}(u)$ on the
+future branch. At an interior anchor $t_D$ choose the flat
+phase $y\cdot\omega-(t-t_D)$.
+The \href{rays.tex}{ray estimates, Lemmas 1 and 2} control
+the family with one anchor inside $D$. The height remainder
+modifies the phase for propagation on the true graph.
+The \href{fixedtime.tex}{fixed-time estimate, Lemma 1} and
+\href{error.tex}{Cauchy and error estimates, Lemmas 1 and 2}
+control the resulting operators. The aperture
+$\min(1,(\lambda|D|)^{-1/2})$ has transverse radius
+$\max(\lambda^{-1},\sqrt{|D|/\lambda})\lesssim M_k^{-1}$.
+
+The \href{dispersion.tex}{angular and observation estimates, Lemmas 1 and 2}
+give a logarithm in the squared norm. The
+\href{transfer.tex}{one-form estimates, Lemmas 1--3} keep both
+signs and allow unrestricted input frequencies for the projected
+observation. In the recovery argument the observation supremum
+ranges over every admissible input form and subinterval. This
+allows the residual to be tested on either side of a new launch.
+
+The two scale-dependent costs in \eqref{eq:ov-budget} balance at
+$2^{3k-2j}h\simeq\mathcal J_k(K)$. Each interior crossing
+index serves at most two outputs under the last-crossing
+rule of \href{counting.tex}{Interval counting, Lemmas 1--3}.
+Take $R_j=h^{1/3}\mathcal J_k(K)^{2/3}$ at an interior
+crossing and zero in the boundary cases of that rule.
+With $X=\mathcal I(q,K)$ and $N_j$ the resulting count,
+\begin{equation}\label{eq:ov-count}
+ \begin{aligned}
+ N_j&\lesssim1+\lambda^{1/3}R_j,\qquad
+ \|R\|_{\ell^{3/2}}\lesssim h^{1/3}X^{2/3},\\
+ \lambda\|P_jq\|_{L^2_K L^\infty_y}^2
+ &\lesssim\lambda^{3-2r} C_j^2 N_j
+       \log(1+\lambda h/N_j).
+ \end{aligned}
+\end{equation}
+The ball costs $O(h C_0^2)$. Write $e=\|q_*\|_{H^r}$.
+For $\Delta>0$ the factor
+$\lambda^{-2\Delta}\log(1+\lambda h)$ is at most
+$C\Delta^{-1}h^{2\Delta}$. At $\Delta=0$ pair the
+$\ell^{3/2}$ count with the squares of the weighted
+$\ell^6$ sequence. Absorbing the resulting $X^{2/3}$ term
+in each case gives
+\begin{equation}\label{eq:ov-gap}
+ X\lesssim h^{2r-3}e^2+
+ \begin{cases}
+ \Delta^{-3}h^{1+6\Delta} e^6&\Delta>0,\\
+ hZ(q_*)^6&\Delta=0 .
+ \end{cases}
+\end{equation}
+Together with \eqref{eq:ov-envelope} this improves both
+temporary bounds strictly if
+\begin{equation}\label{eq:ov-small}
+ A_r(q_*)\le c\epsilon_r,\qquad
+ \epsilon_r=\begin{cases}
+ \sqrt\Delta&\Delta>0,\\
+ 1&\Delta=0
+ \end{cases}
+\end{equation}
+with $c$ small. Continuity on the smooth branch from either
+face closes the estimates. For a uniform quadratic estimate
+on the whole slab at strict order, $e\le c\Delta^{3/4}$
+suffices. At equality the logarithmic denominator in
+\eqref{eq:ov-mass} uses \eqref{eq:ov-count} on subsets of
+outputs before summation. The factor
+$(1+\log_2(1/h))/(1+j)$ is bounded by
+$1+|j-\log_2(1/h)|$ and the constant-count term decays
+geometrically away from that scale.
+
+\subsection{Construction and comparison}\label{sec:ov-comparison}
+
+The \href{higher.tex}{higher energy estimates, Lemmas 1--5}
+and \href{construction.tex}{smooth construction, Lemmas 1--4}
+keep the lifespan independent of the high norms. The cutoff
+system has its own estimates until the limit is an exact
+solution. For a vertical variation $v'$ use the normal
+variable $Q^{-1/2}v'$ with its spatial $L^6$ representative in the
+\href{jacobi.tex}{Jacobi estimates, Lemmas 1--3}.
+The signed potential is the Lorentzian contraction of two
+copies of $\Theta$. The bound on its product with the
+variation uses three projected factors. Transferring $1/28$
+in the time reciprocals from the highest to the lowest
+frequency gives a summable gain in their separation.
+
+The \href{comparison.tex}{smooth comparisons, Lemmas 1--3}
+use both the energy and its negative norm counterpart.
+For trace differences finite in $\dot H^{-1}$ the latter estimate
+uses the momentum of the linearized divergence
+equation in duality. The
+\href{balls.tex}{physical ball estimates, Lemmas 1--3} and
+\href{completion.tex}{strong completion, Lemmas 1--3}
+give the two-sided flow around a plane and tails uniform
+on convergent traces. The
+\href{uniqueness.tex}{fixed-plane uniqueness proof, Lemmas 1--5}
+also uses the count at $k=\lfloor2j/3\rfloor$ before closure.
+This permits short comparisons without imposing $Z$ on the
+competitor. The \href{local.tex}{local argument, Lemma 7}
+propagates equality on cones of physical speed one.
+
+Finally, the \href{assembly.tex}{physical construction, Lemmas 1--4}
+uses compatible height cutoffs at sampled planes. At equality
+the cell square sum is taken inside the weighted frequency
+sixth power norm. The reverse order can diverge on compatible
+data. The \href{flow.tex}{change of plane and tail estimates, Lemmas 2 and 3}
+complete the proof of continuity.
+
+\section{A trace norm on a ball}\label{sec:ov-trace}
+
+For a physical trace $G$ with $A_r(G)<\infty$, center $x\in\mathbb R^3$ and
+any $R>0$, write $W(y)=G(x+Ry)$ and $B=B_1(0)$. Define
+\begin{equation}\label{eq:ov-local}
+ \mathcal N_R(G;x)=
+ \inf_{\substack{p'\in\mathbb R^4,\ V\in H^r(\mathbb R^3)\\
+                         V=W-p'\ \text{on }B}} A_r(V).
+\end{equation}
+The extension may be any four-component field. The weight
+in $A_r$ is taken at unit scale. No attainment is required.
+For a domain $D$ put
+\begin{equation}\label{eq:ov-diff}
+ D_h(f;D)^2=h^{-3}
+ \iint_{\substack{y,y'\in D\\|y-y'|\le h}}
+            |f(y)-f(y')|^2\,dy\,dy'.
+\end{equation}
+Write $\gamma=r-1$ and set $(p_*,\omega_j)=(2,1)$ for
+$\Delta>0$, $(p_*,\omega_j)=(6,w_j)$ for $\Delta=0$.
+
+\begin{lemma}\label{lem:ov-trace}
+Uniformly for the lower orders and every $R,x$,
+\begin{equation}\label{eq:ov-intrinsic}
+ \begin{aligned}
+ \mathcal N_R(G;x)&\simeq R^{-1/2}
+  \left(\|\partial_zG\|_{L^2(B_R(x))}+\|(b_j)_j\|_{\ell^{p_*}}\right),\\
+ b_j&=\omega_j2^{\gamma j}D_{R2^{-j}}(\partial_zG;B_R(x)).
+ \end{aligned}
+\end{equation}
+At strict order the second term, including $R^{-1/2}$, can
+equivalently be replaced in the sum by
+\begin{equation}\label{eq:ov-sobolev}
+ R^\rho\left(\iint_{B_R(x)^2}
+ \frac{|\partial_zG(z)-\partial_zG(z')|^2}
+      {|z-z'|^{3+2\gamma}}\,dz\,dz'\right)^{1/2}.
+\end{equation}
+If $G$ is a compatible trace, there is a compactly supported
+compatible pair $E=(f_1,\partial_y f_0)$ such that
+\begin{equation}\label{eq:ov-extend}
+ E=W-W(0)\text{ on }B,\quad f_0\in H^{r+1},\qquad
+ A_r(E)\lesssim\mathcal N_R(G;x).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Denote by $U_D(f)$ the sum of $\|\partial f\|_{L^2(D)}$ and
+the sequence norm of
+$\omega_j2^{\gamma j}D_{2^{-j}}(\partial f;D)$ for $j\ge0$.
+By rescaling, the right side of \eqref{eq:ov-intrinsic}
+is $U_B(W)$. On the whole space,
+\begin{equation}\label{eq:ov-fourier}
+ A_r(V)\simeq\|V\|_2+U_{\mathbb R^3}(V).
+\end{equation}
+Indeed $D_{2^{-j}}(\partial P_l V;\mathbb R^3)$ costs at
+most $C\min(1,2^{l-j})2^l\|P_lV\|_2$ by translation.
+After weighting, the kernel against
+$\omega_l2^{rl}\|P_l V\|_2$ is bounded by
+$C\sqrt{1+|l-j|}\,2^{-|l-j|/4}$. For the converse,
+Plancherel gives the multiplier on the squared gradient
+\[
+ \int_{|h|\le1}|e^{\mathrm i 2^{-j}h\cdot\xi}-1|^2\,dh .
+\]
+It has a positive minimum on $1/2\le2^{-j}|\xi|\le2$.
+Thus it controls the annulus $j\ge1$ at its own scale.
+Use $\|V\|_2$ for the ball. At equality the weighted
+$\ell^6$ norm controls the unweighted $\ell^2$ norm since
+$\sum_j w_j^{-3}<\infty$. This proves \eqref{eq:ov-fourier}
+and by restriction $U_B(W)\lesssim\mathcal N_R(G;x)$.
+
+For the converse consider $f=W-W_B$ with $W_B$ the mean
+on $B$. Poincaré gives $\|f\|_2\lesssim\|\partial W\|_2$
+on $B$. Also
+$D_h(f;B)\lesssim h\|\partial W\|_{L^2(B)}$ by integrating
+the derivative on each segment in the ball and translating
+for each fixed displacement. Use $y=(1+t)\omega$ in the
+collar $0<t<1/8$, and set
+\begin{equation}\label{eq:ov-reflect}
+ \begin{aligned}
+ \Phi_i(y)&=(1-it)\omega,\quad i=1,2,3,\qquad (c_1,c_2,c_3)=(6,-8,3),\\
+ \mathsf E f(y)&=\psi(t)\sum_i c_i f(\Phi_i(y)).
+ \end{aligned}
+\end{equation}
+Keep $f$ inside and zero beyond the collar. The smooth
+cutoff $\psi$ is one near zero and vanishes near $1/8$.
+The sum with coefficients $c_i$ evaluates every polynomial
+of degree at most two in $i$ at $-1$. Since $\Phi_{-1}(y)=y$,
+the maps give, for every matrix $M'$,
+\begin{equation}\label{eq:ov-jet}
+ \sum_i c_i D\Phi_i=I_3,\quad
+ \sum_i c_i D^2\Phi_i=0,\quad
+ \sum_i c_i D\Phi_i^T M' D\Phi_i=M'.
+\end{equation}
+Values and first two derivatives therefore match at the
+sphere for smooth data.
+
+On the collar all three maps and their inverses have bounded
+derivatives. In particular $\|\mathsf E f\|_{H^1}\lesssim
+\|f\|_{H^1(B)}$. For $h=2^{-j}$ sufficiently small one has
+\begin{equation}\label{eq:ov-pairs}
+ D_h(\partial\mathsf E f;\mathbb R^3)
+ \lesssim D_{8h}(\partial f;B)+h\|f\|_{H^1(B)} .
+\end{equation}
+For two collar points the gradient is a sum of $f$ and
+$\partial f$ evaluated at $\Phi_i$, with bounded Lipschitz
+coefficients. Coefficient differences cost $O(h)$ times the
+$L^2$ norms. The maps increase distances by at most eight.
+Change both variables and use the segment estimate for $f$.
+For an interior point $y'$ and a collar point $y$,
+$t\le |y-y'|$ and $|\Phi_i(y)-y'|\le5|y-y'|$.
+Here $\psi=1$ if $h$ is sufficiently small. Subtract
+$\partial f(y')$ inside the sum by the first identity in
+\eqref{eq:ov-jet} and change the outer variable. This costs
+only the first term of \eqref{eq:ov-pairs}. Pairs across the
+outer edge cost zero for small $h$. The bounded number of
+coarser scales uses $H^1$. The shift by three indices is
+harmless for both sequence norms. Thus
+$A_r(\mathsf E f)\lesssim U_B(W)$.
+
+For strict orders sum the squared differences in $U_B(W)$
+by pair separation $s'$. For $0<s'\le1$ the kernel is
+$\sum_{j\ge0,\,2^{-j}\ge s'}2^{(3+2\gamma)j}
+\simeq(s')^{-3-2\gamma}$. Larger separations cost the squared
+gradient norm. Scaling gives \eqref{eq:ov-sobolev}. An affine
+nonconstant row on the ball has vanishing second term, so the
+first term in \eqref{eq:ov-intrinsic} is essential.
+
+For compatibility write $V=W-W(0)$ on $B$, and write
+$V_{\rm sp}=\partial H_0$ with $(H_0)_B=0$. We have
+$\|V\|_{H^1(B)}+\|H_0\|_{H^2(B)}\lesssim U_B(W)$.
+Indeed the constant $W(0)-W_B$ is controlled by the extension
+just constructed and $H^r\subset L^\infty$, uniformly here.
+Use Poincaré again for $H_0$. Take
+\[
+ f_1=\mathsf E V_{\rm t},\qquad f_0=\mathsf E H_0.
+\]
+For $D_h(\partial^2 f_0;\mathbb R^3)$ the same proof gives
+a bound by $C D_{8h}(\partial V_{\rm sp};B)+
+C h\|H_0\|_{H^2(B)}$ at small $h$. In the crossed pairs the
+two Hessian terms from the chain rule use the last two
+identities of \eqref{eq:ov-jet}. Subtract the interior Hessian
+in the $D\Phi_i^T(\partial^2 H_0)D\Phi_i$ terms and the
+interior gradient in the $D^2\Phi_i$ terms. The latter
+differences gain $h$ by the segment estimate. Inside the
+collar both lower derivatives gain $h$ in the same way.
+This proves \eqref{eq:ov-extend} by \eqref{eq:ov-fourier}
+and the $L^2$ bound on $f_0$.
+
+The computations for smooth data pass by spatial smoothing
+of the original global traces. In each of the sequence norms
+the tail tends to zero by summability, and finitely many
+blocks converge in $L^2$. The displayed inequalities applied
+to differences give the stated extensions by completion.
+All kernel and geometric series bounds are uniform on
+$2/3\le\gamma\le3/4$.
+\end{proof}
+
+\section{A fixed center at a finite end}\label{sec:ov-end}
+
+Let $\tau_*$ be a finite endpoint of the maximal interval in
+Theorem 1. Call $x$ regular there if on some final one-sided
+time interval there are a neighborhood $U$ of $x$, a smooth
+compact cutoff $\zeta=1$ on $U$ and a number $q_1>0$ with
+\begin{equation}\label{eq:ov-regular}
+ \sup_\tau A_r(\zeta P(\tau))<\infty,\qquad
+ \inf_\tau\inf_{z\in U}Q(P(\tau,z))\ge q_1 .
+\end{equation}
+Take time intervals inside the interval of existence, ending
+at $\tau_*$ in the direction under consideration. Write
+$\mathcal S_*$ for the complement of the regular set.
+
+\begin{theorem}\label{thm:ov-end}
+The set $\mathcal S_*$ is compact and nonempty. For every
+$x\in\mathcal S_*$, $A<\infty$, $q_0>0$ and every trace time
+$\tau$ with $0<d=|\tau_*-\tau|<1/8$ we have
+\begin{equation}\label{eq:ov-concentration}
+ \begin{gathered}
+ |P(\tau,x)|\le A,\qquad Q(P(\tau,x))\ge q_0\\
+ \Longrightarrow\qquad
+ \mathcal N_d(P(\tau);x)\ge c(A,q_0)\epsilon_r .
+ \end{gathered}
+\end{equation}
+The constant is positive and may also depend on the profiles.
+In particular, under uniform pointwise bounds on the slope
+and inverse margin near the end, one fixed point satisfies
+the local lower bound at every sufficiently late time, with
+the intrinsic expression of Lemma 2 on $B_d(x)$.
+\end{theorem}
+
+\begin{proof}
+We first record the continuity facts used below. Multiplication
+by a smooth function bounded together with all its derivatives
+through order two is bounded
+on $A_r$, uniformly in the lower order. Indeed, on input
+block $l$ the $L^2$ operator norm to output $j$ costs
+$C2^{-2(j-l)_+}$ by differentiating the product twice for
+$j>l$. The weighted matrix is summable on both sides.
+For scales in a compact subset of $(0,\infty)$, dilations
+are bounded and strongly continuous on $A_r$. The annuli
+have bounded overlap after scaling, including finitely many
+blocks at the ball. Approximate by finite frequency sums
+and use $L^2$ continuity there. This argument gives boundedness
+also under linear maps with bounded norm and inverse. Spatial
+translations preserve the norm.
+
+\textbf{A comparison at infinity.}
+First choose the common lifetime $T_0>0$ from Theorem 1
+at $M=1$, margin $1/2$ and the given order. Take a trace
+time $\tau_e$ with $d_e=|\tau_*-\tau_e|<T_0$.
+On this slice multiply both height and velocity by
+$\chi_L=1-\chi_0(z/L)$, $L\ge1$, where $\chi_0$ is smooth,
+one on $B_1$ and supported in $B_2$. The resulting slope
+\[
+ G_L=\chi_L P(\tau_e)+(0,\phi(\tau_e)\partial_z\chi_L)
+\]
+tends to zero in $A_r$. For the first term the multiplier
+bound is uniform in $L$. Finite frequency sums tend to zero
+after multiplication in $H^2$ by the product rule and spatial
+tails, and $H^2$ embeds in $A_r$. The second term costs
+$O(L^{-1})\|\phi(\tau_e)\|_{H^2}$ in $H^2$.
+The cut data have the full Sobolev regularity, and by uniform
+embedding their margin exceeds $1/2$ for large $L$.
+
+Fix such an $L$ with $A_r(G_L)\le1$. The resulting solution
+exists through $\tau_*$. It coincides with the given graph
+for $|z|>2L+d_e$ between $\tau_e$ and $\tau_*$ by
+\href{local.tex}{physical cone agreement, Lemma 7}.
+Indeed, center the base at the target point and choose a
+radius between the elapsed time and $|z|-2L$. Apply that
+lemma only on compact truncations before the end. The cut
+solution has a bounded local weighted block supremum by
+\eqref{eq:ov-observe} at equality and the positive gap
+otherwise. Both solutions have local $H^{5/3}$ bounds
+and a positive margin on every such truncation.
+
+\textbf{Compactness and nonemptiness.}
+All exterior points just considered are regular. Regularity
+is open by definition. If every point were regular, finitely
+many neighborhoods from \eqref{eq:ov-regular} would cover
+$\overline B_{2L+d_e+1}$. Shrink to a common final interval
+and use a smooth partition subordinate to these neighborhoods
+and the exterior, with exterior member one far away.
+The multiplier bound gives a common global $A_r$ bound,
+using the cut solution for the exterior term. The minimum
+of the finitely many margins is positive. This contradicts
+\eqref{eq:ov-restart}. Thus $\mathcal S_*$ is nonempty and
+compact. It was defined before choosing $A,q_0$.
+
+\textbf{The exact radius.}
+Fix $x\in\mathcal S_*$ and a time as in
+\eqref{eq:ov-concentration}. Write $G=P(\tau)$, $p=G(x)$.
+Suppose $\mathcal N_d(G;x)<c(A,q_0)\epsilon_r$. For any
+$R>0$ the definition gives
+\begin{equation}\label{eq:ov-enlarge}
+ |\mathcal N_R(G;x)-\mathcal N_d(G;x)|
+ \le A_r\big(G(x+R\,\cdot)-G(x+d\,\cdot)\big).
+\end{equation}
+Add the difference to an ambient extension and interchange
+the two radii. By strong continuity at this fixed trace we
+can choose $R>d$ with the same strict inequality. No uniform
+modulus in the time or center is needed.
+
+Use Lemma 2 at this $R$ and the sampled plane $p$.
+In \eqref{eq:ov-chart} take $\sigma=(\tau'-\tau)/R$,
+$\xi=(z-x)/R$, and initial chart slope
+\begin{equation}\label{eq:ov-launch}
+ \begin{aligned}
+ q_*&=C_p^{-T} E\circ D_p^{-1},\\
+ (q_*)_{\rm t}
+    &=n_p^{-1}(f_1-\beta_p\cdot\partial f_0)\circ D_p^{-1}.
+ \end{aligned}
+\end{equation}
+The spatial row is the gradient of $f_0\circ D_p^{-1}$.
+Since $|p|\le A$ and $Q_p\ge q_0$, both linear maps and
+their inverses are uniformly bounded and $0<n_p\le1$.
+Thus \eqref{eq:ov-extend} gives \eqref{eq:ov-small}
+for the threshold of \href{completion.tex}{Strong completion, Lemma 1}
+by taking $c(A,q_0)$ sufficiently small. Use that lemma at
+slope order $r$ even if $a>r$. The result exists for
+$-1\le t\le1$ with margin $3Q_p/4$.
+In physical coordinates the local comparison height is
+\begin{equation}\label{eq:ov-pull}
+ \phi^{\rm loc}(\tau',z)=C+
+ R\big(p\cdot(\sigma,\xi)+F(C_p(\sigma,\xi))\big).
+\end{equation}
+The constant matches the original height at the center.
+The transformation in
+\href{assembly.tex}{Construction from local solutions, Section 4}
+applies at every positive scale. The test gradient and
+Jacobian give $R^3/\det C_p$ in the weak equation, with
+chart flux $C_p Q(P)^{-1/2}m^{-1}P$.
+The full traces agree on $B_R(x)$ at time $\tau$.
+
+The new solution has locally bounded $A_r$ on the whole
+physical slab $|\tau'-\tau|\le R$. Fixed dilation, shear,
+translation and compact cutoffs preserve these bounds,
+including the affine part after localization. At strict
+order $Z$ is finite by the positive gap. At equality it is
+propagated by the completion estimate.
+Use the new solution as reference in
+\href{local.tex}{physical cone agreement, Lemma 7}.
+For $0\le t'<d$ let $\tau'=\tau+\operatorname{sgn}(\tau_*-\tau)t'$.
+On the segment up to $\tau'$ the original graph has a
+positive margin and locally bounded $H^{5/3}$ slopes up to
+that face. Therefore the two solutions agree on $B_{R-t'}(x)$
+at $\tau'$ for either choice of end. A fixed cutoff supported
+in $B_{R-d}(x)$ and equal to one near $x$ now proves
+\eqref{eq:ov-regular}. This contradiction proves
+\eqref{eq:ov-concentration}. Direct use of $R=d$ in the
+cone comparison would leave no fixed open neighborhood.
+\end{proof}
+
+The argument also works at a center $y$ and radius $H_0\ge d$
+whenever $|x-y|\le H_0-d$ for some $x\in\mathcal S_*$.
+Impose the pointwise hypotheses at $y$. Strict smallness of
+$\mathcal N_{H_0}(P(\tau);y)$ would allow enlargement to
+$R>H_0$ by \eqref{eq:ov-enlarge}, so $B_{R-d}(y)$ would
+contain a neighborhood of $x$. Thus the lower bound holds
+also in the case of internal tangency.
+
+If the pointwise bounds hold at the singular point $x$ itself,
+the larger ball satisfies the stronger estimate
+\begin{equation}\label{eq:ov-nested}
+ \mathcal N_{H_0}(P(\tau);y)
+ \gtrsim_{A,q_0}(H_0/d)^\rho\epsilon_r
+ \qquad (|x-y|\le H_0-d).
+\end{equation}
+In fact set $\theta=d/H_0$, $z_0=(x-y)/H_0$.
+For any ambient competitor $V$ on the larger ball in unit
+variables, $V(z_0+\theta\,\cdot)$ gives the desired trace
+on $B_1$ modulo a constant. For $\mu_j\le1/\theta$ subtract
+$P_jV(z_0)$ from the corresponding rescaled block and multiply
+by a fixed smooth cutoff equal to one on $B_1$. By Bernstein,
+the mean value bound and two differentiations, its $H^2$ cost
+is at most $C\theta\mu_j^{1-\rho}d_j^r(V)$.
+The sum costs $C\theta^\rho\|V\|_{H^r}$ by Cauchy--Schwarz.
+Use the remaining rescaled blocks globally. Output scales
+are comparable to $\theta\mu_j$, including the ball, with
+bounded overlap. Their $L^2$ cost is scaled by $\theta^{-3/2}$
+and the output weight is at most a constant times the input
+weight. Thus $\mathcal N_d(P(\tau);x)\lesssim
+\theta^\rho A_r(V)$. Take the infimum and apply
+\eqref{eq:ov-concentration}.
+
+\section{Scope at equality}\label{sec:ov-scope}
+
+In Theorem 3 the norm at $r=5/3$ includes the weighted
+differences of \eqref{eq:ov-intrinsic}. A single high block
+already separates $Z$ from the ordinary Sobolev norm by a
+factor comparable to the square root of its index.
+The first unresolved observation for general small smooth
+graphs at this order under the temporary bounds is
+\[
+ \mathcal I(q,K)\stackrel{?}{\lesssim}
+ |K|^{1/3}\|q_*\|_{H^{5/3}}^2 .
+\]
+A positive answer alone would still leave the local weighted
+reference hypothesis in cone agreement to be checked or
+replaced. Theorems 1 and 3 use no unweighted assertion at
+this order.
+
+\end{document}

@@ -1,0 +1,714 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{../../tex/krs}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Smooth construction and the common interval}}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\title{Smooth construction and the common interval}
+\author{}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We construct smooth timelike minimal graphs from compatible
+data on the original time slices. The cutoff equations have
+a mixed derivative defect. Comparing the solutions below both
+cutoffs recovers a power of the frequency missing from the
+bound on the defect. We then use estimates on exact graphs
+to reach a common interval for data small in a lower norm.
+The height may have an arbitrary additive constant.
+\end{abstract}
+
+\section{Data on the original slices}\label{sec:sm-data}
+
+In physical coordinates $X=(\tau,z)$ put
+$m=\operatorname{diag}(-1,1,1,1)$, $Q(P)=1+m^{-1}(P,P)$.
+We solve
+\begin{equation}\label{eq:sm-graph}
+ \partial_{X^\alpha}\big(Q(P)^{-1/2}m^{\alpha\beta}P_\beta\big)=0,
+ \qquad P=d_X\phi,\qquad Q(P)>0
+\end{equation}
+for $\phi=c_0+p\cdot X+f$ with $|p|\le A_1$,
+$Q_p=Q(p)\ge q_1>0$. Translate the data face to zero.
+Write $p'=p_{\rm sp}$ and use the chart of the
+\href{frame.tex}{frame estimate, Section 1},
+\begin{equation}\label{eq:sm-chart}
+ \begin{aligned}
+ D_p&=(I_3+p'p'^T)^{1/2},&
+ \beta_p&=p_0D_p^{-2}p',& n_p&=\sqrt{Q_p}/\det D_p,\\
+ y&=C_pX=(t,x),& t&=n_p\tau,& x&=D_p(z+\beta_p\tau).
+ \end{aligned}
+\end{equation}
+Here $0<c\le n_p\le1$. Direct multiplication gives
+$C_p^Tm C_p=m+p\otimes p$, $\det C_p=\sqrt{Q_p}$ and
+$|C_p|+|C_p^{-1}|\lesssim1$. Set
+$F=f\circ C_p^{-1}$, $q=d_y F$, $\ell=C_p^{-T}p$.
+Use the subscript $\mathrm t$ for the time component, and
+$i,j,l$ for spatial indices from one to three. For
+$(f,\partial_\tau f)|_{\tau=0}=(f_0,f_1)$ the chart data are
+\begin{equation}\label{eq:sm-data}
+ \begin{aligned}
+ F_0&=f_0\circ D_p^{-1},\qquad
+ F_1=n_p^{-1}(f_1-\beta_p\cdot\partial_z f_0)\circ D_p^{-1},\\
+ q_*&=(F_1,\partial_x F_0)
+     =C_p^{-T}(f_1,\partial_z f_0)\circ D_p^{-1}.
+ \end{aligned}
+\end{equation}
+Use smooth real $F_0,F_1$ with $q_*\in H^\infty(\mathbb R^3)$,
+the intersection of all nonnegative integer Sobolev spaces.
+We require no integrability of $F_0$ itself. Use $dt,dx$,
+positive component norms, unitary spatial Fourier transform
+and $\dot H^0=L^2$. For integer $\dot H^k$ take all ordered
+spatial derivatives in $L^2$. Constants may depend on the plane
+bounds, fixed profiles and indicated orders. They are uniform
+in the particular plane, higher data norms, cutoffs and time
+direction.
+
+There are $0<r,c_*<1$ such that for
+$\|q_*\|_\infty\le r/2$ there is a unique smooth graph with
+these traces in the class of timelike graphs whose perturbation
+slopes are continuous in $H^\infty$ on compact time intervals.
+With $M_3=\|q_*\|_{H^3}$ the interval and estimates are
+\begin{equation}\label{eq:sm-local}
+ \begin{aligned}
+ T_*&=c_* /(1+M_3),\qquad J_*=[-T_*,T_*],\\
+ \sup_{J_*}\|q\|_\infty&\le3r/4,\qquad Q(P)\ge Q_p/2,\\
+ \sup_{J_*}\|q\|_{\dot H^k}&\lesssim_k\|q_*\|_{\dot H^k}
+                      \qquad(k=0,1,\ldots).
+ \end{aligned}
+\end{equation}
+Section 6 gives the lower norm hypotheses for replacing
+$J_*$ by $[-1,1]$.
+
+\subsection{Solving for time derivatives}\label{sec:sm-system}
+
+For a covector $v$ set $P_v=p+C_p^Tv$ and
+\[
+ \bg_v=m+\ell\otimes v+v\otimes\ell+v\otimes v,\qquad
+ H_v=\bg_v^{-1},\qquad \varrho_v=\sqrt{Q(P_v)/Q_p}.
+\]
+Indeed $\bg_v=C_p^{-T}(m+P_v\otimes P_v)C_p^{-1}$.
+At $v=q$ write $\bg,H,\varrho$ for these tensors and density.
+The lapse, shift, induced metric $g$ and measures satisfy
+\begin{equation}\label{eq:sm-slice}
+ \begin{aligned}
+ T&=-nH\,dt,\qquad n=(-H^{00})^{-1/2},\qquad
+       \partial_t=nT+\beta_{\rm sh},\\
+ \beta_{\rm sh}^i&=n^2 H^{0i},\qquad
+ H^{ij}=g^{ij}-n^{-2}\beta_{\rm sh}^i\beta_{\rm sh}^j,\\
+ dV_{\bg}&=\varrho\,dt\,dx=n\,dt\,d\mu_g,\qquad
+          d\mu_g=(\varrho/n)\,dx .
+ \end{aligned}
+\end{equation}
+On a fixed small ball $|v|\le r$, smooth inversion and
+$H_0=m^{-1}$ give
+\[
+ |H_v-m^{-1}|+|\bg_v-m|+|\varrho_v-1|+
+ |n-1|+|\beta_{\rm sh}|+|g-I_3|\lesssim (|p|+|v|)|v|
+\]
+with slice quantities evaluated at $v$. In particular
+$Q(P_v)\ge Q_p/2$ there for $r$ sufficiently small.
+These choices keep the original time slices.
+
+Differentiation of the flux in \eqref{eq:sm-graph} with
+respect to $P$ gives
+\[
+ Q(P)^{-1/2}\big(m^{-1}-Q(P)^{-1}(m^{-1}P)^{\otimes2}\big)
+     =Q(P)^{-1/2}(m+P\otimes P)^{-1}.
+\]
+Thus for $q=dF$ we need $H^{\alpha\beta}\partial_\alpha q_\beta=0$.
+Solving this trace equation and
+$\partial_t q_l=\partial_l q_{\rm t}$ gives
+\begin{equation}\label{eq:sm-solved}
+ \partial_t q=\mathsf A^i(q)\partial_i q,\qquad
+ \mathsf A^i(v)=
+ \begin{pmatrix}
+ -2H_v^{0i}/H_v^{00}&-H_v^{ij}/H_v^{00}\\
+ \delta_l^i&0
+ \end{pmatrix}.
+\end{equation}
+Use
+\begin{equation}\label{eq:sm-symmetric}
+ \mathsf S(v)=\operatorname{diag}(-H_v^{00},(H_v^{lj})),\qquad
+ \mathsf S\mathsf A^i=
+ \begin{pmatrix}2H_v^{0i}&H_v^{ij}\\H_v^{li}&0\end{pmatrix}.
+\end{equation}
+Decrease $r$ so $\tfrac12 I_4\le\mathsf S\le2I_4$ and all
+coefficient functions are smooth on a neighborhood of the
+closed ball. Every fixed derivative is uniformly bounded there.
+For $a=\mathsf A^i,\mathsf S,\mathsf S\mathsf A^i$,
+\begin{equation}\label{eq:sm-size}
+ |d_v a|\lesssim |p|+|v|
+\end{equation}
+by $dH_v=-H_v(d\bg_v)H_v$.
+Using the inverse of the induced metric as the spatial block
+in \eqref{eq:sm-symmetric} would lose symmetry at nonzero
+shift. In the original physical coordinates the spatial block
+of the full inverse on the plane has eigenvalue
+$(1-p_0^2)/Q_p$ along $p'\ne0$. The timelike plane
+$p=(2,2,0,0)$ gives $-3$. The normalization in
+\eqref{eq:sm-chart} gives spatial block $I_3$ at every
+admissible plane.
+
+\section{Symmetric cutoff equations}\label{sec:sm-cut}
+
+For $R\ge1$ let $J_R=\chi(D_x/R)$ with $D_x=-\mathrm i\partial_x$
+and $\chi$ real, even, smooth, one on the unit ball and zero
+outside the ball of radius two. Seek
+\begin{equation}\label{eq:sm-cut}
+ \partial_t v_R=J_R(\mathsf A^i(v_R)\partial_i J_Rv_R),
+ \qquad v_R(0)=J_Rq_* .
+\end{equation}
+Write $J=J_R$, $v=v_R$, $V=\|v\|_\infty$,
+$U=\|\partial_xv\|_\infty$, $\delta_v=|p|+V$. The kernel
+$R^3 K(Rx)$ of $J$ has $K$ rapidly decreasing with all
+derivatives. Thus $\|J\|_{L^b\to L^b}\lesssim1$ for
+$1\le b\le\infty$. For any smooth bounded matrix $a$ with
+bounded first derivatives,
+\begin{equation}\label{eq:sm-kernel}
+ R\|[J,a]w\|_2+\|[J,a]\partial_i w\|_2
+ \lesssim\|\partial_x a\|_\infty\|w\|_2 .
+\end{equation}
+For the first term use the first absolute moment and the
+difference $a(y)-a(x)$. For the second integrate in $y$ by
+parts. Differentiating the difference costs the kernel norm
+and differentiating the kernel costs
+$\int |z|\,|\partial_i K(z)|\,dz$.
+
+\begin{lemma}\label{lem:sm-flow}
+For $R\ge1$ with $C R^{-3/2}M_3\le r/8$ for a sufficiently
+large fixed $C$, \eqref{eq:sm-cut} has a unique smooth
+solution in the Fourier ball $|\xi|\le2R$ on $J_*$.
+For all integers $k\ge0$,
+\begin{equation}\label{eq:sm-energy}
+ \begin{aligned}
+ E_{k,R}&=\sum_{|\alpha|\le k}
+    \langle\partial_x^\alpha v,\mathsf S(v)\partial_x^\alpha v\rangle,
+ & |E'_{k,R}|&\lesssim_k\delta_v U E_{k,R},\\
+ \sup_{J_*} V&\le3r/4,
+ &\sup_{J_*}\|v\|_{\dot H^k}&\lesssim_k\|q_*\|_{\dot H^k}.
+ \end{aligned}
+\end{equation}
+The energy inequality also holds for the sum at order
+exactly $k$.
+\end{lemma}
+
+\begin{proof}
+At time zero,
+\begin{equation}\label{eq:sm-tail}
+ \|(1-J_R)q_*\|_\infty
+ \lesssim\left(\int_R^\infty \rho^{-4}d\rho\right)^{1/2}
+             \|q_*\|_{\dot H^3}
+ \lesssim R^{-3/2}M_3
+\end{equation}
+by Fourier inversion. Hence $V(0)\le5r/8$. The same estimate
+holds for the sharp projection on $|\xi|\le R$.
+
+At fixed $R$ work in the closed real subspace of $L^2$ with
+the prescribed Fourier support. There $\|w\|_\infty\lesssim
+R^{3/2}\|w\|_2$. The right hand side preserves the support and
+has norm $\lesssim R D$ for $\|v\|_2\le D$, $V<r$. Its Lipschitz
+constant there is at most $C R(1+R^{3/2}D)$ by subtraction.
+On a small closed ball of continuous paths around the initial
+constant path, the strict margin to $r$ persists. Time
+integration followed by addition of the initial value maps
+the ball into itself for short times and contracts by a factor
+at most $1/2$. Iteration gives a unique solution, smooth by the
+frequency bound and differentiation of the equation. The same
+construction continues the flow while the $L^2$ norm stays
+bounded and the margin is uniform.
+
+Here is the product bound used below. For integer $b\ge1$,
+$0\le j\le b$, and smooth $w\in H^\infty$,
+\begin{equation}\label{eq:sm-interp}
+ Y_j=\|\partial_x^j w\|_{2b/j}
+  \lesssim_b \|w\|_\infty^{1-j/b}\|\partial_x^b w\|_2^{j/b},
+ \qquad Y_0=\|w\|_\infty .
+\end{equation}
+For $0<j<b$ integrate one derivative off a factor in
+$\int|\partial_x^j w|^{2b/j}dx$. The other factors cost
+$C_b|\partial_x^j w|^{2b/j-2}|\partial_x^{j+1}w|$ after
+differentiation. Hölder gives $Y_j^2\le C_bY_{j-1}Y_{j+1}$.
+Thus the sequence of logarithms, after subtracting
+$j(b-j)\log(C_b)/2$, is convex. Interpolate its endpoints.
+Vanishing derivatives force $w=0$ by Plancherel. The argument
+passes from compactly supported functions by smooth truncation
+and convergence in all fixed Sobolev orders.
+
+For the matrices in \eqref{eq:sm-size} this proves
+\begin{equation}\label{eq:sm-compose}
+ \|\partial_x^b a(v)\|_2
+    \lesssim_b\delta_v\|\partial_x^b v\|_2 .
+\end{equation}
+Indeed a single differentiated factor has the gain in
+\eqref{eq:sm-size}. For $d\ge2$ factors of positive orders
+adding to $b$, use \eqref{eq:sm-interp} on each and sum
+the reciprocals to $1/2$. This leaves $V^{d-1}\le V$.
+When applying \eqref{eq:sm-interp} to a coefficient itself
+one may first subtract its constant value at zero.
+
+Let $w=\partial_x^\alpha v$, $b=|\alpha|$ and
+$G_\alpha=[\partial_x^\alpha,\mathsf A^i(v)]\partial_i Jv$.
+For $b>1$ a term with $j\ge1$ derivatives on the coefficient
+is bounded in $L^2$ using \eqref{eq:sm-interp} at order $b-1$
+on $\partial_x\mathsf A^i(v)$ and $\partial_xJv$. The fractions
+on their highest norms are $(j-1)/(b-1)$ and $(b-j)/(b-1)$.
+By \eqref{eq:sm-compose} and the pointwise chain rule this gives
+\[
+ \|G_\alpha\|_2\lesssim_b \delta_v U\|\partial_x^b v\|_2 .
+\]
+For $b=1$ put the coefficient derivative in $L^\infty$.
+At $b=0$ the commutator vanishes.
+
+In real $L^2(dx)$, self-adjointness of $J$ and
+\eqref{eq:sm-symmetric} give
+\begin{equation}\label{eq:sm-identity}
+ \begin{aligned}
+ \partial_t\langle w,\mathsf S w\rangle
+  &=\langle w,(\partial_t\mathsf S)w\rangle
+     -\langle Jw,\partial_i(\mathsf S\mathsf A^i)Jw\rangle\\
+  &\quad+2\langle[J,\mathsf S]w,\mathsf A^i\partial_i Jw\rangle
+           +2\langle J(\mathsf S w),G_\alpha\rangle .
+ \end{aligned}
+\end{equation}
+The boundary error from spatial truncation at radius $D$
+is $O(D^{-1}\|Jw\|_2^2)$. The two cutoff kernels give
+$\|\partial_t v\|_\infty\lesssim U$, so the differentiated
+coefficients in the first line cost $C\delta_v U$.
+In the second line use \eqref{eq:sm-kernel} and
+$\|\partial_i Jw\|_2\lesssim R\|w\|_2$ on the entire
+multiplier support. This includes $R<|\xi|<2R$ and allows
+all product outputs. Sum first over the derivatives of
+order $b$ and then over $0\le b\le k$.
+
+If $M_3=0$ the solution is zero. Otherwise assume
+$\|v\|_{H^3}\le K_0 M_3$ and $V\le7r/8$ from zero in either
+direction for $|t|\le T_*$. Fourier Cauchy--Schwarz gives
+$U\lesssim\|v\|_{H^3}$ since
+$|\xi|\langle\xi\rangle^{-3}\in L^2_\xi$. Over the interval
+traversed, $\int U\,dt\lesssim K_0 c_*$. By the energy bound
+and integration of the time row,
+\[
+ \|v(t)\|_{H^3}\le C\exp(C K_0 c_*)M_3,\qquad
+ V(t)\le5r/8+C K_0 c_* .
+\]
+Choose $K_0$ large and then $c_*$ small to obtain
+$K_0 M_3/2$ and $3r/4$. Continuity and fixed-cutoff continuation
+give the entire interval. At each order use the same integral
+in the energy bound, without changing $c_*$.
+\end{proof}
+
+\section{Defects and comparison of cutoffs}\label{sec:sm-compare}
+
+The spatial curl of $v_R$ vanishes since the spatial rows
+start curl-free and
+\begin{equation}\label{eq:sm-curl}
+ \partial_t v_l-\partial_l v_{\rm t}
+      =(J_R^2-1)\partial_l v_{\rm t}.
+\end{equation}
+Thus mixed compatibility is still a condition to recover.
+For the full residual,
+\begin{equation}\label{eq:sm-res}
+ \begin{aligned}
+ f_R&=\partial_t v-\mathsf A^i(v)\partial_i v\\
+    &=(J-1)(\mathsf A^i(v)\partial_i Jv)
+                +\mathsf A^i(v)\partial_i(J-1)v,\\
+ \sup_{J_*}\|f_R\|_2
+    &\lesssim_k R^{1-k}\|q_*\|_{\dot H^k}
+                         \qquad(k=1,2,\ldots).
+ \end{aligned}
+\end{equation}
+The first multiplier costs $C_k R^{1-k}$ on $\dot H^{k-1}$
+into $L^2$. In each differentiated product apply
+\eqref{eq:sm-interp} with $b=k$ to the positive orders on
+$v,Jv$ whose sum is $k$. Undifferentiated coefficients and
+both suprema are bounded. The second term follows by
+Plancherel. In particular the error costs $C R^{-2}M_3$.
+
+\begin{lemma}\label{lem:sm-rates}
+Take $R,R'$ satisfying the preceding cutoff condition, and
+$D=\min(R,R')$. For every real $a>0$,
+\begin{equation}\label{eq:sm-rate}
+ \sup_{J_*}\|v_R-v_{R'}\|_2
+     \lesssim_a D^{-a}\|q_*\|_{\dot H^a}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $v=v_R$, $z=v_{R'}$, $P_{\rm low}=J_{D/4}$ using the
+same kernel at that scale. Set
+\[
+ w=P_{\rm low}(v-z),\qquad Y=J_Rv-J_{R'}z .
+\]
+Since $P_{\rm low}J_R=
+P_{\rm low}J_{R'}=P_{\rm low}$, $w=P_{\rm low}Y$ and
+$w(0)=0$. Direct subtraction gives
+\begin{equation}\label{eq:sm-low}
+ \begin{aligned}
+ \partial_t w&=\mathsf A^i(v)\partial_i w+
+       [P_{\rm low},\mathsf A^i(v)]\partial_i Y\\
+   &\quad+P_{\rm low}\big((\mathsf A^i(v)-\mathsf A^i(z))
+                                     \partial_i J_{R'}z\big).
+ \end{aligned}
+\end{equation}
+Let $U(v)=\|\partial_x v\|_\infty$, $U(z)=\|\partial_x z\|_\infty$
+in this argument. For an integer $k\ge1$ put
+$L_k=D^{-k}\|q_*\|_{\dot H^k}$. By the top-order estimate
+in \eqref{eq:sm-energy} and Plancherel,
+\[
+ \|Y\|_2+\|v-z\|_2\le2\|w\|_2+C_k L_k.
+\]
+Indeed both remainders are supported above $D/4$.
+By \eqref{eq:sm-kernel} the commutator in \eqref{eq:sm-low}
+costs $C U(v)\|Y\|_2$. The final term costs
+$C U(z)\|v-z\|_2$. This avoids differentiating the high frequency remainder.
+
+Use $\mathsf S(v)$ in the order zero energy of $w$. For
+$N_\epsilon=(\langle w,\mathsf S(v)w\rangle+\epsilon^2)^{1/2}$
+the same integration by parts as in \eqref{eq:sm-identity}
+gives
+\[
+ |N_\epsilon'|\le C_k(U(v)+U(z))(N_\epsilon+L_k).
+\]
+Since $\int_{J_*}(U(v)+U(z))\,dt\lesssim1$, integration and
+$\epsilon\downarrow0$ prove \eqref{eq:sm-rate} at order $k$.
+
+For a fixed common cutoff $R$, the difference $d$ of two
+solutions $v,z$ of \eqref{eq:sm-cut} has principal term
+$J_R(\mathsf A^i(v)\partial_iJ_R d)$. The other term is
+$J_R((\mathsf A^i(v)-\mathsf A^i(z))\partial_iJ_Rz)$ of norm
+at most $C U(z)\|d\|_2$. Use \eqref{eq:sm-identity} at order
+zero with this extra source to obtain, while both are in the
+ball,
+\begin{equation}\label{eq:sm-stability}
+ \|d(t)\|_2\le C\exp\left(C\int_{[s,t]}(U(v)+U(z))\,dt'\right)
+                       \|d(s)\|_2 .
+\end{equation}
+Here $[s,t]$ denotes the segment in either order.
+
+Replace $q_*$ by the sharp spatial projection
+$\widetilde q_*=\mathbf1_{|D_x|\le D}q_*$. Both new initial
+values are $\widetilde q_*$ with supremum at most $5r/8$
+by \eqref{eq:sm-tail}, and $H^3$ norm at most $M_3$.
+These two bounds suffice throughout the proof of Lemma 1
+on the same $J_*$. For each cutoff separately the replacement
+costs at most $C D^{-a}\|q_*\|_{\dot H^a}$ in $C_t L^2_x$
+by \eqref{eq:sm-stability}. For the two new solutions apply
+the integer argument with $k=\lceil a\rceil$ and
+$\|\widetilde q_*\|_{\dot H^k}\le D^{k-a}\|q_*\|_{\dot H^a}$.
+The triangle inequality proves \eqref{eq:sm-rate}.
+
+The same argument extends \eqref{eq:sm-res} to real $k\ge1$.
+Truncate the data sharply at $R$ and compare the two flows at
+this single cutoff. For either flow the support and supremum
+bound give $\|\partial_x v\|_\infty\lesssim R$ by differentiating
+a smooth multiplier equal to one on $|\xi|\le2R$.
+Subtracting the two right hand sides in the first two lines
+of \eqref{eq:sm-res} therefore costs at most
+$C R\|d\|_2$ for the residual difference, since
+$\|\partial_x d\|_2\lesssim R\|d\|_2$. Apply
+\eqref{eq:sm-stability} and the integer residual bound at
+$\lceil k\rceil$ for the truncated data.
+\end{proof}
+
+\section{The smooth graph}\label{sec:sm-limit}
+
+\begin{lemma}\label{lem:sm-exact}
+The conclusions of \eqref{eq:sm-local} hold with uniqueness
+even among timelike $C^2$ competitors with perturbation slope
+continuous in $H^3$ on compact subintervals. The cutoff flows converge to the
+slope in every fixed $C(J_*,H^k)$, also after any fixed
+number of time derivatives. Estimate \eqref{eq:sm-rate}
+holds with $v_{R'}$ replaced by $q$ and $D=R$.
+\end{lemma}
+
+\begin{proof}
+Lemma 2 gives convergence in $C(J_*,L^2)$. Interpolate
+differences with the uniform bounds of Lemma 1 at arbitrarily
+large fixed integer orders by Fourier Hölder. Denote the common
+limit by $q$. For each $k\ge0$,
+$\|(1-J_R)Z\|_{H^k}\lesssim R^{-1}\|Z\|_{H^{k+1}}$.
+Consequently $J_Rv_R$ has the same limit in all these spaces.
+All fixed spatial derivatives converge also uniformly, using
+two additional Sobolev derivatives. The chain and product rules
+now give convergence of the right hand side of \eqref{eq:sm-cut}
+in $C(J_*,H^k)$ to the right hand side of \eqref{eq:sm-solved}.
+Indeed each product has a differentiated field in $L^2$
+and all other factors converge uniformly. For the outer cutoff
+apply the preceding multiplier bound with one extra derivative.
+Pass in the time integral, then repeat after time differentiation
+to every fixed order. The estimates of Lemmas 1 and 2 pass by
+strong convergence.
+
+We have $q(0)=q_*$ and $\partial_t q_l=\partial_l q_{\rm t}$.
+Thus
+\begin{equation}\label{eq:sm-height}
+ F(t,x)=F_0(x)+\int_0^t q_{\rm t}(s,x)\,ds,\qquad dF=q .
+\end{equation}
+The first row gives \eqref{eq:sm-graph} with the required
+traces. For two exact graphs in the ball,
+\eqref{eq:sm-stability} follows directly with the identity
+in place of the cutoffs. A competitor as in Lemma 3
+starts strictly inside the ball. Its time derivative of the
+slope is continuous in $L^2$ there by \eqref{eq:sm-solved},
+using the uniform continuity in time of its coefficients on
+compact subintervals. The energy calculation thus applies.
+Its $H^3$ continuity gives
+a finite Lipschitz integral on compact intervals and continuity
+in the spatial supremum. On their common interval the slopes
+agree up to any first exit, impossible by the $3r/4$ margin
+for the constructed solution. Recover height agreement by
+\eqref{eq:sm-height}. This proves uniqueness in both directions.
+\end{proof}
+
+\section{Tests of the construction}\label{sec:sm-tests}
+
+\subsection{The transition annulus}\label{sec:sm-transition}
+
+Choose a real nonzero Schwartz function $w$ with Fourier support
+in two opposite small balls where $1<|\xi|<2$ and $0<\chi<1$.
+Such balls exist by continuity and evenness. Use
+$F_0=0$, $F_1=A w(Rx)$, $A>0$ sufficiently small and $R\ge1$.
+Then $\|q_*\|_{\dot H^a}\simeq_a A R^{a-3/2}$ for $a\ge0$,
+$M_3\simeq A R^{3/2}$ and both cutoffs $R,2R$ are admissible.
+At time zero,
+\begin{equation}\label{eq:sm-sharp}
+ \begin{aligned}
+ \|(1-J_R)q_*\|_\infty&\simeq A,\\
+ \|(f_R)_{\rm sp}(0)\|_2
+   &=\|\partial_x(J_R^2-1)J_R F_1\|_2
+      \simeq A R^{-1/2},\\
+ \|v_R(0)-v_{2R}(0)\|_2&\simeq A R^{-3/2}.
+ \end{aligned}
+\end{equation}
+The first line follows by dilation of a fixed nonzero function
+and the other two by Plancherel. This attains the three powers
+in \eqref{eq:sm-tail}, \eqref{eq:sm-res} and \eqref{eq:sm-rate},
+even with $A=\eta R^{-3/2}$ keeping $M_3\simeq\eta$.
+
+The part of the input above $D$ alone cannot replace the
+right hand side of \eqref{eq:sm-rate}. Take the horizontal
+plane and fix a large $R$. Choose $\xi_0$ with
+$R<3|\xi_0|<2R$ and $0<\chi(3\xi_0/R)<1$. Let $F_0=\eta w$,
+$F_1=0$, where $\widehat w$ is smooth, nonnegative, even,
+supported in tiny neighborhoods of $\pm\xi_0$ and positive
+at the centers. At both $R$ and $2R$ the initial data pass
+unchanged. The first row inside the outer cutoff at time zero
+is
+\[
+ \eta\Delta_x w-\eta^3
+   \sum_{i,j}(\partial_i w)(\partial_j w)\partial_{ij}w
+           +O_{L^2,R}(\eta^5).
+\]
+Indeed $H^{00}=-1$ and the rank one spatial correction has
+denominator $1+\eta^2|\partial_x w|^2$. Near $3\xi_0$ only
+three inputs near $\xi_0$ contribute to the cubic. Its
+convolution before the minus sign contains
+$(\xi\cdot\zeta)(\xi'\cdot\zeta)>0$ there for the three
+input frequencies $\xi,\xi',\zeta$. Thus the outer cutoffs
+give distinct time derivatives for sufficiently small $\eta$.
+The solutions differ at some common time. Since the initial
+frequencies are bounded by $\theta R$ for a fixed $\theta<1$,
+letting $a$ grow also rules out a constant independent of $a$
+in \eqref{eq:sm-rate}.
+
+\subsection{A temporal tilt}\label{sec:sm-tilt}
+
+For comparison with the graph estimates define
+$\mu_j=2^j$, $P_0=J_1$, $P_j=J_{\mu_j}-J_{\mu_{j-1}}$
+for $j\ge1$ and
+\[
+ B^2=\sum_{j\ge0}\mu_j\|P_j q\|_\infty^2,\qquad
+ \mathcal I(K)=\int_K B^2\,dt .
+\]
+Even on an exact graph the coefficient in the coordinate
+energy inequality \eqref{eq:sm-energy} cannot in general
+be replaced by $C B^2$. Take a temporal plane
+$p=(p_0,0,0,0)$, $0<|p_0|<1$, with $\ell_0=b_*\ne0$.
+Write $q=(w,a)$ with spatial part $a$. By inversion and
+\eqref{eq:sm-solved},
+\begin{equation}\label{eq:sm-jet}
+ \begin{aligned}
+ \mathsf S&=I_4+2b_* w\operatorname{diag}(1,0,0,0)+O(|q|^2),\\
+ \partial_t w&=\operatorname{div}a+
+     2b_*(a\cdot\partial_x w-w\operatorname{div}a)
+                          +O(|q|^2|\partial_xq|),\\
+ \partial_t a&=\partial_x w .
+ \end{aligned}
+\end{equation}
+Use compact smooth $F_1=\eta h_1\ne0$, $F_0=\eta h_0$ with
+$h_0=|x|^2/2$ near the support of $h_1$. Lemma 3 supplies
+the smooth exact graph for small $\eta$. Let $E_1$ denote
+the energy of \eqref{eq:sm-energy} at order at most one on $q$.
+At time zero its constant coefficient quadratic terms cancel
+by parts. For $D=1,\partial_1,\partial_2,\partial_3$ the
+cubic terms in $E_1'$ divided by $4b_*$ are the integrals of
+\[
+ (Dw)D(a\cdot\partial_x w-w\operatorname{div}a)
+ +(Dw)wD\operatorname{div}a+\tfrac12(Dw)^2\operatorname{div}a.
+\]
+The last term comes from differentiating the time block.
+Integration by parts on $a\cdot\partial_x Dw$ cancels it.
+The $D=1$ integral vanishes. The three others sum to
+\[
+ \int \bigg(\sum_{i,l}\partial_i w\,\partial_i a_l\,\partial_l w
+                 -|\partial_x w|^2\operatorname{div}a\bigg)dx
+       =-2\eta^3\|\partial_x h_1\|_2^2 .
+\]
+The fixed profiles bound all higher terms by $O(\eta^4)$.
+Thus
+\begin{equation}\label{eq:sm-fail}
+ E_1'(0)=-8 b_*\eta^3\|\partial_x h_1\|_2^2+O(\eta^4),
+ \qquad B(0)^2 E_1(0)=O(\eta^4).
+\end{equation}
+This test concerns the coordinate energy. The covariant energy
+uses the full frame derivative on the exact graph.
+
+\section{The common interval}\label{sec:sm-common}
+
+For $2/3\le\gamma\le3/4$ write
+\begin{equation}\label{eq:sm-lower}
+ \Delta=\gamma-2/3,\qquad e=\|q_*\|_{H^{1+\gamma}},\qquad
+ Z_*=\|(\sqrt{1+j}\,\mu_j^{5/3}\|P_jq_*\|_2)_j\|_{\ell^6}.
+\end{equation}
+For time intervals $I$ set
+\[
+ \|V\|_{X_a(I)}
+  =\left(\sum_{j\ge0}\mu_j^{2a}\sup_I\|P_j V\|_2^2\right)^{1/2}.
+\]
+
+\begin{lemma}\label{lem:sm-common}
+There is a fixed $c>0$ such that under either hypothesis
+\begin{equation}\label{eq:sm-small}
+ \Delta>0,\quad e\le c\sqrt{\Delta},
+ \qquad\text{or}\qquad
+ \Delta=0,\quad e+Z_*\le c ,
+\end{equation}
+the graph of Lemma 3 exists on $[-1,1]$ with
+$Q(P)\ge3Q_p/4$ and $\|q\|_\infty\le r/4$. On either closed
+half $I$ and every closed $K\subseteq I$ of length $h>0$,
+\begin{equation}\label{eq:sm-common}
+ \begin{aligned}
+ \|q\|_{X_{1+\gamma}(I)}+\|\partial_{t,x}q\|_{X_\gamma(I)}
+   &\lesssim e,\\
+ \mathcal I(K)&\lesssim h^{2\gamma-1}e^2+
+  \begin{cases}
+  \Delta^{-3}h^{1+6\Delta}e^6 & \Delta>0,\\
+  h Z_*^6 & \Delta=0,
+  \end{cases}\\
+ \sup_{[-1,1]}\|q\|_{\dot H^k}&\lesssim_k\|q_*\|_{\dot H^k}
+                        \qquad(k=0,1,\ldots).
+ \end{aligned}
+\end{equation}
+The same $c$ works for all these orders and the displayed
+constants are uniform in $\gamma$.
+\end{lemma}
+
+\begin{proof}
+The Fourier bound for the spatial supremum from $H^{5/3}$
+uses $\langle\xi\rangle^{-5/3}\in L^2_\xi$. Thus our data
+start within the radius of Lemma 3. Take any existing closed
+interval from zero of length at most one in either direction.
+Now the equation is exact. Apply
+\href{counting.tex}{the counting estimate, Lemma 3}
+at $\sigma=1/2$, with $\beta=2/3$, $\alpha=1/3$ and
+$r_\sigma=6$. Its $H_\gamma$ sums the block suprema of the
+slope with an extra $\mu_j$ and all first derivatives with
+weight $\mu_j^\gamma$, including the ball. Its bound gives
+the first line on the existing interval, and the same lemma
+gives the stated timelike margin and second line on all
+subintervals. By Plancherel and finite overlap,
+$\sup\|q\|_{H^{1+\gamma}}\lesssim e$ there.
+The strict second term is bounded by $c^6$ under
+\eqref{eq:sm-small}. Decrease $c$ once for
+$\mathcal I\le1$, $\sup\|q\|_\infty\le r/4$ and the common
+lower norm threshold of
+\href{higher.tex}{the higher energy estimate, Section 1 and Lemma 3}.
+This proves the integer bounds on the same interval, including
+$\sup\|q\|_{H^3}\le C_3 M_3$.
+
+If an end of the maximal smooth interval were at distance
+at most one, restart from any existing slice on that side
+within $c_* /(2(1+C_3M_3))$ of the end. Its actual height
+and time derivative give compatible smooth data strictly
+inside the restart radius. Lemma 3 gives a branch crossing
+the end, agreeing on the overlap by uniqueness. Equivalently,
+the common limiting trace of
+\href{higher.tex}{the higher energy estimate, Section 7}
+now admits a solution at the end itself. This proves the claim
+on both closed halves.
+\end{proof}
+
+For $s>8/3$ take $\gamma=\min(s-2,3/4)$.
+In the strict case the mass is bounded by
+$C_\Delta h^{2\gamma-1}e^2$, with a uniform constant if
+$e\le c\Delta^{3/4}$. The time $T_*$ used for construction
+can still be short. In the transition example take
+$A=\eta R^{1/2-\gamma}$ for dyadic $R$.
+Then $e\simeq\eta$ but $M_3\simeq\eta R^{2-\gamma}$.
+At equality divide $A$ also by $\sqrt{1+\log R}$ so
+$Z_*\lesssim\eta$ by finite overlap. Both examples permit
+arbitrarily large restart norms.
+
+\subsection{Height and physical time}\label{sec:sm-physical}
+
+If $F_0\in L^2$, \eqref{eq:sm-height} and the order zero estimate
+give
+\[
+ \|F(t)\|_2\le\|F_0\|_2+C|t|\|q_*\|_2 .
+\]
+Use this also after $P_0$, keeping $\|P_0 F_0\|_2$.
+For $j\ge1$ use
+$\mu_j\|P_j F\|_2\le2\|P_j q_{\rm sp}\|_2$ by Plancherel.
+On either half of the common interval this yields
+\begin{equation}\label{eq:sm-ball}
+ \begin{aligned}
+ \|F\|_{X_{2+\gamma}(I)}&\lesssim\|P_0 F_0\|_2+e,\\
+ \sup_I\|F\|_{H^{k+1}}&\lesssim_k\|F_0\|_2+\|q_*\|_{H^k}
+                      \qquad(k=0,1,\ldots).
+ \end{aligned}
+\end{equation}
+Adding a constant without changing $q$ illustrates why the
+slope alone cannot control the height ball.
+
+In \eqref{eq:sm-chart},
+\[
+ f(\tau,z)=F(C_p X),\qquad
+ \partial_\tau f=n_p q_{\rm t}(C_p X)+\beta_p\cdot\partial_z f,
+ \qquad d_X f=C_p^T q(C_p X).
+\]
+Physical half lengths are $T_*/n_p$ and $1/n_p$, respectively.
+For a new origin $\tau_0$ replace $\tau$ by $\tau-\tau_0$
+in the chart, translate the previous normalized spatial
+argument by $D_p\beta_p\tau_0$ and add $p_0\tau_0$ to the
+affine constant. Spatial measure changes by $\det D_p$,
+time measure by $n_p$, and $\xi_z=D_p^T\xi_x$.
+Hence each fixed spatial Sobolev norm of the perturbation slope
+is equivalent in the two charts. An output block in either
+chart meets only input indices within a fixed distance,
+including at the ball. Convolution norms are bounded uniformly
+by the kernel bounds and linear change of variables. Summing
+this finite overlap after the time supremum transfers the
+block estimates, with derivatives transformed by the same
+constant matrices. It also transfers the weighted trace and
+the mass bound, using $h=n_p|K_{\rm phys}|$. Initial thresholds
+in physical variables may be decreased by fixed factors.
+
+\section{The remaining comparison}\label{sec:sm-next}
+
+Estimate \eqref{eq:sm-stability} for exact graphs depends
+on the integral of their spatial Lipschitz norms. For two
+smooth graphs at the same plane satisfying \eqref{eq:sm-small},
+the next question is to prove
+\[
+ \sup_{[-1,1]}\|q^1-q^0\|_2
+   \lesssim\|q^1_*-q^0_*\|_2
+\]
+uniformly in their higher norms. The mixed energy estimates
+apply on one graph at a time. Comparison with a varying graph,
+control of all positive real orders with block suprema,
+rough limits and localization remain separate steps.
+
+\end{document}

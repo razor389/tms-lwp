@@ -1,0 +1,275 @@
+\section{Energy and recovery for the second form}\label{sec:propagation}
+
+We prove Proposition~\ref{prop:columns} under its temporary
+smallness assumptions. The energy must distinguish frequencies
+even before we have a spacetime estimate. To achieve this,
+we apply the chord average to differences of frame components.
+Its commutator with a frame derivative will also act on a
+difference. This gives the frequency weight in both the
+one-form and its source.
+
+\subsection{Averaging differences}\label{sec:mass}
+Fix $j\ge1$, $\lambda=\mu_j$, $r=\lambda^{-1}$. For now take
+$0<\eta<1/16$ and $\varepsilon$ sufficiently small depending
+on $\eta$. We use the profiles in \eqref{eq:profile} with
+this choice of $\eta$. On any closed $K\subset J$ of length
+at least $8\eta r$, define $\mathcal T$ by \eqref{eq:chord}
+with $K$ as input interval and either closed half $D=K^\iota$
+as output interval. The support and simultaneous derivative
+estimates \eqref{eq:inward} and \eqref{eq:simultaneous} use
+only the slope smallness and this lower bound on the length.
+There is no upper bound here other than $|J|\le1$.
+
+Define the scalar operator $\mathcal A$ and one-forms $G_b$
+by
+\begin{equation}\label{eq:zeromass}
+ \mathcal A f=\mathcal T f-(\mathcal T1) f,\qquad
+ U_{ab}=\mathcal A w_{ab},\qquad G_b=\sum_a U_{ab}e^a .
+\end{equation}
+Thus $\mathcal A f$ integrates $f(R)-f(P)$ against the
+kernel $k_r(P,R)=r^{-3}K_\iota(\theta)$ and $dV_{\bg}(R)$.
+Write $G$ for the collection of all three columns.
+
+\begin{lemma}\label{lem:zeromass}
+The columns are smooth Sobolev on $D$. They satisfy
+\begin{equation}\label{eq:column}
+ \sup_D\|G(t)\|_2\lesssim_\eta D_j,\qquad
+ \|\mathcal LG\|_{L^1(D,L^2)}\lesssim_\eta X_J D_j .
+\end{equation}
+For the multiplier $b_0$ of \eqref{eq:profilebounds} we have
+\begin{equation}\label{eq:flatcompare}
+ \sup_D\|U(t)-b_0(rD_x)w(t)\|_2
+       \le C_\eta\varepsilon D_j+C\mathfrak d(2\eta r),
+\end{equation}
+with the last constant independent of $\eta$.
+\end{lemma}
+\begin{proof}
+Use fixed displacements $h=R-P$ in \eqref{eq:inward}.
+On a fixed smooth graph all derivatives of the coefficients
+in this box are bounded by the frame construction and the
+segment formula \eqref{eq:chordexact}. Each translated
+factor $w$ and all its derivatives are continuous in time
+with values in spatial $L^2$. Differentiating in fixed
+displacements gives the asserted regularity up to both
+faces. By \eqref{eq:translations} and $|h|\le2r$ the
+$L^2$ norm of $w(R)-w(P)$ in $x$ is at most $C D_j$,
+since $\mathfrak d(2r)\le2D_j$. The integral of the
+absolute kernel in these displacements is bounded by
+$C_\eta$. This proves the first estimate.
+
+The subtraction in \eqref{eq:zeromass} gives
+\[
+ [e_c,\mathcal A]f=[e_c,\mathcal T]f-
+                                 ([e_c,\mathcal T]1)f .
+\]
+As in Lemma~\ref{lem:average}, integration by parts in
+graph volume therefore gives exactly
+\[
+ \int \big((e_c^P+e_c^R)k_r+
+       k_r(\operatorname{div}_{\bg}e_c)(R)\big)
+                     (f(R)-f(P))\,dV_{\bg}(R).
+\]
+No derivative falls on the difference. At fixed $h$ the
+kernel in parentheses is bounded by
+\[
+ C_\eta r^{-3}\left(B(t)^2+B(t+h^0)^2+
+                    \int_0^1 B(t+lh^0)^2\,dl\right).
+\]
+Its time integral on $D$ costs at most $C_\eta r^{-3}
+\mathcal I(J)$ by translation. The difference bound on $w$
+then gives
+$\|[e_c,\mathcal A]w\|_{L^1(D,L^2)}
+\lesssim_\eta \mathcal I(J)D_j$ after integration in $h$.
+For $\mathcal A\mathcal S$ use the integrated bound of
+\eqref{eq:translations} at each fixed displacement before
+integrating in $h$. The result costs $C_\eta X_J D_j$.
+
+Indeed, if $\bD_{e_c}e_a=A_{ca}^d e_d$, the entries of
+$\mathcal L G_b$ in the frame are $\mathcal A\mathcal S_b$
+plus the trace and difference in $c,a$ of
+\[
+       [e_c,\mathcal A]w_{ab}-A_{ca}^d U_{db}.
+\]
+The last term costs $C_\eta\mathcal I(J)D_j$ by
+\eqref{eq:frame}. This proves \eqref{eq:column}.
+
+For \eqref{eq:flatcompare}, put $h=r(\tau,z)$, $R=P+h$.
+Relative to $d\tau\,dz$ the scalar weight is
+$\kappa_h(P)=K_\iota(\theta)\varrho(R)$.
+The proof of \eqref{eq:holdercoefficient} gives
+\begin{equation}\label{eq:massholder}
+ \|\kappa_h-K_\iota(\tau,z)\|_{C_x^{1/3}}
+       +\|\mathcal T1\|_{C_x^{1/3}}\lesssim_\eta\varepsilon
+\end{equation}
+uniformly in time and in the box. Here the norm includes
+the supremum. The second estimate follows by integrating
+the first, since the flat kernel has integral zero.
+Replacing $\kappa_h$ by $K_\iota(\tau,z)$ against
+$w(R)-w(P)$ thus costs $C_\eta\varepsilon D_j$ in
+$L^2_x$. What remains is
+\[
+            \int k_\iota(\tau)b_0(rD_x)w(t+r\tau)\,d\tau .
+\]
+Replace the argument in time by $t$. Since $k_\iota$
+has unit mass and $|\tau|\le2\eta$ on its support, the
+first bound of \eqref{eq:translations} gives the error
+$C\mathfrak d(2\eta r)$, with only the fixed spatial
+profile in the constant. This proves \eqref{eq:flatcompare}.
+\end{proof}
+
+\subsection{Propagation from either face}\label{sec:propagateframe}
+Take $K=J$ whenever $|J|\ge8\eta r$. Write $\mathcal P_j=b_0(rD_x)$.
+For any $t,s$ in the same closed half, \eqref{eq:formenergy}
+and \eqref{eq:column} imply
+\[
+       \|U(t)\|_2\le C\|U(s)\|_2+C_\eta X_J D_j .
+\]
+The coefficient of the trace is uniform in $\eta$ because
+the frame and coframe are uniformly bounded. At both times
+apply \eqref{eq:flatcompare}. This gives
+\[
+ \|\mathcal P_j w(t)\|_2\le C\|\mathcal P_j w(s)\|_2+
+      C\mathfrak d(2\eta r)+C_\eta(\varepsilon+X_J)D_j .
+\]
+Use this inequality at most twice from the face $t_*$,
+passing through the midpoint if necessary. The two chord
+averages need not agree there. The same $\mathcal P_j w$ occurs
+on each side, which suffices for the comparison.
+By the annular inverse of \eqref{eq:profilebounds},
+$\|P_j w(t)\|_2\lesssim\|\mathcal P_j w(t)\|_2$.
+For $|J|<8\eta r$ compare $P_j w(t)$ directly with
+$P_j w(t_*)$ by \eqref{eq:translations}. Thus in all cases
+\begin{equation}\label{eq:frameblock}
+ \sup_J\|P_j w(t)\|_2\le C\|\mathcal P_j w(t_*)\|_2+
+     C\mathfrak d(8\eta r)+C_\eta(\varepsilon+X_J)D_j .
+\end{equation}
+
+The initial terms are square summable after weighting.
+Indeed, splitting at $\mu_j=|\xi|$ and using
+\eqref{eq:profilebounds} yields
+\[
+       \sum_{j\ge1}\mu_j^{2/3}|b_0(\xi/\mu_j)|^2
+                          \lesssim |\xi|^{2/3}.
+\]
+Use Plancherel, the two bounds of \eqref{eq:reconstruct}
+for the initial trace and the ball, and \eqref{eq:modulussum}
+with $\theta=8\eta$ and $\theta=1$. We obtain
+\begin{equation}\label{eq:energyabsorb}
+ W\le C E_*+
+      \big(C\eta^{1/3}+C_\eta(\varepsilon+X_J)\big)H_* .
+\end{equation}
+In \eqref{eq:reconstruct} let $C_*$ be the constant in
+$H_*\le C_*(E_*+W)$. Choose $\eta$ small enough that
+$C\eta^{1/3}\le1/(4C_*)$. Next choose the thresholds
+$e_*,m_*$ sufficiently small to have
+$C_\eta(\varepsilon+X_J)\le1/(4C_*)$ and the required
+support in \eqref{eq:inward}. This is possible because
+$X_J\le2(\mathcal I(J)+\varepsilon^2)$.
+Absorption proves \eqref{eq:energyblocks}.
+
+\subsection{Recovering the projected derivatives}\label{sec:recovery}
+It remains to prove the second estimate in
+Proposition~\ref{prop:columns}. The width $\eta$ can be
+chosen smaller at the outset to meet one further condition
+below. Take $\delta_0=\delta$ from Proposition~\ref{prop:forms}.
+Its constants are already fixed, independently of this choice
+of width. We apply \eqref{eq:formdisp} on the two halves of a
+closed interval $K\subset J$ with
+$|K|+\mathcal I(K)\le\delta r^{1/3}$.
+If $|K|<8\eta r$, Bernstein and \eqref{eq:envelope} give
+\[
+ \|P_j\partial q\|_{L^2(K,L^\infty)}
+ \lesssim\lambda |K|^{1/2}\beta_j\lesssim\lambda^{1/2}D_j .
+\]
+Otherwise construct $G$ by \eqref{eq:zeromass} on each
+half $D=K^\iota$. By \eqref{eq:column} and
+Proposition~\ref{prop:forms},
+\begin{equation}\label{eq:projectedcolumns}
+     \|P_j G\|_{L^2(D,L^\infty)}\lesssim_\eta\lambda^{2/3}D_j .
+\end{equation}
+
+Write $V=\partial_x q$, with two spatial rows and three
+columns. Let $\mathcal R(P)V$ denote the array obtained
+by adjoining the time row $A^i(q(P))V_i$ above these rows,
+as in \eqref{eq:solved}. Define maps
+\[
+ \mathcal M(P)V=a(P)e(P)^T(\mathcal R(P)V)e(P),\qquad
+ \mathcal N(P)w=(e(P)^{-T}w)_{\rm sp},
+\]
+where the subscript selects spatial rows. Thus $w=\mathcal M V$
+and $G_{\rm sp}=\mathcal N U$. With $h=r(\tau,z)$, $R=P+h$,
+we have the identity
+\begin{equation}\label{eq:spatialcolumns}
+\begin{aligned}
+ G_{\rm sp}(P)
+ &=\int C_h(P)V(R)\,d\tau\,dz-C_{\rm loc}(P)V(P),\\
+ C_h(P)&=\kappa_h(P)\mathcal N(P)\mathcal M(R),\qquad
+ C_{\rm loc}(P)=(\mathcal T1)(P)\mathcal N(P)\mathcal M(P).
+\end{aligned}
+\end{equation}
+At the reference plane $\mathcal N\mathcal M$ on spatial
+rows is $a_0$ times the identity, $a_0=Q_p^{-1/2}$.
+Indeed $e=I_3$ there and $\mathcal R$ leaves those rows
+unchanged. Using \eqref{eq:massholder} and the spatial
+Hölder estimates of Section~\ref{sec:recover}, we get
+\[
+ \|C_h-a_0K_\iota(\tau,z)\operatorname{Id}\|_{C_x^{1/3}}
+             +\|C_{\rm loc}\|_{C_x^{1/3}}\lesssim_\eta\varepsilon .
+\]
+The local term arising from the mass subtraction is
+therefore small in the same norm as the error in the shifted
+term.
+
+For a coefficient $C$ we claim at any admissible time and
+any spatial translate of $V$ that
+\begin{equation}\label{eq:highreturn}
+ \|[P_j,C]V\|_\infty\lesssim
+                [C]_{C_x^{1/3}}\lambda^{2/3}D_j .
+\end{equation}
+Indeed
+\[
+ \|S_j V\|_\infty\lesssim
+     \sum_{l\le j}\mu_l\beta_l\le\lambda D_j,\qquad
+ \|(1-S_j)V\|_2\le\sum_{l>j}\beta_l\le D_j .
+\]
+The projection kernel weighted by $|x|^{1/3}$ costs
+$C\lambda^{-1/3}$ in $L^1$ on the first input and
+$C\lambda^{2/3}$ in $L^2$ on the second. This retains
+all high frequencies which can return to $P_j$.
+
+Let $V_j=P_j V$, $Y=\|V_j\|_{L^2(K,L^\infty)}$ and
+$Z_j=\lambda^{2/3}D_j$. Project \eqref{eq:spatialcolumns}
+and commute before integrating, using \eqref{eq:highreturn}
+also on the local term. Since every time translate takes
+$D$ into $K$ and $|K|\le1$,
+\[
+ \left\|P_jG_{\rm sp}-a_0 \mathcal P_j
+         \int k_\iota(\tau)V_j(t+r\tau)\,d\tau
+                  \right\|_{L^2(D,L^\infty)}
+       \lesssim_\eta\varepsilon(Y+Z_j).
+\]
+In the solved time equation \eqref{eq:highreturn} gives
+\[
+ \|P_j\partial_t q\|_{L^2(K,L^\infty)}
+            \lesssim Y+\varepsilon Z_j .
+\]
+Since $\partial_t V_j=\partial_x P_j\partial_t q$, Bernstein
+on this projected quantity costs $C\lambda$. Integration
+between $t$ and $t+r\tau$ for $|\tau|\le2\eta$ in the
+inward direction costs $2\eta r$ in the time square norm
+by translation. Thus the temporal mean differs from $V_j(t)$
+on $D$ by at most $C\eta(Y+\varepsilon Z_j)$, with constant
+independent of $\eta$ by the unit mass of $k_\iota$.
+
+Apply the spatial inverse of Section~\ref{sec:recover}
+and \eqref{eq:projectedcolumns}. Combining the two halves
+in squares gives
+\[
+       Y\le C_\eta Z_j+\sqrt2(C\eta+C_\eta\varepsilon)Y .
+\]
+Choose $\eta$ to meet both the restriction following
+\eqref{eq:energyabsorb} and $\sqrt2 C\eta\le1/4$. Then
+take $e_*,m_*$ sufficiently small for the preceding bounds
+and for $\sqrt2 C_\eta e_*\le1/4$. Absorbing and restoring
+the time row proves \eqref{eq:dqlocal}. This completes
+Proposition~\ref{prop:columns}.

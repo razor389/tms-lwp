@@ -1,0 +1,161 @@
+\section{Sharpness for the comparison wave}\label{sec:packets}
+
+\subsection{Concentration along one curve}\label{sec:onepacket}
+Keep \eqref{eq:slab}. On a flat normalized graph and a ray
+$x-y=(t-s)\omega_0$, $t>s$, one has
+$\Delta\widetilde u=(t-s)(\omega\cdot\omega_0-1)$.
+Thus the strip in \eqref{eq:strip} has length
+\[
+ 4\arcsin\sqrt{\min\{1,\nu/(2(t-s))\}} .
+\]
+For $t-s=\delta\lambda^{-1/3}$ and $\nu=\lambda^{-1}$,
+its order as $\lambda\to\infty$ is
+$\delta^{-1/2}\lambda^{-1/3}$. Even the widths used in
+\eqref{eq:kernel} require the square root. On a general
+admissible graph, \eqref{eq:coherence} and
+$1-\cos\alpha\simeq\alpha^2$ for $0\le\alpha\le\pi$ give
+the same order on a corrected curve, since there
+$\mathfrak d\simeq |t-s|$.
+
+\begin{proposition}[Lower bounds]\label{prop:packets}
+Suppose $\chi\not\equiv0$. For either sign alone and every
+interval $J\subset I$ of positive length,
+\begin{equation}\label{eq:packetnorm}
+ \sup_{\|f\|_2=1}\|U_f\|_{L^4(J,dt)}
+   \simeq_\chi W_\lambda(|J|),\qquad
+ \sup_{\|f\|_2=1}\|U_f\|_{L^4(\mu)}
+   \simeq_\chi\lambda m_r(\mu)^{1/4} .
+\end{equation}
+Here $\mu$ is as in Proposition~\ref{prop:spacetime}.
+The lower bounds hold separately for $\lambda\psi_f$
+and $\partial_t\psi_f$, even on one prescribed curve
+of \eqref{eq:correctedvelocity} at a fixed label.
+\end{proposition}
+
+\begin{proof}
+The upper bounds follow from Section~\ref{sec:dispersion}.
+Fix the curve $x(t)$ at label $\omega_0$ and a base time
+$t_0\in J$. Choose $0<a_1<a_2$ with $|\chi|\ge c_\chi>0$
+throughout $[a_1,a_2]$. Write $m=|J|$ and set
+\[
+ \gamma=c_0\min\{1,(\lambda m)^{-1/2}\}
+\]
+with $c_0>0$ a small constant. Let $E$ consist of
+$\xi=\sigma\lambda a\omega$ with $a_1\le a\le a_2$ and
+positive oriented angle from $\omega_0$ to $\omega$ between
+$\gamma/2$ and $\gamma$. Use the unit input
+\[
+ f_\sigma(\xi)=|E|^{-1/2}\mathbf 1_E(\xi)
+       \operatorname{sgn}(\chi(\xi/\lambda))
+       e^{-i\Phi_\sigma(t_0,x(t_0),\xi)},\qquad f_{-\sigma}=0.
+\]
+The remaining phase on the curve has modulus at most
+$C a_2\lambda m\gamma^2\le\pi/3$ by \eqref{eq:coherence}.
+In the flat case it is exactly
+$\sigma\lambda a(t-t_0)(\omega\cdot\omega_0-1)$.
+Also $\partial_t\widetilde u=-1+O(\eta_0)$ by the future
+branch in \eqref{eq:velocity}, \eqref{eq:flowbounds} and
+\eqref{eq:angularfirst}. Hence at $(t,x(t))$, $t\in J$,
+\begin{equation}\label{eq:packetpoint}
+ \min\{\Re(\lambda\psi_f),\Re(i\sigma\partial_t\psi_f)\}
+      \gtrsim_\chi |E|^{1/2}\simeq_\chi\lambda\sqrt\gamma .
+\end{equation}
+For the second row the resulting real amplitude factor is
+$-a\,\partial_t\widetilde u$. Integrating over $J$ proves
+the first lower bound. For the second take $J$ to be the
+intersection with $I$ of a closed $r$-window carrying at
+least half the maximal mass, assuming $m_r(\mu)>0$.
+Take $\gamma=c_0$, which works also if $J$ is a singleton.
+Now integrate \eqref{eq:packetpoint} against $\mu$ on $J$.
+\end{proof}
+
+\subsection{The second Lorentz index}\label{sec:lorentzsharp}
+The index $2$ in \eqref{eq:observation} cannot be decreased
+uniformly even for $dt$. Fix a curve $x(t)$ of
+\eqref{eq:correctedvelocity} at one fixed label $\omega_0$,
+a sign and $\chi\not\equiv0$. For $1\le p<2$ and an interval
+$J\subset I$ of length $m>0$ we have
+\begin{equation}\label{eq:lorentzsharp}
+ \sup_{\|f\|_2=1}\|\lambda\psi_f(t,x(t))\|_{L^{4,p}(J,dt)}
+   \simeq_{\chi,p} W_\lambda(m)
+      \big(1+\log^+(\lambda m)\big)^{1/p-1/2}.
+\end{equation}
+Here $\log^+ z=\max(0,\log z)$. The same estimate holds with
+$\partial_t\psi_f(t,x(t))$ or with $U_f(t)$ on the left.
+
+For a unit input we have $U_f\le C_\chi\lambda$. This and
+\eqref{eq:packetpoint} prove both bounds when $\lambda m\le16$.
+Otherwise split the distribution integral at
+$a_0=\lambda^{3/4}m^{-1/4}$. Below $a_0$ use the total length
+$m$, at cost $C_p a_0 m^{1/4}=C_p\lambda^{3/4}$ in norm.
+On $[a_0,C_\chi\lambda]$ use Hölder with exponents $2/p$
+and $2/(2-p)$ for $da/a$ and apply \eqref{eq:observation}.
+The length in this measure is
+$\log(C_\chi(\lambda m)^{1/4})$, taking $C_\chi\ge1$.
+This proves the upper bound.
+
+For the lower bound put $N_0=\lfloor\log_{16}(\lambda m)\rfloor$
+and let $t_0$ be the left endpoint of $J$, including both
+endpoints without affecting $dt$. For $1\le j\le N_0$ take
+the unit input $f_j$ just constructed for $J_j=[t_0,t_0+m_j]$ with
+$m_j=16^j/\lambda$. Their angular intervals
+$[\gamma_j/2,\gamma_j]$, $\gamma_j=c_0\,4^{-j}$, are
+disjoint. For $f^{\epsilon}=\sum_{j=1}^{N_0}\epsilon_j f_j$ with independent
+uniform signs, $\|f^{\epsilon}\|_2=\sqrt{N_0}$ for all choices. On $J_j$
+the modulus of the $j$th wave multiplied by $\lambda$ is
+strictly bigger than $b_j=c_\chi'\lambda 2^{-j}$ for
+$c_\chi'>0$ sufficiently small, by \eqref{eq:packetpoint}.
+At each such time, fixing all other signs, at least one
+choice of $\epsilon_j$ gives
+$|\lambda\psi_{f^{\epsilon}}(t,x(t))|>b_j$ by the triangle inequality.
+
+Let $L_j$ be the measure in $J_j$ of the strict superlevel
+set at $b_j$ for this sum. Then $\mathbb E L_j\ge m_j/2$. Since
+$0\le L_j\le m_j$ we get
+$\mathbb E L_j^{p/4}\ge m_j^{p/4}/2$. Integrating the
+distribution function over the disjoint level intervals
+$(b_j/2,b_j)$ gives
+\[
+ \mathbb E\|\lambda\psi_{f^{\epsilon}}(t,x(t))\|_{L^{4,p}(J,dt)}^p
+   \gtrsim_p\sum_{j=1}^{N_0} b_j^p\,\mathbb E L_j^{p/4}
+   \gtrsim_{\chi,p}\lambda^{3p/4}N_0 .
+\]
+Choose a realization at least as large as the expectation
+and divide the input by $\sqrt{N_0}$. The resulting lower
+bound is $c_{\chi,p}\lambda^{3/4}N_0^{1/p-1/2}$, which proves
+\eqref{eq:lorentzsharp}. Repeat the argument with the time
+derivative using the other row in \eqref{eq:packetpoint}.
+Already on flat intervals of length $\delta\lambda^{-1/3}$
+we can let $N_0\to\infty$.
+
+\subsection{Summing intervals}\label{sec:sumintervals}
+For the subdivision of $J_0$ in Section~\ref{sec:subdivision},
+take separate inputs $f_i$ on $I_i$ and any measurable
+$D\subset J_0$. Write $U=U_{f_i}$ on each interior. The faces
+have zero $dt$ measure. By \eqref{eq:spacetime},
+\begin{equation}\label{eq:sumintervals}
+ \|U\|_{L^4(D,dt)}^4=\sum_i\|U_{f_i}\|_{L^4(D\cap I_i,dt)}^4
+   \lesssim_\chi\lambda^3\sum_i
+       \min\{1,\lambda|D\cap I_i|\}\|f_i\|_2^4 .
+\end{equation}
+Using a supremum for the inputs costs at most
+$(1+\delta^{-1}\lambda^{1/3}(|J_0|+\mathcal I(J_0)))^{1/4}$
+beyond $\lambda^{3/4}$. For fixed $\delta$ and bounded
+$|J_0|+\mathcal I(J_0)$ the additional power is $1/12$.
+For $\chi\not\equiv0$ independent unit inputs attain this power on the
+flat graph over $[0,1]$. For $\lambda$ large, each full
+piece has length $\delta\lambda^{-1/3}>\lambda^{-1}$ and
+admits the lower bound in \eqref{eq:packetnorm}. There are
+$\lfloor\delta^{-1}\lambda^{1/3}\rfloor$ such pieces.
+This example gives no information about propagation through
+the cuts or sharpness for the nonlinear Cauchy problem.
+
+The next step towards \eqref{eq:goal} is a one-form energy
+bound. On the exact graph we need an orthonormal frame
+$e=I_3+O(\varepsilon)$ with $e_0$ future pointing and
+\begin{equation}\label{eq:framegoal}
+ \|\bD e(t)\|_{L^\infty_x}\lesssim B(t)^2
+\end{equation}
+in the positive norm of all components. The stress current
+sees only the symmetric part of the derivative of its
+multiplier. The curl equation will require the full estimate.

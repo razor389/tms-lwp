@@ -1,0 +1,373 @@
+\section{Comparison for general data}\label{sec:general}
+
+We prove \eqref{eq:asnext} and Proposition~\ref{prop:stability}.
+We also need a bound invariant under addition of
+constants to either height. We prove both at once.
+
+Use Theorem~\ref{thm:as} for both graphs with common
+$A,q_*$ and $R>0$. Write $w=U-\widetilde U$ in the
+unit variables of \eqref{eq:asphysical}, $I=[-1,1]$,
+$g=\Delta f$ and $v_*=\Delta v$, so $w[0]=(g,v_*)$.
+For $0\le b\le1$ put
+\begin{equation}\label{eq:gcweights}
+\begin{aligned}
+ W_R^b(G,V)&=\|\langle RD_x\rangle^bG\|_2+
+                 R\|\langle RD_x\rangle^{b-1}V\|_2,\\
+ E_b&=\|(\partial_y g,v_*)\|_{H^{b-1}} .
+\end{aligned}
+\end{equation}
+Use the positive component norm for the slope.
+
+\begin{theorem}[Two sets of data]\label{thm:gc}
+For sufficiently small $e_R(D),e_R(\widetilde D)$
+the bounds \eqref{eq:asnext} hold. Moreover,
+\begin{equation}\label{eq:gcmain}
+\begin{aligned}
+ \sup_{I_R}W_R^b(\Delta\phi[t])&\lesssim_b W_R^b(\Delta D),\\
+ \sup_I\big(\|dw\|_{H^{b-1}}+\|w-g\|_{H^b}\big)
+                                    &\lesssim_b E_b .
+\end{aligned}
+\end{equation}
+The estimate \eqref{eq:scaled} holds on every closed
+interval in $I_R$ of positive length at most $R$.
+\end{theorem}
+
+Constants can depend on $A,q_*$ and the fixed cutoffs.
+The threshold is independent of $s\ge7/3$, $b$ and $R$.
+In particular the second bound in \eqref{eq:gcmain}
+controls the differential with no cost for the low
+undifferentiated height. The velocity at low frequency
+is still measured in an inhomogeneous unit norm.
+
+\subsection{Testing the difference by averages}\label{sec:gctest}
+
+Use Section~\ref{sec:square} for each graph. For
+$i\in\mathbb Z^2$ and $\zeta$ of \eqref{eq:asinput} set
+\begin{equation}\label{eq:gccost}
+ c_i=\Delta h_i=\int\eta T_i g,\qquad
+ q_{i,b}=\|(\zeta(T_i g-c_i),\zeta T_i v_*)\|_{\cH^b}.
+\end{equation}
+Since $\eta$ is supported in $B_1$ and has integral one,
+\begin{equation}\label{eq:gcaverage}
+ |c_i|+q_{i,b}\lesssim_b a_{i,b},\qquad
+                |\Delta\bar p_i|\lesssim_b q_{i,b}.
+\end{equation}
+For the spatial slope pair $T_i g-c_i$ against
+$-\partial_z\eta$. For the velocity pair $T_i v_*$
+against $\eta$. These tests are bounded even at
+$b=0$, where the velocity is measured in $H^{-1}$.
+
+Let $\epsilon$ bound both local sizes in
+Theorem~\ref{thm:gc}. Because $\chi=1$ on $B_4$,
+\begin{equation}\label{eq:gctolerance}
+ |\Delta p_i-\Delta\bar p_i|
+   \le C(d_{i,7/3}+\widetilde d_{i,7/3})\le 2C\epsilon .
+\end{equation}
+Indeed integrating the velocity and the spatial
+gradient of the first cutoff pair against $\eta$
+recovers $\bar p_i-p_i$, and likewise for the second.
+The allowance here is in terms of the individual
+local sizes.
+
+Fix $\rho>0$ small relative to $c_0$ of
+Section~\ref{sec:pfrestart} for the family in
+Section~\ref{sec:asplanes}. Require $2C\epsilon\le\rho/2$.
+We impose further smallness conditions below, choosing
+$\rho$ first and $\epsilon$ second.
+
+\subsection{Data near the same plane}\label{sec:gcnear}
+
+Suppose $|\Delta p_i|\le\rho$. Keep the plane
+$p_i$ for both data, with their respective height
+constants. The perturbation pairs are
+\begin{equation}\label{eq:gccommon}
+\begin{aligned}
+ X_i&=D_i,\qquad
+ Y_i=\widetilde D_i-
+      (\chi\Delta p_{i,{\rm sp}}\cdot z,\chi\Delta p_{i,0}),\\
+ X_i-Y_i&=(\chi(T_i g-c_i),\chi T_i v_*).
+\end{aligned}
+\end{equation}
+The sign follows by subtracting the first plane
+from the second datum. The sum of the two
+$E_{4/3}$ sizes of \eqref{eq:pfdata} is bounded by
+$C_1\epsilon+C_2\rho$. Here $E_{4/3}$ acts on one
+pair and includes the derivative on the cutoff.
+Choose $C_2\rho<c_0/4$ and $C_1\epsilon<c_0/4$.
+The $\cH^b$ norm of the difference is bounded by
+$C_b q_{i,b}$ by smooth multiplication, since
+$\zeta=1$ near the support of $\chi$.
+
+Let $F_X,F_Y$ be the perturbations given by
+Theorem~\ref{thm:pf}. After restoring the two heights
+and the common plane, each initial pair agrees with
+its original pair on $B_4$ in the translated variables.
+Apply Theorem~\ref{thm:lgball} separately to these two
+identifications. Both graphs used as references are
+strict. We obtain
+\begin{equation}\label{eq:gcidentify}
+           T_i w-c_i=F_X-F_Y
+                 \quad\text{on }I\times B_3 .
+\end{equation}
+This includes the time derivatives through the faces.
+There has been no change of the physical time direction.
+
+\subsection{The two time halves and the observation interval}\label{sec:gctime}
+
+Choose $\theta\in C_c^\infty(B_3)$ equal to one near
+$\overline B_2$. Put $G_i=\theta(T_iw-c_i)$.
+For a closed interval $K\subset I$ of length
+$0<h\le1$ take either triple
+\[
+        (m,r,\alpha)=(20/3,5,1/20),\quad (8,14/3,3/56).
+\]
+We claim
+\begin{equation}\label{eq:gclocal}
+\begin{aligned}
+ \sup_I\|G_i[\sigma]\|_{\cH^b}
+                       &\lesssim_b q_{i,b},\\
+ h^{-\alpha}\|G_i\|_{L^m_K L^r_z}
+                       &\lesssim q_{i,1/2}.
+\end{aligned}
+\end{equation}
+First take the case of \eqref{eq:gcidentify}. Use
+\eqref{eq:pfscaled} with $\tau=1$ and initial time
+zero on $[-1,0]$ and $[0,1]$ separately. This gives
+the first bound before multiplication by $\theta$.
+The full interval has length two and would exceed
+the allowed length in a single application.
+
+Now choose any $\sigma_*\in K$. The trace of $F_X-F_Y$
+there at order $1/2$ has just been bounded.
+Use \eqref{eq:pfmixed} on $K$ starting at $\sigma_*$.
+The two original sizes are below $c_0$, as required
+for such a restart. This proves the second bound
+even if $K$ crosses zero or lies away from it.
+Multiplication by $\theta$ is bounded in both estimates.
+
+One could also use \eqref{eq:pfhybrid} at $\sigma_*$,
+since $H_h^{-1/2}$ costs at most $H^{-1/2}$. That
+estimate charges the full height at $\sigma_*$. The
+removal of $c_i$ in \eqref{eq:gcidentify} keeps the
+cost in \eqref{eq:gclocal}.
+
+\subsection{Separated planes}\label{sec:gcfar}
+
+If $|\Delta p_i|>\rho$, \eqref{eq:gctolerance} gives
+\begin{equation}\label{eq:gcfar}
+             |\Delta p_i|+\epsilon
+                  \lesssim |\Delta\bar p_i|\lesssim_b q_{i,b}.
+\end{equation}
+Here we require $\epsilon\le\rho$. Keep the original
+solutions on their respective planes. By
+\eqref{eq:asplane} and \eqref{eq:asglue},
+\[
+ G_i=\theta\big(\sigma\Delta p_{i,0}
+      +\Delta p_{i,{\rm sp}}\cdot z+F_i-\widetilde F_i\big).
+\]
+The first two terms after multiplication are bounded
+in $X^{7/3}$ by $C|\Delta p_i|$. The other two terms
+cost at most $C\epsilon$ by \eqref{eq:assum}. This gives
+the first bound of \eqref{eq:gclocal}. By spatial
+embedding and the compact support, the cost in the
+second bound is at most
+\[
+           C h^{1/m-\alpha}(|\Delta p_i|+\epsilon).
+\]
+The powers $1/m-\alpha$ are $1/10$ and $1/14$.
+This proves \eqref{eq:gclocal} on every patch.
+
+To obtain \eqref{eq:asnext}, use
+$\lambda T_i w=\lambda(G_i+c_i)$. The cost of the
+constant in the first estimate is $C_b|c_i|$ and its
+cost in the second is $C h^{1/m-\alpha}|c_i|$.
+Apply \eqref{eq:gcaverage}. In particular the absolute
+values of the original height constants are never
+required. There is no condition on the segment
+between the two original slopes.
+
+\subsection{Summation and the physical powers}\label{sec:gcsum}
+
+Take the square sum over $i$ after the time supremum
+in \eqref{eq:asnext}. By \eqref{eq:sqmaps} at orders
+$b$ and $b-1$,
+\[
+     \sum_i a_{i,b}^2\lesssim_b\|(g,v_*)\|_{\cH^b}^2 .
+\]
+Reconstruct $w[\sigma]$ by applying $S_\chi$ to
+$(\lambda T_i w[\sigma])_i$, since $\chi=1$ on the
+partition supports. Use \eqref{eq:sqtime} on both
+entries, including order $-1$ for the velocity at $b=0$.
+
+For functions $H_i$ supported spatially in $B_2$,
+\begin{equation}\label{eq:gcoverlap}
+ \left\|\sum_i H_i(\sigma,y-i)\right\|_{L^m_K L^r_y}^2
+       \lesssim\sum_i\|H_i\|_{L^m_K L^r_z}^2 .
+\end{equation}
+Indeed the squared modulus is at most a fixed multiple
+of the sum of squared moduli. Use the triangle
+inequality in $L^{m/2}_K L^{r/2}_y$. This also gives
+convergence on tails. Apply it to $\lambda T_i w$.
+For $J=RK$ we have
+\begin{equation}\label{eq:gcdilate}
+\begin{aligned}
+ W_R^b(\Delta\phi[R\sigma])&=R^2\|w[\sigma]\|_{\cH^b},\\
+ \|\Delta\phi\|_{L^m_J L^r_x}&=R^{1+1/m+2/r}
+                                 \|w\|_{L^m_K L^r_y}.
+\end{aligned}
+\end{equation}
+Since $1+1/m+2/r=3/2+\alpha$, the factors in
+\eqref{eq:scaled} are $R^{1/2-\alpha}$, namely
+$R^{9/20}$ and $R^{25/56}$. This proves the scaled
+estimates. For Proposition~\ref{prop:stability} take
+$c$ in \eqref{eq:ascauchy} small enough for the
+threshold in Theorem~\ref{thm:gc}.
+
+\subsection{Summing after subtraction of the heights}\label{sec:gccentered}
+
+We have the stronger input bound
+\begin{equation}\label{eq:gccentered}
+                  \sum_i q_{i,b}^2\lesssim_b E_b^2 .
+\end{equation}
+For the velocity use \eqref{eq:sqmaps}. Split the
+spatial input $g$ into $\mathsf S_0g$ and its
+complement, subtracting the corresponding part
+of $c_i$ in each term. On the high input the
+$H^b$ norm is controlled by the $H^{b-1}$ norm of
+the gradient. Apply \eqref{eq:sqmaps} and bound the
+means in $\ell^2$ by the global $L^2$ norm of the
+high input. On the low input, weighted Poincaré on
+$B_6$ gives
+\[
+ \left\|\zeta\left(T_i\mathsf S_0 g-
+                   \int\eta T_i\mathsf S_0 g\right)\right\|_{H^1}
+          \lesssim\|\partial_y\mathsf S_0g\|_{L^2(B(i,6))}.
+\]
+Sum the squares by finite overlap. The low gradient
+in $L^2$ costs at most $C E_b$, proving \eqref{eq:gccentered}.
+
+On the support of $\lambda$ the function $G_i$
+has differential $T_i dw$. Thus
+\[
+       dw=S_\lambda((dG_i)_i),\qquad
+       w-g=S_\lambda((G_i(\sigma)-G_i(0))_i).
+\]
+Take the differential before synthesis. Directly
+differentiating $S_\lambda((G_i)_i)$ in space would
+leave derivatives of the weighted sum of constants.
+Now \eqref{eq:gclocal}, \eqref{eq:gccentered} and
+\eqref{eq:sqtime} give the second estimate of
+\eqref{eq:gcmain}. This proves Theorem~\ref{thm:gc}.
+
+\subsection{Mixed norms with ordinary weights}\label{sec:gcmixed}
+
+The two mixed norms in \eqref{eq:ordinary} already
+follow under the hypotheses of Theorem~\ref{thm:gc}
+with $R\le1$. In unit variables
+\begin{equation}\label{eq:gcmixed}
+ h^{-\alpha}\|w\|_{L^m_K L^r_y}
+   \lesssim \|g\|_{\dot H^{1/2}}+\|v_*\|_{H^{-1/2}} .
+\end{equation}
+Indeed sum $\lambda G_i$ by \eqref{eq:gcoverlap}
+and \eqref{eq:gccentered}. The cost $E_{1/2}$ is
+bounded by the right side of \eqref{eq:gcmixed}.
+It remains to restore $\sum_i\lambda(y-i)c_i$.
+By overlap, Jensen's inequality and Sobolev embedding,
+\[
+ \left\|\sum_i\lambda(y-i)c_i\right\|_r
+ \lesssim\|c\|_{\ell^r}\le\|c\|_{\ell^4}
+ \lesssim\|g\|_4\lesssim\|g\|_{\dot H^{1/2}} .
+\]
+Here $r>4$ and the remaining time factor is
+$h^{1/m-\alpha}\le1$. The spatial embedding also
+follows from Section~\ref{sec:obembed} below.
+
+Return by \eqref{eq:gcdilate}. The left side of
+\eqref{eq:gcmixed} acquires the factor $R^{3/2}$
+for the observation weighted by $|J|^{-\alpha}$.
+Thus
+\begin{equation}\label{eq:gcphysical}
+\begin{aligned}
+ |J|^{-\alpha}\|\Delta\phi\|_{L^m_J L^r_x}
+     \lesssim\ &\|\Delta\phi_0\|_{\dot H^{1/2}}\\
+     &+\|(R^{-2}+|D_x|^2)^{-1/4}\Delta\phi_1\|_2 .
+\end{aligned}
+\end{equation}
+For $R\le1$ the second term is bounded by the
+ordinary $H^{-1/2}$ norm. This direction of the
+comparison would be insufficient for an output
+velocity. We return to that issue in Section~\ref{sec:ordinarybounds}.
+
+\subsection{Two tests of the choice of planes}\label{sec:gctests}
+
+In unit variables take zero height and velocity
+\[
+           v_*=\kappa h^{1/3}\psi(y/h),\qquad 0<h<1,
+\]
+against the zero graph, with $\psi\in C_c^\infty(B_1)$,
+$\psi(0)=1$ and $\int\psi=0$. Take $\kappa$ small
+so that the $\dot H^{4/3}$ slope size
+$\kappa\|\psi\|_{\dot H^{4/3}}$ is admissible. Then
+\begin{equation}\label{eq:gcpoint}
+ |\Delta p_0|=\kappa h^{1/3},\qquad
+        a_{0,b}\simeq_{\psi,b}\kappa h^{1/3} h^{2-b}.
+\end{equation}
+Indeed the squared norm after taking out the
+displayed factor squared is
+$\int(h^2+|\xi|^2)^{b-1}|\widehat\psi(\xi)|^2\,d\xi$.
+The zero mean handles $b=0$. Thus the additive
+allowance in \eqref{eq:gctolerance} cannot be
+discarded to estimate samples in the weak norms.
+
+For another test take $P_*>1$ and compactly
+supported smooth cutoffs $\chi_0,\chi_1$ between
+zero and one, $\chi_0=1$ on $B_1$, $\chi_1=1$ near
+$\operatorname{supp}\chi_0$. Use the two pairs
+\[
+ \big(\pm P_* y^1\chi_1(y/L),\,P_*\chi_0(y/L)\big).
+\]
+Both have $Q\ge1$, bounded slopes and homogeneous
+slope size $O(P_*L^{-1/3})$. For $L$ large they
+give exact planes near the central patch through
+both faces by Theorem~\ref{thm:lgball}. Their midpoint
+there has $Q=1-P_*^2<0$. Interpolating directly
+between these slopes in the timelike equation would
+leave its domain.
+
+\subsection{Sharp time powers on exact solutions}\label{sec:gcsharp}
+
+Use the concentrating example of \eqref{eq:gcpoint}
+with $d=\kappa h^{1/3}$. At scale $h$ the data become
+$(0,d\psi)$. For the small solution $V$ there,
+\eqref{eq:pflow} gives
+\[
+            \|V(\tau)-\tau d\psi\|_2\lesssim d|\tau|^2 .
+\]
+Thus $\|V(\tau)\|_{L^r(B_1)}\gtrsim d$ for
+$\delta/2\le|\tau|\le\delta$ with fixed small
+$\delta>0$, by the local $L^2$ lower bound. Uniqueness
+identifies $w(\sigma,y)=hV(\sigma/h,y/h)$ on
+$|\sigma|\le h$. On either adjacent interval $K$
+of length $h$,
+\begin{equation}\label{eq:gcsharp}
+ \|w\|_{L^m_K L^r_y}\gtrsim d h^{1+1/m+2/r},
+       \qquad \|w[0]\|_{\cH^{1/2}}\simeq d h^{3/2}.
+\end{equation}
+This forces both powers $\alpha$. Translation of
+the bump to a point where $\lambda$ is nonzero
+gives the same lower bound after localization
+for all small $h$.
+
+To test the factor of $R$ in \eqref{eq:scaled},
+take $M\ge1$ and $R=c(1+M)^{-3}$. The physical
+slope size in $\dot H^{4/3}$ is
+$R^{-1/3}\kappa\|\psi\|_{\dot H^{4/3}}\le M$
+for one sufficiently small fixed $\kappa$.
+One can fix the bounds $A=1$, $q_*=1/2$.
+By \eqref{eq:gcdilate} the quotient of the
+$h^{-\alpha}$ weighted physical observation by
+$W_R^{1/2}(\Delta D)$ is at least $c_\psi R^{\alpha-1/2}$.
+Consequently the multiplying power $1/2-\alpha$
+cannot be decreased as $R$ tends to zero.
+The time powers in \eqref{eq:gcphysical} are
+also optimal, by fixing $R$ and letting $h$ decrease.

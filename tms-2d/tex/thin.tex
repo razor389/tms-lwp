@@ -1,0 +1,683 @@
+\section{The chord on short time intervals}\label{sec:thin}
+
+We prove \eqref{eq:trnext} using only the endpoint
+values of $B$ in its second bound. We also determine
+which time means can replace both values. We then
+study profiles of temporal width $\eta r$ up to a face.
+
+Use the smooth graph, plane bounds, $J$ and $E$ of
+Section~\ref{sec:reconstruction}. Fix $C_0\ge2$, $j\ge1$,
+$r=2^{-j}$ and put
+\[
+ P=(t,x),\qquad R=(t',y),\qquad h=R-P=(\tau,z),
+ \qquad t,t'\in J .
+\]
+Let $v=s_j(P)$, $\widehat e=e^{(j)}(P)$ and
+$\pi_P=m^{-1}(\bar e^{(j)}(P))^T\bar m$. With the
+full frame $e$ define
+\begin{equation}\label{eq:thinresolve}
+\begin{aligned}
+ \epsilon_F&=F(R)-F(P)-v(h),\\
+ r\vartheta&=\pi_P(X(R)-X(P))
+             =\widehat e^{-1}(h+U_v\epsilon_F),\\
+ \Xi_c&=(e_c^P+e_c^R)\vartheta,\qquad c=0,1,2 .
+\end{aligned}
+\end{equation}
+The endpoints vary independently with $j$ fixed.
+We use positive component norms and one-sided derivatives
+at the faces.
+
+\begin{proposition}\label{prop:thin}
+Let $|h|\le C_0r$. For any closed interval $W\subset J$
+containing $t,t'$ with $|W|\le2C_0r$, put
+\[
+ B_*=\min_W B,\qquad D=r^{-1}\int_W B(s)\,ds,
+ \qquad B_P=B(t),\quad B_R=B(t').
+\]
+Then
+\begin{equation}\label{eq:thinmain}
+ |\Xi_c|\lesssim
+ \min\{E^2r^{-1/3},\, B_P^2+B_R^2,\,
+                 B_*^2+D(B_P+B_R)\}.
+\end{equation}
+This includes $W=\{t\}$ when $t=t'$. The constants
+may depend on $C_0$ and are uniform in the length of
+$J$, all higher norms and both time orders.
+\end{proposition}
+
+If $|W|\ge r$ then $B_*\le D$. For $0<|W|<r$ one
+can use the true mean $|W|^{-1}\int_W B$ in place
+of $D$ to absorb $B_*^2$. We will test the necessity
+of this change.
+
+\subsection{The cutoff at the length of the interval}\label{sec:thinwindow}
+
+Choose $\sigma\in W$ with $B(\sigma)=B_*$. Throughout
+the geometric argument $\sigma$ denotes a time. At all
+$k\le j$ and $s\in W$,
+\[
+ \mu_k d_k(s)+\|\partial s_k(s)\|_\infty
+      \lesssim\Lambda_k(\sigma),\qquad d_k=\|q_k\|_\infty .
+\]
+Indeed \eqref{eq:nearby} uses just $|s-\sigma|\le2C_0/\mu_k$.
+The comparison on balls and the integration by parts
+in the true time derivative $\mathsf S_k\partial_t q$
+there include high inputs returning to the ball. In
+\eqref{eq:framerecurrence} each new row therefore costs
+$C\mu_k^{-1}\Lambda_k(\sigma)^2$. Sum by \eqref{eq:blocktime}
+and use the Gram derivative of Section~\ref{sec:gramframe}.
+As in \eqref{eq:windowframe} this gives on $W$
+\begin{equation}\label{eq:thinlow}
+\begin{aligned}
+ \|\partial s_j\|_\infty
+    &\lesssim\min(E r^{-2/3},r^{-1/2}B_*),\\
+ \|\mathsf A_j\|_\infty
+    &\lesssim\min(E^2r^{-1/3},B_*^2).
+\end{aligned}
+\end{equation}
+Here $\mathsf A_j=(e^{(j)})^{-1}\bD^{s_j}e^{(j)}$.
+
+For $A=P,R$ with time $t_A$ set
+\begin{equation}\label{eq:thinmin}
+ D'_A=\sup_{0<d\le\min(r,|W|)}
+         \frac d r \min_{\substack{s\in W\\|s-t_A|\le d}}B(s)
+       \le\min\{D,B_A\min(1,|W|/r)\}.
+\end{equation}
+The empty supremum is zero. The subinterval has length
+at least $d$. For larger $d$ with $|W|<d\le r$ the
+minimum is $B_*$. Thus the original supremum $D_A$ in
+\eqref{eq:windowminimum} equals $\max(D'_A,B_*)$. Indeed
+when $|W|\ge r$, taking $d=r$ gives $D'_A\ge B_*$.
+Hence $D_A\le D$ holds precisely when $B_*\le D$.
+
+Let $k=j+n$, $n>0$, and $r_k=\mu_k^{-1}$. When
+$r_k>|W|$, \eqref{eq:nearby} from $\sigma$ gives
+$d_k(t_A)\lesssim\sqrt{r_k}B_*$. Otherwise apply it
+from a minimizing time in \eqref{eq:thinmin} for $d=r_k$.
+Together with the value at $t_A$ this gives
+\[
+ d_{j+n}(t_A)\lesssim\sqrt r
+          \min(2^{-n/2}B_A,2^{n/2}D'_A)
+                  \qquad(r_k\le|W|).
+\]
+
+\subsection{The two endpoint columns}\label{sec:thinends}
+
+Split the last geometric sum at $2^n=B_A/D'_A$,
+using zero directly when $D'_A=0$. Invert the spatial
+gradient on each annulus for the second line below.
+The factor $r_k$ then allows summation of the branch
+with $D'_A$ alone. We get
+\begin{equation}\label{eq:thintail}
+\begin{aligned}
+ T_j(A)=\sum_{k>j}d_k(t_A)
+  &\lesssim\sqrt r\big(B_*+\sqrt{B_A D'_A}\big),\\
+ \|(1-\mathsf S_j)F(t_A)\|_\infty
+  &\lesssim r^{3/2}(B_*+D'_A).
+\end{aligned}
+\end{equation}
+Both bounds also hold with $E r^{1/3}$ and $E r^{4/3}$
+respectively by \eqref{eq:chordtail} and its spatial proof.
+Integrating $\partial s_j$ and then $s_j-v$ along the
+segment gives
+\[
+ \sup_{[P,R]}|s_j-v|\lesssim\sqrt r B_*,
+ \qquad |\epsilon_F|\lesssim r^{3/2}(B_*+D'_P+D'_R).
+\]
+The high part of the height occurs only at the two ends.
+
+Write $\mathbf u_c$ for the coordinate columns of $I_3$.
+We claim
+\begin{equation}\label{eq:thinends}
+\begin{aligned}
+ |e_c^P(r\vartheta)+\mathbf u_c|
+     &\lesssim r(B_*^2+B_P D'_P+B_*D'_R),\\
+ |e_c^R(r\vartheta)-\mathbf u_c|
+     &\lesssim r(B_*^2+B_R D'_R).
+\end{aligned}
+\end{equation}
+Indeed with $\pi_P$ fixed the derivative of
+$\pi_P\bar e^{(j)}$ along the segment per unit length
+costs $C(|\mathsf A_j|+|s_j-v|\,|\partial s_j|)$ by
+\eqref{eq:projectnormal}. This is $O(B_*^2)$.
+At each end the tail after projection costs
+$C(|s_j(A)-v|T_j(A)+T_j(A)^2)$ by \eqref{eq:projecttail}.
+
+At $P$ the projection also varies. By \eqref{eq:movingprojection}
+its two terms are $-\mathsf A_j(e_c(P))r\vartheta$
+and $a_v^2m^{-1}\widehat e^T(\partial_{e_c(P)}s_j)^T\epsilon_F$.
+They cost $Cr B_*^2$ and $Cr B_*(B_*+D'_P+D'_R)$.
+This proves \eqref{eq:thinends}. Using the bounds in $E$
+throughout gives $C E^2 r^{2/3}$ for either column.
+The constant columns cancel, proving \eqref{eq:thinmain}
+by \eqref{eq:thinmin}.
+
+\subsection{Time means}\label{sec:thinmeans}
+
+Two consequences apply on different time scales.
+First choose $W=[t,t']_*$. By \eqref{eq:thinmin} and
+\eqref{eq:thinends},
+\begin{equation}\label{eq:thinsegment}
+ |\Xi_c|\lesssim \min_{[t,t']_*} B^2+
+             \frac{|\tau|}{r}(B_P^2+B_R^2).
+\end{equation}
+When $|\tau|\le 3\eta r$ the second term thus gains
+a factor of $\eta$.
+
+One can also remove both endpoint values. For any $W$
+in Proposition~\ref{prop:thin} with $|W|>0$ use the
+decreasing rearrangement $B^*$ on $W$ and set
+\[
+ \|B\|_{L^{2,1}(W)}=\int_0^{|W|} B^*(s)\,\frac{ds}{\sqrt s}.
+\]
+For each $2<p_1<\infty$ we have
+\begin{equation}\label{eq:thinmeans}
+ |\Xi_c|\lesssim |W|^{-1}\|B\|_{L^{2,1}(W)}^2
+ \lesssim_{p_1}
+       \left(\frac1{|W|}\int_W B^{p_1}\right)^{2/p_1}.
+\end{equation}
+
+Indeed for $k>j$ with $r_k\le|W|$, a set of length
+at least $r_k$ is available within distance $r_k$ of
+$t_A$. By \eqref{eq:nearby} from each time in this set,
+\[
+ d_k(t_A)\lesssim\sqrt{r_k}\min_{\substack{s\in W\\|s-t_A|\le r_k}}B(s)
+ \lesssim \int_{r_k/2}^{r_k}B^*(s)\,\frac{ds}{\sqrt s}.
+\]
+The intervals in the last integral have disjoint interiors.
+The other levels in the tail cost $C\sqrt r B_*$ in sum.
+Since $|W|\le2C_0r$, we obtain
+\[
+ T_j(A)+r^{-1}\|(1-\mathsf S_j)F(t_A)\|_\infty
+ \lesssim\sqrt r\, |W|^{-1/2}\|B\|_{L^{2,1}(W)} .
+\]
+The same normalized norm controls $B_*$. Use these
+bounds in the proof of \eqref{eq:thinends}, then apply
+Hölder in the rearrangement integral. We will see that
+the ordinary square mean alone fails.
+
+\subsection{The time row and coverage}\label{sec:thincover}
+
+Fix $0<\eta<1/16$, $d=\eta r$ and $8d\le|J|$.
+Let $\iota=1$ on the earlier closed half $J^+$ and
+$\iota=-1$ on the later closed half $J^-$. Use both
+choices separately at the midpoint. Put
+\begin{equation}\label{eq:thintilt}
+ \kappa=\ell_0,\qquad \delta_{\rm t}=E(|\kappa|+E),\qquad
+ \mathcal B^\iota_\eta=
+ \{\vartheta:1\le\iota\vartheta^0/\eta\le2,\ 
+                         |\vartheta_{\rm sp}|\le1/4\}.
+\end{equation}
+
+\begin{proposition}\label{prop:thincover}
+Suppose $\delta_{\rm t}\le c\eta$ with $c$ sufficiently
+small. For $t\in J^\iota$ the map $R\mapsto\vartheta$
+on the slab is injective and preserves orientation.
+Every point of $\mathcal B^\iota_\eta$ has a preimage,
+with
+\begin{equation}\label{eq:thinsupport}
+ d/2\le\iota\tau\le3d,\qquad |z|\le r .
+\end{equation}
+\end{proposition}
+
+Since $|\kappa|\lesssim|p|$, either $E(|p|+E)\le c'\eta$
+or $E\le c_1\eta$ suffices for small enough constants.
+For a purely spatial tilt the condition is just $E^2\le c\eta$.
+
+\begin{proof}
+We have $U_0^0=-\kappa$, so $|U_{s_k}^0|\lesssim|\kappa|+E$.
+In \eqref{eq:projectstep} the time row of $Y_k-Y_{k-1}$
+costs $C(|\kappa|+E)d_k(t)$. Sum over $k\le j$. The Gram
+factor differs from $I_3$ by $O(E^2)$, giving
+\begin{equation}\label{eq:thinrow}
+ |dt\,(\widehat e-I_3)|\lesssim\delta_{\rm t},\qquad
+ |\widehat e-I_3|\lesssim E .
+\end{equation}
+For fixed $\vartheta$ in the box solve
+$h=r\widehat e\vartheta-U_v\epsilon_F$. This map has
+Lipschitz constant $O(E)$ in $h$ on the slab, giving
+uniqueness. On the closed set \eqref{eq:thinsupport}
+we have $|\epsilon_F|\lesssim Er$. Thus the image differs
+from $r\vartheta$ by $O(\delta_{\rm t}r)$ in time and
+$O(Er)$ in space. It stays in that set, which lies
+strictly between the faces since $3d<|J|/2$.
+Contraction proves existence. The derivative in
+\eqref{eq:chordmap} is close to $I_3$ for $r\vartheta$,
+giving the orientation.
+\end{proof}
+
+\subsection{The volume in the thin box}\label{sec:thinvolume}
+
+Retain Proposition~\ref{prop:thincover} and set
+$W_t=J\cap[t-C_0r,t+C_0r]$. For $\zeta=q(R)-v$ the
+change of variables at fixed $P$ is
+\begin{equation}\label{eq:thinvolume}
+\begin{aligned}
+ r\partial_R\vartheta&=\widehat e^{-1}(I_3+U_v\otimes\zeta),\\
+ r^{-3}dV_{\bg}(R)&=\mathfrak J(P,R)\,d\vartheta,\qquad
+ \mathfrak J=\frac{\varrho(R)}{\varrho_v(1+\zeta(U_v))},\\
+ \mathfrak J^2&=1+\frac{a_v^2H_v(\zeta,\zeta)}
+                              {(1+\zeta(U_v))^2}.
+\end{aligned}
+\end{equation}
+Here $dV_{\bg}(R)=\varrho(R)\,dt'\,dy=n\,dt'\,d\mu_g$,
+$\det\widehat e=\varrho_v^{-1}$ and $1+\zeta(U_v)>0$.
+To check the last line, write
+\[
+ E_{q(R)}=E_v(I_3+U_v\otimes\zeta)+a_v\nu_v\otimes\zeta .
+\]
+Pull out the first matrix on the right in the Gram
+determinant. The remaining metric is $\bg_v$ plus
+$a_v^2\zeta\otimes\zeta/(1+\zeta(U_v))^2$. This gives
+\eqref{eq:chorddensity} with a signed contraction.
+
+For every $\sigma\in W_t$ we claim
+\begin{equation}\label{eq:thinvolumeint}
+ \int_{\mathcal B^\iota_\eta}(|\mathfrak J-1|+|\zeta|^2)
+          \,d\vartheta\lesssim\eta r^2\Lambda_j(\sigma)^2 .
+\end{equation}
+Indeed $|\mathfrak J-1|\lesssim|\zeta|^2$. Take
+$q_*=q(\sigma,x)$ in \eqref{eq:localvariation} at
+$M=r^{-1}$. Convolution at $P$ and the same estimate
+at each $s\in W_t$ give
+\[
+ |v-q_*|^2+r^{-2}\int_{|y-x|\le r}|q(s,y)-v|^2\,dy
+          \lesssim r^2\Lambda_j(\sigma)^2 .
+\]
+Use $d\vartheta\lesssim r^{-3}\,dt'\,dy$ and the time
+support of length at most $3\eta r$ in
+\eqref{eq:thinsupport}. This retains the factor of $\eta$
+needed for the masses.
+
+\subsection{The two masses}\label{sec:thinmasses}
+
+Take nonnegative smooth unit masses $k$ and $\psi_0$
+compactly supported in $(1,2)$ and the spatial ball
+of radius $1/4$, respectively. Let $\psi_0$ be even
+and put $\psi=-\Delta_x\psi_0$. For $f=\psi_0,\psi$,
+on either half with its own sign, set
+\begin{equation}\label{eq:thinkernels}
+\begin{aligned}
+ K_f(\vartheta)&=\eta^{-1}k(\iota\vartheta^0/\eta)f(\vartheta_{\rm sp}),
+       &\mathcal K_f(P,R)&=r^{-3} K_f(\vartheta(P,R)),\\
+ B_f V(P)&=\int_{J\times\mathbb R^2}\mathcal K_f(P,R)V(R)\,dV_{\bg}(R),
+       &m_f&=B_f1 .
+\end{aligned}
+\end{equation}
+The subscript on $B_f$ denotes an operator. Put
+$\alpha=m_\psi/m_{\psi_0}$ and $\mathcal T=B_\psi-\alpha B_{\psi_0}$.
+
+\begin{corollary}\label{cor:thinmasses}
+Under the hypotheses of Proposition~\ref{prop:thincover}
+we have $m_{\psi_0}\ge1/2$, $\mathcal T1=0$ and
+\begin{equation}\label{eq:thinmasses}
+\begin{aligned}
+ \mathcal M_j^\iota(P)
+   &:=|m_{\psi_0}-1|+|m_\psi|+|\alpha|\\
+   &\lesssim r^2\min_{\sigma\in W_t}\Lambda_j(\sigma)^2
+   \lesssim\min\{E^2r^{2/3},r\min_{W_t} B^2\}.
+\end{aligned}
+\end{equation}
+At every $t\in J^\iota$,
+\begin{equation}\label{eq:thinmasssum}
+ \sum_{j\ge1,\ 8\eta r_j\le|J|} r_j^{-1}
+        \sup_x\mathcal M_j^\iota(t,x)\lesssim B(t)^2 ,
+            \qquad r_j=2^{-j}.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+The integrals of $K_{\psi_0},K_\psi$ in $d\vartheta$
+are one and zero for either sign. For each error use
+$\|K_f\|_\infty\lesssim\eta^{-1}$ in \eqref{eq:thinvolumeint}
+and apply \eqref{eq:blocksum}. Small $E$ suffices for the
+lower bound on the denominator. To sum, take $\sigma=t$
+before using \eqref{eq:blocktime}. The convolution there
+has summable kernel, giving
+$\sum_j\mu_j^{-1}\Lambda_j(t)^2\lesssim B(t)^2$.
+\end{proof}
+
+\subsection{A necessary thickness for coverage}\label{sec:thinnecessary}
+
+We test Proposition~\ref{prop:thincover} for the prescribed
+frame. On every plane and for either sign, there are
+smooth data of size $E\simeq a$ for which coverage at
+the outer face of an interval of length $8\eta r$
+requires
+\begin{equation}\label{eq:thinnecessary}
+ \eta\gtrsim a(|\kappa|+a).
+\end{equation}
+This holds for all small $a>0$, $r\le r_0$, with uniform
+constants. Fix $s\in(1,2)$ and $z_*\ne0$ with
+$k(s)\psi_0(z_*)>0$. We test just $(\iota\eta s,z_*)$.
+
+Write $\omega=z_*/|z_*|$, $\epsilon=\operatorname{sgn}\kappa$
+with $\epsilon=1$ at zero. Let $g$ be real Schwartz with
+$g(0)=1$ and Fourier support in $|\xi|<1$. Prescribe
+\[
+ F(0,x)=-\iota\epsilon a(\omega\cdot x)g(x),\qquad
+ q_{\rm t}(0,x)=\epsilon a g(x).
+\]
+By \eqref{eq:reconseries} at bandwidth one the exact
+graph exists on a fixed interval about zero with
+$\|q\|_\infty+\|\partial q\|_\infty\lesssim a$ in
+spacetime. Indeed the frequency bound at degree $N$
+costs only polynomial factors for fixed spatial orders.
+Use \eqref{eq:solved} for time. Take $J$ between $0$ and
+$8\iota\eta r$ with $r_0$ small. The trace gives the
+lower bound for $E$, and $\mathcal I(J)\lesssim |J|a^2$.
+
+At $P=(0,0)$ only the ball contributes and
+$v=\epsilon a(dt-\iota\omega\cdot dx)$ is null for
+$m^{-1}$. Set $V=m^{-1}v$, $b_0=v(U_0)$.
+From \eqref{eq:plane},
+\begin{equation}\label{eq:thinnull}
+ U_v=\frac{U_0}{1+b_0}+a_v^2 V,\qquad
+ a_v^2=\frac{a_0^2}{(1+b_0)^2}.
+\end{equation}
+Indeed $\bg_v U_v=\ell+v$ gives
+$U_v=(1-v(U_v))U_0+a_v^2 V$. Apply $v$ and then use
+$1-(\ell+v)(U_v)=a_v^2$.
+
+\subsection{The projected time coordinate}\label{sec:thinnullrow}
+
+Here the single projection has
+$Y_j=I_3-U_v\otimes v$ and
+$\mathsf G_j=m-a_v^2v^T v$. Since $(V\otimes v)^2=0$,
+the Gram factor is exactly $I_3+a_v^2 V\otimes v/2$.
+Multiplication and \eqref{eq:thinnull} give
+\begin{equation}\label{eq:thinnullrow}
+ \widehat e=I_3-
+          \left(\frac{U_0}{1+b_0}+\frac{a_v^2}2 V\right)\otimes v .
+\end{equation}
+Consequently the spatial entries of the time row satisfy
+\[
+ \iota\,\widehat e^0{}_{\rm sp}z_*
+   =-|z_*|a\left(\frac{|\kappa|}{1+b_0}+\frac{a_v^2}2 a\right)
+   \le -c_2 a(|\kappa|+a).
+\]
+Both terms have the same sign, including for tilts
+tending to zero.
+
+Every possible preimage in the slab has $|h|\lesssim r$
+by \eqref{eq:thinresolve} and $|\epsilon_F|\lesssim a|h|$.
+Since $q(P)=v$, integration of $\partial q$ improves this
+to $|\epsilon_F|\lesssim a r^2$. In the time row,
+\[
+ 0\le\iota\tau/r
+   =\widehat e^0{}_0\eta s+\iota\,\widehat e^0{}_{\rm sp}z_*
+               -\iota U_v^0\epsilon_F/r
+   \le C\eta-c_2 a(|\kappa|+a)+C r a(|\kappa|+a).
+\]
+Taking $r_0$ sufficiently small proves \eqref{eq:thinnecessary}.
+The same test works at any fixed nonzero spatial point
+where $\psi$ is nonzero by choosing its direction in
+the data.
+
+This necessity concerns covering the profile with the
+projection in \eqref{eq:thinresolve}. It leaves open the
+effect of choosing a different frame or averaging operator.
+In particular it imposes no condition on the chord
+derivative in Proposition~\ref{prop:thin}.
+
+\subsection{A test at the scale of the chord}\label{sec:thinscale}
+
+We now test the derivative and the masses within the
+range of coverage. Write $\Xi_0^0$ for the first
+entry of $\Xi_0$.
+
+\begin{proposition}\label{prop:thinscale}
+For every allowed plane, $j\ge1$, either sign and
+sufficiently small $\eta>0$, there are smooth graphs
+with $E\simeq c_3\eta$, $|J|=8\eta r$ and points
+$P,R$ on the support of $\mathcal K_\psi$ such that
+\begin{equation}\label{eq:thinscale}
+\begin{aligned}
+ |\Xi_0^0(P,R)|&\gtrsim E^2r^{-1/3}\simeq\min_J B^2,\\
+ |m_{\psi_0}(P)-1|,\quad |m_\psi(P)|,\quad |\alpha(P)|
+         &\gtrsim E^2r^{2/3}.
+\end{aligned}
+\end{equation}
+Here $c_3>0$ is fixed small enough to ensure $E\le c_1\eta$.
+The lower bound applies to each term on the second line.
+\end{proposition}
+
+Choose a real Schwartz function $f$ with $f(0)=1$ and
+smooth even nonnegative Fourier transform supported in
+$2<|\xi|<3$. Set
+\begin{equation}\label{eq:thinscaledata}
+ F(0,x)=0,\qquad q_{\rm t}(0,x)=a f(x/r),\qquad
+ a=c_3\eta r^{1/3}.
+\end{equation}
+Solve first at unit spatial scale by \eqref{eq:reconseries}
+at bandwidth three. The resulting slope is $O_f(a)$ in
+$C^1_t H^m_x$ for every fixed $m$ on a fixed interval
+about zero. Rescale the height by $rF(t/r,x/r)$, which
+preserves the equation. Take $J$ from $0$ to $8\iota\eta r$
+in either order. We have
+\begin{equation}\label{eq:thinscaledbounds}
+ E\simeq a r^{-1/3},\qquad B(s)\simeq a r^{-1/2}\quad(s\in J),
+ \qquad \mathcal I(J)\lesssim\eta a^2 .
+\end{equation}
+Indeed the trace gives the lower Sobolev bound. For
+$l\le j$ Bernstein gives $d_l\lesssim\mu_l\|q\|_2
+\lesssim a\mu_l r$ since $dx$ scales by $r^2$.
+For $l>j$ the rescaled blocks give
+$d_l\lesssim_m a(\mu_l r)^{-m}$ for each fixed $m$.
+In particular $\sum_l d_l\lesssim a$. A nonzero block
+of $f$ persists for $8\eta$ sufficiently small by the
+uniform time derivative bound in rescaled variables.
+
+\subsection{The derivative on the support}\label{sec:thinderivative}
+
+Take $P=(0,0)$. All blocks through $j$ vanish at the
+trace. Hence $v=0$, $\widehat e=I_3$ and
+$\mathsf A_j(P)=0$ by \eqref{eq:framerecurrence}.
+The linear part of $\partial_t q$ in \eqref{eq:solved}
+has the same initial frequency support as the data.
+Thus $|\partial s_j(P)|\lesssim a^2/r$. Uniformly for
+$\vartheta=(\iota\eta s,z_*)$ in the thin box, the inverse
+point satisfies
+\begin{equation}\label{eq:thinscalepoint}
+ |\epsilon_F|=|F(R)|\lesssim a\eta r,\qquad
+ h=r\vartheta+O(a\eta r),\qquad
+ q(R)=a f(z_*)\,dt+O(a\eta).
+\end{equation}
+Use \eqref{eq:thinsupport}, the zero height trace and
+$|\partial q|\lesssim a/r$. Thus the moving projection
+term in \eqref{eq:movingprojection} costs $C a^3\eta$.
+
+For $A=P,R$ let $\mathsf u_A=\pi_P\bar e_0(A)$. Orthogonality
+and $\bar m(\nu_v,\bar e_0(A))=a_v(q(A)-v)(e_0(A))$
+give the exact identity
+\begin{equation}\label{eq:thintimecolumn}
+ (\mathsf u_A^0)^2=1+|(\mathsf u_A)_{\rm sp}|^2+
+                 a_v^2\big((q(A)-v)(e_0(A))\big)^2 .
+\end{equation}
+The positive root is fixed by continuity from the plane.
+The proof of \eqref{eq:thinends} with the projection fixed
+gives $|(\mathsf u_A)_{\rm sp}|\lesssim E^2 r^{2/3}\lesssim a^2$.
+Also $e(A)=I_3+O(a)$ since $\sum_l d_l\lesssim a$ by
+the rescaled block bounds. Taking the difference at $R,P$
+and adding the moving projection gives
+\begin{equation}\label{eq:thinxilower}
+ r\Xi_0^0=\tfrac12 a_0^2 a^2(f(z_*)^2-1)+O(a^2(a+\eta)).
+\end{equation}
+Fix $s,z_*\ne0$ with $k(s)\psi(z_*)\ne0$. We have
+$|f(z_*)|<1$ since the phase is nonconstant on an open
+subset of the Fourier support. This proves the first
+bound of \eqref{eq:thinscale}.
+
+\subsection{Lower bounds for the masses}\label{sec:thinmasslower}
+
+At the same points \eqref{eq:thinvolume} and
+\eqref{eq:thinscalepoint} give uniformly in the box
+\[
+ \mathfrak J=1-\tfrac12 a_0^2 a^2 f(z_*)^2+O(a^2(a+\eta)).
+\]
+The minus sign comes from $H_0(dt,dt)=-1$. Integration
+against the profiles in \eqref{eq:thinkernels} gives,
+for $g=\psi_0,\psi$,
+\begin{equation}\label{eq:thinmasslower}
+ m_g(P)-\int g
+     =-\tfrac12 a_0^2 a^2\int g(z_*) f(z_*)^2\,dz_*
+                                  +O(a^2(a+\eta)).
+\end{equation}
+Both integrals multiplying the negative coefficient
+are strictly positive. Indeed $\widehat{f^2}$ is nonzero,
+nonnegative, even and supported in $|\xi|<6$. For
+$|z_*|\le1/4$ the cosine in Fourier inversion is at
+least $\cos(3/2)>0$. The same argument with the additional
+factor $|\xi|^2$ gives $-\Delta_x(f^2)>0$ there. Hence
+\[
+ \int\psi f^2=\int\psi_0(-\Delta_x(f^2))>0 .
+\]
+This proves the second line of \eqref{eq:thinscale},
+including the quotient. In particular the estimate on
+each scale in \eqref{eq:thinmasses} admits no further
+uniform factor tending to zero with $\eta$.
+
+For $W=J$ in this example,
+\[
+ B_*^2\simeq B_P^2+B_R^2\simeq a^2/r,\qquad
+ D(B_P+B_R)\lesssim\eta a^2/r .
+\]
+Even $D(D+B_P+B_R)$ cannot control $|\Xi_0^0|$.
+Thus the term $B_*^2$ in the last bound of
+\eqref{eq:thinmain} is needed. If one seeks a bound
+using just $D(B_P+B_R)$ times a function of $|W|/r$,
+the necessary factor as $|W|/r\to0$ is at least of
+order $r/|W|$. The true mean in
+Section~\ref{sec:thin} attains this order.
+
+\subsection{Concentration at one endpoint}\label{sec:thinmany}
+
+We show that the range of ordinary means in
+\eqref{eq:thinmeans} cannot be enlarged to include the
+square mean. Fix $r,\eta$, the plane and
+$W=J=[-4\eta r,4\eta r]$.
+
+\begin{proposition}\label{prop:thinmany}
+On the support of $\mathcal K_\psi$ there is no
+uniform estimate
+\begin{equation}\label{eq:thintrial}
+ |\Xi_0^0|\lesssim B_A^2+|J|^{-1}\int_J B^2,
+ \qquad A=P\ \hbox{or}\ A=R ,
+\end{equation}
+even for either prescribed sign and arbitrarily small
+$E$. Each choice of $A$ fails separately.
+\end{proposition}
+
+Let $M\ge1$ be an integer and keep $f$ from
+\eqref{eq:thinscaledata}. With $\lambda_n=4^n/r$ take
+\begin{equation}\label{eq:thinmanydata}
+ F(0,x)=0,\qquad q_{\rm t}(0,x)=a\sum_{n=1}^M n^{-1} f(\lambda_n x).
+\end{equation}
+Choose $a>0$ sufficiently small after $M$. By
+Section~\ref{sec:trfree}, applied in both directions with
+bandwidth $3\lambda_M$, the exact slope satisfies
+$q=a q^{\rm lin}+O_M(a^2)$ in $C^1(J,H^4)$, where
+$q^{\rm lin}$ solves the flat system for unit amplitude.
+The series \eqref{eq:reconseries} here uses a factor
+$R_0^{1-N}$ with $R_0>2e^{3\lambda_M}$. In this test constants
+may depend on $r,\eta$. Only errors denoted by $O_M$
+may also depend on $M$.
+
+The flat terms have disjoint sets of block indices.
+Indeed each uses only the two levels with frequencies
+$2\lambda_n,4\lambda_n$. The angular integration of
+Section~\ref{sec:trfree} on $2<|\xi|<3$ after rescaling
+bounds the corresponding blocks by
+$C n^{-1}(1+\lambda_n |t|)^{-1/2}$ for both wave signs.
+By spatial Bernstein on the remainder, taking $a$
+still smaller for each $M$ gives
+\begin{equation}\label{eq:thinmanyupper}
+ B(t)^2\lesssim a^2\left(1+\sum_{n=1}^M
+       \frac{\lambda_n}{n^2(1+\lambda_n|t|)}\right).
+\end{equation}
+
+\subsection{Failure of the square mean}\label{sec:thinmeanfail}
+
+Put $S_M=\sum_{n=1}^M n^{-1}$. Time integration costs
+$C\log(1+\lambda_n |J|)\lesssim n$ per frequency before
+the weight $n^{-2}$. Therefore
+\begin{equation}\label{eq:thinmanycost}
+ \int_J B^2\lesssim a^2 S_M,\qquad
+ \sup_{\eta r\le |t|\le2\eta r}B(t)^2\lesssim a^2 .
+\end{equation}
+Take two points, one the origin, the other
+$(\pm\eta r s,r z_*)$, where $k(s)\psi(z_*)\ne0$.
+To test $A=R$ take $P$ at the origin and use sign
+$\pm=\iota$ for $R$. To test $A=P$ take $R$ at the
+origin and use $\pm=-\iota$ for $P$. In either case
+$t\in J^\iota$, and by evenness of $\psi$,
+$h/r$ lies where $K_\psi$ is nonzero. This persists
+for $\vartheta=h/r+O_M(a)$.
+
+The linear slope has no blocks through $j$ at any time.
+Thus $s_k,\partial s_k$ for $k\le j$ are $O_M(a^2)$. Hence
+$\mathsf A_j=O_M(a^4)$ by \eqref{eq:framerecurrence}
+and the Gram derivative. The moving projection costs
+$O_M(a^3)$ by \eqref{eq:movingprojection}. At both
+ends $A'$ the fixed projection gives
+$|(\mathsf u_{A'})_{\rm sp}|=O_M(a^2)$ as in the proof of
+\eqref{eq:thinends}. From \eqref{eq:thintimecolumn} we obtain
+\[
+ \mathsf u_{A'}^0=1+\tfrac12 a_0^2 a^2(q_{\rm t}^{\rm lin}(A'))^2
+                       +O_M(a^3).
+\]
+The linear time entry at the origin is $S_M$, while
+at the other point it is bounded uniformly by the
+decay on the separated bands. For all large $M$ we
+can thus take $a$ so small that
+\begin{equation}\label{eq:thinmanylower}
+ r|\Xi_0^0|\gtrsim a^2 S_M^2 .
+\end{equation}
+Together with \eqref{eq:thinmanycost} this disproves
+\eqref{eq:thintrial}. The same examples rule out
+lower ordinary means by Hölder. We make no claim
+of optimality for the Lorentz index in \eqref{eq:thinmeans}.
+
+\subsection{Normalized averages at both faces}\label{sec:thinaverage}
+
+Return to the hypotheses of Proposition~\ref{prop:thincover}.
+For either choice of sign let
+\[
+ Z^\iota=\mathcal K_\psi-\alpha(P)\mathcal K_{\psi_0},
+ \qquad
+ \beta_{d,r}(h)=\frac{\mathbf 1_{\{d/2\le\iota\tau\le3d,\ |z|\le r\}}}
+                       {d r^2}.
+\]
+Then $|Z^\iota(P,R)|\varrho(R)\lesssim\beta_{d,r}(h)$.
+Since $\mathcal T1=0$,
+\[
+ \mathcal T V(P)=\int_{t+\tau\in J}
+      Z^\iota(P,P+h)\varrho(P+h)\delta_h V(P)\,d\tau\,dz .
+\]
+Apply \eqref{eq:traverage} to this kernel, setting it
+to zero outside the chosen half in $P$. For each
+Codazzi column $w$ and either choice of $F_{\rm src}$
+in Proposition~\ref{prop:translations} this gives
+\begin{equation}\label{eq:thinaverage}
+ \|\mathcal T w\|_{L^\infty_{J^\iota}L^2_x}\lesssim\mathfrak d(r),
+ \qquad
+ \|\mathcal T F_{\rm src}\|_{L^1_{J^\iota}L^2_x}
+             \lesssim\mathcal I(J)\mathfrak d(r).
+\end{equation}
+For the second bound the time integral is taken at
+fixed $h$, before integration in $h$.
+
+We next need the two derivatives of the masses that
+enter $e_c\alpha$. The first estimate to prove is
+\begin{equation}\label{eq:thinnext}
+ |e_c m_{\psi_0}|+|e_c m_\psi|+|e_c\alpha|
+       \lesssim \eta^{-1} r\min_{\sigma\in W_t}\Lambda_j(\sigma)^2 .
+\end{equation}
+The direct use of a $C^1$ profile norm in
+\eqref{eq:chordmass} would cost $\eta^{-2}$ even if
+the interval there were long enough. Formula
+\eqref{eq:chordmassderivative} suggests using
+\eqref{eq:thinvolumeint} before estimating the temporal
+derivative of the profile. Whether the remaining
+$\eta^{-1}$ is necessary after integration is a
+separate question.

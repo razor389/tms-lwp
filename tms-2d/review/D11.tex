@@ -1,0 +1,549 @@
+
+\documentclass[11pt,letterpaper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{../../tex/krs}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\newsavebox{\mathbox}
+\newcommand{\fitmath}[2]{\sbox{\mathbox}{$\displaystyle #1$}%
+  \par\medskip\noindent\makebox[\linewidth][c]{%
+  \ifdim\wd\mathbox>.91\linewidth\resizebox{.91\linewidth}{!}{\usebox{\mathbox}}%
+  \else\usebox{\mathbox}\fi}\llap{#2}\par\medskip}
+\emergencystretch=2em
+\begin{document}
+
+\title[Energy and the Codazzi source]{Energy at a time face and translations of the Codazzi source}
+\date{22 December 2026. Research note D11.}
+\begin{abstract}On a given smooth timelike minimal graph in two space dimensions, we estimate the energy of the columns of the second fundamental form and prove a commutator estimate in the frame. We give two proofs of the spacetime translation bound for their source. A tilted graph shows why the bound after summation can be stronger than the one at each cutoff. The estimates are conditional on a small slope norm throughout the interval. Equation numbers are local to each part.\end{abstract}
+\maketitle
+\section*{D11a $\cdot$ Energy at a time face and reconstruction in the frame}
+\subsection*{1. The first estimates in propagation}
+Use the normalized harmonic graph coordinates of the conventions at the end. The affine plane has $|p|\le A_1$ and $Q_p\ge q_1>0$. Take a given smooth exact graph with $q=dF\in C_JH^\infty$ on a closed interval $0<|J|\le1$, with $t_0$ either time face. Use $dt,dx$, positive component norms and inhomogeneous spatial blocks $P_l$, $\mu_l=2^l$, $r_l=\mu_l^{-1}$, $q_l=P_lq$, with the ball at $l=0$. Put
+
+\fitmath{E=\sup_J\|q(t)\|_{H^{4/3}}\le e_*,
+ \qquad B(t)^2=\sum_{l\ge0}\mu_l\|q_l(t)\|_\infty^2,
+ \qquad \mathcal I(J)=\int_J B(t)^2\,dt\le1 .}{(1)}
+Here $e_*$ is sufficiently small depending on the plane bounds and fixed cutoffs. This includes the temporary assumptions D02 (2). There is no shortness condition involving $\mu_l$.
+
+Write $e_a$ for the orthonormal frame of D08a, $e_0$ future, $\Theta=a_q\partial q$ and $w_{ab}=\Theta(e_a,e_b)$. For $1/3\le\sigma\le7/8$ use
+
+\fitmath{\begin{aligned}
+ \|v\|_{X_a}^2&=\sum_{l\ge0}\mu_l^{2a}\sup_{t\in J}\|P_lv(t)\|_2^2,
+ & E_{\sigma,0}&=\|q(t_0)\|_{H^{1+\sigma}},\\
+ h_l&=\mu_l^{1+\sigma}\left(\sup_J\|q_l\|_2+
+     r_l\sum_{\alpha=0}^2\sup_J\|\partial_\alpha q_l\|_2\right),
+ & H_\sigma&=\|(h_l)\|_{\ell^2},\quad W_\sigma=\|w\|_{X_\sigma}.
+\end{aligned}}{}
+The block suprema are taken before summation. Only $E$ is required to be small.
+
+\textbf{Proposition.} Uniformly in $\sigma$, the interval, the time face, higher norms and dyadic scales, one has
+
+\fitmath{\begin{aligned}
+ \|w(t_0)\|_{H^\sigma}+\sup_J(\|q\|_2+\|w\|_2)
+      &\lesssim E_{\sigma,0},\\
+ H_\sigma+\|\Theta\|_{X_\sigma}
+      &\lesssim E_{\sigma,0}+W_\sigma .
+\end{aligned}}{(2)}
+This is D02 (3). D11b--c prove the estimates for translations in D02 (5)--(7). Propagation of $W_\sigma$ from the initial data is a further step.
+
+\subsection*{2. Bounds on the whole interval}
+Use $s_l=S_lq$, $S_l=\sum_{k=0}^l P_k$, $s_{-1}=0$, and write
+
+\fitmath{d_l(t)=\|q_l(t)\|_\infty,\qquad
+ L_l(t)=\min(\mu_l^{1/2} B(t), E\mu_l^{2/3}).}{}
+At a fixed time spatial Bernstein gives $d_l\lesssim E\mu_l^{-1/3}$. Thus
+
+\fitmath{\sum_l d_l\lesssim\min(E,B),\qquad
+ \sum_{k\le l}\mu_k d_k\lesssim L_l,\qquad
+ \sum_{k\le l}L_k\lesssim L_l .}{}
+For the second sum use Cauchy--Schwarz against the weights of $B$ or sum the other geometric bound. Both branches of $L_l$ grow by at least $\sqrt2$ per step.
+
+Use the successive tangent projections and Gram normalization of D08a (4) and \S{}4. With $Y_{-1}=I_3$ put
+
+\fitmath{\begin{aligned}
+ Y_l&=(I_3-U_{s_l}\otimes q_l)Y_{l-1},\\
+ C_l&=(m^{-1}Y_l^T\mathbf g_{s_l}Y_l)^{-1/2},
+ &e^{(l)}&=Y_l C_l,\qquad e=\lim_l e^{(l)} .
+\end{aligned}}{(3)}
+Use the power series near identity. All transition products are bounded by $\exp(C\sum_l d_l)$. We use
+
+\fitmath{\|\partial s_l\|_\infty+\|\partial Y_l\|_\infty
+   \lesssim L_l,\qquad
+ \|e-I_3\|_\infty\lesssim E,\qquad
+ \|\mathbf D e\|_\infty\lesssim B^2 .}{(4)}
+The first derivative includes time. D08a (2) uses the exact solved equation $\partial_t q=J^i(q)\partial_iq$. For $k>l$ move the spatial derivative onto $S_l$ or $J^i$. The latter term costs $C\mu_l\|\partial_xJ^i\|_2 d_k$ by the spatial kernel, hence at most $C E\mu_l d_k$. At $k\le l$ use $C\mu_k d_k$. Summation gives the bound on $\partial s_l$. Differentiate (3) and sum to obtain the bound for $Y_l$. The full connection estimate D08a (3)--(7) uses this slice computation and the summable convolution $2^{-|l-k|/2}$ against $\mu_k^{1/2}d_k$. Smooth convergence in D08a \S{}4 uses qualitative smoothness alone. No short interval from D10 enters (4).
+
+\subsection*{3. Multiplication and a stronger commutator bound}
+Let $A=A(q,e)$ be any of the fixed smooth matrix coefficients below and $A_l=A(s_l,e^{(l)})$, $A_{-1}=A(0,I_3)$. By (3) and the integral mean value formula in $s_l,Y_l$, $A_l-A_{l-1}$ is a bounded matrix acting on $q_l$. The matrix has spatial derivatives through order two bounded by $C_d\mu_l^d$ at order $d$. Indeed this holds for $s_l$ by spatial Bernstein. Each differentiated transition in (3) at $k\le l$ costs at most $C_d\mu_k^d d_k$, by Bernstein on $q_k$ and the chain rule on $U_{s_k}$. Summing products with one or two differentiated factors proves the same bounds for $Y_l$ and the matrix in the mean value formula. Consequently
+
+\fitmath{\|\partial_x^d(A_l-A_{l-1})\|_2
+       \lesssim\mu_l^d\|q_l\|_2\qquad (0\le d\le2).}{}
+Summing first derivatives gives $\|\partial_x A\|_2\lesssim E$. For the Hölder seminorm sum $C\min(1,\mu_l|z|)d_l$ for an increment by $z$. For an output block use two derivatives when $j>l$. We obtain
+
+\fitmath{\begin{aligned}
+ [A]_{C^{1/3}_x}&\lesssim E,\\
+ \|P_j(A-A_{-1})\|_2
+ &\lesssim\sum_{l\ge0}\min(1,2^{2(l-j)})\|q_l\|_2
+ \lesssim E\mu_j^{-4/3}.
+\end{aligned}}{(5)}
+The nonlinear functions $A_l$ can have frequencies above $2\mu_l$. Two spatial derivatives in the proof of (5) control their upper frequencies.
+
+For $\delta_z A=A(t,x+z)-A(t,x)$ interpolate the $L^2$ bound $CE|z|$ and the Hölder estimate. This gives the first assertion of D02 (4),
+
+\fitmath{\|\delta_z A\|_{2/\sigma}\lesssim E|z|^{\beta_\sigma},
+ \qquad \beta_\sigma=\sigma+(1-\sigma)/3 .}{}
+We prove the commutator assertion with a stronger weight,
+
+\fitmath{\left(\sum_{j\ge0}\mu_j^{2(\sigma+1/3)}
+    \sup_J\|[P_j,A]v\|_2^2\right)^{1/2}
+       \lesssim E\|v\|_{X_\sigma}.}{(6)}
+The same assertion on a single slice has $\|v(t)\|_{H^\sigma}$ on the right by Plancherel and finite overlap.
+
+For $v_k=P_kv$ the three bounds at each time are
+
+\fitmath{\|[P_j,A]v_k\|_2\lesssim E\|v_k\|_2
+ \begin{cases}
+ \mu_j^{-4/3}\mu_k,& k\le j-4,\\
+ \mu_j^{-1/3},& |k-j|<4,\\
+ \mu_j\mu_k^{-4/3},& k\ge j+4.
+ \end{cases}}{(7)}
+In both separated cases $P_jv_k=0$. Only frequencies of $A-A_{-1}$ comparable to the larger scale can contribute, by the triangle inequalities for the spatial Fourier supports. For the first line use (5) and $\|v_k\|_\infty\lesssim\mu_k\|v_k\|_2$. For the third, put the product in $L^1$ and use the output kernel of $L^2$ norm $C\mu_j$, including $j=0$. In the middle line use $A(x-z)-A(x)$ under the convolution and the absolute kernel moment of order $1/3$. After taking the separate time suprema and applying the weight in (6), the two tails multiplying $\mu_k^\sigma\sup_J\|v_k\|_2$ are
+
+\fitmath{2^{-(1-\sigma)(j-k)}\quad(k\le j-4),\qquad
+ 2^{-(4/3+\sigma)(k-j)}\quad(k\ge j+4).}{}
+Both are uniformly summable. Discrete Young proves (6), first for finite input sums, then by convergence of the block decomposition in $L^2$ on each slice and the same majorant. In particular the original gain $\beta_\sigma-\sigma\ge1/24$ is available. Adding $A P_jv$ gives bounded multiplication in $X_\sigma$ and, on a single slice, in $H^\sigma$. D11d tests the $1/3$ in (6).
+
+\subsection*{4. The current and the low frequencies}
+The solved equation, $\Theta=a_q\partial q$ and the dual coframe give smooth fixed coefficients with
+
+\fitmath{w=\mathsf F(q,e)\partial_x q,\qquad
+ (\partial q,\Theta)=\mathsf G(q,e)w .}{}
+Apply \S{}3 on the initial slice to the first expression and on $J$ to the second. This gives
+
+\fitmath{\|w(t_0)\|_{H^\sigma}\lesssim E_{\sigma,0},\qquad
+ \|(\partial q,\Theta)\|_{X_\sigma}\lesssim W_\sigma .}{(8)}
+These bounds concern the actual graph. The smoothed slope need not solve the graph equation.
+
+Write $\mathcal L G=(\mathbf D^\alpha G_\alpha,dG)$, $\mathbf D^\alpha G_\alpha=\varrho^{-1} \partial_\alpha(\varrho H_q^{\alpha\beta}G_\beta)$. Exactness and $\square_{\mathbf g}F=0$ give $\mathcal Lq=0$. For $G_b=\Theta(\cdot,e_b)$, Codazzi and minimality give
+
+\fitmath{\begin{aligned}
+ \mathbf D^\alpha(G_b)_\alpha&=\Theta_{\alpha\nu}\mathbf D^\alpha e_b^\nu,\\
+ (dG_b)_{\alpha\beta}&=\Theta_{\beta\nu}\mathbf D_\alpha e_b^\nu
+                  -\Theta_{\alpha\nu}\mathbf D_\beta e_b^\nu .
+\end{aligned}}{(9)}
+Indeed $\mathbf D\Theta$ is totally symmetric by the flat ambient Codazzi equation, obtained by taking the normal component of the commuted derivatives of $\partial X$. Its contraction equals the derivative of the zero mean curvature. Thus $\sum_b|\mathcal LG_b|\lesssim B^2|\Theta|$ by the full derivative in (4).
+
+For $S[G]=G\otimes G-\mathbf g H_q(G,G)/2$ use $\mathfrak j^\alpha=-S[G]^\alpha{}_\beta e_0^\beta$. D08c (2)--(3) give
+
+\fitmath{\begin{aligned}
+ \varrho\mathfrak j^0&=\sqrt{\det g}\, S[G] (T,e_0)\simeq |G|^2,\\
+ |\partial_\alpha(\varrho\mathfrak j^\alpha)|
+   &\lesssim\varrho\big(|\mathcal LG|\,|G|+ B^2|G|^2\big).
+\end{aligned}}{}
+Here $T=n^{-1}(\partial_t-\beta^i\partial_i)$, $\beta^i=g^{ij}\mathbf g_{0j}$ and $dV_{\mathbf g}=\varrho\,dt\,dx=n\,dt\,d\mu_g$. The deformation term sees just the symmetric derivative. Equation (9) uses the other entries as well. The positive norms of $(G_b)_b,\Theta,w$ are uniformly equivalent.
+
+For the sum of the three column energies $\mathcal H=\sum_b\int S[G_b] (T,e_0)\,d\mu_g$, and separately for the energy of $q$, this yields $|\mathcal H'|\lesssim B^2\mathcal H$. The spatial cutoff error tends to zero as in D08c \S{}1 by the finite slice norms of the given smooth solution. Gronwall in either direction costs $\exp(C\mathcal I(J))$. By (1) and (8) this proves the first line of (2), even from an interior trace.
+
+Finally $\mu_l\|q_l\|_2\lesssim\|\partial_xq_l\|_2$ for $l\ge1$. Time differentiation commutes with every $P_l$. The undifferentiated ball uses $\sup_J\|q\|_2$ and all derivatives use (8). This proves the second line of (2).
+
+\clearpage
+\section*{D11b $\cdot$ The time derivative of the Codazzi source}
+\subsection*{1. The exact source and its approximants}
+Assume D11a (1) and keep its notation. All estimates below are on a single slice. For one fixed column $b$ write $w_a=\Theta(e_a,e_b)$ and set
+
+\fitmath{\mathcal S=\mathcal P_e w
+     =\big(m^{ca}e_c w_a,\ e_c w_a-e_a w_c\big).}{}
+This is the system for the scalar entries in the frame. There are \textbf{two} differentiated frame slots, unlike the one-form system of D11a (9). By Codazzi and minimality the terms with $\mathbf D\Theta$ drop out. The source is the $m^{ca}$ trace and the difference in $c,a$ of
+
+\fitmath{\Theta(\mathbf D_{e_c}e_a,e_b)+\Theta(e_a,\mathbf D_{e_c}e_b).}{(1)}
+We use either $F_{\rm src}=\mathcal S$ or $F_{\rm src}=\varrho\mathcal S$, including the density in the coefficient from the outset.
+
+For each $k\ge0$ let $D_{\alpha,k}=\partial_\alpha Y_k+ (U_{s_k}\otimes\partial_\alpha s_k)Y_k$ and let $D_k$ be the array over $\alpha$. With $v=s_k$, $v_-=s_{k-1}$, $Y_-=Y_{k-1}$, D08a (5) gives
+
+\fitmath{\begin{aligned}
+ D_{\alpha,k}&=(I_3-U_v\otimes q_k)D_{\alpha,k-1}\\
+   &\quad+\big(a_{v_-}^2(H_vq_k)\otimes\partial_\alpha v_-
+           -a_v^2(H_v\partial_\alpha v)\otimes q_k\big)Y_- ,
+ \qquad D_{-1}=0 .
+\end{aligned}}{(2)}
+In particular the connection increment retains an undifferentiated $q_k$. The matrix $H_v$ in (2) raises a spacetime covector. For $\mathsf G_k=Y_k^T\mathbf g_vY_k$ one has
+
+\fitmath{\partial_\alpha\mathsf G_k
+ =D_{\alpha,k}^T\mathbf g_vY_k+Y_k^T\mathbf g_vD_{\alpha,k}.}{}
+This follows by differentiating the metric, or by the tangential projection in D08a \S{}4. Consequently $\mathbf D^v_\alpha e^{(k)}=D_{\alpha,k} C_k+Y_k\partial_\alpha C_k$ depends linearly on $D_{\alpha,k}$ with smooth coefficients in $v,Y_k$. This describes the complete derivative, including the skew part used in (1).
+
+Let $\Theta^{[l]}=J_1^i(s_l)\partial_i s_l$ be the expression obtained from $a_q\partial q$ by substituting the solved equation for its time row and then evaluating at $s_l$. Set
+
+\fitmath{w^{[l]}=\Theta^{[l]}[e^{(l)}],\qquad
+ F_l=\mathfrak A(s_l,Y_l)[D_l,\Theta^{[l]}].}{(3)}
+The first expression means evaluation on both frame slots. The second uses the bilinear map just derived from (1), with the optional factor $\varrho_{s_l}$. These are exactly the approximants of D02 \S{}3. In (2) the time derivative is $\partial_t s_k=S_k\partial_t q$ throughout. Substituting a solved equation for the truncated slope there would change the approximants. Neither (1) nor minimality is asserted on the truncated graph. By smooth convergence, (3) tends to $w,F_{\rm src}$, respectively. Start all three arrays in (3), including $\Theta^{[l]}$, at zero at level $-1$.
+
+\subsection*{2. Two estimates at each cutoff}
+Use $\Delta_l$ for an increment of approximants from $l-1$ to $l$. Write
+
+\fitmath{\begin{aligned}
+ [V]_{l,p}&=\|V(t)\|_p+\mu_l^{-1}
+                         \sum_{\alpha=0}^2\|\partial_\alpha V(t)\|_p,\\
+ b_l&=\mu_l^{-\sigma}h_l,\qquad
+ \mathcal T_l(t)=\sum_{m>l}\mu_m^2\|q_m(t)\|_2^2 .
+\end{aligned}}{}
+Here $b_l$ is a numerical sequence. The optical lapse $b$ does not enter. Recall that $h_l$ uses the entire interval $J$. We claim
+
+\fitmath{\begin{aligned}
+ [\Delta_l w^{[\cdot]}]_{l,2}&\lesssim b_l,\\
+ [\Delta_l F]_{l,2}&\lesssim b_l\big(B^2+\mu_l^{-1}B E^6\big),\\
+ [\Delta_l F]_{l,2}&\lesssim B^2\big(b_l+\mathcal T_l(t)\big).
+\end{aligned}}{(4)}
+For the value and spatial derivatives alone the bound is $C B^2 b_l$. The first two lines imply D02 (7). The third will remove the additive term after summation. D11d shows why it is necessary to distinguish the two bounds.
+
+Here are some common estimates. Fix $l$ and write $\mu=\mu_l$, $L_l=\min(\mu^{1/2}B,E\mu^{2/3})$. In the scaled norms, $[q_l]_{l,2}\le\mu^{-1}b_l$. Also
+
+\fitmath{\begin{aligned}
+ [\partial_i s_l]_{l,\infty}+[\partial_i s_{l-1}]_{l,\infty}
+       &\lesssim L_l,\\
+ [\Delta_l\Theta^{[\cdot]}]_{l,2}
+   +[\Delta_l w^{[\cdot]}]_{l,2}&\lesssim b_l,\qquad
+ [\Theta^{[l]}]_{l,\infty}+[\Theta^{[l-1]}]_{l,\infty}
+       \lesssim L_l .
+\end{aligned}}{(5)}
+Indeed a further spatial derivative costs $C\mu$ on the blocks and on their time derivatives by spatial Bernstein. D11a (3)--(4) show that smooth coefficients in $s_l,Y_l$ have bounded scaled $L^\infty$ norm. Their increments cost $C\mu^{-1}b_l$ in the scaled $L^2$ norm, since the transition difference contains $q_l$ and the other factors are bounded in the scaled norm. Use the integral mean value formula and the product rule in (3), with $L_l\lesssim\mu$. The same reasoning applies to the density. A separate $C^{1/3}$ estimate on its difference would lose the higher orders $\sigma>1/3$.
+
+\subsection*{3. Differentiating the connection}
+For $k\le l$ the undifferentiated recurrence gives
+
+\fitmath{\|D_k\|_\infty\lesssim \min(B^2,E L_k).}{(6)}
+The first bound uses D08a (3), (6). The second follows by summing $C d_i L_i$ for $i\le k$ and using $\sum d_i\lesssim E$. The products of transitions are bounded.
+
+For one calculation that will be used twice, suppose the second derivatives entering the differentiated recurrence obey, with $d\ge0$ independent of $k$,
+
+\fitmath{\|\partial^2 s_k\|_\infty\lesssim\mu_k\mu^{1/2}B+d
+                       \qquad(0\le k\le l).}{(7)}
+The calculation also applies to a designated part of the second derivatives if the others are estimated separately, since they enter linearly. All first derivatives are kept. For spatial differentiation alone (7) holds with $d=0$ by D11a (4) and spatial Bernstein, including the mixed terms.
+
+Differentiate (2). The leading term is the transition matrix times $\partial D_{k-1}$. The other terms cost in $L^\infty$ at most
+
+\fitmath{C\big(L_k\|D_{k-1}\|_\infty+L_k^2+
+             d_k(\mu_k\mu^{1/2}B+d)\big).}{}
+Here $\|\partial q_k\|_\infty\lesssim L_k$ by differencing D11a (4). When the second derivative occurs, $q_k$ is still undifferentiated. Sum using (6), $\sum_{k\le l}L_k^2\lesssim L_l^2$, $\sum_{k\le l}\mu_kd_k\lesssim L_l$ and $\sum_k d_k\lesssim\min(B,E)$. The derivative cost is at most
+
+\fitmath{C\big(L_l\mu^{1/2}B+\min(B,E)d\big).}{}
+Define
+
+\fitmath{R_l=\mu^{1/2}B+\mu^{-1}d,\qquad
+ V_l=B^2+\mu^{-1}B d .}{}
+Since $L_l\le\mu^{1/2}B$ and $L_l\lesssim E\mu$, we have
+
+\fitmath{\begin{aligned}
+ [D_l]_{l,\infty}+[D_{l-1}]_{l,\infty}
+       &\lesssim\min(V_l,E R_l),\\
+ [\Delta_l D]_{l,2}&\lesssim\mu^{-1}b_l R_l .
+\end{aligned}}{(8)}
+For the last line subtract $D_{\alpha,l-1}$ in (2) at $k=l$ and place the factor $q_l$ in scaled $L^2$. The other differentiated arrays are $D_{l-1}$ or $\partial s_l,\partial s_{l-1}$. Their scaled norms are bounded by $C R_l$ using (7)--(8).
+
+Subtract the products in (3) one factor at a time. The costs of the coefficient, connection and second form increments are bounded in total by
+
+\fitmath{C b_l\big(\mu^{-1}V_l L_l+
+                  \mu^{-1}R_l L_l+V_l\big)\lesssim b_l V_l .}{(9)}
+This proves the spatial claim and reduces the time derivative to the treatment of (7).
+
+\subsection*{4. The two time derivatives of the actual slope}
+Differentiate $\partial_t q=J^i(q)\partial_iq$ and put the second derivative in divergence form as in D06a (4),
+
+\fitmath{\begin{aligned}
+ q_{tt}&=\partial_i(J^iJ^j\partial_j q)+\mathcal R,\\
+ \mathcal R&=dJ^i[q_t]\partial_i q-dJ^i[\partial_i q]q_t
+      =\mathfrak B(q)[\partial_xq,\partial_xq].
+\end{aligned}}{(10)}
+The last expression uses the exact equation once more. The matrices need not commute. The low projection $S_k$ of the divergence costs $C\mu_k^{3/2}B$ in $L^\infty$ by the proof of D11a (4) applied to $J^iJ^j$ and one output derivative. This uses no higher norm or time budget.
+
+\textbf{An estimate with a single block on the right.} For every dyadic $N\ge1$, split $\partial_x q$ at $N$ in (10). The low part costs $C N^{1/2}B$ in $L^\infty$ and the upper part costs $CE N^{-1/3}$ in $L^2$. Dominate the product by the sum of the squares and use the absolute projection kernel. This gives
+
+\fitmath{\|S_k\mathcal R\|_\infty
+ \lesssim N B^2+\mu_k^2 E^2 N^{-2/3}.}{}
+As in D06d \S{}2, for $0<B\le\mu_k E$ take $N\simeq(\mu_k E/B)^{6/5}$. Both terms cost
+
+\fitmath{C(\mu_k^{3/2} B)^{4/5}(E^6)^{1/5}
+       \lesssim \mu_k^{3/2} B+E^6 .}{}
+For $B>\mu_k E$ the full $L^1$ input costs $C\mu_k^2 E^2$ after projection, bounded by $C\mu_k^{3/2}B$. For $B=0$ the slope on this slice is zero. Thus (7) holds with $d=E^6$. Equation (9) gives the second line of (4).
+
+\textbf{An estimate retaining both high inputs.} For the increment at $l$, use the same splitting point $l$ for every $k\le l$. Separate
+
+\fitmath{\mathcal R_{>l}=\mathfrak B(q)
+     [\partial_x(q-s_l),\partial_x(q-s_l)] .}{}
+Each other product in $\mathcal R$ has one factor $\partial_x s_l$ in $L^\infty$ and the other bounded by $CE$ in $L^2$. Therefore
+
+\fitmath{\begin{aligned}
+ \|S_k(\mathcal R-\mathcal R_{>l})\|_\infty
+      &\lesssim\mu_k E\mu^{1/2}B ,\\
+ \|S_k \mathcal R_{>l}\|_2
+      &\lesssim\mu_k\|\partial_x(q-s_l)\|_2^2
+       \lesssim\mu_k\mathcal T_l(t).
+\end{aligned}}{(11)}
+These are the $L^2$ to $L^\infty$ and $L^1$ to $L^2$ costs of $S_k$ in dimension two. The second line uses finite overlap on the inputs. Neither estimate commutes the coefficient through the projection.
+
+With the second line of (11) set aside, (7) applies to the remaining terms with $d=0$. For the omitted part, (2) places $S_k\mathcal R_{>l}$ or $S_{k-1}\mathcal R_{>l}$ next to an undifferentiated $q_k$ and bounded matrices. The sum in $\partial_tD_l$ or $\partial_tD_{l-1}$ costs at most
+
+\fitmath{C\sum_{k\le l}d_k\mu_k\mathcal T_l(t)
+          \lesssim L_l\mathcal T_l(t)
+          \qquad\text{in }L^2_x .}{}
+Multiply by (5) and estimate the two endpoints of the increment separately. The cost in the scaled derivative of $\Delta_l F$ is $C\mu^{-1}L_l^2\mathcal T_l(t)$. Together with (9) this proves the last line of (4). The two upper frequencies have paid for the derivative through their own $L^2$ norms.
+
+\clearpage
+\section*{D11c $\cdot$ Translations of the field and its source}
+\subsection*{1. Translation at every smaller scale}
+Assume D11a (1) and use $w,F_{\rm src},b_l$ as in D11b. Thus $F_{\rm src}$ denotes either $\mathcal S$ or $\varrho\mathcal S$. For $j\ge0$ and $0<\theta\le1$ define
+
+\fitmath{\Omega_j(\theta)=\sum_{l\ge0}2^{\sigma(j-l)}
+        \min(1,\theta 2^{l-j})h_l,\qquad
+ \mathfrak d_j(\theta)=r_j^\sigma\Omega_j(\theta).}{}
+For a constant spacetime displacement $h=(\tau,z)$ put $\delta_h V(t,x)=V(t+\tau,x+z)-V(t,x)$.
+
+\textbf{Proposition.} For all subintervals $I\subset J$, $|h|\le C_0\theta r_j$, and $1/3\le\sigma\le7/8$, one has
+
+\fitmath{\begin{aligned}
+ \|(\Omega_j(\theta))_{j\ge0}\|_{\ell^2}
+        &\lesssim \theta^\sigma H_\sigma,\\
+ \sup_{t,t+\tau\in I}\|\delta_h w(t)\|_2
+        &\lesssim \mathfrak d_j(\theta),\\
+ \int_{I\cap(I-\tau)}\|\delta_h F_{\rm src}(t)\|_2\,dt
+        &\lesssim \mathfrak d_j(\theta)\int_I B^2\,dt,\\
+ \|\delta_{(0,z)}F_{\rm src}(t)\|_2
+        &\lesssim \mathfrak d_j(\theta) B(t)^2\qquad(t\in J).
+\end{aligned}}{(1)}
+An empty intersection contributes zero. The constants may depend on $C_0$ and the fixed choices in D11a. The sequence $h_l$ is computed once on $J$. In particular it is independent of the interval $I$ and of the displacement. The third line fixes $h$ before taking the integral. These conclusions give D02 (5)--(6) with $B^2$ alone.
+
+\subsection*{2. Summation with the original approximants}
+Put $a=\theta r_j$ and $\omega_l(a)=\min(1,a\mu_l)$. Then
+
+\fitmath{\mathfrak d_j(\theta)=\sum_{l\ge0}\omega_l(a)b_l .}{}
+The kernel taking $h_l$ to $\Omega_j(\theta)$ is, for $n=l-j$, the minimum of $\theta 2^{(1-\sigma)n}$ and $2^{-\sigma n}$. Split at $n=\log_2(1/\theta)$. Both geometric sums are bounded by $C\theta^\sigma$ since $\sigma\ge1/3$, $1-\sigma\ge1/8$. Extend by zero below the unit ball and use discrete Young. This proves the first line of (1), uniformly even as $\theta$ decreases to zero.
+
+For any one increment $V$ and $a\mu_l\le1$, integrate the derivative on the segment between the arguments. In the space norm translation by a constant preserves $L^2$. For the time integral each $t\mapsto t+s\tau$, $0\le s\le1$, takes $I\cap(I-\tau)$ into $I$ with Jacobian one. This uses that $I$ is an interval, for either sign of $\tau$. For $a\mu_l>1$ estimate the two values. Thus
+
+\fitmath{\int_{I\cap(I-\tau)}\|\delta_h V(t)\|_2\,dt
+    \lesssim \omega_l(a)\int_I [V]_{l,2}\,dt .}{}
+The corresponding time supremum uses $\sup_I [V]_{l,2}$. For $\tau=0$ the argument is on the given slice and needs only spatial derivatives. Apply these two variants to D11b (4) and its spatial version for the second and last lines of (1).
+
+For the third line it remains to sum the last term in D11b (4). On each slice put $\alpha_m=\mu_m\|q_m(t)\|_2$. We have $\alpha_m\le b_m$ and $\alpha_m\lesssim E\mu_m^{-1/3}$. The weights $\omega_l(a)$ are increasing. Hence
+
+\fitmath{\begin{aligned}
+ \sum_{l\ge0}\omega_l(a)\mathcal T_l(t)
+    &=\sum_{m\ge1}(\alpha_m)^2\sum_{0\le l<m}\omega_l(a)\\
+    &\lesssim E\sum_{m\ge1} m\,2^{-m/3}\omega_m(a)b_m
+      \lesssim E\mathfrak d_j(\theta).
+\end{aligned}}{(2)}
+One can avoid the factor $m$ altogether. By Cauchy--Schwarz, $\mathcal T_l\lesssim E\mu_l^{-1/3}\sum_{m>l}b_m$. Use $\omega_l(a)\le \omega_m(a)$ for $l<m$ and sum $2^{-l/3}$. Either proof permits the time integral with exactly $B(t)^2$. The telescoping series converge absolutely in the required norms by the same bounds with $\omega_l=1$. The estimates hold through both time faces without extension. This completes the first proof.
+
+\subsection*{3. A second proof by changing the time rows}
+There is a different family of approximants for which the full scaled bound with just $B^2 b_l$ holds at each level. We give this proof since it avoids a bound for the second time derivative of a projected slope.
+
+For a fixed final level $l$ put $V_l^0=J^i(s_l)\partial_i s_l$. In the \textbf{explicit rows} on the right of D11b (2) at all $k\le l$ use
+
+\fitmath{Z_{i,k}^{[l]}=\partial_i s_k,\qquad
+ Z_{0,k}^{[l]}=S_k V_l^0,\qquad Z_{\alpha,-1}^{[l]}=0 .}{(3)}
+Replace $\partial_\alpha v,\partial_\alpha v_-$ by $Z_{\alpha,k}^{[l]},Z_{\alpha,k-1}^{[l]}$. Starting at zero gives an array $\widehat D_k^{[l]}$. Keep every other factor in the recurrence unchanged. Define
+
+\fitmath{\widehat F_l=\mathfrak A(s_l,Y_l)
+                   [\widehat D_l^{[l]},\Theta^{[l]}],\qquad
+ \widehat F_{-1}=0 .}{}
+These are algebraic approximations to the source. In general $S_k V_l^0\ne\partial_t s_k$. All differentiations of the functions in (3) use the true $\partial_t s_l=S_l\partial_t q$. As $l$ increases, $V_l^0\to\partial_t q$ in every fixed spatial Sobolev norm by smoothness. In the difference from the true recurrence each row error is thus $o(1)$ in $L^2$ uniformly in $k\le l$ and time. Each carries a factor bounded by $C d_k$, and the transition products are bounded. Consequently
+
+\fitmath{\|\widehat D_l^{[l]}-D_l\|_{C_JL^2_x}
+       \lesssim E\|V_l^0-\partial_t q\|_{C_JL^2_x}=o(1).}{}
+Smooth boundedness of $\Theta^{[l]}$ for this graph proves $\widehat F_l\to F_{\rm src}$ in $C_J L^2_x$. Higher norms enter only this identification.
+
+\subsection*{4. The retained rows}
+Fix a time. Write $c_n=\mu_n^{1/2}d_n$ and define
+
+\fitmath{c'_k=\sum_{n\ge0}2^{-|n-k|/2}c_n,\qquad
+ c''_k=\sum_{n\ge0}2^{-|n-k|/2}c'_n,\qquad
+ p'_k=\mu_k^{1/2}c'_k,\quad p''_k=\mu_k^{1/2}c''_k .}{}
+Both sequences $c',c''$ have $\ell^2$ norm at most $CB$. Also $p'_k,p''_k\lesssim L_k$ by convolving the pointwise bound $c_n\lesssim E\mu_n^{1/6}$. By the proof of D11a (4) we have $\|\partial s_k\|_\infty\lesssim p'_k$. Therefore for $k\le l$,
+
+\fitmath{[q_k]_{l,\infty}\lesssim p'_k/\mu_k,\qquad
+ [Z_{\alpha,k}^{[l]}]_{l,\infty}\lesssim p''_k .}{(4)}
+The first uses $\partial q_k=\partial s_k-\partial s_{k-1}$. For the spatial rows the second follows from Bernstein, including the mixed derivative. To see it for the time row, write $A=J^i(s_l)$. The bounds
+
+\fitmath{[A]_{l,\infty}\lesssim1,\qquad
+ [\partial_i A]_{l,2}\lesssim E,\qquad
+ [\partial_i A]_{l,\infty}\lesssim L_l}{}
+use D11a (4), spatial Bernstein and the chain rule. In the middle bound use $\|\partial_t s_l\|_2\lesssim E$ from the solved equation on the original graph, then spend $\mu_l$ on the additional spatial derivative.
+
+Expand $\partial_i s_l$ into blocks at $n\le l$. For $n\le k$ the cost in $[S_k(A\partial_i q_n)]_{l,\infty}$ is $C p'_n$. For $k<n\le l$ write
+
+\fitmath{S_k(A\partial_i q_n)=\partial_i S_k(Aq_n)-S_k((\partial_i A)q_n).}{}
+The two costs are $C\mu_k p'_n/\mu_n$ and $C\mu_k E p'_n/\mu_n$, the latter by $L^2$ to $L^\infty$. After summation this is (4). The argument commutes only constant derivatives through $S_k$.
+
+For $m\le l$ summing the recurrence now gives
+
+\fitmath{[\widehat D_m^{[l]}]_{l,\infty}\lesssim\min(B^2,E L_l).}{(5)}
+Indeed at scale $l$ the transition differs from identity by at most $C p'_k/\mu_k$ in the scaled norm. These costs sum to $O(E)$ by the second branch of $L_k$. The additive terms cost $C(p'_k/\mu_k)(p''_k+p''_{k-1})$ with the missing term at $k=0$ set to zero. Their sum is $O(B^2)$ by Cauchy--Schwarz on $c',c''$, and also $O(E L_l)$. All estimates in the scaled norms use the product rule with the identity transition kept separate.
+
+\subsection*{5. Changing the final level}
+Subtract $\widehat D_{l-1}^{[l-1]}$ from $\widehat D_l^{[l]}$ in two steps. The last transition at fixed $l$ costs
+
+\fitmath{[\widehat D_l^{[l]}-\widehat D_{l-1}^{[l]}]_{l,2}
+           \lesssim \mu_l^{-1}b_l L_l}{}
+by placing $q_l$ in scaled $L^2$ and using (4)--(5). For $l=0$ this suffices. For $l\ge1$ the remaining change is in the time rows at $k<l$. We claim
+
+\fitmath{[S_k(V_l^0-V_{l-1}^0)]_{l,2}
+    \lesssim\mu_l^{-1} b_l(\mu_k+L_l).}{(6)}
+The coefficient increment times $\partial_i s_{l-1}$ costs $C\mu_l^{-1}b_l L_l$. In $S_k(J^i(s_l)\partial_i q_l)$ integrate by parts as in \S{}4, now taking $q_l$ in scaled $L^2$ and $\partial_i J^i(s_l)$ in scaled $L^\infty$. The derivative on $S_k$ costs $\mu_k$. This gives (6) also at the ball.
+
+The difference of the two recurrences through $l-1$ is linear in these row changes. Multiply (6) by $C p'_k/\mu_k$ and sum, including the row at $k-1$ in the same bound,
+
+\fitmath{[\widehat D_{l-1}^{[l]}-\widehat D_{l-1}^{[l-1]}]_{l,2}
+ \lesssim \mu_l^{-1} b_l
+             \sum_{k<l}\frac{p'_k}{\mu_k}(\mu_k+L_l)
+ \lesssim \mu_l^{-1} b_l L_l .}{}
+Here $\sum_{k<l} p'_k\lesssim L_l$ and $\sum_k p'_k/\mu_k\lesssim E$. Thus the same bound holds for the full increment. Using (5) and D11b (5) in the product for $\widehat F_l$ gives
+
+\fitmath{[\widehat F_l-\widehat F_{l-1}]_{l,2}
+ \lesssim b_l\big(\mu_l^{-1}B^2 L_l+\mu_l^{-1}L_l^2+B^2\big)
+ \lesssim b_l B^2 .}{(7)}
+Apply the segment argument in \S{}2 directly to (7) to recover (1). In this proof (6) pays for every earlier time row that changes when a new scale is added. Using only the final transition would omit those terms.
+
+\clearpage
+\section*{D11d $\cdot$ Sharpness tests on tilted graphs}
+\subsection*{1. Realizing the tests on smooth graphs}
+Both tests use a purely temporal tilt $p=(p_0,0,0)$, $0<p_0<1$. In the normalized coordinates $\ell=(\kappa,0,0)$ with $\kappa=p_0/\sqrt{Q_p}$. Put $a_*=a_{v=0}=Q_p^{-1/2}$. We construct graphs only on data-dependent smooth intervals. We include an elementary construction for the particular frequency supports to keep the tests independent of the proposed common lifespan.
+
+Suppose the real compatible initial slope $q^{\rm in}=(V_{\rm in},\partial_x F_{\rm in})$ has Fourier support in $|\xi|\le R$, $R\ge1$, and
+
+\fitmath{\|\widehat q^{\rm in}\|_1+\|\widehat q^{\rm in}\|_2
+        \le\epsilon}{}
+with $\epsilon$ sufficiently small. Denote this sum of Fourier norms by $\|\cdot\|_{\mathcal A}$ on functions of $x$. Young's convolution inequalities give an algebra estimate with a fixed constant. In the solved equation $\partial_t q=J^i(q)\partial_iq$, the matrices $J^i(0)$ are symmetric. Indeed the flat rows are $\partial_t q_{\rm t}=\partial_i q_i$ and $\partial_t q_i=\partial_i q_{\rm t}$. Thus the linear Fourier flow preserves both norms and the spatial support.
+
+Expand the analytic nonlinearity after the linear part as a sum of terms of degree $r\ge2$, each multilinear with one spatial derivative. The total coefficient and multiplication cost at degree $r$ is at most $C^r$ by convergence in a fixed ball. Recursively define $v_N$ of degree $N$ in the data. Take $v_1$ to be the linear solution and use zero data and the linear evolution integral for $v_N$, $N\ge2$, with the sum of all products of $v_{n_i}$ of total degree $N$. Each support lies in $|\xi|\le NR$. Induction gives
+
+\fitmath{\|v_N(t)\|_{\mathcal A}
+ \le \epsilon\,2^{1-N}N^{-2}e^{NR|t|}.}{(1)}
+Indeed the derivative costs at most $NR$ and $\int_0^{|t|}NR e^{NRs}\,ds\le e^{NR|t|}$. For positive $n_i$ the sum of $\prod_i n_i^{-2}$ over $n_1+\cdots+n_r=N$ is at most $C_1^{r-1} N^{-2}$. Split the two-factor sum at $N/2$ and iterate. After division by the proposed bound, the remaining sum is at most $\sum_{r\ge2}C^r(2C_1\epsilon)^{r-1}<1$.
+
+For $R|t|\le(\log 2)/2$ the series converges with every fixed number of spatial derivatives in $\mathcal A$, hence also in $C_tH^m$ for each fixed $m$. The coefficient series converges absolutely there for small $\epsilon$. The integral equation then gives the solved equation, and differentiation gives smoothness in time. The two lower rows recover $q=dF$ for $F=F_{\rm in}+\int_0^t q_{\rm t}(s)\,ds$. The solution is real and timelike by smallness. When the initial $H^{4/3}$ size is small, continuity allows further shrinking to meet D11a (1) and D02 (2), with $E$ at most twice the initial norm. In particular $Q(p+C^Tq)$ stays bounded below by $Q_p/2$. No uniform lower bound for the interval is used.
+
+\subsection*{2. The commutator gain}
+On the initial face let $F_{\rm in}=0$ and $V_{\rm in}=\alpha\mu^{-1/3} f(\mu x)$, $\mu=2^j$, $j\ge1$, for a fixed real Schwartz function with smooth compact Fourier support and small $\alpha>0$. Then $\|q^{\rm in}\|_{H^{4/3}}\simeq\alpha$ for nonzero $f$ and the norm in \S{}1 is $O(\alpha)$. All successive transitions in D11a (3) are diagonal on the face and leave the spatial columns unchanged, including after Gram normalization. The coefficient converting $w_{ik}$ to $\partial_i q_k$ there is
+
+\fitmath{A=a_q^{-1}=\sqrt{Q_p}-p_0 V_{\rm in}+O(V_{\rm in}^2).}{}
+This follows from $Q(p+C^Tq)=Q_p(1-2\kappa V_{\rm in}-V_{\rm in}^2)$.
+
+Let $P$ be the annular multiplier at rescaled frequency one corresponding to $P_j$. Choose $g$ real Schwartz with Fourier support in a small ball about zero disjoint from that annulus. Choose $f,g$ with $P(fg)\ne0$, for instance using nonnegative smooth Fourier bumps for $g$ near zero and for $f$ near an interior point of nonvanishing symbol and its reflection. For $v(x)=\mu^{1-\sigma}g(\mu x)$, $P_jv=0$ and $\|v\|_{H^\sigma}\simeq1$. Thus
+
+\fitmath{\|[P_j,A]v\|_2 =
+ p_0\alpha\mu^{-\sigma-1/3}\|P(fg)\|_2+
+                  O(\alpha^2\mu^{-\sigma-2/3}) .}{(2)}
+The error uses the $L^\infty$ Taylor remainder and spatial $L^2$ boundedness of the projection. Extending $v$ constantly in time gives $\|v\|_{X_\sigma}\simeq1$. Even one output therefore rules out an increased gain in D11a (6) for general inputs and this reconstruction coefficient. This test does not prescribe $v$ to be the actual column.
+
+\subsection*{3. What fails for a single source increment}
+Consider the original $F_l$ of D11b (3), including the choice with density. We show that one cannot replace the second line of D11b (4) uniformly by
+
+\fitmath{[\Delta_l F]_{l,2}\ \lesssim\
+    b_l\big(B^2+\mu_l^{-1}B\,\Phi(E)\big),
+ \qquad 0\le\Phi(E)=o(E^6)\quad(E\downarrow0).}{(3)}
+In particular $\Phi=0$ fails even for $l=0$. This concerns a scaled derivative of a particular approximant. D11c (1) concerns differences of the full source.
+
+Choose a different pair of profiles. Take $f$ real even Schwartz with $f(0)=1$ and Fourier support in the ball of radius $1/8$. Put $g(x)=(x^1+(x^1)^2/2)f(x)$. Use carrier frequency $\nu\gg1$, a small $\alpha>0$, and
+
+\fitmath{\begin{aligned}
+ d&=\alpha\nu^{-4/3},\qquad A=\alpha\nu^{-5/6},
+       \qquad H=2\kappa\alpha^2\nu^{-2/3},\\
+ F_{\rm in}(x)&=A g(x),\qquad V_{\rm in}(x)=v(x)=d f(x)\cos(\nu x^1).
+\end{aligned}}{(4)}
+Here $\nu$ denotes a scalar frequency only. The Fourier supports lie in a fixed ball and two translates at $\pm\nu(1,0)$. The initial $\mathcal A$ norm is $O(A)$, $\|q^{\rm in}\|_{H^{4/3}}\simeq\alpha$, and $B(0)\lesssim A$ since $\nu^{1/2}d=A$. Use \S{}1 with $R=2\nu$.
+
+On the initial face, $s=s_0=S_0 q$ has
+
+\fitmath{s=(0,A\partial_x g),\qquad
+ \|\partial s\|_\infty+\|\partial s\|_2\lesssim A .}{(5)}
+The sup bound follows from D11a (4). For the time entry in $L^2$, the constant part $J^i(0)$ sends the high input out of the ball, and the rest costs $C\|q\|_\infty\|\partial_x q\|_2\lesssim A\alpha$. We may therefore choose the interval by continuity with $h_0=b_0\lesssim A$ and $E\simeq\alpha$. All estimates below are at $t=0$. The constants are independent of $\alpha,\nu$.
+
+\subsection*{4. A high frequency interaction in the time row}
+We claim, in the uniform spatial norm,
+
+\fitmath{\partial_t^2 s=H f^2\,dt+O(A).}{(6)}
+To separate the low datum in (4), first use only $q^h=(v,0,0)$ in the equation for the initial derivatives. For this computation $D=1-2\kappa v-v^2$, $H_{q^h}^{00}=-1/D$, $H_{q^h}^{0i}=0$ and $H_{q^h}^{ij}=\delta^{ij}$. Thus $F_{tt}=0$ and $\partial_t H_{q^h}^{0i}=(\kappa+v)\partial_i v/D$. Differentiating the exact graph equation as in D06d (3) gives
+
+\fitmath{F_{ttt}=D\Delta_x v+2(\kappa+v)|\partial_x v|^2
+  =\Delta_x(v-\kappa v^2-v^3/3)+4(\kappa+v)|\partial_x v|^2 .}{}
+Here $\Delta_x$ is the flat spatial Laplacian. The purely spatial entries of $q_{tt}$ vanish in this calculation. The linear and cubic terms have zero $S_0$ output. The quadratic terms use
+
+\fitmath{S_0(v^2)=d^2 f^2/2,\qquad
+ S_0(|\partial_x v|^2)=d^2(\nu^2 f^2+|\partial_x f|^2)/2 .}{}
+This yields (6) for $q^h$ with error $O(d^2)$.
+
+For the full data (4) compare the expressions D11b (10). Both divergences after $S_0$ cost $O(A)$ by D11a \S{}2. In $\mathcal R$ the coefficient difference is $O(A)$ in $L^\infty$ and both differentiated slopes cost $O(\alpha)$ in $L^2$. Replacing a differentiated slope by the low difference costs $O(A)$ in $L^2$. The $L^1$ to $L^\infty$ norm of $S_0$ is fixed, so the total change is $O(A)$. This proves (6) without using an estimate on the full second spatial derivative of the high input.
+
+\subsection*{5. The surviving Lorentz boost}
+At $l=0$ the previous slope is zero and D11b (2) gives $D_{\beta,0}=-a_s^2(H_s\partial_\beta s)\otimes s$. Put $K_\beta=\mathbf D^s_\beta e^{(0)}$ in coordinate components. By D11b \S{}1 this is smooth in $s$ and linear in $D_{\beta,0}$. At $s=0$ that linear map is
+
+\fitmath{M\longmapsto \tfrac12(M-m^{-1}M^T m).}{}
+Indeed the derivative of the inverse square root at the identity subtracts half the $m$-symmetric sum in the Gram derivative. By (5) the entries of $K_\beta$ are $O(A^2)$. On differentiating, the derivatives of the coefficients cost $O(A^3)$ after multiplication by $D_{\beta,0}$ or $\partial_\beta s\otimes s$. A spatial $\beta$ has $\partial_t\partial_\beta s=O(A)$ by Bernstein. For the time row use $m^{-1}dt=-\partial_t$ and write $\zeta=(0,\partial_x g)$, $\zeta^\sharp=m^{-1}\zeta$. Then (5)--(6) give
+
+\fitmath{\begin{aligned}
+ \partial_t K_0
+ &=\tfrac12 a_*^2 A H f^2
+        (\partial_t\otimes\zeta+\zeta^\sharp\otimes dt)
+                  +O(A^2+A^2 H),\\
+ \partial_t K_i&=O(A^2).
+\end{aligned}}{(7)}
+Here $\partial_t$ inside the tensor is the coordinate vector. The mixed entries have equal signs because the first coordinate is timelike. This term survives the Gram normalization.
+
+The frame is $I_3+O(A)$ on the face, with first derivatives $O(A)$. The solved approximation for $\Theta$ has
+
+\fitmath{\Theta^{[0]}_{ij}=a_* A\partial_{ij}g+O(A^2),\qquad
+ \Theta^{[0]}_{00}=a_* A\Delta_x g+O(A^2),
+ \qquad \partial_t\Theta^{[0]}=O(A).}{}
+For the last estimate use (5) and spatial Bernstein. In particular the time derivative of the solved approximation does not involve (6). Choose column $b=1$ and the divergence component of the source. In (1) of D11b the leading term after time differentiation has $c=a=0$, with $m^{00}=-1$. The time derivative on the first frame slot gives the spatial Hessian term, and on the second the time entry. At $l=0$ this is the entire increment. We find
+
+\fitmath{\begin{aligned}
+ (\partial_t F_{0})_{{\rm div},1}
+    &=-\tfrac12 a_*^3 A^2 H f^2
+       \left(\sum_{i=1}^2\partial_i g\,\partial_{i1}g
+                     +\partial_1 g\,\Delta_x g\right)\\
+    &\quad +O(A^3+A^3 H).
+\end{aligned}}{(8)}
+Here $F_{0}$ is the source at level zero in D11b (3). Since $\varrho_s=1+O(A)$ and $\partial_t\varrho_s=O(A)$, (8) holds for either choice of source.
+
+At zero the parentheses equal two. They stay bounded away from zero on a fixed ball where $f^2$ is also bounded below. Take $\nu=\Lambda\alpha^{-6}$ with $\Lambda$ large and fixed. Then
+
+\fitmath{A=\Lambda^{-5/6}\alpha^6,\qquad
+ H=2\kappa\Lambda^{-2/3}\alpha^6,\qquad
+ H/A=2\kappa\Lambda^{1/6}.}{}
+For sufficiently large $\Lambda$ and small $\alpha$, (8) gives a lower bound $c A^2 H$ in $L^2$ on that ball. If (3) held, it would imply $H\le C(A+\Phi(E))$ with constant independent of $\Lambda,\alpha$. Choose $\Lambda$ so $CA<H/2$, then decrease $\alpha$. Since $E\simeq\alpha$, the remaining term is $o(H)$ at fixed $\Lambda$. This contradicts (3).
+
+Thus the order $E^6$ in the single-block bound of D11b (4) cannot be lowered uniformly for these approximants. We have tested only the additive power at the unit ball. The full translation estimate, the alternative increments of D11c and the regularity threshold for well-posedness are separate questions.
+
+\clearpage
+\section*{Timelike graphs with two spatial variables}
+Work in harmonic graph coordinates. Write $m=\operatorname{diag}(-1,1,1)$, $\bar m=m+dz^2$, $X=(t,x,\phi)$, $Q(p)=1+m^{-1}(p,p)$ and $\mathbf g=m+d\phi\otimes d\phi$. The upward normal is $\nu=Q(d\phi)^{-1/2}(-m^{-1}d\phi,1)$. Use $\mathbf D,\mathbf R$ on spacetime, $g,\nabla,k$ on a slice, $T=-n\mathbf g^{-1}dt$, $n^{-2}=-\mathbf g^{00}$. The second form of the graph is $\Theta=Q(d\phi)^{-1/2}\partial^2\phi$. Greek indices run from $0$ to $2$, spatial indices from $1$ to $2$. The orthonormal frame $e_a$ has $a=0,1,2$ and $e_0$ future pointing. A component norm is positive. The contraction $\Theta_{\alpha\beta}\Theta^{\alpha\beta}$ is signed.
+
+Use $u=x\cdot\omega-t$ in the flat model, $\omega\in\mathbb S^1$. For a future optical function $L'=\mathbf g^{-1}du$, $b^{-1}=-T(u)$, $L=bL'=T+N$. A section has dimension one. Its outgoing second form has zero trace-free part, and the coefficient of $(\operatorname{tr}\chi)^2$ in Raychaudhuri is one. With $\mathbf R(X,Y,U,V)=\mathbf g(X,([\mathbf D_U,\mathbf D_V]-\mathbf D_{[U,V]})Y)$, Gauss gives $\mathbf R_{\alpha\beta\mu\nu}=\Theta_{\alpha\mu}\Theta_{\beta\nu}-\Theta_{\alpha\nu}\Theta_{\beta\mu}$. Keep $\mathbf{Ric}_{LL}=-\mathbf g^{-1}(\Theta(L,\cdot),\Theta(L,\cdot))$ on a minimal graph. The corrected phase $\widetilde u$ need not be optical.
+
+\subsection*{Coordinates near a plane}
+Allow $|p|\le A_1$, $Q_p=Q(p)\ge q_1>0$. Write $\phi=c_0+p\cdot(t,x)+f$. Define $D_p=(I_2+p_{\rm sp}p_{\rm sp}^T)^{1/2}$, $n_p=\sqrt{Q_p}/\det D_p$ and $\beta_p=p_0D_p^{-2}p_{\rm sp}$. Set
+
+\fitmath{y=C(t,x)=(n_pt,D_p(x+\beta_pt)),\quad
+ F=f\circ C^{-1},\quad q=d_yF,\qquad \ell=C^{-T}p .}{}
+Thus $C^TmC=m+p\otimes p$, $\det C=\sqrt{Q_p}$. This preserves the slices. Rename $y=(t,x)$. Here $q$ denotes the \textbf{perturbation slope}. For $p=0$ it is $d\phi$. The ambient unit vertical is $Z$. Suppressing a constant translation, set
+
+\fitmath{X(y)=Ey+ZF(y),\qquad Ey=(C^{-1}y,\ell(y)),\qquad E_v=E+Z\otimes v.}{}
+Taking ambient inner products and resolving $Z$ into its tangent and normal components gives
+
+\fitmath{\begin{aligned}
+ \mathbf g_v &=m+\ell\otimes v+v\otimes\ell+v\otimes v,\quad H_v=\mathbf g_v^{-1},\\
+ U_v &=H_v(\ell+v),\qquad a_v=Q(p+C^Tv)^{-1/2},\\
+ Z&=E_vU_v+a_v\nu_v,\qquad 1-(\ell+v)(U_v)=a_v^2 .
+\end{aligned}}{}
+Here $\nu_v$ is the upward normal at physical slope $p+C^Tv$. Use $\mathbf g=\mathbf g_q$, $\varrho=\sqrt{|\det\mathbf g|}=Q_p^{-1/2}/a_q$, $dV_{\mathbf g}=\varrho\,dt\,dx=n\,dt\,d\mu_g$. Resolving $\partial^2X$ gives $\Theta=a_q\partial q$, $\mathbf\Gamma^\alpha_{\mu\nu}=U_q^\alpha\partial_\mu q_\nu$. Minimality is $H_q^{\mu\nu}\partial_{\mu\nu}F=0$, hence $\square_{\mathbf g}w=H_q^{\mu\nu}\partial_{\mu\nu}w$ for a scalar. Solving for $\partial_t q_{\rm t}$ and using $\partial_t q_i=\partial_i q_{\rm t}$ gives $\partial_t q=J^i(q)\partial_iq$ with analytic coefficients on a uniform small ball. No minimality equation is imposed on a smoothed graph.
+
+\subsection*{Norms}
+Use $s=2+\gamma$ for \textbf{height} regularity. Slope order is $1+\gamma$. Use smooth inhomogeneous spatial blocks $P_j$, $j\ge0$, with the ball at zero and $\mu_j=2^j$, $S_j=\sum_{k\le j}P_k$, $q_j=P_jq$. Take $S_j$ from dilates of a smooth real even cutoff equal to one on the unit ball and zero outside the ball of radius two. Use $S_{-1}=0$. Spatial Fourier transform is unitary. Unless a geometric measure is specified use $dt\,dx$ with time norm outermost and the full spatial plane.
+
+\fitmath{B(t)^2=\sum_{j\ge0}\mu_j\|q_j(t)\|_\infty^2,\qquad
+ \mathcal I(J)=\int_J B(t)^2\,dt,\qquad
+ \varepsilon=\sup_J\|q(t)\|_{H^{1+\gamma}} .}{}
+An upper bound may replace $\varepsilon$. Dependence on the compact plane family, $\gamma$ and fixed smooth cutoffs is allowed. Bounds in D01 must be independent of higher smooth norms, dyadic frequencies, the length of the interval and the trace time.
+
+\end{document}

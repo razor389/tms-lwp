@@ -1,0 +1,1504 @@
+\section{A frame and the energy of one-forms}\label{fm:section}
+
+We will use scalar comparison waves to estimate a system with both
+divergence and curl. The first step is to find four vector fields whose
+\emph{full} covariant derivatives have an integrable bound. This will
+also determine how to average the system before applying the wave
+estimates.
+
+\begin{proposition}\label{prop:priori}
+Fix $|p|\le A_1$, $Q_p\ge q_1>0$. In the original graph coordinates
+let $\phi=p_0t+p_{\rm sp}\cdot x+f$ be a timelike minimal graph on a
+closed interval $J_x$ of length at most one, $r=df\in C_{J_x}H^\infty$.
+For $t_0$ either endpoint put $E_0=\|r(t_0)\|_{H^s}$, $s=7/4$.
+There are $\varepsilon_b>0$ and $C_L\ge1$, uniform under the plane bounds,
+such that if $\sup_{J_x}\|r\|_{H^s}\le \varepsilon_b$, then $Q\ge Q_p/2$ and
+\begin{equation}\label{fm:main}
+\begin{aligned}
+ &\sup_{J_x}\|r\|_{H^s}+\|r\|_{X_s(J_x)}
+       +\|(\partial r,\Theta)\|_{X_{s-1}(J_x)}\\
+ &\qquad+\sum_{j\ge0}\left(
+ 2^{11j/18}\|P_jr\|_{L^2_{J_x}L^\infty_x}
+ +\|P_j\Theta\|_{L^3_{J_x}L^6_x}\right)\le C_L E_0 .
+\end{aligned}
+\end{equation}
+More precisely, for every $j\ge0$,
+\begin{equation}\label{fm:individual}
+ \|P_j r\|_{L^2_{J_x}L^\infty_x}
+    \lesssim E_0\sqrt{1+j}\,2^{-73j/116},\qquad
+ \|P_j\Theta\|_{L^3_{J_x}L^6_x}\lesssim E_0\,2^{-j/348}.
+\end{equation}
+The same estimates hold in the normalized coordinates
+$y=(\tau,z)=C(t,x)$ on $J=n_pJ_x$, with $q=d_y F$ replacing $r$,
+$F=f\circ C^{-1}$, and with the corresponding components and spatial
+projections. In particular
+\begin{equation}\label{fm:integral}
+ \int_J \left(B_{1/2}^2+\|\Theta_y\|_{L^6_z}^2\right)\,d\tau
+ \lesssim E_0^2 .
+\end{equation}
+All constants allow the fixed frequency profiles. The $X_l$ norms
+take the time supremum inside the spatial square sum.
+\end{proposition}
+
+We prove the proposition over the next sections. Until the return to
+the original variables, write $(t,x)$ for the normalized coordinates.
+Use the setup of Section~\ref{sec:geometry}, in particular
+\[
+ X(y)=Ey+ZF(y),\qquad Ey=(C^{-1}y,\ell(y)),\qquad
+ E_v=E+Z\otimes v,\qquad Z=E_vU_v+a_v\nu_v ,
+\]
+where $Z$ is the unit vertical, $E_v$ is the tangent lift at slope
+$v$, and $\nu_v$ the upward normal. Write
+\[
+ H_v=\bg_v^{-1},\quad U_v=H_v(\ell+v),\quad
+ d_v=\sqrt{|\det\bg_v|}=Q_p^{-1/2}/a_v,\quad
+ \varrho=d_q,\qquad \bg=\bg_q .
+\]
+In particular $1-(\ell+v)(U_v)=a_v^2$,
+$\Theta=a_q\partial q$ and
+$\mathbf\Gamma^\mu_{\alpha\beta}=U_q^\mu\partial_\alpha q_\beta$.
+We work on a closed interval $I$ of positive length at most one,
+with $q=dF\in C_I H^\infty$ solving
+$\bg^{\alpha\beta}\partial_\alpha q_\beta=0$ and
+$\varepsilon=\sup_I\|q\|_{H^s}$ sufficiently small. The estimates allow any
+upper bound $\varepsilon$ of this size. Component norms are positive, with
+$dt,dx$, and $\partial$ includes time. Constants are independent of
+the interval, higher Sobolev norms and upper cutoffs. Set
+\[
+ \gamma=s-1=3/4,\quad B=B_{1/2},\quad
+ \mathcal I_{\sigma}(I)=\int_I B_\sigma^2\,dt,\quad
+ \mu_j=2^j,\qquad s_j=S_jq,\quad q_j=P_jq .
+\]
+In block formulas $q_0$ denotes the unit ball. Write $q_{\rm t}$ for
+the time component.
+
+\subsection{Low spatial frequencies with time derivatives}
+
+On each slice put
+\[
+ \alpha_j=\mu_j^s\|q_j\|_2,\quad c_j=\mu_j^{1/2}\|q_j\|_\infty,\qquad
+ \Lambda_j=\min(\mu_j^{1/2}B,\varepsilon\mu_j^{3/4}).
+\]
+Thus $\|\alpha\|_{\ell^2}\lesssim \varepsilon$, $\|c\|_{\ell^2}=B$, and by
+Bernstein and Cauchy--Schwarz,
+$\sum_j\|q_j\|_\infty\lesssim\min(\varepsilon,B)$.
+
+We record the slice estimates used below. A constant plus $H^s$
+multiplies $H^b$ for $|b|\le s$. Indeed for $0<b\le s$ put the
+higher input at $k$ in $L^2$ and sum the lower in $L^\infty$.
+An $H^s$ lower input costs its norm, an $H^b$ lower input costs
+at most $C_b\mu_k^{s-b}$ times its norm by Cauchy--Schwarz on
+$\mu_l^{3/2-b}$ for $l\le k$ (at $b=3/2$ use
+$\sqrt{1+k}\lesssim\mu_k^{1/4}$). At output $j\le k+3$ the
+remaining weight $2^{b(j-k)}$ is summable. Use the embedding at
+$b=0$ and duality below zero. Analytic functions on a fixed
+neighborhood of the constant state satisfy the corresponding
+bounds for small $H^s$ increments by their convergent series.
+We also use $H^\gamma\subset L^4$, obtained by estimating the
+square in $L^2$ with kernel $2^{-3(k-l)/4}$ for $l\le k$ on the
+weighted blocks.
+
+The equations
+\[
+ \partial_t\partial_i F=\partial_i q_{\rm t},\qquad
+ \partial_t q_{\rm t}
+ =-\frac{2\bg^{0i}\partial_i q_{\rm t}
+             +\bg^{il}\partial_i\partial_l F}{\bg^{00}}
+\]
+express $\partial q$ and $\Theta$ as $J^i(q)\partial_i q$ with
+analytic matrices. In particular their $H^\gamma$ norms are
+$O(\varepsilon)$. For $R=J^i\partial_i q$ with $J^i$ any bounded constant
+plus an $O(\varepsilon)$ term in $H^s$,
+\begin{equation}\label{fm:low}
+ \mu_j^{-1/2}\|S_j R\|_\infty
+ \lesssim \sum_{l\le j+4}2^{(l-j)/2}c_l
+       + \varepsilon\sum_{l>j+4}2^{j-5l/4}c_l .
+\end{equation}
+The first sum uses the $L^1$ kernel. For $l>j+4$ the product with
+$S_{l-3}J^i$ gives zero by support. The remaining coefficient costs
+$C\varepsilon\mu_l^{-s}$ in $L^2$. Multiply by $\partial_i q_l$ in $L^\infty$
+and apply the final $L^2\to L^\infty$ cutoff at cost $C\mu_j^{3/2}$.
+Both kernels in \eqref{fm:low} are bounded on $\ell^2$.
+
+With $s_{-1}=0$ this proves, also using the slice $H^\gamma$ bound,
+\begin{equation}\label{fm:lows}
+\begin{aligned}
+ &\sum_{j\ge0}\|q_j\|_\infty
+    \big(\|\partial s_j\|_\infty+\|\partial s_{j-1}\|_\infty\big)
+      \lesssim B^2,\\
+ &\|\partial s_j\|_\infty+\|S_j\Theta\|_\infty\lesssim \Lambda_j,\qquad
+ \|\partial^2 s_j\|_\infty+\|S_j\partial\Theta\|_\infty
+       \lesssim\mu_j \Lambda_j .
+\end{aligned}
+\end{equation}
+For the last estimate use, for $R=\partial q$ or $\Theta$,
+\[
+ \partial_\alpha R
+ =\partial_i(J^i(q)\partial_\alpha q)
+       +(\partial_\alpha J^i)\partial_i q
+       -(\partial_iJ^i)\partial_\alpha q .
+\]
+Inside the divergence solve for the time slots before using
+\eqref{fm:low}. The last two products cost $C\min(\varepsilon^2,\varepsilon B)$ in
+$L^2$, first by $L^4$ on both factors, then by summing spatial
+derivatives in the two orders after solving for time, at cost
+\[
+ C\sum_k\mu_k^{-3/4}\alpha_k\sum_{l\le k}\mu_l^{1/2}c_l\lesssim \varepsilon B .
+\]
+This gives $\|\partial R\|_{H^{-1/4}}\lesssim \varepsilon$ as well.
+All time derivatives used the equation of the full graph.
+
+\subsection{Projection at successive slopes}
+
+We first explain the relation to the balanced vector field in
+\cite[arXiv v2, (3.2)--(3.3) and (7.29)]{ait}. For this calculation
+only, return to the physical graph and write $W$ for their vector
+field. Put $\partial^\alpha\phi=\bg^{\alpha\delta}\partial_\delta\phi$.
+By \eqref{eq:geometry} we have
+\[
+ \begin{aligned}
+ Q^{-1/2}\big(\bD_\mu(\sqrt Q\,W)\big)^\alpha
+   &=\partial_\mu W^\alpha
+     +W^\delta\partial^\alpha\phi\,\partial_{\mu\delta}\phi
+     +W^\alpha\partial^\delta\phi\,\partial_{\mu\delta}\phi .
+ \end{aligned}
+\]
+The second term comes from the connection and the third from
+$\partial_\mu\log\sqrt Q$. The expression on the right is precisely
+the one whose leading terms they seek to cancel. Exact cancellation
+in all directions would require parallel vector fields. We return to
+the normalized coordinates and cancel the terms in which the only
+high frequency factor is differentiated. We do this for a basis,
+including its time component, before orthonormalizing.
+
+\begin{lemma}\label{lem:frame}
+There is a frame $Y=(Y_a)_{a=0}^3$ with future timelike $Y_0$,
+and an orthonormalization $e=(e_a)_{a=0}^3$
+with future $e_0$. For $W=Y,e$ one has
+\begin{equation}\label{fm:frame}
+\begin{aligned}
+ \|W-I_4\|_{H^s}+\|\partial W\|_{H^\gamma}&\lesssim \varepsilon,
+ &\|\bD W\|_\infty&\lesssim B^2,\\
+ \|\bD W\|_{H^{5/4}}&\lesssim \varepsilon B,
+ &\|\bD W\|_{H^1}&\lesssim \varepsilon^2 .
+\end{aligned}
+\end{equation}
+The estimates include every time and skew component, and hold for
+the dual coframes. There are partial orthonormal frames
+$e^{(j)}$ for $\bg_{s_j}$ whose lifts
+$\bar e^{(j)}=E_{s_j}e^{(j)}$ satisfy
+\begin{equation}\label{fm:partial}
+\begin{aligned}
+ \|\partial(e^{(j)},\bar e^{(j)})\|_\infty&\lesssim \Lambda_j,
+ &\|\Pi_{s_j}\partial \bar e^{(j)}\|_\infty&\lesssim B^2,\\
+ \|(q-s_j,e-e^{(j)})\|_\infty
+       &\lesssim \mu_j^{-1/2} B .
+\end{aligned}
+\end{equation}
+Here $\Pi_v$ is the ambient orthogonal projection along $\nu_v$.
+\end{lemma}
+
+\begin{proof}
+Start at $Y^{(-1)}=I_4$. At step $j$, abbreviate $v=s_j$,
+$v_-=s_{j-1}$, $w=q_j$, and use a minus subscript for the preceding
+value. Set
+\[
+ P=I_4-U_v\otimes w,\qquad Y^{(j)}=P Y_-,\quad
+ V_j=E_vY^{(j)},\quad G_j=(Y^{(j)})^T\bg_vY^{(j)} .
+\]
+Since $E_{v_-}=E_v-Z\otimes w$, $V_j=\Pi_v V_-$ and
+\begin{equation}\label{fm:gram}
+ G_j-G_-=-a_v^2(wY_-)^T(wY_-) .
+\end{equation}
+Define $D_{\alpha,j}=\partial_\alpha Y^{(j)}
+ +(U_v\otimes\partial_\alpha v)Y^{(j)}$ so that
+$\Pi_v\partial_\alpha V_j=E_vD_{\alpha,j}$.
+Differentiating $\bg_v U_v=\ell+v$ and taking a finite difference
+in the same identity give
+\[
+ dU_v[h]=a_v^2 H_vh-h(U_v)U_v,\qquad
+ U_v-PU_{v_-}=a_{v_-}^2 H_vw .
+\]
+For the second formula use
+$\bg_v-\bg_{v_-}=w\otimes(\ell+v_-)+(\ell+v)\otimes w$.
+Writing $\Delta_j$ for the increment yields
+\begin{equation}\label{fm:connection}
+\begin{aligned}
+ \Delta_jD_\alpha={}&-(U_v\otimes w)D_{\alpha,-}\\
+ &+\big(a_{v_-}^2(H_v w)\otimes\partial_\alpha v_-
+       -a_v^2(H_v\partial_\alpha v)\otimes w\big)Y_- .
+\end{aligned}
+\end{equation}
+Indeed the term $-U_v\otimes\partial_\alpha w$ from
+$\partial_\alpha P$ combines with $U_v\otimes\partial_\alpha v$,
+leaving the lower derivative. The two identities above give the
+remaining terms. The undifferentiated $w$ in every term of
+\eqref{fm:connection} is essential even for $\alpha=0$.
+
+The bound $\prod_j(1+C\|q_j\|_\infty)\le\exp(C\varepsilon)$ gives
+$Y^{(j)}=I_4+O(\varepsilon)$, and \eqref{fm:gram} gives $G_j=m+O(\varepsilon^2)$.
+Starting at $D_{\alpha,-1}=0$, \eqref{fm:connection} and the first
+line of \eqref{fm:lows} give $\sup_j\|D_j\|_\infty\lesssim B^2$.
+Take $C_j=\Psi(G_j)=(m^{-1}G_j)^{-1/2}$ by the series near identity.
+Self-adjointness for $m$ gives $C_j^TG_j C_j=m$. Set
+$e^{(j)}=Y^{(j)}C_j$. The identity
+\[
+ \partial_\alpha G_j=D_{\alpha,j}^T\bg_vY^{(j)}
+                 +(Y^{(j)})^T\bg_vD_{\alpha,j}
+\]
+follows by differentiating the ambient Gram matrix. It proves
+the projected derivative bound in \eqref{fm:partial} and shows
+that $\bD e$ in the limit is linear in $\bD Y$ with
+analytic coefficients in $q,Y$.
+
+Here are details of the derivative and product estimates needed for
+the limit and for the source below. At scale $\mu=\mu_j$ write
+\[
+ \|W\|_{j,p}^{\rm sp}
+ =\sum_{|\alpha|\le2}\frac{\mu^{-|\alpha|}}{\alpha!}
+                    \|\partial_x^\alpha W\|_p,\qquad
+ [W]_{j,p}=\|W\|_p+\mu^{-1}\sum_{\alpha=0}^3\|\partial_\alpha W\|_p .
+\]
+Both norms satisfy product estimates by Leibniz, with leading
+constant one for products of matrices in operator norm. For
+$W_j=s_j,Y^{(j)},V_j,G_j,C_j,e^{(j)},\bar e^{(j)}$,
+\[
+ \|W_j\|_{j,\infty}^{\rm sp}\lesssim1,\qquad
+ \|\partial W_j\|_{j,\infty}^{\rm sp}
+       +[\partial W_j]_{j,\infty}\lesssim \Lambda_j .
+\]
+Indeed for $s_j$ use \eqref{fm:lows} and spatial Bernstein.
+For each factor of $Y^{(j)}$ at $k\le j$ its difference from identity
+costs $C\|q_k\|_\infty$ in the spatial norm, its first derivatives
+cost $C\Lambda_k$ there and its second coordinate derivatives cost
+$C\mu_k\Lambda_k$ in $L^\infty$. This follows by the chain rule and
+$\Lambda_k/\mu_k\le \varepsilon$. Use $\sum_{k\le j}\Lambda_k\lesssim \Lambda_j$
+for the differentiated factors and the bounded product for the rest.
+Smooth composition treats the other entries.
+
+In either norm $\mathcal N_{j,p}=\|\cdot\|_{j,p}^{\rm sp}$ or
+$[\,\cdot\,]_{j,p}$, we therefore have
+\begin{equation}\label{fm:increments}
+\begin{aligned}
+ \mathcal N_{j,2}(\Delta_jY)+\mathcal N_{j,2}(\Delta_j e)
+     &\lesssim\mathcal N_{j,2}(q_j),\\
+ \mathcal N_{j,2}(\Delta_jD)&\lesssim \Lambda_j\mathcal N_{j,2}(q_j),
+ & [D_j]_{j,\infty}&\lesssim B^2 .
+\end{aligned}
+\end{equation}
+The first two estimates use the factor formula,
+\eqref{fm:gram}, the mean value formula for $\Psi$ and
+\eqref{fm:connection}, placing $w$ in the $L^2$ norm. Here
+$\mathcal N_{j,\infty}(D_-)\lesssim \Lambda_j$ directly by definition.
+For the last estimate $[q_j]_{j,\infty}\lesssim\mu_j^{-1/2}B$
+by \eqref{fm:lows}. Thus $[\Delta_jD]_{j,\infty}\lesssim B^2$.
+Sum only the differentiated part at cost
+$C\sum_{k\le j}\mu_k B^2\lesssim\mu_jB^2$, retaining the earlier
+square summation for the undifferentiated part.
+
+For $0<b<2$, an increment $T_j$ obeys
+\[
+ \mu_k^b\|P_k T_j\|_2
+ \lesssim 2^{b(k-j)}\min(1,2^{-2(k-j)})\,
+           \mu_j^b\|T_j\|_{j,2}^{\rm sp}
+\]
+by differentiating twice on higher output annuli. The kernel is
+summable in $k-j$ and $\|q_j\|_{j,2}^{\rm sp}\lesssim\|q_j\|_2$.
+Apply this with $b=s$ to the frame and $b=5/4,1$ to $D$, using
+the two bounds in $\Lambda_j$. The resulting input sequences are bounded
+by $C\alpha_j,CB\alpha_j,C\varepsilon \alpha_j$, respectively.
+For identification of the limit, smooth Sobolev regularity gives
+rapid decay of the blocks of $q,\partial q$ uniformly in time.
+The products converge with their first derivatives, and
+$D=\lim_jD_j=\bD Y$. The Gram identity transfers the estimates
+to $e$, and inversion gives the dual estimates.
+Subtracting the connection term, with
+$\|\mathbf\Gamma\|_{H^\gamma}\lesssim \varepsilon$, proves the coordinate
+derivative bound. Finally $\sum_{k>j}\|q_k\|_\infty
+\lesssim\mu_j^{-1/2}B$ gives the tails in \eqref{fm:partial}.
+\end{proof}
+
+\subsection{Regularity required by the connection estimate}
+The last bound of \eqref{fm:frame} has a sharp threshold on a
+single graph slice. To see this, let $5/2<S<11/4$ denote a height
+exponent, and take a real $f\in C^\infty_c(\mathbb R^3)$ with
+$f_{11}f_{22}-f_{12}^2$ nonzero somewhere. At $t=0$ prescribe
+\[
+ \phi_0(x)=\eta\lambda^{3/2-S}f(\lambda x),\qquad
+ \phi_1=0,\qquad \lambda\ge1 .
+\]
+The $H^S$ norm is $O_f(\eta)$ and
+$\|\partial_x\phi_0\|_\infty=O_f(\eta\lambda^{5/2-S})$.
+At fixed small $\eta>0$ the metrics and their inverses are uniformly
+bounded. By Gauss in the coordinate frame,
+\[
+ \|\bR_{1212}(0)\|_{L^2_x}
+ =\left\|\frac{\partial_{11}\phi_0\,\partial_{22}\phi_0
+                  -(\partial_{12}\phi_0)^2}{1+|\partial_x\phi_0|^2}
+       \right\|_{L^2_x}
+ \simeq_f\eta^2\lambda^{11/2-2S}.
+\]
+On the other hand in any smooth orthonormal frame with uniformly
+bounded coefficients and inverse, the identity
+\[
+ \bR(e_a,e_b,\partial_i,\partial_j)
+ =\partial_i(A_j)_{ab}-\partial_j(A_i)_{ab}
+   +(A_i)_{ac}(A_j)^c{}_b-(A_j)_{ac}(A_i)^c{}_b
+\]
+would bound this norm by $C(M+M^2)$ if
+$\sum_{i=1}^3\|A_i(0)\|_{H^1_x}\le M$. Indeed $H^1_x$ embeds in
+$L^4_x$. For the orthonormal frame in Lemma~\ref{lem:frame} the
+connection bound follows from \eqref{fm:frame} by the slice product
+estimate. Thus changing the frame alone cannot extend this particular
+bound to $S<11/4$. The example leaves open well-posedness with a
+weaker estimate for the connection.
+
+\subsection{The current and the Codazzi system}
+
+For a one-form $G$ and a closed subinterval $K\subset I$ put
+\[
+ \mathcal LG=(\bD^\alpha G_\alpha,dG),\qquad
+ \mathcal E_K(G)=\sup_K\|G\|_2+\|\mathcal LG\|_{L^1_KL^2_x}.
+\]
+We use one-sided derivatives at the endpoints.
+
+\begin{lemma}\label{lem:current}
+If $\mathcal I_{1/2}(K)\le1$, every locally $C^1$ one-form $G$ of finite
+$\mathcal E_K(G)$ belongs to $C_KL^2_x$ and for every $a\in K$
+\[
+ \mathcal E_K(G)\lesssim\|G(a)\|_2+\|\mathcal LG\|_{L^1_KL^2_x}.
+\]
+\end{lemma}
+
+\begin{proof}
+For a real form define
+\[
+ S[G]_{\alpha\beta}=G_\alpha G_\beta-\tfrac12\bg_{\alpha\beta}
+               \bg^{-1}(G,G),\qquad
+ J^\alpha=-S[G]^\alpha{}_\beta Y_0^\beta .
+\]
+For complex forms sum the currents of the real and imaginary parts.
+The signed contraction and torsion freeness give
+\begin{equation}\label{fm:divergence}
+ \Div_{\bg}J=-\big((\bD^\alpha G_\alpha)G_\beta+
+           G^\alpha(dG)_{\alpha\beta}\big)Y_0^\beta
+           -S[G]^\alpha{}_\beta\bD_\alpha Y_0^\beta .
+\end{equation}
+Since $T^\flat=-n\,dt$ and $Y_0=cT+V$ with $c=1+O(\varepsilon)$,
+$V$ spatial of size $O(\varepsilon)$,
+\[
+ nJ^0=S[G](T,Y_0)
+   =\tfrac c2(G(T)^2+|G_{\rm sp}|_g^2)+G(T)G(V)\simeq |G|^2 .
+\]
+In $\dVol=\varrho\,dt\,dx=n\,dt\dSlice$ the flux is
+$\mathcal H(t)=\int\varrho J^0\,dx=\int S[G](T,Y_0)\dSlice$.
+Integrate \eqref{fm:divergence} with a spatial cutoff at radius $R$.
+The boundary error is at most $C|K|R^{-1}\sup_K\|G\|_2^2$.
+The absolute volume source is integrable by Lemma~\ref{lem:frame}.
+Exhaustion gives absolute continuity of $\mathcal H$ with
+\[
+ |\mathcal H'|\lesssim\|\mathcal LG\|_2\mathcal H^{1/2}
+                         +B^2\mathcal H .
+\]
+Multiplication by the positive square root of the flux matrix in
+$dx$ gives a weakly continuous $L^2$ function by local continuity
+and density of compact tests. Its norm is continuous, hence it is
+strongly continuous. The inverse square root acts continuously on
+each fixed input by dominated convergence. This gives the asserted
+traces. Integrate the inequality for $(\mathcal H+\epsilon^2)^{1/2}$
+in either direction and let $\epsilon\downarrow0$.
+The exponential factor is bounded by $\exp(C\mathcal I_{1/2}(K))$.
+\end{proof}
+
+Let $e^a$ be the coframe dual to $e_a$. If $w=(w_a)$ is a column
+of scalar functions, put
+\[
+ \mathcal P_{e} w=(m^{ca}e_c w_a,\ e_c w_a-e_a w_c).
+\]
+Write $A(e_c)=e_c^\mu A_\mu$. For $g_a^G=G(e_a)$ the components
+of $\mathcal LG$ in this frame are
+\begin{equation}\label{fm:recover}
+ \begin{aligned}
+ (\mathcal LG)[e]&=\mathcal P_{e}g^G-\mathfrak Cg^G,\\
+ \mathfrak C w&=\big(m^{ca}A(e_c)^d{}_a w_d,\
+          (A(e_c)^d{}_a-A(e_a)^d{}_c)w_d\big).
+ \end{aligned}
+\end{equation}
+In particular $|\mathfrak C|\lesssim B^2$. Apply this identity
+to the one-forms $G_b=\Theta(\cdot,e_b)$. We denote the matrix
+of components and the source of the column equations by
+\[
+ \Theta[e]=(\Theta_{ab})=(\Theta(e_a,e_b)),\qquad
+ \mathcal S=\mathcal P_{e}\Theta[e] .
+\]
+The derivative $\bD\Theta$ is totally symmetric by Codazzi and has
+zero trace by minimality. Expanding on both frame slots gives
+\begin{equation}\label{fm:codazzi}
+\begin{aligned}
+ \mathcal B_{cab}
+   &=A(e_c)^d{}_a\Theta_{db}+A(e_c)^d{}_b\Theta_{ad},\\
+ \mathcal S&=(m^{ca}\mathcal B_{cab},\
+              \mathcal B_{cab}-\mathcal B_{acb})
+            =\mathfrak A(q,Y)[D,\Theta],\qquad D=\bD Y .
+\end{aligned}
+\end{equation}
+The last map is bilinear in the displayed pair and analytic in the
+coefficients by the Gram identity.
+
+For any of these analytic coefficients $A=A(q,Y)$, including
+$e,e^{-1},\varrho^{\pm1},a_q^{\pm1}$, we have
+\begin{equation}\label{fm:slice}
+\begin{aligned}
+ \|A-A(0,I_4)\|_{H^s}+\|\partial A\|_{H^\gamma}
+    +\|\Theta[e]\|_{H^\gamma}+\|\partial\Theta[e]\|_{H^{-1/4}}
+       &\lesssim \varepsilon,\\
+ [A]_{C^{1/2}_x}&\lesssim B,\\
+ \|\mathcal S\|_2\lesssim \varepsilon^3,\qquad
+ \|\mathcal S\|_{H^{1/2}}&\lesssim \varepsilon^2 B .
+\end{aligned}
+\end{equation}
+For the first line use the slice products, Lemma~\ref{lem:frame},
+the estimate for $\partial\Theta$ following \eqref{fm:lows} and
+$L^4$ on both factors of $(\partial e)\Theta$.
+The spatial seminorm follows by using the partial values of $q,Y$
+at the reciprocal distance below distance one, with derivative
+$C\mu_j^{1/2}B$ and tail $C\mu_j^{-1/2}B$. For larger distances
+use $\|q\|_\infty+\|Y-I_4\|_\infty\lesssim B$ from the factor
+formula. The same seminorm bound holds for $e^{(j)}$ by
+using its derivative below $\mu_j^{-1}$ and its tail above.
+For the source use $L^4$ twice and
+$H^{5/4}H^{3/4}\subset H^{1/2}$. Indeed for the higher input of
+exponent $b=5/4$ or $3/4$ at $k$, the lower costs
+$C\mu_k^{b-1/2}$ in $L^\infty$ times its $H^{2-b}$ norm.
+The remaining kernel $2^{(l-k)/2}$ at output $l\le k+3$ sums
+in both orders.
+
+\subsection{Translations in space and time}
+
+Write $\delta_h w(P)=w(P+h)-w(P)$ for $h=(\tau,z)$.
+Fix a sufficiently large constant $C_0$ for the support boxes
+used below and put $r_j=2^{-j}$. All displacements in the next
+estimates are constant.
+\begin{lemma}\label{fm:trans}
+With $I$ as above, define
+\[
+ b_j^* = r_j^{-\gamma}
+   \sup_{|\tau|+|z|\le C_0r_j}\int_{I\cap(I-\tau)}
+          \|\delta_h\mathcal S(t)\|_2\,dt .
+\]
+Then $\|b^*\|_{\ell^2}\lesssim \varepsilon \mathcal I_{1/2}(I)$.
+\end{lemma}
+
+\begin{proof}
+Set $h_k^*=\mu_k^s[q_k]_{k,2}$. At each time
+$\|(h_k^*)\|_{\ell^2}\lesssim \varepsilon$ by the solved system, with
+$P_k\partial_tq$ retained in the norm. Telescope all factors in
+\eqref{fm:codazzi} at the same cutoff. Write
+$\Theta=J^i(q)\partial_iq$ by solving the time components and set
+\[
+ \Theta^{[k]}=J^i(s_k)\partial_i s_k,\qquad
+ \mathfrak A_k=\mathfrak A(s_k,Y^{(k)}),\qquad
+ \mathcal S^{[k]}=\mathfrak A_k[D_k,\Theta^{[k]}].
+\]
+Here $\mathcal S^{[-1]}=0$. No equation for a smoothed graph is
+required. At $\mu=\mu_k$ we have the following bounds up to constants,
+with the middle column valid also for the preceding value.
+\[
+ \begin{array}{c|cc}
+ W_k &[W_k]_{k,\infty}&[\Delta_k W]_{k,2}\\ \hline
+ \mathfrak A_k &1&\mu^{-s}h_k^*\\
+ D_k & B^2 & \Lambda_k\mu^{-s}h_k^*\\
+ \Theta^{[k]}& \Lambda_k&\mu^{-\gamma}h_k^*
+ \end{array}
+\]
+The first two rows follow from \eqref{fm:increments} and the mean
+value formula. In the third row the increment has terms
+$J^i(s_k)\partial_i q_k$ and
+$(J^i(s_k)-J^i(s_{k-1}))\partial_i s_{k-1}$.
+Spatial Bernstein applies also to $\partial_tq_k$ in the first.
+Use \eqref{fm:lows} on the other factor in the second.
+Thus $T_k=\Delta_k\mathcal S^{[\cdot]}$ satisfies
+\[
+ \mu^\gamma[T_k]_{k,2}
+ \lesssim h_k^*\big(\mu^{-1}B^2 \Lambda_k+\mu^{-1}(\Lambda_k)^2+B^2\big)
+ \lesssim h_k^* B^2 .
+\]
+The sum converges absolutely in $L^1_I L^2_x$ to $\mathcal S$.
+For $k\le j$ integrate the derivative on the segment joining the
+two arguments. The translated integration interval stays in $I$
+with unit Jacobian for either sign of $\tau$. Use both endpoints
+for $k>j$. Thus
+\[
+ b_j^*\lesssim\sum_k 2^{\gamma(j-k)}\min(1,2^{k-j})
+                    \int_I h_k^* B^2\,dt .
+\]
+The kernel is summable and the sequence of integrals has
+$\ell^2$ norm at most $C\varepsilon \mathcal I_{1/2}(I)$ by Minkowski.
+\end{proof}
+
+For the components put
+\begin{equation}\label{fm:sequences}
+\begin{aligned}
+ d_k(t)&=\mu_k^\gamma\|P_k\Theta[e](t)\|_2,\qquad
+ d_k^*=\sup_I d_k(t),\quad \mathcal E_\Theta=\|(d_k^*)\|_{\ell^2},\\
+ a_k^*&=d_k^*+\varepsilon^2\mu_k^{-1/4},\qquad
+ \Omega_j=\sum_{k\ge0}2^{-|j-k|/4}a_k^*,\\
+ M_j(t)&=r_j^{-\gamma}
+ \sup_{\substack{|\tau|+|z|\le C_0r_j\\ t+\tau\in I}}
+                  \|\delta_h\Theta[e](t)\|_2 .
+\end{aligned}
+\end{equation}
+In particular $\Omega_j\lesssim \varepsilon$ individually and
+$\|\Omega\|_{\ell^2}\lesssim \mathcal E_\Theta+\varepsilon^2$. We have finiteness of $\mathcal E_\Theta$
+on each smooth graph from the uniform $H^1$ bound of $\Theta[e]$,
+using $q\in C_IH^2$ and the slice multipliers. A quantitative
+estimate for $\mathcal E_\Theta$ will be proved later.
+
+\begin{lemma}\label{fm:near}
+If $\mathcal I_{1/2}(I)\le1$, then
+\[
+ \sup_I\|P_k\partial\Theta[e]\|_2\lesssim\mu_k^{1/4}a_k^*,
+ \qquad M_j(t)\lesssim \Omega_j .
+\]
+More precisely, for $t,l\in I$ with $|t-l|\le C_0r_j$,
+\begin{equation}\label{fm:omega}
+ M_j(t)\lesssim\omega_j(l):=
+ \sum_{k\ge0}2^{-|k-j|/4}d_k(l)+r_j^{1/4}\varepsilon^2,\qquad
+ \sup_{l\in I}\|(\omega_j(l))\|_{\ell^2}\lesssim \varepsilon .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $D'=S_k,P_k,1-S_k$ we first show
+$\|\mathcal P_{e} D'\Theta[e]\|_2\lesssim \varepsilon^2$.
+By \eqref{fm:slice} it suffices to bound $[S_k,A]v$ for entries
+$A$ of $e$ and $v$ of $\partial\Theta[e]$.
+On $S_{k+4}v$ use the kernel moment $C\mu_k^{-1/4}$,
+$[A]_{C^{1/4}}\lesssim \varepsilon$ by summing
+$\min(1,2^i|z|)2^{-i/4}$ on the blocks, and
+$\|S_{k+4}v\|_2\lesssim\mu_k^{1/4} \varepsilon$.
+At $i>k+4$ both $S_kP_i v$ and $S_k((S_{i-3}A)P_i v)$ vanish.
+The remaining sum is bounded by
+\[
+ C\sum_{i>k+4}
+   \big(\mu_i^{1/4}\|(1-S_{i-3})A\|_\infty\big)
+   \big(\mu_i^{-1/4}\|P_i v\|_2\big)\lesssim \varepsilon^2 .
+\]
+Both sequences are square summable, the first by Bernstein and
+the kernel $2^{(i-l)/4}$ on $l\ge i-2$.
+
+For a column $w$ of $D'\Theta[e]$ write $(H,C')=\mathcal P_{e}w$,
+$\lambda_a=e_a^0$, $\lambda^c=m^{ca}\lambda_a$.
+The only time term in $\lambda^c C'_{ca}+\lambda_a H$ is
+$\bg^{00}\partial_t w_a$. Since $\bg^{00}=-n^{-2}$ this gives
+$\|\partial w\|_2\lesssim \varepsilon^2+\|\partial_x w\|_2$, proving the first
+assertion at $D'=P_k$. Also, by \eqref{fm:recover} the form
+$w_a e^a$ has divergence and curl of $L^2$ size
+$O(\varepsilon^2+B^2\|w\|_2)$. The current inequality of
+Lemma~\ref{lem:current}, integrating this last coefficient in
+the exponential, yields for $a,l\in I$
+\[
+ \|D'\Theta[e](a)\|_2\lesssim\|D'\Theta[e](l)\|_2+|a-l|\varepsilon^2 .
+\]
+Apply this with $D'=1-S_j$ at the two endpoints of the translation.
+The cost before multiplying by $r_j^{-\gamma}$ is
+$C(\sum_{k>j}2^{-\gamma k}d_k(l)+r_j\varepsilon^2)$.
+For the low part use the derivative estimate with $D'=S_j$ and
+propagate the spatial blocks on the segment from $l$, obtaining
+\[
+ \|\partial S_j\Theta[e]\|_2
+ \lesssim \varepsilon^2+\sum_{k\le j}2^{k/4}d_k(l)
+\]
+since $r_j\sum_{k\le j}2^k\lesssim1$. Integrating over a segment
+of length at most $C_0 r_j$ gives \eqref{fm:omega}. The square
+sum there follows from the slice $H^\gamma$ bound.
+\end{proof}
+
+\section{Averages on the graph}\label{fm:averages}
+
+Assume $\mathcal I_{1/2}(I)\le1$ and write $r=2^{-j}$ in this section.
+We average using the ambient chord expressed in the partial frame
+at the center. A simultaneous derivative at both ends will then
+involve the tangential derivative of that frame and two errors
+quadratic in slope differences.
+
+\subsection{The chord and its Jacobian}
+
+Let $P=(t,x)$, $R=P+h=(t',x+z)$ and $h=(\tau,z)$.
+We freeze the slope $v=s_j(P)$ and the frame $\widehat e=e^{(j)}(P)$.
+Let $\pi^{(j)}(P)$ give the four components of an ambient vector
+after orthogonal projection on the tangent plane in the lifted
+frame $\bar e^{(j)}(P)$. Define
+\[
+ \begin{aligned}
+ \pi^{(j)}(P)&=m^{-1}(\bar e^{(j)}(P))^T\bar m,\\
+ \theta&=r^{-1}\pi^{(j)}(P)(X(R)-X(P)),\\
+ \epsilon_F&=F(R)-F(P)-v(h).
+ \end{aligned}
+\]
+Since $\pi^{(j)} E_v=\widehat e^{-1}$ and $\det\widehat e=d_v^{-1}$
+by orthonormality and orientation, we get
+\begin{equation}\label{fm:chord}
+\begin{aligned}
+ X(R)-X(P)&=E_v(h+U_v\epsilon_F)+a_v\nu_v\epsilon_F,\\
+ r\widehat e\theta&=h+U_v\epsilon_F,\qquad
+ rD_R\theta=\widehat e^{-1}(I_4+U_v\otimes w),\quad w=q(R)-v .
+\end{aligned}
+\end{equation}
+Use $\iota=+1$ on the first closed half $I'$ of $I$ and $-1$
+on the second. For a fixed smooth profile $K$ supported where
+$|\theta|\le H$, $\iota\theta^0\ge c>0$, define
+\[
+ k_K(P,R)=r^{-4}K(\theta),\qquad
+ B_K f(P)=\int k_K(P,R) f(R)\,dV_{\bg}(R),\qquad m_K=B_K1 .
+\]
+Take $r\le c_*|I|$, $2Hc_*<1/2$, with $\varepsilon$ small depending on $H,c$.
+The map $h\mapsto r\theta$ fixes zero and differs from identity in
+Lipschitz seminorm by $C\varepsilon$. The support satisfies
+$|h|\le 2Hr$, $\iota\tau\ge cr/2$, so $t'$ lies strictly
+inside $I$. Each profile point is covered, since
+$h=r\widehat e\theta-U_v\epsilon_F(h)$ is a contraction on a ball
+of radius $C \varepsilon Hr$ about $r\theta$ contained in this time domain.
+
+Writing $E_{v+w}=E_v(I_4+U_v\otimes w)+a_v\nu_v\otimes w$
+and taking Gram determinants gives
+\begin{equation}\label{fm:mass}
+ \frac{d_{v+w}^2}{d_v^2}=(1+w(U_v))^2+a_v^2 H_v(w,w),\qquad
+ r^{-4}\varrho(R)\,dR
+ =\frac{d_{v+w}}{d_v(1+w(U_v))}\,d\theta .
+\end{equation}
+Indeed $w(I_4+U_v\otimes w)^{-1}=w/(1+w(U_v))$ in the rank-one
+normal correction, with signed contraction by $H_v$.
+The ratio in the measure is $1+O(|w|^2)$, hence
+$|m_K-\int K|\lesssim \varepsilon^2\|K\|_1$.
+Choose a fixed smooth nonnegative profile $\kappa$ of unit mass
+in the same region. Then $m_\kappa\ge1/2$. Use
+\[
+ \mathcal T_j[K]=B_K-\frac{m_K}{m_\kappa} B_\kappa .
+\]
+This is linear in $K$ and annihilates constants.
+
+\subsection{Differentiating the average}
+
+Let $\mathcal A_r f(t)=r^{-1}\int_{I\cap\{|l-t|\le C_0r\}}f(l)\,dl$,
+$\overline B_j=\mathcal A_r B$, $\mathfrak b_j=\mathcal A_r(B^2)$
+and $D_j(t,t')=B(t)+B(t')+\overline B_j(t)$, with $C_0$ large
+enough for the supports. In $|\tau|+|z|\le C_0r$, follow the path
+from $P$ first in time at $x$ and then in space at $t'$.
+By \eqref{fm:lows} and \eqref{fm:partial} the change of
+$s_j,\bar e^{(j)},e^{(j)}$ is at most
+$C\sqrt r(\overline B_j(t)+B(t'))$. Integrating $q-v$ on this
+path using the tail bound gives
+\begin{equation}\label{fm:path}
+\begin{aligned}
+ |\epsilon_F|&\lesssim r^{3/2}(\overline B_j(t)+B(t')),\\
+ |q(R)-v|&\lesssim\sqrt r(\overline B_j(t)+B(t')), \qquad
+ |e(R)-\widehat e|\lesssim\sqrt r D_j(t,t').
+\end{aligned}
+\end{equation}
+
+For each column write $J_b=e_b^P+e_b^R$, where the superscript
+indicates the point differentiated. Both derivatives use the full
+frame. The derivative at $P$ also acts on $\pi^{(j)}(P)$.
+We claim
+\begin{equation}\label{fm:joint}
+ |J_b k_K|\lesssim \|\partial K\|_\infty r^{-4}
+ {\bf1}_{|\tau|+|z|\le C_0r}
+ \big(B(t)^2+B(t')^2+\mathfrak b_j(t)\big).
+\end{equation}
+Indeed, writing $\bar e^{(\infty)}=E_q e$,
+\[
+ J_b(r\theta)=(e_b\pi^{(j)})(P)(X(R)-X(P))+
+       \pi^{(j)}(P)(\bar e^{(\infty)}_b(R)-\bar e^{(\infty)}_b(P)).
+\]
+In the first term the projected derivative of $\bar e^{(j)}$ costs
+$CB(t)^2$ paired with a vector of size $Cr$. The normal derivative
+costs $Cr^{-1/2}B(t)$ paired with $a_v\epsilon_F$.
+For the second term first compare the partial lifts along the path.
+At a path point $A$ of time $t_A$, smooth normal dependence gives
+\[
+ |\pi^{(j)}(P)\partial \bar e^{(j)}(A)|
+ \lesssim B(t_A)^2+|s_j(A)-v|r^{-1/2}B(t_A)
+\]
+since $\pi^{(j)}(P)\nu_v=0$. The path integral is bounded by
+$Cr(\mathfrak b_j(t)+B(t')^2)$ using
+$\overline B_j^2\lesssim\mathfrak b_j$.
+For the two remaining tails use the exact identity at $l>j$,
+\[
+ \bar e^{(l)}-\bar e^{(l-1)}
+  =a_{s_l}\nu_{s_l}\otimes(q_l Y^{(l-1)}C_l)
+      + V_{l-1}(C_l-C_{l-1}).
+\]
+The last term costs $C|q_l|^2$ by \eqref{fm:gram}.
+At either endpoint $A=P,R$ use
+$|s_l(A)-v|\lesssim\sqrt r D_j(t,t')$ and
+$\sum_{l>j}\|q_l(t_A)\|_\infty\lesssim\sqrt r B(t_A)$.
+Thus the projection by $\pi^{(j)}(P)$ of each tail is at most
+\[
+ C\sum_{l>j}|q_l(A)|\big(|s_l(A)-v|+|q_l(A)|\big)
+ \lesssim r D_j(t,t')^2 .
+\]
+Dividing by $r$ proves \eqref{fm:joint} by the chain rule.
+
+For a form $G$ as in Lemma~\ref{lem:current} on $I$ set
+\[
+ G_K=(\mathcal T_j[K]g^G_a)e^a,\qquad
+ G_{K,b}=(\mathcal T_j[K]\Theta_{ab})e^a,\qquad
+ E_G=\sup_I\|G\|_2,\qquad
+ \mathcal F_G=\|\mathcal LG\|_{L^1_I L^2_x}.
+\]
+\begin{lemma}\label{fm:average}
+For fixed profiles with $\|K\|_{C^1}\le1$, on either closed half
+we have
+\begin{equation}\label{fm:ave}
+\begin{aligned}
+ \sup_{I'}\|G_K\|_2&\lesssim E_G,
+ &\|\mathcal LG_K\|_{L^1_{I'}L^2}&\lesssim\mathcal F_G+\mathcal I_{1/2}(I) E_G,\\
+ \sup_{I'}\|G_{K,b}\|_2&\lesssim r^\gamma\Omega_j,
+ &\|\mathcal LG_{K,b}\|_{L^1_{I'}L^2}
+   &\lesssim r^\gamma(b_j^*+\mathcal I_{1/2}(I)\Omega_j).
+\end{aligned}
+\end{equation}
+The differentiated bound for the array also satisfies
+\begin{equation}\label{fm:avesum}
+ \left\|\left(r_j^{-\gamma}
+       \|\mathcal L G_{K_j,b}\|_{L^1_{I'}L^2}\right)_j\right\|_{\ell^2}
+ \lesssim \varepsilon \mathcal I_{1/2}(I)
+\end{equation}
+over all admissible $j$, for any such fixed profiles $K_j$.
+\end{lemma}
+
+\begin{proof}
+For $V=e_c$ and a kernel $k$, write
+$\mathfrak D k=(V_P+V_R)k+(\Div_{\bg}V)(R) k$.
+Integration by parts in $R$ gives $[V,B_K]$ with kernel
+$\mathfrak Dk_K$ against $dV_{\bg}(R)$. There is no boundary term
+by the support restriction. Put $a=m_K/m_\kappa$. Then
+$Va=([V,B_K]1-a[V,B_\kappa]1)/m_\kappa$. By \eqref{fm:joint}
+and $|\Div_{\bg}V|\lesssim B^2$ this costs
+$C(B(t)^2+\mathfrak b_j(t))$. Hence the commutator with
+$\mathcal T_j[K]$ has kernel
+\[
+ \mathfrak Dk_K-a\mathfrak D k_\kappa-(Va) k_\kappa
+\]
+with bound \eqref{fm:joint} with $\|K\|_{C^1}$ in place of
+$\|\partial K\|_\infty$. The kernel annihilates constants, as does
+the undifferentiated kernel, which has the same bound without the
+weights in time.
+
+By \eqref{fm:recover}, for either input column $w$ the reconstructed
+list in the frame equals
+\[
+ \mathcal T_j[K]\mathcal P_{e}w
+       +[\mathcal P_{e},\mathcal T_j[K]]w
+       -\mathfrak C\mathcal T_j[K]w .
+\]
+All operators here use a fixed profile. Take the box majorants
+first and then integrate in constant displacements. For $g^G$ use
+its two values at cost $CE_G$ in $L^2$, and \eqref{fm:recover}
+for the first term at cost $C(\mathcal F_G+\mathcal I_{1/2}(I)E_G)$ in
+$L^1L^2$. The time weights integrate to at most $C\mathcal I_{1/2}(I)$
+for each displacement. These operations are valid for locally $C^1$
+inputs by integration on compact boxes before estimating the lists.
+
+For $\Theta[e]$ subtract its central value in the last two terms
+and use $r^\gamma M_j(t)$. The first term costs $Cr^\gamma b_j^*$
+by subtracting $\mathcal S(P)$ and integrating at each displacement
+before taking its supremum. This gives \eqref{fm:ave}.
+For the square sum, the weight $B(t')^2$ integrates over the box
+to at most $C\mathfrak b_j(t)$. By \eqref{fm:omega}, for $p'=1,2$,
+\begin{equation}\label{fm:timeweights}
+ \int_I (B(t)^2+\mathfrak b_j(t))M_j(t)^{p'}\,dt
+ \lesssim\int_I B(l)^2\omega_j(l)^{p'}\,dl .
+\end{equation}
+Indeed use $l=t$ for the first term and every $l$ in the average
+for the second, integrating $t$ over length at most $2C_0r$.
+Use $p'=1$, Minkowski, \eqref{fm:omega} and Lemma~\ref{fm:trans}
+to obtain \eqref{fm:avesum}.
+\end{proof}
+
+\subsection{Thin time support}
+
+For a smooth compactly supported $\psi$ of integral zero let
+\[
+ P_r^\psi w(P)=\int\psi(z)w(t,x+rz)\,dz,\qquad
+ K_\eta^\iota(\theta)
+   =\eta^{-1}k(\iota\theta^0/\eta)\psi(\theta_{\rm sp})
+\]
+with $k$ a smooth nonnegative unit mass bump in $(1,2)$.
+Use the same profile with a nonnegative spatial unit mass bump
+in place of $\psi$ for $\kappa$. For $0<\eta<1/16$, $C\varepsilon\le\eta$
+with $C$ sufficiently large, take $8\eta r\le |I|$.
+The contraction in \eqref{fm:chord} now gives
+$\eta r/2\le\iota\tau\le3\eta r$. Each profile costs
+$C/\eta$ in supremum and $C/\eta^2$ after differentiation.
+The scaled box has volume $O(\eta)$, so \eqref{fm:ave} holds
+with unchanged size constants and an extra $C/\eta$ for the
+differentiated estimates, including \eqref{fm:avesum}. In detail,
+normalize the box density to $(\eta r^4)^{-1}$ on $|\tau|\le3\eta r$
+with $|z|\le C_0r$. The additional average of $B^2$ in $Va$ is
+$(\eta r)^{-1}\int_{I\cap\{|l-t|\le3\eta r\}}B(l)^2\,dl$.
+It obeys \eqref{fm:timeweights} by the same integration in $t$.
+
+We also have, on each closed half,
+\begin{equation}\label{fm:thin}
+ \left\|\left(r_j^{-\gamma}\sup_{I'}
+ \|\mathcal T_j[K_\eta^\iota]\Theta[e]-P_{r_j}^\psi\Theta[e]\|_2
+ \right)_{8\eta r_j\le |I|}\right\|_{\ell^2}
+ \lesssim(\eta^\gamma+\varepsilon/\eta)(\mathcal E_\Theta+\varepsilon^2).
+\end{equation}
+Indeed subtract the flat convolution with $K_\eta^\iota$.
+By \eqref{fm:chord}, \eqref{fm:mass} and $\varrho=1+O(\varepsilon)$ the kernel
+difference against $dR$ is bounded by $C\varepsilon/\eta$ times the normalized
+box density. It kills constants, so this costs $C(\varepsilon/\eta)\Omega_j$
+after weighting. For the flat time translation use the derivative
+bound of Lemma~\ref{fm:near} or the two endpoint values. The cost
+after weighting is at most
+\[
+ C\sum_{l\ge0}2^{\gamma(j-l)}\min(1,\eta 2^{l-j})a_l^* .
+\]
+Splitting at $2^{l-j}=\eta^{-1}$ gives kernel sum $O(\eta^\gamma)$.
+This proves \eqref{fm:thin} with constants independent of $\eta$.
+
+\subsection{Recovery of a spatial convolution}
+
+Use fixed support bounds again, $r\le c_*|I|$. We construct a family
+$K_{\widehat e}$ smooth in the sixteen entries of $\widehat e$ near
+$I_4$, with common compact support on the chosen time side away
+from zero. The notation $G_{K_{\widehat e}}(P)$ means that a fixed
+profile is used in the operator and the parameter is set equal to
+$e^{(j)}(P)$ only when evaluating the result.
+
+\begin{lemma}\label{fm:transfer}
+For every smooth compactly supported $\psi$ of integral zero
+there is such a family with $\int K_{\widehat e}=0$ and, on either half,
+\begin{equation}\label{fm:return}
+\begin{aligned}
+ \mathcal R_G&=P_r^\psi G-\varrho^{-1}G_{K_{\widehat e}},\\
+ \|\mathcal R_G\|_{L^2_{I'}L^2}
+    &\lesssim \sqrt r\,(\mathcal F_G+\sqrt{\mathcal I_{1/2}(I)}E_G),\\
+ \mathcal R_{\Theta,j}&=P_r^\psi\Theta[e]-
+                   \varrho^{-1}\mathcal T_j[K_{\widehat e}]\Theta[e],\\
+ \|\mathcal R_{\Theta,j}\|_{L^2_{I'}L^2}
+    &\lesssim r^{\gamma+1/2}\sqrt{\mathcal I_{1/2}(I)}\,\Omega_j .
+\end{aligned}
+\end{equation}
+In the last estimate the sequence of left sides weighted by
+$r_j^{-\gamma-1/2}$ has $\ell^2$ norm at most $C\varepsilon\sqrt{\mathcal I_{1/2}(I)}$.
+For $\psi$ even, $K_{I_4}$ is spatially even and has spatial
+integral zero at each time.
+\end{lemma}
+
+\begin{proof}
+Freeze at $P$ and use the constant vector fields
+$\widehat e_c=\widehat e_c^\alpha\partial_{R^\alpha}$,
+where the column index is $c$. Put
+$\Lambda=\widehat e m^{-1}\widehat e^T=H_v$ and
+$\widehat{\square}=m^{cd}\widehat e_c\widehat e_d$.
+For a column $w$, with $(D',C')=\mathcal P_{\widehat e}w$,
+commutation of constant derivatives gives
+\[
+ \widehat{\square} w_a=\widehat e_aD'+m^{cd}\widehat e_c C'_{da}.
+\]
+Use dimensionless variables $(\sigma,z)$ for a test kernel and put
+\[
+ a_*=\Lambda^{00}=-n_v^{-2},\quad b_*^i=\Lambda^{0i}/a_*,
+ \qquad C_*=\big(b_*b_*^T-(\Lambda^{ij}/a_*)_{ij}\big)^{1/2}.
+\]
+Here $b_*=-\beta_{{\rm sh},v}$ and $C_*^2=n_v^2g_v^{-1}$ for
+the spatial metric. In these variables
+$\widehat{\square}/a_*=(\partial_\sigma+b_*\cdot\partial_z)^2-
+\sum_i((C_*^T\partial_z)_i)^2$. For a smooth cutoff $\chi_0$
+equal to one on $[-1,1]$ and supported in $(-2,2)$ define
+\[
+ V(\sigma,z)=\frac{\sigma}{4\pi a_*}
+    \int_{\mathbb S^2}\psi(z-\sigma b_*+\sigma C_*\omega)\,d\omega,
+ \qquad W=\iota{\bf1}_{\iota\sigma>0}\chi_0 V .
+\]
+Integrating in the polar cosine gives the multiplier
+$e^{-i\sigma b_*\cdot\xi}\sin(\sigma|C_*^T\xi|)/(a_*|C_*^T\xi|)$,
+including both roots, continued at zero. Thus $\widehat{\square} V=0$.
+For either $\iota$, with jumps taken as right minus left,
+$[W]_0=0$, $[\partial_\sigma W]_0=\psi/a_*$, so
+\begin{equation}\label{fm:frozen}
+\begin{aligned}
+ \widehat{\square} W&=\delta_0(\sigma)\psi-\Psi_{\widehat e},\\
+ \Psi_{\widehat e}&=-\iota{\bf1}_{\iota\sigma>0}
+  \big(a_*(2\chi_0'\partial_\sigma V+\chi_0'' V)
+                      +2\Lambda^{0i}\chi_0'\partial_i V\big),\\
+ (H_{\widehat e}(D',C'))_a
+  &=-(\widehat e_a W)D'-m^{cd}(\widehat e_c W)C'_{da}.
+\end{aligned}
+\end{equation}
+Both kernels have zero spatial integral at each time by translation
+of $\psi$. The first profile is smooth and supported in
+$1\le\iota\sigma\le2$, the last one smooth up to either side
+of zero with jump
+\[
+ ([H_{\widehat e}]_0(D',C'))_a
+ =-\frac{\psi}{a_*}(\widehat e_a^0D'+m^{cd}\widehat e_c^0 C'_{da}) .
+\]
+They are compactly supported and smooth in the entries of
+$\widehat e$ near $I_4$, by positivity of the matrix under the square
+root. Define $K_{\widehat e}(\theta)=\Psi_{\widehat e}(\widehat e\theta)$.
+Its total integral vanishes by change of variables. At $I_4$
+the shift is zero and the sphere measure is reflection invariant,
+giving the additional assertion for even $\psi$.
+
+Testing the frozen wave equation with $r^{-2}W(h/r)$ and moving one
+derivative off each source gives
+\begin{equation}\label{fm:test}
+ P_r^\psi w(P)=\int r^{-4}\Psi_{\widehat e}(h/r)w(R)\,dR
+   +r\int r^{-4}H_{\widehat e}(h/r)\mathcal P_{\widehat e}w(R)\,dR .
+\end{equation}
+The delta term has kernel $r^{-3}\delta(t'-t)\psi(z/r)$ in the
+original displacement. The identity follows first for smooth inputs
+and then by local $C^1$ approximation. At outer endpoints take the
+one-sided limit, retaining the full trace.
+
+Take $w(R)=\varrho(R)w_P(R)$ where $w_P$ is
+$g^G(R)$ or a column of $\Theta[e](R)-\Theta[e](P)$. Then
+\begin{equation}\label{fm:density}
+ \widehat e_c w=\varrho e_cw_P+
+ \partial_{R^\alpha}\big((\widehat e_c^\alpha-e_c^\alpha(R))w\big)
+       +(\Div_{\bg}e_c)w .
+\end{equation}
+This uses $\partial_\alpha(\varrho e_c^\alpha)
+=\varrho\Div_{\bg}e_c$ and holds with the subtracted
+value frozen throughout. At each fixed displacement we can use
+$\|w_P(P+h)\|_{L^2_x}\lesssim D_*(t)$ with
+$D_*=E_G$ or $D_*(t)=r^\gamma M_j(t)$, respectively.
+As before, first majorize kernels by scaled box densities,
+$r^{-4}$ in spacetime and $r^{-3}$ on the spatial diagonal.
+
+Divide \eqref{fm:test} by $\varrho(P)$ and reconstruct with
+$e^a(P)$ in the one-form case. Moving these coefficients to the
+translated point on the left costs $C\sqrt r B(t)D_*(t)$ in $L^2_x$
+by \eqref{fm:slice}. In the array use also $\int\psi=0$.
+In the first integral replace $h$ by $h+U_v\epsilon_F$, at cost
+$C\sqrt r\,\overline B_j(t) D_*(t)$ after integration by
+\eqref{fm:path}. By \eqref{fm:chord} this gives the raw average
+with profile $K_{\widehat e}$, since $\varrho(R)$ is already in $w$.
+The subtraction of the mass costs $Cr\mathfrak b_j(t)D_*(t)$
+by \eqref{fm:mass}, \eqref{fm:path} and the bounded scaled Jacobian.
+The resulting operator kills the frozen constant in the array.
+
+Insert the divergence term of \eqref{fm:density} in the second
+integral and integrate by parts. In each slot the differentiated
+kernel is
+\[
+ -r^{-4}(\partial_\alpha H_{\widehat e})_{\rm reg}(h/r)
+ -{\bf1}_{\alpha=0}r^{-3}\delta(t'-t)[H_{\widehat e}]_0(z/r).
+\]
+Both terms retain $\widehat e-e(R)$, controlled by
+\eqref{fm:path}. The last term of \eqref{fm:density} costs
+$Cr\mathfrak b_j(t)D_*(t)$. Altogether the errors so far are at most
+\[
+ C\big(\sqrt r(B(t)+\overline B_j(t))+r\mathfrak b_j(t)\big)D_*(t).
+\]
+Since $r\mathfrak b_j\le \mathcal I_{1/2}(I)\le1$, the claimed bounds for
+these errors follow by integration, using \eqref{fm:timeweights}
+with $p'=2$ for the array square sum.
+
+For the first term of \eqref{fm:density} and input $g^G$,
+\eqref{fm:recover} bounds the remaining cost by
+$Cr\mathcal A_r(\|\mathcal LG(\cdot)\|_2+B^2 E_G)(t)$.
+Here $r\mathcal A_r$ maps $L^1$ to $L^2$ with norm $O(\sqrt r)$.
+For the array the contracted input is $\varrho\mathcal S$.
+At fixed $t'$ subtract its value at $(t',x)$ using the zero spatial
+integral of $H_{\widehat e}$. By Plancherel and \eqref{fm:slice}
+the spatial difference costs $C\sqrt r\,\varepsilon^2 B(t')$ in $L^2$.
+Thus the cost in $L^2_{I'}L^2$ is $Cr^{3/2}\varepsilon^2\sqrt{\mathcal I_{1/2}(I)}$.
+This fits \eqref{fm:return} since $\Omega_j\ge \varepsilon^2 r^{1/4}$ and
+is square summable after weighting.
+\end{proof}
+
+\section{Spatial output estimates on short intervals}\label{fm:slabs}
+
+Use \eqref{opt:graph}--\eqref{opt:budget} on $I$, so
+$\lambda=2^j\ge2$, $1/2\le\sigma\le2/3$ and
+\[
+ |I|,\ \mathcal I_{\sigma}(I)\le\delta\lambda^{-(1-\sigma)/(1+\sigma)} .
+\]
+In particular $\mathcal I_{1/2}(I)\le\delta$. Write $r=\lambda^{-1}$.
+For $(p',b')=(2,\infty),(3,6)$ set
+\[
+ W_2(d)=\lambda\sqrt{\log(1+\lambda d)},\qquad
+ W_3(d)=\lambda^{2/3}\min(1,(\lambda d)^{1/3}).
+\]
+
+\begin{proposition}\label{fm:form}
+Let $Q_\lambda$ have symbol $Q_{\rm out}(\xi/\lambda)$ with
+$Q_{\rm out}$ smooth and supported in a compact annulus.
+For sufficiently small $\varepsilon,\delta$, every closed interval $K\subset I$,
+measurable $D\subset K$ and locally $C^1$ one-form $G$ on $K$ of
+finite $\mathcal E_K(G)$ satisfy
+\begin{equation}\label{fm:formestimate}
+ \|Q_\lambda G\|_{L^{p'}_D L^{b'}_x}
+ \lesssim W_{p'}(|D|)\mathcal E_K(G).
+\end{equation}
+The constant and thresholds allow the output profile. The energy
+includes the forcing on all of $K$.
+\end{proposition}
+
+\subsection{A finite supremum and the reduction to a fixed profile}
+
+\begin{proof}[Proof of Proposition~\ref{fm:form}]
+Fix the slab, graph, output and exponent pair. Let $\mathfrak S$ be
+the supremum of the ratio in \eqref{fm:formestimate} over $K,D,G$
+with positive denominator. It is finite by the spatial kernel bound
+$C\lambda^{3/p'}|D|^{1/p'}\sup_K\|G\|_2$. We improve it using
+the same output throughout.
+
+Take a smooth compactly supported even $\psi$ of integral zero
+within $1/4$ in $L^1$ of the convolution kernel, in our translation
+convention, of a smooth radial annular multiplier one on the support
+of $Q_{\rm out}$. This follows by truncating the Schwartz kernel and
+subtracting its remaining integral times an even unit bump.
+Commuting the spatial convolutions gives, in either mixed norm,
+\begin{equation}\label{fm:reproduce}
+ \|Q_\lambda G\|\le\tfrac43\|Q_\lambda P_r^\psi G\|.
+\end{equation}
+
+For $E_*=\mathcal E_K(G)>0$ fix $0<\kappa_0<1$. Partition $K$
+by successive masses $\kappa_0E_*$ of $\|\mathcal LG(t)\|_2\,dt$,
+leaving a possible smaller final piece. There are at most
+$1+\kappa_0^{-1}$ closed pieces $J$ with disjoint interiors.
+Use both halves $J'$ of each and put $D'=D\cap J'$, $d'=|D'|$.
+Choose $0<a_0<1<A_0$ below. If
+$\lambda |J|<\max(c_*^{-1},2/a_0)$ or $\lambda d'\le1$,
+the spatial kernel bound suffices at cost
+$C_{\psi,a_0}W_{p'}(d')E_*$. On every remaining half,
+\begin{equation}\label{fm:long}
+ r\le c_*|J|,\qquad a_0\lambda|J'|\ge1,\qquad
+ W_{p'}(d')\gtrsim\lambda^{2/p'}.
+\end{equation}
+Apply Lemmas~\ref{fm:average} and \ref{fm:transfer} on $J$
+with the sign appropriate to $J'$. For fixed $K_1$ and the variable
+family of the transfer this gives, writing $\mathcal I=\mathcal I_{1/2}(J)$,
+\begin{equation}\label{fm:forcing}
+\begin{aligned}
+ \sup_{J'}\|G_{K_1}\|_2&\lesssim_\psi \|K_1\|_{C^1} E_* ,\\
+ \|\mathcal LG_{K_1}\|_{L^1_{J'}L^2}
+   &\lesssim_\psi \|K_1\|_{C^1}(\kappa_0+\mathcal I)E_* ,\\
+ P_r^\psi G&=\varrho^{-1}G_{K_{\widehat e}}+\mathcal R_G,\qquad
+ \|\mathcal R_G\|_{L^2_{J'}L^2}
+       \lesssim_\psi \sqrt r\,(\kappa_0+\sqrt{\mathcal I})E_* .
+\end{aligned}
+\end{equation}
+The fixed-profile outputs are locally $C^1$ up to the ends of $J'$
+by differentiation on compact boxes.
+
+Cut off $K_{I_4+Z_1}$ smoothly in a small cube of the sixteen entries
+of $Z_1$, unchanged near zero, and extend periodically in the parameter.
+The support in $\theta$ stays in a common box on the chosen side.
+Fourier expansion, evaluated at $Z_1=\widehat e-I_4$, gives
+\begin{equation}\label{fm:fourier}
+ K_{\widehat e}=\sum_{\nu\in\mathbb Z^{16}}z_\nu K_\nu,\qquad
+ z_\nu=\exp(ic\nu\cdot Z_1),\qquad
+ \|K_\nu\|_{C^1}\lesssim_\psi\langle\nu\rangle^{-22}
+\end{equation}
+where $c$ is $2\pi$ divided by the period and
+$\langle\nu\rangle=(1+|\nu|^2)^{1/2}$. Apply
+$(1-\Delta_{Z_1})^{11}$ for the last estimate, using the smooth
+parameter dependence in \eqref{fm:frozen}.
+With $K_*=K_{I_4}=\sum_\nu K_\nu$, $G_*=G_{K_*}$, this yields
+\[
+ \varrho^{-1}G_{K_{\widehat e}}
+    =\varrho^{-1}G_*+\sum_\nu A_\nu G_{K_\nu},\qquad
+ A_\nu=\varrho^{-1}(z_\nu-1).
+\]
+The series converges absolutely in $L^\infty_{J'}L^2$ by
+\eqref{fm:forcing}, so $\sup_{J'}\|\mathcal R_G\|_2\lesssim_\psi E_*$
+by the identity there. By \eqref{fm:slice} and the corresponding
+bound on $\widehat e$,
+\[
+ \|A_\nu\|_\infty\lesssim\min(1,\varepsilon\langle\nu\rangle),\qquad
+ [A_\nu]_{C^{1/2}_x}\lesssim\langle\nu\rangle B .
+\]
+For a coefficient $A$ and the kernel $\mathcal K_\lambda$ of
+$Q_\lambda$, the full commutator obeys
+\begin{equation}\label{fm:comm}
+\begin{aligned}
+ \|[Q_\lambda,A]U\|_\infty
+ &\le\||h|^{1/2}\mathcal K_\lambda\|_2[A]_{C^{1/2}_x}\|U\|_2
+ \lesssim\lambda[A]_{C^{1/2}_x}\|U\|_2,\\
+ \|[Q_\lambda,A]U\|_2&\lesssim\|A\|_\infty\|U\|_2 .
+\end{aligned}
+\end{equation}
+These absolute kernel estimates include cancellation from high
+frequencies to any lower output. Apply them to $A_\nu$ and
+$\varrho^{-1}$ and sum. The commutators and $Q_\lambda\mathcal R_G$
+together cost $C_\psi\lambda(\kappa_0+\sqrt{\mathcal I})E_*$ in
+$L^2_{J'}L^\infty$ and $C_\psi E_*$ in $L^\infty_{J'}L^2$.
+For the projected error we used $\lambda^{3/2}\sqrt r=\lambda$.
+For these errors the mixed Hölder inequality
+\begin{equation}\label{fm:holder}
+ \|U\|_{L^3L^6}\le\|U\|_{L^2L^\infty}^{2/3}
+                     \|U\|_{L^\infty L^2}^{1/3}
+\end{equation}
+gives $C_\psi\lambda^{2/3}E_*$. On the terms
+$A_\nu Q_\lambda G_{K_\nu}$ apply $\mathfrak S$ on $J',D'$.
+Using \eqref{fm:long} gives
+\begin{equation}\label{fm:oneleft}
+ \|Q_\lambda P_r^\psi G\|_{L^{p'}_{D'}L^{b'}}
+ \le C_\psi W_{p'}(d')(1+\varepsilon\mathfrak S)E_*
+       +C\|Q_\lambda G_*\|_{L^{p'}_{D'}L^{b'}} .
+\end{equation}
+
+\subsection{Complementary frequencies and comparison at one time}
+
+Compare $G_*$ to
+$G_{\rm fl}=\int K_*(\tau,z) G(t+r\tau,x+rz)\,d\tau\,dz$.
+The two kernels against $dR$ differ by at most
+$C_\psi \varepsilon r^{-4}{\bf1}_{|R-P|\le C_0r}$ by \eqref{fm:chord},
+$\varrho=1+O(\varepsilon)$, the frame conversions $I_4+O(\varepsilon)$ and
+$m_{K_*}=O_\psi(\varepsilon^2)$ from \eqref{fm:mass}. Hence
+$\sup_{J'}\|G_*-G_{\rm fl}\|_2\lesssim_\psi \varepsilon E_*$.
+Since $K_*$ is even in space with zero spatial integral at every time,
+Taylor expansion and two integrations by parts give
+\[
+ \left|\int e^{iz\cdot\xi}K_*(\tau,z)\,dz\right|
+ \lesssim_\psi\min(|\xi|^2,|\xi|^{-2})
+\]
+with value zero at zero. Let $\Pi$ be the sharp spatial projection
+onto $\mathcal B=\{a_0\lambda\le|\xi|\le A_0\lambda\}$.
+By Plancherel at each $\tau$ followed by integration, for $m'=1,2$,
+\begin{equation}\label{fm:tails}
+\begin{aligned}
+ \sup_{J'}\|(1-\Pi)G_*\|_2&\lesssim_\psi(\varepsilon+a_0^2+A_0^{-2})E_*,\\
+ \sup_{J'}\|(\lambda/|D_x|)^{m'}\Pi G_*\|_2
+       &\lesssim_\psi(1+\varepsilon/a_0^{m'})E_* .
+\end{aligned}
+\end{equation}
+The weighted estimate uses the cancellation on $G_{\rm fl}$ and
+the operator norm $a_0^{-m'}$ on the difference.
+
+By \eqref{fm:forcing} there is an interior $s_1\in J'$ with
+$\|d_x G_{*,{\rm sp}}(s_1)\|_2
+ \lesssim_\psi(\kappa_0+\mathcal I)E_*/|J'|$.
+For $H=G_*(s_1)$ take
+\[
+ w_1=\Pi H_0,\qquad
+ \widehat w_0(\xi)=-i{\bf1}_{\mathcal B}|\xi|^{-2}\xi^i\widehat H_i(\xi)
+\]
+extended by zero. The Euclidean projection perpendicular to $\xi$
+has squared norm
+\[
+ \|\Pi H_{\rm sp}-d_xw_0\|_2^2
+  =\int_{\mathcal B}\frac{\sum_{i<l}
+        |\widehat{(d_x H_{\rm sp})_{il}}(\xi)|^2}{|\xi|^2}\,d\xi .
+\]
+By \eqref{fm:long} this costs at most $C_\psi(\kappa_0+\mathcal I)E_*$
+before squaring, independently of $a_0,A_0$.
+
+Use Propositions~\ref{prop:comparison} and \ref{prop:dispersion}
+on the original slab $I$, with smooth input cutoff $\chi$ one
+on the rescaled band $[a_0,A_0]$. The optical scale
+$M\simeq\lambda^{1/(1+\sigma)}$ and the common eikonal anchor stay
+fixed. Prescribe $d_0=(\lambda w_0,iw_1)$ at $s_1$ by
+\eqref{opt:inverse}, assuming $\eta_*=C_\chi(\varepsilon+\delta)\le a_0^2$
+with $C_\chi\ge1$. By \eqref{fm:tails} with $m'=1,2$,
+\[
+ \|d_0\|_2+\|D_0^{-2}d_0\|_2\lesssim_\psi E_*,\qquad
+ \|f\|_2^2=\langle d_0,S_1^{-1}d_0\rangle\lesssim_\psi E_*^2 .
+\]
+Thus the two sign inputs of \eqref{opt:operators} give
+\begin{align*}
+ \|d\psi_f(s_1)-(w_1dt+d_xw_0)\|_2
+       +\|\wave\psi_f\|_{L^1_I L^2}
+     &\lesssim_\psi C_\chi(\varepsilon+\delta)E_* ,\\
+ \|d\psi_f\|_{L^{p'}_{D'}L^{b'}}
+     &\lesssim_{\psi,\chi} W_{p'}(d') E_* .
+\end{align*}
+All spatial outputs of the gradient are included. The finite
+exponent estimate uses dispersion directly, since \eqref{fm:holder}
+applied to the whole wave would retain a logarithm.
+
+The difference $R_*=G_*-d\psi_f$ is locally $C^1$ with finite
+energy on $J'$, and
+$\mathcal LR_*=\mathcal LG_*-(\wave\psi_f,0)$.
+Lemma~\ref{lem:current} from $s_1$ in both directions, together
+with \eqref{fm:forcing}, \eqref{fm:tails} and the curl estimate, gives
+\[
+ \mathcal E_{J'}(R_*)\le C_\psi\epsilon_* E_*,\qquad
+ \epsilon_*=\kappa_0+a_0^2+A_0^{-2}+\varepsilon+\delta+C_\chi(\varepsilon+\delta).
+\]
+Here $C_\psi$ is independent of both band endpoints.
+In \eqref{fm:oneleft} apply the $L^1$ kernel bound to the wave
+and the same $\mathfrak S$ to $R_*$ on $J',D'$. Use
+\eqref{fm:reproduce}, include the short pieces and add $p'$-th
+powers. There are at most $2(1+\kappa_0^{-1})$ pieces, with
+$W_{p'}(d')\le W_{p'}(|D|)$. Division and passage to the supremum give
+\[
+ \mathfrak S\le C_{\psi,a_0,A_0,\chi}\kappa_0^{-1/p'}
+          +C_\psi\kappa_0^{-1/p'}\epsilon_*\,\mathfrak S .
+\]
+Choose $\kappa_0$ so that $3C_\psi\sqrt{\kappa_0}<1/4$ for both
+pairs, then $a_0^2,A_0^{-2}\le\kappa_0$ and fix $\chi$.
+Finally decrease $\varepsilon,\delta$ to meet the hypotheses and make the
+last coefficient less than $1/2$. Initial finiteness justifies
+absorption. This proves Proposition~\ref{fm:form}.
+\end{proof}
+
+\subsection{The graph components}
+
+\begin{lemma}\label{fm:graph}
+Under the short interval assumptions above, for
+$U=\Theta$ or $\partial_i q$ with $i$ spatial, and
+$D\subset I$ measurable of measure $d$,
+\begin{equation}\label{fm:graphbound}
+\begin{aligned}
+ \|P_jU\|_{L^2_D L^\infty_x}
+    &\lesssim \varepsilon\lambda^{1/4}\sqrt{\log(1+\lambda d)},\\
+ \|P_jU\|_{L^3_D L^6_x}
+    &\lesssim \varepsilon\lambda^{-1/12}\min(1,(\lambda d)^{1/3}).
+\end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For the frame components we prove
+\begin{equation}\label{fm:frameblock}
+ \|P_j\Theta[e]\|_{L^{p'}_D L^{b'}}
+ \lesssim r^\gamma W_{p'}(d)
+          \big((1+\mathcal I_{1/2}(I))\Omega_j+b_j^*\big).
+\end{equation}
+Choose a smooth even nonnegative unit mass bump $\kappa_{\rm sp}$
+in $|z|<1/4$ and put $\psi=-\Delta\kappa_{\rm sp}$. Its symbol
+$m_\psi(\xi)=\int e^{iz\cdot\xi}\psi(z)\,dz$ is at least
+$|\xi|^2\cos(1/2)$ on $1/2\le|\xi|\le2$.
+Thus $P_j=Q_\lambda P_r^\psi$ for a fixed output profile obtained
+by dividing the annular symbol by $m_\psi$ on a neighborhood of its
+support. Apply Proposition~\ref{fm:form} with this output.
+
+When $\lambda d\le c_*^{-1}$ use Bernstein and $d_j^*\le\Omega_j$
+directly. Otherwise apply Lemma~\ref{fm:transfer} on each half $I'$.
+For $D'=D\cap I'$ with $\lambda |D'|\le1$ again use Bernstein.
+On the other halves expand the family for this $\psi$ as in
+\eqref{fm:fourier}. By \eqref{fm:return},
+\[
+ P_j \Theta_{ab}=Q_\lambda\mathcal R_{\Theta,j,ab}
+           +\sum_\nu Q_\lambda(A_{\nu,a}G_{K_\nu,b}),\qquad
+ A_{\nu,a}G=\varrho^{-1}z_\nu\,G(e_a).
+\]
+Here $\|A_{\nu,a}\|_\infty\lesssim1$ and
+$[A_{\nu,a}]_{C^{1/2}}\lesssim\langle\nu\rangle B$.
+After commuting $Q_\lambda$ through the coefficients, the main
+terms satisfy \eqref{fm:frameblock} by
+Proposition~\ref{fm:form} on $I',D'$ and \eqref{fm:ave},
+summing $\langle\nu\rangle^{-22}$.
+
+The commutators and the projected error together cost
+$Cr^\gamma\Omega_j$ in $L^\infty_{I'}L^2$ and
+$C\lambda r^\gamma\sqrt{\mathcal I_{1/2}(I)}\,\Omega_j$ in $L^2_{I'}L^\infty$.
+For the first bound on $\mathcal R_{\Theta,j}$ use the identity
+\eqref{fm:return} with \eqref{fm:ave}, and subtract $\Theta[e](P)$
+in $P_r^\psi$ using the mean zero. For the second bound use
+\eqref{fm:return} with the spatial kernel of cost $C\lambda^{3/2}$.
+For both commutator estimates use \eqref{fm:comm} and sum
+$\langle\nu\rangle^{-21}$. Thus \eqref{fm:holder} bounds the error
+in $L^3_{I'}L^6$ by $C\lambda^{2/3}r^\gamma \mathcal I_{1/2}(I)^{1/3}\Omega_j$.
+This fits \eqref{fm:frameblock} since $\lambda|D'|\ge1$.
+Adding the two half-interval powers proves the claim.
+
+Finally $U=A\Theta[e]$ with $A$ given by
+$e^a_\alpha e^b_\beta$ for $\Theta$ and
+$a_q^{-1}e^a_i e^b_\beta$ for $\partial_i q_\beta$.
+When $\lambda d\le1$ use the $H^\gamma$ bound on $U$
+and Bernstein. Otherwise use $\Omega_j\lesssim \varepsilon$ and
+$b_j^*\lesssim \varepsilon \mathcal I_{1/2}(I)$ for $A P_j\Theta[e]$.
+For the kernel $k_j$ of $P_j$, \eqref{fm:slice} gives
+\begin{equation}\label{fm:reconst}
+\begin{aligned}
+ \|[P_j,A]\Theta[e]\|_\infty
+ &\le \||z|^{1/2}k_j\|_{4/3}[A]_{C^{1/2}}\|\Theta[e]\|_4
+     \lesssim \varepsilon\lambda^{1/4} B,\\
+ \|[P_j,A]\Theta[e]\|_2
+ &\le \||z|k_j\|_1\|\partial_x A\|_4\|\Theta[e]\|_4
+     \lesssim \varepsilon^2\lambda^{-1}.
+\end{aligned}
+\end{equation}
+The second line integrates the coefficient difference along the
+segment before using Hölder. By \eqref{fm:holder} the finite
+exponent cost is $C\varepsilon^{4/3}\lambda^{-1/6}\mathcal I_{1/2}(I)^{1/3}$.
+Both commutator bounds therefore fit \eqref{fm:graphbound}.
+\end{proof}
+
+\section{Summing the intervals and recovering the initial energy}
+\label{fm:sum}
+
+\begin{proof}[Proof of Proposition~\ref{prop:priori}]
+First work in the normalized coordinates on $J$, renamed $(t,x)$
+as above, and put $\varepsilon=\sup_J\|q\|_{H^s}$,
+$\varepsilon_0=\|q(\min J)\|_{H^s}$. Assume $0<|J|\le1$.
+Fix $\sigma=11/18$ and $\alpha=(1-\sigma)/(1+\sigma)=7/29$.
+By Bernstein $B_\sigma\lesssim\|q\|_{H^{\sigma+3/2}}$, so the
+full mass $\mathcal I_{\sigma}(J)$ is finite by smooth Sobolev regularity.
+
+\subsection{Summation before energy propagation}
+
+For each $\lambda=2^j\ge2$ partition $J$ by successive masses
+$\delta\lambda^{-\alpha}$ of $(1+B_\sigma^2)\,dt$, with a possible
+smaller last piece. The partitions may depend on $j$. Each piece
+satisfies both short interval bounds and the count obeys
+\[
+ m_j\le1+\delta^{-1}\lambda^\alpha(|J|+\mathcal I_{\sigma}(J)).
+\]
+For the slope recover a spatial derivative on the annulus using
+\[
+ P_j q=\lambda^{-1}\sum_{i=1}^3 R_i(D_x/\lambda) P_j\partial_i q,
+ \qquad R_i(\xi)=-i\,\xi_i|\xi|^{-2}\chi_1(\xi)
+\]
+with $\chi_1$ smooth on a compact annulus and equal to one on the
+rescaled support. This uses uniformly integrable kernels for every
+component, including $q_{\rm t}$. Apply \eqref{fm:graphbound} with
+$D$ each whole piece and sum the second and third powers over the
+disjoint interiors. For $j=0$ use the slice estimates and Bernstein.
+We obtain for all $j\ge0$
+\begin{equation}\label{fm:massestimate}
+\begin{aligned}
+ \|P_j q\|_{L^2_J L^\infty}
+ &\lesssim \varepsilon(1+\mathcal I_{\sigma}(J))^{1/2}
+                       \sqrt{1+j}\,2^{-73j/116},\\
+ \|P_j\Theta\|_{L^3_J L^6}
+ &\lesssim \varepsilon(1+\mathcal I_{\sigma}(J))^{1/3}2^{-j/348}.
+\end{aligned}
+\end{equation}
+Indeed $3/4-\alpha/2=73/116$ and $1/12-\alpha/3=1/348$.
+Since $73/116-\sigma=19/1044>0$, Tonelli gives
+\[
+ \mathcal I_{\sigma}(J)\le C \varepsilon^2(1+\mathcal I_{\sigma}(J))
+                \sum_{j\ge0}(1+j)2^{-2(19/1044)j}.
+\]
+Decrease the bound on $\varepsilon$ so that the coefficient of $\mathcal I_{\sigma}(J)$
+is at most $1/2$. Consequently
+\begin{equation}\label{fm:smallmass}
+ \mathcal I_{1/2}(J)\le \mathcal I_{\sigma}(J)\lesssim \varepsilon^2,\qquad \mathcal I_{1/2}(J)\le1 .
+\end{equation}
+This deduction did not use the initial energy.
+
+\subsection{Two traces at the midpoint}
+
+Take the sequences \eqref{fm:sequences} on $J$.
+At the initial time $t_*= \min J$ the solved equations and slice
+multipliers give $\|\Theta[e](t_*)\|_{H^\gamma}
++\|\Theta(t_*)\|_{H^\gamma}\lesssim \varepsilon_0$.
+We have $dq=0$ and
+$\bD^\alpha q_\alpha=(1-q(U_q))\bg^{\alpha\beta}
+\partial_\alpha q_\beta=0$. Thus Lemma~\ref{lem:current} gives
+$\sup_J\|q\|_2\lesssim \varepsilon_0$. The columns
+$G_b=\Theta(\cdot,e_b)$ satisfy
+$|\mathcal LG_b|\lesssim B^2|\Theta|$ by
+\eqref{fm:codazzi} and \eqref{fm:recover}.
+Summing their currents gives a flux comparable to $\|\Theta\|_2^2$
+whose absolute derivative is bounded by $CB^2$ times that flux.
+By \eqref{fm:smallmass},
+\begin{equation}\label{fm:bottom}
+ \sup_J\|P_0q\|_2+d_0^*\lesssim \varepsilon_0 .
+\end{equation}
+
+With $\psi=-\Delta\kappa_{\rm sp}$ from Lemma~\ref{fm:graph} let
+$U_j=P_{r_j}^\psi\Theta[e]$ for $j\ge1$. Then
+\begin{equation}\label{fm:spatial}
+ \|P_j\Theta[e](t)\|_2\lesssim\|U_j(t)\|_2,\qquad
+ \sum_{j\ge1}2^{2\gamma j}\|U_j(t_*)\|_2^2\lesssim \varepsilon_0^2 .
+\end{equation}
+Use the annular lower bound for $m_\psi$ in the first estimate.
+For the second use $|m_\psi(\xi)|\lesssim\min(1,|\xi|^2)$ and
+Plancherel. Splitting at $2^j=|\xi|$ bounds
+$\sum_j2^{2\gamma j}|m_\psi(2^{-j}\xi)|^2$ by
+$C(1+|\xi|^2)^\gamma$.
+
+Take $0<\eta<1/16$ and then $\varepsilon$ sufficiently small compared to
+$\eta$. For $j\ge1$ with $8\eta r_j\le |J|$ use the thin profiles
+on the first and second closed halves $J^+,J^-$ of $J$. Set
+\[
+ F_j^\pm=\mathcal T_j[K_\eta^\pm]\Theta[e],\quad
+ H_{j,b}^\pm=(F_j^\pm)_{ab}e^a,\quad
+ R_j^\pm=\sup_{J^\pm}\|F_j^\pm-U_j\|_2,\quad
+ Z_j^\pm=\sum_b\|\mathcal L H_{j,b}^\pm\|_{L^1_{J^\pm}L^2}.
+\]
+The thin versions of \eqref{fm:avesum} and \eqref{fm:thin} give
+\[
+ \|(2^{\gamma j}Z_j^\pm)\|_{\ell^2}
+     \lesssim\eta^{-1}\varepsilon \mathcal I_{1/2}(J),\qquad
+ \|(2^{\gamma j}R_j^\pm)\|_{\ell^2}
+     \lesssim(\eta^\gamma+\varepsilon/\eta)(\mathcal E_\Theta+\varepsilon^2)
+\]
+on these indices. Write $E_j^\pm=\sup_{J^\pm}\|F_j^\pm\|_2$.
+Apply Lemma~\ref{lem:current} on $J^+$ from $t_*$ and on $J^-$
+from the midpoint $t_m$. At $t_m$ compare both traces to
+$U_j(t_m)$, retaining both errors. This yields
+\[
+ E_j^+\lesssim\|U_j(t_*)\|_2+R_j^++Z_j^+,\qquad
+ E_j^-\lesssim E_j^++R_j^++R_j^-+Z_j^- .
+\]
+Use \eqref{fm:spatial} on both halves once more.
+For the remaining $j\ge1$, $2^j |J|<8\eta$ and
+Lemma~\ref{fm:near} gives
+\[
+ 2^{\gamma j}\sup_J\|P_j(\Theta[e]-\Theta[e](t_*))\|_2
+       \lesssim |J|2^j a_j^*\lesssim\eta a_j^* .
+\]
+Together with \eqref{fm:bottom} and the initial slice bounds,
+square summation gives
+\begin{equation}\label{fm:absorb}
+ \mathcal E_\Theta\le C\varepsilon_0+C(\eta^\gamma+\varepsilon/\eta)(\mathcal E_\Theta+\varepsilon^2)
+                      +C\eta^{-1}\varepsilon \mathcal I_{1/2}(J).
+\end{equation}
+Choose $\eta$ so that $C\eta^\gamma\le1/8$, then decrease the
+threshold for $\varepsilon$ to meet the support restriction, $\varepsilon\le\eta$
+and $C\varepsilon/\eta\le1/8$. Since $\mathcal E_\Theta$ is finite, \eqref{fm:smallmass}
+and \eqref{fm:absorb} yield $\mathcal E_\Theta\lesssim \varepsilon_0+\varepsilon^2$.
+
+\subsection{All components and the original coordinates}
+
+For $\partial_\alpha q_\beta$ the coefficient multiplying $\Theta_{ab}$
+is $a_q^{-1}e^a_\alpha e^b_\beta$, and for $\Theta$ omit
+$a_q^{-1}$. Apply the second line of \eqref{fm:reconst} using
+$\sup_J\|\Theta[e]\|_4\lesssim \mathcal E_\Theta$ to get
+\[
+ 2^{\gamma j}\sup_J\|P_j(\partial q,\Theta)\|_2
+       \lesssim d_j^*+2^{-j/4}\varepsilon \mathcal E_\Theta .
+\]
+Invert a spatial derivative for $j\ge1$ and use \eqref{fm:bottom}
+at the ball. Thus
+\[
+ \varepsilon\lesssim\|q\|_{X_s(J)}
+ \lesssim \varepsilon_0+(1+\varepsilon)\mathcal E_\Theta\lesssim \varepsilon_0+\varepsilon^2 .
+\]
+Decreasing the threshold once more absorbs $\varepsilon^2$, giving
+$\varepsilon+\mathcal E_\Theta+\|q\|_{X_s(J)}+\|(\partial q,\Theta)\|_{X_\gamma(J)}
+\lesssim \varepsilon_0$. Substitution into \eqref{fm:smallmass} and
+\eqref{fm:massestimate} proves the normalized estimates.
+Both weighted spacetime sums converge geometrically up to the
+factor $\sqrt{1+j}$. Hölder in time gives
+$\int_J\|\Theta\|_6^2\,dt\le |J|^{1/3}
+(\sum_j\|P_j\Theta\|_{L^3_JL^6})^2$.
+
+Restore $y=(\tau,z)=C(t,x)$ and $r=df$ in the original coordinates.
+By \eqref{eq:normalize} we have $\varepsilon_0\lesssim E_0$ and
+$\varepsilon\lesssim\sup_{J_x}\|r\|_{H^s}$. For the return use
+$r=C^Tq\circ C$ and the two covariant matrices for
+$\partial r,\Theta_x$. Explicitly, for such a tensor of order $b_1$,
+\[
+ \|P_j^x U_x\|_{L^a_tL^b_x}
+ \lesssim \|C\|^{b_1}n_p^{-1/a}(\det D_p)^{-1/b}
+       \sum_{|k-j|\le M_0}\|P_k^z U_y\|_{L^a_\tau L^b_z},
+ \qquad M_0=2+\lceil\log_2\sqrt{1+A_1^2}\rceil .
+\]
+Indeed $|\xi|/\det D_p\le|D_p^{-T}\xi|\le|\xi|$, which gives
+this overlap also when either block is a ball. The time-dependent
+translation is isometric on each slice. Finite overlap transfers
+every displayed weight and sum, including the time suprema.
+For data at the other endpoint reflect time and the time component
+of $p$, preserving the plane bounds and all component norms.
+A singleton interval uses just the slice estimates.
+
+Choose $\varepsilon_b$ small enough for all the normalized thresholds and for
+$Q\ge Q_p/2$ by Sobolev embedding. This proves
+\eqref{fm:main}--\eqref{fm:integral}. In particular
+$E_0\le \varepsilon_b/(2C_L)$ gives $\sup_{J_x}\|r\|_{H^s}\le \varepsilon_b/2$ on any
+such existing interval.
+\end{proof}

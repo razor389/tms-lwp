@@ -1,0 +1,444 @@
+\section{Construction for general data}\label{sec:assembly}
+
+We finish the argument for Theorem~\ref{thm:cauchy}
+from Theorems~\ref{thm:pf}, \ref{thm:lgball} and
+\ref{thm:sq}. We first give a criterion on the
+initial balls. In particular the common time interval
+can be fixed before summing any higher norms.
+
+Let $s\ge7/3$, $D=(\phi_0,\phi_1)\in\cH^s$ with
+$|P|\le A$ and $Q(P)\ge q_*>0$. For $R>0$ take the
+arrays of Section~\ref{sec:square} and put
+\begin{equation}\label{eq:asdata}
+       d_{i,s}(D,R)=\|D_i\|_{\cH^s},\qquad
+       e_R(D)=\sup_i d_{i,7/3}(D,R).
+\end{equation}
+
+\begin{theorem}[An interval from local data]\label{thm:as}
+There exists $\delta=\delta(A,q_*)>0$ such that
+\begin{equation}\label{eq:asthreshold}
+                         e_R(D)\le\delta
+\end{equation}
+suffices for existence on $I_R=[-R,R]$ with
+\eqref{eq:regularity}. The solution is unique in the
+local distributional class of Theorem~\ref{thm:cauchy}.
+The map into the three spaces in \eqref{eq:regularity}
+is defined and continuous on an open $\cH^s$
+neighborhood of $D$ on the same interval, with
+the same lower bound $q_*/2$.
+\end{theorem}
+
+The ball size $R$ is constant across the lattice.
+Throughout the construction constants can depend on
+the fixed cutoffs and on $A,q_*$. The threshold is
+independent of $s$ and of the global height norm.
+
+\subsection{An equivalent test without a lattice}\label{sec:asballs}
+
+For $B=B(y,6R)$ define
+\begin{equation}\label{eq:asballs}
+ \mathcal A_R(P)=\sup_y
+  \big(\|\partial_x P\|_{L^2(B)}^2+
+                  R^{2/3}[\partial_x P]_{1/3,B}^2\big)^{1/2}.
+\end{equation}
+Then
+\begin{equation}\label{eq:ascompare}
+      e_R(D)\simeq\mathcal A_R(P)
+               \lesssim R^{1/3}\|P\|_{\dot H^{4/3}}.
+\end{equation}
+The upper bounds follow from \eqref{eq:lgslice}
+and \eqref{eq:lgscale}. For the other direction,
+on the rescaled plane the field $\partial_z W$
+on $B(b,6)$ equals the restriction of
+\[
+ \sum_{|j-b|\le8}\lambda(\cdot-j)
+      (\partial_z D_{j,1},\partial_z^2 D_{j,0})(\cdot-j)
+\]
+by \eqref{eq:sqreverse}. The sum has $H^{1/3}$ norm
+bounded by $C e_R(D)$, uniformly for all real centers
+$b\in\mathbb R^2$. Its global difference integral
+controls the one on $B(b,6)$. Undo the change of
+variables by the first equality of \eqref{eq:lgscale}.
+This proves \eqref{eq:ascompare}.
+
+The supremum in \eqref{eq:asballs} controls the smallness
+needed on individual balls. A distinct quantity,
+$\mathcal K_s(R,P)$ from \eqref{eq:sqweight}, bounds
+the square sum needed for global regularity. Even for
+small $e_R(D)$ the latter quantity can be large, for
+instance by taking many distant copies of one
+nonzero small compactly supported pair.
+
+\subsection{A common margin for all the patches}\label{sec:asplanes}
+
+Use the plane family $A_1=A+1$, $q_1=q_*/2$ in
+Section~\ref{sec:physicalflow}. At fixed $R$, by
+\eqref{eq:sqreconstruct} and Sobolev embedding there
+is an open neighborhood of the original data where
+\begin{equation}\label{eq:asroom}
+   \|P\|_\infty<A+1/4,\quad \inf Q(P)>7q_*/8,\quad e_R(D)<2\delta .
+\end{equation}
+Here and in the construction we use the same symbols
+for the data in this neighborhood. Choose $K\ge1$
+bounding both $E_{4/3}(D_i)/d_{i,7/3}$ for nonzero
+data and the constant from \eqref{eq:pflow} with
+spatial embedding for the supremum of the perturbation
+slope in terms of $d_{i,7/3}$. Choose $\delta$ so that
+\begin{equation}\label{eq:asslack}
+  2K\delta<\min(c_0,1/4),\qquad
+       (2A_1+2K\delta)2K\delta\le q_*/8 .
+\end{equation}
+Use $c_0$ from the smaller set in
+Section~\ref{sec:pfrestart}. Only the order $7/3$
+is used to make these choices.
+
+Take $F_i[\sigma]=\mathcal P_\sigma^{p_i}D_i$ and
+write, in local spatial coordinates $z$,
+\begin{equation}\label{eq:asplane}
+    U_i(\sigma,z)=h_i+p_{i,0}\sigma+
+                      p_{i,{\rm sp}}\cdot z+F_i(\sigma,z) .
+\end{equation}
+Every $U_i$ is a solution for $|\sigma|\le1$.
+Since $|dF_i|\le 2K\delta$ and
+$|Q(p_i+dF_i)-Q(p_i)|\le(2A_1+|dF_i|)|dF_i|$,
+\begin{equation}\label{eq:asmargin}
+            |dU_i|\le A+1/2,\qquad Q(dU_i)\ge3q_*/4 .
+\end{equation}
+
+\subsection{Agreement on the overlaps}\label{sec:asoverlap}
+
+On $B(i,4)$ the ordinary pair of $U_i(0,\cdot-i)$,
+including the time derivative at zero, agrees with
+$(f,v)$ by \eqref{eq:sqremainders}. For any
+$y\in B(i,3)\cap B(j,3)$ take
+\[
+       1<r<\min(4-|y-i|,4-|y-j|).
+\]
+The two data sets in the common variable agree on
+$B(y,r)$. By Theorem~\ref{thm:lgball} the two solutions
+agree at $y$ throughout $[-1,1]$, including the faces.
+This compares the full graphs, with possibly different
+plane slopes and height constants. We can therefore put
+\begin{equation}\label{eq:asglue}
+ U(\sigma,y)=U_i(\sigma,y-i)\qquad (y\in B(i,3)).
+\end{equation}
+The heights and the full slopes agree locally. In
+particular \eqref{eq:asmargin} holds for $U$.
+
+For a smooth test compactly supported in the open
+slab use the partition $\lambda$ of
+Section~\ref{sec:sqhigh}. Test each translated graph
+against the product of the test with $\lambda(\cdot-i)$.
+There are finitely many terms. On overlaps all current
+densities are $\mathcal J(dU)$, so the terms with
+a derivative on the partition sum to zero. This proves
+the divergence equation globally. Now set
+\begin{equation}\label{eq:asphysical}
+       \phi(t,x)=R\,U(t/R,x/R).
+\end{equation}
+The slope is unchanged at corresponding points.
+The weak pairing acquires the factor $R^2$ as in
+\eqref{eq:lgweak}, and the ordinary traces at zero
+are precisely $D$. The construction has used no
+equation for a cutoff applied to an evolved graph.
+
+\subsection{Summing the solutions and their derivatives}\label{sec:assum}
+
+By \eqref{eq:pflow} at order $s$ and integration of
+the velocity for the $L^2$ norm of the height,
+\begin{equation}\label{eq:assum}
+ \|F_i\|_{X^s}\lesssim_s d_{i,s}(D,R),\qquad
+ \sum_i\|F_i\|_{X^s}^2\lesssim_s\mathcal K_s(R,P)^2 .
+\end{equation}
+Here \eqref{eq:sqpath} takes the supremum over the
+entire unit interval inside each summand, before the
+sum. The same bound with the corresponding partial
+sum of the data norms holds on every subset of indices.
+
+Fix $\zeta_0\in C_c^\infty(B_3)$ equal to one near the
+support of $\lambda$. For $H_i=\zeta_0 U_i$,
+\[
+ \|H_i\|_{X^s}\lesssim_s
+                   |h_i|+|p_i|+d_{i,s}(D,R).
+\]
+This is square summable by \eqref{eq:sqreconstruct}.
+Consequently $U=S_\lambda H$ belongs to $X^s$ by
+\eqref{eq:sqtime}. The series for both time derivatives
+converge in their respective continuous path spaces.
+From \eqref{eq:squnits}, for $j=0,1,2$,
+\begin{equation}\label{eq:asscale}
+\begin{aligned}
+ &\sup_{t\in I_R}\|\langle R D_x\rangle^{s-j}
+                           \partial_t^j\phi(t)\|_2\\
+ &\qquad\lesssim_s R^{2-j}
+          \left(\sum_i(|h_i|^2+|p_i|^2+d_{i,s}^2)\right)^{1/2}.
+\end{aligned}
+\end{equation}
+This proves the global membership in
+\eqref{eq:regularity}, including continuity of the
+ordinary acceleration. For this conclusion $R$ is
+fixed, possibly very small.
+
+\subsection{Estimates independent of the affine pieces}\label{sec:asincrement}
+
+For derivatives of the slope we can remove both
+affine samples from the right side. By local agreement
+in \eqref{eq:asglue} the following are exact identities
+of distributions at each time,
+\begin{equation}\label{eq:asincrement}
+\begin{aligned}
+  dU(\sigma)-W
+      &=S_\lambda\big((dF_i(\sigma)-dF_i(0))_i\big),\\
+  \partial dU(\sigma)&=S_\lambda\big((\partial dF_i(\sigma))_i\big).
+\end{aligned}
+\end{equation}
+Indeed on each support one first differentiates the
+local equality of heights. The initial slope on that
+support equals $p_i+dF_i(0)$ in the local variables.
+The second row also holds for the time derivatives
+by continuity through the faces.
+
+By \eqref{eq:sqtime} and \eqref{eq:assum} the first
+row in $C(I,H^{s-1})$ and the second in $C(I,H^{s-2})$
+are bounded by $C_s\mathcal K_s(R,P)$. Thus
+\begin{equation}\label{eq:asestimate}
+\begin{aligned}
+ \sup_{t\in I_R}\big(&R^{-1}
+   \|\langle R D_x\rangle^{s-1}(d\phi(t)-P)\|_2\\
+ &+\|\langle R D_x\rangle^{s-2}\partial d\phi(t)\|_2\big)
+                \lesssim_s\mathcal K_s(R,P).
+\end{aligned}
+\end{equation}
+The time derivative in the slope is the physical one
+before and after dilation. The distinct factors follow
+from \eqref{eq:sqhessian} and the spatial Jacobian.
+In particular the ordinary $H^{s-1}$ norm of the
+increment costs at most $C_s(R+R^{2-s})\mathcal K_s(R,P)$.
+This last bound can be expensive on slowly varying data
+when $R$ is small.
+
+\subsection{Uniqueness in the distributional class}\label{sec:asunique}
+
+Let $\widetilde\phi$ be a competitor on $I_R$ in the
+class of Theorem~\ref{thm:cauchy} with the same data.
+Theorem~\ref{thm:pht} gives canonical weakly continuous
+top traces and strong lower traces locally in space,
+including the initial and terminal slices. No strong
+continuity at order $7/3$ is assumed for the competitor.
+
+For any $x_*$ use Theorem~\ref{thm:lgball} with the
+constructed graph first, initial ball $B(x_*,2R)$
+and duration $R$, in both time directions. The first
+graph is strict by \eqref{eq:asmargin}, and both are
+defined near each compact subcone up to its time faces.
+Consequently
+\begin{equation}\label{eq:asunique}
+        \widetilde\phi[t]=\phi[t]\quad
+                   \text{on }B(x_*,R),\qquad |t|\le R .
+\end{equation}
+The center was arbitrary. This proves uniqueness.
+The same argument applies on the common interval
+of any two constructions from the same data, by
+taking a shorter duration. In particular the local
+cutoffs, the scale within its admissible range and
+the chosen order of construction do not affect the
+solution there.
+
+This comparison used the regularity and margin of
+the constructed graph. It required no estimate of
+the current of the competitor on the time faces.
+The propagation statement for two local solutions
+on a prescribed ball was proved in
+Theorem~\ref{thm:lgball}.
+
+\subsection{The infinite family when the data vary}\label{sec:astails}
+
+Take $D^{(n)}\to D$ in $\cH^s$ within the open set
+\eqref{eq:asroom}. Keep $R$ fixed. By
+\eqref{eq:sqreconstruct} on differences, the arrays
+\[
+       (h_i^{(n)},p_i^{(n)},D_i^{(n)})_i
+        \longrightarrow (h_i,p_i,D_i)_i
+\]
+converge strongly in $\ell^2$ with component norms
+$|\cdot|,|\cdot|,\|\cdot\|_{\cH^s}$. Write $b_i$
+for the sum of these three norms at $i$, and
+$b_i^{(n)}$ for the corresponding sum for $D^{(n)}$.
+For a finite set $E\subset\mathbb Z^2$, by
+\eqref{eq:assum} the localized graphs satisfy
+\begin{equation}\label{eq:astails}
+\begin{aligned}
+ \sum_{i\notin E}\|H_i^{(n)}-H_i\|_{X^s}^2
+    &\lesssim_s\sum_{i\notin E}b_i^2+
+               \|b^{(n)}-b\|_{\ell^2}^2 .
+\end{aligned}
+\end{equation}
+First choose $E$ so that the first term is arbitrarily
+small. The second tends to zero. Boundedness alone
+would allow a single large patch to escape to infinity
+by translations.
+
+On $E$ apply the joint continuity in the data and
+the plane of Section~\ref{sec:pfjoint}. All data lie
+in the smaller set by \eqref{eq:asslack}. This gives
+convergence of the localized graphs in $X^s$ at each
+of finitely many sites, including the acceleration.
+Together with \eqref{eq:astails} it gives convergence
+in $\ell^2 X^s$. Synthesize by \eqref{eq:sqtime} and
+return by \eqref{eq:squnits}. This proves continuity
+in \eqref{eq:regularity} at each point of the open
+set. No uniform modulus of top order continuity
+on a ball was used.
+
+\subsection{The common interval in the Cauchy theorem}\label{sec:ascauchy}
+
+One can also verify convergence on each fixed patch
+using just the fixed plane continuity in
+Theorem~\ref{thm:pf}. Keep the limiting $h_i,p_i$
+and use the data
+\[
+       Y_i^{(n)}
+         = D_i+\big(\chi T_i(f^{(n)}-f),\chi T_i(v^{(n)}-v)\big).
+\]
+These converge in $\cH^s$ and are eventually admissible
+by the strict slack. At the fixed plane the full
+initial pairs agree on $B_4$ with those of
+$U_i^{(n)}$. Theorem~\ref{thm:lgball} identifies their
+solutions on $B_3$ up to both faces. This suffices for
+$H_i^{(n)}$ since $\zeta_0$ is supported there.
+The argument avoids any estimate of the value of a
+slope difference at a point in a low norm.
+
+This completes Theorem~\ref{thm:as}. Under \eqref{eq:data}
+take $0<c=c(A,q_*)\le1$ so small that $C c^{1/3}\le\delta$
+in \eqref{eq:ascompare}. Then
+\begin{equation}\label{eq:ascauchy}
+ R=c(1+M)^{-3}
+       \quad\Longrightarrow\quad
+ e_R(D)\le C c^{1/3}\frac{M}{1+M}\le\delta .
+\end{equation}
+The same choice works for every $s\ge7/3$. With the
+trace and comparison results already cited this
+proves Theorem~\ref{thm:cauchy} under the preceding
+estimates, in particular at $s=19/8$ and $s=7/3$.
+When $M>0$ we can also take $R=cM^{-3}$, since the
+criterion allows arbitrary positive $R$. At $M=0$
+the Sobolev data have zero slope and zero height.
+
+The continuity just proved is at the data in the
+ordinary top spaces. The uniform quantitative bounds
+of Proposition~\ref{prop:stability} do not follow
+from that continuity.
+
+\subsection{The local norms on later slices}\label{sec:asprop}
+
+The square sum also has a local propagation property.
+At time $t$ repeat \eqref{eq:sqdata} on $\phi[t]$,
+including the new average and the new sampled slope.
+Put $d_{i,s}(t)=d_{i,s}(\phi[t],R)$ for these data.
+
+\begin{proposition}[Propagation between patches]\label{prop:asprop}
+After reducing $\delta(A,q_*)$ in Theorem~\ref{thm:as},
+for every $t\in I_R$ and $i\in\mathbb Z^2$,
+\begin{equation}\label{eq:asprop}
+ \sup_{t'\in I_R} d_{i,s}(t')
+   \lesssim_s\left(\sum_{|j-i|\le16}d_{j,s}(t)^2\right)^{1/2}.
+\end{equation}
+Consequently for any $t,t'\in I_R$,
+\begin{equation}\label{eq:aspropglobal}
+ \mathcal K_s(R,d\phi(t'))\simeq_s\mathcal K_s(R,d\phi(t)),
+ \qquad e_R(\phi[t'])\simeq e_R(\phi[t]) .
+\end{equation}
+\end{proposition}
+
+First start at zero. In rescaled units let
+$W_\sigma=dU(\sigma)$. On $B(i,6)$ the spatial
+derivative $\partial_y W_\sigma$ equals
+\[
+       \sum_{|j-i|\le8}\lambda(\cdot-j)
+                     (\partial_z dF_j)(\sigma,\cdot-j).
+\]
+Indeed use the spatial rows of \eqref{eq:asincrement}.
+The right side gives an extension whose $H^{s-2}$
+norm is bounded by $C_s(\sum_{|j-i|\le8}d_{j,s}(0)^2)^{1/2}$
+by \eqref{eq:assum}. Apply \eqref{eq:sqlocal} with
+the outer cutoff supported in $B_6$ and take the
+supremum over $\sigma$. This yields \eqref{eq:asprop}
+from zero with radius eight.
+
+\subsection{Starting the estimate at another time}\label{sec:asrestart}
+
+At $s=7/3$ the last bound gives
+\[
+     \sup_{t\in I_R}e_R(\phi[t])\le C e_R(D) .
+\]
+Reduce $\delta$ so that this makes each new cutoff
+pair admissible for Theorem~\ref{thm:pf} in the
+same plane family. This uses the already proved
+estimate from zero at just the lowest order and
+the margin \eqref{eq:asmargin}. The reduction is
+independent of $s$.
+
+For $t\in I_R$ apply the small construction at every
+new center with this time as origin. The new local
+graphs have initial pairs agreeing with $\phi[t]$ on
+the rescaled balls of radius four. Theorem~\ref{thm:lgball}
+therefore identifies their full heights with $\phi$
+on the balls of radius three for the entire common
+segment $t'\in I_R$, $|t'-t|\le R$. Apply the same
+derivative calculation there. It gives
+\begin{equation}\label{eq:asrestart}
+ \sup_{t'\in I_R,\ |t'-t|\le R} d_{i,s}(t')^2
+           \lesssim_s\sum_{|j-i|\le8}d_{j,s}(t)^2 .
+\end{equation}
+In particular one can reach zero. Now apply the
+estimate from zero to all of $I_R$ and use finite
+multiplicity in the double sum. This gives radius
+sixteen even for opposite time faces. A single
+restart across $2R$ would exceed the unit interval
+of the small flow.
+
+Take the sum over $i$ in the squared bound or the
+supremum at the lowest order, and exchange $t,t'$
+for the other direction. Use Theorem~\ref{thm:sq}
+to obtain \eqref{eq:aspropglobal}. This proves
+Proposition~\ref{prop:asprop}. With the reduced
+$\delta$ reduce $c$ accordingly in \eqref{eq:ascauchy}.
+
+\subsection{The next comparison for distinct data}\label{sec:asnext}
+
+Take two data sets with the bounds \eqref{eq:data},
+using the same $R$ of \eqref{eq:ascauchy}. Write
+$\Delta$ for their difference, $U,\widetilde U$ for
+the solutions in the rescaled variables, and use
+$\lambda$ from Section~\ref{sec:sqhigh}. Fix a smooth
+cutoff $\zeta$ supported compactly in $B_6$, equal
+to one near $\overline B_5$. For $0\le b\le1$ set
+\begin{equation}\label{eq:asinput}
+        a_{i,b}=\|(\zeta T_i\Delta f,\zeta T_i\Delta v)\|_{\cH^b}.
+\end{equation}
+The next estimates to establish uniformly on a
+single patch are
+\begin{equation}\label{eq:asnext}
+\begin{aligned}
+ \sup_{|\sigma|\le1}\|\lambda T_i\Delta U[\sigma]\|_{\cH^b}
+                                  &\lesssim_b a_{i,b},\\
+ h^{-1/20}\|\lambda T_i\Delta U\|_{S(J)}
+ +h^{-3/56}\|\lambda T_i\Delta U\|_{S_0(J)}
+                                  &\lesssim a_{i,1/2}
+\end{aligned}
+\end{equation}
+for every interval $J\subset[-1,1]$ of length
+$0<h\le1$. These would give \eqref{eq:scaled}
+after summation and dilation.
+
+The data can have different plane centers on every
+patch. The estimate for point samples in
+Section~\ref{sec:sqlocal} uses $s>2$. It cannot be
+applied at the orders in \eqref{eq:asinput}. The
+averaged slopes can still be tested at these orders,
+including $b=0$. One has to compare solutions near
+a common plane when this is possible and account
+for separated planes without assuming a timelike
+segment between them. The passage to the ordinary
+weights in \eqref{eq:ordinary} is a further question.

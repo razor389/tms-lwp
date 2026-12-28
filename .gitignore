@@ -1,0 +1,14 @@
+sources/cache/
+__pycache__/
+*.py[cod]
+.DS_Store
+tex/*.aux
+tex/*.fls
+tex/*.out
+tex/*.bbl
+tex/*.blg
+tex/*.fdb_latexmk
+tex/*.log
+tex/*.synctex.gz
+tex/.preview/
+tex/*.toc

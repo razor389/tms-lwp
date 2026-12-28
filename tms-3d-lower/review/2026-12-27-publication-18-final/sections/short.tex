@@ -1,0 +1,350 @@
+\section{Smoothing errors and short smooth evolutions}\label{sec:short}
+
+We now prepare the uniqueness argument for a competitor with
+only the local slope bound in Theorem~\ref{thm:flow}.
+We will smooth its traces in space and compare the exact smooth
+solutions issued from them, always toward a common observation
+time. Two estimates are needed. First, the smoothed path must
+satisfy the equation up to a sufficiently small error. Second,
+the cost of comparison of the smooth solutions must be uniform
+on a time interval long enough to limit the number of restarts.
+We prove both estimates at slope order $5/3$.
+
+\subsection{The error of interior smoothing}\label{subsec:interior-error}
+
+Work in the physical chart $X=(\tau,z)$. Put
+$H_{\rm ph}(P)=(m+P\otimes P)^{-1}$ and let $\mathsf A^i(P)$ be
+the first matrix in \eqref{eq:smooth-matrices} with $H_v$
+replaced by $H_{\rm ph}(P)$. Lemma~\ref{lem:trace} gives
+\begin{equation}\label{eq:physical-system}
+ \partial_\tau P=\mathcal F(P),\qquad
+ \mathcal F(P)=\mathsf A^i(P)\partial_{z^i}P .
+\end{equation}
+Here we only solve for the time derivative. No positivity of
+the physical spatial block of $H_{\rm ph}$ is required.
+The denominator $-H_{\rm ph}^{00}=(1+|P'|^2)/Q(P)$ is positive.
+For $|p|\le A_1$, $Q_p\ge q_1$ all fixed coefficient derivatives
+are uniformly bounded in a uniform neighborhood of $p$.
+Moreover $|d\mathsf A^i(P)|\lesssim |P|$ there by the inverse
+metric formula.
+
+For $j\ge2$ put $\eta=2^{-j}$. Let $S$ be convolution in $z$
+by $\eta^{-3}\kappa(z/\eta)$, with $\kappa$ smooth, nonnegative,
+supported in the unit ball and of integral one. Constants below
+allow this fixed profile. We need compact support to preserve
+coincidence of data on slightly smaller balls.
+
+\begin{lemma}\label{lem:interior-error}
+For $V\in H^{5/3}(\mathbb R^3)$ with $e=\|V\|_{H^{5/3}}$
+sufficiently small, put $f_j=S\mathcal F(p+V)-\mathcal F(p+SV)$.
+Only the first row can be nonzero, and
+\begin{equation}\label{eq:interior-error}
+ \|f_j\|_2\lesssim (|p|+e)e^2\eta^{5/6},\qquad
+ \|f_j\|_{\dot H^{-1}}\lesssim (|p|+e)e^2\eta^{11/6}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The spatial rows are the mixed curls. For brackets denoting
+averaging over the translation $y$ with the smoothing kernel,
+set $V_y=V(z-y)$, $Z=p+SV(z)$, $\delta_y=V_y-SV(z)$.
+All arguments stay in the indicated neighborhood by Sobolev
+embedding. Taylor expansion and $\langle\delta_y\rangle=0$
+give, with $\partial_i=\partial_{z^i}$,
+\begin{equation}\label{eq:smoothing-covariance}
+ \begin{aligned}
+ f_j&=\left\langle d\mathsf A^i(Z)[\delta_y]\,
+                           \partial_i\delta_y\right\rangle+F_*,\\
+ |F_*|&\lesssim \left\langle|\delta_y|^2|\partial_z V_y|\right\rangle .
+ \end{aligned}
+\end{equation}
+Indeed the linear term multiplying $\partial_i SV$ averages
+to zero.
+
+Write $m_k=\min(1,\mu_k\eta)$. For $|y|\le\eta$ the difference
+$P_k\delta_y$ has $L^2$ norm bounded by
+$C m_k\|P_kV\|_2$ by translation on the block. The geometric
+sum $\sum_{k\ge0}m_k\mu_k^{-b}\lesssim_b\eta^b$ for $0<b<1$
+and Bernstein give
+\begin{equation}\label{eq:smoothing-sizes}
+ \begin{aligned}
+ \|\delta_y\|_\infty&\lesssim e\eta^{1/6},&
+ \sum_{k\ge0}\|P_k\delta_y\|_4&\lesssim e\eta^{11/12},\\
+ \|\partial_z\delta_y\|_2+\|\delta_y\|_6&\lesssim e\eta^{2/3},&
+ \|\partial_z V\|_3&\lesssim e .
+ \end{aligned}
+\end{equation}
+The bound on $\partial_z V$ uses the gain $\mu_k^{-1/6}$ on each block.
+Use $L^\infty,L^2$ on the covariance and $L^\infty,L^6,L^3$
+on the remainder. This gives the first estimate in
+\eqref{eq:interior-error}.
+
+For the negative norm estimate use $L^4,L^4,L^3$ on $F_*$ and
+$L^{6/5}\subset\dot H^{-1}$ by duality. The coefficient
+$d\mathsf A^i(Z)$ has $L^\infty$ norm at most $C(|p|+e)$ and
+its spatial gradient costs $Ce$ in $L^3$. It therefore multiplies
+$\dot H^{-1}$ at cost $C(|p|+e)$ by the product rule on tests
+and \eqref{eq:slice-six}. We may estimate the products of
+components of $\delta_y$ and $\partial_i\delta_y$ first.
+
+Take two inputs $k\le l$. If the derivative falls on the upper
+input, write the term as the derivative of the product minus
+the product with derivative on the lower input. Total derivatives
+cost at most the $L^2$ norms of the products, summing to
+$Ce^2\eta^{11/6}$ by the $L^4$ sum in \eqref{eq:smoothing-sizes}.
+With the lower input differentiated, use $L^2,L^3$ to bound
+the $L^{6/5}$ norm by
+\begin{equation}\label{eq:smoothing-returns}
+ C e^2 m_k m_l \mu_k^{-2/3}\mu_l^{-7/6}.
+\end{equation}
+After division by $e^2\eta^{11/6}$ the numerical bound for
+$e>0$ is a constant times
+\[
+ \begin{cases}
+  2^{-(j-l)/6-(l-k)/3},&l\le j,\\
+  2^{-|j-k|/3-7(l-j)/6},&l>j .
+ \end{cases}
+\]
+Both sums are bounded uniformly, including $k=0$. Finite block
+approximation and absolute summability justify the product
+calculation. This includes every output frequency without any
+flatness assumption on the Fourier multiplier of $S$.
+\end{proof}
+
+Suppose $P$ is as in Lemma~\ref{lem:trace}. At a given time
+let $p+V$ agree with $P$ on a ball, with $V$ as above. On the
+ball reduced by $\eta$ the smoothed local slope $SP$ satisfies
+\begin{equation}\label{eq:interior-path}
+ \partial_\tau(SP)-\mathcal F(SP)=f_j
+\end{equation}
+at that time. Indeed \eqref{eq:physical-system} holds in
+local $L^2$ and smoothing gives a continuously differentiable
+path there with every spatial derivative, up to included faces.
+The extension is used on the right only at this one time.
+In particular no time derivative of the extension is required.
+
+\subsection{The frequencies needed for comparison}\label{subsec:window}
+
+The negative norm gains one power of the smoothing scale.
+To see how much of a trace can be recovered with this accuracy,
+put $d_l^*(v)=\mu_l^{5/3}\|P_lv\|_2$. Even at $l=0$,
+$d_l^*(v)\lesssim\mu_l^{8/3}\|v\|_{\dot H^{-1}}$ by support.
+Choose fixed numbers
+\begin{equation}\label{eq:short-gaps}
+ 16/9<\theta<11/6,\qquad
+ 2/3<\sigma_0<\sigma_1<3\theta/8,\qquad 1<\sigma_2<3\sigma_0/2 .
+\end{equation}
+For example, one can take
+$(\theta,\sigma_0,\sigma_1,\sigma_2)=(9/5,67/100,84/125,401/400)$.
+The strict upper bound on $\theta$ leaves room for iteration
+with a large fixed comparison constant on a sufficiently short
+time interval. A difference of size at most $2^{-\theta j}$
+in the negative norm then satisfies
+\begin{equation}\label{eq:short-recovery}
+ \sup_{l\le\sigma_1j}\sqrt{1+l}\,d_l^*(v)
+ \lesssim \sqrt{1+j}\,2^{(8\sigma_1/3-\theta)j}=o(1).
+\end{equation}
+The lower bound $16/9$ ensures that the recovered range extends
+past $2j/3$. This is where the coarse indices of the fixed
+partition in Section~\ref{sec:counting} will enter.
+
+For $j\ge2$ set $h_j=(1+j)^{-1}$ and $x_+=\max(x,0)$.
+The trace norm below measures the frequencies needed for the
+short evolution. The middle weight will supply the logarithmic
+factor at the coarse indices of \eqref{eq:count-rough}.
+\begin{equation}\label{eq:short-window}
+ \begin{aligned}
+ \omega_{jl}&=\max\big(1,\sqrt{1+l}\,2^{-(l-\sigma_0j)_+/32},
+                                  2^{(l-j)_+/32}\big),\\
+ \mathcal Y_j(v)&=\|v\|_{H^{5/3}}+\sup_{l\ge0}\omega_{jl}d_l^*(v).
+ \end{aligned}
+\end{equation}
+The middle weight is uniformly bounded past $\sigma_1j$.
+The last weight accounts for returns above the smoothing frequency.
+For a smoothed trace $SV$,
+\[
+ \|SV\|_{H^{5/3}}+2^{-j/32}\|SV\|_{H^{5/3+1/32}}
+    \lesssim\|V\|_{H^{5/3}}
+\]
+by rapid decay of the multiplier. This controls the first and
+last weights. For the middle one, \eqref{eq:short-recovery}
+will allow us to transfer control from the reference solution
+to the competitor.
+
+\begin{proposition}\label{prop:short}
+In \eqref{eq:chart} let $v=(F_1,\partial_x F_0)$ be a smooth
+compatible trace as in \eqref{eq:smooth-data}. There are
+$c>0$ and $C\ge1$, independent of $j$ and all higher norms,
+such that for $\mathcal Y_j(v)\le c$ there is a unique smooth solution
+on $I_j=[-h_j,h_j]$ with $q=dF\in C(I_j,H^\infty)$ and
+$Q(P(q))\ge3Q_p/4$. It satisfies
+\begin{equation}\label{eq:short-flow}
+ \sup_{I_j} \mathcal Y_j(q(t))+\mathcal I(q,I_j)^{1/2}\le C \mathcal Y_j(v) .
+\end{equation}
+For two such traces at the same plane
+\begin{equation}\label{eq:short-paths}
+ \sup_{I_j}\|q^1(t)-q^0(t)\|_{\mathcal H}
+   \le C\|v^1-v^0\|_{\mathcal H},\qquad
+ \mathcal H=L^2,\ \dot H^{-1},
+\end{equation}
+assuming finiteness on the initial difference. Constants may
+also depend on \eqref{eq:short-gaps}.
+\end{proposition}
+
+\begin{proof}
+\textbf{Propagation on an existing interval.}
+Use Lemma~\ref{lem:local-construction} from zero. On any existing
+closed segment $K$ from zero in either direction of length
+$0<h\le h_j$, assume temporarily \eqref{eq:count-temporary}
+with $J=K$, $r=5/3$ and $\gamma=2/3$. Use $c_l=c_l(K)$,
+$X_l$ and $X=\sum_l X_l$ from \eqref{eq:count-mass}.
+By \eqref{eq:count-envelope} and \eqref{eq:envelope-outline},
+\begin{equation}\label{eq:short-propagation}
+ \begin{aligned}
+ \sup_K d_l^*(q(t))&\le c_l,\qquad
+ c_l^2\lesssim\sum_{n\ge0}2^{-|n-l|/4}d_n^*(v)^2,\\
+ E+\|c\|_{\ell^2}&\lesssim\|v\|_{H^{5/3}} .
+ \end{aligned}
+\end{equation}
+The first inequality uses the $l$th summand of $\mathfrak D_l$.
+Apply the trace weights only after this propagation. Since
+\[
+ \omega_{jl}/\omega_{jn}\le
+       \sqrt{1+|l-n|}\,2^{|l-n|/32},
+\]
+we obtain $\sup_l\omega_{jl}c_l\lesssim \mathcal Y_j(v)$ by summing
+$(1+|l-n|)2^{-3|l-n|/16}$.
+
+\textbf{A bound on the coarse indices.}
+Use \eqref{eq:count-rough} and \eqref{eq:count-local-mass}
+with $k_l=\lfloor 2l/3\rfloor$. Thus for $l\ge0$
+\begin{equation}\label{eq:short-count}
+ \begin{aligned}
+ X_l&\lesssim c_l^2(1+l)
+           \big(2^{-l/3}+h+\mathcal J_{k_l}(K)\big),\\
+ \mathcal J_{k_l}(K)&\lesssim\sum_{n\ge0}2^{-|n-k_l|/2}X_n .
+ \end{aligned}
+\end{equation}
+Here the projected estimate includes both propagation signs.
+For the ball the first line follows directly from Bernstein.
+Set $Y=\max_{0\le n\le\sigma_0j}(1+n)X_n$.
+For $l\le\sigma_2j$ the distance from $k_l$ to the upper
+boundary $\sigma_0j$ is at least $(\sigma_0-2\sigma_2/3)j$.
+Hence
+\[
+ \mathcal J_{k_l}(K)\lesssim \frac{Y}{1+l}
+       +2^{-(\sigma_0-2\sigma_2/3)j/2}X .
+\]
+Indeed on $n\le\sigma_0j$ use
+$1+l\lesssim(1+n)(1+|n-k_l|)$, then use the full mass on the
+remaining indices. Both $(1+l)h$ and the exponential multiplied
+by $1+l$ are bounded on this range. With $X\le1$ this yields
+\[
+ X_l\lesssim c_l^2(1+Y)\quad(l\le\sigma_2j),\qquad
+ Y\lesssim \mathcal Y_j(v)^2(1+Y).
+\]
+For the last bound we used $\omega_{jl}\ge\sqrt{1+l}$ through
+$\sigma_0j$. Absorb for small $\mathcal Y_j(v)$, then sum the first
+bound by \eqref{eq:short-propagation}.
+
+For $l>\sigma_2j$ we have $\mathcal J_{k_l}\lesssim X\le1$
+and $c_l^2\lesssim \mathcal Y_j(v)^2 2^{-(l-j)/16}$. Thus
+\[
+ \sum_{l>\sigma_2j} X_l
+ \lesssim \mathcal Y_j(v)^2(1+j)2^{-(\sigma_2-1)j/16}
+ \lesssim \mathcal Y_j(v)^2 .
+\]
+This retains all frequencies above $j$. Together these bounds
+give \eqref{eq:short-flow} on $K$. Choosing the trace radius
+sufficiently small improves both temporary bounds by a factor
+of at least two and keeps the slope within the ball for
+Lemma~\ref{lem:local-construction}, with room to restart.
+The two quantities in \eqref{eq:count-temporary} are continuous
+in the moving face on compact smooth intervals by the high
+Sobolev bounds. Thus the improvement holds on every existing
+segment up to the prescribed length. Proposition~\ref{prop:integer}
+bounds the $H^3$ norm in terms of its initial value. By
+\eqref{eq:smooth-time} the smooth solution therefore continues
+through the prescribed time in either direction. This proves
+\eqref{eq:short-flow} on $I_j$ by adding the two masses.
+
+\textbf{The two comparisons.}
+Proposition~\ref{prop:comparison} was stated at positive gap.
+We check the inputs to its proof here. On the segment of data
+between the two traces, $\mathcal Y_j$ is bounded by its largest endpoint
+value by convexity. At every point on this segment we now have
+\eqref{eq:smooth-class} with $r=5/3$ and mass at most one
+on each half. Therefore Lemma~\ref{lem:variations} applies.
+The $H^5$ norms are uniformly bounded along the segment by
+\eqref{eq:integer} at orders zero and five, with constants
+allowed to depend on the fixed pair. Consequently the symmetric
+energy and Taylor calculation in
+Subsection~\ref{subsec:path-increments} gives
+\eqref{eq:increment-preliminary} and \eqref{eq:increment-error}
+on $I_j$. In detail, the former uses only the coefficient ball
+and the $H^5$ bound. The latter uses one differentiated factor
+in $L^2$, including the time row, and an undifferentiated
+increment in $L^\infty$ or $L^3$.
+For an increment of parameter length $\delta$, write $z=dv'$
+for the slope increment. By \eqref{eq:vertical-energy}
+\[
+ \sup_{I_j}\|z\|_2
+   \le C\delta\|v^1-v^0\|_2+C_{\rm pair}\delta^2 .
+\]
+Here $C_{\rm pair}$ may also depend on $j$. Sum at fixed data
+and $j$ and let the mesh tend to zero. This proves the $L^2$
+comparison at some uniform trace radius $c_2$.
+
+For the negative comparison choose a smaller radius so that
+\eqref{eq:short-flow} gives $\mathcal Y_j(q(s))\le c_2/2$ at every
+$s\in I_j$ on every background of the segment. Take the tests
+$f,g_*$ and velocity $f_1$ of \eqref{eq:terminal-data} there.
+The test slope $(f_1,\partial_x f)$ is smooth compactly
+supported and has finite $\mathcal Y_j$ at fixed $j$. Add $\epsilon$
+times the test data for $0<\epsilon\le\epsilon_0$ so both
+traces at $s$ lie within $c_2$. Both solutions reach zero by
+the existence already proved, and smooth uniqueness identifies
+the unperturbed restart. The height quotient $w$ now satisfies
+\eqref{eq:terminal-test} on the joining interval with $\epsilon$
+as parameter. Indeed the energy bound is the $L^2$ comparison
+from $s$. For the source use the fixed segment up to $\epsilon_0$
+in \eqref{eq:increment-error} and divide the bound for its first
+step of length $\epsilon/\epsilon_0$ by $\epsilon$.
+
+When $v^1-v^0\in\dot H^{-1}$ choose $v'(0)$ in $L^2$
+modulo constants as in Subsection~\ref{subsec:duality}.
+The momentum equivalence \eqref{eq:momentum} requires only
+the coefficient bounds there, valid at $r=5/3$.
+In \eqref{eq:symplectic} with $v'$ in place of $v$, the term
+with $\mathcal L_q w$ tends to zero at fixed step and tests,
+and the other bulk term costs $C_{\rm pair}\delta^2 N_*$.
+This uses $L^6$ on the heights and $L^{6/5}$ on the sources
+in either time order. Passing to the limit before taking the
+two test suprema gives
+\[
+ \|z(s)\|_{\dot H^{-1}}\le
+ C\delta\|v^1-v^0\|_{\dot H^{-1}}+C_{\rm pair}\delta^2
+\]
+uniformly in $s$. Sum the slope increments and let the mesh
+tend to zero. This proves \eqref{eq:short-paths}.
+\end{proof}
+
+\subsection{Physical time and a restart}\label{subsec:short-restart}
+
+For a physical perturbation trace $V$ at a new initial face,
+the normalized trace is $C_p^{-T}V(D_p^{-1}x)$ with the time
+origin shifted to this face. The two $\mathcal Y_j$ norms are uniformly
+equivalent by the finite overlap of blocks under $D_p$ and the
+weight ratio in the proof of \eqref{eq:short-propagation}.
+This includes the ball. The shear at other times adds a spatial
+translation. As at the end of Section~\ref{sec:comparison},
+both comparison norms transfer, down to zero Fourier radius
+in the negative norm. Since $0<n_p\le1$, there are uniform
+$c_{\rm ph}>0$, $C_{\rm ph}\ge1$ for construction, propagation
+of $\mathcal Y_j$ and comparison at a common plane on physical durations
+at most $h_j$ in either direction. In particular starting with
+$\mathcal Y_j(V)\le c_{\rm ph}/(2C_{\rm ph})$ leaves at least half the
+physical radius for a new comparison at any intermediate face.
+All these statements concern smooth compatible launches.
+We next have to obtain admissible launches from local traces
+while measuring the difference on a shrinking ball.

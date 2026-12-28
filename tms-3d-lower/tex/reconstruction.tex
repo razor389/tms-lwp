@@ -1,0 +1,706 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{../../tex/krs}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Weighted reconstruction of the slope on a timelike minimal graph}}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\title{Weighted reconstruction of the slope on a timelike minimal graph}
+\author{}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We recover the dyadic slope norms with a separate time supremum
+in each frequency block from the frame components of the second
+fundamental form and one low frequency trace. The spatial
+commutator gains $\gamma-1/2$ derivatives on the closed range
+of weights. Exact graphs attain this gain in the forward and
+inverse formulas. They also exhibit a failure of the absolute
+source estimate for a differentiated commutator, including on
+the horizontal reference plane where the exact loss is half a derivative.
+\end{abstract}
+
+\section{Graph and norms}\label{sec:rec-graph}
+
+Let $m=\operatorname{diag}(-1,1,1,1)$, $Q(P)=1+m^{-1}(P,P)$.
+Consider a smooth timelike graph $\phi=c_0+p\cdot X+f$ in
+$X=(\tau,z)$ satisfying
+\[
+ \partial_{X^\alpha}(Q(d_X\phi)^{-1/2}
+        m^{\alpha\beta}\partial_{X^\beta}\phi)=0,\qquad Q(d_X\phi)>0 .
+\]
+Assume $|p|\le A_1$, $Q_p=Q(p)\ge q_1>0$. Use the same slices
+as in the \href{frame.tex}{frame estimate, Section 1}. With
+$p'=p_{\rm sp}$ and $D_p=(I_3+p'p'^T)^{1/2}$ set
+\[
+ (t,x)=C_pX=\left(\frac{\sqrt{Q_p}}{\det D_p}\tau,\,
+            D_p z+p_0 D_p^{-1}p'\tau\right),\quad
+ F=f\circ C_p^{-1},\quad q=dF,\quad \ell=C_p^{-T}p .
+\]
+Write $q_{\rm t},q_{\rm sp}$ for the temporal and spatial parts
+of $q$. For a covector $v$ use
+\begin{equation}\label{eq:rec-metric}
+ \begin{aligned}
+ \bg_v&=m+\ell\otimes v+v\otimes\ell+v\otimes v,& H_v&=\bg_v^{-1},\\
+ U_v&=H_v(\ell+v), & a_v&=Q(p+C_p^Tv)^{-1/2},\\
+ \varrho_v&=a_0/a_v,& \bg&=\bg_q .
+ \end{aligned}
+\end{equation}
+Then $dV_{\bg}=\varrho_q\,dt\,dx$. Use positive component
+norms with $dx,dt$. The connection is $\bD$ for $\bg$.
+Use upward graph normal. Greek and frame indices run from
+zero to three and spatial indices from one to three. With
+$R=\partial q$, $H=H_q$ we have
+\begin{equation}\label{eq:rec-rows}
+ \begin{aligned}
+ \Theta&=a_q R,\qquad R_{ij}=\partial_i(q_{\rm sp})_j,\qquad
+ R_{0i}=R_{i0}=\partial_i q_{\rm t},\\
+ R_{00}&=-(2H^{0i}\partial_i q_{\rm t}+
+              H^{ij}\partial_i(q_{\rm sp})_j)/H^{00}.
+ \end{aligned}
+\end{equation}
+Indeed $dq=0$ and $H^{\alpha\beta}R_{\alpha\beta}=0$.
+
+Take $q\in C(J,H^\infty(\mathbb R^3))$ on a closed interval
+$0<|J|\le1$. Assume
+\[
+ 2/3\le\gamma\le3/4,\quad \delta=\gamma-1/2,\quad
+ E_t=\|q(t)\|_{H^{1+\gamma}},\quad E=\sup_J E_t\le\varepsilon,
+ \quad \delta_p=E(|p|+E).
+\]
+The small threshold and constants use only $A_1,q_1$, the fixed
+cutoff and, for general coefficients, the stated derivative
+bounds. Thus $Q(p+C_p^Tq)\ge Q_p/2$ and $-H^{00}\ge1/2$.
+
+\subsection{The frame and the maps}\label{sec:rec-frame}
+
+Use a smooth real even $\chi$ equal to one on the unit ball and
+zero outside the ball of radius two. For $j\ge0$ put
+$\mu_j=2^j$, $\mathsf S_j=\chi(-\mathrm i\partial_x/\mu_j)$,
+$\mathsf S_{-1}=0$, $P_j=\mathsf S_j-\mathsf S_{j-1}$,
+$s_j=\mathsf S_jq$, $q_j=P_jq$. Take $Y_{-1}=I_4$ and
+\begin{equation}\label{eq:rec-frame}
+ \begin{aligned}
+ Y_j&=(I_4-U_{s_j}\otimes q_j)Y_{j-1},&
+ \mathcal C(v,Y)&=Y(m^{-1}Y^T\bg_vY)^{-1/2},\\
+ e^{(j)}&=\mathcal C(s_j,Y_j),&
+ e&=\lim_{j\to\infty} e^{(j)} .
+ \end{aligned}
+\end{equation}
+The series at the identity defines the matrix power.
+By \href{frame.tex}{Lemma 1 of the frame estimate}, $e$ is a
+smooth orthonormal frame with $e_0$ future. We will use
+\[
+ \|\bD e(t)\|_\infty\lesssim B(t)^2
+    =\sum_{j\ge0}\mu_j\|q_j(t)\|_\infty^2,\qquad
+ \mathcal I(J)=\int_J B^2\,dt .
+\]
+Write $\vartheta=e^{-1}$. Define the linear maps on arrays by
+\begin{equation}\label{eq:rec-maps}
+ \begin{aligned}
+ w&=\mathsf F(q,e)\partial_x q=e^T a_q R e,\\
+ \Theta&=\mathsf T(q,e)w=\vartheta^T w\vartheta,\\
+ R&=\mathsf G(q,e)w=a_q^{-1}\vartheta^T w\vartheta .
+ \end{aligned}
+\end{equation}
+In the first line fill in the rows by \eqref{eq:rec-rows}
+before changing frame. These are algebraic maps. At a cutoff
+$\partial_t s_j=\mathsf S_j\partial_t q$ comes from the exact
+graph. No solved equation for $s_j$ is used.
+
+\subsection{Reconstruction}\label{sec:rec-norms}
+
+Use positive weights with
+\begin{equation}\label{eq:rec-weights}
+ \begin{gathered}
+ \omega_j\le1,\qquad
+ \omega_j/\omega_k\le 2^{\nu_+(j-k)_++\nu_-(k-j)_+},\\
+ 0\le\nu_+\le1-\gamma,\qquad 0\le\nu_-\le\gamma .
+ \end{gathered}
+\end{equation}
+For $a\in\mathbb R$ set
+\begin{equation}\label{eq:rec-norms}
+ \begin{aligned}
+ \|v\|_{X_{a,\omega}}&=
+   \|(\omega_j\mu_j^a\sup_J\|P_jv(t)\|_2)_j\|_{\ell^2},
+ & W_{\gamma,\omega}&=\|w\|_{X_{\gamma,\omega}},\\
+ b_j&=\mu_j\sup_J\|q_j\|_2+
+       \sum_{\alpha=0}^3\sup_J\|P_j\partial_\alpha q\|_2,
+ & H_{\gamma,\omega}&=\|(\omega_j\mu_j^\gamma b_j)_j\|_{\ell^2}.
+ \end{aligned}
+\end{equation}
+
+\begin{lemma}\label{lem:rec}
+Let $A=A(q,e)$ be smooth with bounded derivatives through order
+three on a fixed neighborhood of $(0,I_4)$, $A_*=A(0,I_4)$.
+Take $K_A=E$ in general, $K_A=\delta_p$ for $e,\vartheta,
+\varrho_q,\mathsf F,\mathsf T,\mathsf G$. Then
+\begin{equation}\label{eq:rec-coeff}
+ \sup_J\big(\|A-A_*\|_{H^{1+\gamma}}+[A]_{C^\delta_x}\big)
+       \lesssim K_A .
+\end{equation}
+For $v\in C(J,H^\infty)$, $[P_j,A]v=P_j(Av)-A P_jv$,
+\begin{equation}\label{eq:rec-comm}
+ \begin{aligned}
+ \|(\omega_j\mu_j^{\gamma+\delta}\sup_J\|[P_j,A]v\|_2)_j\|_{\ell^2}
+     &\lesssim K_A\|v\|_{X_{\gamma,\omega}},\\
+ \|(A-A_*)v\|_{X_{\gamma,\omega}}
+     &\lesssim K_A\|v\|_{X_{\gamma,\omega}} .
+ \end{aligned}
+\end{equation}
+Both estimates for coefficients and products hold also with
+$A(s_l,e^{(l)})$ uniformly in $l$. For every $t_0\in J$,
+\begin{equation}\label{eq:rec-main}
+ \begin{aligned}
+ W_{\gamma,\omega}&\simeq\|\Theta\|_{X_{\gamma,\omega}}
+  \simeq\|\partial q\|_{X_{\gamma,\omega}}
+  \simeq\|\partial_x q\|_{X_{\gamma,\omega}},\\
+ H_{\gamma,\omega}&\simeq\|q\|_{X_{1+\gamma,\omega}}
+  \simeq\omega_0\|P_0q(t_0)\|_2+W_{\gamma,\omega}.
+ \end{aligned}
+\end{equation}
+These assertions include one slice alone, with all suprema
+there and $E=E_{t_0}$. The constants cover both equalities in
+\eqref{eq:rec-weights}.
+\end{lemma}
+
+\section{Proof of reconstruction}\label{sec:rec-proof}
+
+\begin{proof}
+Fix a slice. Put $d_l=\|q_l\|_\infty$,
+$f_l=\mu_l^{1+\gamma}\|q_l\|_2$. By Bernstein and finite
+overlap,
+\[
+ d_l\lesssim\mu_l^{-\delta}f_l,\qquad
+ \sum_l d_l+\|(f_l)_l\|_{\ell^2}\lesssim E_t .
+\]
+Use the scaled norms
+$|h|_{l,r}=\sum_{|\zeta|\le2}\mu_l^{-|\zeta|}
+\|\partial_x^\zeta h\|_r/\zeta!$ for $r=2,\infty$.
+They decrease with $l$ and allow the product inequality
+with the other factor in the scaled supremum norm. We have
+$|s_l|_{l,\infty}\lesssim E_t$ and
+$|U_{s_l}|_{l,\infty}\lesssim |p|+E_t$ by the chain rule.
+In \eqref{eq:rec-frame} each added matrix differs from the
+identity by $O((|p|+E_t)d_l)$ in this norm. Expanding the
+product at scale $l$ gives
+$|Y_l-I_4|_{l,\infty}\lesssim (|p|+E_t)E_t$.
+
+Let $A_l=A(s_l,e^{(l)})$, $A_{-1}=A_*$. For $D_A=1$ in
+general and $D_A=|p|+E_t$ for the six special maps,
+\begin{equation}\label{eq:rec-increment}
+ A_l-A_{l-1}=M_l q_l,\qquad
+ |M_l|_{l,\infty}\lesssim D_A,\qquad
+ |A_l-A_{l-1}|_{l,r}\lesssim D_A\|q_l\|_r .
+\end{equation}
+Indeed integrate the differential of $A(v,\mathcal C(v,Y))$
+on the segment from $(s_{l-1},Y_{l-1})$ to $(s_l,Y_l)$.
+Apply it to $(h,-U_{s_l}\otimes(hY_{l-1}))$ to define $M_l h$.
+For the special maps the $v$ derivative at fixed $Y$ costs
+$O(|p|+E_t)$ by \eqref{eq:rec-metric}, $d\log a_v[h]=-h(U_v)$
+and \eqref{eq:rec-rows}. The $Y$ derivative comes with
+$U_{s_l}$. Each positive scaled spatial derivative of any
+argument costs $O(E_t)$ through order two. This proves the
+coefficient bound, and Bernstein on $q_l$ gives the last one.
+
+For $j\le l$ use the undifferentiated increment. For $j>l$
+invert two spatial derivatives on the output annulus. Thus
+\[
+ \mu_j^{1+\gamma}\|P_j(A_l-A_{l-1})\|_2
+ \lesssim D_A f_l
+ \begin{cases}
+  2^{-(1+\gamma)(l-j)},& j\le l,\\
+  2^{-(1-\gamma)(j-l)},& j>l .
+ \end{cases}
+\]
+The kernel is summable. The square function equivalence by
+Plancherel and the same estimate on tails give convergence
+in $H^{1+\gamma}$. The pointwise sum converges uniformly.
+For the difference at distance $r>0$ sum
+$C D_A E_t\sum_l\mu_l^{-\delta}\min(1,\mu_l r)
+\lesssim D_A E_t r^\delta$. This proves \eqref{eq:rec-coeff}
+and the supremum bound $\|A-A_*\|_\infty\lesssim K_A$.
+
+Now put $v_k=P_kv$. If $|j-k|\le3$, integrate the difference
+of $A$ against the convolution kernel of $P_j$. Its absolute
+moment of order $\delta$ is $O(\mu_j^{-\delta})$, including
+the ball. For $|j-k|\ge4$ the term $A P_jv_k$ vanishes and
+the coefficient in $P_j(Av_k)$ can be restricted to
+$3\mu_h/8\le|\xi|\le17\mu_h/8$, $h=\max(j,k)$. These bounds
+follow from the triangle inequalities for input and output.
+This restriction has $L^2$ norm at most $C K_A\mu_h^{-1-\gamma}$.
+When $k<j$ put $v_k$ in $L^\infty$ at cost $\mu_k^{3/2}$.
+When $k>j$ use $L^1$ for the product and the output kernel
+in $L^2$ at cost $\mu_j^{3/2}$. Consequently
+\begin{equation}\label{eq:rec-kernel}
+ \begin{aligned}
+ \mu_j^{\gamma+\delta}\|[P_j,A]v_k\|_2
+   &\lesssim K_A \mu_k^\gamma\|v_k\|_2\,D(j-k),\\
+ D(n)&=
+ \begin{cases}
+  2^{-(3/2-\gamma)n},&n\ge4,\\
+  1,& |n|\le3,\\
+  2^{(1+2\gamma)n},&n\le-4 .
+ \end{cases}
+ \end{aligned}
+\end{equation}
+The ratios $\omega_j/\omega_k$ leave decay rates at least
+$1/2$ and $1+\gamma$. Take time suprema at each pair before
+summing and apply the $\ell^1$ convolution bound on $\ell^2$.
+The unweighted input expansion converges in $C(J,L^2)$ by
+smoothness, so no positive lower bound on the weights is needed.
+Adding $(A-A_*)P_jv$ gives the product bound.
+
+The maps in \eqref{eq:rec-maps} are uniformly bounded on
+$X_{\gamma,\omega}$ by \eqref{eq:rec-comm} and their constant
+parts. Restriction to spatial rows, the forward map and both
+inverses give the first line of \eqref{eq:rec-main}, using also
+$w=e^T\Theta e$. On $j\ge1$,
+$\mu_j\|q_j\|_2\simeq\|\partial_x q_j\|_2$.
+Bernstein gives the upper bound for the derivative at $j=0$.
+For the other direction use
+\[
+ \omega_0\sup_J\|P_0q\|_2
+ \le\omega_0\|P_0q(t_0)\|_2+
+       |J|\omega_0\sup_J\|P_0\partial_t q\|_2 .
+\]
+This proves the second line by the triangle inequality for
+the finitely many rows. On one slice the ball is given directly.
+\end{proof}
+
+\section{Tests on exact graphs}\label{sec:rec-tests}
+
+\subsection{Realization and the initial ball}\label{sec:rec-ball}
+
+We use the series of the \href{frame.tex}{frame estimate, Section 3.1}.
+For compatible data of radius $R_0\ge1$ in frequency and
+$H^{1+\gamma}$ size at most $C\alpha$, $0<\alpha\ll1$, take
+$|t|\le c/R_0$, $2c\le\log 2$. Each degree $n$ has support of
+radius at most $n R_0$ and norm $O(\alpha 2^{-n/2}n^{-2})$.
+In particular $E\lesssim\alpha$. By the support bound,
+\eqref{eq:rec-rows} and the $H^{1+\gamma}$ algebra property,
+$\sup_J\|\partial_t q\|_{H^{1+\gamma}}\lesssim R_0\alpha$.
+Integrate each block from zero before summing by Minkowski,
+to get
+\begin{equation}\label{eq:rec-realization}
+ \|q\|_{X_{1+\gamma,1}}\lesssim
+ \|q(0)\|_{H^{1+\gamma}}+
+   \int_J\|\partial_t q\|_{H^{1+\gamma}}\,dt\lesssim\alpha
+\end{equation}
+on either half interval, also on any shorter one with face zero.
+
+Take $F(0)=0$ and $q_{\rm t}(0,x)=\alpha r^{3/2}\psi(rx)$,
+$0<r<1$, for real Schwartz $\psi$, $\psi(0)=1$, with Fourier
+support in the ball of radius $1/8$. We can take $R_0=1$.
+The actual support radius at degree $n$ is at most $nr$ by
+addition, so $\sup_J\|\partial_x q\|_{H^{1+\gamma}}\lesssim
+\alpha r$. Since $\omega_j\mu_j^\gamma\le\omega_0\mu_j$,
+bounding each derivative block separately and summing
+$\mu_j^{-2\gamma}$ gives $W_{\gamma,\omega}\lesssim
+\omega_0\alpha r$ by the first line of \eqref{eq:rec-main}.
+Yet $\omega_0\|P_0q(0)\|_2\simeq\omega_0\alpha$.
+The common time interval therefore cannot replace this trace.
+
+\subsection{Sharp gain for the geometric maps}\label{sec:rec-sharp}
+
+Fix any admissible plane. For arbitrarily large $\lambda=\mu_j$
+take
+\[
+ d=\alpha\lambda^{-\delta},\qquad r_p=|p|+\alpha,\qquad
+ \rho=\pm\alpha\psi(x),\qquad q^L=\rho\,dt ,
+\]
+with sign of $\ell_0$ and plus at zero. Use the same $\psi$ as
+above. Write $U_L=U_{q^L}$ and $a_L=a_{q^L}$. Since
+$|\ell|\simeq |p|$, $|U_L(0)|\simeq r_p$. In the low
+coefficients zero denotes the spatial origin. The spatial
+rows give $U_L^{\rm sp}=(1-\rho U_L^0)\ell_{\rm sp}$. Choose
+$\omega\in\mathbb S^2$ along $\ell_{\rm sp}$ if nonzero,
+with orientation giving
+\[
+ c_\omega=U_L^0+\omega\cdot U_L^{\rm sp},\qquad
+ |c_\omega(0)|\gtrsim r_p .
+\]
+If $\ell_{\rm sp}=0$ take any direction. Let $Z=(0,\omega)$
+in coordinate or frame indices. Prescribe
+\begin{equation}\label{eq:rec-data}
+ F(0,x)=d\lambda^{-1} f_1(\lambda x),\qquad
+ q_{\rm t}(0,x)=\rho+V,\qquad V=d(\partial_\omega f_1)(\lambda x).
+\end{equation}
+Use a real Schwartz $f_1$ with smooth nonnegative Fourier bumps
+of equal shape at $\pm r_0\omega$, $r_0<1/2$ close to $1/2$.
+Choose fixed small radii keeping support strictly inside
+$|\xi|<1/2$. Then $P_j\partial_x q(0)=0$, while
+\[
+ \mathcal V=P_j(V\partial_\omega V)
+   =d^2\lambda\,\mathcal B(\lambda x),\qquad
+ \|\mathcal B\|_2\gtrsim1 .
+\]
+Indeed the output is half the directional derivative of $V^2$
+after projection. At twice the positive center the factors of
+$\widehat{\partial_\omega f_1}$ have the same imaginary sign
+on the contributing overlap. The multiplier
+$\chi(\xi)-\chi(2\xi)$ equals one on the unit sphere. All
+profile bounds, including first moments, are uniform by compactness.
+The data have $H^{1+\gamma}$ size comparable to $\alpha$ since
+$d\lambda^{1+\gamma-3/2}=\alpha$. Take $R_0=C\lambda$
+in \eqref{eq:rec-realization}. Then
+$H_{\gamma,1}+W_{\gamma,1}\lesssim\alpha$.
+
+On the initial face $q-q^L$ takes values $V,c_\omega V$
+on $Z,U_L$ respectively. We claim
+\begin{equation}\label{eq:rec-expansion}
+ \begin{gathered}
+ eZ=Z-U_L V+R_1,\qquad a_q=a_L(1-c_\omega V)+R_2,\\
+ \|R_i\|_\infty+\lambda^{3/2}\|R_i\|_2\lesssim d^2 .
+ \end{gathered}
+\end{equation}
+The first projection fixes $Z$. Its Gram matrix differs from
+$m$ only in the temporal entry. In fact, writing
+$G_l=Y_l^T\bg_{s_l}Y_l$, direct multiplication gives
+\[
+ G_l-G_{l-1}=-a_{s_l}^2(q_lY_{l-1})^T(q_lY_{l-1}) .
+\]
+Here $1-H_v(\ell+v,\ell+v)=a_v^2$ by the rank one inverse
+in the original coordinates. The remaining nonzero blocks
+are bounded in number and cost $O(d)$ in $L^\infty$ and
+$O(d\lambda^{-3/2})$ in $L^2$. In each increment of $Y_l Z$
+replacing $U_{s_l},Y_{l-1}Z$ by $U_L,Z$ costs a second high
+factor. Normalization also changes the result by a quadratic
+error since the initial matrix power fixes $Z$. Taylor expansion
+of $a_q$ proves the other assertion.
+
+Now $R(Z,Z)=\partial_\omega V$ and
+$R(Z,U_L)=c_\omega\partial_\omega V+U_L^0\partial_\omega\rho$.
+By \eqref{eq:rec-rows}, $\|R\|_\infty\lesssim\alpha+\lambda d$.
+The scalar and two frame slots in \eqref{eq:rec-expansion} give
+\[
+ w_{ZZ}=a_L(\partial_\omega V-3c_\omega V\partial_\omega V)
+   +O_{L^2}(d^3\lambda^{-1/2}+r_p\alpha d\lambda^{-3/2}).
+\]
+For $\Theta_{ZZ}$ replace $3$ by $1$. Freezing the two low
+coefficients at zero costs at most
+$C(r_p\alpha d+\alpha d^2)\lambda^{-3/2}$ by the first moments
+and $|\partial_x U_L|\lesssim\alpha$,
+$|\partial_x a_L|\lesssim r_p\alpha$.
+Set $D_\lambda=r_p d^2\lambda^{-1/2}$. The linear term misses
+$P_j$. Since $d/r_p\le\lambda^{-\delta}$ and
+$\alpha/(\lambda d)=\lambda^{-1+\delta}$, we obtain
+\[
+ \begin{pmatrix}(P_jw)_{ZZ}\\ (P_j\Theta)_{ZZ}\end{pmatrix}
+ =-a_L(0)c_\omega(0)\begin{pmatrix}3\\1\end{pmatrix}\mathcal V
+   +O_{L^2}(\lambda^{-\delta}D_\lambda).
+\]
+
+All entries of $P_j w=[P_j,\mathsf F]\partial_x q$ cost
+$O(D_\lambda)$ in $L^2$ by \eqref{eq:rec-comm} on this face.
+Use $\vartheta Z=Z+O(r_p d)$, $a_q^{-1}=a_L^{-1}+O(r_p d)$,
+$P_jR_{ZZ}=0$ and freeze $a_L^{-1}$ on $\mathcal V$ by its
+first moment. This gives
+\begin{equation}\label{eq:rec-leading}
+ \begin{pmatrix}
+ ([P_j,\mathsf F]\partial_x q)_{ZZ}\\
+ ([P_j,\mathsf T]w)_{ZZ}\\
+ ([P_j,\mathsf G]w)_{ZZ}
+ \end{pmatrix}
+ =
+ c_\omega(0)
+ \begin{pmatrix}-3a_L(0)\\2a_L(0)\\3\end{pmatrix}
+ \mathcal V +O_{L^2}(\lambda^{-\delta}D_\lambda).
+\end{equation}
+Each norm is at least a constant times
+$D_\lambda=r_p\alpha^2\lambda^{-\gamma-\delta}$.
+This precludes any extra power in \eqref{eq:rec-comm} even
+for the indicated graph inputs and unit weights.
+
+For $e,\vartheta,\varrho_q$ one may instead test arbitrary
+inputs $Z\partial_\omega V$ in the first two cases and
+$\partial_\omega V$ in the last, extended constantly in time.
+Their $X_{\gamma,1}$ norms cost $O(\alpha)$. The leading
+multipliers of $\mathcal V$ are $-U_L$, $e_L^{-1}U_L$,
+$\varrho_{q^L}c_\omega$ frozen at zero, where $e_L=e^{(0)}$
+on the face. Indeed $e-e_L=O(r_p d)$ and
+$\vartheta Z=Z+\vartheta U_L V+O(d^2)$ by
+\eqref{eq:rec-expansion}. The constant terms in the two
+columns equal $Z$. In the density the low term freezes at
+cost $O(r_p\alpha d\lambda^{-3/2})$. The remaining estimates
+follow from the same moments and quadratic remainders.
+This tests the coefficient bound in the commutator on general
+fields separately from the tests on $w$.
+
+\subsection{One fixed weight on a horizontal plane}\label{sec:rec-edge}
+
+Sharpness uniformly in the weights allows improvements for
+particular weights. Suppose $p=0$ and $\omega_j=\mu_j^{-\gamma}$.
+For the three pairs $(A,v)$ in \eqref{eq:rec-leading}, let
+$D_0=\|\partial_x q\|_{X_{0,1}}\simeq\|w\|_{X_{0,1}}$.
+Then the optimal gain on these inputs is $2\delta$,
+\begin{equation}\label{eq:rec-edge}
+ \|(\mu_j^{2\delta}\sup_J\|[P_j,A]v\|_2)_j\|_{\ell^2}
+ \lesssim E^2 D_0 .
+\end{equation}
+Indeed let $S(t)=\sum_k d_k(t)$. In \eqref{eq:rec-increment}
+we may take $D_A=S(t)$, since the scaled supremum bounds
+for $s_l,Y_l-I_4$ use only this sum in place of $E_t$.
+Thus the coefficient bound costs $C E\sup_J S$. By Bernstein,
+$d_k\lesssim\min(\mu_k^{1/2}D_0,\mu_k^{-\delta}E)$, including
+$k=0$ by Fourier Cauchy--Schwarz with $|\xi|^{-1}$ square
+integrable on the ball. For $\theta=\delta/\gamma$ splitting
+at $\mu_k^\gamma=E/D_0$ gives $\sup_J S\lesssim
+E^{1-\theta}D_0^\theta$ when $0<D_0\le E$. Bound each output by
+\eqref{eq:rec-comm} first with this weight and then on a single
+slice with unit weight and $\|v(t)\|_{H^\gamma}\lesssim E$.
+The minimum is bounded by
+\[
+ C E\sup_J S\min(\mu_j^{-\delta}D_0,\mu_j^{-\gamma-\delta}E).
+\]
+After multiplication by $\mu_j^{2\delta}$ the square sum norm
+of the minimum costs $O(E^\theta D_0^{1-\theta})$ by the same
+split. If $D_0>E$ use only the second bound and $S\lesssim E$.
+The zero case is immediate.
+
+For optimality take $F(0)=0$, $q_{\rm t}(0)=V=d f_3(\lambda x)$
+with $d=\alpha\lambda^{-\delta}$ and nonnegative Fourier bumps
+of the real $f_3$ centered now at $\pm\omega/3$ for a unit
+direction $\omega$. Choose them small enough that $P_jV=0$
+and the isolated triple bump gives
+$\|P_j(V^2\partial_\omega V)\|_2\gtrsim d^3\lambda^{-1/2}$
+by differentiating $V^3$. The spatial columns are fixed and
+$e_0=(1-V^2)^{-1/2}\partial_t$. Thus
+$w_{0Z}=(1-V^2)^{-1}\partial_\omega V$ and
+$\Theta_{0Z}=(1-V^2)^{-1/2}\partial_\omega V$.
+In these entries the three commutators in \eqref{eq:rec-leading}
+have leading coefficients $1,-1/2,-1$ on the projected cubic,
+with errors $O_{L^2}(d^5\lambda^{-1/2})$ by expansion.
+On a sufficiently short half interval from zero,
+$D_0\lesssim\alpha\lambda^{-\gamma}$ by the initial norm and
+continuity of the block sum on this smooth graph (use a higher
+Sobolev norm for the tail). Since
+$\lambda^{2\delta}d^3\lambda^{-1/2}=\alpha^3\lambda^{-\gamma}$,
+no larger gain is possible.
+
+\section{The differentiated source}\label{sec:rec-source}
+
+Define
+\[
+ C_{j,b}=\sum_{a,c,\alpha} m^{ca}[P_j,e_c^\alpha]
+                  \partial_\alpha w_{ab}.
+\]
+We show on each admissible plane, including $p=0$, that there
+is no uniform constant in
+\begin{equation}\label{eq:rec-failed}
+ \mu_j^\gamma\|C_j\|_{L^1_J L^2_x}
+       \stackrel{?}{\lesssim}\mathcal I(J)H_{\gamma,1}.
+\end{equation}
+
+\subsection{A bound with half a derivative lost}\label{sec:rec-upper}
+
+We first prove
+\begin{equation}\label{eq:rec-half}
+ \|(\mu_j^{\gamma-1/2}\|C_j\|_{L^1_JL^2_x})_j\|_{\ell^2}
+       \lesssim\int_J (|p|+B)B E_t\,dt .
+\end{equation}
+For the time row we need $\|\partial w\|_{H^{\gamma-1}}
+\lesssim E_t$ on each slice. We give details since a pointwise
+bound on the connection alone would introduce a further
+dependence on $B$.
+
+First $\|\partial_t q\|_{H^\gamma}\lesssim E_t$ by
+\eqref{eq:rec-main} on the slice. For any of our smooth maps
+$A$ we have $\|\partial_t A\|_{H^\gamma}\lesssim E_t$.
+To see this, use the scaled spatial norms through order one.
+Then for $i\le l$,
+$|\partial_t q_i|_{l,\infty}\lesssim\mu_i^{1-\delta}E_t$
+by Bernstein. Summing gives the same bound for
+$\partial_t s_i$ with a changed constant. In the product for
+$Y_l$, differentiating factor $i$ costs
+$O((d_i+|p|+E_t)\mu_i^{1-\delta}E_t)$.
+The other factors have bounded products, so
+$|\partial_t Y_l|_{l,\infty}\lesssim\mu_l^{1-\delta}E_t$.
+The segment formula in \eqref{eq:rec-increment} now gives
+$|\partial_t M_l|_{l,\infty}\lesssim\mu_l^{1-\delta}E_t$.
+Consequently
+\[
+ \mu_l^\gamma|\partial_t(A_l-A_{l-1})|_{l,2}
+ \lesssim\mu_l^\gamma\|\partial_t q_l\|_2+
+        E_t\mu_l^{-\delta} f_l .
+\]
+Sum as in Section 2 with decay rates $\gamma,1-\gamma$
+using one derivative above the input. The limit agrees with
+the time derivative by smooth frame convergence.
+
+In the spatial product proof for multiplication on
+$H^{\gamma-1}$ use \eqref{eq:rec-kernel} with input and output
+powers both decreased by one. This increases the first decay
+rate by one and reduces the second to $2\gamma$.
+Also $H^\gamma H^\gamma$ maps to $H^{\gamma-1}$.
+For input indices $k\le l-4$ and $l$, put the lower one in
+$L^\infty$. The cost relative to their weighted $L^2$ sizes
+is $O(\mu_l^{-1}\mu_k^{3/2-\gamma})$. For $l-3\le k\le l$
+project the product from $L^1$ to $L^2$ at $j\le l+3$ at
+relative cost $O(\mu_j^{\gamma+1/2}\mu_l^{-2\gamma})$.
+Summing in $k$ for the first estimate or $j$ for the second
+leaves $O(\mu_l^{-\delta})$, summable even with the input
+sequences bounded. Applying these bounds to
+$(\partial\mathsf F)\partial_x q+\mathsf F\partial_x\partial q$
+proves the asserted estimate for $\partial w$.
+
+For $e$ the increment estimate also holds with
+$D_A\lesssim |p|+\sum_i d_i\lesssim |p|+B$. Hence
+\[
+ [e]_{C^{1/2}_x}+\|e-I_4\|_\infty\lesssim (|p|+B)B
+\]
+by Cauchy--Schwarz and
+$\sum_l\mu_l^{-1}\min(1,\mu_l r)^2\lesssim r$.
+For $k\le j+3$ use the half moment at $j$ in the commutator
+on $P_k\partial w$. For $k\ge j+4$ only the coefficient
+at scale $\mu_k$ enters. Its smooth annular restriction costs
+$O(\mu_k^{-1/2}(|p|+B)B)$ in supremum by the same moment,
+taking the symbol equal to one on the required band.
+From input power $\gamma-1$ to output power $\gamma-1/2$,
+the respective kernels after removing $(|p|+B)B$ are
+$2^{-(1-\gamma)(j-k)}$ and $2^{-\delta(k-j)}$.
+Convolution and Minkowski give \eqref{eq:rec-half}.
+At $p=0$ the right side is bounded by
+$C\mathcal I(J)H_{\gamma,1}$. This includes the ball without
+loss.
+
+\subsection{Two velocity scales}\label{sec:rec-lower}
+
+Keep $\rho,r_p,\lambda$ as in Section 3.2 and put
+$\kappa=\ell_0$, $r=\ell_{\rm sp}$,
+$c_*=1-|r|^2=(1+|p'|^2)^{-1}$. Choose $i$ maximizing $|r_i|$.
+Change the high amplitude and prescribe
+\begin{equation}\label{eq:rec-vertical}
+ \begin{gathered}
+ F(0)=0,\quad q_{\rm t}(0)=W=\rho+V,\quad
+ V=d\psi_1(x/b_\lambda)\cos(r_0\lambda x_i),\\
+ d=\alpha\lambda^{-1/2},\quad b_\lambda=\lambda^{-(1+2\gamma)/3},\quad
+ M=d\lambda^2 b_\lambda^{3/2}=\alpha\lambda^{1-\gamma}.
+ \end{gathered}
+\end{equation}
+Take $r_0$ just below $1/2$ and $\psi_1$ real Schwartz with
+even nonnegative nonzero Fourier transform supported in a
+sufficiently small ball. Since $\lambda b_\lambda\ge1$, the packets
+miss $P_j$ while the multiplier is uniformly positive on the
+doubled packets. In particular
+\begin{equation}\label{eq:rec-products}
+ \|P_j(V\Delta V)\|_2\gtrsim d M,\qquad
+ \|P_j(V r\cdot\partial_x\partial_i V)\|_2\gtrsim |r|d M .
+\end{equation}
+On the doubled positive packet the convolution has one sign.
+The differentiated multiplier there on the contributing input
+has modulus at least $c\lambda^2$ or $c|r|\lambda^2$ by the
+choice of $i$. The positive packet squared has $L^2$ norm
+comparable to $d^2 b_\lambda^{3/2}$. This proves \eqref{eq:rec-products}
+by Plancherel. Since $d\lambda^{1+\gamma} b_\lambda^{3/2}=\alpha$,
+\eqref{eq:rec-realization} gives $H_{\gamma,1}\lesssim\alpha$.
+
+On this face each projection fixes the spatial columns and
+the Gram increments have only a time entry. Orthogonality
+and time orientation therefore give
+\begin{equation}\label{eq:rec-face}
+ \begin{gathered}
+ D=1-2\kappa W-c_*W^2,\qquad
+ e_0=\mathcal E(W)=D^{-1/2}(1,-Wr),\qquad e_i=\partial_i,\\
+ a_q=a_0 D^{-1/2},\quad R_{00}=2W r\cdot\partial_x W,\quad
+ w_{00}=w_{ih}=0,\qquad w_{0h}=a_0 D^{-1}\partial_h W .
+ \end{gathered}
+\end{equation}
+Indeed the spatial metric is the identity, $\bg_{0h}=W r_h$
+and $\det\bg=-D$. Here $h$ is any spatial index. In particular
+$C_{j,b}=-[P_j,\mathcal E(W)^\beta]\partial_\beta w_{0b}$
+with summation over $\beta$ on the face.
+
+We need actual time derivatives. Differentiate the trace
+$w_{00}=\sum_h w_{hh}$ on spacetime. In the spatial slots
+at this face, differentiating $R_{hh}$ gives $\partial_h^2 W$.
+In the mixed slot $\partial_t R_{0h}=\partial_h R_{00}$
+and $\partial_t R_{ih}=\partial_i\partial_h W$.
+Using \eqref{eq:rec-face} after these differentiations yields
+for all spatial indices
+\begin{equation}\label{eq:rec-derivatives}
+ \begin{aligned}
+ \partial_t w_{00}&=a_0\Delta V+O_{L^2}(L_\lambda),
+ &\partial_i w_{00}&=0,\\
+ \partial_t w_{0h}&=O_{L^2}(L_\lambda),
+ &\partial_i w_{0h}&=a_0\partial_i\partial_h V+O_{L^2}(L_\lambda),
+ \end{aligned}
+ \qquad L_\lambda=\alpha+\alpha M .
+\end{equation}
+To check the errors, $\|\partial_x^2 V\|_2\lesssim M$,
+$\|W\|_\infty\lesssim\alpha$ and
+$\|\partial_x W\|_2\lesssim\alpha$. For any coordinate derivative
+$\partial$, $\|\partial e\|_2+\|\partial a_q\|_2\lesssim\alpha$
+by Section 4.1. Their supremum norms cost $O(\alpha+\lambda d)$
+by $\|\bD e\|_\infty\lesssim B^2\lesssim\alpha^2+\lambda d^2$,
+\eqref{eq:rec-rows} and the connection coefficients
+$U_q^\beta R_{\alpha\eta}$. For products of first derivatives
+put $\partial_x\rho$ in $L^\infty$ against the $L^2$ bound,
+and $\partial_x V$ in $L^2$ at cost $O(M/\lambda)$ against
+the supremum bound.
+
+Put $s=\rho(0)$. Split off $\mathcal E(\rho)$. Its commutator
+costs $O(r_p\alpha\lambda^{-1} M)$ in $L^2$ by the first
+kernel moment. We have
+\[
+ \mathcal E'(s)=D(s)^{-3/2}(\kappa+c_*s,-(1-\kappa s)r),\qquad
+ \mathcal E(W)-\mathcal E(\rho)=
+  \mathcal E'(s)V+O_{L^\infty}(d^2+\alpha b_\lambda d),
+\]
+where $D(s)$ substitutes $s$ for $W$. Freezing uses the first
+moment of $\psi_1$. The leading derivatives of $V$ miss $P_j$.
+Thus, writing $u_* =D(s)^{-3/2}$,
+\begin{equation}\label{eq:rec-defect}
+ \begin{aligned}
+ C_{j,0}&=-a_0 u_*(\kappa+c_*s)P_j(V\Delta V)+O_{L^2}(R_\lambda),\\
+ C_{j,h}&=a_0 u_*(1-\kappa s)P_j(V r\cdot\partial_x\partial_h V)
+                  +O_{L^2}(R_\lambda),\\
+ R_\lambda&=(\alpha+\lambda^{\gamma-1}+\lambda^{-1/2}
+                 +b_\lambda)r_p d M .
+ \end{aligned}
+\end{equation}
+Indeed the differentiated errors cost $O(r_p d L_\lambda)$,
+and $d/r_p\le\lambda^{-1/2}$. Since
+$|\kappa+c_*s|+|r|\gtrsim r_p$, taking $\alpha$ small and
+then $\lambda$ large gives by \eqref{eq:rec-products}
+\[
+ \lambda^\gamma\|C_j(0)\|_2\gtrsim r_p\alpha^2\lambda^{1/2},
+ \qquad B(0)^2\lesssim\alpha^2 .
+\]
+For each graph, continuity preserves both bounds with fixed
+loss on a sufficiently short interval on either side of zero.
+The quotient in \eqref{eq:rec-failed} is then bounded below
+by a constant times $(r_p/\alpha)\lambda^{1/2}$.
+At $p=0$ this proves optimality of \eqref{eq:rec-half}.
+
+\subsection{Fixed output under tilt}\label{sec:rec-tilt}
+
+For fixed $p\ne0$ and any fixed $j\ge0$, take $W=V=
+d\psi_2(\lambda x)\cos(N\lambda x_i)$, $\lambda=2^j$,
+$N>8$ a large fixed constant and $d\to0$. Use a real even
+Schwartz $\psi_2$ whose Fourier transform is supported on the
+unit ball and positive in the interior. Apply \eqref{eq:rec-face}
+with no low part. At these fixed scales the same calculation
+as \eqref{eq:rec-derivatives} gives $O_{L^2}(d^2)$ errors,
+since the low derivatives vanish and the coefficient derivatives
+are $O(d)$. Thus the first two lines of \eqref{eq:rec-defect}
+hold with $s=0$ and errors $O_{L^2}(d^3)$. In scaled variables
+the doubled carriers miss the output. The leading terms inside
+the projected products after removing $d^2\lambda^2$ are
+$-N^2\psi_2^2/2$ and $-N^2 r_i\psi_2^2/2$ for $h=i$, up to
+terms bounded in $L^2$ by $O(1)$ and $O(|r|)$ respectively
+after projection. The multiplier for either the ball or an
+annulus is one at unit radius, where $\widehat{\psi_2^2}>0$.
+As $(\kappa,r)\ne0$, for large fixed $N$ the face norm is
+bounded below by a positive multiple of $d^2$. The proposed
+right side per unit time costs $O(d^3)$ on a short enough
+interval by \eqref{eq:rec-realization} and continuity.
+
+All these failures concern the absolute source. The signed
+mass changes of the \href{current.tex}{one-form current, Section 2}
+and the propagation of the dyadic norms require separate
+estimates.
+
+\end{document}

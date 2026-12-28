@@ -1,0 +1,623 @@
+\section{Comparison of two smooth graphs}\label{sec:segment}
+
+We prove \eqref{eq:jnext} and \eqref{eq:jsegment}. Use one
+plane and the chart \eqref{eq:chart}, $|p|\le A_1$, $Q_p\ge q_1>0$.
+Take $D,\widetilde D$ in every $\cH^m=H^m\times H^{m-1}$,
+$m\ge1$ integral. For a data pair put $q[D]=(D_1,\partial_xD_0)$.
+Write
+\begin{equation}\label{eq:segdata}
+ D_*=D-\widetilde D,\qquad
+ E=\max\big(\|q[D]\|_{H^{4/3}},\|q[\widetilde D]\|_{H^{4/3}}\big).
+\end{equation}
+Let $F,\widetilde F$ be the solutions of
+Theorem~\ref{thm:sgexist} on $I=[-1,1]$ from these data at zero.
+Set $\Delta F=F-\widetilde F$. Use the ordinary traces
+$F[t]=(F,\partial_t F)(t)$ and the norms \eqref{eq:cpspaces},
+\eqref{eq:rtfourth} with $dt\,dx$, time outermost.
+
+\begin{theorem}[Stability near a plane]\label{thm:segment}
+For $E$ sufficiently small and every closed subinterval
+$K\subset I$ with $0<h=|K|\le1$,
+\begin{equation}\label{eq:segbound}
+\begin{aligned}
+ &\sup_I\|\Delta F[t]\|_{\cH^{1/2}}
+    +h^{-1/20}\|\Delta F\|_{S(K)}\\
+ &\quad+h^{-3/56}\|\Delta F\|_{S_0(K)}
+         +h^{-1/12}\mathcal W_K(\Delta F)
+           \lesssim\|D_*\|_{\cH^{1/2}} .
+\end{aligned}
+\end{equation}
+All three time powers are sharp for smooth solution pairs.
+The constants and threshold depend only on the plane bounds
+and fixed choices of cutoffs and profiles.
+\end{theorem}
+
+The proof first differentiates the solution in a smooth
+topology with constants depending on high norms. The uniform
+estimates enter after this differentiation. Only the slopes
+are required to be small.
+
+\subsection{The derivative along a segment}\label{sec:segpath}
+
+Put $D_\theta=\widetilde D+\theta D_*$, $0\le\theta\le1$.
+Write $F_\theta$ for the solution from $D_\theta$ and
+$q_\theta=dF_\theta$. Thus $\Delta F=F_1-F_0$ with the
+subscripts now denoting the parameter. Denote the operator
+\eqref{eq:jvertical} on $F_\theta$ by $P_{V,\theta}$. Solve
+\begin{equation}\label{eq:seglinear}
+ P_{V,\theta}v_\theta=0,\qquad v_\theta[0]=D_* .
+\end{equation}
+Smooth existence follows from \eqref{eq:jidentity},
+\eqref{eq:jmomenta} and Section~\ref{sec:jconstruct} on
+both halves of $I$.
+
+\begin{proposition}[Ordinary variation]\label{prop:segpath}
+Assume the smallness in Theorem~\ref{thm:segment}.
+Let $m\ge1$ be an integer, $r=\max(m,2)$, and set
+\[
+ M=1+\max\big(\|q[D]\|_{H^{r+3}},
+                         \|q[\widetilde D]\|_{H^{r+3}}\big),
+ \qquad \delta_r=\|q[D_*]\|_{H^r}.
+\]
+For $0<|\eta|\le1$, $\theta,\theta+\eta\in[0,1]$,
+\begin{equation}\label{eq:segquotient}
+ \sup_I\left\|\frac{F_{\theta+\eta}[t]-F_\theta[t]}{\eta}
+          -v_\theta[t]\right\|_{\cH^m}
+       \lesssim_{m,M}|\eta|\delta_r^2 .
+\end{equation}
+\end{proposition}
+
+Indeed $\|q[D_\theta]\|_{H^{4/3}}\le E$ by convexity.
+Apply \eqref{eq:sgbounds} and integrate \eqref{eq:he}
+on both halves. Uniformly in $\theta$,
+\[
+ \sup_I\|q_\theta\|_{H^{4/3}}\lesssim E,\qquad
+ \sup_I\|q_\theta\|_{H^{r+3}}\lesssim_m M .
+\]
+Integrating $\partial_t F_\theta$ also controls the
+height in $L^2$ for this path. All slopes stay in the
+concentric ball of half the radius in
+Section~\ref{sec:sgsystem} for a fixed small threshold.
+
+\subsection{The averaged current derivative}\label{sec:segaverage}
+
+For a slope $z$ in the ball set
+\[
+ \mathsf J(z)=\varrho_z U_z,\qquad
+ C(z)=D\mathsf J(z)=\varrho_z a_z^2 H_z,\qquad
+ \varrho_z=Q_p^{-1/2}/a_z
+\]
+by \eqref{eq:jhessian}. Hold $\theta,\eta$ fixed. Set
+\begin{equation}\label{eq:segaverage}
+\begin{aligned}
+ G&=(F_{\theta+\eta}-F_\theta)/\eta,\qquad W=dG,\\
+ z_l&=(1-l)q_\theta+l q_{\theta+\eta}=q_\theta+l\eta W,\\
+ \overline C&=\int_0^1 C(z_l)\,dl .
+\end{aligned}
+\end{equation}
+Each $z_l$ belongs to the ball. It need not solve the
+equation. Integrating $D\mathsf J$ along this segment
+of slopes and subtracting the exact current equations gives
+\begin{equation}\label{eq:segequation}
+ \partial_\alpha(\overline C^{\alpha\beta} W_\beta)=0,
+       \qquad G[0]=D_*,\qquad W(0)=q[D_*] .
+\end{equation}
+In general $\overline C$ depends on both solutions.
+
+For $B=\overline C$ or $C(q_\theta)$,
+$-B^{00}$ and the matrix $(B^{ij})$ are uniformly
+positive by \eqref{eq:sgsystem} and the bounds on
+$\varrho_z a_z^2$. Also
+\begin{equation}\label{eq:segcoeff}
+ \sup_I\big(\|B\|_{W_x^{r+1,\infty}}+
+              \|\partial_t B\|_{W_x^{r,\infty}}\big)
+                 \lesssim_{m,M}1 .
+\end{equation}
+Indeed $H^2\subset L^\infty$ bounds the spatial derivatives
+of the slopes through order $r+1$. Use \eqref{eq:sgsystem}
+on each endpoint for its time derivative, then take
+the convex combination and apply the chain rule.
+The same bounds hold for $DC(z_l)$ uniformly in $l$.
+
+\subsection{Energy for the quotient}\label{sec:segenergy}
+
+For $\partial_\alpha(B^{\alpha\beta}Z_\beta)=f$, $Z=dz$,
+use the matrices $A_B^i,S_B$ of \eqref{eq:sgsystem}
+with $H_v$ replaced by $B$. With $e=(1,0,0)^T$,
+\begin{equation}\label{eq:segrows}
+ \partial_t Z=A_B^i\partial_i Z+
+     e\,\frac{f-(\partial_\alpha B^{\alpha\beta})Z_\beta}{B^{00}} .
+\end{equation}
+The denominator is negative. The two mixed terms in
+the divergence give $2B^{0i}\partial_i Z_0$.
+The lower rows give $\partial_t Z_i=\partial_i Z_0$,
+preserving the spatial gradient constraint and curl
+when $\partial_t z=Z_0$.
+
+For $0\le l\le r$ integral use
+$\mathcal E_l=\sum_{|\gamma|\le l}\int Z_\gamma^T S_B Z_\gamma\,dx$
+with $Z_\gamma=\partial_x^\gamma Z$. Write $R_\gamma$
+for the differentiated last term in \eqref{eq:segrows}
+plus $[\partial_x^\gamma,A_B^i]\partial_i Z$.
+Every commutator term has at most $l$ derivatives of $Z$.
+Symmetry and spatial integration by parts give
+\begin{equation}\label{eq:segenergy}
+\begin{aligned}
+ \partial_t\mathcal E_l
+ &=\sum_{|\gamma|\le l}\int Z_\gamma^T
+    \big((\partial_t S_B-\partial_i(S_B A_B^i))Z_\gamma
+                        +2S_B R_\gamma\big)\,dx,\\
+ |\partial_t\mathcal E_l|
+ &\lesssim_{m,M}\mathcal E_l+\mathcal E_l^{1/2}\|f\|_{H^l}.
+\end{aligned}
+\end{equation}
+Use \eqref{eq:segcoeff} in all products. The spatial boundary
+term tends to zero by $L^2$ integrability. Gronwall in both
+directions at $l=r$ in \eqref{eq:segequation}, then
+\eqref{eq:segrows}, give
+\begin{equation}\label{eq:seggradient}
+ \sup_I\big(\|W\|_{H^r}+\|\partial_t W\|_{H^{r-1}}\big)
+       \lesssim_{m,M} \delta_r .
+\end{equation}
+
+\subsection{A quadratic remainder}\label{sec:segremainder}
+
+Taylor's formula in \eqref{eq:segaverage} gives
+\begin{equation}\label{eq:segdiff}
+ \overline C-C(q_\theta)=\eta\int_0^1(1-l)DC(z_l)[W]\,dl .
+\end{equation}
+For example, by \eqref{eq:jdiff}, suppressing the slope
+indices on the right,
+\[
+ DC(z)[W]W=-\varrho a^2\big(2 W(U)HW+U H(W,W)\big).
+\]
+Here $D(\varrho a^2)[W]=-\varrho a^2W(U)$.
+By \eqref{eq:segequation}, $R=G-v_\theta$ has zero
+ordinary data and satisfies
+\begin{equation}\label{eq:segerror}
+ P_{V,\theta}R
+   =-\eta\,\partial_\alpha\int_0^1(1-l)
+                    \big(DC(z_l)[W]W\big)^\alpha\,dl .
+\end{equation}
+
+Multiplication maps $H^r\times H^{r-1}$ to $H^{r-1}$
+for $r\ge2$ integral. For $r=2$ use $H^2\subset L^\infty$
+and $H^1\subset L^4$ on the two factors when the
+derivative hits the first one. For $r\ge3$ use the algebra
+bound in $H^{r-1}$, obtained by putting the larger Fourier
+weight on one input and using $\|\widehat f\|_1\lesssim
+\|f\|_{H^2}$ on the other.
+
+The divergence in \eqref{eq:segerror} can hit either $W$
+or the coefficient. By \eqref{eq:segcoeff} and
+\eqref{eq:seggradient}, including the time derivatives,
+\[
+ \sup_I\|P_{V,\theta}R\|_{H^{m-1}}
+            \lesssim_{m,M}|\eta|\delta_r^2 .
+\]
+Apply \eqref{eq:segenergy} to $dR$ at $l=m-1$ with
+$B=C(q_\theta)$. This bounds $dR$ in $C(I,H^{m-1})$ by
+the same quantity. Integrating $R_t$ controls the missing
+$L^2$ height. This proves Proposition~\ref{prop:segpath}.
+
+\subsection{Integration in ordinary data}\label{sec:segintegral}
+
+The quotient $G$ in \eqref{eq:segaverage} is unchanged
+when $(\theta,\eta)$ is replaced by $(\theta+\eta,-\eta)$.
+Subtracting the two estimates \eqref{eq:segquotient}
+therefore gives
+\begin{equation}\label{eq:segcontinuous}
+ \|v_{\theta+\eta}[\,\cdot\,]-v_\theta[\,\cdot\,]\|_{C(I,\cH^m)}
+         \lesssim_{m,M}|\eta|\delta_r^2 .
+\end{equation}
+In particular the derivative of $F_\theta[\,\cdot\,]$
+exists in this space on the closed segment, using
+positive steps at zero and negative steps at one.
+
+For a partition $0=\theta_0<\cdots<\theta_N=1$ write
+$l_i=\theta_{i+1}-\theta_i$. Multiplying \eqref{eq:segquotient}
+by $l_i$ and summing gives
+\[
+ \left\|\Delta F[\,\cdot\,]-
+       \sum_{i=0}^{N-1}l_i v_{\theta_i}[\,\cdot\,]\right\|_{C(I,\cH^m)}
+     \lesssim_{m,M}\delta_r^2 \max_i l_i .
+\]
+Let the mesh tend to zero. We have proved
+\begin{equation}\label{eq:segintegral}
+ \Delta F[\,\cdot\,]=\int_0^1 v_\theta[\,\cdot\,]\,d\theta
+                   \quad\text{in } C(I,\cH^m).
+\end{equation}
+At $m=2$ the heights converge also in both mixed norms
+by Sobolev embedding, and after each fixed spatial
+projection in $L^4_K L^\infty_x$. These facts identify
+the limits before any estimates uniform in the higher
+norms. The rest of the upper bound will use only $E$
+and the size of the difference in $\cH^{1/2}$.
+
+\subsection{Half-order stability on any interval}\label{sec:segmixed}
+
+For each $\theta$ set $a=a_{q_\theta}$ and $w_\theta=a v_\theta$.
+With $c=n^2/\varrho$ as in \eqref{eq:jmomenta}, its
+normal data at zero are
+\begin{equation}\label{eq:segmomentum}
+ Z_{w_\theta}(0)=
+ \left(aD_{*,0},\,ac^{-1}(D_{*,1}-\beta^i\partial_iD_{*,0})
+                         +D_{*,0}\pi_a\right).
+\end{equation}
+All coefficients here are evaluated at zero on $F_\theta$.
+The momentum can vary along the path. By Section~\ref{sec:jtraces}
+this state has norm $O(\|D_*\|_{\cH^{1/2}})$.
+
+Apply Theorem~\ref{thm:jacobi} from zero on each half of
+$I$ to get $\sup_I\|v_\theta[t]\|_{\cH^{1/2}}\lesssim
+\|D_*\|_{\cH^{1/2}}$. Next apply it with $J=K$ from
+any $s\in K$. The smallness at either face follows from
+\eqref{eq:sgbounds}, even when $0$ lies in the interior
+of $K$. This proves
+\begin{equation}\label{eq:segmixed}
+ h^{-1/20}\|v_\theta\|_{S(K)}
+    +h^{-3/56}\|v_\theta\|_{S_0(K)}
+       \lesssim\|D_*\|_{\cH^{1/2}}
+\end{equation}
+by boundedness of $a^{-1}$. Integrating the vertical
+traces by \eqref{eq:segintegral} proves \eqref{eq:jsegment}.
+
+In fact for $s\in K$ we also have
+\begin{equation}\label{eq:segscale}
+\begin{aligned}
+ &\sup_{t\in K}\|\Delta F[t]\|_{\cH_h^{1/2}}
+      +h^{-1/20}\|\Delta F\|_{S(K)}
+      +h^{-3/56}\|\Delta F\|_{S_0(K)}\\
+ &\hspace{14mm}\lesssim\|\Delta F[s]\|_{\cH_h^{1/2}} .
+\end{aligned}
+\end{equation}
+Take the segment of ordinary data at $s$ and solve on
+$[s-1,s+1]$. This is allowed by \eqref{eq:sgbounds} after
+reducing the initial threshold. The endpoints agree on
+the overlap by \eqref{eq:sgunique}. Now use \eqref{eq:jscaled}
+and the trace maps at scale $h$ before integration.
+The Riemann sums converge for each fixed $h>0$, and
+the resulting bound is uniform in $h$.
+
+\subsection{One sequence for all intervals}\label{sec:segblocks}
+
+For $j\ge0$ put $\mu_j=2^j$ and set
+\begin{equation}\label{eq:segweight}
+\begin{aligned}
+ M_j(h)^4&=\min\big(h\mu_j^{2/3},
+                \mu_j^{-1/3}+h+h^{2/3}E^2\big),\\
+ L_j(z;K)&=\mu_j^{-1/3}M_j(h)^{-1}
+                     \|P_j z\|_{L^4_K L^\infty_x}.
+\end{aligned}
+\end{equation}
+This weight is common to all the graphs on the segment.
+By \eqref{eq:ibdata} on $K$ from one of its faces, using
+\eqref{eq:sgbounds} there, the weight in \eqref{eq:cpM}
+for each $F_\theta$ is at most $C M_j(h)$. As in
+\eqref{eq:cptime}, $M_j(h)\lesssim h^{1/12}$.
+
+\begin{proposition}[Simultaneous observation]\label{prop:segblocks}
+Under the hypotheses of Theorem~\ref{thm:segment}
+there is a nonnegative sequence $d$ depending on the pair,
+with $\|d\|_{\ell^2}\lesssim\|D_*\|_{\cH^{1/2}}$, such that
+for every $j\ge0$ and every $K$ of Theorem~\ref{thm:segment},
+\begin{equation}\label{eq:segblocks}
+ \sup_{t\in I}\|P_j\Delta F[t]\|_{\cH^{1/2}}
+                +L_j(\Delta F;K)\le d_j .
+\end{equation}
+\end{proposition}
+
+Both ordinary entries are projected in the first term.
+The proposition gives the remaining fourth norm in
+\eqref{eq:segbound}. The point of using one sequence is
+that the interval can be chosen separately for each
+output. A family of square sum estimates with a different
+majorant on each interval need not have this property.
+
+For any state $Z$ with first entry $z$ use
+\[
+ C_j(Z)=\sup_I\|P_j Z(t)\|_{\cH^{1/2}},\qquad
+ V_j(Z;K)=C_j(Z)+L_j(z;K).
+\]
+Write $\mathsf K_{jk}=2^{-|j-k|/2}$ for $j,k\ge0$.
+
+\subsection{Keeping the full source on the two halves}\label{sec:segsource}
+
+Fix $\theta$. Write $w=w_\theta$, $Z=Z_w$ and
+$f=-\varrho\mathcal V w$ on its graph. Let
+$J_-=[-1,0]$, $J_+=[0,1]$ and set
+\[
+ g_k=\|P_k f\|_{S'(J_-)}+\|P_k f\|_{S'(J_+)} .
+\]
+The strong square sum \eqref{eq:jsquare} controls $C_k(Z)$
+on each half. For the source apply \eqref{eq:cpsum} first,
+then \eqref{eq:rtpotential} and \eqref{eq:jbound} with
+length one. Thus
+\begin{equation}\label{eq:segsource}
+ \|(C_k(Z))_k\|_{\ell^2}\lesssim\|D_*\|_{\cH^{1/2}},\qquad
+ \|g\|_{\ell^2}\lesssim E^2\|D_*\|_{\cH^{1/2}} .
+\end{equation}
+The source here is projected after multiplying by the
+potential density.
+
+On any $K$ take one face as trace time. The two inputs at
+frequency $k$ in \eqref{eq:rtblocks} are bounded by $C_k(Z)$
+and $C h^{1/20}g_k$. Indeed the spatial projection commutes
+with restriction in time and $\|P_k f\|_{S'(K)}\le g_k$.
+Also $A_{S,k}(K)\lesssim h^{1/20}$ by \eqref{eq:cpA} and
+\eqref{eq:cptime}. Replacing the output weight by
+\eqref{eq:segweight} gives
+\begin{equation}\label{eq:segmajor}
+ V_j(Z;K)\lesssim\sum_{k\ge0}\mathsf K_{jk}
+                               \big(C_k(Z)+g_k\big).
+\end{equation}
+We included $C_j(Z)$ itself using $\mathsf K_{jj}=1$.
+The right side is independent of $K$. This uses the
+retarded estimate once on the selected interval, with
+the trace and source already controlled on all of $I$.
+
+\subsection{Projection of the trace maps}\label{sec:segmaps}
+
+At a time $t$, let $\mathcal T(t)$ be any change between
+the four data pairs of Section~\ref{sec:jtraces},
+\[
+          v[t],\qquad Z_v^V(t),\qquad w[t],\qquad Z_w(t).
+\]
+It acts on arbitrary spatial data by \eqref{eq:jmomenta}.
+For instance, the map from $Z_w$ to $v[t]$ is
+\begin{equation}\label{eq:segmap}
+ (z,\pi)\longmapsto
+ \big(a^{-1}z,\ a^{-1}(c\pi+\beta^i\partial_i z)
+                                      -a^{-2}a_t z\big) .
+\end{equation}
+Each of these linear maps is uniformly bounded on
+$\cH^d$ for $d=0,1$, including the inverse, by
+\eqref{eq:jmult} at scale one.
+
+For any smooth pair $Y$ apply the map to $P_k Y$ before
+projecting at $j$. Changing orders first at the output
+and last at the input gives
+\begin{equation}\label{eq:segtraceblock}
+\begin{aligned}
+ \|P_j\mathcal T(t)P_k Y\|_{\cH^{1/2}}
+ &\lesssim\mu_j^{1/2-d}\|\mathcal T(t)P_k Y\|_{\cH^d}\\
+ &\lesssim(\mu_j/\mu_k)^{1/2-d}\|P_k Y\|_{\cH^{1/2}} .
+\end{aligned}
+\end{equation}
+This comparison uses the inhomogeneous weight one on the
+ball. Take the smaller of the two bounds, then take the
+time supremum and sum in $k$. Thus
+\[
+ C_j(\mathcal T Y)\lesssim\sum_k\mathsf K_{jk} C_k(Y).
+\]
+We used both entries of the pair at each step. No wave
+equation is required for $P_kY$.
+
+\subsection{Projection of the vertical height}\label{sec:segfourth}
+
+The first row of \eqref{eq:segmap} requires a further
+calculation inside the fourth norm. Write $A=a^{-1}$
+or $a$, $z_k=P_kz$. For $|j-k|\le3$ use the bounded
+coefficient and the $L^1$ norm of the output kernel.
+For $|j-k|\ge4$, frequency subtraction as in
+\eqref{eq:reconranges} restricts $A$ to indices within
+two of $l=\max(j,k)$. By \eqref{eq:recontail} their
+sum has $L^\infty_I L^2_x$ norm at most $CE\mu_l^{-4/3}$.
+The product lies in $L^4_K L^2_x$. Bernstein at the
+output gives
+\begin{equation}\label{eq:segbernstein}
+ \|P_j(Az_k)\|_{L^4_K L^\infty_x}
+     \lesssim E\mu_j\mu_l^{-4/3}\|z_k\|_{L^4_K L^\infty_x}.
+\end{equation}
+This includes comparable high input and coefficient
+frequencies returning to the output ball.
+
+For $k\ge j$, the two branches of \eqref{eq:segweight} give
+$2^{-(k-j)/12}\le M_k(h)/M_j(h)\le2^{(k-j)/6}$.
+Indeed both bounds hold on each branch and survive
+the minimum. Thus the factor after weighting
+\eqref{eq:segbernstein}, apart from $CE$, is
+\begin{equation}\label{eq:segfactor}
+ \mu_j^{2/3}\mu_l^{-4/3}\mu_k^{1/3}\frac{M_k(h)}{M_j(h)}
+ \le
+ \begin{cases}
+ \mu_k^{-1/3}2^{-7(j-k)/12},&j>k,\\
+ \mu_j^{-1/3}2^{-5(k-j)/6},&j<k .
+ \end{cases}
+\end{equation}
+In particular
+$L_j(Az;K)\lesssim\sum_k\mathsf K_{jk}L_k(z;K)$.
+Here one may sum finite inputs first and pass to the
+limit in smooth Sobolev norms at fixed output. Boundedness
+of $A$ alone would leave the factor $\mu_k^{1/3}/\mu_j^{1/3}$
+in the return to low frequency even with constant $M$.
+
+\subsection{Integration of the projected estimates}\label{sec:segsum}
+
+Apply \eqref{eq:segtraceblock} and \eqref{eq:segfactor}
+to \eqref{eq:segmajor}. With $Z=Z_{w_\theta}$ there is a
+sequence $d(\theta)$ such that
+\begin{equation}\label{eq:segtheta}
+\begin{aligned}
+ V_j(v_\theta[\,\cdot\,];K)
+   &\le d_j(\theta)
+    =C\sum_{l,k\ge0}\mathsf K_{jl}\mathsf K_{lk}
+                       \big(C_k(Z)+g_k\big),\\
+ \|d(\theta)\|_{\ell^2}&\lesssim\|D_*\|_{\cH^{1/2}}
+\end{aligned}
+\end{equation}
+for all $K$. The second bound follows from
+\eqref{eq:segsource} by summability of $2^{-|j|/2}$
+on the integers.
+
+Use \eqref{eq:segintegral} at each fixed output. For any
+finite list of indices choose a different interval $K_j$
+for each. Apply the triangle inequality in the finite
+square sum to the Riemann sums of Section~\ref{sec:segintegral}.
+By \eqref{eq:segtheta} this gives
+\[
+ \left(\sum_{j=0}^N V_j(\Delta F[\,\cdot\,];K_j)^2\right)^{1/2}
+                         \lesssim\|D_*\|_{\cH^{1/2}} .
+\]
+Taking independent suprema and then increasing $N$ proves
+Proposition~\ref{prop:segblocks} with
+$d_j=\sup_K V_j(\Delta F[\,\cdot\,];K)$.
+Together with \eqref{eq:segmixed} and the ordinary trace
+estimate this proves the upper bounds in
+Theorem~\ref{thm:segment}.
+
+For later use the conversion estimate alone also allows
+the weight $\mu_j^{b-1/2}$ for every $0<b<1$. Its kernel
+becomes $2^{(b-1/2)(j-k)-|j-k|/2}$. Propagation at a
+different order still requires a bound for the potential
+at that order.
+
+\subsection{Prescribing a difference on a time slice}\label{sec:segrestart}
+
+We prove sharpness near any prescribed smooth solution
+$\widetilde F$ whose initial slope norm is sufficiently
+small. Fix $K$ as in Theorem~\ref{thm:segment}. Take any
+$s\in K$ and a dyadic $\lambda=2^j$, $j\ge1$, with
+$1\le\lambda h\le2$. Fix a real annular Schwartz function
+$\psi$ with $P(D_x)\psi\ne0$ for the symbol in
+\eqref{eq:cpinvert}. At $s$ prescribe
+\begin{equation}\label{eq:segtest}
+ F[s]=\widetilde F[s]+
+       (\delta\lambda^{1/2}\psi(\lambda x),0),
+ \qquad \delta=e\lambda^{-11/6}
+\end{equation}
+with $e>0$ sufficiently small. By Plancherel,
+\[
+ \|\Delta F[s]\|_{\cH^{1/2}}\simeq\delta,\qquad
+ \|q[\Delta F[s]]\|_{H^{4/3}}\simeq\delta\lambda^{11/6}=e .
+\]
+The constants are uniform in $s,h$.
+
+Apply Theorem~\ref{thm:sgexist} translated to $s$. On
+$[s-1,s+1]$ the new slope is bounded in $H^{4/3}$ by
+$C(\|q[\widetilde D]\|_{H^{4/3}}+e)$ by \eqref{eq:sgbounds}.
+Choose both small enough for another application at zero
+and for \eqref{eq:segbound} from either time. The height
+at zero belongs to every $H^m$ by integration of the
+smooth Sobolev velocity. Restart at zero to obtain $F$
+on all of $I$. By \eqref{eq:sgunique} the two constructions
+agree throughout the overlap, which contains $K$ and zero.
+The same uniqueness identifies the construction from
+$\widetilde F[s]$ with the given solution there.
+Thus these are genuine data pairs at zero. The choice
+$\widetilde F=0$ includes every allowed plane.
+
+\subsection{The three lower bounds}\label{sec:seglower}
+
+Apply the ordinary trace bound already proved in
+\eqref{eq:segbound} first from $s$, then from zero. For
+the pair of \eqref{eq:segtest} this gives
+\begin{equation}\label{eq:segsize}
+ \|D_*\|_{\cH^{1/2}}\simeq\delta,\qquad
+ \sup_I\|\partial_t\Delta F\|_{H^{-1/2}}\lesssim\delta .
+\end{equation}
+At time $s$ the projected height difference has supremum
+$\delta\lambda^{1/2}\|P(D_x)\psi\|_\infty$. By Bernstein,
+\[
+ \|P_j\partial_t\Delta F\|_{L^\infty_I L^\infty_x}
+          \lesssim\lambda^{3/2}\delta .
+\]
+Hence for $|t-s|\le c/\lambda$ on the longer side of
+$s$ in $K$, the projected height still has supremum at
+least $c'\delta\lambda^{1/2}$. Take $c$ small enough for
+this time segment to lie in $K$. The kernel bound from
+$L^b_x$ to $L^\infty_x$ gives
+$\|\Delta F(t)\|_b\gtrsim_b\delta\lambda^{1/2-2/b}$ there.
+
+For $O=L^m_K L^b_x$ equal to $S$ or $S_0$, integration
+therefore gives, simultaneously,
+\begin{equation}\label{eq:seglower}
+\begin{aligned}
+ \|\Delta F\|_O&\gtrsim h^{1/m+2/b-1/2}\|D_*\|_{\cH^{1/2}},\\
+ \mu_j^{-1/3}\|P_j\Delta F\|_{L^4_K L^\infty_x}
+       &\gtrsim h^{1/12}\|D_*\|_{\cH^{1/2}} .
+\end{aligned}
+\end{equation}
+In the second line the exponent is $1/3+1/4-1/2=1/12$.
+This completes Theorem~\ref{thm:segment}. The argument
+uses no smallness of the higher norms. It tests the time
+exponents at trace order one half.
+
+\subsection{Observation on a union of intervals}\label{sec:segsets}
+
+Let a measurable time set $A\subset I$ be covered by a
+countable family $K_\nu$ of closed subintervals of lengths
+$0<h_\nu\le1$. Use \eqref{eq:rtfourth} with time restricted
+to $A$. For $O=L^m L^b$ as in \eqref{eq:seglower},
+$\alpha_O=1/m+2/b-1/2$, we obtain
+\begin{equation}\label{eq:segsets}
+\begin{aligned}
+ \|\Delta F\|_{O(A)}
+     &\lesssim \left(\sum_\nu h_\nu^{m\alpha_O}\right)^{1/m}
+                                  \|D_*\|_{\cH^{1/2}},\\
+ \mathcal W_A(\Delta F)
+     &\lesssim \left(\sum_\nu h_\nu^{1/3}\right)^{1/4}
+                                  \|D_*\|_{\cH^{1/2}} .
+\end{aligned}
+\end{equation}
+For the first line add the $m$-th powers. For the second
+line apply \eqref{eq:segblocks} at fixed $j$, obtaining
+\[
+ \mu_j^{-4/3}\|P_j\Delta F\|_{L^4_A L^\infty_x}^4
+       \le d_j^4\sum_\nu M_j(h_\nu)^4
+       \lesssim d_j^4\sum_\nu h_\nu^{1/3} .
+\]
+Only now sum the squares of the fourth roots.
+
+To see what interval bounds alone permit, put
+$\lambda=2^{3l}$, $l\ge1$. On $[0,1]$ take $\lambda^{1/3}$
+pulses of length $\lambda^{-1}$ and height $\lambda^{1/2}$
+starting at $k\lambda^{-1/3}$, $0\le k<\lambda^{1/3}$ integral.
+On any interval
+of length $h$ the fourth integral weighted by
+$\lambda^{-4/3}$ is at most
+$C\min(h\lambda^{2/3},\lambda^{-1/3}+h)$ by counting
+the pulses met. Yet on their union of measure
+$\lambda^{-2/3}$ it equals one. This numerical example
+leaves open whether the bounds for solutions can use
+just the measure of the set.
+
+\subsection{Other trace orders}\label{sec:segnext}
+
+The proof above propagates half a derivative. To change
+this order it remains to control the separation between
+the frequency of a wave and that of its Jacobi source.
+Fix one graph as in Theorem~\ref{thm:jacobi} and use its
+own $M_i(K)$ in \eqref{eq:cpB}. Take $s\in K$ and
+$\mathcal T_s$ of \eqref{eq:rtoriented}. For a smooth
+Sobolev height $z$ put
+\[
+ B=\varrho\Theta_{\alpha\beta}\Theta^{\alpha\beta},\qquad
+ G_{jk}=P_j(B P_k z).
+\]
+The next estimate to test is
+\begin{equation}\label{eq:segnext}
+ \mathcal B_i(\mathcal T_s G_{jk};K)
+ \lesssim h^{2/3}2^{-|i-j|/2}T_{jk}\mathcal B_k(Z_z;K)
+\end{equation}
+for every $i,j,k\ge0$. At the lowest slope order the
+proposed matrix is
+\begin{equation}\label{eq:segmatrix}
+ T_{jk}=
+ \begin{cases}
+ E_{1/3}^2,&|j-k|\le4,\\
+ e_{\max(j,k)}2^{-|j-k|/3},&|j-k|\ge5,
+ \end{cases}
+ \qquad e_l\ge0,\quad \sum_l e_l\lesssim E_{1/3}^2 .
+\end{equation}
+Here $E_{1/3}$ is taken at one face as in
+Section~\ref{sec:jacobi}. The sequence must be independent
+of the test height.
+
+Using just $e_l\lesssim E_{1/3}^2$ in this proposed bound
+would allow insertion of the weight $\mu_i^{b-1/2}$
+with summable kernels for $1/6<b<5/6$. At either endpoint
+one triangular part would lose its decay. The metric
+coefficients in $B$ must be included in any frequency
+support argument. Further trace orders and passage to
+rough solutions remain to be proved.

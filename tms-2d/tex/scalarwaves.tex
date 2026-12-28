@@ -1,0 +1,723 @@
+\section{Scalar waves at order zero}\label{sec:scalarwaves}
+
+Assume \eqref{eq:slab} on an exact smooth graph in the chart
+\eqref{eq:chart}. Take $r=\lambda^{-1}$ and
+$Q_\lambda=Q_{\rm out}(rD_x)$ as in Theorem~\ref{thm:oneforms}.
+We prove \eqref{eq:hescalar} without prescribing the velocity
+of the wave. The spatial and temporal components of the
+one-form in \eqref{eq:henext} will give two averages which
+determine both signs of the flat wave on the output annulus.
+
+Let $z\in L^\infty_I L^2_x$ satisfy, in the interior,
+\begin{equation}\label{eq:sweq}
+ \varrho\wave z=f_\circ+\partial_\alpha J^\alpha
+\end{equation}
+in distributions. Use $dt\,dx$ and put, for $1\le\kappa\le2$,
+\begin{equation}\label{eq:swcost}
+\begin{aligned}
+ Z_S&=\sup_{t\in S}\|z(t)\|_2,\qquad
+ \|h\|_{S,\kappa}=\|h\|_{L^1_S L^\kappa_x},\\
+ \mathcal F_r(S)&=r^{2-2/\kappa}\|f_\circ\|_{S,\kappa}
+   +r^{1-2/\kappa}\sum_\alpha\|J^\alpha\|_{S,\kappa}.
+\end{aligned}
+\end{equation}
+Initially use the essential supremum. Assume
+$\mathcal Y=Z_I+\mathcal F_r(I)<\infty$.
+
+\begin{theorem}[Projected scalar waves]\label{thm:sw}
+Use the unique weakly continuous $L^2_x$ representative
+of $z$. For any grid in \eqref{eq:formconstant} and any
+finite positive Borel measure $\mu$ on $I$,
+\begin{equation}\label{eq:sw}
+\begin{aligned}
+ \mathcal N_{I,2}(Q_\lambda z)&\lesssim_Q\mathcal Y,\\
+ \|Q_\lambda z\|_{L^{4,2}(\mu)L^\infty_x}
+       &\lesssim_Q\lambda m_r(\mu)^{1/4}\mathcal Y .
+\end{aligned}
+\end{equation}
+The constants and smallness thresholds are uniform in
+the scale, interval, grid, measure and higher graph norms.
+There is no input frequency restriction.
+\end{theorem}
+
+\subsection{Traces at the time faces}\label{sec:swtrace}
+
+Set $\mathsf a=\varrho H_q$. Harmonicity of the chart gives
+$\partial_\alpha\mathsf a^{\alpha\beta}=0$, so on distributions
+\begin{equation}\label{eq:swdouble}
+ \varrho\wave z
+  =\partial_{\alpha\beta}(\mathsf a^{\alpha\beta}z).
+\end{equation}
+In particular, for $y=\mathsf a^{00}z$,
+\[
+\begin{aligned}
+ \partial_t(\partial_t y-h)&=g,\\
+ h&=J^0-2\partial_i(\mathsf a^{0i}z),\\
+ g&=f_\circ+\partial_i J^i-\partial_{ij}(\mathsf a^{ij}z).
+\end{aligned}
+\]
+Both $h,g$ belong to $L^1_I H^{-3}_x$ by duality, since
+$H^3$ and its first derivatives embed into $L^{\kappa'}$
+for $2\le\kappa'\le\infty$. The identity holds with values
+in $H^{-3}$ by spatial density. Integrating once gives
+$\partial_t y-h$ as a primitive of $g$ plus a constant in
+$H^{-3}$, as is seen by testing against time functions of
+integral zero. Hence $y\in W^{1,1}(I,H^{-3})$. No bound
+on the constant of integration is used.
+
+The inverse of $\mathsf a^{00}=-\varrho n^{-2}$ is smooth
+and bounded with bounded derivatives on the given graph.
+Division gives a continuous $H^{-3}$ representative of $z$
+on the closed interval. Approximation from full measure
+times gives $\|z(t)\|_2\le Z_I$ by weak compactness.
+Density now gives weak $L^2$ continuity and uniqueness.
+In particular $Q_\lambda z$ is continuous into $L^2$
+and $L^\infty$ by fixed scale smoothing of $H^{-3}$.
+Changing an arbitrary representative at one time would
+destroy the assertion for a point mass.
+
+\subsection{A one-form made from the scalar}\label{sec:swform}
+
+For the next proposition \eqref{eq:framehyp} suffices in
+place of \eqref{eq:slab}. Take $r=2^{-j}\le c_*|I|$,
+$j\ge1$. Use $\iota=+1$ on the earlier closed half
+$I^+$ and $\iota=-1$ on the later half $I^-$. On $I^\iota$
+take $K$ smooth, supported in $|\theta|\le H_*$,
+$\iota\theta^0\ge c_0>0$. For $P=(t,x)$ set
+\begin{equation}\label{eq:swform}
+\begin{aligned}
+ G^K&=g_a e^a,\qquad K_a=\partial_a K,\\
+ g_a(P)&=r^{-3}\int K_a(\theta)z(R)\,dV_{\bg}(R),\\
+ Y&=r\theta=\pi_P(X(R)-X(P)).
+\end{aligned}
+\end{equation}
+Use the full dual coframe $e^a$ at $P$.
+For any closed interval $S\subset I^\iota$ put
+$S_r=S+\iota[c_0r/2,C_0r]$, $d_S=\min(1,|S|/r)$.
+Write $\mathcal F_{r,K}$ for \eqref{eq:swcost} with the
+$f_\circ$ term multiplied by $\|K\|_\infty$ and the
+$J$ term by $\|K\|_{C^1}$.
+
+\begin{proposition}[Differentiated chord]\label{prop:swform}
+For $C_0$ large in terms of the box and $C_0c_*\le1/4$,
+\begin{equation}\label{eq:swlocal}
+\begin{aligned}
+ \sup_S\|G^K\|_2&\lesssim\|K\|_{C^1} Z_{S_r},\\
+ \|\mathcal L G^K\|_{L^1_S L^2_x}
+ &\lesssim\|K\|_{C^2} Z_{S_r}
+        (\mathcal I(S)+d_S\mathcal I(S_r))\\
+ &\quad{}+d_S\mathcal F_{r,K}(S_r).
+\end{aligned}
+\end{equation}
+Here $\mathcal L G=(\bD^\alpha G_\alpha,dG)$.
+Constants may depend on the box and plane bounds.
+\end{proposition}
+
+\subsection{The two differentiations}\label{sec:swends}
+
+Write $R=(t',y)$, $h=R-P$, $v=\mathsf S_j q(P)$ and
+$\widehat e=e^{(j)}(P)$. By \eqref{eq:chordresolve},
+\begin{equation}\label{eq:swy}
+\begin{aligned}
+ \pi_P&=m^{-1}(E_v\widehat e)^T\bar m,\\
+ Y&=\widehat e^{-1}(h+U_v\epsilon_F),\qquad
+ \epsilon_F=F(R)-F(P)-v(h).
+\end{aligned}
+\end{equation}
+Since $|\epsilon_F|\lesssim\varepsilon |h|$ and
+$\widehat e=I_3+O(\varepsilon)$, on the support we have
+\[
+ |h|\le C_0 r,\qquad \iota(t'-t)\ge c_0r/2 .
+\]
+At least $|I|/2$ is available in this direction. Hence
+$S_r$ is interior even at the midpoint and outer faces.
+The kernel is locally uniformly compact in the interior
+in $R$. Thus $G^K$ is smooth up to each half's faces by
+duality. At the midpoint we use the two definitions
+separately.
+
+Define matrices and a column by
+\[
+ D_b{}^a=e_b^P Y^a+\delta_b^a,\qquad
+ C^a_\alpha=\partial_{R^\alpha}Y^a,\qquad
+ \eta=\pi_P\nu_{q(R)} .
+\]
+The derivative in $D$ acts on the projection too.
+By \eqref{eq:chordmap}, $|C|\lesssim1$. In
+\eqref{eq:chordends} use $D_A\le B_A$ and
+$B_*\le\min(B_P,B_R)$ from \eqref{eq:windowminimum}.
+With $B_P=B(t)$ and $B_R=B(t')$ this gives
+\begin{equation}\label{eq:swends}
+ |D|\lesssim r(B_P^2+B_R^2),\qquad
+ |Ce(R)-I_3|\lesssim r B_R^2 .
+\end{equation}
+
+\subsection{The trace at the integration point}\label{sec:swdyad}
+
+Hold $P$ fixed. Then $C=\pi_P E_{q(R)}$ and
+$\pi_P\bar m^{-1}\pi_P^T=m^{-1}$. Since the upward unit
+normal is spacelike,
+\[
+ E_q H_q E_q^T=\bar m^{-1}-\nu_q\nu_q^T .
+\]
+Consequently, at $R$,
+\begin{equation}\label{eq:swmetric}
+ C H_q C^T=(Ce)m^{-1}(Ce)^T=m^{-1}-\eta\eta^T.
+\end{equation}
+In Euclidean component norms,
+\[
+ |\eta|^2=|\eta\eta^T|
+     \lesssim |Ce-I_3|\lesssim r B_R^2 .
+\]
+Here $Ce$ is bounded and we used the Frobenius norm.
+As $\wave X=0$, we have $\square_{\bg,R} Y=0$. Thus
+\begin{equation}\label{eq:swprofile}
+ r^2\square_{\bg,R} K(\theta)=(m^{ac}-\eta^a\eta^c)K_{ac}(\theta),
+ \qquad K_{ac}=\partial_a\partial_c K .
+\end{equation}
+
+To check the sign take $p=0$, $u=x^1-t$, $F=h_0(u)$
+sinusoidal of small slope and frequency above $2/r$.
+This is an exact local algebra test, outside the global
+$L^2$ class. Then $v=0$, $\widehat e=I_3$ and $Y=R-P$.
+With $\rho=h_0'(u(R))$,
+\[
+ L'=H_qdu=\partial_t+\partial_1,\qquad
+ b^{-1}=n=(1+\rho^2)^{-1/2},\qquad \eta=-\rho L'
+\]
+by \eqref{eq:projectnormal}. For $K=\theta^0\theta^1$
+near the test point, \eqref{eq:swprofile} gives
+$-2\rho^2$ despite $m(\eta,\eta)=0$.
+
+\subsection{Divergence and curl at the center}\label{sec:swdiv}
+
+Write $\bD_{e_b}e_a=e_d\mathsf A_b{}^d{}_a$.
+Differentiate \eqref{eq:swform} at fixed $R$, using
+$dV_{\bg}(R)=\varrho(R)\,dR=n\,dt'\,d\mu_g$,
+$dR=dt'\,dy$. We obtain
+\begin{equation}\label{eq:swdiff}
+\begin{aligned}
+ (\bD_{e_b}G^K)(e_a)
+ &=r^{-4}\int(-K_{ab}+D_b{}^c K_{ac})z\,dV_{\bg}\\
+ &\quad{}-\mathsf A_b{}^d{}_a g_d .
+\end{aligned}
+\end{equation}
+Taking the difference with the indices interchanged
+gives $dG^K(e_b,e_a)$. The symmetric Hessian $K_{ab}$
+cancels by torsion freeness, leaving both connection terms.
+
+Trace instead with $m^{ba}$. By \eqref{eq:swprofile}
+the leading trace is the sum of a dyad term and
+$-r^{-2}\int(\square_{\bg,R} K)z\,dV_{\bg}$. Formal self-adjointness
+in $dV_{\bg}$ and \eqref{eq:sweq} give the exact formula
+\begin{equation}\label{eq:swdiv}
+\begin{aligned}
+ \bD^\alpha G^K_\alpha
+ &=r^{-4}\int(m^{ba}D_b{}^c-\eta^a\eta^c)K_{ac}z\,dV_{\bg}\\
+ &\quad{}-m^{ba}\mathsf A_b{}^d{}_a g_d\\
+ &\quad{}-r^{-2}\int K f_\circ\,dR
+             +r^{-3}\int K_c C^c_\alpha J^\alpha\,dR .
+\end{aligned}
+\end{equation}
+Both source integrals use coordinate measure. All
+integrations by parts in $R$ are interior. On the flat
+graph $G^K$ is $-r$ times the differential of the same
+average with $K$ in place of $K_a$.
+
+\subsection{The local source bound}\label{sec:swbound}
+
+Put $W_t=t+\iota[c_0r/2,C_0r]$. At fixed $t,t'$ majorize
+the spatial kernel by a multiple of the indicator of
+$|x-y|\le C_0r$, keeping the powers of $r$ outside.
+Its $L^1$ norm in $x-y$ is $O(r^2)$. Thus
+\[
+ \|g_a(t)\|_2\lesssim\|K\|_{C^1}r^{-1}
+        \int_{W_t}\|z(t')\|_2\,dt'\lesssim\|K\|_{C^1} Z_{S_r}
+\]
+for $t\in S$. Use \eqref{eq:fullframe} for
+$|\mathsf A|\lesssim B_P^2$. In \eqref{eq:swdiff} after
+antisymmetrization, and in \eqref{eq:swdiv}, use
+\eqref{eq:swends} and \eqref{eq:swmetric}. The geometric
+terms in $L^2_x$ cost at most
+\begin{equation}\label{eq:swgeom}
+ C\|K\|_{C^2} Z_{S_r}
+     \left(B(t)^2+r^{-1}\int_{W_t}B(t')^2\,dt'\right).
+\end{equation}
+Frame and coordinate norms are uniformly equivalent.
+
+For the sources the spatial indicator has norm
+$O(r^{3-2/\kappa})$ in $L^b$, $1/b=3/2-1/\kappa$.
+Young's inequality gives at time $t$ a bound by
+\[
+ C r^{-1}\mathcal F_{r,K}(W_t).
+\]
+For fixed $t'$ the centers in $S$ with $t'\in W_t$
+have length at most $C r d_S$. Integration in $dt$
+now proves \eqref{eq:swlocal}, hence \eqref{eq:henext}
+under \eqref{eq:slab} in the homogeneous case.
+
+\subsection{Observing the differentiated average}\label{sec:swobserve}
+
+Return to \eqref{eq:slab}. For a fixed grid $C_l$ of closed
+cells of length $r$, abbreviate
+\[
+ \mathcal N_S(V)=\mathcal N_{S,2}(V)
+   =r\left\|\left(\sup_{S\cap C_l}\|V(t)\|_\infty\right)_l
+                                               \right\|_{\ell^{4,2}} .
+\]
+Use zero on empty intersections. On each half put
+$\mathcal Y_K=\|K\|_{C^2}Z_I+\mathcal F_{r,K}(I)$.
+Propositions~\ref{prop:swform} and~\ref{prop:formenergy}
+supply all hypotheses of Theorem~\ref{thm:oneforms}.
+By \eqref{eq:formobservation} and \eqref{eq:formmeasure},
+for $\mu$ supported on that half,
+\begin{equation}\label{eq:swobserve}
+\begin{aligned}
+ \mathcal N_{I^\iota}(Q_\lambda G^K)&\lesssim_Q\mathcal Y_K,\\
+ \|Q_\lambda G^K\|_{L^{4,2}(\mu)L^\infty_x}
+           &\lesssim_Q\lambda m_r(\mu)^{1/4}\mathcal Y_K .
+\end{aligned}
+\end{equation}
+Here $Q_\lambda$ acts in coordinates.
+
+We record two rules for this grid. By \eqref{eq:formsort}
+the sequence norm is monotone and satisfies the triangle
+inequality. Bounded time translations $t\mapsto t+O(r)$
+within $I$ cost only a fixed number of neighboring cells.
+Also, with $C_0\ge2$,
+\begin{equation}\label{eq:swcells}
+ \sum_l\mathcal F_r(I\cap(C_l+[-C_0r,C_0r]))
+     \lesssim\mathcal F_r(I)
+\end{equation}
+by bounded overlap. This sum controls the corresponding
+$\ell^{4,2}$ norm. Its source measure is $dt$, even if
+$\mu$ charges a grid boundary.
+
+\subsection{Commuting the output}\label{sec:swcomm}
+
+Let $a$ be a bounded coefficient with spatial $C^{1/3}$
+seminorm at most $M$ at every time. Take its supremum norm
+over all times, including isolated observations. For the kernel
+$r^{-2}p_Q(x/r)$ of $Q_\lambda$, Cauchy--Schwarz gives
+\begin{equation}\label{eq:swcomm}
+\begin{aligned}
+ r\|[Q_\lambda,a]V(t)\|_\infty
+ &\le rM\||x|^{1/3}r^{-2}p_Q(x/r)\|_2\|V(t)\|_2\\
+ &\lesssim_Q M r^{1/3}\|V(t)\|_2 .
+\end{aligned}
+\end{equation}
+The commutator means $Q_\lambda(aV)-aQ_\lambda V$.
+Since $M_0$ ones have norm $M_0^{1/4}/\sqrt2$ and at most
+$2+|I|/r\lesssim r^{-2/3}$ cells meet $I$,
+\begin{equation}\label{eq:swprod}
+ \mathcal N_S(Q_\lambda(aV))
+ \le\|a\|_\infty\mathcal N_S(Q_\lambda V)
+       +C_Q M r^{1/6}\sup_S\|V(t)\|_2 .
+\end{equation}
+Only an output projection is used. This includes products
+of much higher frequencies returning to the annulus.
+
+In particular $g_a=G^K(e_a)$ has
+\begin{equation}\label{eq:swrow}
+ \mathcal N_{I^\iota}(Q_\lambda g_a)\lesssim_Q\mathcal Y_K
+\end{equation}
+by \eqref{eq:framejets}, \eqref{eq:swlocal} and
+\eqref{eq:swobserve}. The same commutation will apply to
+a coefficient depending on the displacement between the
+two points, with the displacement held fixed.
+
+\subsection{One profile for the two signs}\label{sec:swchoice}
+
+Let $w=Q_\lambda z$, $\mathcal X=\mathcal N_I(w)$.
+Spatial convolution from $L^2$ to $L^\infty$ costs
+$C_Q r^{-1}$. Thus $\mathcal X$ is finite by the count
+above, and \eqref{eq:sw} follows from \eqref{eq:formmeasure}
+directly if $r>c_*|I|$, since the count is then bounded.
+
+Otherwise choose
+\begin{equation}\label{eq:swchoice}
+ K(\theta)=k(\iota\theta^0)\psi(\theta_{\rm sp})
+\end{equation}
+with smooth compactly supported nonnegative factors of
+integral one. Take $k$ supported in a small subinterval
+of $(1,2)$ and $\psi$ even, supported near zero. Write
+$\zeta=r\xi$, $\tau=|\zeta|$ and
+\begin{equation}\label{eq:swmom}
+\begin{aligned}
+ \Psi(\zeta)&=\int e^{iy\cdot\zeta}\psi(y)\,dy,\\
+ C(\tau)+iS(\tau)&=\int e^{is\tau}k(s)\,ds .
+\end{aligned}
+\end{equation}
+On a fixed slightly larger annulus than the output we
+require $\Psi\ge1/2$ and $|C+iS|\ge1/2$. This follows
+by making the phase variation on each support less than
+$\pi/3$. Evenness alone would allow zeros of $\Psi$.
+Choose the profile and box before fixing $c_*$ and the
+smallness thresholds.
+
+All symbols used for inversion below are multiplied by
+a smooth cutoff supported on that larger annulus, equal
+to one near the output support. Uniform bounds on four
+derivatives there give uniform spatial $L^1$ kernel bounds
+by integration by parts and scaling.
+
+\subsection{Comparison at fixed displacement}\label{sec:swcompare}
+
+Put $\upsilon=(R-P)/r$. In \eqref{eq:swform} change variables by
+translation and scaling, and compare with
+\[
+ \mathcal V_a(P)=\int K_a(\upsilon)z(P+r\upsilon)\,d\upsilon .
+\]
+Both kernels are supported in the fixed box
+$|\upsilon|\le C_0$, $\iota \upsilon^0\ge1/2$. Every such translation is
+admissible from the chosen half. By \eqref{eq:swy},
+\[
+ \theta=\widehat e^{-1}\left(\upsilon+U_v
+      \int_0^1(q(P+\sigma r\upsilon)-v)(\upsilon)\,d\sigma\right).
+\]
+Thus $\theta-\upsilon$ and $\varrho(P+r\upsilon)-1$ are $O(\varepsilon)$
+in spatial $C^{1/3}$, including the supremum norm, by
+\eqref{eq:normalized} and Lemma~\ref{lem:partialframes}.
+For the fixed profile the same holds for
+\[
+ A_a(P,\upsilon)=\varrho(P+r\upsilon)K_a(\theta)-K_a(\upsilon).
+\]
+
+Commute $Q_\lambda$ through $A_a$ before estimating the
+translated input. By \eqref{eq:swprod}, the triangle
+inequality in $\upsilon$ and the grid translation bound,
+\begin{equation}\label{eq:swcompare}
+ \mathcal N_{I^\iota}(Q_\lambda(g_a-\mathcal V_a))
+       \lesssim_Q\varepsilon(\mathcal X+r^{1/6}Z_I).
+\end{equation}
+Indeed the principal term uses $A_a(P,\upsilon)w(P+r\upsilon)$.
+Estimating just the $L^2$ norm of the unprojected error
+before spatial convolution would cost
+$C_Q\varepsilon(2+|I|/r)^{1/4}Z_I$, which is not uniform.
+
+\subsection{Two averages of the projected scalar}\label{sec:swavg}
+
+On the selected half write
+\[
+ \mathcal A_l V(t)=\int_0^2 l(s)V(t+\iota rs)\,ds .
+\]
+The Fourier convention in Section~\ref{sec:scales} gives,
+in spatial multiplier notation,
+\begin{equation}\label{eq:swflat}
+ Q_\lambda \mathcal V_i=-i\zeta_i\Psi\,\mathcal A_k w,\qquad
+ Q_\lambda \mathcal V_0=\iota\Psi\,\mathcal A_{k'}w .
+\end{equation}
+In the first identity the derivative on $\psi$ contributes
+$-i\zeta_i$ by integration by parts. In the second,
+$\partial_0 K=\iota k'(\iota \upsilon^0)\psi$ and the substitution
+$s=\iota \upsilon^0$ uses positive measure in either orientation.
+
+Sum the spatial identities after applying
+$i\zeta_i/(|\zeta|^2\Psi)$ and apply $\iota/\Psi$ to the
+time identity. Equations \eqref{eq:swrow} and
+\eqref{eq:swcompare} give
+\begin{equation}\label{eq:swavg}
+ \mathcal N_{I^\iota}(\mathcal A_k w)
+    +\mathcal N_{I^\iota}(\mathcal A_{k'} w)
+       \lesssim_Q\mathcal Y+\varepsilon\mathcal X .
+\end{equation}
+The inverse symbols are smooth across either spatial
+coordinate axis. Only the origin has been excluded.
+
+A single average against $k$ could vanish for a nonzero
+combination of the two temporal modes. The average against
+$k'$ separates them. To apply this fact on the graph we
+put the principal coefficient of the second time derivative
+inside the unknown.
+
+\subsection{The equation after projection}\label{sec:swode}
+
+Define the annular fields
+\begin{equation}\label{eq:swunknowns}
+\begin{aligned}
+ U&=Q_\lambda(\mathsf a^{00}z),\qquad
+ V^i=Q_\lambda(\mathsf a^{0i}z),\\
+ W^{ij}&=Q_\lambda((\mathsf a^{ij}
+                         +\delta^{ij}\mathsf a^{00})z).
+\end{aligned}
+\end{equation}
+Since $\|\mathsf a-m^{-1}\|_{C^{1/3}_x}\lesssim\varepsilon$
+uniformly by \eqref{eq:plane}, \eqref{eq:normalized} and
+Lemma~\ref{lem:partialframes}, \eqref{eq:swprod} gives
+\begin{equation}\label{eq:swsmall}
+ \mathcal N_I(U+w)+\mathcal N_I(V)+\mathcal N_I(W)
+       \lesssim_Q\varepsilon(\mathcal X+r^{1/6}Z_I).
+\end{equation}
+Hence \eqref{eq:swavg} holds with $U$ in place of $w$
+by the grid translation bound.
+
+By \eqref{eq:swdouble} we have the identity
+\begin{equation}\label{eq:swode}
+\begin{aligned}
+ (\partial_t^2-\Delta)U&=g_1+\partial_t h_1,\\
+ g_1&=Q_\lambda(f_\circ+\partial_i J^i)-\partial_{ij}W^{ij},\\
+ h_1&=Q_\lambda J^0-2\partial_i V^i .
+\end{aligned}
+\end{equation}
+In particular $g_1,h_1\in L^1_I L^2_x$ at fixed scale,
+by spatial convolution for $1\le\kappa\le2$. We have
+$U\in W^{1,1}(I,L^2)$ and $\partial_t U-h_1\in W^{1,1}(I,L^2)$
+by Section~\ref{sec:swtrace} and \eqref{eq:swode}.
+
+\subsection{A compact time test}\label{sec:swtest}
+
+With $C,S$ from \eqref{eq:swmom} take
+\begin{equation}\label{eq:swcoef}
+ \alpha=\frac{C}{C^2+S^2},\qquad
+ \beta=\frac{S}{\tau(C^2+S^2)} .
+\end{equation}
+In the time variable $s$ define
+\begin{equation}\label{eq:swtest}
+ \mathsf H(s,\tau)=\left(\mathbf 1_{s>0}\frac{\sin(s\tau)}{\tau}\right)
+             *_s(\delta_0-\alpha k-\beta k').
+\end{equation}
+Here $\mathsf H$ is a scalar test. Its support lies in $[0,2]$.
+Indeed, integration against $e^{is\tau}$ gives
+\[
+ (\alpha-i\tau\beta)(C+iS)=1
+\]
+for the combination $\alpha k+\beta k'$. Conjugation
+gives the other moment. Beyond the support of $k$ both
+exponentials in the sine convolution therefore cancel.
+On $[0,2]$ using one-sided derivatives,
+\begin{equation}\label{eq:swtestends}
+\begin{aligned}
+ \mathsf H(0)&=\mathsf H(2)=\mathsf H_s(2)=0,\qquad \mathsf H_s(0+)=1,\\
+ \mathsf H_{ss}+\tau^2 \mathsf H&=-\alpha k-\beta k'\qquad(0<s<2).
+\end{aligned}
+\end{equation}
+The first derivative jump at zero accounts for $\delta_0$.
+
+The convolution on the positive side is a sine minus
+integrals over $[0,s]$ with smooth integrands. Hence $\mathsf H,\mathsf H_s$
+and all their annular symbol derivatives are uniformly
+bounded up to the faces from inside. This also holds for
+$\alpha,\beta$ by the lower bound in \eqref{eq:swmom}.
+
+\subsection{Recovery without a velocity trace}\label{sec:swidentity}
+
+Fix any $t\in I^\iota$. Write $\widetilde U(s)=U(t+\iota rs)$
+and similarly for other fields. Use $\mathsf H=\mathsf H(s,|rD_x|)$
+on their spatial support. Set
+\[
+ P_1=\partial_s\widetilde U-\iota r\widetilde h_1,\qquad
+ \partial_s P_1=r^2\widetilde g_1-|rD_x|^2\widetilde U .
+\]
+By \eqref{eq:swode}, $\widetilde U$ and $P_1$ are absolutely
+continuous into $L^2$ on the closed interval $[0,2]$.
+Differentiate $\mathsf H P_1-\mathsf H_s\widetilde U$. The result is
+\[
+ r^2\mathsf H\widetilde g_1-\iota r \mathsf H_s\widetilde h_1
+       -(\mathsf H_{ss}+\tau^2\mathsf H)\widetilde U .
+\]
+By \eqref{eq:swtestends} the boundary difference is
+$U(t)$, for either direction. Thus
+\begin{equation}\label{eq:swidentity}
+\begin{aligned}
+ U(t)&-\alpha\mathcal A_k U(t)-\beta\mathcal A_{k'}U(t)\\
+ &=\int_0^2\left(2\iota r \mathsf H_s\partial_i\widetilde V^i
+             -r^2 \mathsf H\partial_{ij}\widetilde W^{ij}\right)\,ds\\
+ &\quad{}+r^2\int_0^2 \mathsf H Q_\lambda
+                (\widetilde f_\circ+\partial_i\widetilde J^i)\,ds\\
+ &\quad{}-\iota r\int_0^2 \mathsf H_s Q_\lambda\widetilde J^0\,ds .
+\end{aligned}
+\end{equation}
+This is an identity of continuous spatial functions by
+the annular support. No separate values of $J^0$ or
+$\partial_t z$ at either time face are needed.
+
+\subsection{Summing the error terms}\label{sec:swsum}
+
+In the first integral of \eqref{eq:swidentity} the
+derivatives occur as $r\partial_i$. The multipliers
+have bounded $L^1$ kernels uniformly in $s$. Thus its
+$\mathcal N_{I^\iota}$ norm is at most
+$C_Q\varepsilon(\mathcal X+r^{1/6}Z_I)$ by
+\eqref{eq:swsmall} and the grid translation bound.
+
+For the sources each multiplier including $Q_\lambda$,
+with any indicated scaled spatial derivative, has
+$L^{\kappa'}$ kernel norm at most $C_Q r^{-2/\kappa}$.
+Changing variables by $|dt'|=r\,ds$ gives for the last
+two integrals together the spatial supremum bound
+\[
+ C_Q r^{-1}\mathcal F_r(I\cap[t-2r,t+2r]).
+\]
+The outer $r$ in the grid norm cancels $r^{-1}$.
+Using \eqref{eq:swcells} and $\ell^1\subset\ell^{4,2}$
+bounds their total cost by $C_Q\mathcal F_r(I)$.
+
+The estimates for the two averages of $U$ now give
+\begin{equation}\label{eq:swabsorb}
+ \mathcal N_{I^\iota}(w)\le C_Q(\mathcal Y+\varepsilon\mathcal X)
+\end{equation}
+by \eqref{eq:swsmall}. Apply \eqref{eq:formcover} on
+the two closed halves. Decrease $\varepsilon$ so that
+$\sqrt2 C_Q\varepsilon\le1/2$. Since $\mathcal X<\infty$,
+this proves the first bound in \eqref{eq:sw}.
+
+\subsection{Observation at arbitrary times}\label{sec:swmeasure}
+
+For clarity recall
+\[
+ m_r(\mu)=\sup_{a\in\mathbb R}\mu([a,a+r]),\qquad
+ W_\lambda(d)=\lambda^{3/4}\min(1,(\lambda d)^{1/4}).
+\]
+At every level the measure of the set where
+$\|w(t)\|_\infty$ exceeds that level is at most $m_r(\mu)$
+times the number of cells above the level. Thus
+\eqref{eq:formmeasure} gives the second bound of
+\eqref{eq:sw}, including atoms on the faces or midpoint.
+For $\mu=\mathbf 1_D\,dt$ this gives
+\begin{equation}\label{eq:swset}
+ \|w\|_{L^4_D L^\infty_x}
+  \lesssim\|w\|_{L^{4,2}(\mu)L^\infty_x}
+  \lesssim_Q W_\lambda(|D|)\mathcal Y
+\end{equation}
+for each measurable $D\subset I$, since
+$m_r(\mu)\le\min(r,|D|)$. This proves Theorem~\ref{thm:sw}
+and \eqref{eq:hescalar}.
+
+The proof also applies on any closed subinterval of
+positive length with its own $Z$ and source integral.
+When the subinterval is short the direct convolution
+bound suffices. Otherwise the directed tests must be
+formed anew on its two halves. Restricting the old tests
+would still sample the source outside the subinterval.
+
+\subsection{Flat waves and observation windows}\label{sec:swpacket}
+
+Take $q=0$, $Q_{\rm out}\ne0$. For either sign choose
+a smooth $h$ supported in a small ball on the annulus,
+with $\int Q_{\rm out} h\ne0$. Let
+\begin{equation}\label{eq:swpacket}
+ \widehat z(t,\xi)=\lambda^{-1}h(\xi/\lambda)
+                         e^{\pm i(t-t_*)|\xi|} .
+\end{equation}
+By $d\xi=\rho\,d\rho\,d\omega$ this is a homogeneous wave
+with $Z_I=\|h\|_2$. At $x=0$ the projected value is
+$\lambda$ times a fixed continuous function of
+$(t-t_*)/r$ nonzero at zero. Thus it has size at least
+$c_Q\lambda$ for $|t-t_*|\le c_Q r$ after decreasing $c_Q$.
+If desired use a real or imaginary part with nonzero
+output at zero. The same construction works for a
+projected spatial component of $G^K$ on a selected half
+where it is defined. By \eqref{eq:swflat} its multiplier
+acquires the factor
+\[
+ -i\zeta_i\Psi(\zeta)(C(\tau)\pm i\iota S(\tau)).
+\]
+Choose the ball where $\zeta_i\ne0$ and choose $h$ for
+the resulting multiplier.
+
+Divide a length $r$ window carrying at least half the
+maximal mass into a bounded number of shorter pieces.
+Choose $t_*$ in the interval of observation in a piece
+of positive mass carrying a fixed fraction, unless
+$\mu=0$. This gives the reverse bound up to constants
+in \eqref{eq:sw} for the supremum over homogeneous
+unit waves on the flat graph, also in $L^4(\mu)$.
+
+\subsection{Forcing concentrated at one scale}\label{sec:swpulse}
+
+For a single index $\alpha$ choose a nonzero real
+$\Phi\in C_c^\infty(\mathbb R^{1+2})$. At an interior
+time $t_l$ use
+\[
+ z_l=r^{-1}(\partial_\alpha\Phi)((t-t_l)/r,x/r).
+\]
+Then $Z_I\simeq1$ when the support fits. There are two
+separate source tests. Use $f_\circ=\square_m z_l$ alone,
+or just $J^\alpha=r^{-2}(\square_m\Phi)((t-t_l)/r,x/r)$.
+Their respective costs before weighting are
+\begin{equation}\label{eq:swpulse}
+ \|f_\circ\|_{I,\kappa}\simeq r^{-2+2/\kappa},\qquad
+ \|J^\alpha\|_{I,\kappa}\simeq r^{-1+2/\kappa}.
+\end{equation}
+The scale one output of $Q_\lambda z_l$ is nonzero
+since the spacetime Fourier transform of the pulse is
+analytic and nontrivial. For any nonzero compact profile
+the same argument applies to the divergence of $G^K$,
+whose flat convolution symbol includes the wave polynomial
+and the reflected profile transform. On a half containing
+the whole response, its $L^1_t L^2_x$ norm is comparable
+to one after scaling, since the amplitude is $r^{-2}$.
+
+Translate the pulse spatially to $M$ disjoint copies
+with their unprojected responses also disjoint.
+The divergence norm grows as $M^{1/2}$ and the source
+norm as $M^{1/\kappa}$. Since $\mathcal I(I)=0$, this
+rules out $\kappa>2$ in \eqref{eq:swlocal} even for
+smooth inputs.
+
+\subsection{Separated times and a coefficient test}\label{sec:swtests}
+
+On a flat slab of length $\delta r^{1/3}$ put
+$M=\lfloor\log(1/r)\rfloor$ copies of the preceding pulse
+at times separated by a sufficiently large fixed multiple
+of $r$ inside the first half. They fit for small $r$.
+The sum has $Z_I\simeq1$ and either weighted source cost
+is comparable to $M$. Place a unit atom at a time of
+large projected output for each copy. Since the times
+are separated by more than $r$, $m_r(\mu)=1$ and
+\[
+ r\|Q_\lambda z\|_{L^4(\mu)L^\infty_x}\gtrsim_Q M^{1/4}.
+\]
+Thus neither weight in \eqref{eq:swcost} can gain any
+positive power of $r$ in \eqref{eq:sw}. The same test
+works in \eqref{eq:swobserve} with a nonzero component,
+using the analytic transform of the differentiated
+profile and the times of its response.
+
+The loss from counting cells in \eqref{eq:swcomm} is
+attained for general coefficients and inputs. Take
+$a=r^{1/3}a_0(x/r)$, $V=r^{-1}V_0(x/r)$ constant in time.
+Take $V_0$ nonzero and Schwartz with Fourier support in a
+ball where the symbol is nonzero. Choose a modulation $a_0$
+moving the ball off the support of the symbol.
+The unit scale commutator is nonzero. Thus
+$[a]_{C^{1/3}}+\|V\|_2\lesssim1$ and
+\begin{equation}\label{eq:swcommtest}
+ \mathcal N_I([Q_\lambda,a]V)
+      \simeq r^{1/3}(1+|I|/r)^{1/4}\simeq_\delta r^{1/6}
+\end{equation}
+on these slabs. This test makes no claim about the
+subclass of coefficients arising from exact graphs.
+
+\subsection{Separate bounds on the wave and source}\label{sec:swnext}
+
+Theorem~\ref{thm:sw} uses the sum of two norms. To
+distinguish their roles, fix a nonzero output and take
+smooth solutions of \eqref{eq:sweq} with smooth sources
+satisfying
+\[
+ Z_I\le A,\qquad \mathcal F_r(I)\le D,\qquad
+ A>0,\quad D\ge0 .
+\]
+For a finite positive measure $\mu$ on $I$, use half-open
+cells of length $r$ to assign every atom just once.
+Let $S_m$ be the sum of the $m$ largest cell masses,
+padding by zeros, and set $m_*=1+\lfloor D/A\rfloor$.
+
+The next question on each graph satisfying \eqref{eq:slab}
+is whether
+\begin{equation}\label{eq:swnext}
+ \sup_z\|Q_\lambda z\|_{L^4(\mu)L^\infty_x}
+        \simeq_Q\lambda A S_{m_*}^{1/4}.
+\end{equation}
+Already at $D=0$ the lower bound requires a homogeneous
+solution large on a chosen window and bounded in $L^2$
+on the entire interval. The gradient energy by itself
+would allow growth of order $\lambda|I|$.
+
+The stronger Lorentz norm raises a separate question.
+Cutting $I$ into intervals of source cost at most $A$
+allows addition of fourth powers for the ordinary norm.
+The square root of the distribution function in
+\eqref{eq:formsort} requires a different calculation
+when packets of many angular widths are observed.

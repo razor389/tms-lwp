@@ -1,0 +1,302 @@
+\section{Spacetime estimates for one-forms}\label{sec:oneforms}
+
+Assume \eqref{eq:slab} on a smooth exact graph in normalized
+coordinates. Take $r=\lambda^{-1}=2^{-j}$, $j\ge1$ and fix
+$Q_{\rm out}$ smooth with compact support in a spatial annulus.
+Use $\mathcal E_K$ from \eqref{eq:projectnorm} and
+$W_\lambda,m_r$ from Section~\ref{sec:observation}.
+
+\begin{theorem}[Projected one-forms]\label{thm:oneforms}
+For $\varepsilon,\delta$ sufficiently small, let $K\subset I$
+be any closed interval of positive length. Let $G$ satisfy
+Proposition~\ref{prop:formenergy} on $K$, with a trace at any
+one time in $K$. Set $V(t)=\|Q_\lambda G(t)\|_\infty$, with
+$Q_\lambda=Q_{\rm out}(D_x/\lambda)$ acting on coordinate
+components. For every finite positive Borel measure $\mu$
+supported on $K$,
+\begin{equation}\label{eq:formobservation}
+ \|V\|_{L^4(\mu)}\lesssim\|V\|_{L^{4,2}(\mu)}
+       \lesssim_Q\lambda\,m_r(\mu)^{1/4}\mathcal E_K(G).
+\end{equation}
+For any grid of closed cells $C_k$ of length $r$ and any
+measurable $D\subset K$,
+\begin{equation}\label{eq:formgrid}
+\begin{aligned}
+ \left(\sum_k\sup_{K\cap C_k} V^4\right)^{1/4}
+     &\lesssim_Q\lambda\,\mathcal E_K(G),\\
+ \|V\|_{L^{4,2}(\mathbf 1_D\,dt)}
+     &\lesssim_Q W_\lambda(|D|)\mathcal E_K(G).
+\end{aligned}
+\end{equation}
+The source uses $dt$ on $K$ and $dx$ on each slice.
+The constants and thresholds are uniform in the scale,
+intervals, grid, measure and higher graph norms.
+The input is unrestricted in frequency and $dG$ may be nonzero.
+\end{theorem}
+
+\subsection{Propagation from the trace}\label{sec:formpropagation}
+
+To prove \eqref{eq:traceenergygoal} take $r\le c_*|J|$,
+$J\subset I$, either closed half $J'$ and any $s\in J'$.
+For the input of Proposition~\ref{prop:tracematch},
+$R_*=G_*-d\psi_f$ is locally $C^1$ up to both faces.
+Indeed the kernels of Section~\ref{sec:scalarcomm} stay
+off the input faces and $m_{\kappa_0}\ge1/2$.
+Use each sign separately at the midpoint.
+In \eqref{eq:wave} the inputs $\chi(\xi/\lambda)f_\sigma(\xi)$
+are integrable. On their compact support at fixed $\lambda$
+the phase derivatives through order two are locally bounded
+up to the faces, giving $\psi_f\in C^2_{\rm loc}$.
+
+The trace is in $L^2_x$ by \eqref{eq:traceresidual}.
+Exterior exactness gives
+\begin{equation}\label{eq:formresidual}
+\begin{aligned}
+ \mathcal L R_* &= \mathcal L G_*-(\wave\psi_f,0),\\
+ \|\mathcal L R_*\|_{L^1_{J'}L^2_x}
+   &\le C_\psi\big(\mathcal F_G+\mathcal I(J)E_G\big)
+              +C_{\rm band}\delta E_G .
+\end{aligned}
+\end{equation}
+Here we used \eqref{eq:formaverage}, $E_r(s)\lesssim E_G$
+and the full wave error in \eqref{eq:tracematch}.
+
+For real $R_*$ the current of
+\eqref{eq:stressdiv} has mass
+\[
+ \int_{\mathbb R^2}\varrho\mathfrak j^0\,dx
+  =\int_{\Sigma_t} S[R_*](T,e_0)\,d\mu_g,\qquad
+ T=n^{-1}(\partial_t-\beta^i\partial_i).
+\]
+Integrate its divergence against
+$dV_{\bg}=\varrho\,dt\,dx=n\,dt\,d\mu_g$, adding both real
+currents in the complex case. Apply \eqref{eq:formenergy}
+from $s$ towards each face. Since $\mathcal I(J')\le\delta\le1$
+and $\|(dG)_{12}\|_{L^1_JL^2_x}\le\mathcal F_G$,
+\eqref{eq:traceresidual} and \eqref{eq:formresidual} give
+\eqref{eq:traceenergygoal}. Both $\mathcal F_G$ and
+$(a_0^2+A_0^{-2})E_G$ have coefficients independent of the
+band and $\chi$.
+
+\subsection{The Lorentz norm on the grid}\label{sec:formcount}
+
+Fix the grid on $I$. For finite sequences use
+Section~\ref{sec:observation} with counting measure.
+\begin{equation}\label{eq:formsort}
+\begin{aligned}
+ \|v\|_{\ell^{4,2}}^2
+  &=\int_0^\infty a\,\#\{k:|v_k|>a\}^{1/2}\,da\\
+  &=\tfrac12\max_\pi\sum_{l\ge1}
+      (\sqrt l-\sqrt{l-1})|v_{\pi(l)}|^2 .
+\end{aligned}
+\end{equation}
+The weights decrease, so arranging $|v_k|$ in decreasing
+order maximizes the sum. Integrating between consecutive
+values gives the identity. This is a monotone norm, being
+a maximum of weighted Euclidean norms. It is bounded by
+$\|v\|_{\ell^2}$ and controls $\|v\|_{\ell^4}$ by
+Section~\ref{sec:observation}. For a probability measure
+$\nu$, moving the maximum inside the integral gives
+\begin{equation}\label{eq:formsquare}
+ \left\|\left(\left(\int |v_k(b)|^2\,d\nu(b)\right)^{1/2}\right)_k
+       \right\|_{\ell^{4,2}}^2
+ \le \int\|v(b)\|_{\ell^{4,2}}^2\,d\nu(b).
+\end{equation}
+
+Write $v_k(U,K)=\sup_{t\in K\cap C_k}\|U(t)\|_\infty$
+with value zero on an empty cell. Set
+\begin{equation}\label{eq:formconstant}
+ \mathcal N_{K,2}(U)=r\|v(U,K)\|_{\ell^{4,2}},\qquad
+ \mathfrak S_2=\sup_{K,G}
+   \frac{\mathcal N_{K,2}(Q_\lambda G)}{\mathcal E_K(G)} .
+\end{equation}
+Use the class of \eqref{eq:projectnorm} at fixed graph,
+$\lambda$, output and grid. A zero denominator means the
+form vanishes at every time. Since $M$ ones have norm
+$M^{1/4}/\sqrt2$, the count and kernel bound of
+\eqref{eq:projectfinite} give
+$\mathfrak S\lesssim\mathfrak S_2\lesssim_Q(2+|I|/r)^{1/4}<\infty$.
+For a finite cover by closed subintervals $K_i$,
+\begin{equation}\label{eq:formcover}
+ \mathcal N_{K,2}(U)^2\le\sum_i\mathcal N_{K_i,2}(U)^2 .
+\end{equation}
+Indeed at each level in \eqref{eq:formsort} count a union
+and use subadditivity of the square root. The cell supremum
+is a maximum over pieces, including intersections at a single
+face. For continuous outputs we have
+\begin{equation}\label{eq:formmeasure}
+ 3^{-1/4}\mathcal N_{K,2}(U)
+ \le r\sup_{\mu:\,m_r(\mu)\le1}
+      \big\|\|U(t)\|_\infty\big\|_{L^{4,2}(\mu)}
+ \le\mathcal N_{K,2}(U),
+\end{equation}
+for finite positive measures supported on $K$. Each level set
+has measure at most $m_r(\mu)$ times the number of cells above
+that level. Conversely place mass $1/3$ at a maximizing time
+in each nonempty intersection. A closed window of length $r$
+meets at most three cells, with repeated times counted.
+Approximating suprema also suffices by the finite sequence
+norm. As in \eqref{eq:sampling}, \eqref{eq:observation} and
+the spatial $L^1$ kernel bound give
+\begin{equation}\label{eq:formscalar}
+ \mathcal N_{K,2}(Q_\lambda d\psi_f)\lesssim_{Q,\chi}\|f\|_2 .
+\end{equation}
+
+\subsection{Evaluation of the profile}\label{sec:formparameter}
+
+A fourth mean in \eqref{eq:formsquare}, with fourth powers
+on both sides, fails even up to constants. Take disjoint
+blocks of $16^i$ cells, $1\le i\le M$. Let $w_i$ equal
+$2^{-i}$ on block $i$ and zero elsewhere. Each norm is
+$1/\sqrt2$, while $\|\sum_i w_i\|_{\ell^{4,2}}\simeq\sqrt M$.
+Indeed the number of cells above levels between $2^{-i-1}$
+and $2^{-i}$ is comparable to $16^i$. Let $v(b)=w_i$ on
+the $i$-th of $M$ sets of equal probability. The sequence
+of fourth means is $M^{-1/4}\sum_i w_i$, with norm of
+order $M^{1/4}$. Taking consecutive blocks and continuous
+bumps inside the cells realizes the same sequences as
+suprema on consecutive pieces. Their fourth power sum
+would also fail in \eqref{eq:formcover}.
+
+Instead take the cube $\mathcal A$ of radius $h$ about $I_3$
+in the nine matrix entries. For smooth $f$ on the cube,
+\begin{equation}\label{eq:formcube}
+ \sup_{a\in\mathcal A}|f(a)-f(I_3)|
+ \lesssim\sum_{m=1}^5 h^m
+    \left(\frac1{|\mathcal A|}\int_{\mathcal A}
+                |\partial_a^m f(b)|^2\,db\right)^{1/2}.
+\end{equation}
+Expand to order four about $b$ and average in $b$, subtracting
+the same formula at $I_3$. The constant terms cancel.
+Cauchy--Schwarz bounds the polynomial terms. The fifth
+derivative is evaluated at $a+s(b-a)$ in the remainder,
+with weight $s^4/4!$. The change of variables costs at most
+$s^{-9/2}$ in the normalized square mean, and
+$\int_0^1s^{4-9/2}\,ds=2$. This proves \eqref{eq:formcube}.
+
+Take $h=C L_p\varepsilon\le1$ as in
+Section~\ref{sec:projevaluate}, omitting the difference
+when $h=0$. For fixed $a\in\mathcal A$ and $|\alpha|\le5$,
+\[
+ \partial_a^\alpha H_j(a;\cdot)
+     =Q_\lambda G_{K_{a,\alpha}},\qquad
+ K_{a,\alpha}=\partial_a^\alpha\big((\det a)K_a\big).
+\]
+These profiles have common support and bounded $C^1$ norms
+by Section~\ref{sec:frozenmoments}. The mass subtraction is
+linear in the profile. As in \eqref{eq:projfixed}, difference
+quotients converge by \eqref{eq:formaverage}, and the fixed
+forms are admissible on $J'$. Thus
+\[
+ \mathcal N_{J',2}(\partial_a^\alpha H_j(a;\cdot))
+      \lesssim_\psi\mathfrak S_2\,\mathcal E_J(G),
+\]
+since $\mathcal I(J)\le1$. All five derivatives act on the
+profile, keeping the actual chord and frame fixed.
+
+Apply \eqref{eq:formcube} to $H_j(a;P)$ at each $P$.
+Take the spatial and cell suprema inside each positive
+integral. The suprema are measurable by continuity.
+Use \eqref{eq:formsquare} with normalized volume on the
+cube and the triangle inequality over the finitely many
+derivatives. Since $H_j(I_3;\cdot)=Q_\lambda G_*$, we get
+\begin{equation}\label{eq:formevaluation}
+\begin{aligned}
+ &\mathcal N_{J',2}\big(H_j(A_j(\cdot);\cdot)-Q_\lambda G_*\big)\\
+ &\qquad\lesssim_\psi L_p\varepsilon\,\mathfrak S_2\mathcal E_J(G).
+\end{aligned}
+\end{equation}
+Projection precedes evaluation. At one scale the square
+sum \eqref{eq:projgrid} gives
+$\mathcal N_{J',2}(D_j)\lesssim_{\psi,Q}
+\mathcal F_G+L_p\mathcal I(J)^{1/2}E_G$.
+Adding \eqref{eq:formevaluation} yields
+\begin{equation}\label{eq:formreduce}
+\begin{aligned}
+ \mathcal N_{J',2}(Q_\lambda P_r^\psi G)
+ &\le\mathcal N_{J',2}(Q_\lambda G_*)\\
+ &\quad+C_{\psi,Q}(1+L_p\varepsilon\mathfrak S_2)
+                   \mathcal E_J(G).
+\end{aligned}
+\end{equation}
+
+\subsection{Subdivision and absorption}\label{sec:formabsorb}
+
+Fix $\psi$ by \eqref{eq:projtest} and make the associated
+support choices, including $c_*$. Write $E_*=\mathcal E_K(G)>0$.
+Fix $0<\kappa<1$ and cover $K$ by at most $1+\kappa^{-1}$
+closed intervals $J$ of positive length with disjoint interiors,
+such that
+\[
+ \eta_J=E_*^{-1}\int_J\|\mathcal L G(t)\|_2\,dt\le\kappa,
+ \qquad \sum_J\eta_J\le1 .
+\]
+Cut the continuous cumulative integral at positive multiples
+of $\kappa E_*$ strictly below its final value. Distinct
+levels give distinct times, and zero source leaves $K$ whole.
+Use both closed halves of each piece, at most
+$N_*=2(1+\kappa^{-1})$ halves in all.
+
+If $r>c_*|J|$, at most $2+c_*^{-1}$ cells meet $J$.
+The spatial kernel bound gives
+$\mathcal N_{J',2}(Q_\lambda G)\lesssim_Q(2+c_*^{-1})^{1/4}E_*$.
+Otherwise use \eqref{eq:formreduce} and write
+$G_*=d\psi_f+R_*$. By \eqref{eq:formscalar} and
+\eqref{eq:tracematch} the wave costs $C_{\rm band}E_*$
+on $J'$. Both signs use the same optical initial slice
+$t_*$ on $I$ for all these choices. Apply the definition
+of $\mathfrak S_2$ on $J'$ to $R_*$ and use
+\eqref{eq:traceenergygoal}. With \eqref{eq:projtest}
+and $\mathcal E_J(G)\le E_*$, both cases give
+\begin{equation}\label{eq:formpiece}
+\begin{aligned}
+ \frac{\mathcal N_{J',2}(Q_\lambda G)}{E_*}
+ &\le C_{\rm band}+\mathfrak S_2\big(C\eta_J
+             +C(a_0^2+A_0^{-2})\\
+ &\qquad\qquad +C_{\rm band}(\varepsilon+\delta)\big).
+\end{aligned}
+\end{equation}
+Here $C$ includes the factor $4/3$, the test and fixed plane
+bounds. It is independent of $\kappa$, both band edges and
+the scalar cutoff. The term with $L_p\varepsilon$ in
+\eqref{eq:formreduce} has been included in the last term.
+
+Apply \eqref{eq:formcover} to the restrictions of the
+original form. Since $\sum_J 2\eta_J^2\le2\kappa$, the
+Euclidean triangle inequality and \eqref{eq:formpiece}
+give, after taking the supremum,
+\begin{equation}\label{eq:formabsorb}
+\begin{aligned}
+ \mathfrak S_2&\le\sqrt{N_*}\,C_{\rm band}
+                              +\mathfrak b\,\mathfrak S_2,\\
+ \mathfrak b&=C\sqrt{2\kappa}+\sqrt{N_*}\,C(a_0^2+A_0^{-2})
+             +\sqrt{N_*}\,C_{\rm band}(\varepsilon+\delta).
+\end{aligned}
+\end{equation}
+Choose $\kappa$ to make the first term less than $1/6$.
+With $N_*$ fixed, choose the band to make the second less
+than $1/6$. Fix $\chi$, then decrease $\varepsilon,\delta$
+to meet all earlier thresholds, including
+$\sup\gamma_j\le a_0^2$ and the inverse bound in
+Proposition~\ref{prop:tracematch}, and make the last term
+less than $1/6$. The finiteness of $\mathfrak S_2$
+now gives $\mathfrak S\lesssim\mathfrak S_2\lesssim_Q1$ uniformly.
+There is no propagation of comparison data across a cut.
+
+By \eqref{eq:formmeasure} and homogeneity this proves
+\eqref{eq:formobservation}, with zero measure immediate.
+The embedding into $\ell^4$ and
+$m_r(\mathbf 1_D\,dt)\le\min(r,|D|)$ give
+\eqref{eq:formgrid}. This proves Theorem~\ref{thm:oneforms}.
+
+For $Q_{\rm out}\ne0$, the next question is whether the
+window mass is necessary on each such graph. For smooth
+real scalar waves on $I$ the proposed lower bound is
+\begin{equation}\label{eq:formlowergoal}
+ \sup_{\substack{\wave z=0\\0<\mathcal E_K(dz)<\infty}}
+ \frac{\|Q_\lambda dz\|_{L^4(\mu)L^\infty_x}}
+      {\mathcal E_K(dz)}
+ \gtrsim_Q \lambda\,m_r(\mu)^{1/4}.
+\end{equation}
+The propagation of the graph norms in \eqref{eq:goal}
+also remains open in this manuscript.

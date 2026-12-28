@@ -1,0 +1,587 @@
+
+\documentclass[11pt,letterpaper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{../../tex/krs}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\newsavebox{\mathbox}
+\newcommand{\fitmath}[2]{\sbox{\mathbox}{$\displaystyle #1$}%
+  \par\medskip\noindent\makebox[\linewidth][c]{%
+  \ifdim\wd\mathbox>.91\linewidth\resizebox{.91\linewidth}{!}{\usebox{\mathbox}}%
+  \else\usebox{\mathbox}\fi}\llap{#2}\par\medskip}
+\emergencystretch=2em
+\begin{document}
+
+\title[Convergence and continuous dependence]{Convergence and continuous dependence for timelike minimal graphs}
+\date{23 December 2026. Research note D19.}
+\begin{abstract}In two space dimensions we construct the limit of smooth solutions in a fixed harmonic chart. We estimate the velocity from the momentum and describe continuity at smooth and rough data. Equation numbers are local to each part.\end{abstract}
+\maketitle
+\section*{D19a $\cdot$ Construction in a fixed harmonic chart}
+\subsection*{1. The solution selected by smooth data}
+Fix $|p|\le A_1$, $Q_p\ge q_1>0$ in the normalized harmonic chart of the conventions at the end. Let $I=[-1,1]$, $\mathcal H^s=H^s_x\times H^{s-1}_x$ and $F[t]=(F,F_t)(t)$. For $D=(D_0,D_1)$ put
+
+\fitmath{q[D]=(D_1,\partial_xD_0),\qquad
+ E_\gamma(D)=\|q[D]\|_{H^{1+\gamma}},\qquad
+ \mathcal U_s=\{D\in\mathcal H^s:E_{1/3}(D)<c\}.}{}
+Use $dt,dx$ on the full spatial plane. Keep $p$ and the chart fixed throughout.
+
+\textbf{Proposition.} Assume the smooth estimates of D14 and D18 with their dependencies, including D10a. There is a single $c>0$ for every real $s\ge7/3$ such that on $\mathcal U_s$ the smooth solution map has a continuous extension with
+
+\fitmath{\begin{aligned}
+ &F\in C(I,H^s)\cap C^1(I,H^{s-1})\cap C^2(I,H^{s-2}),\\
+ &F[0]=D,\qquad q=dF,\qquad Q(p+C^Tq)\ge Q_p/2,\\
+ &\partial_\alpha(\varrho U_q^\alpha)=0 .
+\end{aligned}}{(1)}
+The equation is distributional in the interior. All traces extend to the two faces. Every sequence of smooth Sobolev data converging in $\mathcal H^s$ to $D$ gives the same limit. The extension is compatible for different $s$.
+
+There is stronger convergence in the norms of \S{}2. The proof also gives a fourth norm estimate for the ordinary velocity of a difference. At $p=0$ the extension into the top norm is nowhere Fréchet differentiable, and uniform continuity fails on every nonempty open subset of $\mathcal U_s$. See D19f.
+
+This is a construction and a continuity statement. Uniqueness among distributional competitors, and passage to large data in physical coordinates, remain separate.
+
+\subsection*{2. Order of the norms}
+Use the spatial projections $P_k$ of the conventions, $\mu_k=2^k$, $k\ge0$. In frequency subscripts $k$ denotes an index. Let $K$ run over closed subintervals of $I$ of length $0<h\le1$. To retain the gain on short intervals set
+
+\fitmath{M_k(h)=\min\big(h\mu_k^{2/3},\,
+                     \mu_k^{-1/3}+h+h^{2/3}\big)^{1/4}.}{}
+This fixed weight dominates D18c (1) after decreasing $c$. For $k\ge i$ it satisfies
+
+\fitmath{\begin{aligned}
+ h^{1/4}&\le M_k(h)\lesssim h^{1/12},\\
+ 2^{-(k-i)/12}&\le M_k(h)/M_i(h)\le2^{(k-i)/6}.
+\end{aligned}}{(2)}
+The first branch is active for $h\mu_k\le1$. Above this scale use the second branch for the upper bound. Both branches give the ratios, and for $h'\le Ch$, $C\ge1$, $M_k(h')\le C^{1/4}M_k(h)$.
+
+For any component array define
+
+\fitmath{\begin{aligned}
+ Z_{k,r}(f;K)&=\mu_k^r\sup_I\|P_k f(t)\|_2
+      +\frac{\mu_k^{r-5/6}}{M_k(h)}\|P_k f\|_{L^4_K L^\infty_x},\\
+ Z_{k,r}(f)&=\sup_K Z_{k,r}(f;K),\qquad
+ \|f\|_{\mathcal Z^r}=\| (Z_{k,r}(f))_k\|_{\ell^2},\\
+ \mathcal W_{k,s}(F)&=Z_{k,s}(F)+Z_{k,s-1}(dF).
+\end{aligned}}{}
+The time supremum in the first term always uses $I$. The fourth norm takes time outermost. The interval supremum precedes the spatial square sum. In particular $\mathcal W_{k,s}$ controls $W_k$ in the question by (2).
+
+With $\gamma=s-2$, $w_{ab}=\Theta(e_a,e_b)$ in the D08a frame, and $V=(\partial q,\Theta,w,\mathbf\Gamma)$, we prove
+
+\fitmath{\begin{aligned}
+ \|q\|_{\mathcal Z^{s-1}}+\|V\|_{\mathcal Z^{s-2}}
+   &\lesssim_s E_\gamma(D),\\
+ \|F\|_{\mathcal Z^s}&\lesssim_s\|D_0\|_2+E_\gamma(D).
+\end{aligned}}{(3)}
+Each displayed map is continuous in these norms. Constants may depend on $s$, plane bounds and fixed cutoffs. The smallness threshold is independent of $s$ and of the $L^2$ height.
+
+\subsection*{3. A direct check below the original upper order}
+First take $7/3\le s<23/8$. Write $s_+=23/8$, $d=s_+-s$, $F^l$ for the D14a solution from $S_lD$, $F^{-1}=0$ and $f=F^l-F^{l-1}$. Choose $c$ to allow all truncations, using their common multiplier bound on $H^{4/3}$. Set
+
+\fitmath{c_l=\|P_lD\|_{\mathcal H^s},\qquad
+ \widetilde c_l=\sum_{j\le l}2^{-d(l-j)}c_j .}{}
+In this section only, use $h^{1/12}$ in place of $M_k(h)$ in the definitions, writing $Z'$, $\mathcal W'$.
+
+D14a (2)--(3) at $s_+$ on each of the two solutions give
+
+\fitmath{\mathcal W'_{k,s}(f)+Z'_{k,s-2}(\partial_t^2 f)
+       \lesssim 2^{d(l-k)}\widetilde c_l .}{(4)}
+Indeed their data at $s_+$ cost at most $C\sum_{j\le l}\mu_j^d c_j$. Each interval crossing zero can be split at zero. At $k\le l$ use D18f (4) and D18c (2) on the data difference $P_lD$. Finite overlap gives
+
+\fitmath{Z'_{k,s}(f)+\mu_k^{s-1}\sup_I\|P_k df\|_2
+           \lesssim 2^{-A(l-k)}c_l,\qquad A=s-1/6 .}{}
+D18a (2) alone gives $A=s-1/2$.
+
+Let $|r|=(2\mu_k)^{-1}2^{-\beta(l-k)}$. Choose the sign towards the longer gap between $K$ and an exterior face of $I$. That gap has length at least $1/2$. Use
+
+\fitmath{f_t(t)=\frac{f(t+r)-f(t)}r
+              -\int_0^r(1-z/r)f_{tt}(t+z)\,dz .}{(5)}
+This is an oriented integral. All translates of $K$ used here have length $h$ and stay in $I$. Project and apply Minkowski. Up to constants the velocity term costs
+
+\fitmath{2^{-(A-\beta)(l-k)}c_l+
+        2^{-(\beta-d)(l-k)}\widetilde c_l .}{}
+With $\beta=(A+d)/2$ the gain is $s-73/48$, at least $13/16$. With D18a alone it is $s-27/16$. Together with (4) this proves the proposed estimate. At $d=0$ the high output sum in (4) loses decay. D19b--d give a stronger argument that also treats this case.
+
+\clearpage
+\section*{D19b $\cdot$ The ordinary velocity from the conserved momentum}
+\subsection*{1. The difference equation}
+Let $F,\widetilde F$ be two smooth D14a solutions with data in $\mathcal U_{7/3}$ on the same chart. Write $f=F-\widetilde F$, $R=df=q-\widetilde q$, $D_*=D-\widetilde D$ and $\varepsilon=\max(E_{1/3}(D),E_{1/3}(\widetilde D))$. For $a_l=\|P_lD_*\|_{\mathcal H^{1/2}}$ we claim
+
+\fitmath{\mathcal W_{k,1/2}(f)\lesssim
+              H_k,\qquad H_k=\sum_{l\ge0}2^{-|k-l|/3}a_l .}{(1)}
+The height term and ordinary trace follow from D18f (4) with the weight of D19a \S{}2. We need the time derivative in the fourth norm. The error in using a first difference of the height at scale $\mu_k^{-1}$ involves $f_{tt}$. Instead take a first difference of the momentum.
+
+For the coefficient calculation set $\mathcal J(v)=\varrho_v U_v$. By D17a (2), $D\mathcal J(v)=\varrho_v a_v^2 H_v$, and $Q_pD\mathcal J(0)=m^{-1}$. Hence
+
+\fitmath{\begin{aligned}
+ Q_p(\mathcal J(q)-\mathcal J(\widetilde q))&=m^{-1}R+E,\quad E=A R,\\
+ A&=Q_p\int_0^1 D\mathcal J(\widetilde q+\theta R)\,d\theta-m^{-1},\\
+ \partial_t(f_t-E^0)&=\partial_i(\partial_i f+E^i).
+\end{aligned}}{(2)}
+Here $i=1,2$ is summed in the last line. The minus sign comes from $m^{00}=-1$. All interpolated slopes stay in the coefficient ball by D14a (2). The composition argument of D18c (4) gives
+
+\fitmath{\sup_I\|A\|_{H^{4/3}}\lesssim\varepsilon .}{}
+It only uses spatial derivatives. No solution is assigned to the interpolated slope.
+
+\subsection*{2. The two separated frequency ranges}
+We give the calculation at $0\le b\le1$. Write
+
+\fitmath{\begin{aligned}
+ C_j&=\mu_j^{b-1}\sup_I\|P_j R\|_2,\qquad
+ D_j(K)=\frac{\mu_j^{b-5/6}}{M_j(h)}\|P_jf\|_{L^4_K L^\infty},\\
+ T_j(U;K)&=\frac{\mu_j^{b-11/6}}{M_j(h)}
+                               \|P_j U\|_{L^4_K L^\infty}.
+\end{aligned}}{}
+In this part $D_j(K)$ denotes a height norm. For $|j-k|\le4$ the uniform kernel and weight ratios give
+
+\fitmath{T_k(A P_j R;K)\lesssim \varepsilon T_j(R;K).}{}
+If $|j-k|\ge5$ let $n=\max(j,k)$. The contribution of $S_{n-4}A$ is zero as in D18c \S{}2. Its complement has $L^\infty_I L^2_x$ norm at most $C\varepsilon\mu_n^{-4/3}$. Use $L^2_x$ on both factors and the $L^1_x$ to $L^\infty_x$ kernel bound $\mu_k^2$ at the output. Since $h^{1/4}/M_k(h)\le1$,
+
+\fitmath{\begin{aligned}
+ T_k(A P_j R;K)
+  &\lesssim\varepsilon\mu_k^{b+1/6}\mu_n^{-4/3}\mu_j^{1-b} C_j\\
+  &=\varepsilon\mu_{\min(k,j)}^{-1/6} C_j
+     \begin{cases}
+        2^{-(7/6-b)(k-j)}, & k>j,\\
+        2^{-(b+1/3)(j-k)}, & j>k .
+     \end{cases}
+\end{aligned}}{(3)}
+Both exponents are positive even at the two energy orders. The second line includes high products returning to the ball. Thus for $\mathcal A_k=\sum_{|j-k|\le4}T_j(R;K)$,
+
+\fitmath{T_k(E;K)\lesssim \varepsilon\left(
+              \mathcal A_k+\sum_j2^{-\omega_b|k-j|} C_j\right),
+ \qquad \omega_b=\min(7/6-b,b+1/3).}{(4)}
+These inequalities are first applied on smooth solutions. Finite spatial sums converge at every fixed output.
+
+\subsection*{3. Taking a difference over one wavelength}
+For each $k,K$ take $|r|=(2\mu_k)^{-1}$, with the sign of D19a \S{}3. Integrating (2) and averaging gives
+
+\fitmath{\begin{aligned}
+ f_t(t)&=\frac{f(t+r)-f(t)}r+E^0(t)
+                       -\frac1r\int_0^r E^0(t+z)\,dz\\
+ &\quad-\int_0^r(1-z/r)
+         \partial_i(\partial_i f+E^i)(t+z)\,dz .
+\end{aligned}}{(5)}
+For $r<0$ both integrals are oriented. Project with $P_k$. Spatial derivatives on the projected field cost $C\mu_k$. The factor $|r|\mu_k$ is bounded, as is its reciprocal. The spatial components of $R$ are immediate by Bernstein. Consequently with a star denoting $\sup_K$ at each output,
+
+\fitmath{T_k^*(R)\lesssim D_k^*+T_k^*(E) .}{(6)}
+This uses intervals of exactly the original length for all translated terms.
+
+At $b=1/2$, D18f (4) gives $D_k^*+C_k\lesssim H_k$. Here $\omega_b=2/3$ and $H_j\le2^{|k-j|/3}H_k$. Thus (4) and (6) give
+
+\fitmath{T_k^*(R)\le C H_k+C\varepsilon\sum_{|j-k|\le4}T_j^*(R).}{}
+If $D_*=0$ use smooth uniqueness. Otherwise $H_k\gtrsim_{D_*}2^{-k/3}$ and $\sup_k T_k^*(R)/H_k$ is finite by smoothness, (2) of D19a and Bernstein. Divide by $H_k$ and take the supremum. Choose $c$ so $9C c\,2^{4/3}\le1/2$ and absorb, proving (1). The temporary upper bound used for finiteness does not enter the estimate.
+
+\subsection*{4. Preserving the endpoint sequence norms}
+For $1\le p'\le\infty$ let $p'$ denote a sequence exponent here. At $0\le b\le1$ we also have
+
+\fitmath{\sup_K\|(T_k(R;K))_k\|_{\ell^{p'}}
+ \lesssim \|(C_k)_k\|_{\ell^{p'}}
+                   +\sup_K\|(D_k(K))_k\|_{\ell^{p'}} .}{(7)}
+We justify the order of the suprema. In (5) the shift depends on $k$. For $h\mu_k\le1$ use spatial Bernstein on the trace and $M_k(h)=h^{1/4}\mu_k^{1/6}$. This gives $T_k(R;K)\lesssim C_k$ directly.
+
+For $h\mu_k>1$ every translate in (5) lies in the intersection of $I$ with the enlargement of $K$ by $h/2$ on each side. Split that interval if necessary into at most two closed intervals $K_\nu$ of positive length at most one. They are independent of $k$ and have lengths at most $2h$. By D19a (2) and the subsequent comparison of weights, (5) now gives
+
+\fitmath{T_k(R;K)\lesssim
+              \sum_\nu\big(D_k(K_\nu)+T_k(E;K_\nu)\big).}{}
+Take the sequence norm, then the supremum in $K$. Apply (4) with $\omega_b\ge1/6$ and absorb the near part as before, decreasing $c$ by a fixed factor if necessary. This proves (7) with constants uniform in $b,p'$.
+
+In particular one may add the ordinary velocity in this weighted fourth norm to all the estimates in D18f (1)--(2). At $b=0,1$ with $E_{5/12}$ bounded use D18f (5) with $p'=\infty$ and $C_k$ bounded by the full trace. The difference between (1) and (7) matters at the original two sequence endpoints. A triangular kernel obtained by reweighting (1) alone would not supply those sums.
+
+\clearpage
+\section*{D19c $\cdot$ Dispersion of the commuted one-forms}
+\subsection*{1. One output at an arbitrary integer order}
+Take a smooth solution of D14a with $E_{1/3}(D)<c$ and write $q=dF$. Fix an integer $m\ge2$. We prove
+
+\fitmath{\sup_{k\ge0} Z_{k,m}(q)\lesssim_m L_m,\qquad
+             L_m=\|q[D]\|_{H^m}.}{(1)}
+This has a supremum over $k$. A square sum of the right side would diverge. We will sum using estimates on differences at a lower order. In particular for height order $m+1$,
+
+\fitmath{\sup_k\mathcal W_{k,m+1}(F)
+             \lesssim_m\|P_0 D_0\|_2+L_m .}{(2)}
+For $k\ge1$ recover $P_k F$ from its spatial gradient with an annular inverse derivative. At zero integrate $P_0F_t$ in time, then use the spatial ball Bernstein bound and $M_0(h)=h^{1/4}$. This proves (2) from (1).
+
+Let $W=\mathbf D^{m-1}\Theta$. Use the D08a frame $e_a$ to form the columns
+
+\fitmath{(G_{J,b})_\nu=
+ W_{\alpha_1\ldots\alpha_{m-1}\nu\beta}
+                e_{j_1}^{\alpha_1}\cdots e_{j_{m-1}}^{\alpha_{m-1}}
+                e_b^\beta,\qquad J=(j_1,\ldots,j_{m-1}).}{}
+They are coordinate one-forms. With $\mathcal L G=(\mathbf D^\nu G_\nu,dG)$, D14c (1)--(2), (5), (8)--(10) give
+
+\fitmath{\sup_I(\|q\|_{H^m}+\|G\|_2)\lesssim_m L_m,\qquad
+ \|\mathcal L G(t)\|_2\lesssim_m B(t)^2 L_m.}{(3)}
+Here $G$ denotes the whole list. The commutations precede the frame contractions. The curvature terms have three differentiated factors and the frame derivative is bounded by $CB^2$. This uses the exact graph and the full connection estimate of D08a (1). In particular the columns meet the local $C^1$ condition in D10a.
+
+\subsection*{2. From the short intervals to the observation interval}
+Write $E=E_{1/3}(D)$, $\lambda=\mu_k\ge2$. D13a (2) on the two halves of $I$ gives $\mathcal I(K)=\int_K B^2\,dt\lesssim E^2 h^{2/3}$ also for $K$ crossing zero. D14a (2) gives $\sup_I\|q\|_{H^{4/3}}\lesssim E$. Choose the smallness threshold of D10a for the single fixed annular symbol of $P_k$. It is independent of $m$.
+
+As in D13c \S{}1 divide $K$ at successive masses $\delta\lambda^{-1/3}$ of $(1+B^2)\,dt$. Each resulting positive interval $J'$ is a permissible slab in D10a (1). There are at most
+
+\fitmath{1+\delta^{-1}\lambda^{1/3}(h+\mathcal I(K))}{}
+such intervals, allowing the last one to have smaller mass. By D10a (2) and (3) above,
+
+\fitmath{\|P_k G\|_{L^4_{J'}L^\infty_x}
+   \lesssim_m\lambda^{3/4}\min(1,\lambda|J'|)^{1/4} L_m .}{}
+Only the output is projected. The source bound follows by integrating (3) over $J'$. Sum fourth powers using the interval count or the total length, whichever gives the smaller bound. We obtain
+
+\fitmath{\begin{aligned}
+ \lambda^{-10/3}\|P_k G\|_{L^4_K L^\infty}^4
+ &\lesssim_m L_m^4
+    \min\big(h\lambda^{2/3},\lambda^{-1/3}+h+\mathcal I(K)\big)\\
+ &\lesssim_m M_k(h)^4 L_m^4 .
+\end{aligned}}{(4)}
+There is no derivative of an output projection in this step. In particular the source on a slab involves the full energy in (3) only once before the fourth power.
+
+To apply (4) to $q$ we must convert the frame components back to coordinates inside the output. We also have to estimate products of lower derivatives at the same frequency. The spatial $H^m$ bound alone would give $\lambda$ in place of $\lambda^{5/6}$ for a top derivative in the fourth norm on a unit interval.
+
+\subsection*{3. Spatial derivatives at the output}
+For all spatial derivative indices and either kind of slope component, D14c (4), (7) and inversion of the frame give, with finite component sums understood,
+
+\fitmath{\partial_x^m q=A(q,e)G+\sum_\alpha A_\alpha(q,e)R_\alpha,
+ \qquad
+ R_\alpha=\prod_{i=1}^n\partial_x^{a_i}q,\quad
+       n\ge2,\quad a_i\ge1,\quad \sum_i a_i=m .}{(5)}
+Indeed the term with no differentiated coefficient is $a_q\partial_x^m q$. All connection terms and derivatives of $a_q$ have at least two factors after solving for time derivatives. The frame is inverted algebraically. For each coefficient $A$ here,
+
+\fitmath{\|A\|_\infty\lesssim_m1,\qquad
+ \sup_I[A]_{C^{1/3}_x}\lesssim_m E}{}
+by D08a \S{}5. For $U=G$ or $R_\alpha$ we thus have on a slice
+
+\fitmath{\|[P_k,A]U\|_\infty\lesssim_m E\lambda^{2/3}\|U\|_2 .}{(6)}
+The $L^2$ norm of the projection kernel times $|x|^{1/3}$ is $O(\lambda^{2/3})$ in dimension two.
+
+To bound $P_kR_\alpha$ first remove its coefficient as in (6). Decompose the differentiated factors and let $j$ be the largest input index. Place that factor in $L^2$, and sum the others in $L^\infty$. For each $a\ge1$,
+
+\fitmath{\sum_{l\le j}\|\partial_x^a P_l q\|_\infty
+       \lesssim_a E\mu_j^{a-1/3}.}{}
+This uses the $H^{4/3}$ bound. As in D14c (6), the cost at largest index $j$ is at most $C_m E\mu_j^{m-1/3}\|P_j q\|_2$. Summing gives $\|R_\alpha\|_2\lesssim_m E L_m$ by Cauchy--Schwarz. For the output $k$ only $j\ge k-C_m$ occur since the product has spatial Fourier radius at most $2n\mu_j$. This leaves all possible cancellations to lower output.
+
+\subsection*{4. Recovery and the size of the error}
+Summing only the permitted indices in \S{}3 gives
+
+\fitmath{\begin{aligned}
+ \|P_k R_\alpha\|_\infty
+ &\lesssim_m E\lambda
+      \sum_{j\ge\max(0,k-C_m)}\mu_j^{m-1/3}\|P_j q\|_2\\
+ &\lesssim_m E\lambda^{2/3} L_m .
+\end{aligned}}{(7)}
+The last step is again Cauchy--Schwarz on the slice, using $\sum_{j\ge k-C_m}\mu_j^{-2/3}\lesssim_m\lambda^{-2/3}$ with indices restricted to $j\ge0$. The support argument is applied to the pure product. The variable coefficient in (5) may contain much higher frequencies, already accounted for by (6).
+
+Combine (4)--(7). For every observation interval,
+
+\fitmath{\|P_k\partial_x^m q\|_{L^4_KL^\infty}
+       \lesssim_m\big(\lambda^{5/6}M_k(h)
+                     + E h^{1/4}\lambda^{2/3}\big)L_m .}{}
+The second term is controlled by the first, since $h^{1/4}\le M_k(h)$. Apply an inverse spatial derivative of order $m$ on the projected array. For example, on the rescaled annulus take the multipliers
+
+\fitmath{\binom m\alpha
+        \frac{(-i\xi)^\alpha}{|\xi|^{2m}}\chi_1(\xi),
+                   \qquad |\alpha|=m,}{}
+where $\chi_1$ is smooth, annular and one on the rescaled support. Summing against $(i\xi)^\alpha$ gives one there. The kernels have bounded $L^1$ norms depending on $m$, with the factor $\lambda^{-m}$ on restoring the scale. This yields the desired fourth norm of $P_k q$.
+
+The trace part uses (3). At $k=0$ spatial Bernstein gives a fourth norm of size $C h^{1/4} L_m$. This completes (1)--(2) at every integer $m\ge2$. The argument requires no smallness depending on the order of commutation.
+
+\clearpage
+\section*{D19d $\cdot$ Summation and the limit of the smooth solutions}
+\subsection*{1. The increments}
+Fix real $s\ge7/3$. Take an integer $m\ge2$ with $m+1>s$ and put $d=m+1-s>0$. The choice $m=\lfloor s\rfloor$ works. Write $C_S\ge1$ for a uniform bound for the spatial cutoffs $S_l$ on $H^{4/3}$. First fix a smooth data threshold $\epsilon_*$ allowed throughout D19a--c. In the proposition take $C_S c<\epsilon_*$. All applications to truncated data use the smooth estimates at $\epsilon_*$, including D18. No iteration of the cutoff bound is needed.
+
+Keep $F^l$ from D19a \S{}3. For $l\ge0$ write
+
+\fitmath{f_l=F^l-F^{l-1},\qquad c_l=\|P_l D\|_{\mathcal H^s},\qquad
+ u_l=\sum_{0\le j\le l}2^{-d(l-j)}c_j .}{}
+Then
+
+\fitmath{\mathcal W_{k,s}(f_l)\lesssim_m
+ \begin{cases}
+    2^{-(s-1/6)(l-k)}c_l,& k\le l,\\
+    2^{-d(k-l)}u_l,& k>l .
+ \end{cases}}{(1)}
+Indeed the input difference is $P_lD$, including the case $l=0$ where the comparison graph is the plane. D19b (1) and finite overlap give
+
+\fitmath{\mathcal W_{k,1/2}(f_l)\lesssim_s
+          2^{-|k-l|/3}\mu_l^{1/2-s}c_l .}{}
+Multiply by $\mu_k^{s-1/2}$ for the first bound. For the second use D19c (2) separately with data $S_l D,S_{l-1} D$. The sum of the data costs is at most $C_m\mu_l^d u_l$. Multiply the two bounds by $\mu_k^{-d}$.
+
+For $s<23/8$ take $m=2$. Then $d=3-s>23/8-s$, so both geometric factors in the high estimate are stronger than required in the question. One may increase $m$ while keeping the same smallness threshold $c$.
+
+\subsection*{2. A tail bound in input and output}
+Write $\|F\|_{\mathcal W^s}=\|(\mathcal W_{k,s}(F))_k\|_{\ell^2}$. By Plancherel with finite overlap, $\|c\|_{\ell^2}\simeq_s \|D\|_{\mathcal H^s}$. For any finite set of increments $\Lambda$, (1), the triangle inequality at fixed output and Young's inequality yield
+
+\fitmath{\left\|\sum_{l\in\Lambda} f_l\right\|_{\mathcal W^s}
+          \lesssim_{m,s}\|\mathbf1_\Lambda u\|_{\ell^2}.}{(2)}
+Indeed $c_l\le u_l$ and the two one-sided kernels are summable. This sums the interval suprema before any choice of a common observation interval.
+
+Set $T_N(D)=u_N+\|(c_l)_{l>N}\|_{\ell^2}$. Then
+
+\fitmath{\begin{aligned}
+ \sup_{l\ge N}\|F^l-F^N\|_{\mathcal W^s}
+    &\lesssim_{m,s} T_N(D),\\
+ \sup_{l\ge0}\|(\mathcal W_{k,s}(F^l))_{k>N}\|_{\ell^2}
+    &\lesssim_{m,s} T_N(D).
+\end{aligned}}{(3)}
+For the first line split $u_l$ at $N$ for $l>N$. The early part equals $2^{-d(l-N)}u_N$ and the later part is a summable convolution on the tail. For the second line, $l\le N$ implies
+
+\fitmath{\mathcal W_{k,s}(F^l)\lesssim_m 2^{-d(k-N)}u_N,\qquad k>N,}{}
+by D19c (2) on the whole truncated graph. If $l>N$ add $F^l-F^N$ using the first line. Thus no factor counting intermediate truncations occurs. In particular $T_N(D)\to0$ since $u\in\ell^2$. On any sequence $D^n\to D$ in $\mathcal H^s$ this decay is uniform. In fact the reverse triangle inequality gives
+
+\fitmath{|T_N(D^n)-T_N(D)|\lesssim_{m,s}\|D^n-D\|_{\mathcal H^s}}{}
+uniformly in $N$, and a finite initial list has vanishing tails.
+
+\subsection*{3. The limit and its equation}
+The norm $\mathcal W^s$ dominates the supremum of the ordinary $\mathcal H^s$ trace by spatial Plancherel. Thus (3) gives a limit $(F,v)$ in $C(I,\mathcal H^s)$. By integrating $F_t^l$ in $H^{s-1}$ we obtain $F_t=v$, with the stated initial data since $S_lD\to D$. For each fixed $k$, convergence of traces gives convergence in $\mathcal W_{k,s}$ by spatial Bernstein and $h^{1/4}/M_k(h)\le1$. This argument is uniform in the position and length of $K$. Fatou over $k$ in (3) gives the same bounds with $F^\infty=F$. In particular $F^l\to F$ in $\mathcal W^s$.
+
+For the slope bound alone, replace $c_l$ in \S{}1 by $e_l=\|P_l q[D]\|_{H^{s-1}}$. For $l\ge1$ we have $c_l\lesssim_s e_l$ by annular inversion. D19c (1) uses only slope data at both truncations. For $l=0$ use D19c (1) on $F^0$ for every output, with cost $C_m 2^{-dk}e_0$. Hence (2) and the limit give
+
+\fitmath{\|q\|_{\mathcal Z^{s-1}}\lesssim_s E_{s-2}(D),\qquad
+ \|F\|_{\mathcal Z^s}\lesssim_s\|D_0\|_2+E_{s-2}(D).}{(4)}
+The second bound follows from (2) with the original $c_l$. We used $m=\lfloor s\rfloor$ here. At different orders the same truncations converge to the same trace.
+
+In particular $q^l=dF^l\to q$ in $C(I,H^{s-1})$ and uniformly on $I\times\mathbb R^2$ since $s-1>1$. The margin passes to the limit. On smooth graphs D14a and the harmonic coordinates give, with $y=(t,x)$,
+
+\fitmath{\partial_\alpha(\varrho U_q^\alpha)=
+   \varrho\square_{\mathbf g}(\ell(y)+F)
+   =\varrho H_q^{\alpha\beta}\partial_{\alpha\beta}F=0 .}{}
+The currents $\mathcal J(q^l)-\mathcal J(0)$ converge to $\mathcal J(q)-\mathcal J(0)$ in $C(I,L^2)$ by the slope ball bound. Pairing against compactly supported test derivatives proves (1) of D19a in distributions. The stronger acceleration trace is proved in D19e.
+
+\subsection*{4. Continuity and independence of the approximation}
+For two data $D,\widetilde D$ apply D19b (1) to the truncations with the same $l$. Pass to the limit at each fixed output. The input majorant converges since the initial difference converges in $\mathcal H^{1/2}$ and the kernel is summable. Thus
+
+\fitmath{\mathcal W_{k,1/2}(\Delta F)
+   \lesssim \sum_j2^{-|k-j|/3}
+                          \|P_j(D-\widetilde D)\|_{\mathcal H^{1/2}}.}{(5)}
+If $D$ is smooth, the same estimate comparing $S_l D$ directly with $D$ identifies the constructed solution with the D14a solution.
+
+The right side in (5) is at most $C_s 2^{-k/3}\|D-\widetilde D\|_{\mathcal H^s}$. Indeed $2^{-|k-j|/3}\le 2^{-k/3}2^{j/3}$ and the remaining data weights decay as $2^{-(s-5/6)j}$. Sum outputs $k\le N$ with the additional factor $\mu_k^{s-1/2}$ and use (3) above $N$. This gives
+
+\fitmath{\|\Delta F\|_{\mathcal W^s}\lesssim_{m,s}
+       T_N(D)+2^{(s-5/6)N}\|D-\widetilde D\|_{\mathcal H^s}.}{(6)}
+Here $T_N(\widetilde D)$ was absorbed using \S{}2. The estimate holds for every integer $m\ge2$ with $m+1>s$, with $d=m+1-s$ in $T_N$. Choose $N$ at the base datum first and then let $\widetilde D\to D$. This proves continuity. In particular every smooth sequence converging strongly to data in the open set is eventually admissible and has the same solution limit.
+
+The bound at order $s$ uses a tail depending on the base datum. A bound for the full norm alone would only give $T_N(D)\lesssim_{m,s}\|D\|_{\mathcal H^s}$ without uniform decay on its ball. D19f examines this distinction.
+
+\clearpage
+\section*{D19e $\cdot$ Strong limits of the second form and the acceleration}
+\subsection*{1. Spatial estimates for the coefficients}
+Set $\gamma=s-2\ge1/3$, $r=1+\gamma$ and
+
+\fitmath{\|U\|_{X_r}=\|(\mu_j^r\sup_I\|P_jU(t)\|_2)_j\|_{\ell^2}.}{}
+By D19d (4), $q$ is small in $X_{4/3}$ and bounded in $X_r$. We will use a smooth matrix function $A(q,e)$ on the coefficient range of the D08a frame. Write $A^0=A(0,I_3)$. We claim
+
+\fitmath{\|A-A^0\|_{X_r}\lesssim_r \|q\|_{X_r},}{(1)}
+with constants also depending on the fixed coefficient function. The map in (1) is continuous. Only spatial control of the frame is needed.
+
+For clarity, use D08a (4), \S{}4 on each slice with $q_j=P_j q$, $s_j=S_jq$, $s_{-1}=0$, $Y_{-1}=I_3$. The column matrices and frame approximations are
+
+\fitmath{\begin{aligned}
+ Y_j&=(I_3-U_{s_j}\otimes q_j)Y_{j-1},\\
+ e^{(j)}&=Y_j(m^{-1}Y_j^T\mathbf g_{s_j}Y_j)^{-1/2}.
+\end{aligned}}{}
+The power uses the series near the identity. Indeed $\sum_j\sup_I\|q_j\|_\infty\lesssim\|q\|_{X_{4/3}}$ by Bernstein. The subproducts are uniformly bounded by the exponential of a constant times this sum, and $Y_j-I_3$ stays small. Thus the same algebraic construction converges uniformly for the limiting slope. The identity $(e^{(j)})^T\mathbf g_{s_j}e^{(j)}=m$ passes to the limit with future time column.
+
+Write $A_j=A(s_j,e^{(j)})$, $A_{-1}=A^0$. The transition is smooth in $(s_{j-1},Y_{j-1},q_j)$ and gives no change when $q_j=0$. In particular
+
+\fitmath{A_j-A_{j-1}=B_j q_j,\qquad
+         \|\partial_x^a B_j\|_\infty\lesssim_a\mu_j^a
+                         \quad(a\ge0).}{(2)}
+Here $a$ denotes a nonnegative integer derivative order. We verify the uniformity in $j$ next.
+
+\subsection*{2. The coefficient tails}
+For each fixed order $a$, derivatives of the transition minus identity at level $l$ are bounded in $L^\infty$ by $C_a\mu_l^a\|q_l\|_\infty$. This follows from Bernstein on $q_l$, $\|\partial_x^b s_l\|_\infty\lesssim_b\mu_l^b$ and the product rule. When differentiating $Y_{j-1}$, sum over the at most $a$ differentiated factors in its product. Each contribution has scale at most $\mu_j^a$, with the remaining sum bounded by a polynomial in $\sum_l\|q_l\|_\infty$ times the undifferentiated subproduct bounds. The chain rule for the averaged derivative of the transition in $q_j$ proves (2).
+
+For an integer $L>r$, (2), the $L^2$ derivative bounds on $q_j$ and spatial projection give
+
+\fitmath{\sup_I\|P_i(A_j-A_{j-1})\|_2
+    \lesssim_L\min(1,2^{-L(i-j)})\sup_I\|q_j\|_2 .}{}
+After weighting, the kernel decays with exponent $r$ for $i\le j$ and $L-r$ for $i>j$. Young proves (1). For a sequence of slopes converging in $X_r$ the tails of these sums are uniformly small. For each fixed $j$ all factors defining $B_j$ and their spatial derivatives through $L$ converge uniformly by Bernstein and smooth composition at finitely many levels. The product $B_jq_j$ therefore converges in $C(I,H^L)$ for slopes continuous in $H^r$. This proves continuity in (1) for such slopes. The same argument with time suprema suffices on $X_r$.
+
+In particular, writing $a_r=\|A-A^0\|_{X_r}$, we have
+
+\fitmath{\sup_I\|(1-S_{n-4})A\|_2\lesssim_r\mu_n^{-r} a_r
+                      \quad(n\ge5).}{(3)}
+This also holds with $4/3$ in place of $r$. It is important here that only the full coefficient is cut off in (3). The frame at level $n$ need not have Fourier support below $\mu_n$.
+
+\subsection*{3. Multiplication in both norms}
+For $Z$ in $\mathcal Z^\gamma$ we claim
+
+\fitmath{\|AZ\|_{\mathcal Z^\gamma}
+ \lesssim_\gamma
+    (\|A\|_\infty+a_{4/3})\|Z\|_{\mathcal Z^\gamma}
+                      +a_r\|Z\|_{\mathcal Z^{1/3}} .}{(4)}
+Take output $i$ and input $Z_j=P_jZ$. If $|i-j|\le4$ use $\|A\|_\infty$, the $L^1$ kernel and D19a (2). For larger gaps put $n=\max(i,j)$. By the supports, $P_i((S_{n-4}A)Z_j)=0$. The low coefficient has radius at most $\mu_n/8$ and the smaller block has radius at most $\mu_n/16$, while the larger annulus starts at $\mu_n/2$.
+
+For $i>j$ use (3) at $r$. On the trace put the coefficient in $L^2$ and $Z_j$ in $L^\infty$ by Bernstein. In the fourth norm put the coefficient in $L^\infty_I L^2_x$ and use $L^2$ to $L^\infty$ Bernstein at the output. The two costs relative to $C_\gamma a_r Z_{j,1/3}(Z;K)$ are bounded respectively by
+
+\fitmath{\begin{aligned}
+ \mu_i^{-1}\mu_j^{2/3}
+      &=\mu_j^{-1/3}2^{-(i-j)},\\
+ \mu_i^{-5/6}\mu_j^{1/2}M_j/M_i
+      &\le\mu_j^{-1/3}2^{-3(i-j)/4}.
+\end{aligned}}{}
+Here both weights use the same $h$. For $j>i$ use (3) at $4/3$. On the trace put both factors in $L^2$ with $L^1$ to $L^2$ Bernstein at output. Use the same fourth norm argument as above. The costs relative to $C_\gamma a_{4/3} Z_{j,\gamma}(Z;K)$ are
+
+\fitmath{\begin{aligned}
+ \mu_i^{\gamma+1}\mu_j^{-\gamma-4/3}
+     &=\mu_i^{-1/3}2^{-(\gamma+4/3)(j-i)},\\
+ \mu_i^{\gamma+1/6}\mu_j^{-\gamma-1/2}M_j/M_i
+     &\le\mu_i^{-1/3}2^{-(\gamma+1/3)(j-i)} .
+\end{aligned}}{}
+These summable kernels include the ball and the negative fourth norm exponent $\gamma-5/6=-1/2$ at the lowest order. Take the interval supremum and use Young. Boundedness of $A$ gives $A S_J Z\to AZ$ in $L^\infty_I L^2_x$, identifying each fixed output. The summable kernels on $j>J$ control convergence in the norm of (4).
+
+\subsection*{4. Return to graph quantities}
+Apply (4) to $Z=\partial_x q$. By spatial Bernstein and D19d (4),
+
+\fitmath{\|\partial_x q\|_{\mathcal Z^\gamma}\lesssim_s E_\gamma(D),
+ \qquad
+ \|\partial_x q\|_{\mathcal Z^{1/3}}\lesssim E_{1/3}(D).}{}
+By (1), $a_r\lesssim_s E_\gamma(D)$ and $a_{4/3}\lesssim E_{1/3}(D)$. Thus (4) uses the higher norm only linearly. It applies to coefficient differences too, with the corresponding differences in (1), (3) and the uniform norm. In particular products converge strongly when the slopes converge in $\mathcal Z^{s-1}$.
+
+On smooth graphs the solved system is D14a (4),
+
+\fitmath{\partial_t q=\mathsf A^i(q)\partial_i q,\qquad
+ \mathsf A^i(q)=
+ \begin{pmatrix}
+ -2H_q^{0i}/H_q^{00}&-H_q^{ij}/H_q^{00}\\
+ \delta_l^i&0
+ \end{pmatrix}.}{}
+Apply the preceding continuity to the smooth approximations. Integration in $H^\gamma$ identifies the limiting right side with $\partial_t q$ up to the faces. It belongs to $C(I,H^\gamma)$ since convergence in $\mathcal Z^\gamma$ controls uniform convergence of the smooth traces there. This proves the $C^2$ assertion of D19a for $F$ and its continuous dependence. The lower rows preserve the gradient constraint.
+
+The same argument applies to
+
+\fitmath{\Theta=a_q\partial q,\qquad
+ w=e^T\Theta e,\qquad
+ \mathbf\Gamma^\alpha_{\mu\nu}=U_q^\alpha\partial_\mu q_\nu .}{}
+In particular each is a smooth coefficient of $(q,e)$ times a spatial derivative of $q$. We can include the second form of the slices $k_{ij}=-n\mathbf\Gamma^0_{ij}$ with $n=(-H_q^{00})^{-1/2}$. These are coordinate or positive component estimates with no change of foliation. This proves D19a (3) and all stated strong convergences. No bound on a time derivative of a limiting frame is used.
+
+\clearpage
+\section*{D19f $\cdot$ Dependence on the data}
+\subsection*{1. Estimates for two limits}
+Let $D,\widetilde D\in\mathcal U_s$ in the same chart, $D_*=D-\widetilde D$ and $f=F-\widetilde F$ for the constructed solutions. For every interval of D19a \S{}2,
+
+\fitmath{\begin{aligned}
+ \sup_I\|f[t]\|_{\mathcal H^{1/2}}
+   &+h^{-1/20}\|f\|_{L^{20/3}_K L^5_x}
+     +h^{-3/56}\|f\|_{L^8_K L^{14/3}_x}\\
+   &\lesssim\|D_*\|_{\mathcal H^{1/2}} .
+\end{aligned}}{(1)}
+This follows from D18a (1) by trace convergence and $H^s_x\subset L^5_x\cap L^{14/3}_x$. For $1/6<b<5/6$,
+
+\fitmath{\|f\|_{\mathcal W^b}
+                    \lesssim_b \|D_*\|_{\mathcal H^b}.}{(2)}
+Indeed weight D19d (5) by $\mu_k^{b-1/2}$ and use the summable kernel with decay $1/3-|b-1/2|$. This includes the ordinary velocity with the interval supremum inside the square sum.
+
+For the closed orders put $\mathcal W_{k,b}(f;K)=Z_{k,b}(f;K)+Z_{k,b-1}(df;K)$. For $(b,p')=(5/6,1),(1/6,\infty)$ we have
+
+\fitmath{\sup_K \|(\mathcal W_{k,b}(f;K))_k\|_{\ell^{p'}}
+      \lesssim \|(\|P_kD_*\|_{\mathcal H^b})_k\|_{\ell^{p'}} .}{(3)}
+D18f (1) and D19b (7) give (3) before passage to the limit. At fixed $K$ and each finite list of blocks pass by D19d \S{}3, then increase the lists and take the supremum. The input sequences converge in these norms since $s>b$ and the initial convergence is strong in $\mathcal H^s$. We have used smooth approximations of the actual data. No density assertion on an entire Besov space is needed.
+
+\subsection*{2. Higher slope bounds and lower output orders}
+Suppose additionally that both $E_\sigma(D)$ and $E_\sigma(\widetilde D)$ are bounded by $L$, where $1/3<\sigma\le5/12$. The constants in this paragraph may depend on $\sigma,L$. Set $d_\sigma=2\sigma-1/3$. For $|b-1/2|<d_\sigma$, (2) still holds. Indeed D18f \S{}\S{}3--4 supply the kernel $2^{-d_\sigma|k-j|}$ for the height and trace. In D19b \S{}3 its use is allowed since $d_\sigma\le1/2<\omega_{1/2}=2/3$. For $\sigma<5/12$, (3) holds throughout $|b-1/2|\le d_\sigma$ with $1\le p'\le\infty$ by D18f (2) and D19b (7). For $\sigma=5/12$ at $b=0,1$, D18f (5) and D19b (7) give
+
+\fitmath{\sup_I\|f[t]\|_{\mathcal H^b}+\sup_k\mathcal W_{k,b}(f)
+           \lesssim_L \|D_*\|_{\mathcal H^b} .}{(4)}
+The simultaneous spatial truncations have the required slope bounds up to $C_S$, so the same limiting argument applies. At $s=19/8$ one can take $\sigma=3/8$ on bounded sets. The two endpoints $1/12,11/12$ in (3) then allow $p'=2$ with the interval supremum outside the sum.
+
+There is also a uniform modulus below top order. For $5/6<b<s$ and $\|D\|_{\mathcal H^s}+ \|\widetilde D\|_{\mathcal H^s}\le R$, set $\theta=(s-b)/(s-5/6)$. Then
+
+\fitmath{\|f\|_{\mathcal W^b}
+       \lesssim_{s,b} R^{1-\theta}
+                 \|D_*\|_{\mathcal H^s}^\theta .}{(5)}
+Indeed D19d \S{}4 bounds each output at $b$ by $C_s2^{(b-5/6)k}\|D_*\|_{\mathcal H^s}$. Above $N$ the square sum costs $C_s 2^{-(s-b)N}R$ by D19d (4). For nonzero difference choose $2^N$ within a factor two of $(R/\|D_*\|_{\mathcal H^s})^{1/(s-5/6)}$. Both estimates concern vertical heights and ordinary velocities in the fixed chart.
+
+\subsection*{3. A modulus at smoother data}
+Let $\rho>0$. If the base datum $D$ belongs to $\mathcal H^{s+\rho}$ and $D,\widetilde D\in\mathcal U_s$, then, with $\eta=\rho/(\rho+s-5/6)$,
+
+\fitmath{\|f\|_{\mathcal W^s}\lesssim_{s,\rho}
+ \big(\|D\|_{\mathcal H^{s+\rho}}+\|D_*\|_{\mathcal H^s}\big)^{1-\eta}
+                   \|D_*\|_{\mathcal H^s}^\eta .}{(6)}
+Only the base datum needs extra derivatives. In D19d (6) choose $m+1-s=d>\rho$. Then
+
+\fitmath{T_N(D)\lesssim_{s,\rho}2^{-\rho N}\|D\|_{\mathcal H^{s+\rho}} .}{}
+Indeed for $u_N$ apply Cauchy--Schwarz to the decay $2^{-(d-\rho)(N-j)}$ and $2^{\rho j}c_j$. The actual tail has the same estimate by Plancherel. For nonzero $\|D_*\|_{\mathcal H^s}$ take $2^N$ comparable to
+
+\fitmath{\left(1+\frac{\|D\|_{\mathcal H^{s+\rho}}}
+                         {\|D_*\|_{\mathcal H^s}}\right)^{1/(\rho+s-5/6)}}{}
+to prove (6). The case of identical data follows from the construction. In particular every smooth Sobolev datum admits all pointwise Hölder exponents strictly between zero and one, with constants depending on that datum and exponent. At the plane itself (3) of D19a gives a linear bound for the distance to its solution.
+
+The exponents in (5)--(6) are sufficient bounds. We have no matching necessity argument for them. In particular a pointwise estimate of the form (6) involves differences from a fixed base point. The behavior of pairs moving near that point can be different.
+
+\subsection*{4. The top norm over the horizontal plane}
+Take $p=0$ and let $\Phi(D)=F(1/2)$. The exact tests of D18g \S{}\S{}2--3, 6--7 apply for every fixed $s\ge7/3$ here. We detail the dependence on $s$, since D18g stated the corollaries in a shorter range.
+
+For $v(c)=\sqrt{1-c^2}$ the local height
+
+\fitmath{ct+\frac{a}{\lambda}\sin(\lambda(x^1-v(c)t))}{}
+solves the equation, with $Q=(v(c)+cF_{x^1})^2$. Use a fixed smooth compact spatial cutoff on its two data, equal to one on the ball of D18g \S{}2. There the symmetric cone argument identifies the profile on $B_1$ at $1/2$. The added data cost $O_s(|c|+a\lambda^{s-1})$ in $\mathcal H^s$ and $O(|c|+a\lambda^{4/3})$ in initial slope $H^{4/3}$. Place the cutoff outside the support of a smooth compact background in any prescribed open subset of $\mathcal U_s$. Such backgrounds are dense, as in D18g \S{}6.
+
+With $a=\epsilon\lambda^{1-s}$ and fixed small $c_0>0$, compare $c_0$ with $c_0+\lambda^{-1}$. Choose $c_0,\epsilon$ to stay in the subset. The slope cost of the oscillation is $O(\epsilon\lambda^{7/3-s})$. The input distance tends to zero as $O_s(\lambda^{-1})$. The height distance is bounded below by $c(s,c_0)\epsilon$ since the relative phase tends up to sign to $v'(c_0)/2$. Test on the translated ball against a smooth mean-one cutoff times $e^{-i\lambda x^1}$ in the translated coordinates. Its $H^{-s}$ norm is $O_s(\lambda^{-s})$, and the reflected mode and spatially constant difference give rapid decay. This excludes uniform continuity on that subset.
+
+For differentiability put $\delta=\lambda^{-1/2}$, take a smooth compact background within $\delta^2$ of any fixed $D$, and combine $c=0,\delta$ with $a=0,\delta\lambda^{1-s}$ in all four ways. At the same translated location the data are within $O_s(\delta)$ of $D$. Their alternating sum has norm $O_s(\delta(1-v(\delta)))=O_s(\delta^3)$. The height sum has norm at least $c_s\delta$ by the same test since $\lambda(1-v(\delta))/2\to1/4$. Four Fréchet expansions at $D$ would make this $o(\delta)$. All comparisons here concern smooth solutions.
+
+\subsection*{5. At a dense set of rough data}
+Fix any nondecreasing function $\omega(t)>0$ for $t>0$ with $\omega(t)\to0$ as $t\downarrow0$. In the domain of \S{}4 there is a countable intersection of open dense sets on which
+
+\fitmath{\limsup_{\widetilde D\to D,\ \widetilde D\ne D}
+ \frac{\|\Phi(\widetilde D)-\Phi(D)\|_{H^s}}
+      {\omega(\|\widetilde D-D\|_{\mathcal H^s})}=\infty .}{(7)}
+The set can depend on the prescribed $\omega$.
+
+For each integer $n\ge1$ take the set of $D$ admitting some $\widetilde D\in\mathcal U_s$ and $0<t<1/n$ with
+
+\fitmath{0<\|\widetilde D-D\|_{\mathcal H^s}<t,\qquad
+ \|\Phi(\widetilde D)-\Phi(D)\|_{H^s}>n\omega(t).}{}
+It is open by continuity with the witness and $t$ fixed. It is dense since \S{}4 supplies within any open subset a sequence of pairs with input distances tending to zero and a fixed positive lower bound for the output distances. Take $t$ sufficiently small first, then a pair with input distance below $t$.
+
+The intersection is dense. Indeed within any open ball in the domain choose successively closed balls of positive radii at most $2^{-n}$ in the $n$th open dense set and the interior of the preceding ball. Completeness in $\mathcal H^s$ gives a common point. Monotonicity of $\omega$ and the witnesses at this point prove (7), and the same conclusion holds at every point of the intersection.
+
+In particular use this countable argument simultaneously for $\omega(t)=t^{1/j}$, $j=1,2,\ldots$. On a residual set of data the height map is continuous and admits no positive pointwise Hölder exponent. These data cannot belong to any $\mathcal H^{s+\rho}$ with $\rho>0$, by (6). This statement concerns dependence in a fixed gauge. It gives no obstruction to existence or uniqueness at the indicated regularity.
+
+\subsection*{6. What a loss of derivatives can buy}
+Still take $p=0$. Fix $s-1<b<s$ and keep the input topology $\mathcal H^s$. The same examples show that on a residual subset of $\mathcal U_s$ the pointwise Hölder exponent of the height map into $H^b$ is at most $s-b$. Define the pointwise exponent as the supremum of the positive exponents allowed for differences from the fixed datum, taking zero for an empty set.
+
+Indeed the test of \S{}4 has $H^{-b}$ norm $O_b(\lambda^{-b})$. In every open subset the pairs there satisfy
+
+\fitmath{\|D_* \|_{\mathcal H^s}\lesssim_s\lambda^{-1},\qquad
+ \|\Phi(D)-\Phi(\widetilde D)\|_{H^b}
+                \gtrsim_{b,c_0}\epsilon\lambda^{b-s}.}{}
+For each $\alpha>s-b$ the ratio to the input distance to power $\alpha$ tends to infinity. For every $n$ take the open set of base data having some witness within distance $1/n$, of positive distance and with this ratio greater than $n$. These sets are dense by the displayed bounds. Intersect over $n$ and $\alpha=s-b+1/j$ as in \S{}5. Together with (5) this brackets the exponent on a residual set by
+
+\fitmath{\frac{s-b}{s-5/6}\ \le\
+            \text{pointwise exponent}\ \le\ s-b .}{}
+In particular fix $0<\rho<1$. Use the result just proved with input order $s+\rho$ and output order $s$. On a residual set in $\mathcal U_{s+\rho}$, with its stronger topology, the pointwise exponent in the original top norm problem is between
+
+\fitmath{\frac{\rho}{\rho+s-5/6}
+                          \quad\text{and}\quad \rho .}{}
+For the lower bound (6) allows all perturbations in $\mathcal U_s$. For the upper bound the witnesses converge even in $\mathcal H^{s+\rho}$, so using their smaller $\mathcal H^s$ distances preserves the divergence. The solution maps agree there by D19d. Neither range identifies an optimal exponent.
+
+\clearpage
+\section*{Timelike graphs with two spatial variables}
+Work in harmonic graph coordinates. Write $m=\operatorname{diag}(-1,1,1)$, $\bar m=m+dz^2$, $X=(t,x,\phi)$, $Q(p)=1+m^{-1}(p,p)$ and $\mathbf g=m+d\phi\otimes d\phi$. The upward normal is $\nu=Q(d\phi)^{-1/2}(-m^{-1}d\phi,1)$. Use $\mathbf D,\mathbf R$ on spacetime, $g,\nabla,k$ on a slice, $T=-n\mathbf g^{-1}dt$, $n^{-2}=-\mathbf g^{00}$. The second form of the graph is $\Theta=Q(d\phi)^{-1/2}\partial^2\phi$. Greek indices run from $0$ to $2$, spatial indices from $1$ to $2$. The orthonormal frame $e_a$ has $a=0,1,2$ and $e_0$ future pointing. A component norm is positive. The contraction $\Theta_{\alpha\beta}\Theta^{\alpha\beta}$ is signed.
+
+Use $u=x\cdot\omega-t$ in the flat model, $\omega\in\mathbb S^1$. For a future optical function $L'=\mathbf g^{-1}du$, $b^{-1}=-T(u)$, $L=bL'=T+N$. A section has dimension one. Its outgoing second form has zero trace-free part, and the coefficient of $(\operatorname{tr}\chi)^2$ in Raychaudhuri is one. With $\mathbf R(X,Y,U,V)=\mathbf g(X,([\mathbf D_U,\mathbf D_V]-\mathbf D_{[U,V]})Y)$, Gauss gives $\mathbf R_{\alpha\beta\mu\nu}=\Theta_{\alpha\mu}\Theta_{\beta\nu}-\Theta_{\alpha\nu}\Theta_{\beta\mu}$. Keep $\mathbf{Ric}_{LL}=-\mathbf g^{-1}(\Theta(L,\cdot),\Theta(L,\cdot))$ on a minimal graph. The corrected phase $\widetilde u$ need not be optical.
+
+\subsection*{Coordinates near a plane}
+Allow $|p|\le A_1$, $Q_p=Q(p)\ge q_1>0$. Write $\phi=c_0+p\cdot(t,x)+f$. Define $D_p=(I_2+p_{\rm sp}p_{\rm sp}^T)^{1/2}$, $n_p=\sqrt{Q_p}/\det D_p$ and $\beta_p=p_0D_p^{-2}p_{\rm sp}$. Set
+
+\fitmath{y=C(t,x)=(n_pt,D_p(x+\beta_pt)),\quad
+ F=f\circ C^{-1},\quad q=d_yF,\qquad \ell=C^{-T}p .}{}
+Thus $C^TmC=m+p\otimes p$, $\det C=\sqrt{Q_p}$. This preserves the slices. Rename $y=(t,x)$. Here $q$ denotes the \textbf{perturbation slope}. For $p=0$ it is $d\phi$. The ambient unit vertical is $Z$. Suppressing a constant translation, set
+
+\fitmath{X(y)=Ey+ZF(y),\qquad Ey=(C^{-1}y,\ell(y)),\qquad E_v=E+Z\otimes v.}{}
+Taking ambient inner products and resolving $Z$ into its tangent and normal components gives
+
+\fitmath{\begin{aligned}
+ \mathbf g_v &=m+\ell\otimes v+v\otimes\ell+v\otimes v,\quad H_v=\mathbf g_v^{-1},\\
+ U_v &=H_v(\ell+v),\qquad a_v=Q(p+C^Tv)^{-1/2},\\
+ Z&=E_vU_v+a_v\nu_v,\qquad 1-(\ell+v)(U_v)=a_v^2 .
+\end{aligned}}{}
+Here $\nu_v$ is the upward normal at physical slope $p+C^Tv$. Use $\mathbf g=\mathbf g_q$, $\varrho=\sqrt{|\det\mathbf g|}=Q_p^{-1/2}/a_q$, $dV_{\mathbf g}=\varrho\,dt\,dx=n\,dt\,d\mu_g$. Resolving $\partial^2X$ gives $\Theta=a_q\partial q$, $\mathbf\Gamma^\alpha_{\mu\nu}=U_q^\alpha\partial_\mu q_\nu$. Minimality is $H_q^{\mu\nu}\partial_{\mu\nu}F=0$, hence $\square_{\mathbf g}w=H_q^{\mu\nu}\partial_{\mu\nu}w$ for a scalar. Solving for $\partial_t q_{\rm t}$ and using $\partial_t q_i=\partial_i q_{\rm t}$ gives $\partial_t q=J^i(q)\partial_iq$ with analytic coefficients on a uniform small ball. No minimality equation is imposed on a smoothed graph.
+
+\subsection*{Norms}
+Use $s=2+\gamma$ for \textbf{height} regularity. Slope order is $1+\gamma$. Use smooth inhomogeneous spatial blocks $P_j$, $j\ge0$, with the ball at zero and $\mu_j=2^j$, $S_j=\sum_{k\le j}P_k$, $q_j=P_jq$. Take $S_j$ from dilates of a smooth real even cutoff equal to one on the unit ball and zero outside the ball of radius two. Use $S_{-1}=0$. Spatial Fourier transform is unitary. Unless a geometric measure is specified use $dt\,dx$ with time norm outermost and the full spatial plane.
+
+\fitmath{B(t)^2=\sum_{j\ge0}\mu_j\|q_j(t)\|_\infty^2,\qquad
+ \mathcal I(J)=\int_J B(t)^2\,dt,\qquad
+ \varepsilon=\sup_J\|q(t)\|_{H^{1+\gamma}} .}{}
+An upper bound may replace $\varepsilon$. Dependence on the compact plane family, $\gamma$ and fixed smooth cutoffs is allowed. Bounds in D01 must be independent of higher smooth norms, dyadic frequencies, the length of the interval and the trace time.
+
+\end{document}

@@ -1,0 +1,445 @@
+
+\documentclass[11pt,letterpaper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{../../tex/krs}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\newsavebox{\mathbox}
+\newcommand{\fitmath}[2]{\sbox{\mathbox}{$\displaystyle #1$}%
+  \par\medskip\noindent\makebox[\linewidth][c]{%
+  \ifdim\wd\mathbox>.91\linewidth\resizebox{.91\linewidth}{!}{\usebox{\mathbox}}%
+  \else\usebox{\mathbox}\fi}\llap{#2}\par\medskip}
+\emergencystretch=2em
+\begin{document}
+
+\title[Angular length and dispersion]{Angular length and the spacetime estimate}
+\date{22 December 2026. Research note D07.}
+\begin{abstract}We prove the angular sublevel estimate for the corrected phase of a timelike graph in two space dimensions. Parts D07a and D07c give the spacetime bound on one short interval and a sharp flat packet test. Transport of the corrected labels in D07b extends the angular estimate to every positive width. D07d gives an independent argument on the coarse rays. Equation numbers are local to each part.\end{abstract}
+\maketitle
+\section*{D07a $\cdot$ Angular length for the corrected phase}
+\subsection*{1. The estimate on one interval}
+Use the normalized harmonic graph coordinates in the conventions at the end. The height perturbation $F$ about an admissible plane has slope $q=dF\in C_I H^\infty$. Assume a smooth exact solution as in D06a (1) on a closed interval $I$ of positive length. At height order $7/3$ let
+
+\fitmath{\begin{aligned}
+ \sup_I\|q\|_{H^{4/3}(\mathbb R^2)}&\le\varepsilon,\qquad
+ \max\big(|I|,\mathcal I(I)\big)\le\delta\lambda^{-1/3},\\
+ B^2&=\sum_{l\ge0}2^l\|P_l q\|_\infty^2,\qquad
+ \mathcal I(J)=\int_J B^2\,dt,\qquad
+ \lambda=2^j,\quad j\ge1,\quad M=2^{\lfloor2j/3\rfloor}.
+\end{aligned}}{}
+The aperture is $\min(1,(\lambda |I|)^{-1/2})$ and the transverse radius $\max(\lambda^{-1},\sqrt{|I|/\lambda})$ is at most $C/M$. Write $a=S_{\log_2 M} F$, $h=F-a$ and $v=da$. For the coarse metric $\mathbf g_{da}$ take the future phase $\mathcal U$ from D06b, with $\mathcal U(t_*,x,\eta)=x\cdot\eta$ at the single anchor of D06a (6). At $\eta=\omega\in\mathbb S^1$ set
+
+\fitmath{u=\mathcal U|_{\mathbb S^1},\quad
+ V=H_vdu=L'_a,\quad c=(\ell+v)(V),\qquad \widetilde u=u+hc .}{}
+Thus $V^0=(n_a b_a)^{-1}$ and $V/V^0=(1,w)$ with the shift of D06b (2). The corrected phase need not be optical. The projection and both defects are computed in D06c (5).
+
+For two fixed endpoints let $\Delta$ denote the value at $(t,x)$ minus that at $(s,y)$ at the same label. Interchange the endpoints if necessary so that
+
+\fitmath{\tau=t-s\ge0,\quad R=|x-y|,\quad S_0=R+\tau>0,\qquad
+ f(\theta)=\Delta\widetilde u(\omega(\theta)).}{}
+Parametrize the label circle by arc length. Write a prime for an angular derivative, $\omega''=-\omega$. We prove D01a (10),
+
+\fitmath{|\{\theta:|f(\theta)|\le\nu\}|
+ \lesssim\min(1,\sqrt{\nu/S_0}),\qquad \nu\ge\lambda^{-1}.}{(1)}
+Constants are uniform in the endpoints, frequency, interval and higher smooth norms. Fix the plane family and cutoffs first, then take $\varepsilon,\delta$ small. Only first angular derivatives of the ray velocity and the correction are needed here. D07b addresses finer widths separately.
+
+\subsection*{2. Ray displacement and the two phase components}
+Put $e=\varepsilon+\delta$. D06a (7), D06b (1) and D06c \S{}1 give
+
+\fitmath{\|w-\omega\|_{C^1_\omega}\lesssim e,\quad
+ \int_I\|\partial_x w\|_\infty\,dt\lesssim\delta,\qquad
+ \|B^*-I_2\|_\infty\lesssim\delta .}{}
+Here $Z=\partial_\eta\mathcal U$ is a column and $B^*_{ij}=\partial_{x^j}Z_i$. The first norm is uniform in spacetime. Solve $\dot X(l)=w(l,X(l),\omega)$ backwards from $X(t)=x$. Differentiating gives
+
+\fitmath{\frac{d}{dl}X'=(\partial_x w) X'+\partial_\theta w,\qquad X'(t)=0.}{}
+Gronwall yields $|X'(l)|\lesssim t-l$. Substitute this in the integral equation and subtract the constant velocity solution. Writing $d_0=X(s)-y$, we obtain
+
+\fitmath{d_0=x-y-\tau\omega+\mathfrak r,\qquad
+ \|\mathfrak r\|_{C^1_\theta}\lesssim e\tau .}{(2)}
+The bound for $\mathfrak r'$ uses $\int_s^t\|\partial_xw\|_\infty(t-l)\,dl\lesssim\delta\tau$. The same flow works across $t_*$.
+
+By D06b (5) the labels $Z$ are constant on the ray. Hence
+
+\fitmath{\Delta Z=\overline B d_0,\qquad
+ \overline B=\int_0^1 B^*(s,y+r d_0,\omega)\,dr=I_2+O(\delta).}{}
+Let $O$ be the orthogonal matrix with columns $\omega,\omega'$. Set $A=O^T\overline B O$, $p_\parallel=\omega\cdot d_0$, $p_\perp=\omega'\cdot d_0$ and $g_1=\Delta(hc)$. Euler's identity gives $\Delta u=\omega\cdot\Delta Z$. Differentiating the phase at the fixed endpoints gives separately $(\Delta u)'=\omega'\cdot\Delta Z$. Thus
+
+\fitmath{\binom{f}{f'}=A\binom{p_\parallel}{p_\perp}
+                      +\binom{g_1}{g_1'},\qquad A=I_2+O(\delta).}{(3)}
+No angular derivative of the averaged matrix occurs.
+
+\subsection*{3. Two controls of the correction}
+Put $\alpha=\varepsilon M^{-1/3}$. D06c (4) on the straight spacetime segment gives, for $\tau>0$,
+
+\fitmath{\|g_1\|_{C^1_\theta}\lesssim S_0\kappa_1,\qquad
+ \kappa_1=\min\left(\alpha,
+             M^{-1/2}\sqrt{\mathcal I([s,t])/\tau}\right).}{}
+Indeed the average of $B$ on the segment costs at most the square root of its mean square. Hence $\kappa_1^2\le 2\delta/(\lambda\tau)$ by $\lambda^{2/3}/M\le2$. This permits a burst on an arbitrarily small part of $[s,t]$ and any number of separated bursts. As $\tau$ tends to zero the first entry stays bounded. At equal times take just the first entry on the spatial segment.
+
+There is also a bound independent of the distribution of $B^2$. D06a (2) and D06c (1) give $\|hc\|_{C^1_\theta}\lesssim\alpha/M$ at either endpoint. Combining this with the segment bound gives
+
+\fitmath{\|g_1\|_{C^1_\theta}\lesssim S_0\kappa,\qquad
+ \kappa=\alpha\min(1,(MS_0)^{-1}),\qquad
+ S_0\kappa^2\le\frac{\alpha^2}{M}
+ \lesssim\frac{\varepsilon^2}{\lambda}.}{(4)}
+Indeed $\lambda\le2M^{3/2}$ and $M\ge1$. This second proof works also for $\tau=0$. We use (4) below.
+
+\subsection*{4. A monotone transverse component}
+Write $z=\nu/S_0$. We may assume $z\le1/64$, since the full circle suffices otherwise. By (2)--(4) we have
+
+\fitmath{\binom{f}{f'}=
+ \binom{(x-y)\cdot\omega-\tau}{(x-y)\cdot\omega'}
+ +O(e S_0).}{}
+Take each error at most $S_0/64$. If $R<\tau/2$ the strip is empty, including at $x=y$. Otherwise $S_0\le3R$. Measure the angle $\theta\in[-\pi,\pi]$ from $(x-y)/R$. On the strip $\cos\theta\ge-1/4$. On each of the two arcs where $-1/4\le\cos\theta\le1/2$, $f'$ has a fixed sign and $|f'|\gtrsim S_0$. Each contributes $O(z)$ by the mean value theorem. If the central arc $|\theta|\le\pi/3$ meets the strip, then $\tau\ge R/4$, so $\tau,R,S_0$ are comparable there. In particular equal times require no central arc argument.
+
+On the central arc, (2) gives
+
+\fitmath{p_\perp=-R\sin\theta+O_{C^1}(e\tau),\qquad
+ p_\perp'\le-R/4 .}{(5)}
+The term $-\tau\omega$ drops out identically. The unique zero of $p_\perp$ on this arc differs from zero angle by $O(e\tau/R)$. It is the pole of D01a \S{}7 since $x-y+\mathfrak r$ is then a positive multiple of $\omega$. Keeping $p_\perp$ in (5) accounts for its possible shift.
+
+\textbf{Elimination of the longitudinal component.} In (3) set
+
+\fitmath{\beta=A_{21}/A_{11},\qquad m_*=\det A/A_{11},\qquad
+ \mu(\theta)=\exp\left(-\int_0^\theta\beta(l)\,dl\right).}{}
+Here $\beta$ is a scalar coefficient. We have $\mu\simeq1$, $|\beta|\lesssim\delta$, $m_*\ge1/2$, and exactly
+
+\fitmath{(\mu f)'=\mu\big(m_*p_\perp+g_1'-\beta g_1\big).}{(6)}
+Choose a sufficiently large fixed $C_*$ and remove the interval
+
+\fitmath{|p_\perp|\le C_* S_0\max(\sqrt z,\kappa).}{}
+Its length is at most $C\max(\sqrt z,\kappa)$ by (5). On each remaining arc the derivative in (6) has the sign of $p_\perp$ and size at least $c S_0\max(\sqrt z,\kappa)$ by (4). Every point of the original strip satisfies $|\mu f|\le C\nu$. The preimage of this last interval on each retained arc has length at most $Cz/\max(\sqrt z,\kappa)\le C\sqrt z$. This estimates the full strip, including all its components.
+
+We have proved a bound $C(\sqrt z+\kappa)$ for every positive level in the small range. In particular (1) follows from (4). For the central arc one can equally use $\kappa_1$ in (6), since $\tau\simeq S_0$ there gives $\kappa_1^2\lesssim\delta z$ for $\nu\ge\lambda^{-1}$. The operator proof in D07c only uses (1).
+
+\clearpage
+\section*{D07b $\cdot$ Transport of the corrected labels}
+\subsection*{1. A stronger statement}
+Under the same assumptions as D07a, the estimate extends to every positive width,
+
+\fitmath{|\{\theta:|f(\theta)|\le\nu\}|
+ \lesssim\min(1,\sqrt{\nu/S_0}),\qquad \nu>0 .}{(1)}
+We use the precise form of $hc$. The operator estimate in D07c can be read independently using just D07a. A second verification of the small widths is given in D07d.
+
+Extend the correction homogeneously to $\widetilde{\mathcal U}=\mathcal U+h\mathcal C$, where $\mathcal C=Y(U_v)$ and $Y=d\mathcal U$ as in D06b. By D06c (1), on the unit circle the corrected labels have the form
+
+\fitmath{\widehat Z=\partial_\eta\widetilde{\mathcal U}
+   =Z+h B^* W,\qquad W=U_v^{\rm sp}-U_v^0 w .}{(2)}
+The columns of $\widehat B=\partial_x\widehat Z$ are spatial derivatives, as for $B^*=\partial_x Z$. We will show that $\widehat Z$ is transported by a velocity $\widehat w$ with
+
+\fitmath{|\widehat B-I_2|\lesssim e,\qquad
+ \|\widehat w-\omega\|_{C^1_\theta}\lesssim e,\qquad e=\varepsilon+\delta .}{(3)}
+The velocity is defined by transport of labels. No null condition for $(1,\widehat w)$ is asserted.
+
+\subsection*{2. The large angular factor}
+Let $G=\partial_x w$, $\mathcal T=\partial_t+w\cdot\partial_x$, $P=1+M|I|$, $r_0=eM^{-1/3}$. We have
+
+\fitmath{|dh|+M|h|+E_1/M\lesssim r_0,\qquad
+ P\lesssim M^{1/2},\qquad P r_0^2\lesssim e^2 M^{-1/6} .}{(4)}
+Use D06a (2), (7), $M\le\lambda^{2/3}$ and $|I|\le\delta\lambda^{-1/3}$. In particular $Pr_0$ itself could be large. Here and below $d$ denotes spacetime differentiation, while a prime denotes the angular derivative at a fixed spacetime point.
+
+We need only the following coefficient estimates,
+
+\fitmath{\begin{aligned}
+ |W|+|W'|+|w'|&\lesssim1,\\
+ |dW|+|G|+P^{-1}(|dW'|+|G'|)&\lesssim E_1,\\
+ |B^*-I_2|+P^{-1}|(B^*)'|
+   +M^{-1}(|\partial_x B^*|+P^{-1}|\partial_x(B^*)'|)
+   &\lesssim\delta .
+\end{aligned}}{(5)}
+For the first line use D06c \S{}1. The second follows by the chain rule for $W$ and D06b \S{}5, which controls $\partial w$, including time, with one scaled label derivative. In fact $dU_v$ costs $O(A)$ and is independent of $\eta$. The third line is D06b (1) through total order two. Here $P^{-1}\partial_\theta$ is a bounded combination of scaled label derivatives at the unit circle.
+
+Factor $\widehat B=B^*(I_2+E)$, where the $k$th column of $E$ is
+
+\fitmath{E_{\cdot k}=W\partial_{x^k}h+
+ h\big((B^*)^{-1}(\partial_{x^k} B^*)W+\partial_{x^k}W\big).}{}
+Equations (4)--(5) give $|E|\lesssim r_0$, $|E'|\lesssim P r_0$. This proves the first bound in (3). For the velocity, apply the coarse transport first. The identity $\mathcal T B^*=-B^*G$ gives
+
+\fitmath{\mathcal T\widehat Z=B^* R_1,\qquad
+ R_1=W\mathcal T h+h(\mathcal T W-GW) .}{}
+Here $|R_1|\lesssim r_0$ and
+
+\fitmath{|R_1'|\lesssim r_0+|h| P E_1\lesssim r_0+P r_0^2 .}{}
+Indeed $(\mathcal T h)'=w'\cdot\partial_x h$ and $(\mathcal T W)'=\mathcal T W'+w'\cdot\partial_x W$. The exact velocity solving $(\partial_t+\widehat w\cdot\partial_x)\widehat Z=0$ is
+
+\fitmath{\widehat w=w-(I_2+E)^{-1}R_1 .}{(6)}
+The factor $B^*$ cancels before differentiation. Differentiating the inverse now costs $C|E'|\,|R_1|\lesssim P r_0^2$. Thus $\|\widehat w-w\|_{C^1_\theta}\lesssim r_0+P r_0^2$. Together with D06c \S{}1 this proves (3). This calculation uses no quantitative bound on second derivatives of $h$.
+
+\subsection*{3. The corrected ray and its angular derivative}
+For each fixed label and time, $\widehat Z$ is a global diffeomorphism of the spatial plane. Indeed $\|\widehat B-I_2\|_\infty<1/2$ by (3), so inversion amounts to solving a contraction on $\mathbb R^2$. The invertible derivative gives smooth dependence on time and label. Define $p_l$ by
+
+\fitmath{\widehat Z(l,p_l,\omega)=\widehat Z(t,x,\omega),\qquad s\le l\le t .}{}
+Smoothness at each fixed cutoff permits differentiation, including one-sided differentiation at the faces. The transport equation gives $\dot p_l=\widehat w(l,p_l,\omega)$, $p_t=x$. To estimate $p_s'$ without using the spatial gradient of $\widehat w$, differentiate the transport equation at fixed spacetime points,
+
+\fitmath{(\partial_t+\widehat w\cdot\partial_x)\partial_\theta\widehat Z
+                      =-\widehat B\,\partial_\theta\widehat w .}{}
+Integrate along $p_l$ and differentiate the defining label identity at $s$. This gives exactly
+
+\fitmath{\widehat B(s,p_s,\omega)p_s'
+ =-\int_s^t\widehat B(l,p_l,\omega)
+                   \partial_\theta\widehat w(l,p_l,\omega)\,dl .}{(7)}
+Consequently
+
+\fitmath{p_s=x-\tau\omega+O(e\tau),\qquad
+ p_s'=-\tau\omega'+O(e\tau).}{}
+No change of graph foliation is involved. All curves are parametrized by the same coordinate time.
+
+\subsection*{4. The strip at a shifted pole}
+The homogeneous phase gives $f=\omega\cdot\Delta\widehat Z$ and $f'=\omega'\cdot\Delta\widehat Z$. By the defining identity in \S{}3,
+
+\fitmath{\Delta\widehat Z=
+ \left(\int_0^1\widehat B(s,y+l(p_s-y),\omega)\,dl\right)(p_s-y).}{}
+This is D07a (3) with $d_0$ replaced by $p_s-y$, the averaged matrix within $O(e)$ of identity, and \textbf{zero} remainder in both scalar components. Thus D07a \S{}4 applies with $\kappa=0$, giving (1). To make the estimate at a double zero explicit, let $R\ge\tau/2$ and suppose the central arc meets the small strip. There $\widehat p_\perp=\omega'\cdot(p_s-y)$ has derivative $\le-R/4$ and exactly one zero $\theta_0$. With the new coefficients in D07a (6) we have
+
+\fitmath{(\mu f)'=\mu m_*\widehat p_\perp,\qquad
+ \mu\simeq1,\quad m_*\simeq1 .}{}
+For two strip points on the same side of $\theta_0$ integrate between them. The integral of $|\theta-\theta_0|$ is at least half the squared separation, so
+
+\fitmath{c S_0|\theta_2-\theta_1|^2
+ \le|\mu(\theta_2) f(\theta_2)-\mu(\theta_1) f(\theta_1)|
+ \le C\nu .}{}
+This bounds the diameter on either side at every positive width.
+
+A double zero $f=f'=0$ occurs exactly when $p_s=y$, by invertibility of the average. At such a point $\tau>0$ since $S_0>0$. Differentiating the label identity at the coincident positions and using (7) gives
+
+\fitmath{f''=\omega'\cdot\widehat B(s,p_s,\omega)p_s'
+        =-\tau+O(e\tau).}{}
+This identity at a zero is a check on the sign and strength of the estimate. The proof did not assume a uniform bound on $f''$ over the whole circle.
+
+\subsection*{5. Why the form of the correction matters}
+\textbf{An arbitrary small perturbation.} For the flat phase take $x-y=\tau(1,0)$, $\tau>0$, and add to $u$ the function
+
+\fitmath{(t-t_*)(1-\cos\theta)\chi_0(\theta/\gamma_0).}{}
+Here $\chi_0$ is smooth, equals one on $[-1,1]$ and vanishes outside $[-2,2]$, with $0<\gamma_0\ll1$. Extend the angular function periodically. Its spacetime differential has angular $C^1$ norm $O(\gamma_0)$, yet the corrected difference vanishes on $|\theta|\le\gamma_0$. Thus a small first derivative bound alone leaves room for a flat interval of zeros. This example tests the size estimate only. It imposes no graph identity such as (2).
+
+\textbf{A tilted null wave.} In the normalized chart take $\ell=(0,0,\ell_2)$, $0<|\ell_2|<1$, and $F=h=H(-t-x^1)$ with $H(r)=\rho\sin(\mu r)/\mu$, $\mu>2M$, $|\rho|\ll1$. Then $a=0$ and the profile is minimal since $dr=d(-t-x^1)$ is null also for $H_q$. Indeed $\mathbf g_q((1,-1,0),\cdot)=dr$. Now $c=\ell_2\omega_2$ and, with $e_2=(0,1)$,
+
+\fitmath{\begin{aligned}
+ f&=(x-y+\ell_2\Delta h\,e_2)\cdot\omega-\tau,\\
+ \widehat Z&=x-(t-t_*)\omega+\ell_2h e_2,\qquad
+ \widehat w=\omega+\ell_2(1+\omega_1)H' e_2 .
+\end{aligned}}{}
+Here $H'$ denotes the ordinary profile derivative. At $x-y=\tau(1,0)$ and $\omega=(1,0)$ the value is zero but the angular derivative is $\ell_2\Delta h$. The double zero is shifted to $x-y=\tau(1,0)-\ell_2\Delta h\,e_2$. The shift is well defined since $h$ is independent of $x^2$. In this direction D06c (5) gives defect $-4a_q^2(H')^2$. Thus the corrected transport and the null geometry of the true graph must be distinguished. In the parallel direction $\omega=(-1,0)$ the velocity is unchanged and both defects vanish. This plane wave checks identities only, since its nonzero slope has infinite transverse spatial norm.
+
+\clearpage
+\section*{D07c $\cdot$ The spacetime bound and its sharp powers}
+\subsection*{1. The scalar comparison}
+Under the assumptions of D07a, let $\chi$ be a fixed real smooth radial cutoff supported on a compact annulus. For input $F_{\rm in}=(f_+,f_-)\in L^2_\xi\oplus L^2_\xi$ use the scalar wave of D06c \S{}5,
+
+\fitmath{\begin{aligned}
+ \Phi_\sigma(t,x,\xi)
+   &=\sigma|\xi|\,\widetilde u(t,x,\sigma\xi/|\xi|),\\
+ \psi(t,x)&=\frac{1}{2\pi\lambda}
+      \sum_{\sigma=\pm1}\int_{\mathbb R^2}
+         e^{i\Phi_\sigma(t,x,\xi)}\chi(\xi/\lambda)f_\sigma(\xi)\,d\xi .
+\end{aligned}}{}
+For every measurable $D\subset I$ we prove
+
+\fitmath{\|(\lambda\psi,d\psi)\|_{L^4_D L^\infty_x}
+    \lesssim_\chi W_\lambda(|D|)\|F_{\rm in}\|_2,\qquad
+ W_\lambda(m)=\lambda^{3/4}\min(1,(\lambda m)^{1/4}).}{(1)}
+The time norm is outermost, with Lebesgue measure $dt$ on $D$ and $dx$ on $\mathbb R^2$. The cutoff is entirely on the input. All spatial outputs, including the ball at zero, are included. The only angular length bound needed here is D07a (1).
+
+For each sign write $\xi=\sigma\lambda r\omega$, $d\xi=\lambda^2 r\,dr\,d\omega$. The phase is $\sigma\lambda r\widetilde u$ and the four row amplitudes, apart from $(2\pi)^{-1}$, are
+
+\fitmath{\chi(r)(1,i\sigma r\,d\widetilde u).}{}
+Indeed $\chi$ is independent of spacetime and D06c \S{}\S{}1--2 give $|d\widetilde u|\lesssim1$, including the time derivative. The restricted input is integrable. These rows are continuous in spacetime by dominated convergence. On an arc of length $\gamma_0$, input Cauchy--Schwarz gives the pointwise bound $C_\chi\lambda\sqrt{\gamma_0}$ times the $L^2$ norm of the input on that sector. Taking the entire circle and adding signs gives the short time estimate $C_\chi\lambda |D|^{1/4}\|F_{\rm in}\|_2$. For large $|D|$ we use the following kernel bound.
+
+\subsection*{2. Product with the adjoint}
+Fix one row and call its integral operator $\mathcal W$. Write $a_\sigma$ for its amplitude above and use endpoints $P_1=(t,x)$, $P_2=(s,y)$. The paired kernel is
+
+\fitmath{\begin{aligned}
+ K(P_1,P_2)
+ &=\frac{\lambda^2}{(2\pi)^2}\sum_{\sigma=\pm1}
+       \int_{\mathbb S^1}\int_0^\infty
+     e^{i\sigma\lambda r\Delta\widetilde u}\\
+ &\hspace{22mm}\cdot a_\sigma(P_1,r,\omega)
+      \overline{a_\sigma(P_2,r,\omega)}\,r\,dr\,d\omega .
+\end{aligned}}{}
+There are only equal-sign pairs because the input spaces form an orthogonal direct sum. The same formula with different rows holds for off-diagonal entries. For fixed $\omega$ the radial factor is a smooth annular function with two uniformly bounded derivatives. The radial integral has absolute value at most $C_\chi(1+\lambda|\Delta\widetilde u|)^{-2}$, by two integrations by parts for $\lambda|\Delta\widetilde u|\ge1$ and the volume bound otherwise.
+
+At $S_0=|t-s|+|x-y|>0$ apply D07a (1) on $|\Delta\widetilde u|\le1/\lambda$ and then on the strips $2^{k-1}<\lambda|\Delta\widetilde u|\le2^k$, $k\ge1$. This gives
+
+\fitmath{\begin{aligned}
+ |K(P_1,P_2)|
+ &\lesssim_\chi\lambda^2
+  \sum_{k\ge0}2^{-2k}
+    \min\left(1,\frac{2^{k/2}}{\sqrt{\lambda S_0}}\right)\\
+ &\lesssim_\chi\lambda^2(1+\lambda S_0)^{-1/2}.
+\end{aligned}}{(2)}
+For $S_0=0$ use the volume bound directly. In particular the right side for $t\ne s$ is bounded by $C_\chi\lambda^{3/2}|t-s|^{-1/2}$, uniformly in both positions. No angular regularity of the row amplitudes or summation over overlapping sectors is needed in (2).
+
+\subsection*{3. The time integral}
+For nonnegative $H\in L^{4/3}(\mathbb R)$ we prove directly
+
+\fitmath{\iint_{\mathbb R^2}\frac{H(t)H(s)}{|t-s|^{1/2}}\,ds\,dt
+       \lesssim\|H\|_{4/3}^2 .}{(3)}
+For any measurable set $E$ of finite positive length, integration on $|t-s|\le |E|$ and the complementary region gives $\sup_t\int_E |t-s|^{-1/2}ds\le5 |E|^{1/2}$. Put $E_n=\{2^n\le H<2^{n+1}\}$ and $b_n=2^{4n/3}|E_n|$. By symmetry and nonnegative summation the left side of (3) is bounded by a constant times
+
+\fitmath{\sum_{n\ge m}2^{n+m}|E_n||E_m|^{1/2}
+ =\sum_{n\ge m}2^{-(n-m)/3}b_n b_m^{1/2}
+ \lesssim\left(\sum_n b_n\right)^{3/2}.}{}
+Indeed $b_m^{1/2}\le(\sum b_n)^{1/2}$ and the gap sum is geometric. This proves (3). Applying (3) to the sum of two normalized nonnegative inputs gives the bilinear version and hence the time convolution bound from $L^{4/3}$ to $L^4$. In particular (2) gives a bound $C_\chi\lambda^{3/2}$ on the paired operator from $L^{4/3}_D L^1_x$ to $L^4_D L^\infty_x$.
+
+\subsection*{4. Recovering the spatial supremum}
+For a measurable map $x(t)$ on $D$ with finitely many values in $\mathbb Q^2$ put $\mathcal W_x F_{\rm in}(t)=\mathcal W F_{\rm in}(t,x(t))$. Against $z\in L^{4/3}(D)$ form the adjoint by integrating the conjugated kernel of this row in time. This is legitimate by the finite measure of $D$, bounded amplitudes and finite input annulus. Fubini on the squared norm and (2)--(3) give
+
+\fitmath{\|\mathcal W_x^*z\|_2^2
+ \le\iint_{D^2}|K((t,x(t)),(s,x(s)))|\,|z(t)z(s)|\,ds\,dt
+ \lesssim_\chi\lambda^{3/2}\|z\|_{4/3}^2 .}{}
+Use (3) with $|z|$ extended by zero. The time diagonal has product measure zero. Scalar duality gives the bound $C_\chi\lambda^{3/4}$ into $L^4(D)$ uniformly in the map.
+
+Enumerate $\mathbb Q^2$. For each $n$ choose the first point among the first $n$ attaining the largest modulus of the row at time $t$. This gives a measurable choice with finitely many values. By spatial continuity the maxima increase to the full spatial supremum, which equals the essential supremum. Monotone convergence of the fourth powers gives the required norm order. Combining the four rows with the estimate in \S{}1 proves (1) for every measurable $D$. This uses only scalar $L^4$ duality.
+
+For strong measurability one can also use time continuity into $L^\infty_x$ at fixed graph and frequency. Indeed the coordinate second derivatives $\partial^2\widetilde u$ are bounded uniformly in $x$ by smoothness of the slope and D06b--c. A time differentiation of each row is then bounded after integration over the input annulus. Such higher bounds enter no constant in (1).
+
+\subsection*{5. Sharpness on a single interval}
+On the flat graph with $R=\tau>0$ the angular phase difference is $\tau(\cos\theta-1)$. Its strip has exact length
+
+\fitmath{4\arcsin\sqrt{\min(1,\nu/(2\tau))}
+ \sim 4\sqrt{\nu/S_0}\quad\text{as }\nu/\tau\longrightarrow0 .}{}
+Thus the exponent $1/2$ in D07a is attained. For example one may take $\tau$ comparable to $\delta\lambda^{-1/3}$ and $\nu=\lambda^{-1}$ as $\lambda\to\infty$.
+
+For (1) suppose $\chi$ is nonzero. Fix $0<a_1<a_2$ on which $\chi$ has constant sign and modulus bounded below. Take a time interval $D\subset I$ of length $m>0$ centered at $t_0$, a unit direction $\omega_0$ and one sign $\sigma$. In coordinates $\xi=\sigma\lambda r\omega$ let $E$ be the sector
+
+\fitmath{a_1\le r\le a_2,\qquad
+ \angle(\omega,\omega_0)\le\gamma_0
+    =c_1\min(1,(\lambda m)^{-1/2})}{}
+for $c_1$ a small constant depending on the annulus. Take
+
+\fitmath{f_\sigma(\xi)=|E|^{-1/2}\mathbf1_E(\xi)\,
+       \operatorname{sgn}(\chi(r))e^{i\sigma|\xi|(t_0-t_*)},
+ \qquad f_{-\sigma}=0 .}{}
+The input has norm one. At $x(t)=(t-t_0)\omega_0$ the remaining phase is $\sigma\lambda r(t-t_0)(\omega\cdot\omega_0-1)$ of modulus at most $a_2\lambda m\gamma_0^2/4<\pi/3$. Since $|E|\simeq_\chi\lambda^2\gamma_0$, both $\lambda\psi$ and $i\sigma\partial_t\psi$ have real parts at least $c_\chi\lambda\sqrt{\gamma_0}$ there. Consequently
+
+\fitmath{\|(\lambda\psi,d\psi)\|_{L^4_D L^\infty_x}
+ \gtrsim_\chi \lambda m^{1/4}\sqrt{\gamma_0}
+ \simeq_\chi W_\lambda(m).}{}
+This proves sharpness as a uniform function of $\lambda$ and $|D|$. Intervals alone suffice for the lower bound. There is no assertion of saturation for every disconnected set.
+
+\subsection*{6. Limits on summation}
+Together with D05--D06, (1) recovers all four bounds in D01a (1) at $\gamma=1/3$ on a smooth graph under the stated budgets. On a larger interval $J_0$ with the same slope bound, cut at successive masses $\delta\lambda^{-1/3}$ of $(1+B^2)dt$. The number of pieces $I_i$ is at most $1+\delta^{-1}\lambda^{1/3}(|J_0|+\mathcal I(J_0))$. This count is valid for arbitrarily many bursts.
+
+For separate waves on these pieces with respective inputs $f_i$, the sum of the fourth powers on $D\cap I_i$ is bounded by
+
+\fitmath{C_\chi\lambda^3\sum_i
+             \min(1,\lambda|D\cap I_i|)\|f_i\|_2^4 .}{}
+A uniform input bound would give at most the fourth root of the interval count in the norm. No control on a product of trace inverses follows from this sum. The next independent review concerns the one-form estimate in D01b.
+
+\clearpage
+\section*{D07d $\cdot$ A second proof at small widths}
+\subsection*{1. The smaller interval}
+We retain the hypotheses of D07a, including the precise correction $c=Y(U_v)$ on the unit circle, $Y=d\mathcal U$, $U_v=H_v(\ell+v)$. Here we verify D07b (1) directly on the coarse rays, without using the corrected flow. We show again that
+
+\fitmath{|\{\theta:|f(\theta)|\le\nu\}|
+ \lesssim\min(1,\sqrt{\nu/S_0})\qquad\text{for every }\nu>0.}{(1)}
+This refinement is independent of the spacetime proof. The estimate of the correction alone in D07a (4) leaves a possible exceptional arc of length $O(\kappa)$ at very small widths. We will control the second derivative there after a change of weight. We use scaled mixed estimates of D06b, with no hypothesis of a uniformly small second angular derivative.
+
+Use $e=\varepsilon+\delta$, $\alpha=\varepsilon M^{-1/3}$, $\kappa=\alpha\min(1,(MS_0)^{-1})$ and $z=\nu/S_0$ as in D07a. Only $0<z<\kappa^2$ remains by D07a \S{}4. Thus $\kappa>0$. Only the interval
+
+\fitmath{J=\{\theta\in[-\pi/3,\pi/3]: |p_\perp|\le C_* S_0\kappa\}}{}
+requires attention, since D07a (6) already controls the two exterior arcs. Suppose $J$ contains a point $\theta_*$ of the strip. We have $\tau\simeq S_0$ and $|J|\lesssim\kappa$.
+
+At $\theta_*$ the first row of D07a (3) gives $|p_\parallel|\lesssim S_0\kappa$, hence $|d_0|\lesssim S_0\kappa$. Since $|d_0'|\lesssim S_0$, this extends to the entire interval. The second row of D07a (3) then bounds $|f'|$. Integrate from $\theta_*$ to get
+
+\fitmath{\sup_J(|d_0|+|f'|)\lesssim S_0\kappa,\qquad
+ \sup_J|f|\lesssim S_0\kappa^2 .}{(2)}
+Constants here and below may depend on $C_*$, fixed in D07a before the final choice of smallness. We will use
+
+\fitmath{P=1+M|I|\lesssim M^{1/2},\qquad
+ P\alpha^2\lesssim\varepsilon^2 M^{-1/6},\qquad
+ MS_0\kappa\le\alpha .}{(3)}
+These inequalities follow from the frequency relation and the length bound on the full interval.
+
+\subsection*{2. The differentiated label matrix}
+Write $\mathsf B=B^*=\partial_x Z$ in label-first order, with $Z=\partial_\eta\mathcal U$ on the unit circle. Primes on fields denote angular derivatives at fixed spacetime coordinates. Define
+
+\fitmath{\mathsf A=\mathsf B'\mathsf B^{-1},\qquad
+ \mathcal T=\partial_t+w\cdot\partial_x .}{}
+We first establish
+
+\fitmath{|\mathsf A|\lesssim P\delta,\qquad
+ |\partial_x\mathsf A|\lesssim MP\delta,\qquad
+ |\mathcal T\mathsf A|\lesssim Me .}{(4)}
+The first two inequalities are D06b (1) through one label and one spatial derivative, since $\mathsf B=I_2+O(\delta)$. For the transport derivative, write $G=\partial_x w$. Then $\mathcal T\mathsf B=-\mathsf B G$. Differentiate this identity in angle, commute through $\mathcal T$ and differentiate the inverse. The terms containing $\mathsf B' G$ cancel, giving
+
+\fitmath{\mathcal T\mathsf A=-\mathsf B G'\mathsf B^{-1}
+       -\big(w'\cdot\partial_x\mathsf B\big)\mathsf B^{-1}.}{}
+Here $|\partial_x\mathsf B|\lesssim M\delta$ and $|\partial_t\mathsf B|\lesssim M\delta+E_1\lesssim Me$. The Hamiltonian formula $w=\partial_\zeta\mathcal H(v,Y_{\rm sp})$ in D06b (2) gives
+
+\fitmath{w'=\partial_{\zeta\zeta}^2\mathcal H(v,Y_{\rm sp})\mathsf B^T\omega',
+ \qquad |d w'|\lesssim Me .}{}
+Indeed $|dv|+|dY|\lesssim E_1\lesssim Me$ by D06a (2), (7) and D06b (1), and the momentum stays on a compact annulus. In particular $|G'|\lesssim Me$. This proves (4) without a factor $P$ in the transport estimate.
+
+\subsection*{3. A cancellation between the endpoints}
+Let subscripts $t,s,0$ on fields denote evaluation at $(t,x)$, $(s,y)$ and $(s,X(s))$ respectively, at the current label. Here $X$ is the coarse ray of D07a, so $X(s)=y+d_0$. By transport of $Z$, differentiation at the moving foot gives
+
+\fitmath{(\Delta Z)'-\mathsf A_s\Delta Z
+   = \mathsf B_0 d_0' + E_Z,\qquad
+ |E_Z|\lesssim MP\delta |d_0|^2 .}{(5)}
+Indeed the derivative of the endpoint contributes $\mathsf B_0 d_0'$. The remaining difference of the two partial label derivatives at time $s$, less $\mathsf A_s\Delta Z$, is
+
+\fitmath{\int_0^1 (\mathsf A(s,y+r d_0)-\mathsf A_s)
+                  \mathsf B(s,y+r d_0)d_0\,dr .}{}
+This proves (5) using the spatial estimate in (4).
+
+Set $W=U_v^{\rm sp}-U_v^0 w$, $H_1=h W$. By D06c (1) $\widehat Z=\partial_\eta(\mathcal U+h\mathcal C)=Z+\mathsf B H_1$. Subtracting the same matrix contribution as in (5) gives exactly
+
+\fitmath{(\Delta(\mathsf B H_1))'-\mathsf A_s\Delta(\mathsf B H_1)
+ =(\mathsf A_t-\mathsf A_s)\mathsf B_t(H_1)_t+
+                              \Delta(\mathsf B H_1') .}{}
+We have $|H_1|\lesssim\alpha/M$ and $H_1'=-h U_v^0 w'$. The last term on the right is $O(\alpha S_0)$ by integrating along the straight spacetime segment. In fact $|dh|\lesssim\alpha$ and the other factors and their spacetime derivatives are bounded by $C$ and $CMe$, respectively. For the first term compare along the ray and then on the spatial segment at $s$. By (4),
+
+\fitmath{|\mathsf A_t-\mathsf A_s|\lesssim Me\tau+MP\delta |d_0|.}{}
+Combining with (5) and $d_0'=-\tau\omega'+O(e\tau)$ yields
+
+\fitmath{(\Delta\widehat Z)'-\mathsf A_s\Delta\widehat Z
+       =-\tau\omega'+O(e S_0)\quad\text{on }J .}{(6)}
+Indeed the two errors containing $P$, divided by $S_0$, cost at most $C\delta(MP S_0\kappa^2+P\alpha\kappa)$. This is bounded by $C\delta P\alpha^2$ by (2)--(3). The large factor occurs with two small factors.
+
+\subsection*{4. Determinant and the sign of the derivative}
+Let $j_s=\det\mathsf B_s$, positive and comparable to one. By homogeneity $\omega^T\mathsf B=Y_{\rm sp}^T$ and $(Y_{\rm sp}^T)'=(\omega')^T\mathsf B$. Hence $\omega^T\mathsf B'=0$ and $\omega^T\mathsf A=0$. The two-dimensional trace in the frame $(\omega,\omega')$ gives
+
+\fitmath{\omega'\cdot\mathsf A_s\omega'
+   =\operatorname{tr}\mathsf A_s=j_s'/j_s .}{}
+Euler's identity gives $\Delta\widehat Z=f\omega+f'\omega'$. Consequently (6) yields the scalar identity with error
+
+\fitmath{j_s\left(\frac{f'}{j_s}\right)'
+ =-\tau+O(e S_0)+(\omega'\cdot\mathsf A_s\omega-1)f .}{}
+On $J$ the last term has size at most $C(1+P\delta) S_0\kappa^2\lesssim e^2 S_0$ by (2)--(4). Since $\tau\simeq S_0$, we have $(f'/j_s)'\le-c S_0$ throughout $J$.
+
+The part where $|f'/j_s|\le\sqrt{S_0\nu}$ is one interval of length at most $C\sqrt z$, possibly empty. On either remaining interval $f'$ has constant sign and size at least $c\sqrt{S_0\nu}$. Its strip has length at most $C\sqrt z$. This proves (1). The determinant removed the potentially large coefficient of $f'$ without a second derivative of the rough tail.
+
+\clearpage
+\section*{Timelike graphs with two spatial variables}
+Work in harmonic graph coordinates. Write $m=\operatorname{diag}(-1,1,1)$, $\bar m=m+dz^2$, $X=(t,x,\phi)$, $Q(p)=1+m^{-1}(p,p)$ and $\mathbf g=m+d\phi\otimes d\phi$. The upward normal is $\nu=Q(d\phi)^{-1/2}(-m^{-1}d\phi,1)$. Use $\mathbf D,\mathbf R$ on spacetime, $g,\nabla,k$ on a slice, $T=-n\mathbf g^{-1}dt$, $n^{-2}=-\mathbf g^{00}$. The second form of the graph is $\Theta=Q(d\phi)^{-1/2}\partial^2\phi$. Greek indices run from $0$ to $2$, spatial indices from $1$ to $2$. The orthonormal frame $e_a$ has $a=0,1,2$ and $e_0$ future pointing. A component norm is positive. The contraction $\Theta_{\alpha\beta}\Theta^{\alpha\beta}$ is signed.
+
+Use $u=x\cdot\omega-t$ in the flat model, $\omega\in\mathbb S^1$. For a future optical function $L'=\mathbf g^{-1}du$, $b^{-1}=-T(u)$, $L=bL'=T+N$. A section has dimension one. Its outgoing second form has zero trace-free part, and the coefficient of $(\operatorname{tr}\chi)^2$ in Raychaudhuri is one. With $\mathbf R(X,Y,U,V)=\mathbf g(X,([\mathbf D_U,\mathbf D_V]-\mathbf D_{[U,V]})Y)$, Gauss gives $\mathbf R_{\alpha\beta\mu\nu}=\Theta_{\alpha\mu}\Theta_{\beta\nu}-\Theta_{\alpha\nu}\Theta_{\beta\mu}$. Keep $\mathbf{Ric}_{LL}=-\mathbf g^{-1}(\Theta(L,\cdot),\Theta(L,\cdot))$ on a minimal graph. The corrected phase $\widetilde u$ need not be optical.
+
+\subsection*{Coordinates near a plane}
+Allow $|p|\le A_1$, $Q_p=Q(p)\ge q_1>0$. Write $\phi=c_0+p\cdot(t,x)+f$. Define $D_p=(I_2+p_{\rm sp}p_{\rm sp}^T)^{1/2}$, $n_p=\sqrt{Q_p}/\det D_p$ and $\beta_p=p_0D_p^{-2}p_{\rm sp}$. Set
+
+\fitmath{y=C(t,x)=(n_pt,D_p(x+\beta_pt)),\quad
+ F=f\circ C^{-1},\quad q=d_yF,\qquad \ell=C^{-T}p .}{}
+Thus $C^TmC=m+p\otimes p$, $\det C=\sqrt{Q_p}$. This preserves the slices. Rename $y=(t,x)$. Here $q$ denotes the \textbf{perturbation slope}. For $p=0$ it is $d\phi$. The ambient unit vertical is $Z$. Suppressing a constant translation, set
+
+\fitmath{X(y)=Ey+ZF(y),\qquad Ey=(C^{-1}y,\ell(y)),\qquad E_v=E+Z\otimes v.}{}
+Taking ambient inner products and resolving $Z$ into its tangent and normal components gives
+
+\fitmath{\begin{aligned}
+ \mathbf g_v &=m+\ell\otimes v+v\otimes\ell+v\otimes v,\quad H_v=\mathbf g_v^{-1},\\
+ U_v &=H_v(\ell+v),\qquad a_v=Q(p+C^Tv)^{-1/2},\\
+ Z&=E_vU_v+a_v\nu_v,\qquad 1-(\ell+v)(U_v)=a_v^2 .
+\end{aligned}}{}
+Here $\nu_v$ is the upward normal at physical slope $p+C^Tv$. Use $\mathbf g=\mathbf g_q$, $\varrho=\sqrt{|\det\mathbf g|}=Q_p^{-1/2}/a_q$, $dV_{\mathbf g}=\varrho\,dt\,dx=n\,dt\,d\mu_g$. Resolving $\partial^2X$ gives $\Theta=a_q\partial q$, $\mathbf\Gamma^\alpha_{\mu\nu}=U_q^\alpha\partial_\mu q_\nu$. Minimality is $H_q^{\mu\nu}\partial_{\mu\nu}F=0$, hence $\square_{\mathbf g}w=H_q^{\mu\nu}\partial_{\mu\nu}w$ for a scalar. Solving for $\partial_t q_{\rm t}$ and using $\partial_t q_i=\partial_i q_{\rm t}$ gives $\partial_t q=J^i(q)\partial_iq$ with analytic coefficients on a uniform small ball. No minimality equation is imposed on a smoothed graph.
+
+\subsection*{Norms}
+Use $s=2+\gamma$ for \textbf{height} regularity. Slope order is $1+\gamma$. Use smooth inhomogeneous spatial blocks $P_j$, $j\ge0$, with the ball at zero and $\mu_j=2^j$, $S_j=\sum_{k\le j}P_k$, $q_j=P_jq$. Take $S_j$ from dilates of a smooth real even cutoff equal to one on the unit ball and zero outside the ball of radius two. Use $S_{-1}=0$. Spatial Fourier transform is unitary. Unless a geometric measure is specified use $dt\,dx$ with time norm outermost and the full spatial plane.
+
+\fitmath{B(t)^2=\sum_{j\ge0}\mu_j\|q_j(t)\|_\infty^2,\qquad
+ \mathcal I(J)=\int_J B(t)^2\,dt,\qquad
+ \varepsilon=\sup_J\|q(t)\|_{H^{1+\gamma}} .}{}
+An upper bound may replace $\varepsilon$. Dependence on the compact plane family, $\gamma$ and fixed smooth cutoffs is allowed. Bounds in D01 must be independent of higher smooth norms, dyadic frequencies, the length of the interval and the trace time.
+
+\end{document}

@@ -1,0 +1,1228 @@
+\section{Energy flux on physical cones}\label{sec:physicalcones}
+
+We answer \eqref{eq:phtnext}. We first determine the exact
+speed for the stress current of a difference. We then test
+the domain of dependence on a plane. A second current will
+give comparison with just one regular reference graph.
+
+Let $t=t_0+\iota l$, $\iota=\pm1$, $0\le l\le l_1$.
+Take bounded regions $\Omega_l$ carried from $\Omega_0$
+by a smooth family of diffeomorphisms with smooth boundaries.
+Write $\omega$ for the outward Euclidean unit normal and
+$c$ for the signed inward normal speed per unit $l$.
+All graphs are defined on a relative neighborhood of the
+closed tube, including its time faces. For the first graph
+use $P=(v,z)$, $A,Q$ of \eqref{eq:phtdef} and put
+\begin{equation}\label{eq:pcspeed}
+\begin{aligned}
+ g&=I_2+z\otimes z,\qquad
+ n=\sqrt{Q/A},\qquad \beta=vz/A,\\
+ r_\omega&=\sqrt{g^{-1}(\omega,\omega)},\qquad
+ c_\iota(P,\omega)=\iota\beta\cdot\omega+n r_\omega .
+\end{aligned}
+\end{equation}
+Here a Euclidean normal also denotes the associated
+spatial covector.
+
+\begin{theorem}[Flux and smooth comparison]\label{thm:pc}
+Let $\phi,\widetilde\phi$ be smooth strictly timelike
+solutions of \eqref{eq:graph}. For $f=\phi-\widetilde\phi$
+use the current $J_f$ of Section~\ref{sec:phtnext}. Put
+$e=S(T,T)$ and $\zeta=c\,dt+\iota\omega_i dx^i$. At each
+side point
+\begin{equation}\label{eq:pcmin}
+           \min_{df\ne0}\frac{n\,\zeta(J_f)}{e}
+                           =c-c_\iota(P,\omega).
+\end{equation}
+The minimum is over covectors with the first metric fixed.
+If $c\ge c_\iota$ along the side, agreement of the ordinary
+pairs on the initial region propagates throughout the tube.
+For a plane of arbitrary timelike slope the directional
+threshold is sharp even among exact solutions.
+\end{theorem}
+
+\subsection{The difference on the first graph}\label{sec:pcdifference}
+
+Let $P^\sharp=m^{-1}P$ and use $H$ for the spacetime
+inverse metric of the first graph. By \eqref{eq:geom}
+and harmonicity,
+\begin{equation}\label{eq:pcinverse}
+\begin{aligned}
+ H&=m^{-1}-Q^{-1}P^\sharp\otimes P^\sharp,\qquad
+             g^{-1}=I_2-z\otimes z/A,\\
+ \wave f&=(\widetilde H-H)^{\alpha\beta}
+                          \partial_{\alpha\beta}\widetilde\phi,\qquad
+ \widetilde H-H=H(\bg-\widetilde{\bg})\widetilde H .
+\end{aligned}
+\end{equation}
+Indeed the term $H^{\alpha\beta}\partial_{\alpha\beta}\phi$
+vanishes and we can add
+$\widetilde H^{\alpha\beta}\partial_{\alpha\beta}\widetilde\phi$.
+For $|P|,|\widetilde P|\le A_1$ and $Q,\widetilde Q\ge q_1>0$,
+\[
+       |\wave f|\lesssim_{A_1,q_1}
+                           |df|\,|\partial^2\widetilde\phi| .
+\]
+Use $\bg-\widetilde{\bg}=df\otimes P+\widetilde P\otimes df$.
+A segment between the two slopes may leave the timelike
+region. For example $(2,2,0)$ and $(2,-2,0)$ have $Q=1$
+but their midpoint has $Q=-3$.
+
+With $T=n^{-1}(\partial_t-\beta^i\partial_i)$ and
+$\nabla f$ the slice gradient, write
+\begin{equation}\label{eq:pcstress}
+\begin{aligned}
+ S&=df\otimes df-\tfrac12\bg\,H(df,df),\\
+ e&=\tfrac12\big((Tf)^2+|\nabla f|_g^2\big),\\
+ J_f^\alpha&=-S^\alpha{}_\nu T^\nu,\qquad
+ J_f=eT-(Tf)\nabla f .
+\end{aligned}
+\end{equation}
+In particular $J_f^0=e/n$ and $e\simeq_{A_1,q_1}|df|^2$.
+Here $|df|$ is the positive coordinate norm. All the
+constants in the smooth comparison may depend on the
+two slope bounds and lower margins.
+
+\subsection{Both orientations of the boundary}\label{sec:pcbalance}
+
+The scalar Hessian is symmetric, so that
+$\bD_\alpha S^\alpha{}_\nu=(\wave f)\partial_\nu f$.
+With $T^\flat=-n\,dt$ this gives
+\begin{equation}\label{eq:pcdiv}
+\begin{aligned}
+ \mathcal G=\bD_\alpha J_f^\alpha
+    &=-(\wave f)Tf-S^{\alpha\nu}\bD_\alpha T_\nu,\\
+ \bD_\alpha T_\nu
+    &=-(\partial_\alpha n)\delta_\nu^0
+                       +n\mathbf\Gamma^0_{\alpha\nu}.
+\end{aligned}
+\end{equation}
+The contraction sees just the symmetric part. The second
+line is the full derivative. Its spatial entries are
+$-k_{ij}$, with $k_{ij}=nv\,\partial_i z_j/Q$. From
+\eqref{eq:geom}, \eqref{eq:phtsolved} and \eqref{eq:pcinverse},
+\begin{equation}\label{eq:pcbulk}
+ |n\mathcal G|\lesssim_{A_1,q_1}
+           (|\partial_x P|+|\partial_x\widetilde P|)e .
+\end{equation}
+In particular time derivatives of the two slopes here
+cost only spatial derivatives.
+
+Use $d\mu_g=\sqrt A\,dx$, $dV_{\bg}=\sqrt Q\,dt\,dx$
+and Euclidean boundary length $dS_x$. Let
+$\mathcal E(l)=\int_{\Omega_l}e\,d\mu_g$.
+Since $\sqrt Q J_f^0=\sqrt A e$, integration of
+$\partial_\alpha(\sqrt Q J_f^\alpha)=\sqrt Q\mathcal G$
+gives
+\begin{equation}\label{eq:pcbalance}
+\begin{aligned}
+ \mathcal E(l)&+\int_0^l\int_{\partial\Omega_s}
+               \sqrt Q\,\zeta(J_f)\,dS_x\,ds\\
+ &=\mathcal E(0)+\iota\int_0^l\int_{\Omega_s}
+                                  n\mathcal G\,d\mu_g\,ds .
+\end{aligned}
+\end{equation}
+In fact differentiating a moving integral in $l$ produces
+$-c\sqrt A e$ on the boundary in either direction. The
+spatial divergence contributes $-\iota\sqrt Q\,\omega_iJ_f^i$.
+This gives exactly the conormal in Theorem~\ref{thm:pc}.
+
+\subsection{The null frame on the side}\label{sec:pcframe}
+
+Set $r=r_\omega$ just in this calculation. Choose
+\[
+ N=-\iota g^{-1}\omega/r,\qquad L=T+N,\qquad
+ \underline L=T-N,\qquad \sigma=(c-\iota\beta\cdot\omega)/(nr).
+\]
+Write $e_2$ for a unit section tangent. Then
+$-H\zeta=r(\sigma T+N)$ and
+$d\mu_\gamma=\sqrt A\,r\,dS_x$, since the squared graph
+length of a Euclidean unit tangent is $A-(z\cdot\omega)^2$.
+Using \eqref{eq:pcstress} gives
+\begin{equation}\label{eq:pcframe}
+\begin{aligned}
+ \frac{\zeta(J_f)}r
+ &=\sigma e+(Tf)Nf\\
+ &=\tfrac{\sigma+1}4(Lf)^2+
+   \tfrac{\sigma-1}4(\underline L f)^2+\tfrac\sigma2(e_2 f)^2 .
+\end{aligned}
+\end{equation}
+Consequently the side density is
+\begin{equation}\label{eq:pcside}
+ \sqrt Q\,\zeta(J_f)dS_x
+   =\left[\tfrac n2\big((Lf)^2+(e_2 f)^2\big)
+                +\frac{c-c_\iota}{r}e\right]d\mu_\gamma .
+\end{equation}
+This proves \eqref{eq:pcmin}. The minimum is attained
+when $Lf=e_2f=0$, equivalently when $df$ is proportional
+to $c_\iota dt+\iota\omega_i dx^i$. At characteristic
+speed only the transversal entry $\underline L f$ is missing.
+
+At $\sigma=1$ the conormal $-\zeta$ raises to $rL$.
+If an optical function has $du=-\zeta$ at this point,
+then $L'=rL$, $b=1/r$. A positive multiple of this
+differential rescales $b$ inversely. Only for an optical
+foliation do we use $dV_{\bg}=nb\,dt\,du\,d\mu_\gamma$
+with positive measures. At $P=0$ and
+$\omega=-\iota(1,0)$ the phase $u=x^1-t$ gives
+$L'=L=\partial_t+\partial_1$.
+
+For $\sigma>-1$ the sharp cost of a negative side term
+per unit $e\,d\mu_\gamma$ is
+\[
+ \frac{(c_\iota-c)_+}{r}=
+     \frac{n\,H(\zeta,\zeta)_+}{r^2(1+\sigma)} .
+\]
+The other null sign $\sigma=-1$ gives a nonpositive flux.
+
+\subsection{The ellipse of causal velocities}\label{sec:pcellipse}
+
+The elapsed velocity $V$ corresponds to the spacetime
+vector $(\iota,V)$. Completing the square gives
+\begin{equation}\label{eq:pcellipse}
+\begin{aligned}
+ \mathcal V_\iota(P)
+   &=\{V:|V|^2+(\iota v+z\cdot V)^2\le1\}\\
+   &=-\iota\beta+n g^{-1/2}\overline B_1,\\
+ \max_{V\in\mathcal V_\iota(P)}(-\omega\cdot V)
+   &=c_\iota(P,\omega)\le1 .
+\end{aligned}
+\end{equation}
+The maximizer is $-\iota\beta-ng^{-1}\omega/r_\omega$.
+In particular the ellipses need not contain zero.
+Writing $y=z\cdot\omega$ gives
+\begin{equation}\label{eq:pcround}
+\begin{aligned}
+ c_\iota&=\frac{\iota v y+\sqrt Q\sqrt{A-y^2}}A,\\
+ 1-c_\iota
+    &=\frac{(v-\iota y)^2}
+             {A(1-\iota\beta\cdot\omega+n r_\omega)} .
+\end{aligned}
+\end{equation}
+The denominator is positive since $|\beta|<1$. A round
+side at speed one is null precisely where $v=\iota y$.
+The directional speed is negative exactly when
+$\iota v y<0$ and $y^2>Q$. For $P=(2,2,0)$ and
+$\omega=-\iota(1,0)$ the speed is $-3/5$.
+
+On a plane the least shrinking speed for a ball of
+fixed center is
+\begin{equation}\label{eq:pcmax}
+ \max_\omega c_\iota=
+ \begin{cases}
+ 1,& |v|\le |z|,\\
+ (|v||z|+\sqrt Q)/A,& |v|>|z|.
+ \end{cases}
+\end{equation}
+Indeed the unconstrained maximizer in $y$ is $\iota v$,
+and the available interval is $[-|z|,|z|]$.
+For a center moving at velocity $V_0$ the required speed
+is $\max_{V\in\mathcal V_\iota}|V-V_0|$ by the signed
+inward speed formula. Its minimum is $n$, at
+$V_0=-\iota\beta$. The two opposite endpoints along a
+unit direction perpendicular to $z$ already require
+a radius at least $\sqrt{n^2+|V_0+\iota\beta|^2}$.
+
+\subsection{Comparison and exact characteristic fronts}\label{sec:pcfront}
+
+For $c\ge c_\iota$ set $K_2(s)$ equal to the sum of
+the spatial suprema of $|\partial_x P|,|\partial_x\widetilde P|$
+on $\Omega_s$. By \eqref{eq:pcbulk}--\eqref{eq:pcside}
+and Gronwall's inequality,
+\begin{equation}\label{eq:pcgron}
+ \mathcal E(l)+\int_0^l\int_{\partial\Omega_s}
+           \sqrt Q\,\zeta(J_f)\,dS_x\,ds
+ \le \mathcal E(0)\exp\left(C_{A_1,q_1}\int_0^l K_2(s)\,ds\right).
+\end{equation}
+Equality of the initial pairs gives $df=0$ in the tube.
+Follow the curves of the moving domains from the initial
+slice to recover $f=0$. In particular one can take the
+balls $B(x_*,r-l)$, $0\le l<r$, exhausting the region by
+smaller closed tubes when needed.
+
+For optimality fix a plane $\Phi$ of slope $p$, let
+$c_*=c_\iota(p,\omega)$ and set
+\begin{equation}\label{eq:pcwave}
+ \sigma=\omega\cdot(x-x_*)+\iota c_*(t-t_0),\qquad
+                  \widetilde\phi=\Phi+F(\sigma).
+\end{equation}
+Here $F$ is smooth, zero for $\sigma\le0$, positive for
+$\sigma>0$ with small bounded derivative. For
+$\kappa=d\sigma$, let $d=m^{-1}(p,\kappa)$.
+The null identity $H(p)(\kappa,\kappa)=0$ gives
+\[
+ Q(p+s\kappa)=Q_p(1+sd/Q_p)^2,\qquad
+        H(p+s\kappa)(\kappa,\kappa)=0
+\]
+whenever the square is positive. Thus the Hessian
+$F''\kappa\otimes\kappa$ solves the exact equation.
+The nonzero difference jets attain \eqref{eq:pcmin}.
+
+The data agree on $B(x_*-r\omega,r)$. For $c<c_*$ and
+small $l>0$ they differ at $x_*-(c+c_*)l\omega/2$,
+inside the ball of radius $r-cl$ with the same center.
+This proves sharpness, including \eqref{eq:pcmax}, and
+completes Theorem~\ref{thm:pc}.
+
+\subsection{The full backward ellipse on a plane}\label{sec:pcbackward}
+
+Fix the plane $\Phi$ and take $t_0=0$. The backward
+section at time zero of the point $(\iota l,x)$ is
+\begin{equation}\label{eq:pcbase}
+ D=x-l\mathcal V_\iota(p)
+       =x+\iota l\beta_p+l n_p D_p^{-1}\overline B_1 ,
+ \qquad D_p=g_p^{1/2}.
+\end{equation}
+Indeed the intermediate sections $x-(l-s)\mathcal V_\iota(p)$
+have inward speed $c_\iota(p,\omega)$ in normal $\omega$.
+Apply Theorem~\ref{thm:pc} on each truncation $s<l$ and
+pass to the tip by continuity. Whenever a smooth second
+graph agrees initially with the plane on $D$, its pair
+agrees with the plane at the tip. More generally for a
+compact convex set of initial agreement, containment of
+$D$ in the set is necessary to guarantee agreement with
+the plane. Otherwise use a separating support line and
+\eqref{eq:pcwave}.
+
+There is a stronger test involving all points of the
+ellipse, including its interior.
+
+\begin{proposition}[Exact propagation of support]\label{prop:pcsupport}
+Fix $0\le\psi\le1$ in $C_c^\infty(\mathbb R^2)$ and set
+$U=\{\psi>0\}$. For all sufficiently small $\epsilon>0$
+there is a smooth strict solution $\Phi+F$ with
+$F[0]=(0,\epsilon\psi^{12})$ on $[-1,1]$. Simultaneously
+for both signs and $0<l\le1$,
+\begin{equation}\label{eq:pcsupport}
+\begin{aligned}
+ \iota F(\iota l,x)>0 &\quad\text{if }x\in U+l\mathcal V_\iota(p),\\
+ F[\iota l](x)=0 &\quad\text{otherwise}.
+\end{aligned}
+\end{equation}
+The closed support of the height difference on that slice
+is $\overline U+l\mathcal V_\iota(p)$.
+\end{proposition}
+
+The smallness threshold may depend on $p$ and $\psi$.
+Only the perturbation data have compact support. We now
+give an error bound that remains useful at the frontier.
+
+\subsection{The linearization with initial velocity}\label{sec:pclinear}
+
+For initial difference $(0,\epsilon h_0)$ with
+$h_0\in C_c^\infty$, $\epsilon\|h_0\|_{H^4}$ sufficiently
+small, write $F_{h_0}$ for the exact perturbation. We use
+the smooth construction of Theorem~\ref{thm:sgexist} and
+\eqref{eq:exgeo} at $s=5$. Indeed in \eqref{eq:chart}
+the normalized data are
+$(0,\epsilon n_p^{-1}h_0(D_p^{-1}\cdot))$.
+The chart preserves the slices, with $|n_pt|\le1$.
+Use the trace part of \eqref{eq:htnorms}, the constant
+slope conversion and the affine spatial map to obtain
+\begin{equation}\label{eq:pcsmall}
+ \|dF_{h_0}\|_{L^\infty_t H^4_x}
+   +\|\partial^2 F_{h_0}\|_{L^\infty_t H^3_x}
+                  \lesssim_p\epsilon\|h_0\|_{H^4}.
+\end{equation}
+Here $|t|\le1$. In particular the full slope is uniformly
+close to $p$.
+
+Let $M_p=n_pD_p^{-1}$ and write
+$\mathcal L_p=(\partial_t-\beta_p\cdot\partial_x)^2-
+ n_p^2g_p^{ij}\partial_{ij}=-n_p^2 H(p)^{\alpha\beta}\partial_{\alpha\beta}$.
+The solution of the constant plane equation with pair
+$(0,h_0)$ is
+\begin{equation}\label{eq:pcdisk}
+ W_{h_0}(\iota l,x)=\frac{\iota l}{2\pi}
+       \int_{|\xi|<1}\frac{h_0(x+\iota l\beta_p+
+               l M_p\xi)}{\sqrt{1-|\xi|^2}}\,d\xi .
+\end{equation}
+Indeed the probability measure in the integral is the
+projection of normalized area on the unit two-sphere.
+Its integral against $e^{i\xi\cdot\eta}$ is
+$\sin|\eta|/|\eta|$ by integration along the axis
+$(\eta,0)$. Thus the Fourier multiplier gives the stated
+wave and initial pair.
+
+The difference $R=F_{h_0}-\epsilon W_{h_0}$ has zero
+data and satisfies
+\begin{equation}\label{eq:pcresidual}
+ \mathcal L_p R=n_p^2
+       (H(p+dF_{h_0})-H(p))^{\alpha\beta}
+                        \partial_{\alpha\beta}F_{h_0}.
+\end{equation}
+
+\subsection{Localization at the edge of the ellipse}\label{sec:pclocal}
+
+By \eqref{eq:pcsmall} the right side of \eqref{eq:pcresidual}
+costs $O_p(\epsilon^2\|h_0\|_{H^4}^2)$ in $L^\infty_t W^{1,\infty}_x$.
+Here $H^3\subset W^{1,\infty}$ by Fourier Cauchy--Schwarz.
+Integrate \eqref{eq:pcdisk} from each source time in the
+chosen orientation. Differentiating the formula over
+the fixed unit disk costs at most one spatial derivative
+of the source. Thus
+\begin{equation}\label{eq:pcremainder}
+    \|R(\iota l)\|_\infty+l\|dR(\iota l)\|_\infty
+                      \lesssim_p l^2\epsilon^2\|h_0\|_{H^4}^2 .
+\end{equation}
+
+In Proposition~\ref{prop:pcsupport} take $F=F_{\psi^{12}}$.
+For $D$ in \eqref{eq:pcbase} put $a=\max_D\psi$.
+If $a=0$, comparison with the plane gives $F[\iota l](x)=0$.
+For $a>0$ we must retain powers of $a$ in the nonlinear
+error. Take $\chi$ equal to one on $D+B_a$, supported
+in $D+B_{2a}$, by convolving the indicator of $D+B_{3a/2}$
+with a smooth unit mass in $B_{a/4}$ at that scale.
+With $h_0=\chi\psi^{12}$,
+\begin{equation}\label{eq:pcpower}
+ \|\partial_x^j h_0\|_\infty\lesssim_\psi a^{12-j}
+         \quad(0\le j\le4),\qquad \|h_0\|_{H^4}\lesssim_\psi a^8 .
+\end{equation}
+Indeed $\psi\lesssim_\psi a$ on the support by its
+Lipschitz bound, the cutoff costs $a^{-1}$ per derivative,
+and the area is uniformly bounded.
+
+Take $\Phi+F_{h_0}$ as the first graph in Theorem~\ref{thm:pc}.
+By \eqref{eq:pcsmall} its speed exceeds the plane speed
+by at most $C_{p,\psi}\epsilon a^8$ in every direction.
+For $\delta=C'_{p,\psi}\epsilon a^8$ use the sections
+\begin{equation}\label{eq:pcwide}
+ x+\iota(l-s)\beta_p+
+       \big((1+\delta)(l-s)+\delta\big)M_p B_1,\qquad 0\le s\le l .
+\end{equation}
+
+\subsection{Dependence on every open part of the base}\label{sec:pctip}
+
+The speed of \eqref{eq:pcwide} is
+$c_\iota(p,\omega)+\delta|M_p\omega|$. Choose $C'_{p,\psi}$
+large using the least singular value of $M_p$. For small
+$\epsilon$ the initial section lies inside $D+B_a$ since
+$2\delta<a$ and $\|M_p\|\le1$. The terminal section
+contains $x$. By comparison with $\Phi+F$,
+$F(\iota l,x)=F_{h_0}(\iota l,x)$.
+
+At a maximizing point of the closed unit disk in
+\eqref{eq:pcdisk} the value of $\psi$ is $a$. Within
+distance $c_\psi a$ it is at least $a/2$ since
+$l\|M_p\|\le1$. This neighborhood intersects the disk
+in area at least $c'_\psi a^2$, even at the boundary.
+The density is bounded below and $h_0=\psi^{12}$ on $D$.
+Equations \eqref{eq:pcremainder} and \eqref{eq:pcpower} give
+\begin{equation}\label{eq:pctip}
+ \iota F(\iota l,x)\ge c_\psi l\epsilon a^{14}
+                         -C_{p,\psi}l^2\epsilon^2a^{16}>0 .
+\end{equation}
+One choice of $\epsilon$ works for all the parameters.
+Since $a>0$ exactly on $U+l\mathcal V_\iota(p)$, this proves
+Proposition~\ref{prop:pcsupport}, including the support
+statement by compactness of the velocity ellipse.
+
+For the slope at one prescribed tip, take any open set
+meeting $D$. Choose a nonzero nonnegative smooth $h_0$
+compactly supported in its intersection with $D^\circ$.
+Put $y_*=y-x-\iota l\beta_p$. Changing variables to $y$
+in \eqref{eq:pcdisk} and differentiating away from the rim gives
+\begin{equation}\label{eq:pcslopetest}
+ (\partial_t-\beta_p\cdot\partial_x) W_{h_0}(\iota l,x)=
+ -\frac{l}{2\pi\det M_p}
+   \int\frac{h_0(y)\,dy}{(l^2-|M_p^{-1}y_*|^2)^{3/2}}<0 .
+\end{equation}
+The integral is over the support. By \eqref{eq:pcremainder}
+this perturbation changes the exact slope for small positive
+$\epsilon$. Thus even the slope cannot be determined by any
+proper closed subset of $D$. The perturbation here can depend
+on the tip and on the open set.
+
+\subsection{Conservation laws on a strict region}\label{sec:pclaws}
+
+Return to the physical variables of Theorem~\ref{thm:pht}.
+We will use only its trace conclusions and solved equation.
+Write $h=\sqrt A$, $Y=z/h$, $w=v/h$, $n=\sqrt{1-w^2}$.
+Then $\beta=wY$. The energy density with respect to $dx$
+and its spatial flux are
+\begin{equation}\label{eq:pcenergy}
+ E=\frac A{\sqrt Q}=\frac hn=\sqrt Q+vM,\qquad
+ W=Mz=vj=E\beta .
+\end{equation}
+On compact strict patches,
+\begin{equation}\label{eq:pclaws}
+\begin{aligned}
+ \partial_t E&=\partial_i W_i,\qquad
+       \partial_t M=\partial_i j_i,\qquad \partial_t z_i=\partial_i v,\\
+ \partial_t(Mz_j)&=\partial_i(j_i z_j-\sqrt Q\,\delta_{ij}).
+\end{aligned}
+\end{equation}
+Indeed $\partial_\alpha\sqrt Q=j_i\partial_\alpha z_i-
+M\partial_\alpha v$. Use this with $\alpha=0$ in
+$\partial_t(\sqrt Q+vM)$ and with $\alpha=j$ in the
+last line, where $\partial_i z_j=\partial_j z_i$.
+All products here have continuous factors with locally
+square integrable spacetime derivatives by \eqref{eq:phtbound}
+and strictness. In particular these identities require
+no smooth approximation by solutions.
+
+For $\mathcal T=\partial_t-\beta\cdot\partial_x$,
+\eqref{eq:phttransport} gives
+\begin{equation}\label{eq:pclapse}
+ \mathcal T w=n^2\partial_iY_i,\qquad
+ \mathcal T(n^2)=-2w(\partial_iY_i)n^2 .
+\end{equation}
+These two equations hold through contact by the ordinary
+chain rule for the slope. For the laws involving $E$
+or $Mz$ we will always stay in a strict region. In
+particular \eqref{eq:phtenergy} permits an extra measure
+at a time face of contact.
+
+\subsection{A one-sided criterion for contact}\label{sec:pccontact}
+
+Consider one graph under \eqref{eq:phtdata} on a relative
+neighborhood of the closed cone with sections
+$B_l=B(x_*,r-l)$, $0\le l\le l_1<r$, at $t=t_0+\iota l$.
+Use $dx$ on the sections and set
+\begin{equation}\label{eq:pcrate}
+ m_+(l)=\operatorname*{ess\,sup}_{B_l}
+                (\iota w\partial_iY_i)_+(t_0+\iota l).
+\end{equation}
+
+\begin{proposition}[Lower bound for the lapse]\label{prop:pclapse}
+If $\lambda_0=\min_{\overline B_0} n^2(t_0)>0$ and
+$m_+\in L^1(0,l_1)$, then on $\overline B_l$,
+\begin{equation}\label{eq:pcminimum}
+ n^2(t_0+\iota l,x)\ge\lambda(l)
+          =\lambda_0\exp\left(-2\int_0^l m_+(s)\,ds\right).
+\end{equation}
+The rate, including the factor two, is sharp.
+\end{proposition}
+
+Up to any time strictly before first contact on the closed
+sections use $H=(\lambda-n^2)_+$. In elapsed time
+\eqref{eq:pclapse} yields almost everywhere
+\[
+       (\partial_l-\iota\beta\cdot\partial_x)H
+                                     \le -2 m_+ H .
+\]
+On $\{H>0\}$ use $\lambda'=-2m_+\lambda$ and
+$n^2\ge0$. On $\{H=0\}$ the weak derivatives of $H$
+vanish almost everywhere. By \eqref{eq:pclaws},
+\begin{equation}\label{eq:pcweighted}
+ \partial_l(EH)-\iota\partial_i(\beta^i EH)\le -2m_+ EH .
+\end{equation}
+Thus the divergence of the drift costs no additional
+coefficient. The side term is
+$(1-\iota\beta\cdot\omega)EH\ge0$ at speed one.
+Integration gives $H=0$ throughout since initially $H=0$.
+One may test with smooth decreasing radial cutoffs as in
+Section~\ref{sec:phtcone} and use continuous traces.
+At any proposed first contact the lower bound stays
+positive by integrability, a contradiction by continuity
+on the compact moving sections.
+
+\subsection{An exact rate of degeneration}\label{sec:pcsharpcontact}
+
+Use the interior example of Section~\ref{sec:phtinterior}
+with angles $|\sigma\pm t|^{m_0}$. Choose a small cone
+centered at zero starting at $t_0<0$ with radius $r>|t_0|$,
+ending at $t=0$ and contained in the physical rectangle.
+For $t=t_0+l<0$ use $a,d$ of \eqref{eq:phtangles}.
+Equations \eqref{eq:phtxz} and \eqref{eq:phtstring} give
+\begin{equation}\label{eq:pcexactrate}
+ w=\cos a,\quad n^2=\sin^2 a,\quad
+ Y=(-\sin d,0),\quad w\partial_iY_i=-d_\sigma\cot a .
+\end{equation}
+Convexity and the power mean inequality give
+$a\ge|t|^{m_0}$ and
+$|d_\sigma|\le m_0 a^{1-1/m_0}$.
+Since $a\cot a$ decreases on $(0,\pi/2)$,
+\[
+ -d_\sigma\cot a
+   \le m_0 a^{-1/m_0}(a\cot a)
+   \le m_0 |t|^{m_0-1}\cot(|t|^{m_0}).
+\]
+Both inequalities are equalities at $\sigma=0$, where
+$x^1=0$. This is also the minimum of $n^2$ on the slice.
+Continuity at each $t<0$ now gives
+\begin{equation}\label{eq:pcattain}
+\begin{aligned}
+ m_+(l)&=m_0 |t|^{m_0-1}\cot(|t|^{m_0})\sim m_0/|t|,\\
+ \min_{\overline B_l}n^2(t)&=\sin^2(|t|^{m_0})
+        =\lambda_0\exp\left(-2\int_0^l m_+(s)\,ds\right).
+\end{aligned}
+\end{equation}
+Here $\sim$ in the first line denotes asymptotic equivalence
+as $t$ increases to zero. This proves the sharpness assertion
+in Proposition~\ref{prop:pclapse}.
+
+Thus first contact from a strict base requires a divergent
+integral in \eqref{eq:pcrate}, even if the ordinary top
+norm stays bounded. The conclusion concerns the margin
+of a given graph. It does not continue a solution beyond
+its interval of existence.
+
+\subsection{Two tests for loss of timelikeness}\label{sec:pctests}
+
+The same example rules out weak $L^1$ in time in
+Proposition~\ref{prop:pclapse}. It also rules out
+replacing $L^\infty_x$ by any fixed finite $L^p_x$, even
+with a uniform in time bound. Indeed by
+\eqref{eq:pcexactrate} and \eqref{eq:phtxz}, for $t<0$,
+\[
+ |w\partial_i Y_i|\lesssim (|\sigma|+|t|)^{-1},
+ \qquad dx^1\simeq (|\sigma|+|t|)^{m_0}\,d\sigma .
+\]
+Take $m_0$ even with $m_0+1>p$ and
+$5/2-1/(m_0+1)>2+\gamma$. The integral of
+$(|\sigma|+|t|)^{m_0-p}$ is then uniformly bounded on
+the local interval. The ordinary pair remains continuous
+at order $2+\gamma$ by Proposition~\ref{prop:phtweak}.
+
+Another sufficient condition uses the divergence of
+the shift. With a strict base as above put
+\begin{equation}\label{eq:pcshift}
+ q(l)=\operatorname*{ess\,sup}_{B_l}(\iota\partial_i\beta^i)_+ .
+\end{equation}
+If $q$ is integrable, then on $\overline B_l$,
+\begin{equation}\label{eq:pcmaxE}
+ \max(h,n^{-1})\le E\le
+           \max_{\overline B_0}E(t_0)\exp\left(\int_0^l q(s)\,ds\right).
+\end{equation}
+In fact on a strict patch $\mathcal T\log E=\partial_i\beta^i$.
+Write $E_*(l)$ for the upper bound. In the proof of
+\eqref{eq:pcweighted} take $H=(\log E-\log E_*)_+$.
+The right side in \eqref{eq:pcweighted} is now zero.
+Again contact is excluded. Both arguments apply on
+moving regions with $c\ge\iota\beta\cdot\omega$ and the
+respective suprema over the moving sections.
+
+\subsection{A current relative to a varying graph}\label{sec:pcproduct}
+
+We next remove the derivatives of the second graph
+from the growth estimate. Both graphs satisfy
+\eqref{eq:phtdata}. For now work on compact strict patches
+of both. The first graph is the reference.
+
+Use two Euclidean unit vectors and their product
+\begin{equation}\label{eq:pcproduct}
+ R=(n,w)=(\cos\theta,\sin\theta),\qquad
+ B=(h^{-1},Y),\qquad C=R\otimes B,\qquad
+ \theta=\arcsin w .
+\end{equation}
+Thus the rows of $C$ have three entries each. In this
+calculation $R^\perp=(-w,n)$, $e_*=(0,1)$ and
+$\mathsf e_i=(0,\mathbf e_i)$, where $\mathbf e_i$ is the
+$i$-th Euclidean basis vector of the spatial plane.
+Define the matrices
+\begin{equation}\label{eq:pcmat}
+ \mathsf U=EC=\begin{pmatrix}1&z^T\\M&Mz^T\end{pmatrix},
+ \qquad
+ \mathsf F_i=\begin{pmatrix}
+       0&v\mathbf e_i^T\\ j_i&j_i z^T-\sqrt Q\,\mathbf e_i^T
+     \end{pmatrix}.
+\end{equation}
+By \eqref{eq:pclaws},
+\[
+ \partial_t\mathsf U=\partial_i\mathsf F_i,\qquad
+ \frac{\mathsf F_i}{E}=Y_i\,e_*\otimes B-n R^\perp\otimes \mathsf e_i .
+\]
+All rows, including the constant entry, are retained.
+In particular $C:\mathsf F_i=W_i$ where the colon denotes the
+sum of entrywise products.
+
+For tildes denoting the second graph set
+\begin{equation}\label{eq:pcrelative}
+ D=\widetilde E-C:\widetilde{\mathsf U},\qquad
+ G_i=\widetilde W_i-C:\widetilde{\mathsf F}_i,\qquad
+ \mathcal R=\partial_t D-\partial_i G_i .
+\end{equation}
+These are densities for the coordinate measure. We use
+$D$ here only for the relative density. In the horizontal
+case $P=0$ it equals $\widetilde E-1$, with
+$G=\widetilde M\widetilde z$, as in \eqref{eq:relativeconstant}
+for zero reference slope and horizontal chart.
+
+\subsection{Relative density and flux}\label{sec:pcrelative}
+
+Put
+\begin{equation}\label{eq:pcangles}
+ a=R\cdot\widetilde R,\qquad \rho=B\cdot\widetilde B,\qquad
+ \kappa=R\cdot\widetilde R^\perp,\qquad d=1-a\rho .
+\end{equation}
+Let $U=n B$, $V=w B$ be the two rows of $C$. Write
+$\partial^\circ=(0,\partial_1,\partial_2)$ and put
+\begin{equation}\label{eq:pcstrain}
+ S_*=\operatorname{sym}\partial^\circ V,\qquad
+ d_U=\partial^\circ\cdot U,\qquad d_V=\operatorname{tr} S_* .
+\end{equation}
+Thus $S_*$ is a symmetric three by three matrix of spatial
+derivatives, with $d_V=\partial_i\beta^i$.
+
+\begin{proposition}[Relative energy]\label{prop:pcrelative}
+For arbitrary strict slopes we have
+\begin{equation}\label{eq:pcpositive}
+ D=\tfrac12\widetilde E|C-\widetilde C|^2
+   \ge \tfrac18\big(|R-\widetilde R|^2+|B-\widetilde B|^2\big).
+\end{equation}
+The coefficient $1/8$ is optimal. The spatial flux satisfies
+\begin{equation}\label{eq:pcdual}
+ \widetilde n^2D^2-|G-D\widetilde\beta|_{\widetilde g}^2
+             =\widetilde n^2\widetilde E^2(a-\rho)^2 .
+\end{equation}
+With Euclidean array norms the error satisfies
+\begin{equation}\label{eq:pcgrowth}
+ |\mathcal R|\lesssim D
+      (|S_*|+|d_U|) .
+\end{equation}
+\end{proposition}
+
+Indeed $D=\widetilde E d$ and $\widetilde E\ge1$.
+If $a,\rho\ge0$, $2d\ge 2-a-\rho$. If $a\rho\le0$,
+$D\ge1$. For $a,\rho<0$ we have
+\[
+ a\rho\le\sqrt{(1-\widetilde n^2)(1-\widetilde h^{-2})}
+                       \le1-\widetilde n/\widetilde h .
+\]
+Here the first entries of both factors in \eqref{eq:pcproduct}
+are positive. Again $D\ge1$, proving \eqref{eq:pcpositive}.
+For $P=(s^2,s^2,0)$ and $\widetilde P=(-s,-s,0)$,
+$Q=\widetilde Q=1$ and $D=(s^2+s)^2/(1+s^4)$.
+As $s\to\infty$ the squared differences sum to eight and
+$D$ tends to one. On compact strict slope sets
+$D\simeq|P-\widetilde P|^2$ by smooth inversion of
+\eqref{eq:pcproduct}.
+
+\subsection{Which metric controls the side term}\label{sec:pcdual}
+
+Contracting the flux matrices gives
+\begin{equation}\label{eq:pcvector}
+\begin{aligned}
+ G/\widetilde E
+   &=(\widetilde w-w\rho)\widetilde Y+\widetilde n\kappa Y\\
+   &=d\widetilde\beta+
+          \widetilde n\kappa(Y-\rho\widetilde Y).
+\end{aligned}
+\end{equation}
+For the second line use $w=a\widetilde w+\kappa\widetilde n$.
+Since $B-\rho\widetilde B$ is orthogonal to $\widetilde B$,
+its first entry is $-\widetilde z\cdot(Y-\rho\widetilde Y)$.
+Hence $|Y-\rho\widetilde Y|_{\widetilde g}^2=1-\rho^2$.
+Now
+\begin{equation}\label{eq:pcdet}
+ d^2-\kappa^2(1-\rho^2)=(a-\rho)^2
+\end{equation}
+by $\kappa^2=1-a^2$. This proves \eqref{eq:pcdual}.
+
+Thus at $D>0$ the elapsed velocity $-\iota G/D$ belongs
+to $\mathcal V_\iota(\widetilde P)$, with equality on
+its rim just when $a=\rho$. At $D=0$ both entries vanish.
+In either case,
+\begin{equation}\label{eq:pcrelside}
+ cD-\iota\omega\cdot G
+     \ge (c-c_\iota(\widetilde P,\omega))D .
+\end{equation}
+The speed here belongs to the second graph. In particular
+$|G|\le D$ for arbitrary strict slopes.
+
+Even with the reference fixed, the supremum of
+$\iota\omega\cdot G/D$ over the second slope is one.
+Take $\widetilde P=(s,s\iota\omega)$, $s\to+\infty$.
+Then $\widetilde\beta\to\iota\omega$ and
+$\widetilde n\to0$. By \eqref{eq:pcdual} the Euclidean
+distance from $G/D$ to $\widetilde\beta$ is at most
+$\widetilde n$. Below we quantify the difference from
+the reference speed for nearby slopes.
+
+\subsection{Evolution of the two rows}\label{sec:pcrows}
+
+The normalized flux is quadratic in $U,V$. In the
+notation of \eqref{eq:pcmat} its two rows are
+\begin{equation}\label{eq:pcrowflux}
+ \frac{\mathsf F_i}{E}
+   =\begin{pmatrix}
+       (U\cdot V) \mathsf e_i\\
+       V_i V+U_i U-|U|^2 \mathsf e_i
+     \end{pmatrix}.
+\end{equation}
+Indeed $U\cdot V=nw$, $|U|^2=n^2$ and
+$V_i V+U_i U=Y_i B$. The subscript $i$ indexes spatial
+entries, with the first entry numbered zero.
+
+We claim that
+\begin{equation}\label{eq:pcrows}
+\begin{aligned}
+ \partial_t U&=2 S_* U-2d_V U+d_U V,\\
+ \partial_t V&=2 S_* V+d_U U .
+\end{aligned}
+\end{equation}
+To see this use $\partial_t z_i=\partial_i(hw)$,
+$\partial_i h=Y_j\partial_j z_i$ by the spatial curl,
+and \eqref{eq:pclapse}. They give
+\begin{equation}\label{eq:pcmaterial}
+\begin{aligned}
+ \mathcal T z&=h\partial_x w,\qquad
+ \mathcal T B=(\mathsf e_i-Y_i B)\partial_i w,\\
+ \mathcal T n&=-wn\partial_iY_i,\qquad
+ \mathcal T w=n^2\partial_iY_i .
+\end{aligned}
+\end{equation}
+For $X=U,V$ write
+$2S_*X=X_i\partial_i V+(X\cdot\partial_i V) \mathsf e_i$.
+Since $B\cdot\partial_i B=0$, the second term is
+$(X\cdot B)\mathsf e_i\partial_i w$. Subtract
+$\beta^i\partial_i U,\beta^i\partial_i V$ from the
+two right sides of \eqref{eq:pcrows}, respectively.
+The terms with $\partial_i B$ cancel. Using
+$\partial_i n=-w\partial_i w/n$, the coefficients
+of $B$ left over are
+\[
+ -wn\partial_iY_i-nY_i\partial_i w,\qquad
+ n^2\partial_iY_i-wY_i\partial_i w .
+\]
+Together with the $\mathsf e_i$ terms these are precisely the
+derivatives of $nB,wB$ given by \eqref{eq:pcmaterial}.
+
+\subsection{The exact quadratic error}\label{sec:pcerror}
+
+Freeze the coefficients of \eqref{eq:pcstrain} and put
+\begin{equation}\label{eq:pcform}
+ \mathcal Q(X,Z)= X\cdot S_*X+Z\cdot S_* Z
+                     -d_V |X|^2+d_U X\cdot Z .
+\end{equation}
+By \eqref{eq:pcrows} its gradient at $(U,V)$ equals
+$(\partial_t U,\partial_t V)$. In particular
+$2\mathcal Q(U,V)=C:\partial_t C=0$.
+Put $\delta U=\widetilde U-U$ and $\delta V=\widetilde V-V$.
+By the conservation laws and \eqref{eq:pcrowflux},
+\begin{equation}\label{eq:pcerror}
+\begin{aligned}
+ \mathcal R/\widetilde E
+ &=\partial_i C:(\widetilde{\mathsf F}_i/\widetilde E)
+                                -\partial_t C:\widetilde C\\
+ &=\mathcal Q(\widetilde U,\widetilde V)
+              -\partial_t U\cdot\widetilde U-\partial_t V\cdot\widetilde V\\
+ &=\mathcal Q(\delta U,\delta V).
+\end{aligned}
+\end{equation}
+This proves \eqref{eq:pcgrowth} since
+$|\delta U|^2+|\delta V|^2=2D/\widetilde E$.
+In particular no derivative of the second slope appears.
+
+For either orientation one can take
+\begin{equation}\label{eq:pceigen}
+\begin{aligned}
+ \iota\mathcal R&\le K_\iota D,\\
+ K_\iota&=2\lambda_{\max}(\iota S_*)-\iota d_V
+                          +\sqrt{d_V^2+d_U^2}.
+\end{aligned}
+\end{equation}
+Indeed diagonalize $\iota S_*$. For each eigenvalue
+$\mu$ the corresponding two by two block has diagonal
+$\mu-\iota d_V,\mu$ and off diagonal $\iota d_U/2$.
+Also $\lambda_{\max}\ge\max(0,\iota d_V/2)$ by the
+zero entry in position $(0,0)$ and the spatial trace.
+Thus $K_\iota$ bounds $\sqrt{d_V^2+d_U^2}$ and twice
+the largest eigenvalue. Using the trace again,
+$K_\iota\simeq |S_*|+|d_U|$. This finishes the proof
+of Proposition~\ref{prop:pcrelative}.
+
+\subsection{Loss on a characteristic side of the reference graph}\label{sec:pcloss}
+
+There is a higher order bound at the first speed.
+Uniformly for $P$ in a compact strict set and all strict
+$\widetilde P$,
+\begin{equation}\label{eq:pcloss}
+   \big(\iota\omega\cdot G-c_\iota(P,\omega)D\big)_+
+                  \lesssim D^2/\widetilde E .
+\end{equation}
+The right side is quartic in the difference of slopes
+on compact strict sets. To prove this, let $D>0$ and
+lift $G/D$ to the last two entries of
+\[
+ Z=\widetilde w\widetilde B+
+       \frac{\widetilde n\kappa}{d}(B-\rho\widetilde B),
+ \qquad \tau=\frac{a-\rho}{d}.
+\]
+By \eqref{eq:pcdet} and $w=a\widetilde w+\kappa\widetilde n$,
+\begin{equation}\label{eq:pclift}
+ 1-|Z|^2=\widetilde n^2\tau^2,\qquad
+ w-B\cdot Z=\tau(\widetilde w-\rho w) .
+\end{equation}
+For $e=(0,\iota\omega)$ put $\eta=e\cdot B$,
+$r=r_\omega=\sqrt{1-\eta^2}$ and
+$Z_*=wB+n(e-\eta B)/r$.
+Then $|Z_*|=1$, $Z_*\cdot B=w$,
+$e\cdot Z_*=c_\iota(P,\omega)$. Writing
+$e=(r/n)Z_*+(\eta-rw/n)B$ gives
+\begin{equation}\label{eq:pcgap}
+\begin{aligned}
+ c_\iota-e\cdot Z
+   &=\frac r{2n}(\widetilde n^2\tau^2+|Z-Z_*|^2)\\
+   &\quad+(\eta-rw/n)\tau(\widetilde w-\rho w) .
+\end{aligned}
+\end{equation}
+Now $\widetilde w-\rho w=d\widetilde w-\rho\widetilde n\kappa$,
+$|\tau|\le1$ and $\kappa^2\le 2d$. Hence the last term
+costs at most $C(d+\sqrt d\,\widetilde n|\tau|)$ in
+absolute value. Absorb the mixed term into the first
+square at cost $C'd$. Multiplication by $D$ proves
+\eqref{eq:pcloss}.
+
+\subsection{Sharpness of the fourth power}\label{sec:pclossplane}
+
+Take $Y=0$, $0<\theta<\pi/2$, $\iota=1$ and
+$\omega=(1,0)$, so $c_\iota=n=\cos\theta$.
+Use a second plane with
+\[
+ \widetilde\theta=\theta+s,\qquad
+ \widetilde B=(\cos \xi,\sin \xi,0),\qquad
+ \xi=s+(w/n)s^2 ,
+\]
+where $s>0$ is small. These are admissible parameters
+since $\widetilde z=(\tan \xi,0)$ and
+$\widetilde v=\sin(\theta+s)/\cos \xi$. Now
+\begin{equation}\label{eq:pclossplane}
+\begin{aligned}
+ d&=1-\cos s\cos \xi=s^2+O(s^3),\\
+ \tau&=(\cos s-\cos \xi)/d=(w/n)s+O(s^2),\\
+ G_1/D&=(\widetilde w-\rho w)\sin \xi/d\\
+      &=n\sqrt{1-\tau^2}+w\tau\sin \xi .
+\end{aligned}
+\end{equation}
+For the last line use $\widetilde w-\rho w=n\sin s+
+w(\cos s-\cos \xi)$ and \eqref{eq:pcdet}.
+It follows that
+\[
+ \frac{G_1}D-n=\frac{w^2}{2n}s^2+O(s^3).
+\]
+Since $\widetilde E\to1/n$, this proves sharpness of
+\eqref{eq:pcloss}. In particular even for close slopes
+the side term can have the wrong sign at the first speed.
+Both graphs are affine and both bulk errors vanish.
+
+For comparison with equal initial data we can still
+use the first speed. We will move the side slightly
+inwards and use continuity of the slopes up to a first
+exit. To do so with vanishing displacement we need a
+spatial modulus for the first speed.
+
+\subsection{Comparison with one regular reference}\label{sec:pcstrong}
+
+Use the tubes at the start of this section.
+Assume both graphs satisfy \eqref{eq:phtdata} locally
+on a relative neighborhood of the closed tube.
+Take the first graph strict there. Take a fixed
+$\rho_0>0$ such that the closed $\rho_0$ spatial
+neighborhoods of the sections stay in this region.
+For $t=t_0+\iota l$ put
+\begin{equation}\label{eq:pck}
+ k_*(l)=\|K_\iota(t)\|_{L^\infty(\Omega_l+B_{\rho_0})} .
+\end{equation}
+
+\begin{theorem}[Comparison on the reference cones]\label{thm:pcstrong}
+Suppose $k_*\in L^1(0,l_1)$ and
+$c\ge c_\iota(P,\omega)$ on the side. If the ordinary
+pairs agree on $\Omega_0$, the graphs and their full
+slopes agree on the closed tube. The second graph
+needs no a priori lower margin there.
+\end{theorem}
+
+First, suppose both graphs are strict,
+$k_*\in L^1$ and $c\ge c_\iota(\widetilde P,\omega)$. Put
+$\mathcal D(l)=\int_{\Omega_l}D\,dx$. We have
+\begin{equation}\label{eq:pcDG}
+\begin{aligned}
+ \mathcal D(l)&+\int_0^l\int_{\partial\Omega_s}
+              (cD-\iota\omega\cdot G)\,dS_x\,ds\\
+ &=\mathcal D(0)+\iota\int_0^l\int_{\Omega_s}\mathcal R\,dx\,ds\\
+ &\le\mathcal D(0)\exp\left(\int_0^l
+           \|K_\iota(t_0+\iota s)\|_{L^\infty(\Omega_s)}\,ds\right).
+\end{aligned}
+\end{equation}
+Indeed integrate \eqref{eq:pcrelative} with continuous
+traces and apply \eqref{eq:pcrelside}, \eqref{eq:pceigen}
+and Gronwall. This already gives the estimate on balls
+shrinking at speed one.
+The exponent uses only the reference on the sections
+themselves. We give the integration details below for
+the less regular displaced tubes.
+
+\subsection{A spatial modulus from the error coefficients}\label{sec:pcmodulus}
+
+For almost every $l$ and $x,y$ sufficiently close in
+the half collar $\Omega_l+B_{\rho_0/2}$, we claim
+\begin{equation}\label{eq:pcmodulus}
+ |c_\iota(P(t,x),\omega)-c_\iota(P(t,y),\omega)|
+ \le C(1+k_*(l))r\log(e/r),\qquad r=|x-y|>0 .
+\end{equation}
+The constant is uniform in $\omega$. It may use the
+collar, the strict slope bounds and the uniform spatial
+$C^\gamma$ bound from Theorem~\ref{thm:pht}.
+
+Fix such a slice. Since $V_j=z_j V_0$ for spatial
+indices, the curl of $z$ gives
+\[
+ \partial_i V_0=2(S_*)_{0i},\qquad
+ \partial_i V_j-\partial_j V_i
+       =z_j\partial_i V_0-z_i\partial_j V_0 .
+\]
+Thus $|\partial_x V|\lesssim |S_*|$ even at zeros of $w$.
+In particular $\partial_i w=B\cdot\partial_i V$ and
+\begin{equation}\label{eq:pcelliptic}
+ f_*=\partial_i Y_i=n^{-1}(d_U-Y_i\partial_i n),\qquad
+ \|\partial_x w\|_\infty+\|f_*\|_\infty\lesssim k_*(l)
+\end{equation}
+on the whole collar. By continuity $w$ has the resulting
+local Lipschitz bound, as is seen by spatial mollification.
+By \eqref{eq:pcspeed} it remains to estimate $z$.
+
+Write $F(p)=p/\sqrt{1+|p|^2}$, so
+$\operatorname{div}F(\partial_x\phi)=f_*$.
+Fix a center $x$ in the half collar and freeze
+$A_*=DF(z(x))$. Its least eigenvalue is $h(x)^{-3}$.
+Use $B_j=B(x,r_j)$, $r_j=2^{-j}r_0$, with $r_0$
+fixed smaller than $\min(1,\rho_0/2)$.
+Write $\|u\|_{(j)}=|B_j|^{-1/2}\|u\|_{L^2(B_j)}$,
+$a_j$ for the mean of $z$ on $B_j$, and
+$E_j=\|z-a_j\|_{(j)}$.
+
+\subsection{Harmonic replacement at a fixed center}\label{sec:pcharmonic}
+
+Take $\psi_j-\phi\in H^1_0(B_j)$ with
+$\operatorname{div}(A_*\partial_x\psi_j)=0$, by orthogonal
+projection for the constant Dirichlet form. On $B_j$
+\[
+ |F(z)-F(a_j)-A_*(z-a_j)|\lesssim r_j^\gamma |z-a_j|
+\]
+by the given spatial modulus. Test the difference
+equation with $\phi-\psi_j$, dropping the constant
+vector $F(a_j)-A_*a_j$. By ellipticity and the ball
+Poincaré inequality, with $M_*=\|f_*\|_\infty$,
+\begin{equation}\label{eq:pcreplace}
+ e_j=\|z-\partial_x\psi_j\|_{(j)}
+                    \lesssim r_j M_*+ r_j^\gamma E_j .
+\end{equation}
+
+For a solution $p$ of the constant equation on $B_j$
+and a constant vector $a$,
+\[
+ \|\partial_x^2 p\|_{L^\infty(B_{j+1})}
+                \lesssim r_j^{-1}\|\partial_x p-a\|_{(j)} .
+\]
+Indeed after a linear change to the Laplacian, average
+the first derivatives minus $a$ against a smooth radial
+unit mass on an interior ball of radius comparable to
+$r_j$ and differentiate the kernel. The mean value
+identity applies first after interior mollification,
+then by passage to the limit.
+
+The initial Hessian of $\psi_0$ on $B_1$ costs
+$C E_0/r_0$ by minimality after subtracting an affine
+function with slope $a_0$. All replacements solve the
+same frozen equation. Thus the Hessian of
+$\psi_{k+1}-\psi_k$ on $B_{k+2}$ costs
+$C(e_k+e_{k+1})/r_{k+1}$. Summing gives
+\begin{equation}\label{eq:pchess}
+ \|\partial_x^2\psi_j\|_{L^\infty(B_{j+1})}
+       \lesssim E_0/r_0+\sum_{k=0}^j e_k/r_k .
+\end{equation}
+
+\subsection{Summation and displacement}\label{sec:pcdisplace}
+
+Bound $E_{j+1}$ by the error of using
+$\partial_x\psi_j(x)$ in place of the mean. The error
+is at most $2 e_j$ plus $r_{j+1}$ times the left side
+of \eqref{eq:pchess}. By \eqref{eq:pcreplace},
+\[
+ \frac{E_{j+1}}{r_{j+1}}\lesssim E_0/r_0+(j+1)M_*+
+                  \sum_{k=0}^j r_k^\gamma \frac{E_k}{r_k}.
+\]
+Divide by $j+2$. For $X_j=E_j/((j+1)r_j)$ we get
+$X_{j+1}\le C(1+M_*)+C\sum_{k=0}^j r_k^\gamma X_k$.
+Iteration costs at most $\prod_{k\ge0}(1+C r_k^\gamma)<\infty$.
+The estimate $E_j\lesssim (1+M_*)(j+1)r_j$ holds at
+every center in the half collar. Since
+$|a_j-a_{j+1}|\le2E_j$ and $a_j\to z(x)$, the tail
+from $j$ obeys the same bound. Take $2r\le r_j<4r$.
+The averages for $x$ and $y$ differ by at most a constant
+times the sum of their oscillations on balls of radius
+$r_j$, by averaging over their intersection. This proves
+\eqref{eq:pcmodulus} by \eqref{eq:pcelliptic}.
+
+Choose $B_*>C+1$ with $C$ from \eqref{eq:pcmodulus}.
+For $0<\epsilon<1$ set
+\begin{equation}\label{eq:pcdisplace}
+ \delta(l)=e(\epsilon/e)^{\exp(-B_*\int_0^l (1+k_*(s))\,ds)} .
+\end{equation}
+Then $\delta(0)=\epsilon$,
+$\delta'=B_*(1+k_*)\delta\log(e/\delta)$ almost everywhere
+and $\delta\to0$ uniformly as $\epsilon\downarrow0$.
+Move the side point $y$ to $x=y-\delta(l)\omega(l,y)$.
+For small $\epsilon$ the new sections are inner parallel
+domains in a uniform smooth tubular neighborhood. The
+normal is unchanged and the inward speed is $c+\delta'$
+since the derivative of the unit normal is tangential.
+
+\subsection{Comparison up to the first exit}\label{sec:pcexit}
+
+By \eqref{eq:pcmodulus} the speed at the displaced side
+exceeds $c_\iota(P(t,x),\omega)$ by at least $\epsilon$
+almost everywhere in $l$, since $\delta\ge\epsilon$.
+On the closed displaced sections the maximum of
+$|P-\widetilde P|$ is continuous in time by continuity
+of the slopes and the motion. It starts at zero.
+Up to its first attainment of a sufficiently small
+positive number depending on $\epsilon$, the second
+graph is uniformly strict and
+\[
+ c+\delta'\ge c_\iota(\widetilde P(t,x),\omega)+\epsilon/2
+\]
+almost everywhere on the displaced side. This uses
+uniform continuity of the speed near the compact strict
+reference slope set.
+
+On any such stopped tube the two graphs are strict on
+a relative neighborhood. The current $(D,G)$ is
+continuous with integrable weak derivatives up to
+the time faces. To integrate let $\rho(l,x)$ be inward
+positive signed distance to the original side near it.
+At the point with foot $y$ we have
+$\partial_l\rho=-c(l,y)$, $\partial_x\rho=-\omega(l,y)$
+by differentiating along the normal. Test
+$\partial_l D-\iota\partial_i G_i=\iota\mathcal R$
+with a smooth increasing step in $\rho-\delta(l)$,
+continued by zero and one away from the transition.
+For a fixed transition width the product rule follows
+by smooth approximation of $\delta$ uniformly and in
+$W^{1,1}$ in time. Integrating in normal coordinates
+and letting the width go to zero gives the side term
+of \eqref{eq:pcDG} at speed $c+\delta'$. The integrand
+after normal integration is dominated by
+$C(1+|\delta'|)$ and both face values follow by continuity.
+
+Equation \eqref{eq:pcDG} now gives zero relative energy.
+By \eqref{eq:pcpositive} the slopes agree, excluding
+the first exit. Let $\epsilon$ decrease to zero and
+use continuity on the closure. Following paths to
+the initial face recovers the heights. This proves
+Theorem~\ref{thm:pcstrong}.
+
+\subsection{A limitation of the growth estimate}\label{sec:pctestwave}
+
+Consider the exact solutions $\phi=F(u)$,
+$u=x^1-t$, with $Q=1$. Put $p=F'(u)=\tan\alpha$,
+so $n=\cos\alpha$, $w=-\sin\alpha$,
+$B=(\cos\alpha,\sin\alpha,0)$. At a point take a
+second plane with $\widetilde R=R$ and
+$\widetilde B=(\cos \xi)B+(\sin \xi)\mathsf e_2$ for small $\xi\ne0$.
+Here $\mathsf e_2=(0,0,1)$.
+At this point,
+\begin{equation}\label{eq:pctestwave}
+       \mathcal R/D=n\sin\alpha(1+\cos \xi)\partial_1\alpha .
+\end{equation}
+Indeed in \eqref{eq:pcerror} use $\delta U=n H$,
+$\delta V=w H$, $H=\widetilde B-B$. Then
+$H\cdot S_* H=-n\sin\alpha(1-\cos \xi)^2\partial_1\alpha$,
+$-n^2d_V+nw d_U=n\sin\alpha\,\partial_1\alpha$ and
+$d=1-\cos \xi$.
+
+Fix $p_0>0$ and take
+\[
+ F_N(u)=p_0 u+N^{-23/12}\chi(Nu),\qquad
+ \chi\in C_c^\infty,\quad\chi'(0)=0,\quad\chi''(0)>0 .
+\]
+On bounded cylinders the pairs converge to the plane
+in $C_t\cH^{7/3}_{\rm loc}$ with error $O(N^{-1/12})$.
+Indeed after a transverse cutoff, height and slope cost
+at most $N^{-23/12}N^{7/3-1/2}$ by one dimensional
+scaling and the product Fourier transform.
+On $u=0$ the slope is fixed and
+$\partial_1\alpha=N^{1/12}\chi''(0)/(1+p_0^2)$.
+One second plane works there for the entire family.
+Thus even a coefficient bounding just
+$(\mathcal R/D)_+$ for these pairs has unbounded
+$L^1_tL^\infty_x$ cost on a fixed crossing cylinder,
+by continuity on each slice. The second slope can
+be arbitrarily close to the limiting slope.
+
+\subsection{A rough reference wave}\label{sec:pcrough}
+
+There are also individual waves at the proposed order
+to which Theorem~\ref{thm:pcstrong} does not apply.
+Take $0<p_0<1$ and $p=F'(u)=p_0+|u|^\alpha$ near zero,
+where $5/6<\alpha<1$. Extend smoothly away from zero.
+The equation holds in distributions by the null dependence
+and $Q=1$. The slope belongs locally to $H^{4/3}$ on
+each slice with strong continuity in time. Indeed the
+derivative in $x^1$ is a multiple of
+$\operatorname{sgn}(u)|u|^{\alpha-1}$. In the one
+dimensional seminorm of order $1/3$ use $|u'|\le|u|$
+by symmetry and set $u'=u y$. Near the origin the integral
+is bounded by a constant times
+\[
+ \int_0^1 r^{2\alpha-2-2/3}\,dr
+ \int_{-1}^1
+ \frac{|1-\operatorname{sgn}(y)|y|^{\alpha-1}|^2}
+      {|1-y|^{1+2/3}}\,dy .
+\]
+Both integrals converge, using cancellation at $y=1$.
+As before take a transverse cutoff and use continuity
+of translations.
+
+But $V_0=-p/(1+p^2)$ has unbounded first derivative
+on each crossing slice, and
+\[
+ c_+(P,(1,0))=(1-p^2)/(1+p^2)
+\]
+fails \eqref{eq:pcmodulus}. In particular the additional
+integrability in \eqref{eq:pck} cannot be inferred even
+for a single strictly timelike solution with strongly
+continuous top pair.
+
+Fix also the second plane of \eqref{eq:pctestwave}
+chosen at $p=p_0$. Since $D(p_0)>0$, near zero
+$\mathcal R/D=A_*(p)\partial_1(\arctan p)$ by
+\eqref{eq:pcerror}, with $A_*$ smooth and
+$A_*(p_0)=p_0(1+\cos\xi)/(1+p_0^2)>0$.
+Hence even $(\mathcal R/D)_+$ has infinite spatial
+essential supremum as $u\downarrow0$ on each crossing
+slice. These pairs have different data. The examples
+give no failure of uniqueness.
+
+\subsection{The next comparison for small physical data}\label{sec:pcnext}
+
+At the proposed regularity the exponent in
+\eqref{eq:pcDG} may diverge along smooth approximations.
+One can still pass equality through smooth limits,
+provided agreement on a slightly smaller base survives
+the approximation. We will need estimates for the
+constructed solutions in physical coordinates to do so.
+
+Fix an affine height $\Phi$ of slope $p$,
+$|p|\le A_1$, $Q_p\ge q_1>0$. For $s\ge7/3$ take
+ordinary perturbation data $X=(X_0,X_1)\in\cH^s$ with
+\[
+               \|(X_1,\partial_x X_0)\|_{H^{4/3}}<c_0 .
+\]
+Take $c_0=c_0(A_1,q_1)>0$ small enough for the
+transformed data to lie in $\mathcal U_s$.
+Write $\mathcal P_t^p X=f[t]$ for the perturbation
+of $\Phi$ obtained by \eqref{eq:chart} and
+Theorem~\ref{thm:ex}. For two such data at the same
+plane write $\Delta f[t]=\mathcal P_t^p X-\mathcal P_t^p Y$.
+For each closed $J\subset[-1,1]$ with $0<|J|\le\tau\le1$
+and $a\in J$, the next estimate is
+\begin{equation}\label{eq:pcnext}
+ \sup_{t\in J}\|\Delta f[t]\|_{\cH_\tau^b}
+            \lesssim_{A_1,q_1,b}\|\Delta f[a]\|_{\cH_\tau^b},
+                      \qquad 0\le b\le1 .
+\end{equation}
+Here the desired constant uses the fixed plane bounds.
+One must transport the ordinary pair, including the
+shift in the velocity, and retain uniformity in
+$\tau$ in \eqref{eq:oorestart}.
+
+We also need top continuity, the physical restart
+identity and finite propagation for constructed pairs
+even when based at different planes. Comparison with a
+general distributional graph on a proper spatial domain
+requires a further argument. Theorem~\ref{thm:pcstrong}
+applies there only under the extra condition on the
+reference.

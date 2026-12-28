@@ -1,0 +1,538 @@
+\section{The velocity at low frequency}\label{sec:ordinarybounds}
+
+The remaining term in \eqref{eq:ordinary} is the
+trace estimate. With $w,g,v_*,E_b$ as in
+Section~\ref{sec:general}, the weight for the physical
+velocity at order $b-1=-a$ is
+$(R^2+|\xi|^2)^{-a/2}$ in unit variables, apart from
+a dilation factor. For $a>0$ the unit trace bound
+alone could lose $R^{-a}$. We estimate the change
+of velocity between two time slices.
+
+\begin{theorem}[Ordinary traces]\label{thm:ob}
+Assume Theorem~\ref{thm:gc} and, for both initial
+slopes, $R^{1/3}\|P\|_{\dot H^{4/3}}\le1$.
+For $1/4\le b\le1$, $a=1-b$,
+\begin{equation}\label{eq:obgain}
+     \sup_{\sigma\in I}\|dw(\sigma)-dw(0)\|_{\dot H^{-a}}
+                              \lesssim_b E_b .
+\end{equation}
+Consequently for $0<R\le1$,
+\begin{equation}\label{eq:obordinary}
+\begin{aligned}
+ \sup_{I_R}\|d\Delta\phi(t)\|_{H^{-a}}
+                        &\lesssim_b\|\Delta P\|_{H^{-a}},\\
+ \sup_{I_R}\|\Delta\phi[t]\|_{\cH^b}
+                        &\lesssim_b\|\Delta D\|_{\cH^b}.
+\end{aligned}
+\end{equation}
+In particular \eqref{eq:ordinary} holds under the
+hypotheses of Proposition~\ref{prop:stability}.
+\end{theorem}
+
+The right side of \eqref{eq:obgain} measures the
+initial slope difference in the inhomogeneous
+$H^{-a}$ norm at unit scale. We will show that
+the lower endpoint $b=1/4$ is sharp for this
+increment bound. The input in \eqref{eq:obordinary}
+is different.
+
+\subsection{An integrability bound on the initial slope}\label{sec:obinitial}
+
+Write $W=dU(0)=P(R\,\cdot)$. Our first estimate is
+\begin{equation}\label{eq:obinitial}
+ \|\partial_y W\|_{8/3}
+     \lesssim\|W\|_\infty^{1/4}\|W\|_{\dot H^{4/3}}^{3/4}.
+\end{equation}
+Indeed set
+\[
+ D(y)^2=\int_{\mathbb R^2}
+    \frac{|\partial_y W(y)-\partial_y W(y-z)|^2}
+                        {|z|^{8/3}}\,dz .
+\]
+By Section~\ref{sec:lgproduct},
+$\|D\|_2\lesssim\|W\|_{\dot H^{4/3}}$.
+Average $\partial_y W$ against
+$\eta_r(z)=r^{-2}\eta(z/r)$, $r>0$.
+For the average integrate the derivative onto the
+kernel. For the difference use Cauchy--Schwarz with
+the weight in $D$. Since
+$\||z|^{4/3}\eta_r\|_2\lesssim r^{1/3}$, this gives
+\[
+       |\partial_y W(y)|
+         \lesssim r^{-1}\|W\|_\infty+r^{1/3}D(y)
+\]
+almost everywhere. Take $r=(\|W\|_\infty/D(y))^{3/4}$
+with the limiting interpretation for zero terms.
+The $L^{8/3}$ norm proves \eqref{eq:obinitial}.
+
+This argument uses the homogeneous initial bound and
+the uniform slope size. The term $\|\partial_y W\|_2$
+in \eqref{eq:sqmain} need not be bounded by either
+of them. In particular estimating the full square
+sum there would not give a uniform constant in
+Theorem~\ref{thm:ob}.
+
+\subsection{Both derivatives of the evolving slope}\label{sec:obprop}
+
+We claim for each graph separately, with
+$V=dU$ and $\partial=(\partial_\sigma,\partial_y)$,
+\begin{equation}\label{eq:obprop}
+ \|V\|_{L^\infty_{I,y}}+
+        \|\partial V\|_{L^\infty_I L^{8/3}_y}\lesssim 1 .
+\end{equation}
+The first term follows from \eqref{eq:asmargin}.
+For the second put $B_i=B(i,6)$. By
+\eqref{eq:lgslice} with the averaged height,
+\[
+ d_{i,7/3}\lesssim
+       \|\partial_y W\|_{L^2(B_i)}
+                     +[\partial_y W]_{1/3,B_i}.
+\]
+The first sequence has $\ell^{8/3}$ norm bounded
+by $C\|\partial_y W\|_{8/3}$ by Hölder on the balls
+and finite overlap. The second has $\ell^2$ norm
+bounded by $C\|W\|_{\dot H^{4/3}}$, by finite
+overlap of their Cartesian squares. Since
+$\|W\|_{\dot H^{4/3}}=R^{1/3}\|P\|_{\dot H^{4/3}}$,
+\eqref{eq:obinitial} yields
+\begin{equation}\label{eq:obsequence}
+                \sum_i d_{i,7/3}^{8/3}\lesssim 1 .
+\end{equation}
+
+On $B(i,2)$, $\partial V$ equals the translate of
+$\partial dF_i$. Its $L^{8/3}$ norm there is at most
+$C d_{i,7/3}$ by \eqref{eq:assum} and
+$H^{1/3}\subset L^{8/3}$. For this embedding Bernstein
+on each band costs $2^{j/4}$, leaving $2^{-j/12}$
+for summation. This includes the second time
+derivative, controlled in $C(I,H^{1/3})$.
+Sum over the cover using \eqref{eq:obsequence}.
+This proves \eqref{eq:obprop}.
+
+\subsection{The low frequency tests}\label{sec:obembed}
+
+For a Schwartz test $Z$ with spatial Fourier support
+in $|\xi|\le2$ and $0\le a\le3/4$,
+\begin{equation}\label{eq:obtest}
+   \|Z\|_8+\|\partial_y Z\|_2\lesssim\|Z\|_{\dot H^a}.
+\end{equation}
+For the derivative compare the weights on the ball.
+For the first term use
+$\|Z\|_8\lesssim\|Z\|_{\dot H^{3/4}}$
+before comparing them. Here is a direct proof
+including the endpoint.
+
+For $n=2,4$, put $\beta=1-1/n$. Write a finite
+homogeneous annular sum $Z=\sum_{j\in\mathbb Z}Z_j$
+using smooth dyadic projections, and set
+$c_j=2^{\beta j}\|Z_j\|_2$. Expand $Z^n$, keeping
+one highest input in $L^2$ and the others in
+$L^\infty$. By Bernstein,
+\[
+ \|Z\|_{2n}^n=\|Z^n\|_2
+    \lesssim_n\sum_k c_k
+       \left(\sum_{j\le k}2^{(j-k)/n}c_j\right)^{n-1}
+    \lesssim_n\|c\|_{\ell^n}^n .
+\]
+The last inequality uses Hölder and the summable
+kernel. Bound by $\|c\|_{\ell^2}^n$ and pass to the
+limit by the same estimate on tails and Plancherel.
+This proves both embeddings used here and in
+Section~\ref{sec:gcmixed}.
+
+In particular $H^1\subset L^8$. If $C$ is a bounded
+matrix with spatial derivative in $L^{8/3}$ then
+\begin{equation}\label{eq:obmult}
+ \|CF\|_{H^{-a}}\lesssim_a
+   (\|C\|_\infty+\|\partial_y C\|_{8/3})\|F\|_{H^{-a}}
+\end{equation}
+for $0\le a\le1$. Indeed use the $L^2$ and $H^1$
+product estimates, interpolation and duality.
+The derivative term uses $3/8+1/8=1/2$.
+
+\subsection{Conservation of momentum and compatibility}\label{sec:obstate}
+
+Set $\pi(V)=V_0/\sqrt{Q(V)}=-\mathcal J^0(V)$.
+For $j=1,2$ put
+\begin{equation}\label{eq:obstate}
+\begin{aligned}
+ Y&=\Delta(\pi(V),V_{\rm sp}),\\
+ G^j&=\Delta\big(\mathcal J^j(V),V_0 e_j\big),\\
+                \partial_\sigma Y&=\partial_j G^j ,
+\end{aligned}
+\end{equation}
+where $e_j$ denotes a Euclidean coordinate vector
+and spatial indices are summed in the last line.
+The sign follows from \eqref{eq:graph}. The two
+spatial rows express equality of mixed derivatives.
+
+For the forward differences extend $Q^{-1/2}$ as
+a smooth function of $Q$ below $q_*/2$, retaining
+its values above. Integrating derivatives on the
+segment between $V$ and $\widetilde V$ then gives
+$Y$ and $G^j$ as matrices times $dw$. This uses
+only the values of the original maps on the two
+graphs. To invert, use the smooth formula
+\[
+        V_0=\frac{\pi\sqrt{1+|V_{\rm sp}|^2}}{\sqrt{1+\pi^2}}
+\]
+and the identity on the spatial entries. Integrating
+the derivative of this inverse on the segment in
+$(\pi,V_{\rm sp})$ gives
+\begin{equation}\label{eq:obinvert}
+                        dw=B Y .
+\end{equation}
+All these matrices $C$ are smooth functions of the
+two slopes on their bounded strict range, so
+\begin{equation}\label{eq:obcoeff}
+ \sup_I(\|C\|_\infty+\|\partial C\|_{8/3})\lesssim1,\qquad
+       \sup_I\|C(\sigma)-C(0)\|_{8/3}\lesssim1
+\end{equation}
+by \eqref{eq:obprop}, the chain rule and time
+integration. No spatial integrability of the
+undifferentiated matrices is assumed.
+
+\subsection{Subtracting the time faces}\label{sec:obsubtract}
+
+Put $a=1-b$ with $0\le a\le3/4$. By
+\eqref{eq:gcmain}, \eqref{eq:obmult} and
+\eqref{eq:obcoeff},
+\begin{equation}\label{eq:obsource}
+        \sup_I\left(\|Y\|_{H^{-a}}+
+                  \sum_j\|G^j\|_{H^{-a}}\right)
+                          \lesssim_b E_b .
+\end{equation}
+For a low frequency test $Z$ as in \eqref{eq:obtest}
+use the spatial pairing with Lebesgue measure. At
+any $\sigma\in I$, \eqref{eq:obinvert} gives
+\begin{equation}\label{eq:obsubtract}
+\begin{aligned}
+ \langle dw(\sigma)-dw(0),Z\rangle
+    &=\langle Y(\sigma)-Y(0),H\rangle
+                           +\langle Y(0),H_1\rangle,\\
+ H&=B(\sigma)^T Z,\qquad H_1=(B(\sigma)-B(0))^T Z .
+\end{aligned}
+\end{equation}
+Then
+\begin{equation}\label{eq:obtests}
+       \|\partial_y H\|_2+\|H_1\|_{H^1}
+                              \lesssim\|Z\|_{\dot H^a}.
+\end{equation}
+In each derivative the term on the matrix costs
+$C\|Z\|_8$ and the other costs $C\|\partial_y Z\|_2$.
+For $\|H_1\|_2$ use the time increment in
+\eqref{eq:obcoeff} and $\|Z\|_8$. Apply \eqref{eq:obtest}.
+
+This controls the last pairing in
+\eqref{eq:obsubtract}. Although $H$ belongs to $H^1$
+for each such test, a uniform bound on its $L^2$
+norm would ask for control of $\|Z\|_2$ by
+$\|Z\|_{\dot H^a}$. Dilation of a fixed low
+frequency test rules this out for $a>0$.
+
+\subsection{Splitting the test after multiplication}\label{sec:obsplit}
+
+Split $H=H_<+H_>$ by the spatial projection
+$\mathsf S_0$ and its complement. The split is made
+after multiplication by $B(\sigma)^T$. Plancherel
+gives
+\begin{equation}\label{eq:obsplit}
+   \|H_>\|_{H^a}+\|\partial_y H_<\|_{H^a}
+                          \lesssim\|\partial_y H\|_2 .
+\end{equation}
+The first term uses $a\le1$ at high frequency.
+The second uses the bounded low support. Pair $H_>$
+with the two individual traces in \eqref{eq:obsource}.
+For $H_<$ use \eqref{eq:obstate} to obtain
+\begin{equation}\label{eq:oblow}
+ \langle Y(\sigma)-Y(0),H_<\rangle
+      =-\int_0^\sigma\langle G^j(s),\partial_j H_<\rangle\,ds .
+\end{equation}
+Here $H_<$ is held fixed in $s$. The integral is
+oriented. The identity follows first against compact
+smooth spatial tests from the interior equation
+and continuous traces, up to both faces. Spatial
+density then suffices since $H_<$ belongs to
+$H^{1+a}$ for each fixed test. There is no time
+derivative on the matrix.
+
+By \eqref{eq:obsource}--\eqref{eq:oblow} the cost of
+the original pairing is at most
+$C_b E_b\|Z\|_{\dot H^a}$. Take $Z=\mathsf S_0^* Z_0$
+for arbitrary Schwartz $Z_0$ and use duality, first
+away from spatial frequency zero. This bounds the
+low output in $\dot H^{-a}$ by monotone exhaustion.
+The slope differences themselves belong to $L^2$,
+so there is no distribution supported at zero in
+their Fourier transforms. On the output of
+$1-\mathsf S_0$ use \eqref{eq:gcmain} at both times.
+This proves \eqref{eq:obgain}.
+
+\subsection{The original Cauchy norms}\label{sec:obreturn}
+
+For $0<\nu\le1$ set
+$\|F\|_{-a,\nu}=\|(\nu^2+|D_y|^2)^{-a/2}F\|_2$.
+Since $E_b\le\|dw(0)\|_{-a,\nu}$ and the homogeneous
+norm dominates this weighted norm, \eqref{eq:obgain}
+implies
+\begin{equation}\label{eq:obweight}
+        \sup_I\|dw(\sigma)\|_{-a,\nu}
+                       \lesssim_b\|dw(0)\|_{-a,\nu}.
+\end{equation}
+The same holds at $\nu=0$ by a limit when the right
+side is finite. The physical identity is
+\[
+ \|dw(\sigma)\|_{-a,\nu}
+    =R^{-1-a}\|((\nu/R)^2+|D_x|^2)^{-a/2}
+                                   d\Delta\phi(R\sigma)\|_2 .
+\]
+Take $\nu=R$ for $R\le1$. This proves the slope bound
+of \eqref{eq:obordinary}. Integrate the velocity in
+$H^{-a}$ for the height at that order, then use
+\[
+ \|G\|_{H^b}\simeq\|G\|_{H^{-a}}
+                          +\|\partial_xG\|_{H^{-a}} .
+\]
+This gives the full trace bound in \eqref{eq:obordinary}.
+
+Under \eqref{eq:data} the extra hypothesis of
+Theorem~\ref{thm:ob} follows from \eqref{eq:ascauchy}
+with $c\le1$. Take $b=1/2$ and use
+\eqref{eq:gcphysical} for the two observation norms.
+This proves \eqref{eq:ordinary} and completes the
+proof of Theorem~\ref{thm:ob}. The velocity increment
+was used only for the ordinary trace bound.
+
+\subsection{A slowly oscillating graph}\label{sec:obdisk}
+
+\begin{proposition}[Sharpness for increments]\label{prop:obdisk}
+For $3/4<a<1$ the estimate \eqref{eq:obgain}
+fails with $b=1-a$, even for smooth compactly
+supported data with arbitrarily small rescaled
+$\dot H^{4/3}$ slope size and uniform strict margins.
+\end{proposition}
+
+Take $\ell\to\infty$, $\mu=\ell^{-3/4}$,
+$\chi_\ell(y)=\chi_*(y/\ell)$ with $\chi_*$ smooth,
+one on $B_1$, supported in $B_2$, $0\le\chi_*\le1$.
+Use unit data
+\begin{equation}\label{eq:obdisk}
+\begin{aligned}
+ f&=(d_*/\mu)\chi_\ell\sin(\mu y^1),&
+ v&=\chi_\ell(v_0+d_*\sin(\mu y^1)),\\
+ \widetilde f&=0,&\widetilde v&=v_0\chi_\ell ,
+\end{aligned}
+\end{equation}
+where $0<d_*<v_0$ are sufficiently small and fixed.
+The slopes are uniformly small, and
+\begin{equation}\label{eq:obsize}
+\begin{aligned}
+ \|W\|_{\dot H^{4/3}}+\|\widetilde W\|_{\dot H^{4/3}}
+    &\lesssim v_0\ell^{-1/3}+d_*\ell\mu^{4/3},\\
+ E_b&\lesssim d_*\ell .
+\end{aligned}
+\end{equation}
+Indeed modulation of a fixed dilated cutoff costs
+at most $C\ell(\ell^{-4/3}+\mu^{4/3})$ in this
+homogeneous norm. The derivative hitting the
+height cutoff carries an extra $(\ell\mu)^{-1}$.
+Use $L^2$ for the second line. Here $\ell\mu^{4/3}=1$.
+By \eqref{eq:ascompare} these data give solutions
+on $I$. Alternatively one may fix the scale in
+\eqref{eq:ascauchy} with $M=1$ and decrease $d_*$
+to meet the physical data bound for all large $\ell$.
+
+\subsection{A nonzero mean acceleration}\label{sec:obmean}
+
+For $|y|\le\ell/2$ put $\vartheta=\mu y^1$,
+$p=d_*\cos\vartheta$ and $v=v_0+d_*\sin\vartheta$
+in the following calculation. Initially only the
+first spatial direction contributes. By
+\eqref{eq:phtsolved}, the acceleration is
+$\mu A(\vartheta)$, where
+\begin{equation}\label{eq:obaccel}
+ A(\vartheta)=
+ \frac{-d_*(1-v^2)\sin\vartheta+
+                    2v d_*^2\cos^2\vartheta}{1+d_*^2\cos^2\vartheta}.
+\end{equation}
+Indeed the numerator before dividing by $\mu$ is
+$(1-v^2)\partial_1 p+2vp\partial_1 v$.
+The other graph is affine there throughout $I$
+for large $\ell$ by Theorem~\ref{thm:lgball}.
+
+The terms odd in $\sin\vartheta$ have zero average.
+The even terms in the numerator sum to
+$2v_0 d_*^2$. Consequently
+\begin{equation}\label{eq:obmean}
+ \frac1{2\pi}\int_0^{2\pi} A(\vartheta)\,d\vartheta
+                      =\frac{2v_0 d_*^2}{\sqrt{1+d_*^2}}>0 .
+\end{equation}
+The integral of the reciprocal denominator follows
+by setting $z=\tan\vartheta$ on a quadrant.
+
+A lower bound for the initial acceleration alone
+would not settle a bound on an increment. We need
+\begin{equation}\label{eq:obexpansion}
+ \partial_\sigma w(1,y)-v_*(y)
+                    =\mu\big(A(\mu y^1)+o(1)\big)
+\end{equation}
+uniformly on this expanding disk. We prove it by
+rescaling each interior point back to frequency one.
+
+\subsection{The exact solutions on the disk}\label{sec:obexact}
+
+For each such $y$ put
+\[
+        V_y(\tau,z)=\mu U(\tau/\mu,y+z/\mu).
+\]
+For $\ell$ large, $|y|+2/\mu<\ell$. On $B_2$ at zero,
+the data of $V_y$ agree with those of the plane
+$v_0\tau$ plus the pair
+\[
+  \big(d_*\chi(z)\sin(\vartheta+z^1),
+             d_*\chi(z)\sin(\vartheta+z^1)\big).
+\]
+Use the fixed cutoff of \eqref{eq:lgcut}. This family
+is continuous in $\cH^4$ over the compact circle
+and admissible for Theorem~\ref{thm:pf} with $d_*$
+sufficiently small. By \eqref{eq:pflow} and continuity
+of the solution map, its accelerations form a compact
+family in $C(I,H^2)$. Evaluation at $z=0$ is continuous
+there. Thus the accelerations at this point differ
+from their initial values by $o(1)$ uniformly in
+the phase on $0\le\tau\le\mu$.
+
+Theorem~\ref{thm:lgball} identifies these solutions
+with $V_y$ near the central point through time $\mu$.
+Their initial acceleration there is $A(\vartheta)$.
+Integrating in $\tau$ proves \eqref{eq:obexpansion}
+since $\partial_\tau V_y(\mu,0)=\partial_\sigma U(1,y)$.
+This uses only a compact family at fixed frequency.
+No uniform high norm of the data in \eqref{eq:obdisk}
+was assumed.
+
+Choose $0\le\psi\in C_c^\infty(B_{1/2})$ nonzero.
+By \eqref{eq:obmean} and $\mu\ell\to\infty$,
+\begin{equation}\label{eq:obpair}
+  \langle\partial_\sigma w(1)-v_*,\psi(\cdot/\ell)\rangle
+                       \gtrsim v_0d_*^2\mu\ell^2 .
+\end{equation}
+Indeed after dilation the zero mean part has a
+bounded periodic primitive. Integration by parts
+costs $O((\mu\ell)^{-1})$ inside the average.
+
+\subsection{The range of the obstruction}\label{sec:obend}
+
+The test in \eqref{eq:obpair} has $\dot H^a$ norm
+$\ell^{1-a}\|\psi\|_{\dot H^a}$. By \eqref{eq:obsize},
+\begin{equation}\label{eq:obratio}
+ \frac{\|\partial_\sigma w(1)-v_*\|_{\dot H^{-a}}}{E_b}
+         \gtrsim v_0 d_* \ell^{a-3/4}.
+\end{equation}
+The norms are finite for $a<1$ by finite propagation,
+smoothness and local integrability of $|\xi|^{-2a}$
+in two dimensions. This proves Proposition~\ref{prop:obdisk}.
+
+For the input of \eqref{eq:obweight}, $0\le\nu\le1$,
+the velocity difference alone costs at least
+$c d_*\ell(\nu+\mu)^{-a}$. Indeed a fixed fraction
+of its Fourier mass lies in balls of radius
+$C/\ell$ about $\pm\mu(1,0)$ by modulation and
+$\ell\mu\to\infty$. The weighted dual norm of
+$\psi(\cdot/\ell)$ is comparable to
+$\ell(\nu+\ell^{-1})^a$ by dilation. For the fixed
+amplitudes the pairing in \eqref{eq:obpair} is also
+$O(\mu\ell^2)$. Dividing by both norms gives at most
+a constant times
+\[
+        \mu\left(\frac{\nu+\mu}{\nu+\ell^{-1}}\right)^a
+              \le \ell^{(a-3)/4}.
+\]
+This bounds only the contribution detected by this
+test. Thus \eqref{eq:obratio} gives no obstruction to
+\eqref{eq:obweight} at lower height orders.
+
+The issue at $a=1$ is different. The mean of
+the ordinary velocity can change even when the
+momentum integral is conserved.
+
+\subsection{A change in the mean of the velocity}\label{sec:obzero}
+
+\begin{proposition}[The ordinary order zero]\label{prop:obzero}
+The estimate \eqref{eq:obweight} at $a=1$ and
+the second estimate in \eqref{eq:obordinary} at
+$b=0$ fail with constants uniform in the scale.
+\end{proposition}
+
+Fix a nonzero real $\psi\in C_c^\infty(B_1)$, a
+smooth compactly supported $\chi_0$ equal to one
+near $\overline B_1$, and $l=\partial_j\partial_j\psi$.
+Take small $v_0>0$, then small $d_*>0$. Use unit data
+\begin{equation}\label{eq:obzero}
+   (d_*\psi,v_0\chi_0+d_*l),\qquad (0,v_0\chi_0).
+\end{equation}
+The two graphs are smooth, uniformly strict and
+supported in a common compact set on $I$ by
+Theorems~\ref{thm:as} and~\ref{thm:lgball}.
+Both slope sizes in $\dot H^{4/3}$ can be taken
+arbitrarily small. Initially $\int v_*=0$ and
+$dw(0)\in\dot H^{-1}$ since all its entries
+are derivatives of compact smooth functions.
+
+On the support of the difference expand
+\eqref{eq:phtsolved} at zero time. We obtain
+\begin{equation}\label{eq:obmeanchange}
+\begin{aligned}
+ \partial_\sigma^2 w(0)
+   &=d_*(1-v_0^2)l\\
+   &\quad+2v_0d_*^2(\partial_y\psi\cdot\partial_y l-l^2)
+                +O(d_*^3),\\
+ \int\partial_\sigma^2 w(0)\,dy
+   &=-4v_0 d_*^2\int l^2\,dy+O(d_*^3).
+\end{aligned}
+\end{equation}
+Indeed the denominator differs from one by
+$O(d_*^2)$ there. The remainder has fixed compact
+support and integration by parts gives the sign.
+Thus at a fixed small $\sigma_*>0$ the integral
+of $\partial_\sigma w(\sigma_*)$ is nonzero.
+
+\subsection{The logarithmic loss and the remaining orders}\label{sec:oblog}
+
+At $\sigma_*$ the Fourier transform of the velocity
+difference is bounded away from zero on a ball
+about zero. Hence for this pair as $\nu\downarrow0$,
+\begin{equation}\label{eq:oblog}
+ \|\partial_\sigma w(\sigma_*)\|_{-1,\nu}
+                \simeq \sqrt{\log(1/\nu)} .
+\end{equation}
+Use $\int_0^\delta r(\nu^2+r^2)^{-1}\,dr$ for
+the low output, and $L^2$ outside the ball. This
+disproves \eqref{eq:obweight} at $a=1$.
+
+To see the failure for physical pairs fix $A=1$,
+$q_*=1/2$, $M\ge1$, $R=c(1+M)^{-3}$. Take the two
+unit slopes above sufficiently small in supremum
+and with $\dot H^{4/3}$ norms at most $c^{1/3}/2$,
+independently of $M$. After dilation \eqref{eq:data}
+holds since $R^{1/3}M\ge c^{1/3}/2$. By uniqueness
+the physical difference is $R w(t/R,x/R)$. Now
+\[
+ \|\Delta\phi[R\sigma]\|_{\cH^0}
+    =R^2\big(\|w(\sigma)\|_2+
+                     \|\partial_\sigma w(\sigma)\|_{-1,R}\big).
+\]
+At zero the parentheses stay bounded. At $\sigma_*$
+they diverge as $M\to\infty$, proving
+Proposition~\ref{prop:obzero}.
+
+For $3/4<a<1$ the next question is whether
+\begin{equation}\label{eq:obnext}
+ \sup_{\sigma\in I}\|dw(\sigma)\|_{-a,\nu}
+              \lesssim_a\|dw(0)\|_{-a,\nu},
+                       \qquad 0<\nu\le1 ,
+\end{equation}
+uniformly in $\nu$ under the same data bounds.
+One must retain the additional low frequency weight
+on the input in addressing this range.

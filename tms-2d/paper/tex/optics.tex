@@ -1,0 +1,328 @@
+\section{The optical function on the smoothed graph}\label{sec:optics}
+
+We turn to the construction in Proposition~\ref{prop:waves}.
+The smoothing scale must meet two constraints. The curvature
+of the smoothed metric governs the separation of its rays.
+The discarded slope contributes a quadratic error to the null
+condition on the exact graph. We choose the scale so that
+both errors are small on the same interval.
+
+\subsection{The two scales}\label{sec:coarse}
+Use \eqref{eq:slab}, and let $M$ be the largest dyadic
+number at most $\lambda^{2/3}$. Write
+\[
+ F_c=S_{\log_2 M}F,\quad v=dF_c,\quad h=F-F_c,\quad
+ J_{\alpha\beta}=\partial_\alpha v_\beta .
+\]
+The bounded gradient makes $F$ a tempered distribution on
+each slice. No norm of its additive constant enters. Set
+\begin{equation}\label{eq:twoerrors}
+\begin{aligned}
+ d_I=|I|,\qquad X_I&=\int_I(B+\varepsilon)^2\,dt
+                   \lesssim\delta\lambda^{-1/3},\\
+ D_0=(M d_I X_I)^{1/2}&\lesssim\delta,\qquad
+                       (\lambda/M)X_I\lesssim\delta .
+\end{aligned}
+\end{equation}
+The first small quantity controls the ray map. The second
+will control the wave error. At the longest scale
+$\lambda^{-1/3}$, an angular aperture $\lambda^{-1/3}$
+has transverse frequency width $\lambda^{2/3}$ and spatial
+width comparable to $M^{-1}$.
+
+Write $A(t)=\min(\sqrt M(B(t)+\varepsilon),\varepsilon M^{2/3})$.
+At each time we have
+\begin{equation}\label{eq:jets}
+\begin{aligned}
+ \|v\|_\infty&\lesssim\varepsilon,\qquad
+ \|J\|_\infty+M^{-1}\|\partial J\|_\infty\lesssim A,\\
+ \|dh\|_\infty+M\|h\|_\infty&\lesssim A/M,\qquad
+ \|\widehat{\partial_x h}\|_1\lesssim\varepsilon M^{-1/3}.
+\end{aligned}
+\end{equation}
+The first line holds after any fixed number of additional
+$M^{-1}\partial_x$ derivatives, with constants depending on
+that number. In particular the first line includes three
+time derivatives of $F_c$.
+
+Indeed, with $m_0=\log_2 M$, the kernel proof of
+\eqref{eq:rates} gives for any smooth coefficient $G(q)$
+\[
+ \|S_{m_0}(G(q)\partial_i q)\|_\infty
+      \lesssim_G\Lambda_{m_0}\lesssim A.
+\]
+Here $\partial_i$ is spatial and the last step follows both
+from Cauchy--Schwarz with $B$ and from
+$d_l\lesssim\varepsilon\mu_l^{-1/3}$. This controls $J$ by
+\eqref{eq:solved}. For $v_{tt}$ differentiate before smoothing,
+\[
+ q_{tt}=\partial_i(A^i A^j\partial_j q)
+            +DA^i[q_t]\partial_i q-DA^i[\partial_i q]q_t ,
+\]
+where $A^i=A^i(q)$ are the matrices of \eqref{eq:solved}.
+The divergence costs $O(MA)$ after smoothing. Bound the
+remaining terms by $C|\partial_x q|^2$. Splitting the
+gradient at $M$ and using absolute kernel bounds gives
+\[
+ C\big(\|\partial_x v\|_\infty^2+
+              M^2\|\partial_x(q-v)\|_2^2\big)
+   \lesssim\varepsilon^2 M^{4/3}\lesssim MA,
+\]
+since $A\ge\varepsilon\sqrt M$. All further spatial
+derivatives follow by Bernstein. For the second line of
+\eqref{eq:jets}, sum $d_l$ over $l>m_0$, gaining another
+$\mu_l^{-1}$ on the height by annular inversion. For the
+Fourier bound use Cauchy--Schwarz with the $H^{4/3}$ weight
+on $|\xi|\ge M$.
+
+Choose $s$ in the interior of $I$ with
+$d_I(B(s)+\varepsilon)^2\le X_I$. Put
+\[
+ K=A(s)+MX_I,\qquad E_1(t)=A(t)+K,\qquad P_*=1+M d_I .
+\]
+By $d_I A(s)^2\le MX_I$, $\int_I A^2\le MX_I$ and
+\eqref{eq:twoerrors},
+\begin{equation}\label{eq:optbounds}
+\begin{aligned}
+ d_I K+\int_I E_1\,dt&\lesssim D_0+D_0^2,\qquad
+                   \int_I E_1^2\,dt\lesssim M X_I,\\
+ (A+P_*K)/M&\lesssim\varepsilon+\delta,\qquad
+                           M P_*\le M+\delta\lambda .
+\end{aligned}
+\end{equation}
+Indeed $d_I K^2\lesssim MX_I(1+D_0^2)$ and
+$P_*K/M=K/M+d_I K$. These estimates are uniform on
+arbitrarily short intervals.
+
+\subsection{The future null sheet}\label{sec:ray}
+Use the smoothed graph metric $\bg_v$, inverse $H_v$,
+future normal $T_v$ and spatial metric $g_v$. Write
+$\partial_t=n_vT_v+\beta_v^i\partial_i$. For a nonzero
+spatial label $\eta$ consider
+\begin{equation}\label{eq:optical}
+ H_v(d\mathcal U,d\mathcal U)=0,\qquad
+ \mathcal U(s,x,\eta)=x\cdot\eta,\qquad T_v\mathcal U<0 .
+\end{equation}
+We will construct the solution on all of $I$. Write
+$Y=d\mathcal U$, $\zeta=Y_{\rm sp}$, $V=H_vY$.
+For $\rho=|\zeta|_{g_v^{-1}}$, the future root and its
+velocity are
+\begin{equation}\label{eq:rayvel}
+\begin{aligned}
+  -Y_0=\mathfrak h(t,x,\zeta)&=n_v\rho-\beta_v\cdot\zeta,
+              \qquad V^0=\rho/n_v,\\
+  w=\partial_\zeta\mathfrak h&=-\beta_v+n_vg_v^{-1}\zeta/\rho
+                           =V^{\rm sp}/V^0 .
+\end{aligned}
+\end{equation}
+Indeed the null equation is $\rho^2-(T_v\mathcal U)^2=0$.
+Thus $L'_v=V$, $b_v=\rho^{-1}$ and
+$L_v=b_v V=T_v+N_v$ with $N_v=(0,g_v^{-1}\zeta/\rho)$.
+We use $\mathcal T=\partial_t+w\cdot\partial_x=n_v L_v$.
+The ray parameter is graph time.
+
+Solve Hamilton's equations
+\[
+ \dot{\mathcal X}=\partial_\zeta\mathfrak h,\qquad
+ \dot\zeta=-\partial_x\mathfrak h,\qquad
+ (\mathcal X,\zeta)(s)=(z,\eta).
+\]
+The derivatives on the right are evaluated at the ray.
+By \eqref{eq:jets}, $|\dot\zeta|\lesssim A|\zeta|$, so
+$|\zeta-\eta|\lesssim\delta|\eta|$ by \eqref{eq:optbounds}.
+The velocities are bounded. This gives a smooth flow on
+$I$ in both directions. On a fixed label annulus, for
+each fixed smooth graph, the variational coefficients are
+uniformly bounded by the spatial derivative estimates.
+In particular $\partial_z\mathcal X$ is uniformly continuous
+in time, uniformly over initial points and these labels.
+
+Start on the interval about $s$ where
+$\sup_{z,\eta}\|\partial_z\mathcal X-I_2\|<3/4$.
+For fixed time and label, $\mathcal X$ is globally
+invertible by contraction of $z\mapsto x-(\mathcal X-z)$.
+Define $\mathcal U(t,\mathcal X,\eta)=z\cdot\eta$.
+For any initial position variation,
+\[
+ \frac{d}{dt}(\zeta\cdot\delta\mathcal X)
+   =-\partial_x\mathfrak h\cdot\delta\mathcal X
+               +\zeta\cdot\delta(\partial_\zeta\mathfrak h)=0
+\]
+by differentiating Euler's identity for $\mathfrak h$.
+Hence $\partial_x\mathcal U=\zeta$ and
+$\partial_t\mathcal U=-\zeta\cdot w=-\mathfrak h$.
+This proves \eqref{eq:optical} while the inverse exists.
+Positive scaling of the label scales the momentum and
+$\mathcal U$ by the same factor and preserves positions.
+It suffices to prove uniform estimates on a fixed closed
+annulus containing the unit circle.
+
+\subsection{Transport of the Hessian}\label{sec:transport}
+The metric $\bg_v$ need not be minimal. We use only its
+immersion and the eikonal equation. Put
+\[
+ \mathcal C=(\ell+v)(V),\qquad U_v=H_v(\ell+v),\qquad
+ S_{\alpha\beta}=(\bD^v)^2_{\alpha\beta}\mathcal U
+                   =\partial_\alpha Y_\beta-\mathcal C J_{\alpha\beta},
+\]
+where $\bD^v$ is the connection of $\bg_v$.
+Differentiating \eqref{eq:optical} yields $S(V,\cdot)=0$,
+so $V$ is affine. Since the Christoffel symbols are
+$U_v^\gamma J_{\alpha\beta}$, we have
+\begin{equation}\label{eq:cdiff}
+ \partial_\alpha V=H_v S_{\alpha\cdot}-U_v J_{\alpha V},
+ \qquad
+ \partial_\alpha\mathcal C=S_{\alpha U_v}+a_v^2 J_{\alpha V}.
+\end{equation}
+The second identity uses $1-(\ell+v)(U_v)=a_v^2$ from the
+decomposition of the unit vertical in Lemma~\ref{lem:frame}.
+Now subtract the two coordinate derivatives of $S$,
+\[
+ \partial_\gamma S_{\alpha\beta}-\partial_\alpha S_{\gamma\beta}
+ =-(\partial_\gamma\mathcal C)J_{\alpha\beta}
+                        +(\partial_\alpha\mathcal C)J_{\gamma\beta}.
+\]
+Contract with $V^\gamma$, use
+$V^\gamma\partial_\alpha S_{\gamma\beta}
+=-(\partial_\alpha V^\gamma)S_{\gamma\beta}$ and insert
+\eqref{eq:cdiff}. We obtain
+\begin{equation}\label{eq:riccati}
+\begin{aligned}
+ V^0\mathcal T S_{\alpha\beta}
+   &=-(S H_v S)_{\alpha\beta}+J_{\alpha V}S_{\beta U_v}
+                                     +J_{\beta V}S_{\alpha U_v}\\
+   &\quad-a_v^2(J_{VV}J_{\alpha\beta}-J_{\alpha V}J_{\beta V}).
+\end{aligned}
+\end{equation}
+The last term is the curvature contribution from the
+second form $a_v J$. Its trace on the spacelike section
+is retained. This calculation removes third derivatives
+of $F_c$ from the ray equation for $S$.
+
+At $s$ we have $S_{ij}=-\mathcal C J_{ij}$ and
+$S_{0\beta}=-w^i S_{i\beta}$. Thus $|S(s)|\lesssim A(s)$.
+For $I_t$ between $s$ and $t$, integration along any ray gives
+\[
+ |S(t)|\le C_1K+C_1\int_{I_t}(A|S|+|S|^2)\,dl ,
+\]
+since $V^0$ is bounded below and $\int_I A^2\le MX_I$.
+Under $|S|\le2C_1 K$ the integral term with its coefficient
+is bounded by $C_1K(2C_1 D_0+4C_1^2 d_I K)$. For small
+$\delta$ this is at most $C_1 K/2$. Continuity gives
+$|S|\lesssim K$ on the whole interval of invertibility.
+For $K=0$ the inequality gives zero by uniqueness.
+
+It follows from \eqref{eq:cdiff} that
+$|\partial w|\lesssim E_1$ in all coordinate directions.
+Along a ray,
+\[
+ \frac{d}{dt}\partial_z\mathcal X
+      =(\partial_x w)\partial_z\mathcal X,\qquad
+ \|\partial_z\mathcal X-I_2\|
+       \le \exp\left(C\int_I E_1\,dt\right)-1<1/2 .
+\]
+The last inequality holds by \eqref{eq:optbounds} for
+small $\delta$. This strictly improves the initial bound
+$3/4$. Uniform continuity of the variational matrix gives
+the inverse and the smooth solution through both faces.
+
+\subsection{Derivatives in the label}\label{sec:labels}
+Write $\mathcal Z=\partial_\eta\mathcal U$ as a column,
+$\mathcal B_{ij}=\partial_{x^j}\mathcal Z_i$ and
+$G^i{}_j=\partial_{x^j}w^i$. Differentiating the Hamilton--Jacobi
+equation gives
+\begin{equation}\label{eq:labels}
+ \mathcal T\mathcal Z=0,\qquad
+ \mathcal T \mathcal B=-\mathcal B G,\qquad \mathcal B(s)=I_2 .
+\end{equation}
+In particular $\mathcal B(t,\mathcal X,\eta)\partial_z\mathcal X=I_2$
+and $\mathcal B-I_2=O(\delta)$.
+
+Let $|\,\cdot\,|_k$ be the supremum on the slice and the
+fixed label annulus of all derivatives through order $k$
+in the list
+\[
+      \mathcal D=(M^{-1}\partial_x,P_*^{-1}\partial_\eta).
+\]
+For each fixed $k$,
+\begin{equation}\label{eq:mixedrays}
+       |S|_k\lesssim_k K,\qquad
+       |\mathcal B-I_2|_k\lesssim_k\delta,\qquad
+       |\partial w|_k\lesssim_k E_1 .
+\end{equation}
+At order zero we have just proved these estimates.
+Assume them through order $k-1$. For every positive order
+through $k$, the derivatives of $(Y,V,w,\mathcal C)$ cost
+$O_k(E_1/M)$ for purely spatial derivatives and $O_k(P_*^{-1})$
+for words containing a label derivative. Indeed for
+$Y_{\rm sp}$ take one label derivative first, obtaining
+$\mathcal B$ with label rows. For purely spatial words start with
+$\partial Y=S+\mathcal C J$. Apply the product rule, using
+the lower order bounds and induction on the number of
+spatial derivatives. The remaining quantities are smooth
+functions of $v,Y_{\rm sp}$ on the range in question by
+\eqref{eq:rayvel}.
+
+Commuting a word $\mathcal D^\alpha$ through $\mathcal T$
+adds terms of the form
+\[
+  (\mathcal D^\beta w)\cdot(M^{-1}\partial_x)
+    \mathcal D^{\alpha-\beta}f\, M,\qquad
+       0<|\beta|,\quad\beta\le\alpha .
+\]
+The differentiated quantity still has order at most $k$.
+The coefficient including the factor $M$ costs
+$O_k(\Lambda)$ with $\Lambda=E_1+M/P_*$, and
+$\int_I\Lambda\lesssim\delta+M d_I/P_*\lesssim1$.
+We keep all words together, since a label derivative may
+be replaced by a spatial one.
+
+First use \eqref{eq:riccati} divided by $V^0$. Products
+are quadratic in $S,J$ with smooth coefficients in
+$v,Y_{\rm sp}$. The terms of order $k$ on $S$ cost
+$O_k(E_1|S|_k)$, all other products $O_k(E_1^2)$.
+Thus
+\[
+ \max_{|\alpha|\le k}|\mathcal T\mathcal D^\alpha S|
+                \lesssim_k \Lambda |S|_k+E_1^2 .
+\]
+The initial formulas give $|S(s)|_k\lesssim_k A(s)$,
+since $Y_{\rm sp}=\eta$ there. Integrate on the rays,
+which cover each slice, then apply Gronwall and
+\eqref{eq:optbounds} to obtain $|S|_k\lesssim_k K$.
+Now \eqref{eq:cdiff} gives $|\partial w|_k\lesssim_k E_1$.
+For $R=\mathcal B-I_2$ use $\mathcal T R=-G-RG$ to get
+\[
+ \max_{|\alpha|\le k}|\mathcal T\mathcal D^\alpha R|
+                \lesssim_k \Lambda |R|_k+E_1 .
+\]
+The term $M/P_*$ occurs only as a coefficient of the
+unknown. All the initial derivatives in the list vanish.
+Integration gives $|R|_k\lesssim_k\int_I E_1\lesssim_k\delta$,
+which finishes the induction.
+
+We single out the first unscaled label derivative.
+The time row follows by differentiating the root,
+\begin{equation}\label{eq:labelrow}
+ \partial_\eta Y_0=-\mathcal B w,\qquad
+ \partial_\eta\mathcal C=\mathcal B(U_v^{\rm sp}-U_v^0 w).
+\end{equation}
+Thus $|\partial_\eta V|_k+|\partial_\eta\mathcal C|_k
+\lesssim_k1$. By \eqref{eq:cdiff} and \eqref{eq:mixedrays},
+\begin{equation}\label{eq:correction}
+\begin{aligned}
+ |d\mathcal C|_k+M^{-1}|\partial^2\mathcal C|_k
+               &\lesssim_k E_1,\\
+ |\partial_\eta d\mathcal C|_k
+               &\lesssim_k P_*K+A\lesssim_k M(\varepsilon+\delta).
+\end{aligned}
+\end{equation}
+For the second spacetime derivatives, \eqref{eq:riccati}
+bounds $|\mathcal T S|_k$ by $C_k E_1^2$. Order $k+1$
+of \eqref{eq:mixedrays} bounds $|\partial_x S|_k$ by
+$C_k MK$, so $|\partial_t S|_k\lesssim_k ME_1$.
+Differentiate \eqref{eq:cdiff} and use \eqref{eq:jets},
+including $\partial_t J_{00}$. For the last line of
+\eqref{eq:correction}, only $S,V$ in the formula for
+$d\mathcal C$ depend on the label. This is essential since
+$d_I A(t)$ need not be small pointwise.

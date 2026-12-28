@@ -1,0 +1,579 @@
+\section{The time face and reconstruction}\label{sec:reconstruction}
+
+We turn to \eqref{eq:goal}. Work on a given smooth exact
+graph in the normalized coordinates of Section~\ref{sec:plane}.
+Assume \eqref{eq:framehyp} on a closed interval $J$ with
+$0<|J|\le1$ and write
+\[
+ E=\sup_J\|q(t)\|_{H^{4/3}}\le e_*,\qquad
+ \mathcal I(J)\le1,\qquad L_p=|p|+E .
+\]
+Take $e_*$ sufficiently small in terms of the plane bounds
+and cutoffs. There is no frequency dependent restriction
+on $|J|$. Use the frame of Proposition~\ref{prop:frame}.
+Set $w_{ab}=\Theta(e_a,e_b)$ and denote the spatial blocks
+of the slope by $q_j=P_jq$ in place of $w_j$ in
+Section~\ref{sec:cutoffrates}. Write $q_{\rm t}$ for the
+time entry of $q$.
+
+Let $t_0$ be either face. For $1/3\le\sigma\le7/8$ put
+$E_{\sigma,0}=\|q(t_0)\|_{H^{1+\sigma}}$. Use $\mu_j=2^j$,
+$j\ge0$, including the ball at zero, and set
+\begin{equation}\label{eq:reconnorm}
+\begin{aligned}
+ \|v\|_{X_a}^2&=\sum_{j\ge0}\mu_j^{2a}\sup_J\|P_jv(t)\|_2^2,\\
+ h_j&=\mu_j^{1+\sigma}\left(\sup_J\|q_j\|_2+
+     \mu_j^{-1}\sum_{\alpha=0}^2\sup_J\|\partial_\alpha q_j\|_2\right),\\
+ H_\sigma&=\|(h_j)\|_{\ell^2},\qquad W_\sigma=\|w\|_{X_\sigma}.
+\end{aligned}
+\end{equation}
+Each block has its own time supremum. Norms of arrays
+are positive, with $dx$ on a slice.
+
+\begin{proposition}[Reconstruction from the frame]\label{prop:reconstruction}
+Uniformly in $\sigma,J,t_0$ and the higher norms of the graph,
+\begin{equation}\label{eq:reconface}
+\begin{aligned}
+ \|w(t_0)\|_{H^\sigma}+\sup_J(\|q\|_2+\|w\|_2)
+     &\lesssim E_{\sigma,0},\\
+ H_\sigma+\|\Theta\|_{X_\sigma}
+     &\lesssim E_{\sigma,0}+W_\sigma .
+\end{aligned}
+\end{equation}
+Only $E$ is assumed small.
+\end{proposition}
+
+For the forward map write $R=\partial q$ using the spatial
+rows of $\partial q$, symmetry and \eqref{eq:solved} for
+$R_{00}$. With $e$ the matrix of frame columns and
+$\theta=e^{-1}$ the coframe, define the three linear maps
+on the indicated arrays by
+\begin{equation}\label{eq:reconmaps}
+\begin{aligned}
+ w&=\mathsf F(q,e)\partial_x q=a_q e^T R e,\\
+ \Theta&=\mathsf T(q,e)w=\theta^T w\theta,\\
+ \partial q&=\mathsf G(q,e)w=a_q^{-1}\theta^T w\theta .
+\end{aligned}
+\end{equation}
+These follow from \eqref{eq:normalized}. We use the first
+on one slice and the other two on $J$. We will prove a
+commutator estimate for all three maps and test its gain
+on the actual second fundamental form.
+
+\subsection{Increments of the coefficients}\label{sec:reconincrements}
+
+Let $A=A(q,e)$ be a smooth matrix with uniform derivative
+bounds on a fixed neighborhood of $(0,I_3)$ large enough
+to contain the arguments below. Write
+$A_*=A(0,I_3)$. We use $D_A=1$ in general and
+$D_A=L_p$ for any of the maps in \eqref{eq:reconmaps}.
+On each time slice we claim
+\begin{equation}\label{eq:recontail}
+\begin{aligned}
+ [A]_{C^{1/3}_x}+\|\partial_x A\|_2&\lesssim D_A E,\\
+ \|P_j(A-A_*)\|_2&\lesssim D_A E\,\mu_j^{-4/3}.
+\end{aligned}
+\end{equation}
+
+Use $s_l,Y_l$ from Section~\ref{sec:projectionframe}, with
+$Z_l=(s_l,Y_l)$, $Z_{-1}=(0,I_3)$ and $\Delta Z_l=Z_l-Z_{l-1}$.
+By \eqref{eq:projectstep} and \eqref{eq:gramframe},
+\[
+ \Delta Z_l=\mathsf R_l q_l,\qquad
+ \mathsf R_l h=\big(h,-U_{s_l}\otimes(hY_{l-1})\big).
+\]
+The second entry is a matrix, with $h$ a row. Define
+\[
+ \Psi(v,Y)=A\big(v,Y(m^{-1}Y^T\bg_vY)^{-1/2}\big),
+ \qquad A_l=\Psi(Z_l).
+\]
+The line segments between successive arguments lie in
+a fixed neighborhood of smoothness. The exact increment is
+\[
+ A_l-A_{l-1}=M_l q_l,\qquad
+ M_l=\int_0^1 D\Psi(Z_{l-1}+s\Delta Z_l)\mathsf R_l\,ds .
+\]
+
+For $d=1,2$, \eqref{eq:framejets} gives
+$\mu_l^{-d}\|\partial_x^d Z_k\|_\infty\lesssim E$ for
+$k=l-1,l$. Only spatial derivatives are used here.
+Thus $\|\partial_x^d M_l\|_\infty\lesssim D_A\mu_l^d$
+for $0\le d\le2$. To see the factor $L_p$ at order zero,
+note that $|U_v|\lesssim L_p$ for $|v|\lesssim E$.
+The first derivatives in $v$ of $\bg_v,H_v,a_v$ are also
+$O(L_p)$ by \eqref{eq:plane} and
+\[
+ d_v\log a_v[h]=-h(U_v),
+\]
+which follows by differentiating
+$\sqrt{|\det\bg_v|}=Q_p^{-1/2}/a_v$.
+For the three maps, the $v$ dependence in $\Psi$ passes
+through these functions, including the solved row in
+\eqref{eq:solved}. The $Y$ derivative is paired with
+$U_{s_l}$. Higher derivatives in $v$ need only be bounded.
+Every spatial derivative of positive order on $M_l$
+contains a differentiated argument supplying a factor $E$.
+
+By spatial Bernstein, for $r=2,\infty$ and $0\le d\le2$,
+\begin{equation}\label{eq:reconinc}
+ \|\partial_x^d(A_l-A_{l-1})\|_r
+         \lesssim D_A\mu_l^d\|q_l\|_r .
+\end{equation}
+Use $\|q_l\|_2\lesssim E\mu_l^{-4/3}$ and
+$\|q_l\|_\infty\lesssim E\mu_l^{-1/3}$. Sum one derivative
+in $L^2$ and sum $\min(1,\mu_l|z|)\|q_l\|_\infty$ for a
+spatial translation by $z$, splitting at $\mu_l|z|=1$.
+For $j>l$ apply two derivatives and invert the Laplacian
+on the output annulus. Thus
+\[
+ \|P_j(A-A_*)\|_2\lesssim D_A\sum_{l\ge0}
+     \min(1,2^{2(l-j)})\|q_l\|_2\lesssim D_A E\mu_j^{-4/3}.
+\]
+This proves \eqref{eq:recontail} without a frequency support
+assumption on the partial frames.
+
+\subsection{Commuting the spatial projections}\label{sec:reconcomm}
+
+\begin{lemma}\label{lem:reconcomm}
+With $A,D_A$ as above and $1/3\le\sigma\le7/8$,
+\begin{equation}\label{eq:reconcomm}
+ \left(\sum_{j\ge0}\mu_j^{2(\sigma+1/3)}
+   \sup_J\|[P_j,A]v(t)\|_2^2\right)^{1/2}
+       \lesssim D_A E\|v\|_{X_\sigma}.
+\end{equation}
+On a single slice the same bound holds with its slope norm
+in place of $E$ throughout, and $H^\sigma$ in place of
+$X_\sigma$.
+\end{lemma}
+
+\begin{proof}
+Write $v_k=P_kv$. We show at each time that
+\begin{equation}\label{eq:reconranges}
+ \|P_j(A v_k)-A P_j v_k\|_2
+ \lesssim D_A E\|v_k\|_2
+ \begin{cases}
+ \mu_j^{-4/3}\mu_k & k\le j-4,\\
+ \mu_j^{-1/3} & |j-k|\le3,\\
+ \mu_j\mu_k^{-4/3} & k\ge j+4 .
+ \end{cases}
+\end{equation}
+In the two separated cases $P_jv_k=0$. Put $m_0=\max(j,k)$.
+The coefficient frequency is between
+$3\mu_{m_0}/8$ and $17\mu_{m_0}/8$ by subtraction of the
+input and output frequencies. This follows from the
+annular support in $[\mu_l/2,2\mu_l]$ for $l\ge1$ and
+the upper support bound $2$ for the ball. Thus only
+$P_l(A-A_*)$ with $|l-m_0|\le2$ are needed.
+For $k\le j-4$ combine \eqref{eq:recontail} with
+$\|v_k\|_\infty\lesssim\mu_k\|v_k\|_2$.
+For $k\ge j+4$ put the product in $L^1$ and use the
+$L^2$ norm $O(\mu_j)$ of the output kernel, also for
+$j=0$. In the middle range use $A(x-z)-A(x)$ inside
+the convolution and the absolute kernel moment of order
+$1/3$. This proves \eqref{eq:reconranges}.
+
+Take the separate time suprema and multiply by
+$\mu_j^{\sigma+1/3}$. On extracting
+$\mu_k^\sigma\sup_J\|v_k\|_2$ the two tails are
+\[
+ 2^{-(1-\sigma)(j-k)}\quad(k\le j-4),\qquad
+ 2^{-(4/3+\sigma)(k-j)}\quad(k\ge j+4).
+\]
+Both kernels are uniformly summable since $1-\sigma\ge1/8$.
+The middle weights are bounded. Discrete Young gives
+\eqref{eq:reconcomm}. The input series converges uniformly
+in $L^2_x$ for finite $X_\sigma$ by Cauchy--Schwarz with
+$\mu_k^{-\sigma}$. On a single slice use finite overlap,
+the partition of unity and Plancherel to identify the
+square sum with the $H^\sigma$ norm up to uniform factors.
+\end{proof}
+
+Adding $A P_jv$ proves bounded multiplication in both norms.
+For later use, interpolate
+$\|A(\cdot+z)-A\|_2\lesssim D_A E|z|$ with the
+$C^{1/3}_x$ bound in \eqref{eq:recontail} to get
+\begin{equation}\label{eq:recondifference}
+ \|A(\cdot+z)-A\|_{2/\sigma}\lesssim
+        D_A E |z|^{\sigma+(1-\sigma)/3}.
+\end{equation}
+
+\subsection{The estimate from a time face}\label{sec:reconenergy}
+
+\begin{proof}[Proof of Proposition~\ref{prop:reconstruction}]
+On the face $t=t_0$ use the single-slice multiplier bound
+in the first line of \eqref{eq:reconmaps}. It gives
+$\|w(t_0)\|_{H^\sigma}\lesssim E_{\sigma,0}$.
+We use only the exact equation for the time row.
+
+Recall the two applications of the current in
+Section~\ref{sec:codazzienergy}. For $G=q$ we have
+$\mathcal Lq=0$ by harmonicity and minimality.
+For $G^{(b)}=\Theta(\cdot,e_b)$, \eqref{eq:codazziform}
+gives $\sum_b|\mathcal LG^{(b)}|\lesssim B^2|\Theta|$.
+This uses the full covariant derivative in \eqref{eq:fullframe}.
+Only the symmetric part of the derivative of the multiplier
+enters \eqref{eq:stressdiv}.
+
+Use the mass $\int\varrho\mathfrak j^0\,dx$ for $q$, and
+separately the sum of the three masses for the columns.
+For each current,
+\[
+ \varrho\mathfrak j^0\,dx=S(T,e_0)\,d\mu_g,\qquad
+ T=n^{-1}(\partial_t-\beta^i\partial_i),\qquad
+ \varrho\,dt\,dx=n\,dt\,d\mu_g .
+\]
+By \eqref{eq:currentbound} either mass $\mathcal M$ satisfies
+$|\mathcal M'|\lesssim B^2\mathcal M$ in the integrated
+sense. Indeed the spatial cutoff at radius $R$ costs at
+most $C R^{-1}|J|\sup_J\mathcal M$ by
+\eqref{eq:slicedensity} and the current bound, and the
+supremum is finite on the given smooth graph.
+The masses are comparable respectively to $\|q\|_2^2$
+and $\|w\|_2^2$. Gronwall in either direction costs at most
+$\exp(C\mathcal I(J))\le e^C$. This is the unprojected
+estimate underlying \eqref{eq:slopeone}.
+
+For the second line of \eqref{eq:reconface}, apply the
+$X_\sigma$ multiplier bound to both inverse maps to obtain
+\[
+ \|\Theta\|_{X_\sigma}+\|\partial q\|_{X_\sigma}
+          \lesssim W_\sigma .
+\]
+Here $\partial_t$ commutes with $P_j$ up to the faces.
+For $j\ge1$, $\mu_j\|q_j\|_2\le2\|\partial_x q_j\|_2$.
+The mass of $q$ controls the remaining undifferentiated
+ball. This proves \eqref{eq:reconface}.
+\end{proof}
+
+The order of the norms matters even for exact differentials.
+Let $f$ be a real Schwartz function supported in frequency
+on an annulus with $(\chi_0(D_x)-\chi_0(2D_x))\partial_x f\ne0$.
+On disjoint time windows of length $2^{-j}$ in $[0,1]$,
+centered at $t_j$, take the sum of
+\[
+ F_j(t,x)=\alpha\,2^{-4j/3}
+       \psi(2^j(t-t_j)) f(2^j x)
+\]
+over $M$ distinct large $j$, with $\psi$ smooth supported
+inside $(-1/2,1/2)$ and $\psi(0)=1$. The sum $F$ has
+$\sup_t\|dF(t)\|_{H^{4/3}}\lesssim\alpha$, while
+$\|dF\|_{X_{4/3}}\gtrsim\alpha\sqrt M$ by the traces at
+$t_j$. This tests only the norms. These data as functions
+of time need not satisfy the graph equation.
+
+\subsection{Realization of the tests}\label{sec:reconrealize}
+
+We construct smooth exact graphs for testing
+\eqref{eq:reconcomm}. Take compatible real initial slopes
+$q^{\rm in}=(V,\partial_x F^{\rm in})$ with Fourier support
+in $|\xi|\le\mu$, $\mu\ge1$, and
+$\|q^{\rm in}\|_{H^{4/3}}\le d$ sufficiently small.
+On $|t|\le c/\mu$ there is a smooth exact graph with
+this slope at zero, with
+\begin{equation}\label{eq:reconrealize}
+ E\lesssim d,\qquad
+ \mathcal I\lesssim d^2\mu^{-2/3},\qquad
+ \|q\|_{X_{1+\sigma}}+W_\sigma\lesssim d\mu^{\sigma-1/3}.
+\end{equation}
+All norms here use the indicated interval or either half.
+We give a construction independent of the proposed
+lifespan in Theorem~\ref{thm:cauchy}.
+
+Write \eqref{eq:solved} as $\partial_t q=\mathsf A^i(q)\partial_iq$.
+At zero the system has rows
+$\partial_t q_{\rm t}=\sum_i\partial_i q_i$ and
+$\partial_t q_i=\partial_i q_{\rm t}$, where $i$ here
+indexes the spatial entries. Its Fourier evolution is
+unitary. The remaining analytic terms of degree $s\ge2$
+are products with one spatial derivative and total
+coefficient bound $C^s$. This follows by expanding the
+rational formulas at zero with denominators bounded away
+from zero. The space $H^{4/3}$ is an algebra by convolution,
+putting the weight on either input and using
+$\|\widehat v\|_1\lesssim\|v\|_{H^{4/3}}$.
+
+Expand $q=\sum_{N\ge1}v_N$ by degree in the data. Take
+$v_1$ to be the linear solution and for $N\ge2$ take the
+linear evolution integral from zero of the degree $N$
+products of earlier terms. Inductively
+\begin{equation}\label{eq:reconseries}
+ \operatorname{supp}\widehat v_N(t)\subset\{|\xi|\le N\mu\},
+ \qquad \|v_N(t)\|_{H^{4/3}}
+     \le d\,2^{1-N} N^{-2} e^{N\mu|t|}.
+\end{equation}
+Indeed the derivative costs at most $N\mu$, canceled by
+time integration of the exponential. The sum of
+$\prod_{i=1}^s n_i^{-2}$ over positive indices of sum $N$
+is at most $C_1^{s-1}N^{-2}$ by splitting the two-factor
+sum at $N/2$ and iterating. Dividing by the proposed
+bound leaves at most $\sum_{s\ge2} C^s(2C_1d)^{s-1}<1$.
+
+For $c=(\log 2)/2$ this gives convergence at every fixed
+spatial order. The integral equation and differentiation
+give smoothness in time. The lower rows recover $q=dF$
+for $F=F^{\rm in}+\int_0^t q_{\rm t}(l)\,dl$.
+Smallness preserves $Q(p+C_p^T q)\ge Q_p/2$.
+For $4/3\le a\le2$ the series and its support bound give
+\[
+ \sup_J\|q\|_{H^a}+\int_J\|\partial_tq\|_{H^a}\,dt
+       \lesssim d\mu^{a-4/3}.
+\]
+For the derivative apply the same product sum before time
+integration, including the linear term of size $O(N\mu)$
+times the bound in \eqref{eq:reconseries}.
+By Bernstein $B\lesssim\|q\|_{H^{3/2}}$. Integrate each
+block from zero and use Minkowski in $\ell^2$ to control
+$X_a$ by the last display. Use \eqref{eq:reconmaps} and
+bounded multiplication for $W_\sigma$. This proves
+\eqref{eq:reconrealize}.
+
+\subsection{A temporal tilt}\label{sec:recontilt}
+
+Take $p=(p_0,0,0)$ with $0<p_0<1$. Then
+$\ell=(\kappa,0,0)$, $\kappa=p_0/\sqrt{Q_p}$. On the face
+$t=0$ put $F=0$ and $\partial_tF=V$. In \eqref{eq:projectstep}
+every projection matrix is diagonal and fixes the spatial
+vectors. The Gram normalization has the same property. Hence
+\[
+ D=1-2\kappa V-V^2,\qquad
+ e=\operatorname{diag}(D^{-1/2},1,1),\qquad
+ A=a_q^{-1}=\sqrt{Q_p}\sqrt D .
+\]
+Here $A$ is the coefficient of $w_{ik}$ in $\partial_i q_k$
+for spatial $i,k$.
+
+Even for the first partial frame, a support assertion
+$P_j(A_0-A_*)=0$ for all large $j$ would fail. Choose $V$
+small, real, with nonnegative even smooth Fourier transform
+supported in $|\xi|<1/8$ and positive near zero. Then $s_0=q$
+and $A_0=A$. All coefficients of positive degree in the
+Taylor series of $\sqrt{1-2\kappa V-V^2}$ are strictly
+negative by the binomial expansion. The series after
+subtracting the constant converges in Fourier $L^1$ for
+small data. The convolution powers are positive on balls
+of arbitrarily large radius, so none of the annular blocks
+vanishes.
+
+Next set $\mathsf P=\chi_0(D_x)-\chi_0(2D_x)$,
+$\mu=2^j$, $\eta=\alpha\mu^{-1/3}$, and take
+\[
+ V=\eta f(\mu x),\qquad v=\mu^{1-\sigma}g(\mu x).
+\]
+Choose real Schwartz $f,g$ with nonnegative Fourier bumps,
+for $g$ near zero and for $f$ near a pair of opposite
+points inside the unit ball where the symbol of $\mathsf P$
+is positive. We can take $P_jv=0$ and $\mathsf P(fg)\ne0$.
+Then $\|v\|_{H^\sigma}\simeq1$, also $\|v\|_{X_\sigma}\simeq1$
+by constant extension. Since $A=\sqrt{Q_p}-p_0V+O(V^2)$,
+\begin{equation}\label{eq:reconfree}
+ \|[P_j,A]v(0)\|_2=
+ p_0\eta\mu^{-\sigma}\|\mathsf P(fg)\|_2
+       +O(\eta^2\mu^{-\sigma}).
+\end{equation}
+The error uses the uniform Taylor remainder and the
+$L^2$ multiplier bound. By \eqref{eq:reconrealize} we
+have $E\simeq\alpha$ for small $\alpha>0$.
+
+This proves sharpness of the gain for arbitrary inputs at
+this tilt. On these data $w_{ik}=0$ at zero for all spatial
+$i,k$. To test the same row on the actual columns we must
+also perturb the height.
+
+\subsection{Sharpness on the Codazzi columns}\label{sec:reconsharp}
+
+For $\omega\in\mathbb S^1$ put $Z_\omega=(0,\omega)$,
+$R_{\omega\omega}=R(Z_\omega,Z_\omega)$ on either set of
+indices and $\partial_\omega=\omega\cdot\partial_x$.
+
+\begin{proposition}\label{prop:reconsharp}
+For every plane of Section~\ref{sec:plane}, every sufficiently
+large $\mu=2^j$ and all $0<\alpha\le\alpha_*$, there is a
+smooth exact graph on $|t|\le c/\mu$ with $E\simeq\alpha$
+and \eqref{eq:reconrealize} for $d=C\alpha$. On either
+half interval, for some $\omega$ and all three pairs
+\[
+ (A,v)=(\mathsf F,\partial_x q),\quad
+       (\mathsf G,w),\quad(\mathsf T,w),
+\]
+one has
+\begin{equation}\label{eq:reconsharp}
+ \|([P_j,A]v)_{\omega\omega}(0)\|_2
+       \gtrsim (|p|+\alpha)\alpha^2\mu^{-2/3}.
+\end{equation}
+All constants and thresholds are uniform in the plane.
+\end{proposition}
+
+Put $r=|p|+\alpha$. On the initial face use a low
+velocity $\rho=\pm\alpha\psi(x)$, with $\psi(0)=1$,
+$\psi$ real Schwartz supported in frequency in $|\xi|<1/8$.
+Choose the sign of $\ell_0$, taking plus at zero. Write
+$q^L=\rho\,dt$, $U_L=U_{q^L}$, $a_L=a_{q^L}$. Since
+$|\ell|\simeq|p|$ and $\bg_{q^L}$ and its inverse are bounded,
+\[
+ |U_L(0)|\simeq r,\quad |U_L|\lesssim r,\quad
+ |\partial_x U_L|\lesssim\alpha,\quad
+ |\partial_x a_L|\lesssim r\alpha .
+\]
+Here zero denotes the spatial origin. The spatial rows of \eqref{eq:plane}
+give $U_L^{\rm sp}=(1-\rho U_L^0)\ell_{\rm sp}$.
+Choose $\omega$ parallel to $\ell_{\rm sp}$, arbitrary if
+$\ell_{\rm sp}=0$, orienting it so that
+\[
+ c_\omega=U_L^0+\omega\cdot U_L^{\rm sp},\qquad
+ |c_\omega(0)|\gtrsim r .
+\]
+
+Choose real Schwartz $f$ with two small nonnegative
+Fourier bumps centered at $\pm r_0\omega$, $r_0$ just
+below $1/2$, supported inside $|\xi|<1/2$. Arrange
+\[
+ \mathcal B=\mathsf P((\partial_\omega f)(\partial_\omega^2 f)),
+ \qquad \|\mathcal B\|_2\gtrsim1 .
+\]
+Indeed the symbol is one on the unit circle and bounded
+below nearby. On the doubled positive bump the convolution
+in $\tfrac12\partial_\omega\mathsf P((\partial_\omega f)^2)$
+has a fixed sign before the last derivative. Rotating one
+pair of bumps gives uniform bounds. Opposite signs return
+near zero, away from this output. With
+$\eta=\alpha\mu^{-1/3}$ take
+\begin{equation}\label{eq:recondata}
+ F(0,x)=\eta\mu^{-1}f(\mu x),\qquad
+ q_{\rm t}(0,x)=\rho(x)+V(x),\quad
+ V=\eta(\partial_\omega f)(\mu x).
+\end{equation}
+
+\subsection{The two frame slots}\label{sec:reconslots}
+
+We prove Proposition~\ref{prop:reconsharp} with \eqref{eq:recondata}.
+Write $q=q^L+h$ on the face. By scaling,
+$\|q(0)\|_{H^{4/3}}\simeq\eta\mu^{1/3}=\alpha$.
+Apply Section~\ref{sec:reconrealize}. The frequency supports give
+$P_j\partial_x q=0$. By \eqref{eq:recondata},
+$h(Z_\omega)=V$. Since $U_L^{\rm sp}$ is parallel to $\omega$,
+$h(U_L)=c_\omega V$ pointwise. We claim
+\[
+\begin{aligned}
+ eZ_\omega&=Z_\omega-U_L V+R_1,\qquad a_q=a_L(1-c_\omega V)+R_2,\\
+ &\hspace{1em}\|R_i\|_\infty+\mu\|R_i\|_2\lesssim\eta^2
+       \qquad(i=1,2).
+\end{aligned}
+\]
+The low block gives $Y_0 Z_\omega=Z_\omega$ and $C_0 Z_\omega=Z_\omega$, since
+$\mathsf G_0-m$ has only a time entry. The remaining
+nonzero blocks are bounded in number, each of size
+$O(\eta)$ in $L^\infty$ and $O(\eta/\mu)$ in $L^2$.
+In \eqref{eq:projectstep} replacing $U_{s_l}$ by $U_L$
+and $Y_{l-1}Z_\omega$ by $Z_\omega$ costs a second high factor.
+Indeed $U_{s_l}-U_L$ and $Y_{l-1}Z_\omega-Z_\omega$ are $O(\eta)$
+uniformly by the finite sum and \eqref{eq:projectstep}.
+The Gram increments are quadratic, so $C_l-C_{l-1}$
+has the stated remainder bounds as well. Summation and
+$C_0 Z_\omega=Z_\omega$ give the first expansion, placing one high
+factor in $L^2$ for the second norm. The other follows
+from $d_v\log a_v[h]=-h(U_v)$ at $v=q^L$.
+
+Write $M=\partial q$. By \eqref{eq:solved},
+$|M|\lesssim\alpha+\mu\eta$. By symmetry and the data,
+\[
+ M(Z_\omega,Z_\omega)=\partial_\omega V,\qquad
+ M(Z_\omega,U_L)=c_\omega\partial_\omega V+U_L^0\partial_\omega\rho .
+\]
+Thus for $w_{\omega\omega}=a_q M(eZ_\omega,eZ_\omega)$,
+\[
+ w_{\omega\omega}
+ =a_L(\partial_\omega V-3c_\omega V\partial_\omega V)
+        +O_{L^2}(\eta^3+r\alpha\eta/\mu).
+\]
+The factor three counts the normal coefficient and both
+frame slots. The term with $\partial_\omega\rho$ uses
+$\|V\|_2\lesssim\eta/\mu$. Quadratic remainders times
+$M$ cost $O((\eta^2/\mu)(\alpha+\mu\eta))$.
+Freezing $a_L,a_L c_\omega$ at
+the origin costs $O(r\alpha\eta/\mu+\alpha\eta^2/\mu)$
+in $L^2$ by the first spatial moments of the profiles.
+Consequently
+\begin{equation}\label{eq:reconleading}
+ (P_j w)_{\omega\omega}=
+ -3a_L(0)c_\omega(0)\eta^2\mu\mathcal B(\mu x)
+    +O_{L^2}(r\eta^2\mu^{-1/3}).
+\end{equation}
+This is the forward commutator. For the coordinate component
+$\Theta_{\omega\omega}=a_q\partial_\omega V$ only the
+normal coefficient varies. The same calculation gives
+\[
+ P_j\Theta_{\omega\omega}=
+ -a_L(0)c_\omega(0)\eta^2\mu\mathcal B(\mu x)
+    +O_{L^2}(r\eta^2\mu^{-1/3}).
+\]
+
+\subsection{The inverse maps and the next estimate}\label{sec:reconinverse}
+
+On the same face all entries satisfy
+$\|P_j w\|_2\lesssim r\eta^2$ by \eqref{eq:reconcomm}
+applied to the forward map on this slice with $\sigma=1/3$.
+Indeed $\|\partial_x q\|_{H^{1/3}}\lesssim\alpha$ and
+$P_j\partial_x q=0$. Since $eZ_\omega=Z_\omega+O(r\eta)$, the bounded
+inverse has $\theta Z_\omega=Z_\omega+O(r\eta)$. Also
+$a_q^{-1}=a_L^{-1}+O(r\eta)$. Therefore
+\begin{equation}\label{eq:reconinverse}
+\begin{aligned}
+ ([P_j,\mathsf G]w)_{\omega\omega}
+   &=-a_L^{-1}(P_j w)_{\omega\omega}+O_{L^2}(r^2\eta^3),\\
+ ([P_j,\mathsf T]w)_{\omega\omega}
+   &=P_j\Theta_{\omega\omega}-(P_j w)_{\omega\omega}
+                  +O_{L^2}(r^2\eta^3).
+\end{aligned}
+\end{equation}
+The first identity uses $P_j\partial_\omega V=0$.
+In its leading term we may freeze $a_L^{-1}$ at zero
+using the first moment of $\mathcal B$. Thus the coefficients
+of $\eta^2\mu\mathcal B(\mu x)$ in \eqref{eq:reconleading}
+and \eqref{eq:reconinverse} are, in order,
+\[
+ -3a_L(0)c_\omega(0),\qquad 3c_\omega(0),\qquad 2a_L(0)c_\omega(0).
+\]
+Each error in $L^2$ is $O(r\eta^2\mu^{-1/3})$ since
+$\eta\le r\mu^{-1/3}$ and $r$ is bounded. As
+$\|\mu\mathcal B(\mu x)\|_2\gtrsim1$ and $|c_\omega(0)|\gtrsim r$,
+this proves \eqref{eq:reconsharp}.
+
+By \eqref{eq:reconrealize}, each input has $X_\sigma$
+norm at most $C\alpha\mu^{\sigma-1/3}$. Thus
+\eqref{eq:reconsharp} saturates both the gain $1/3$ in
+\eqref{eq:reconcomm} and the coefficient $E(|p|+E)$,
+including $E^2$ for the horizontal plane. Indeed, replacing
+$1/3$ by $\delta>1/3$ on the left gives a quotient bounded
+below by $c\mu^{\delta-1/3}$. This tests reconstruction.
+The evolution may involve cancellations between different
+commutators.
+
+To propagate $W_\sigma$, fix $b$, write $w_a=w_{ab}$,
+and consider the scalar entries of the system
+\[
+ \mathcal S=(m^{ca}e_c w_a,\ e_c w_a-e_a w_c).
+\]
+By \eqref{eq:gauss} and minimality, $\mathcal S$ is the
+$m^{ca}$ trace and the difference in $c,a$ of
+\[
+ \Theta(\bD_{e_c}e_a,e_b)+\Theta(e_a,\bD_{e_c}e_b).
+\]
+For the source $\mathcal S$ or $\varrho\mathcal S$, form
+$F_l$ by evaluating this expression with $e^{(l)}$ and
+the connection and optional density of $\bg_{s_l}$.
+For $\Theta$ first solve for the time row as in
+\eqref{eq:reconmaps}, then evaluate at $s_l,\partial_x s_l$.
+In the connection use the actual derivative
+$\partial_t s_l=\mathsf S_l\partial_tq$. The truncated
+graph need not solve the equation.
+
+Set $F_{-1}=0$, $\Delta_l F_{\rm src}=F_l-F_{l-1}$.
+The next estimate to prove on each slice is
+\begin{equation}\label{eq:reconnext}
+ \|\Delta_l F_{\rm src}\|_2+
+ \mu_l^{-1}\|\partial\Delta_l F_{\rm src}\|_2
+ \lesssim B^2\left(\mu_l^{-\sigma}h_l+
+            \sum_{k>l}\mu_k^2\|q_k\|_2^2\right).
+\end{equation}
+The return of high frequencies in the time derivative
+requires attention in view of \eqref{eq:timejet}.

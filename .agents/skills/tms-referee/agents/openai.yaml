@@ -1,0 +1,4 @@
+interface:
+  display_name: "Independent Proof Review"
+  short_description: "Identify the first unjustified implication"
+  default_prompt: "Use $tms-referee to review the proposed lemma from its stated hypotheses."

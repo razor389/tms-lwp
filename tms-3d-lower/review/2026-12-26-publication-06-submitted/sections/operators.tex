@@ -1,0 +1,422 @@
+\section{Fixed-time operators for the corrected phase}\label{sec:operators}
+
+We first estimate a superposition on one time slice, with no
+restriction on its spatial output. An estimate with two
+spatial arguments will allow us to compare the product of a
+column and its adjoint with a Fourier multiplier. This comparison
+is needed even at the launch time, since the correction in
+\eqref{eq:corrected-phase} is already present there.
+
+\subsection{The frequency scales and the operators}\label{subsec:op-scales}
+
+Use the graph, interval $I$ and common time $t_*$ of
+Proposition~\ref{prop:rays}. For a fixed $C_0$ suppose
+\begin{equation}\label{eq:op-scales}
+ \lambda=2^j\ge\max(2,M),\qquad
+ M\mathcal P_M=M(1+Md)\le C_0\lambda,\qquad
+ m_*=\lambda/\mathcal P_M .
+\end{equation}
+We require $E,D$ sufficiently small. All estimates are uniform
+on $I$, including its faces, with the original parameters on
+restrictions. In addition to the dependencies in
+Section~\ref{sec:rays} we allow $C_0$ and fixed annuli away
+from zero. There is no smallness condition on
+$(\lambda/M)\mathcal J$. The scale condition places
+$\max(\lambda^{-1},\sqrt{d/\lambda})$ within a constant times
+$M^{-1}$. We work on the whole sphere of directions.
+
+Fix $t\in I$ and either sign $\epsilon$. Suppress both indices
+and write, with $\rho=|\xi|$,
+\begin{equation}\label{eq:op-interpolation}
+ \begin{aligned}
+ (\Psi,C)&=\epsilon\rho\,(u,c)(t,x,\epsilon\xi/\rho),
+       \qquad \Phi=\Psi+hC,\\
+ \Phi^{(\theta)}&=x\cdot\xi+\theta(\Phi-x\cdot\xi),
+       \qquad 0\le\theta\le1 .
+ \end{aligned}
+\end{equation}
+Only $\theta=1$ is used for propagation. We separate the
+dependence on the height tail by putting
+\begin{equation}\label{eq:op-tail}
+ \tau=(2\pi)^{-3/2}\int(M+|\zeta|)|\widehat h(\zeta)|\,d\zeta,
+ \qquad z_x=Mh(x)/\tau ,
+\end{equation}
+with $z_x=0$ when $\tau=0$. Indeed $\widehat h$ vanishes
+below $M$ and $|\zeta||\widehat h|\lesssim|\widehat q_{\rm sp}|$
+off zero by spatial differentiation of $F$. Thus, also for
+$M=1$, Fourier inversion and Cauchy--Schwarz give
+\[
+ M\|h\|_\infty+\|\partial_x h\|_\infty
+ \le\tau\lesssim E\left(\int_M^\infty r^{-2\gamma}\,dr\right)^{1/2}
+ \lesssim E M^{-\delta}.
+\]
+In particular $|z_x|\le1$. This estimate is useful even when
+$\lambda\|h\|_\infty$ is large.
+
+Take independent real variables $z,w\in[-2,2]$. Denote by
+$|B|_{l,M}$ the sum of suprema through total order $l$ using
+the derivatives present among
+\begin{equation}\label{eq:op-derivatives}
+ M^{-1}\partial_x,\quad M^{-1}\partial_y,\quad
+ \partial_z,\quad\partial_w,\quad M\partial_\xi .
+\end{equation}
+We take these derivatives before setting $z=z_x,w=z_y$.
+With the unitary Fourier convention and
+$d\xi=\rho^2\,d\rho\,d\omega$, define
+\begin{equation}\label{eq:op-pair}
+ \begin{aligned}
+ \mathcal T_\theta[\sigma]f(x)
+  &=(2\pi)^{-3/2}\int e^{\mathrm i\Phi^{(\theta)}(x,\xi)}
+               \sigma(x,z_x,\xi) f(\xi)\,d\xi,\\
+ \mathcal K_\theta[B](x,y)
+  &=(2\pi)^{-3}\int
+   e^{\mathrm i(\Phi^{(\theta)}(x,\xi)-\Phi^{(\theta)}(y,\xi))}
+               B(x,y,z_x,z_y,\xi)\,d\xi .
+ \end{aligned}
+\end{equation}
+The second notation also denotes the integral operator in $dy$.
+
+\begin{proposition}\label{prop:operators}
+Under the preceding assumptions, for smooth amplitudes supported
+on a fixed compact annulus in $\xi/\lambda$, uniformly for
+$0\le\theta\le1$,
+\begin{equation}\label{eq:op-bounds}
+ \begin{aligned}
+ \|\mathcal T_\theta[\sigma]\|_{L^2_\xi\to L^2_x}
+     &\lesssim|\sigma|_{9,M},\\
+ \|\mathcal K_\theta[B]\|_{L^2_y\to L^2_x}
+     &\lesssim|B|_{9,M},\\
+ \|\mathcal K_\theta[G(\xi/\lambda)]-G(D_x/\lambda)\|_{2\to2}
+     &\lesssim(D+\tau)\|G\|_{C^{10}} .
+ \end{aligned}
+\end{equation}
+Here $G$ is a smooth profile supported on that annulus.
+All spatial frequencies, including the ball, enter these norms.
+\end{proposition}
+
+The phase correction has a rough spatial derivative and its
+exponential need not be close to one. We use a spatial chord to
+retain just one average of the rough derivative, which acts by
+modulations on the two sides of a kernel. A divergence identity
+in frequency then gives an estimate on one cube of side $M^{-1}$.
+Between distant cubes we can vary the two endpoint heights
+independently while preserving a lower bound for a frequency
+derivative of the phase difference.
+
+\subsection{The spatial chord}\label{subsec:op-chord}
+
+First record the smooth coefficient estimates, including time
+derivatives for later use. On a fixed annulus in $\xi/\lambda$
+let $|\cdot|_{l,*}$ replace $M\partial_\xi$ by $m_*\partial_\xi$
+in \eqref{eq:op-derivatives}. This controls $|\cdot|_{l,M}$
+up to a constant by \eqref{eq:op-scales}. With $d$ acting
+on functions as the spacetime differential, we have
+\begin{equation}\label{eq:op-jets}
+ \begin{aligned}
+ |\partial_\xi\partial_x\Psi-I_3|_{l,*}&\lesssim_l D,&
+ |\partial_\xi C|_{l,*}&\lesssim_l1,\\
+ |d\Psi-(-\epsilon\rho,\xi)|_{l,*}&\lesssim_l\lambda(E+D),&
+ |C|_{l,*}&\lesssim_l\lambda,\\
+ |dC|_{l,*}&\lesssim_l\lambda R,&
+ |\partial_\xi dC|_{l,*}&\lesssim_l \mathcal P_M K+\Lambda,\\
+ |\partial^2 C|_{l,*}&\lesssim_l\lambda M(R+E^6).
+ \end{aligned}
+\end{equation}
+In fact $(\Psi,C)=\epsilon\lambda(\mathcal U,\mathcal C)$ at
+$\eta=\epsilon\xi/\lambda$. The first frequency derivative
+removes the prefactor and each further scaled derivative is
+$\epsilon\mathcal P_M^{-1}\partial_\eta$. This proves the first
+line by \eqref{eq:ray-estimates} and \eqref{eq:coarse-signs}.
+Its estimates with only scaled spatial derivatives hold for
+all $\xi\ne0$ by homogeneity. Euler's identity gives the bound
+on $\partial_x\Psi-\xi$. For the time row apply
+\eqref{eq:ray-hamiltonian} at $\eta$ with the coefficients
+in \eqref{eq:coarse-foliation}. The momentum stays away from
+zero, so the smooth root differs from the flat one by
+$O_l(E+D)$ at the label scale. The estimates for $C$ follow
+from \eqref{eq:ray-estimates}, \eqref{eq:vertical-jets}
+and the bound on $\partial_t^3 A$ in \eqref{eq:height-bounds}.
+Here $\partial^2$ denotes ordinary coordinate derivatives.
+
+For $x_r=y+r(x-y)$ write
+$\langle F_1\rangle=\int_0^1 F_1(x_r,\xi)\,dr$. Introduce a
+vector parameter $a\in\mathbb R^3$ and put
+\begin{equation}\label{eq:op-chord}
+ \begin{aligned}
+ p_c&=\langle\partial_x\Psi-\xi\rangle
+      +\frac{\tau w}{M}\langle\partial_x C\rangle+aC(x,\xi),\\
+ \Xi_\theta&=\xi+\theta p_c,\qquad
+ (A_\theta)_{ij}=\partial_{\xi_j}(\Xi_\theta)_i,\qquad
+ a_h=\langle\partial_x h\rangle .
+ \end{aligned}
+\end{equation}
+At $w=z_y$, $a=a_h$ the difference of the two phases in
+\eqref{eq:op-pair} equals $(x-y)\cdot\Xi_\theta$. Indeed
+split $h(x)C(x,\xi)-h(y)C(y,\xi)$ at $h(y)C(x,\xi)$. This
+puts the derivative of $h$ in a single vector independent of
+$\xi$. It admits the representation
+\begin{equation}\label{eq:op-modulations}
+ a_h=(2\pi)^{-3/2}\int_0^1\!\int
+ \mathrm i\zeta\widehat h(\zeta)
+ e^{\mathrm i r x\cdot\zeta}e^{\mathrm i(1-r)y\cdot\zeta}
+ \,d\zeta\,dr .
+\end{equation}
+Multiplication of a locally bounded kernel by any component of
+$a_h$ therefore costs at most $\tau$ in $L^2$ operator norm,
+also between prescribed spatial cubes. Each pair of modulations
+acts isometrically. Fubini applies on compactly supported bounded
+tests.
+
+Keep $w,a$ independent for derivative estimates. For fixed $a$,
+\begin{equation}\label{eq:op-small}
+ |\partial_\xi p_c|_{l,*}+|p_c/\lambda|_{l,*}
+                    \lesssim_l D+\tau+|a| .
+\end{equation}
+The derivatives along the chord carry factors $r$ or $1-r$.
+Use the first line of \eqref{eq:op-jets} with one extra
+$M^{-1}\partial_x$ for the term in $w$, and
+$p_c=(\partial_\xi p_c)\xi$ with $m_*/\lambda\le1$.
+The coefficients of $a$ are bounded in the same norms.
+With no frequency derivatives in the seminorm, the bound on
+$\partial_\xi p_c$ and the corresponding one on $p_c/|\xi|$
+hold on the entire punctured space.
+
+In particular for $a$ in a sufficiently small fixed ball,
+including $a_h$ for small $E$, we may take
+$\|\partial_\xi p_c\|_{\rm op}\le1/4$ by decreasing the thresholds.
+The extension $p_c(0)=0$ has Lipschitz constant at most $1/4$
+by integrating on segments, splitting at zero if necessary.
+Thus $\Xi_\theta$ is invertible by contraction, with
+$|\Xi_\theta|\simeq|\xi|$ and positive determinant off zero.
+
+Let $J_\theta=\det A_\theta$,
+$B_\theta=\operatorname{adj}(A_\theta)p_c$ and
+$e_\theta=\exp(\mathrm i(x-y)\cdot\Xi_\theta)$. We have
+\begin{equation}\label{eq:op-divergence}
+ \partial_\theta(e_\theta J_\theta)
+   =\operatorname{div}_\xi(e_\theta B_\theta).
+\end{equation}
+Each column of the adjugate is a cross product of two row
+gradients of $\Xi_\theta$ in cyclic order, hence has zero
+divergence by commutation of partial derivatives. Thus
+$\operatorname{div}_\xi B_\theta
+=\tr(\operatorname{adj}(A_\theta)\partial_\xi p_c)
+=\partial_\theta J_\theta$. The exponential contributes the
+remaining term by $A_\theta B_\theta=J_\theta p_c$.
+Both $J_\theta$ and $B_\theta$ are affine in $a$.
+Indeed $(B_\theta)_i$ is obtained by replacing column $i$
+of the determinant by $p_c$. In every determinant all the
+column increments are parallel to $a$.
+
+For a smooth compactly supported $g(\xi)$ away from zero,
+integrate \eqref{eq:op-divergence} against $g$ from $0$ to
+$\theta$ and integrate by parts in frequency. At the actual
+parameters this gives the kernel identity
+\begin{equation}\label{eq:op-return}
+ \begin{aligned}
+ \mathcal K_\theta[g]-g(D_x)
+  ={}&\mathcal K_\theta[g(1-J_\theta)]\\
+    &-\int_0^\theta
+       \mathcal K_\alpha[\partial_\xi g\cdot B_\alpha]\,d\alpha .
+ \end{aligned}
+\end{equation}
+The same identity holds with the integrable frequency weight
+\[
+ W_\lambda=(1+|\xi|^2/\lambda^2)^{-2}.
+\]
+In this case do the calculation on truncated annuli first.
+Since $|B_\alpha|\lesssim|\xi|$, at radius $L$ the boundary
+cost $O(L^3 W_\lambda(L))$ tends to zero at either end for
+fixed $\lambda$. The final integrands are bounded by
+$C W_\lambda$ since $|\xi||\partial_\xi W_\lambda|\lesssim W_\lambda$.
+No integrable first moment of $W_\lambda$ is required.
+
+\subsection{An estimate on two cubes}\label{subsec:op-cubes}
+
+Tile space by half-open cubes $Q_i$ of side $M^{-1}$ with
+centers $x_i=i/M$, $i\in\mathbb Z^3$. To estimate a kernel
+between two cubes we will use a single quantity
+\begin{equation}\label{eq:op-local}
+ S_{\theta,i}=\mathbf1_{Q_i}\mathcal T_\theta[\sqrt{W_\lambda}],
+ \qquad H_*=\sup_{\theta,i}\|S_{\theta,i}\|_{2\to2}^2 .
+\end{equation}
+This is finite before any uniform estimates. By the
+Hilbert--Schmidt bound and polar integration,
+\[
+ H_*\le (2\pi)^{-3}M^{-3}\int W_\lambda\,d\xi
+       =\frac{1}{8\pi}(\lambda/M)^3 .
+\]
+The preliminary dependence on $\lambda/M$ will disappear.
+
+For $Q_i,Q_l$ let
+$X=(M(x-x_i),z)$, $Y=(M(y-x_l),w)$. Consider an amplitude
+$B$ with
+\[
+ \sup_{\xi\ne0}\ \sum_{|\beta|\le5}
+ \|\partial_{X,Y}^\beta B\|_\infty\le L_0
+\]
+on the product of two boxes $[-1,1]^3\times[-2,2]$ in these
+variables. We claim
+\begin{equation}\label{eq:op-box}
+ \|\mathbf1_{Q_i}\mathcal K_\theta[W_\lambda B]
+              \mathbf1_{Q_l}\|_{2\to2}
+    \lesssim L_0 H_* .
+\end{equation}
+Only measurability in frequency is needed.
+
+Multiply $B$ by smooth cutoffs supported inside the boxes and
+equal to one on the product of
+$[-1/2,1/2]^3\times[-1,1]$ with itself. Expand on a larger
+periodic box in the eight variables. For the coefficients
+$b_{nn'}(\xi)$, $n,n'\in\mathbb Z^4$, Parseval gives
+\begin{equation}\label{eq:op-modes}
+ \sup_{\xi\ne0}\sum_{n,n'}
+   (1+|n|^2+|n'|^2)^5 |b_{nn'}(\xi)|^2\lesssim L_0^2 .
+\end{equation}
+As $10>8$, Cauchy--Schwarz gives absolute convergence with
+uniformly small tails. Now insert $z_x,z_y$. Each mode becomes
+a product $m_n(x)m'_{n'}(y)$ of functions of modulus one.
+
+For tests $g,f$ on $Q_i,Q_l$ respectively, pair with the
+first slot conjugated. The resulting expression is
+\[
+ \int\sum_{n,n'} b_{nn'}(\xi)
+       \overline{F_n(\xi)} H_{n'}(\xi)\,d\xi,\qquad
+ F_n=S_{\theta,i}^*(\overline{m_n}g),\quad
+ H_{n'}=S_{\theta,l}^*(m'_{n'}f).
+\]
+The expansion under the integral is justified by the uniform
+tails and integrability of $W_\lambda$ on frequency space.
+At each $\xi$ apply Cauchy--Schwarz to the sum with
+\eqref{eq:op-modes}, using
+\[
+ (1+|n|^2+|n'|^2)^{-5}
+      \le\langle n\rangle^{-5}\langle n'\rangle^{-5},
+ \qquad \langle n\rangle=(1+|n|^2)^{1/2}.
+\]
+Cauchy--Schwarz in frequency then bounds the pairing by
+\[
+ C L_0
+ \left(\sum_n\langle n\rangle^{-5}\|F_n\|_2^2\right)^{1/2}
+ \left(\sum_{n'}\langle n'\rangle^{-5}\|H_{n'}\|_2^2\right)^{1/2}.
+\]
+The two weights sum in dimension four. This proves
+\eqref{eq:op-box} by \eqref{eq:op-local}, without interchanging
+the sum and the supremum in \eqref{eq:op-modes}.
+
+We now improve the preliminary bound. Apply \eqref{eq:op-return}
+with $g=W_\lambda$ on $Q_i\times Q_i$. After factoring out
+$W_\lambda$, the two amplitudes on the right are
+\[
+ 1-J_\theta,\qquad
+ -\frac{4\xi\cdot B_\alpha}{\lambda^2+|\xi|^2}
+\]
+with the subtraction of the integral as in \eqref{eq:op-return}.
+For each, the constant term in $a$ has the five box derivatives
+bounded by $C(D+\tau)$ and the linear coefficients by $C$.
+Indeed the determinants use $\partial_\xi p_c$ and
+$p_c/|\xi|$ with bounded frequency factors. At $a=0$ each
+term contains at least one small factor by the all-frequency
+bounds after \eqref{eq:op-small}.
+
+Apply \eqref{eq:op-box} to these coefficients, which includes
+the substitution $w=z_y$. The linear terms acquire a further
+factor at most $\tau$ by \eqref{eq:op-modulations}. The first
+kernel on the left of \eqref{eq:op-return} compresses to
+$S_{\theta,i} S_{\theta,i}^*$, and the multiplier has norm at
+most one. Taking the supremum proves
+\begin{equation}\label{eq:op-absorption}
+ H_*\le1+C(D+\tau)H_*,\qquad H_*\le2
+\end{equation}
+for small $E,D$. This use of the integrable weight avoids
+enlarging the annulus in a bound which is to be absorbed.
+
+\subsection{Summation and comparison with a multiplier}\label{subsec:op-sum}
+
+\begin{proof}
+To finish the proof of Proposition~\ref{prop:operators}, we first show
+that for $R_0=|i-l|$,
+\begin{equation}\label{eq:op-decay}
+ \|\mathbf1_{Q_i}\mathcal K_\theta[B]\mathbf1_{Q_l}\|_{2\to2}
+ \lesssim (1+R_0)^{-4}|B|_{9,M}.
+\end{equation}
+For bounded $R_0$ use \eqref{eq:op-box} with $B/W_\lambda$
+and \eqref{eq:op-absorption}, since $W_\lambda$ is bounded
+below on the fixed annulus in $\xi/\lambda$.
+
+For large $R_0$, keep the heights independent in the entire
+phase difference, which then reads
+\[
+ \begin{aligned}
+ \Omega_\theta={}&(1-\theta)(x-y)\cdot\xi
+               +\theta(\Psi(x,\xi)-\Psi(y,\xi))\\
+       &+\theta(\tau/M)(zC(x,\xi)-wC(y,\xi)).
+ \end{aligned}
+\]
+Write $e=(i-l)/R_0$, $\mathcal D_e=M e\cdot\partial_\xi$,
+$v_\theta=R_0^{-1}\mathcal D_e\Omega_\theta$. On the enlarged
+boxes used for \eqref{eq:op-box},
+\begin{equation}\label{eq:op-separation}
+ \begin{aligned}
+ v_\theta&=1+O(D+(1+\tau)/R_0)\ge1/2,\\
+ |\partial_{X,Y}^\beta\mathcal D_e^a v_\theta|
+    &\lesssim1\qquad (|\beta|\le5,\ 0\le a\le4).
+ \end{aligned}
+\end{equation}
+Indeed the flat part is $M e\cdot(x-y)/R_0=1+O(1/R_0)$.
+For the deviation integrate $\partial_x\partial_\xi\Psi-I_3$
+on the chord, with bounded prefactor $M(x-y)/R_0$.
+The height terms have prefactor $\tau/R_0$ multiplying
+first frequency derivatives of $C$. The estimates follow
+from \eqref{eq:op-jets}, since $M/m_*\le C_0$.
+
+Integrate by parts four times on the smooth annular support
+by iterating
+\[
+ B\longmapsto-\mathcal D_e\big(B/(\mathrm i R_0 v_\theta)\big).
+\]
+There are no boundary terms. By \eqref{eq:op-separation} the
+result through five box derivatives costs $C R_0^{-4}|B|_{9,M}$.
+The same holds after division by $W_\lambda$. Substituting the
+actual heights in the phase and amplitude and applying
+\eqref{eq:op-box} and \eqref{eq:op-absorption} proves
+\eqref{eq:op-decay}. No spatial derivative fell on $z_x,z_y$.
+
+Sum \eqref{eq:op-decay} by discrete convolution on the sequence
+of cube $L^2$ norms, since the fourth power is summable in
+three dimensions. This gives the paired estimate on finite
+unions of cubes. Exhaust the output for compactly supported
+inputs and extend by density. On a finite union the output
+restriction of $\mathcal T_\theta[\sigma]$ is Hilbert--Schmidt.
+Its product with its adjoint is the compression of the paired
+kernel with amplitude
+$\sigma(x,z,\xi)\overline{\sigma(y,w,\xi)}$, bounded in
+$|\cdot|_{9,M}$ by $C|\sigma|_{9,M}^2$. Exhaustion gives the
+first estimate of \eqref{eq:op-bounds}.
+
+Finally take $g(\xi)=G(\xi/\lambda)$ in \eqref{eq:op-return}.
+In both amplitudes on the right expand the affine dependence on
+$a$ before the substitutions. In the notation
+$B^{(0)}+\sum_{i=1}^3 a_i B^{(i)}$, the bounds are
+\begin{equation}\label{eq:op-affine}
+ \begin{aligned}
+ |B^{(0)}|_{9,M}&\lesssim (D+\tau)\|G\|_{C^{10}},\\
+ |B^{(i)}|_{9,M}&\lesssim\|G\|_{C^{10}}\qquad(1\le i\le3).
+ \end{aligned}
+\end{equation}
+Use the same determinant expansions as for
+\eqref{eq:op-absorption}, now with frequency derivatives on
+the annulus. The derivative of $g$ supplies $\lambda^{-1}$
+for the column $p_c$ in $B_\alpha$. Thus \eqref{eq:op-small}
+and $M\le\lambda$ give \eqref{eq:op-affine}. Apply the paired
+estimate and then \eqref{eq:op-modulations} to each linear
+term. The integrations in $\alpha$ can first be taken on
+bounded compactly supported tests. This proves the last
+estimate of \eqref{eq:op-bounds}.
+\end{proof}
+
+In particular the comparison uses a smooth profile even when
+one intends to prescribe data in a sharply delimited annulus.
+One can take the profile equal to one there. The product above
+pairs equal signs at equal times. The recovery of both Cauchy
+rows will use the two signs together.

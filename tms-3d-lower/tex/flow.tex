@@ -1,0 +1,925 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{../../tex/krs}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The physical flow of timelike minimal graphs in three space dimensions}}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\title{The physical flow of timelike minimal graphs in three space dimensions}
+\author{}
+\date{26 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We finish the direct local well-posedness argument for height
+order $s>8/3$ on the original graph slices. We also treat
+$s=8/3$ with a weighted trace. A comparison with one fixed
+target controls changes of tangent plane. A separate argument
+on intersections of balls gives quantitative dependence at
+physical speed one, even near the edge of an observation ball.
+The flow is continuous in the sharp interval norms. Tilted
+waves disprove uniform continuity of the state map at a
+fixed positive time on small data balls. Higher regularity
+persists for the full lifetime
+determined by the lower solution.
+\end{abstract}
+
+\section{The Cauchy problem}\label{sec:fl-statement}
+
+Use $X=(\tau,z)\in\mathbb R^{1+3}$, the real height $\phi$,
+$P=d_X\phi=(v,w)$ and $m=\operatorname{diag}(-1,1,1,1)$.
+We solve in distributions
+\begin{equation}\label{eq:fl-graph}
+ \partial_\alpha(Q(P)^{-1/2}m^{\alpha\beta}P_\beta)=0,
+ \qquad Q(P)=1-v^2+|w|^2>0,\qquad
+ (\phi,\partial_\tau\phi)|_0=(\phi_0,\phi_1).
+\end{equation}
+For $\bg=m+P\otimes P$, $H=\bg^{-1}$, the time normal,
+slice metric, lapse and shift satisfy
+\begin{equation}\label{eq:fl-geometry}
+ \begin{aligned}
+ T&=-nH\,d\tau,\qquad g=I_3+w\otimes w,\qquad
+ n=\sqrt{Q/(1+|w|^2)},\\
+ \partial_\tau&=nT+vw/(1+|w|^2),\qquad
+ n\,d\tau\,d\mu_g=\sqrt Q\,d\tau\,dz .
+ \end{aligned}
+\end{equation}
+Thus bounds on $|P|$ and $1/Q$ control all these coefficients
+and $1/n$. Our norms use positive component lengths and
+$d\tau,dz$ throughout.
+
+Let $\mu_j=2^j$, $\mathsf S_j=\chi(-\mathrm i\partial_z/\mu_j)$,
+$\mathsf S_{-1}=0$, $P_j=\mathsf S_j-\mathsf S_{j-1}$,
+$j\ge0$, including the ball. Use the unitary spatial Fourier
+transform and a smooth real even profile equal to one on the
+unit ball and zero outside radius two.
+On a compact interval $J$ define
+\begin{equation}\label{eq:fl-norms}
+ \begin{aligned}
+ d_j^b(V;J)&=\mu_j^b\sup_{\tau\in J}\|P_j V(\tau)\|_2,
+ &\|V\|_{X_b(J)}&=\|(d_j^b(V;J))_j\|_{\ell^2},\\
+ w_j&=(1+j)^{1/2},
+ & Z_J(V)&=\|(w_j d_j^{5/3}(V;J))_j\|_{\ell^6}.
+ \end{aligned}
+\end{equation}
+Write $d_j^b(V),Z(V)$ on a trace. Put
+\begin{equation}\label{eq:fl-mass}
+ \begin{aligned}
+ F_b(d)&=
+ \begin{cases}
+ d^{1/3}/(1+\log_2(1/d))& b=5/3,\\
+ d^{\min(2b-3,1)}& b>5/3 ,
+ \end{cases}
+ \qquad 0<d\le1,\\
+ \mathcal I(V,K)&=\sum_{j\ge0}\mu_j\|P_j V\|_{L^2_K L^\infty_z}^2,\qquad
+ \mathcal M_b(V;J)=\sup_K
+        \left(\frac{\mathcal I(V,K)}{F_b(|K|)}\right)^{1/2}.
+ \end{aligned}
+\end{equation}
+The supremum is over positive length closed subintervals
+$K\subseteq J$ with $|K|\le1$. The mass is a squared norm.
+Keep the supremum in \eqref{eq:fl-norms} inside each sequence norm.
+
+Fix finite $s$ and data with
+\begin{equation}\label{eq:fl-data}
+ \begin{aligned}
+ a&=s-1\ge5/3,\qquad r=\min(a,7/4),\quad
+ \rho=r-3/2,\qquad \Delta=r-5/3,\\
+ &(\phi_0,\phi_1)\in H^s(\mathbb R^3)\times H^a(\mathbb R^3),\qquad
+ G=(\phi_1,\partial_z\phi_0),\qquad Q(G)\ge q_0>0,\\
+ A_r(G)&=\|G\|_{H^r}+1_{\{\Delta=0\}}Z(G)\le M .
+ \end{aligned}
+\end{equation}
+Use the displayed Sobolev topology of the two traces with
+$Z(G)$ added only at equality. Bounds on differences use the
+same norms on differences. All assertions below at $s=8/3$
+include this additional hypothesis on the data.
+
+\begin{lemma}\label{lem:fl-main}
+For \eqref{eq:fl-data} there is a dyadic $R_*>0$ depending
+only on $M,q_0,r$ and the profiles such that on
+$J=[-R/2,R/2]$ for each dyadic $0<R\le R_*$ we have a
+unique solution of \eqref{eq:fl-graph} with the given data,
+$Q(P)\ge3q_0/4$ and
+\begin{equation}\label{eq:fl-flow}
+ \begin{aligned}
+ \phi&\in C(J,H^s)\cap C^1(J,H^a),\qquad
+ P\in C(J,H^a)\cap C^1(J,H^{a-1}),\\
+ \|\phi\|_{X_s(J)}&\lesssim_s\|P_0\phi_0\|_2+D_a,\qquad
+ D_b=\|G\|_{\dot H^b}+R^{-b}\|G\|_2,\\
+ \|P\|_{X_b(J)}+\|\partial_XP\|_{X_{b-1}(J)}
+       &\lesssim_b D_b\qquad(b=r,a),\\
+ \mathcal M_b(P;J)&\lesssim_{M,q_0,r,b}\|G\|_{H^b}
+                               \qquad(b=r,a,\ b>5/3).
+ \end{aligned}
+\end{equation}
+At equality we have in addition
+\begin{equation}\label{eq:fl-equality}
+ Z_J(P)+\mathcal M_{5/3}(P;J)\lesssim_{M,q_0} Z(G).
+\end{equation}
+The solution depends continuously on the data in all these
+norms on a common interval. Uniqueness holds against timelike
+distributional graphs with a positive margin and locally
+essentially bounded $H^{5/3}$ slopes on compact subcylinders
+up to the included faces. Local bounds may depend on the
+subcylinder. No weight or observation bound on these
+competitors is required.
+
+For two constructed solutions with common bounds in
+\eqref{eq:fl-data}, write $W=\phi^1-\phi^0$.
+For $\tau,\sigma\in J$, $d=|\tau-\sigma|$
+and any ball $B_L=B(z_*,L)$ with $L>d$,
+\begin{equation}\label{eq:fl-balls}
+ \begin{aligned}
+ \|d_X W(\tau)\|_{L^2(B_{L-d})}
+    &\lesssim\|d_X W(\sigma)\|_{L^2(B_L)},\\
+ \|W(\tau)-W(\sigma)\|_{L^2(B_{L-d})}
+    &\lesssim d\,\|d_X W(\sigma)\|_{L^2(B_L)} .
+ \end{aligned}
+\end{equation}
+
+The Cauchy map gives a continuous local flow. Higher Sobolev
+regularity of the data persists on the same maximal interval.
+On each compact interval of existence nearby data have a
+common lifespan there and the convergence asserted above.
+At any finite maximal endpoint $\tau_*$,
+\begin{equation}\label{eq:fl-restart}
+ A_r(P(\tau))+\big(\inf_z Q(P(\tau,z))\big)^{-1}
+       \longrightarrow\infty\qquad(\tau\longrightarrow\tau_*).
+\end{equation}
+\end{lemma}
+
+The local comparison constant in \eqref{eq:fl-balls} depends
+only on the bounded plane family and fixed profiles. In
+particular it is uniform in the radii, higher norms, time
+direction and cuts of the balls through the lattice. The
+constant in the energy estimates allows the indicated orders.
+We use \href{assembly.tex}{physical construction, Lemmas 1--4}.
+There the existence, margin, uniqueness, energy and interval
+estimates are proved on the original slices. To obtain the
+two bounds with constants depending on $M,q_0,r$ in
+\eqref{eq:fl-flow}--\eqref{eq:fl-equality}, use that module
+at the common radius and restrict by uniqueness. At equality
+use also $\|G\|_{H^{5/3}}\lesssim Z(G)$ by sequence Hölder
+and $\sum_j w_j^{-3}<\infty$. Below we choose the radius
+with room for comparison and prove the remaining assertions.
+
+\section{Comparing perturbations at different planes}\label{sec:fl-planes}
+
+In unit physical variables $(\sigma,y)$ fix
+$|p|\le A_1$, $Q_p=Q(p)\ge q_1>0$, where $p=(p_{\rm t},p_{\rm sp})$.
+For a compatible perturbation trace $E=(f_1,\partial_y f_0)$
+use the chart
+\begin{equation}\label{eq:fl-chart}
+ \begin{aligned}
+ D_p&=(I_3+p_{\rm sp}p_{\rm sp}^T)^{1/2},\qquad
+ n_p=\sqrt{Q_p}/\det D_p,\qquad
+ \beta_p=p_{\rm t}D_p^{-2}p_{\rm sp},\\
+ (t,x)&=C_p(\sigma,y)=(n_p\sigma,D_p(y+\beta_p\sigma)),\\
+ q(0)&=C_p^{-T}E\circ D_p^{-1},\qquad
+ U(p,E)=C_p^T q\circ C_p .
+ \end{aligned}
+\end{equation}
+Here $q$ is the perturbation gradient given by
+\href{completion.tex}{strong completion, Lemma 1} on $[-1,1]$.
+Write $\mathcal U_p(\sigma)E=U(p,E)(\sigma)$.
+The full physical slope is $p+U$.
+The matrices and their inverses are uniformly bounded,
+$dt=n_p\,d\sigma$, $0<c\le n_p\le1$, $dx=\det D_p\,dy$,
+and the chart volume is $\sqrt{Q(p+U)/Q_p}\,dt\,dx$.
+Translation preserves the slice norms. The relation
+$\xi_y=D_p^T\xi_x$ and uniform kernel bounds give finite
+overlap of spatial blocks in both directions, including the ball.
+
+Set $\epsilon_r=\Delta^{3/4}$ for $\Delta>0$ and $\epsilon_r=1$
+at equality. By the two chart maps and Lemmas 1 and 2 of
+strong completion, for some $c_*>0$, $C_*\ge1$ the condition
+$A_r(E)\le c_*\epsilon_r$ gives
+\begin{equation}\label{eq:fl-room}
+ \begin{aligned}
+ \sup_{|\sigma|\le1} A_r(\mathcal U_p(\sigma)E)&\le C_* A_r(E),\\
+ \sup_{|\sigma|\le1}\|\mathcal U_p(\sigma)E-
+               \mathcal U_p(\sigma)E'\|_2&\le C_*\|E-E'\|_2 .
+ \end{aligned}
+\end{equation}
+The second line uses two admissible traces on the same plane.
+The ball comparison there, labeled eq:lim-balls, is available
+for any two such traces, even on different planes. Use the
+completion at lower order $r$ throughout. The threshold fits
+the strict one $c\sqrt\Delta$ there. Choose $c_*$ also for
+the margin and the smallness requirements of that comparison.
+Time origins may be translated, using $C_p(\sigma-\sigma_0,y)$
+at a restart from $\sigma_0$.
+
+We record one consequence at arbitrary orders. For any $b>-1$
+and integer $N>\max(b,0)$, write $v_*=q(0)$. If $v_*\in H^b$,
+\begin{equation}\label{eq:fl-envelope}
+ d_j^b(q;[-1,1])^2\lesssim_N
+ \sum_{l\ge0} 2^{-2(N-b)(j-l)_+-2(1+b)(l-j)_+}d_l^b(v_*)^2 .
+\end{equation}
+Indeed \href{comparison.tex}{smooth comparison, Lemma 3}
+has a single lower threshold for every order. Approximate the
+trace at the lower order by the smooth cutoffs of
+\href{completion.tex}{strong completion, Section 3}.
+They converge also in $H^b$ and preserve compatibility.
+Pass on each output by strong convergence in $C L^2$.
+In particular $b=1$, $N=2$ gives exponents $2,4$.
+Summing in $j$ and undoing the chart yields
+\begin{equation}\label{eq:fl-one}
+ \sup_{|\sigma|\le1}\|U(p,E)(\sigma)\|_{H^1_y}\lesssim\|E\|_{H^1_y}.
+\end{equation}
+
+\begin{lemma}\label{lem:fl-planes}
+Let both planes belong to the stated family and
+$C_*^2\max(A_r(E),A_r(E'))\le c_*\epsilon_r$. For
+$|\sigma|\le1/2$ one has
+\begin{equation}\label{eq:fl-change}
+ \|U(p',E')(\sigma)-U(p,E)(\sigma)\|_2
+ \lesssim\|E'-E\|_2+|\sigma|\,|p'-p|\,\|E\|_{H^1}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By \href{local.tex}{physical cones, Lemma 1}, or by
+passing the solved equation from the smooth approximants,
+\begin{equation}\label{eq:fl-solved}
+ \begin{aligned}
+ \partial_\sigma U&=\mathsf A^i(p+U)\partial_i U,\\
+ \mathsf A^i(v,w)&=
+ \begin{pmatrix}
+  2vw_i/(1+|w|^2)&(Q\,\delta^{ij}-w_i w_j)/(1+|w|^2)\\
+  \delta_l^i&0
+ \end{pmatrix}.
+ \end{aligned}
+\end{equation}
+In fact $H=m^{-1}-P^\sharp\otimes P^\sharp/Q$ with flat
+raising, and the first row is $(-2H^{0i},-H^{ij})/H^{00}$.
+The lower three rows express the mixed curls. The perturbation
+is $C^1$ in time into $L^2$ by the chart and strong completion.
+The coefficient formula extends smoothly to bounded sets even
+if the line between two slopes leaves the timelike region.
+
+Fix an end time $t_*\in[-1/2,1/2]$. Use the path
+$U(s)=U(p,E)(s)$ as perturbation data on plane $p'$ for
+$s$ between zero and $t_*$. Its defect there is
+\begin{equation}\label{eq:fl-defect}
+ f(s)=\big(\mathsf A^i(p+U(s))-\mathsf A^i(p'+U(s))\big)
+                \partial_i U(s),\qquad
+ \|f(s)\|_2\lesssim |p'-p|\,\|E\|_{H^1}.
+\end{equation}
+Only the first row contributes, by \eqref{eq:fl-solved}
+and \eqref{eq:fl-one}. The spatial trace stays compatible,
+and \eqref{eq:fl-room} makes both it and one further restart
+admissible on plane $p'$.
+
+Set $Y(s)=\mathcal U_{p'}(t_*-s)U(s)$.
+For $s,s+h$ on the segment, let $V(h)=\mathcal U_{p'}(h)U(s)$.
+Then
+\[
+ Y(s)=\mathcal U_{p'}(t_*-s-h)V(h).
+\]
+Indeed the two genuine solutions agree at $s+h$ and hence
+on the common interval by \href{local.tex}{physical cones, Lemma 7}
+on arbitrary balls. This applies also when $h$ points away
+from the target. Each solution meets the local reference
+condition by the slice bounds, smooth cutoff multiplication
+and the strict embedding into the weighted space when
+$\Delta>0$. The affine part is smooth on compact sets.
+Time durations are at most one.
+Apply \eqref{eq:fl-room} once and differentiate only the two
+curves at their common starting value to obtain
+\begin{equation}\label{eq:fl-increment}
+ \|Y(s+h)-Y(s)\|_2\le C_*\|U(s+h)-V(h)\|_2
+          \le C_* |h|\,\|f(s)\|_2+o_s(|h|).
+\end{equation}
+This is the argument of
+\href{uniqueness.tex}{uniqueness on one plane, Section 6}
+applied directly to the completed solutions.
+
+In particular $Y$ is continuous. Parametrize from zero toward
+$t_*$ by elapsed time $b$. Subtract $(C_*\sup\|f\|_2+\eta)b$
+from $\|Y(s)-Y(0)\|_2$ for $\eta>0$. A positive final value
+would force a minimum before the end, contrary to the strictly
+negative upper right derivative from \eqref{eq:fl-increment}.
+Let $\eta$ decrease to zero. This bounds
+$\|U(t_*)-\mathcal U_{p'}(t_*)E\|_2$ by
+$C_* |t_*|\sup\|f\|_2$. Comparing $E$ to $E'$ on $p'$
+gives \eqref{eq:fl-change}. Taking the global $L^2$ norm
+of the difference of full slopes would include an infinite
+constant term for $p'\ne p$.
+\end{proof}
+
+\section{Uniform frequency tails on short intervals}\label{sec:fl-tail}
+
+We will need both changes of plane and higher orders with
+the lower threshold held fixed. Let $I=[-1/2,1/2]$.
+
+\begin{lemma}\label{lem:fl-tail}
+Under Lemma 2, suppose $p^n\to p$ and $E^n\to E$ in $H^b$,
+$b\ge r$, with convergence also in $Z$ when $r=5/3$.
+Set $U^n=U(p^n,E^n)$. Then on $I$
+\begin{equation}\label{eq:fl-cell}
+ \|U^n-U\|_{X_b}+
+ \|\partial_{\sigma,y}(U^n-U)\|_{X_{b-1}}+
+ \mathcal M_b(U^n-U;I)\longrightarrow0 .
+\end{equation}
+At $r=5/3$ there is also convergence in $Z_I$.
+The lower index stays fixed even if $b>r$.
+At $b>5/3$ the individual bound is
+$\mathcal M_b(U;I)\lesssim_b\|E\|_{H^b}$.
+\end{lemma}
+
+\begin{proof}
+The tails of $d_l^b(v_*)$ vanish uniformly in $\ell^2$
+along the family by \eqref{eq:fl-chart}. In
+\eqref{eq:fl-envelope} for $j\ge J_0$, inputs $l<J_0/2$
+cost an exponentially small tail. On the remaining inputs
+use the whole summable kernel. At equality one may multiply
+the squared order $5/3$ estimate by $w_j^2$ and use
+$w_j^2/w_l^2\le1+|j-l|$, then apply convolution on $\ell^3$.
+The derivative estimate of strong completion, Section 2.1,
+for an integer $N>b$ reads
+\begin{equation}\label{eq:fl-time}
+ d_j^{b-1}(\partial_t q)
+ \lesssim_N\sum_l
+ 2^{-(N+1-b)(j-l)_+-(b-1)(l-j)_+}d_l^b(q) .
+\end{equation}
+Here the time interval is $[-1,1]$. The telescoping proof
+uses the uniform small slope and one differentiated input
+block. Its two kernel powers are positive for the present
+$b$, and all high inputs into the ball are included.
+It applies directly to the limit because the solved right
+side of the truncated slope converges in $C L^2$ by
+uniform spatial convergence and strong $C H^1$ convergence.
+Spatial derivatives use the block support. In physical time
+the derivative is $C_p^T(n_p\partial_t+D_p\beta_p\cdot\partial_x)q$
+composed with the chart. Thus the same uniform tails hold
+on $I$. By \eqref{eq:fl-change} each fixed physical block
+converges in $C L^2$. This gives convergence in $X_b$ and
+hence in $C H^1$ and uniformly in space and time. Now
+\eqref{eq:fl-solved} gives convergence of the time row in
+$C L^2$. Together with the derivative tails this proves
+the first two assertions and gives the corresponding
+continuous representatives. The weighted tails give the
+assertion about $Z_I$.
+
+\textbf{Uniformity in the interval.}
+We give the relevant estimates in chart variables, with
+$K$ in one closed half, $h=|K|$, $X=\mathcal I(q,K)$ and
+$X_j=\mu_j\|P_jq\|_{L^2_K L^\infty_x}^2$.
+We use the block inequalities of
+\href{completion.tex}{strong completion, Sections 2.2 and 5}
+first on smooth approximants at the fixed lower threshold.
+The margin and $X\le1$ hold on both halves. The bounds
+below pass at every fixed $K$ by block convergence and
+finite sums followed by monotone convergence. The approximating
+traces can be chosen with the same uniform tails by spatial
+cutoff in frequency.
+
+For $b=5/3$ set
+\[
+ C_j^2=\sum_l2^{-|l-j|/4}d_l^{5/3}(v_*)^2,\qquad
+ z_j=w_j C_j,\qquad \ell(h)=1+\log_2(1/h).
+\]
+For any set of outputs $D$ the display eq:lim-tail there gives
+\begin{equation}\label{eq:fl-weight}
+ \begin{aligned}
+ \frac{\sum_{j\in D}X_j}{F_{5/3}(h)}
+ &\lesssim \sum_{j\in D}
+  \frac{\ell(h)(\mu_j h)^{-1/3}\log(1+\mu_j h)}{1+j}\,z_j^2\\
+ &\quad+\ell(h)h^{2/9}(h^{-1/3}X)^{2/3}
+                              \|z\|_{\ell^6(D)}^2
+ \lesssim \|z\|_{\ell^6(D)}^2 .
+ \end{aligned}
+\end{equation}
+Indeed the first coefficient is bounded by
+$C(1+|j-\log_2(1/h)|)^2 2^{-|j-\log_2(1/h)|/3}$.
+For the second use eq:lim-mass there and
+$\sup_h \ell(h)h^{2/9}<\infty$. The $\ell^6$ tails of
+$z$ are uniformly small by the same weighted convolution
+as for \eqref{eq:fl-envelope}.
+
+For $5/3<b<2$ let $\theta_b=2b-3$ and
+\begin{equation}\label{eq:fl-higher}
+ \begin{aligned}
+ B_l&=\mu_l\sup_{[-1,1]}\|P_l q\|_2+
+                 \sum_\alpha\sup_{[-1,1]}\|P_l\partial_\alpha q\|_2,\\
+ C'_j&=\mu_j^{b-1}\sum_l\min(1,\mu_l/\mu_j)B_l .
+ \end{aligned}
+\end{equation}
+On the input $\mu_l^{b-1}B_l$ the exponents of decay
+are $2-b$ for $l\le j$ and $b-1$ for $l>j$. Thus
+$\|C'\|_{\ell^2}\lesssim_b\|v_*\|_{H^b}$ with uniform tails.
+In eq:lim-block of strong completion, the product of
+$\mu_j^{-(2r-3)}$ and the squared order $r-1$ envelope
+is $\mu_j$ times the square of the unweighted sum there.
+It is at most $\mu_j^{-\theta_b}(C'_j)^2$. By
+\href{counting.tex}{interval counting, Lemma 1} at weight
+$1/2$, $N_j\lesssim1+(\mu_j h)^{1/3}$. Therefore at $y=\mu_j h$,
+\begin{equation}\label{eq:fl-count}
+ h^{-\theta_b} X_j
+  \lesssim y^{-\theta_b}(1+y^{1/3})\log(1+y)(C'_j)^2
+  \lesssim_b (C'_j)^2 .
+\end{equation}
+Here $1/3<\theta_b<1$. For the ball use $X_0\lesssim h B_0^2$.
+When $b\ge2$, Bernstein gives $X_j\lesssim h\, d_j^2(q;[-1,1])^2$
+where the superscript on $d_j$ denotes order two.
+
+For intervals crossing zero add the two masses. Each time
+factor is increasing. Returning to the physical cell, the
+Jacobian in the squared time norm costs $n_p^{-1}$ and the
+translated block indices differ by a bounded amount.
+Thus all three estimates give uniformly small tails after
+division by $F_b$ on the physical intervals. At fixed indices
+Bernstein gives $C_j |K|\sup_I\|U^n-U\|_2^2$ for the physical
+mass block on $K\subseteq I$, where here $C_j$ is a fixed
+constant. Since $|K|/F_b(|K|)$ is bounded, this proves
+\eqref{eq:fl-cell}. In particular we do not differentiate
+the family of time translations in the plane parameter.
+\end{proof}
+
+\section{From local to global continuity}\label{sec:fl-lattice}
+
+Use the lattice construction of
+\href{assembly.tex}{physical construction, Sections 2--5}.
+Fix a bounded plane family containing the samples
+$p_i=G(Ri)$, $i\in\mathbb Z^3$, with a little room by
+increasing $M$ and decreasing $q_0$ for nearby data.
+For $R=2^{-k}$, $(\sigma,y)=(\tau/R,z/R-i)$,
+let $E_i$ be the compatible perturbation of that module,
+eq:asm-height. It is linear in the data, with
+$p_i+E_i=G(Ri+R\,\cdot)$ on $B_4$. Choose $R_*$ dyadic,
+at most $1/2$, so that
+\begin{equation}\label{eq:fl-scale}
+ C_0 R_*^\rho(M+1)\le c_0\epsilon_r .
+\end{equation}
+Use a sufficiently large $C_0$ for the physical trace bounds
+and a sufficiently small $c_0$ for the construction, Lemma 2
+and Section 5 below. The choices involve only the fixed family
+and profiles. In particular they do not use any order above $r$.
+For $0<R\le R_*$ the cell slopes $p_i+U_i$ with
+$U_i=U(p_i,E_i)$ agree with $P$ on $B_{4-|\sigma|}$
+in the cell. This is Lemma 3 of physical construction.
+
+For $D\subseteq\mathbb Z^3$ let
+\[
+ \mathcal T_R^D V=\sum_{i\in D}\zeta(y)V_i(\sigma,y)
+\]
+with the corresponding $y=z/R-i$ in each term, and the
+smooth partition of unity from that construction supported
+in the translates of $B_2$. Write $\mathcal T_R$ for the
+full sum. Then
+\begin{equation}\label{eq:fl-sum}
+ P=\mathcal T_R(p+U),\qquad
+ \partial_X P=R^{-1}\mathcal T_R(\partial_{\sigma,y} U).
+\end{equation}
+Derivatives of the partition cancel only in the full
+identity. We estimate tails of the second list directly.
+
+Fix $b\ge r$ with $G\in H^b$, and consider data converging in
+the stated topology and also in this slope norm. Use one
+common $R$. By Lemma 2 of physical construction,
+\[
+ \mathcal A_b(D)^2=\sum_{i\in D}(|p_i|^2+\|E_i\|_{H^b}^2)
+      \lesssim_b R^{2b-3}D_b^2 .
+\]
+The same estimate holds on input differences. For $b>a$
+the proof there is unchanged, using any even integer
+$m_0>b$ in eq:asm-kernel, whose two decay exponents are
+$m_0-b,b-3/2$. Thus $\mathcal A_b(D)$ tends to zero uniformly on
+the convergent family when $D=\{i:|i|>A\}$ and $A\to\infty$.
+With $r=5/3$ we have the same conclusion for
+\begin{equation}\label{eq:fl-lists}
+ \begin{aligned}
+ B_k(D)&=w_k\|(p_i)_{i\in D}\|_2+
+ \left\|\left(w_{k+l}
+   \Big(\sum_{i\in D}d_l^{5/3}(E_i)^2\Big)^{1/2}\right)_l\right\|_6,\\
+ T_6(D)&=\sum_{i\in D} Z(E_i)^6 .
+ \end{aligned}
+\end{equation}
+Indeed use eq:asm-shift on differences and then finite
+approximation for the limiting list. The square sum in
+$B_k$ stays inside the sixth power norm.
+
+By Lemma 4 there, using \eqref{eq:fl-envelope},
+\eqref{eq:fl-time} and the chart bounds,
+\begin{equation}\label{eq:fl-spatial}
+ \begin{aligned}
+ &\|\mathcal T_R^D(p+U)\|_{X_b}
+       +R^{-1}\|\mathcal T_R^D(\partial_{\sigma,y}U)\|_{X_{b-1}}
+             \lesssim_b R^{3/2-b}\mathcal A_b(D),\\
+ &Z_J(\mathcal T_R^D(p+U))\lesssim R^{-1/6} B_k(D)
+                                             \qquad(r=5/3).
+ \end{aligned}
+\end{equation}
+This follows from eq:asm-tail and eq:asm-z, with the same
+proof at $b>a$ by summing the positive-order kernels after
+the time supremum. For $K\subseteq J$, put $d=|K|$, $h=d/R$.
+The observations satisfy
+\begin{equation}\label{eq:fl-space-time}
+ \mathcal I(\mathcal T_R^D(p+U),K)\lesssim_b
+ \begin{cases}
+ F_b(h)\,\mathcal A_b(D)^2& b>5/3,\\
+ R^{-1/3}F_b(d) B_k(D)^2 + h T_6(D)& b=5/3 .
+ \end{cases}
+\end{equation}
+For the first line apply eq:asm-interval with Lemma 3 above
+on each cell. Constants have cost proportional to $h$.
+The second is eq:asm-logcell since
+$1+k+\log_2(1/h)=1+\log_2(1/d)$. Dividing by $F_b(d)$
+leaves uniformly vanishing tails at fixed $R$, including
+the last term because $d/F_{5/3}(d)$ is bounded.
+
+On any fixed finite list, apply Lemma 3 at the changing planes.
+The differences of the plane constants tend to zero separately.
+The output estimate eq:asm-out on differences transfers all
+the energy norms in \eqref{eq:fl-spatial}. For the weight use
+$w_j\le w_{k+l}w_{|j-k-l|}$ in its summable kernel and
+$w_{k+l}\le w_k w_l$. For the mass use the same estimate with
+time exponent two, space exponent infinity and block order
+$1/2$. Squaring after summing the kernel gives
+\[
+ \mathcal I(\mathcal T_R^D V,K)
+       \lesssim\sum_{i\in D}\mathcal I(V_i,K/R)
+\]
+for perturbation differences $V_i$, with a separate term
+$C h\sum_{i\in D}|\Delta p_i|^2$ for constant differences.
+In particular
+\[
+ \frac{F_{5/3}(h)}{F_{5/3}(d)}
+ =R^{-1/3}\frac{1+k+\log_2(1/h)}{1+\log_2(1/h)}
+ \le R^{-1/3}(1+k).
+\]
+Thus \eqref{eq:fl-space-time} and the finite list argument
+give convergence in $\mathcal M_b$ on the whole slab.
+
+The same proof gives vanishing frequency tails of the
+normalized mass on the physical slab, uniformly on this family.
+For a finite list and outputs $j\ge N>k$, split the kernel
+in eq:asm-out at $l=(N-k)/2$. Below the split there is
+exponential decay in $N-k$, and above it use the normalized
+input tails in the proof of Lemma 3. For the omitted list
+use \eqref{eq:fl-space-time} on the full output.
+This justifies time translation in the sharp norms on
+common subintervals as well. For finitely many blocks use
+continuity into $L^2$, Bernstein and boundedness of $d/F_b(d)$.
+For the tails each translated interval has its original length.
+
+Finally the height differences satisfy
+\begin{equation}\label{eq:fl-height}
+ \begin{aligned}
+ \sup_J\|P_0 W\|_2 &\le \|P_0 W(0)\|_2+
+                 (R/2)\sup_J\|P_0\partial_\tau W\|_2,\\
+ \mu_j\sup_J\|P_j W\|_2&\le 2\sup_J\|P_j\partial_z W\|_2\qquad(j\ge1).
+ \end{aligned}
+\end{equation}
+Use also $\partial_\tau W=P_{\rm t}^1-P_{\rm t}^0$.
+This proves the continuity assertions of Lemma 1 on $J$.
+Indeed $X_b$ dominates the uniform $H^b$ norm and the
+derivative list gives the time derivative. The weighted
+trace itself is continuous in time by finite blocks and
+the summable tails of $Z_J$. For a single solution with
+additional data regularity $H^{b+1}\times H^b$, the preceding
+estimates and \eqref{eq:fl-height} applied to the solution
+give the higher bounds and strong time regularity as well.
+At each fixed block time continuity follows from the lower
+regularity, and the higher tails justify passage in the
+full norms. This argument preserves the original lower
+order $r$ in \eqref{eq:fl-scale}.
+
+At $r=5/3$ ordinary Sobolev convergence with uniformly
+bounded $Z(G)$ still gives convergence in the unweighted
+slice and derivative norms of \eqref{eq:fl-flow}, and
+in $X_s$ for the height. Indeed those arguments use the
+bound for the common threshold, then only the ordinary
+input tails and \eqref{eq:fl-change}. The sharper conclusions
+\eqref{eq:fl-equality} on differences can fail under these
+weaker convergence assumptions, as shown in Section 6.
+
+\section{Arbitrary shrinking balls}\label{sec:fl-balls}
+
+We prove \eqref{eq:fl-balls} for the two constructed solutions.
+For the moment use only the first inequality. Write $e=d/R\le1$,
+and rescale the given observation balls in cell $i$ to $B,B^-$,
+with radii differing by $e$. Use $B_c(0)$ for unit cell balls
+of radius $c$. In each cell where $B^-\cap B_2(0)$ is nonempty
+set
+\[
+ \Omega=B\cap B_{13/4}(0),\qquad
+ a_0=\sigma/R,\qquad a_1=\tau/R .
+\]
+The intersection has positive volume. At either time the
+unit slopes on $B_{13/4}(0)$ are $p^b+U^b$, $b=0,1$, where
+the superscript here labels the solution in the cell. In
+fact $4-|a_j|\ge7/2$ at both times. The desired output in
+this cell is on $B^-\cap B_2(0)$.
+
+Choose a smooth cutoff $\eta$ supported in $B_{13/4}(0)$
+and equal to one near $\overline B_3(0)$. Put
+$\delta=c_1\epsilon_r$ with $c_1$ small for this cutoff
+and the plane family. Reduce $c_0$ in \eqref{eq:fl-scale}
+after choosing $c_1$, so that
+\begin{equation}\label{eq:fl-small}
+ \sup_{I} A_r(U^b)\le C_*c_0\epsilon_r,\qquad
+ \sup_{I\times\mathbb R^3}|U^b|\le\delta/4
+\end{equation}
+by the trace bound, \eqref{eq:fl-room} and embedding,
+increasing $C_0$ in \eqref{eq:fl-scale} if needed.
+
+If $|p^1-p^0|\ge\delta$, the full difference at either
+time has pointwise norm between $|p^1-p^0|/2$ and
+$3|p^1-p^0|/2$ on the cell ball. The target set lies in
+$\Omega$. The target norm is therefore at most three times
+the starting norm on $\Omega$. This includes tilted affine
+pairs, for which the difference stays exactly constant.
+
+For $|p^1-p^0|<\delta$, subtract the common plane $p^0$
+at the starting face. Let $h_b$ denote the corresponding
+unit height there, using the physical height divided by $R$,
+and $v_b$ the corresponding unit velocity. Thus
+\[
+ (v_b,\partial_y h_b)=p^b-p^0+U^b(a_0)
+                    \quad\text{on }B_{13/4}(0).
+\]
+On plane $p^0$ launch two perturbations with data
+\begin{equation}\label{eq:fl-cut}
+ (\eta(h_b-\langle h_b\rangle_\Omega),\eta v_b),\qquad
+ \langle h\rangle_\Omega=|\Omega|^{-1}\int_\Omega h(y)\,dy .
+\end{equation}
+These are compatible. Their slope norms $A_r$ are bounded by
+$C_\eta(\delta+C_*c_0\epsilon_r)$ independently of $\Omega$.
+To check this, multiply the displayed slope by $\eta$, using
+the summable kernel for a smooth compact multiplier from
+\href{assembly.tex}{physical construction, Section 2}.
+For $(\partial_y\eta)(h_b-\langle h_b\rangle_\Omega)$
+use $H^2$, which controls both $H^r$ and $Z$ by the
+positive gap $2-r$. The zero order factor is bounded
+by $(13/2)\|\partial_y h_b\|_{L^\infty(B_{13/4}(0))}$,
+and its first two derivatives in $L^2$ are controlled by
+the local $H^1$ gradient norm. Thus the launch threshold
+$c_*\epsilon_r$ holds by our choices of $c_1,c_0$.
+
+For $H_*=h_1-h_0$, convexity gives the uniform estimate
+\begin{equation}\label{eq:fl-thin}
+ \int_\Omega |H_*-\langle H_*\rangle_\Omega|^2
+ \le (\operatorname{diam}\Omega)^2
+       \int_0^{1/2}(1-\theta)^{-3}\,d\theta
+       \int_\Omega|\partial_y H_*|^2 .
+\end{equation}
+In the variance identity divide the double integral of
+$|H_*(x)-H_*(y)|^2$ by $2|\Omega|$. Integrate the gradient
+on the segment and use Cauchy--Schwarz. Exchange endpoints
+on the second half. For $\theta\le1/2$ change $x$ to
+$(1-\theta)x+\theta y$, with Jacobian $(1-\theta)^3$.
+The new point remains in $\Omega$ and the other integration
+cancels $|\Omega|^{-1}$. No inradius occurs.
+
+Consequently the difference of the two new full slopes on
+all of $B$ at launch has $L^2$ norm controlled by that of
+the original difference on $\Omega$. The derivative of
+$\eta$ uses \eqref{eq:fl-thin}, and the auxiliary difference
+vanishes outside the support of the cutoff. Apply
+\href{completion.tex}{strong completion, Lemma 2} to the
+two launches on $B$ in unit physical coordinates, for
+signed time $a_1-a_0$. This gives the desired bound on $B^-$
+for the auxiliary difference. By
+\href{local.tex}{physical cones, Lemma 7}, each auxiliary
+slope agrees with its original on $B_{3-e}(0)$ at the
+target, since they agree on $B_3(0)$ at launch.
+Indeed the slopes satisfy the local hypotheses as in
+Lemma 2 above. A constant change in the height is harmless.
+Since $e\le1$, this identifies the desired output.
+
+Restore $R^{3/2}$ in both norms, square and add the
+inequalities. The balls of radius $2R$ cover the target.
+Those of radius $13R/4$ have bounded overlap in the given
+starting ball after intersection. This proves the first
+line of \eqref{eq:fl-balls}. For the second, integrate the
+difference of velocities at the same physical points in
+$B_{L-d}$, which lies inside all intermediate shrinking balls.
+The case $d=0$ is immediate. Exhaustion in $L$ gives global
+$L^2$ stability of the slopes. Propagation of equality for
+a general competitor uses the larger class in Lemma 1.
+The quantitative bound proved here uses two constructed
+solutions.
+
+A covering by strictly smaller balls inside the observation
+ball would not by itself prove this result. If $0<d<L$,
+a family with bounded overlap and radii in $(d,L)$ inside
+$B_L$ is finite by volume. Each contracted ball can touch
+the boundary sphere of $B_{L-d}$ in at most one point.
+Thus a portion of the target near the boundary can be missed.
+The estimate \eqref{eq:fl-thin} avoids this loss.
+
+\section{Two tests of the topology}\label{sec:fl-tests}
+
+\subsection{Ordinary convergence at equality}\label{sec:fl-pulse}
+
+Take $\phi_0=0$, $\lambda=2^j$ and
+\[
+ \phi_1(z)=\frac{\delta}{w_j}\lambda^{-1/6}\psi(\lambda z)
+\]
+with $\psi$ real Schwartz of annular Fourier support and
+nonzero projected value at zero as in
+\href{assembly.tex}{physical construction, Section 7.2}.
+For small fixed $\delta$ the margin and the weighted bound
+are uniform. These data converge to zero in ordinary
+$H^{8/3}\times H^{5/3}$, while $Z(G)\simeq\delta$.
+On the common slab the exact graphs there have, for
+$d=c/\lambda$ and large $j$,
+\[
+ \mathcal I(P,[0,d])\gtrsim d^{1/3}\delta^2/(1+j).
+\]
+Thus $\mathcal M_{5/3}$ stays bounded below, as does $Z_J$
+already at the initial face. This test concerns continuity
+in the stated sharp norms.
+
+\subsection{A change of tilt}\label{sec:fl-tilt}
+
+We give a local exact test of the derivative in
+\eqref{eq:fl-change} and of uniform continuity of the
+physical flow. Take a family containing the two planes
+$p_c=(0,c,0,0)$, $p_{c'}$ with small fixed $c>0$ and
+$c'=c+\lambda^{-1}$, $\lambda=2^j$. Define
+\begin{equation}\label{eq:fl-tilt}
+ \begin{aligned}
+ v_c&=(1+c^2)^{-1/2},\qquad \theta=y_1-v_c\sigma,\qquad
+ \delta_j=\begin{cases}
+  \delta/w_j & a=5/3,\\
+  \delta & a>5/3,
+ \end{cases}\\
+ \Phi_c(\sigma,y)&=c y_1+f(\theta),\qquad
+ f(\theta)=\delta_j\lambda^{-a-1}\sin(\lambda\theta).
+ \end{aligned}
+\end{equation}
+Here $m^{-1}(d\theta,d\theta)=c^2/(1+c^2)$ and
+$m^{-1}(p_c,d\theta)=c$. Consequently for $P=d\Phi_c$,
+\[
+ Q(P)=(1+c^2)(1+c f'/(1+c^2))^2,\qquad
+ Q(P)m^{-1}(d\theta,d\theta)-m^{-1}(P,d\theta)^2=0 .
+\]
+As $\partial P=f'' d\theta\otimes d\theta$, the graph
+satisfies \eqref{eq:fl-graph} with uniform margin for small
+$\delta$. The same holds at $c'$.
+
+First multiply only the perturbation height and velocity
+traces by a fixed smooth cutoff equal to one on $B_3$ and
+supported in $B_4$. Write $E_c,E_{c'}$ for the resulting
+perturbation slopes. For any $0\le b\le a$,
+\begin{equation}\label{eq:fl-tilt-data}
+ \|E_c\|_{H^b}\lesssim_b\delta_j\lambda^{b-a},\qquad
+ \|E_{c'}-E_c\|_2\lesssim\delta_j\lambda^{-a-1}.
+\end{equation}
+Only the velocity differs, through the factor $v_c$.
+For a smooth compact cutoff times $\exp(\pm\mathrm i\lambda y_1)$
+the Fourier transform is a translate of a Schwartz function.
+On blocks with $|l-j|\le3$ use its bounded $L^2$ norm.
+Otherwise the frequency distance is at least a fixed
+multiple of $\max(\mu_l,\lambda)$, giving arbitrary powers
+of decay after paying $\mu_l^{3/2}$ for volume. This proves
+\eqref{eq:fl-tilt-data} including the derivative on the
+cutoff. It also gives $Z(E_c)\lesssim\delta$ at equality
+and the same with an extra $\lambda^{-1}$ for the difference.
+Take $\delta$ sufficiently small for both launches.
+
+At any fixed $0<d\le1/2$ the waves agree with these solutions
+on $B_2$ by physical cone uniqueness. After subtracting
+their own planes the first spatial components differ there by
+\begin{equation}\label{eq:fl-shift}
+ \delta_j\lambda^{-a}
+ \big(\cos(\lambda(y_1-v_{c'}d))-\cos(\lambda(y_1-v_cd))\big).
+\end{equation}
+Since $\lambda(v_{c'}-v_c)d\to-cd(1+c^2)^{-3/2}$, the
+$L^2(B_1)$ norm is at least $c_d\delta_j\lambda^{-a}$
+for large $j$, with $c_d>0$ depending also on $c$.
+Indeed the squared sine in the difference formula averages
+to $1/2$ on the ball by integration in $y_1$. Thus no
+$H^b$, $b<1$, can replace $H^1$ in \eqref{eq:fl-change}
+uniformly over this family. It suffices to exclude $0\le b<1$.
+Even identical perturbation data suffice by \eqref{eq:fl-room}
+at plane $p_{c'}$ and the second estimate in
+\eqref{eq:fl-tilt-data}.
+
+Next multiply the full data by the same cutoff in the
+original physical coordinates. For small $c,\delta$ and
+large $j$ both states lie in any prescribed small ball
+about zero in the data topology and have $Q\ge1/2$.
+Their distance tends to zero by the cutoff estimates above
+and the $O(\lambda^{-1})$ change of the affine height.
+Fix a positive time $d$ in the common slab, $d\le1/2$.
+The full solutions still agree with the respective exact
+waves on $B_2$. Project the first spatial component of
+their difference at $j$ and restrict to $B_1$.
+The multiplier kills the constant and equals one at
+$\pm\lambda(1,0,0)$. The error from replacing the solutions
+by the explicit waves outside $B_2$ is $O_N(\lambda^{-N})$
+for every $N$ by the spatial kernel tail and the uniform
+slope bounds. Thus the projected difference has the lower
+bound just proved. Multiplication by $\lambda^a$ in the
+strict case and by $w_j\lambda^{5/3}$ at equality gives
+a positive lower bound independent of $j$. This disproves
+uniform continuity of the time-$d$ state map on small
+balls in the respective topologies, consistently with
+continuity at each datum.
+
+The interval norm alone has a different behavior at high
+orders. For $b>2$ in the range of propagated orders put
+$A=\sum_{i=0}^1\|P^i\|_{X_b(J)}$. By exhaustion in
+\eqref{eq:fl-balls} and Bernstein, for each integer $N\ge0$,
+\begin{equation}\label{eq:fl-split}
+ \mathcal M_b(P^1-P^0;J)^2\lesssim
+  2^{4N}\|G^1-G^0\|_2^2 + 2^{-2(b-2)N}A^2 .
+\end{equation}
+Indeed division by $|K|$ leaves a bound by the sum of
+the squared order two blocks. Below $N$ use the global
+$L^2$ bound in each block and sum the geometric series.
+At and above $N$ retain the full squared order $b$ sum.
+Hence this observation alone is uniformly continuous on
+bounded data sets at order $b+1,b$ with a common margin
+on a fixed common local slab.
+
+\section{Restart and maximal interval}\label{sec:fl-maximal}
+
+Take the state $(\phi,\partial_\tau\phi)$ with the topology
+of \eqref{eq:fl-data}. The uniform timelike condition is
+open by $H^r\subset C_0$. Each solution constructed on
+a common slab is continuous with values in this state space,
+including the weight when present. The state at every time
+therefore supplies new data. Translation in time preserves
+\eqref{eq:fl-graph}. By the uniqueness of physical construction,
+translated solutions agree on the intersection containing
+the new initial time. This gives the flow law for positive
+and negative time differences. In joining two intervals
+one can use an open overlap, or join at a face using
+continuity of the slope, hence of the flux, and equality
+of the heights. The boundary terms then cancel in the weak
+equation.
+
+Continuing the compatible local flows gives a unique
+maximal open interval containing zero. For any compact
+subinterval include the segment back to zero. On this
+larger compact interval the state path has bounded $A_r$
+and a common positive lower bound for the margin.
+Indeed $P$ is continuous into $C_0$ and the infimum
+of $Q(P)$ is continuous. Enlarge the norm bound and
+decrease the margin bound strictly. A finite mesh in
+both directions with steps shorter than half the common
+radius now suffices. Apply Section 4 inductively at
+the mesh points. Convergence of the states at one point
+puts nearby data in the enlarged range there and gives
+convergence on the next step, including its other face.
+For each $X_b$ or $Z_J$ norm a finite sum of the step
+norms bounds the total norm. For an observation interval
+sum its masses over the mesh pieces. Each denominator
+$F_b$ at the smaller length is at most the one for the
+entire interval. This proves continuous dependence in
+all the asserted norms on the compact interval. Evaluation
+is jointly continuous in time and data by uniform convergence
+and time continuity. The flow domain is open, by first
+taking a slightly larger compact interval.
+
+For data of order $b+1,b$ with $b>a$, use Section 4 at
+that order through the same mesh with the original lower
+threshold. No new smallness at $\min(b,7/4)$ was used.
+Conversely higher regularity gives the lower topology,
+including the lower weight if $r=5/3$, by the exponential
+gap in block order. Uniqueness identifies the two solutions,
+so their maximal intervals coincide. For data belonging
+to every Sobolev order this gives a smooth solution.
+Indeed spatial derivatives of all orders are continuous
+by embedding, and \eqref{eq:fl-solved} in physical
+coordinates successively recovers every time derivative
+by the product and chain rules. We make no assertion of
+all-order Sobolev bounds for data smooth only locally.
+
+If \eqref{eq:fl-restart} failed at a finite endpoint,
+some sequence tending to that endpoint would have
+bounded lower slope norm and a common positive margin.
+At each of these times the full state is admissible.
+The same strictly positive radius works for all these
+restarts, regardless of the height ball and higher norms
+along the sequence. A restart sufficiently close to the
+endpoint extends the solution across it, contradicting
+maximality. This completes Lemma 1.
+
+\section{Scope of the conclusion}\label{sec:fl-scope}
+
+The proof uses the reviewed single-plane estimates and
+physical construction. Its conclusion above $8/3$ uses
+ordinary Sobolev data. At equality the preceding argument
+does not give construction for general unweighted data.
+For example, the right hand side of \eqref{eq:fl-weight}
+uses a sixth power sum of weighted input blocks. The
+unweighted square sum alone cannot control it, as a
+single high block shows. A separate question at $r=5/3$
+is whether small unweighted traces on a normalized graph
+give, uniformly on the smooth approximants,
+\[
+ \mathcal I(q,K)\ \stackrel{?}{\lesssim}\
+              |K|^{1/3}\|q(0)\|_{H^{5/3}}^2 .
+\]
+The test in Section 6.1 concerns a stronger logarithmic
+rate and leaves this question open.
+
+\end{document}

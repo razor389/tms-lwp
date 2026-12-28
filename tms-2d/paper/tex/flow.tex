@@ -1,0 +1,182 @@
+\section{Completion of the flow near a plane}\label{sec:flow}
+
+We now combine Proposition~\ref{prop:jacobi} with
+Proposition~\ref{prop:smooth}, using the estimates of
+Propositions~\ref{prop:slope} and~\ref{prop:forms}.
+Here smooth solutions always mean smooth Sobolev perturbations
+on full spatial slices. We compare
+solutions whose slopes are small in $H^{4/3}$ on the overlap.
+Work on a sufficiently small open ball of data in $\cH^{7/3}$. By
+Proposition~\ref{prop:slope} on the two halves, all smooth
+solutions have slopes in a common small convex neighborhood
+of zero with small $H^{4/3}$ norms. We take the radius small
+enough for Proposition~\ref{prop:jacobi} to apply from any
+trace on any subinterval of length at most one.
+
+\subsection{Comparing smooth solutions}\label{sec:segment}
+For smooth data $D,\widetilde D$ we claim
+\begin{equation}\label{eq:comparison}
+  \sup_I\|F[t]-\widetilde F[t]\|_{\cH^1}
+       \lesssim\|D-\widetilde D\|_{\cH^1}.
+\end{equation}
+The only uniform comparison will be at this lower order.
+
+Consider first any two smooth solutions in the indicated
+small slope neighborhood. Write $z=\widetilde F-F$,
+$q=dF$, $r=dz$ and let $K\ge1$ bound the sum of their
+slope $H^3$ norms. Subtract the exact currents and use
+\eqref{eq:linear}. On the first graph we obtain
+\[
+ P_Vz=-\partial_\alpha R^\alpha,\qquad
+ R=\int_0^1(1-\theta)D^2\mathcal C(q+\theta r)[r,r]\,d\theta .
+\]
+Since $|r|$ is bounded, differentiating gives
+$|\partial R|\lesssim |r||\partial r|+|r|^2|\partial q|$. Choose a starting
+time $s$ and put $U(t)=\sup_{\tau\ \text{between }s\text{ and }t}
+\|z[\tau]\|_{\cH^1}$, where $|t-s|\le1$.
+Throughout this interval,
+\begin{equation}\label{eq:interp}
+ \|r\|_\infty+\|\partial r\|_2\lesssim K^{1/3}U(t)^{2/3}.
+\end{equation}
+Indeed splitting Fourier inversion at radius $L$ costs
+$C(LU(t)+L^{-2}K)$, optimized at $L=(K/U(t))^{1/3}$
+when $U(t)>0$. Spatial derivatives satisfy the same bound
+in $L^2$ by Fourier interpolation. For the time row use
+\eqref{eq:solved} on both solutions to get
+\[
+ \|\partial_t r\|_2\lesssim\|\partial_x r\|_2+
+                  \|r\|_\infty\|\partial_x q\|_2 .
+\]
+The case $U(t)=0$ follows directly from the same equation.
+Combining \eqref{eq:dq}, \eqref{eq:interp} and \eqref{eq:forced}
+on the interval gives, for some uniform $C\ge1$,
+\begin{equation}\label{eq:segment}
+ U(t)\le C D_0+C K^{2/3}U(t)^{4/3},\qquad
+                   D_0=\|z[s]\|_{\cH^1}.
+\end{equation}
+For $D_0=0$, continuity from $s$ excludes every positive
+value below $(CK^{2/3})^{-3}$ and hence every positive value.
+This proves smooth uniqueness on overlaps by iteration.
+If $D_0>0$ is small enough that
+$CK^{2/3}(2CD_0)^{1/3}\le1/4$, at a first value $2CD_0$
+the right side would be at most $3CD_0/2$. Thus
+$U(t)\le2CD_0$ in either direction.
+
+For the straight segment between the two given smooth data,
+\eqref{eq:high} provides one finite $K$ for every pair on
+the segment. Subdivide into enough equal parts to meet the
+last strict improvement with $s=0$. Sum the estimates for
+adjacent solutions on both halves. The sum of the initial
+distances is exactly the original distance. This proves
+\eqref{eq:comparison} with a constant independent of $K$.
+
+\subsection{One truncation per output}\label{sec:limit}
+Energy convergence by itself does not give convergence in
+the data topology. At each output we choose which part of
+the input to treat by comparison and which to treat by
+\eqref{eq:high}. Put $\alpha=4/3$ and
+$a_i=\mu_i^\alpha\|P_i q[D]\|_2$. For smooth data,
+\begin{equation}\label{eq:tail}
+ \mu_j^\alpha\sup_I\|P_j dF(t)\|_2\lesssim
+   \sum_{i\le j}2^{-5(j-i)/3}a_i+
+   \sum_{i>j}2^{-4(i-j)/3}a_i,\qquad j\ge0 .
+\end{equation}
+Indeed $S_jD$ is admissible by the choice of cutoff. On
+the solution from $S_jD$ the left side costs at most
+$C\mu_j^{\alpha-3}\|S_jq[D]\|_{H^3}$ by \eqref{eq:high}.
+Summing its inputs gives the first term. By
+\eqref{eq:comparison} the difference costs at most
+$C\mu_j^\alpha\|(1-S_j)D\|_{\cH^1}$. All discarded
+height blocks have frequencies bounded away from zero,
+so their $H^1$ norms are controlled by their gradients.
+This gives the second term even for $j=0$.
+
+Along any converging sequence of smooth data in $\cH^{7/3}$
+the input sequences converge in $\ell^2$ by Plancherel.
+Both kernels in \eqref{eq:tail} are summable. Thus the right
+sides converge in $\ell^2$ and their square tails are
+uniformly small. On finitely many outputs use
+\eqref{eq:comparison} to obtain convergence. It follows that
+the slopes converge in $C(I,H^{4/3})$, with the individual
+time suprema even inside the square sum. The height in
+$C(I,L^2)$ is controlled by \eqref{eq:comparison}. Combining
+it with the gradient gives convergence in $C(I,H^{7/3})$.
+
+\subsection{Acceleration and traces}\label{sec:acceleration}
+The coefficients in \eqref{eq:solved} are analytic near
+zero. For $0\le b\le4/3$,
+\[
+            \|gv\|_{H^b}\lesssim\|g\|_{H^{4/3}}\|v\|_{H^b}.
+\]
+To see this, write the weighted Fourier convolution in terms
+of $\langle\eta\rangle^{4/3}\widehat g(\eta)$ and
+$\langle\xi-\eta\rangle^b\widehat v(\xi-\eta)$.
+The square of the remaining kernel satisfies
+\[
+ \frac{\langle\xi\rangle^{2b}}
+      {\langle\eta\rangle^{8/3}\langle\xi-\eta\rangle^{2b}}
+ \lesssim\langle\eta\rangle^{-8/3}
+              +\langle\xi-\eta\rangle^{-8/3}
+\]
+by splitting at $|\eta|=|\xi-\eta|$. Integrate by
+Cauchy--Schwarz in $\eta$ and then by Fubini in $\xi$.
+In the algebra $H^{4/3}$ with constants adjoined, the
+coefficient series therefore converge continuously for
+small slopes. Use $b=1/3$ in \eqref{eq:solved} to pass
+the acceleration strongly in $C(I,H^{1/3})$. Integrating
+the derivative identities gives convergence in $\mathcal X(I)$,
+up to both time faces.
+
+Smooth pairs are dense by Fourier truncation. Interlacing
+two approximating sequences shows independence of the limit.
+Continuity follows by approximating each member of a converging
+sequence by a smooth pair within $1/k$ in data and solution
+norms at the $k$-th step. The current passes to compact tests
+by local uniform convergence of the slopes. The timelike
+lower bound persists by smallness. The zero pair gives the
+zero perturbation by smooth uniqueness.
+
+\subsection{Physical time and restart}\label{sec:restart}
+Given a physical perturbation pair $(f_0,v)$ the normalized
+pair is
+\[
+ \left(f_0\circ D_p^{-1},
+       n_p^{-1}(v-\beta_p\cdot\partial_y f_0)\circ D_p^{-1}\right).
+\]
+This is a bounded isomorphism at orders one and $7/3$ by
+Fourier change of variables. The physical solution is
+$f(\sigma,y)=F(n_p\sigma,D_p(y+\beta_p\sigma))$.
+The operator for one physical time derivative is
+$n_p\partial_t+(D_p\beta_p)\cdot\partial_x$. Its square
+gives the second derivative. Spatial translations act
+strongly continuously on all the Sobolev spaces here by
+dominated convergence in Fourier variables. Thus the change
+is bounded into $\mathcal X(I)$ since $n_p\le1$.
+The weak equation transforms by \eqref{eq:linear}.
+This proves Proposition~\ref{prop:plane}.
+
+For later comparison denote the ordinary physical perturbation
+pair at time $\sigma$ by $\mathcal P^p_\sigma D$ for physical
+data $D$ in a sufficiently small open ball $\mathcal U_p$.
+By passage from smooth data in \eqref{eq:comparison},
+\begin{equation}\label{eq:physicalcomp}
+ \sup_{\sigma\in I}\|\mathcal P^p_\sigma D-
+                 \mathcal P^p_\sigma D'\|_{\cH^1}
+       \lesssim_p\|D-D'\|_{\cH^1},\qquad D,D'\in\mathcal U_p .
+\end{equation}
+Furthermore
+\begin{equation}\label{eq:restart}
+ \mathcal P^p_\tau(\mathcal P^p_hD)=\mathcal P^p_{h+\tau}D
+ \quad\text{if }h,\tau,h+\tau\in I,\quad
+                    D,\mathcal P^p_hD\in\mathcal U_p .
+\end{equation}
+For smooth data translate the full physical solution by
+$h$ in time and subtract $p_0h$. The reference plane is
+then unchanged. In the normalized chart this translation
+includes $D_p\beta_p h$ in space. Smooth uniqueness on
+the overlap gives \eqref{eq:restart}. For general data,
+approximate smoothly and use top continuity at $h$ and
+openness to restart the approximants. Continuity of both
+flows passes the equality to the limit. A smaller ball
+around zero has all its traces in $\mathcal U_p$ by
+continuity at zero.

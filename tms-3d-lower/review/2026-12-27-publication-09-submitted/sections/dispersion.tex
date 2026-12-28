@@ -1,0 +1,280 @@
+\section{Dispersion on an optical interval}\label{sec:dispersion}
+
+Proposition~\ref{prop:waves} controls the energy and the cost of
+the comparison waves. For dispersion we compare phases at two
+events. We work under the same hypotheses, with the additional bound
+\begin{equation}\label{eq:disp-budget}
+ \mathcal V=(\lambda/M)\mathcal J_k(I)\le C_1 .
+\end{equation}
+Constants may depend on $C_1$. We retain the common time $t_*$
+of \eqref{eq:common-time} even on restrictions of $I$. The
+correction to the phase can be large in units of $\lambda^{-1}$.
+We will use \eqref{eq:disp-budget} to bound the area of the
+directions in which its angular derivative could prevent decay.
+
+\subsection{The angular strip}\label{subsec:disp-strip}
+
+For $s,t\in I$ and $x,y\in\mathbb R^3$ write $\Delta$ for the
+value at $(t,x)$ minus the value at $(s,y)$, with the same
+direction at both events. Set
+\[
+ S_0=|t-s|+|x-y|,\qquad F_0(\omega)=\Delta\widetilde u(\omega).
+\]
+
+\begin{lemma}\label{lem:disp-strip}
+If $S_0>0$ and $\nu\ge\lambda^{-1}$, then in surface area
+\begin{equation}\label{eq:disp-strip}
+ \big|\{\omega\in\mathbb S^2: |F_0(\omega)|\le\nu\}\big|
+ \lesssim \min(1,\nu/S_0).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Exchange the events if necessary to take $s\le t$. Write
+$\tau=t-s$, $r=|x-y|$, $\sigma=E+D$ and $\alpha=\nu/S_0$.
+We may assume that $\alpha$ and $\sigma$ are sufficiently small.
+With label $\omega$, solve the coarse ray equation
+$\dot X_\ell=\mathsf w(\ell,X_\ell,\omega)$ with $X_t=x$.
+We have
+\begin{equation}\label{eq:disp-ray}
+ X_s=x-\tau\omega+r_1(\omega),\qquad
+ \|r_1\|_{C^1(\mathbb S^2)}\lesssim\sigma\tau .
+\end{equation}
+Indeed, use \eqref{eq:velocity-angle} for the value. For a unit
+tangent $e$, the variation $U=\partial_e X_\ell$ has $U(t)=0$
+and satisfies
+\[
+ \dot U=(\partial_x\mathsf w)U+\partial_e\mathsf w .
+\]
+The coefficient of $U$ has integral of its norm $O(D)$ by
+\eqref{eq:ray-estimates} and \eqref{eq:optical-integrals}.
+Gronwall gives $|U|\lesssim\tau$. Integrating once more with
+$\partial_e\mathsf w=e+O(\sigma)$ gives \eqref{eq:disp-ray}.
+
+For the homogeneous phases introduce the labels
+\[
+ Z_0=\partial_\eta\mathcal U|_{\eta=\omega},\qquad
+ Z_c=\partial_\eta(\mathcal U+h\mathcal C)|_{\eta=\omega}.
+\]
+Differentiating \eqref{eq:coarse-eikonal} gives
+$\mathcal L Z_0=0$. Since $\partial_x Z_0=\mathcal Z$, integration
+at time $s$ from $y$ to $X_s$ and \eqref{eq:ray-estimates} give
+$\Delta Z_0=(I_3+O(D))(X_s-y)$. Put
+\[
+ e_{st}=\min\left(E M^{-\delta},
+          \sqrt{\frac{\mathcal J_k([s,t])}{M\tau}}\right),
+\]
+keeping just the first entry for $\tau=0$. By
+Lemma~\ref{lem:corrected-phase}, the $C^1_\omega$ norm of
+$d(hc)$ is $O(\Lambda/M)$. Integration along the straight segment
+between the events gives
+$\|\Delta(hc)\|_{C^1_\omega}\lesssim S_0 e_{st}$, by
+\eqref{eq:height-bounds} or by Cauchy--Schwarz in time.
+At a unit vector the gradient of a degree one function is
+the sum of its radial part, the value times $\omega$, and its
+spherical gradient. Thus, for $Q_0=X_s-y$ and a unit speed
+meridian $\omega(\theta)$,
+\begin{equation}\label{eq:disp-label}
+ \begin{aligned}
+ \Delta Z_c&=Q_0+O(D|Q_0|+S_0e_{st}),\\
+ F_0&=\omega\cdot\Delta Z_c,\qquad
+ \partial_\theta F_0=\omega'(\theta)\cdot\Delta Z_c .
+ \end{aligned}
+\end{equation}
+The last derivative is taken at fixed events. In particular
+we have no need to differentiate the error in the first line.
+
+Uniformly $F_0=(x-y)\cdot\omega-\tau+O(\sigma S_0)$, so the
+strip is empty if $r<\tau/2$. Otherwise $r\ge S_0/3$. Choose a
+pole $\omega_0$ such that
+\[
+ x-y+r_1(\omega_0)=a\omega_0,\qquad
+ a=r+O(\sigma\tau)\asymp S_0 .
+\]
+Indeed, the map obtained by normalizing $x-y+r_1(\omega)$ to
+unit length has Lipschitz constant $O(\sigma)$ by
+\eqref{eq:disp-ray} and comparability of arc and chord lengths.
+Take its fixed point. At angle $\theta$ from this pole,
+\[
+ Q_0=a\omega_0-\tau\omega+O(\sigma S_0\theta).
+\]
+Hence $F_0=a\cos\theta-\tau+O(\sigma S_0)$. This excludes
+$\theta\ge2\pi/3$ on the strip, and also $\theta\le\pi/6$ if
+$r\ge2\tau$.
+
+On the strip the component of $Q_0$ perpendicular to $\omega$
+is $O(S_0\theta)$. The parallel component has size at most
+$\nu+O(D|Q_0|+S_0e_{st})$ by \eqref{eq:disp-label}.
+Absorbing the term with $D$ yields
+\begin{equation}\label{eq:disp-meridian}
+ \begin{aligned}
+ |Q_0|&\lesssim S_0(\theta+\alpha+e_{st}),\\
+ |\partial_\theta F_0+a\sin\theta|
+   &\lesssim S_0(\sigma\theta+D\alpha+e_{st}).
+ \end{aligned}
+\end{equation}
+For $r\ge2\tau$ this gives
+$\partial_\theta F_0\le-c_2 S_0\sin\theta$ on the strip for
+some $c_2>0$. In the remaining case discard the cap
+$\theta<C_2(\alpha+e_{st})$ with $C_2$ sufficiently large.
+Its area is $O(\alpha^2+e_{st}^2)=O_{C_1}(\alpha)$, since
+\[
+ \lambda S_0 e_{st}^2\le3(\lambda/M)\mathcal J_k([s,t])
+ \le3C_1,\qquad (\lambda S_0)^{-1}\le\alpha .
+\]
+On the retained part of the strip we again have the negative
+derivative bound since $\sin\theta\gtrsim\theta$ up to $2\pi/3$.
+
+On each retained meridian interval clip $F_0$ to $[-\nu,\nu]$.
+The resulting function is absolutely continuous and has
+derivative zero off the strip. At the two boundary levels the
+strict derivative bound makes the crossings isolated in the
+interior. Integration gives
+\[
+ c_2 S_0\int_{\{|F_0|\le\nu\}}\sin\theta\,d\theta\le2\nu
+\]
+on this interval, without any assumption on the derivative
+outside the strip. Integration in azimuth and the cap estimate
+prove \eqref{eq:disp-strip}.
+\end{proof}
+
+\subsection{The kernel and observation in time}\label{subsec:disp-time}
+
+For a measurable subset $S'\subset I$ of length $d'$ we use
+Lebesgue measure $dt$ on $S'$ and $dx$ in space. Define
+\begin{equation}\label{eq:disp-cost}
+ W_{p_t}(d')=
+ \begin{cases}
+ \lambda\sqrt{\log(1+\lambda d')},& p_t=2,\\
+ \lambda^{2/p_t}\min(1,(\lambda d')^{1/p_t}),&2<p_t<\infty .
+ \end{cases}
+\end{equation}
+
+\begin{proposition}\label{prop:observation}
+Under the hypotheses of Proposition~\ref{prop:waves} and
+\eqref{eq:disp-budget}, if $2\le p_t<\infty$ and
+$1/p_t+1/p_x=1/2$, then
+\begin{equation}\label{eq:disp-time}
+ \|\mathcal B_t f\|_{L^{p_t}_{S'}L^{p_x}_x}
+ \lesssim_{\vartheta,p_t} W_{p_t}(d')\|f\|_2 .
+\end{equation}
+This includes all spatial frequencies of the five outputs
+in \eqref{eq:wave-rows}.
+\end{proposition}
+
+\begin{proof}
+Fix one sign $\epsilon$. Let $U_t^i$ be row $i$ of the resulting
+operator and let $K_{il}(t,x;s,y)$ be the kernel of
+$U_t^i(U_s^l)^*$. We claim
+\begin{equation}\label{eq:disp-kernel}
+ |K_{il}(t,x;s,y)|\lesssim_\vartheta
+          \lambda^3(1+\lambda S_0)^{-1}.
+\end{equation}
+In polar coordinates $\xi=\epsilon\lambda z\omega$, $z>0$,
+the column in \eqref{eq:wave-columns} with its cutoff is
+\[
+ A(t,x,z,\omega)=\vartheta(z)
+ \begin{pmatrix}
+ 1\\ -\epsilon z\,\partial_t\widetilde u\\
+ \mathrm i\epsilon z\,\partial_x\widetilde u
+ \end{pmatrix}(t,x,\omega),
+\]
+where $\vartheta(z)$ denotes its radial profile. In particular
+the antipodal substitution for $\epsilon=-1$ preserves surface
+area. The kernel is
+\[
+ \frac{\lambda^3}{(2\pi)^3}
+ \int_{\mathbb S^2}\int_0^\infty
+ e^{\mathrm i\epsilon\lambda z F_0(\omega)}
+ A_i(t,x,z,\omega)\overline{A_l(s,y,z,\omega)}\,z^2\,dz\,d\omega .
+\]
+
+The product of the amplitudes with $z^2$ is supported in a
+fixed compact subinterval of $(0,\infty)$ and bounded with two
+$z$ derivatives by \eqref{eq:ray-estimates} and
+Lemma~\ref{lem:corrected-phase}. The radial integral is thus
+$O_\vartheta((1+\lambda|F_0|)^{-2})$ by two integrations by
+parts when $\lambda|F_0|\ge1$. For $S_0>0$ the integral of
+this bound in angle is at most a constant times
+\[
+ \sum_{k'\ge0}2^{-2k'}\min\left(1,\frac{2^{k'}}{\lambda S_0}\right)
+ \lesssim (1+\lambda S_0)^{-1}
+\]
+by Lemma~\ref{lem:disp-strip}. At coincidence use the volume
+bound. This proves \eqref{eq:disp-kernel}. The restriction to
+one sign matters. Even on the plane, the two opposite scalar
+phases agree at $x=y$ and $t+s=2t_*$ for the same input frequency.
+
+Write $U_t$ for one row. By Cauchy--Schwarz in the frequency
+annulus and \eqref{eq:wave-bounds},
+\[
+ \|U_t\|_{2\to\infty}\lesssim_\vartheta\lambda^{3/2},
+ \qquad \|U_t\|_{2\to2}\lesssim_\vartheta1 .
+\]
+Hölder in space gives the bound $\lambda^{3/p_t}(d')^{1/p_t}$
+up to constants, sufficient for $\lambda d'\le1$.
+
+For $p_t=2$, take any measurable $x(t)$ on $S'$. The map to
+$U_t f_\epsilon(x(t))$ has bounded norm into $L^2_{S'}$ by the
+volume bound. Its product with its adjoint has kernel controlled
+by \eqref{eq:disp-kernel}, with both time integrals bounded by
+\[
+ C_\vartheta\lambda^3\int_0^{d'}\frac{dr}{1+\lambda r}
+ = C_\vartheta\lambda^2\log(1+\lambda d').
+\]
+Indeed on either side of a fixed time the decreasing bound has
+largest integral on an adjacent interval. Schur's inequality
+gives the squared norm estimate. Choose the first point maximizing
+the absolute value over a finite list, a measurable choice.
+Exhaust a countable dense set and use monotone convergence and
+spatial continuity of the frequency integral to get the supremum.
+
+Suppose now $2<p_t<\infty$. Put $\beta=2/p_t$ and let
+$p_t',p_x'$ denote conjugate exponents. At $s\ne t$ we have
+\begin{equation}\label{eq:disp-space}
+ \|U_t U_s^*\|_{L^{p_x'}\to L^{p_x}}
+ \lesssim_{\vartheta,p_t}
+ \lambda^{2\beta}|t-s|^{-\beta}.
+\end{equation}
+Here are details of the interpolation. In the spatial pairing
+the $L^1,L^1$ bound is $A_1=C_\vartheta\lambda^2/|t-s|$
+and the $L^2,L^2$ bound is $A_2=C_\vartheta$. Set $b=p_x'$
+and take two simple test functions of unit $L^b$ norm. On
+their respective dyadic levels of sizes $2^n$ and $2^l$ let
+the integrals of the $b$-th powers of the absolute values be
+$B_n$ and $C_l$. At fixed $k'=n+l$ the absolute sum is bounded
+up to constants by
+\[
+ \min\left(A_1\,2^{(1-b)k'},A_2\,2^{(1-b/2)k'}\right).
+\]
+Indeed, for the first estimate sum $B_n C_l$ and for the
+second sum $(B_n C_l)^{1/2}$ by Cauchy--Schwarz. Summing
+the two geometric series on either side of
+$2^{bk'/2}=A_1/A_2$ gives $O_{p_t}(A_1^\beta A_2^{1-\beta})$
+since $2/b-1=\beta$. This proves \eqref{eq:disp-space}.
+
+For a simple spacetime test $G$ with bounded support on
+$S'\times\mathbb R^3$ put $g(t)=\|G(t)\|_{p_x'}$. Squaring the
+norm of $\int_{S'} U_t^* G(t)\,dt$ and using
+\eqref{eq:disp-space} off the null diagonal leaves, apart from
+the factor $\lambda^{2\beta}$, the form
+\[
+ \int_{S'}\int_{S'} g(t)|t-s|^{-\beta}g(s)\,ds\,dt .
+\]
+
+Let $E_l=\{2^l\le g<2^{l+1}\}$ and $D_l=2^{lp_t'}|E_l|$.
+For $n\ge l$ the integral of the kernel over $E_n\times E_l$
+is $O_{p_t}(|E_n||E_l|^{1-\beta})$ by integration first in $s$.
+Thus the form is bounded by a constant times
+\begin{equation}\label{eq:disp-levels}
+ \sum_{n\ge l}2^{-(p_t'-1)(n-l)}D_n D_l^{1-\beta}
+ \lesssim_{p_t}\left(\sum_l D_l\right)^{2-\beta}
+ \le \|g\|_{p_t'}^2 .
+\end{equation}
+Here $p_t'(2-\beta)=2$. Bound $D_l$ by the total and sum
+the geometric factor at fixed $n$. By density and duality this
+gives the norm $O_{\vartheta,p_t}(\lambda^\beta)$ for the row.
+Combining with the small set bound, then adding the rows and
+the two signs by the triangle inequality, proves
+\eqref{eq:disp-time}.
+\end{proof}

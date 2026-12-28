@@ -1,0 +1,218 @@
+\subsection{The regularity problem and earlier work}\label{subsec:history}
+
+In graph coordinates a variation of the slope changes the principal
+symbol. Applying a general quasilinear theory to the slope thus puts
+the index for the height one derivative above the corresponding
+index for coefficients depending on the unknown. In dimension three
+this gives $s>3$. See Smith and Tataru
+\cite[Definition~1.1 and Theorem~1.2]{st} for the latter problem
+and Ai, Ifrim and Tataru \cite[Theorem~1.1 and footnote~1]{ait}
+for the comparison. For the minimal surface equation Ettinger
+\cite[Theorem~3.1.1]{ett} states a local result for
+$H^3\times H^2$ data in dimension three.
+
+For general timelike scalar graphs Ai, Ifrim and Tataru
+\cite[Theorem~1.3 and the discussion following Remark~1.4]{ait}
+obtain local well-posedness for $s>11/4$ in dimension three,
+with uniqueness formulated for limits of smooth solutions.
+A feature of their method is that the energy growth rate can be
+balanced between two factors of the slope, at a cost of half a
+derivative on each. See \cite[Sections~5.1 and 7.2, Theorem~8.1]{ait}.
+This suggests precisely the second quantity in \eqref{eq:paths}.
+Their construction of a timelike multiplier in
+\cite[Lemma~7.4]{ait} motivates our frame construction. We will
+need to differentiate each column of the frame in every direction.
+The quadratic flux symbol by itself only tests a symmetric part.
+The use of affine backgrounds and changes of variables preserving
+the time slices also has a precedent in \cite[Section~11.1]{ait}.
+
+The exponent $s>8/3$ already occurs in the work of Moschidis and
+Rodnianski \cite[Theorem~3.2]{mr}. They construct timelike minimal
+immersions of arbitrary positive codimension for small perturbations
+of flat data on the three-torus in a balanced gauge. The data
+consist of a spacelike immersion and a unit timelike normal to
+the initial surface. Their uniqueness theorem
+\cite[Theorem~3.3]{mr} identifies developments locally by a
+$C^1$ diffeomorphism under the frame compatibility and small
+mixed norm assumptions there. See also their Remark~1 following
+that theorem on localization and extensions of the hypotheses.
+The immersion viewpoint and the equations for the second
+fundamental form are important here as well.
+
+Our question is how to obtain this regularity directly for the
+scalar graph with its prescribed time coordinate. A change of
+foliation can affect a mixed norm even for a small smooth change
+of variables. For example, on a fixed box the $L^2_tL^\infty_x$
+norm of a smooth compactly supported bump $\psi(t/\epsilon)$
+with $\psi(0)=1$ in the time variable is $O(\sqrt\epsilon)$,
+whereas $\psi((t+\delta x_1)/\epsilon)$ has norm bounded below
+for fixed $\delta>0$ as $\epsilon\to0$. Here the box contains
+a neighborhood of the origin. See also
+\cite[Section~2.4, Remark~2]{mr}. The formulation in
+Theorem~\ref{thm:flow} includes dependence in norms on the
+original slices and a comparison class defined directly by
+local slope regularity and a locally uniform timelike margin.
+
+A second influence is the analysis of waves with rough metrics.
+The role of curvature along the null generators is central in
+Klainerman and Rodnianski \cite[Theorem~3.6]{kr}. Klainerman,
+Rodnianski and Szeftel \cite[Sections~10 and 11]{krs} relate
+oscillatory representations of waves to geometric flux estimates.
+In our setting the Gauss equation produces a signed Ricci term
+even along a null direction. Neither the vacuum equations nor a
+maximal foliation is available. We use a family of short optical
+constructions, with separate estimates for the data map, the wave
+error and the angular measure in the dispersive kernel. Compare
+Szeftel \cite[Theorem~2.8 and Propositions~3.1 and~3.5]{sz} for the
+localized Strichartz argument with exact optical functions, a
+separate $L^\infty_t L^2_x$ bound and finite spatial exponent.
+The phase here is only approximately
+optical for the propagating metric.
+
+\subsection{Outline of the argument}\label{subsec:strategy}
+
+\paragraph{Energy in a moving frame.}
+Work first near a fixed timelike plane. In the coordinates of
+\eqref{eq:chart}, $F$ is the height remaining after subtraction
+of the plane, $q=dF$ and the plane metric is Minkowski.
+On a closed slab $I$ with $0<|I|\le1$ in normalized time
+impose \eqref{eq:smooth-class} on a smooth exact graph and
+temporarily assume $\mathcal I(q,I)\le1$. All projections now
+act in the new spatial coordinates. The frame of
+Proposition~\ref{prop:frame} is obtained by projecting tangent
+vectors successively onto planes determined by smoother
+approximations of the slope, in order of increasing frequency.
+The change of the normal enters the tangential derivative with
+a second factor measuring the separation of the planes.
+The resulting integrable bound for the full connection allows the
+use of the divergence and curl of each column of the second
+fundamental form in Proposition~\ref{prop:columns}.
+
+To recover fractional regularity we average spacetime differences
+of the scalar frame entries. The kernel uses the chord joining
+the two points of the immersion, projected onto the smoothed
+tangent plane at the first point. Its mean must vanish in graph
+volume. Codazzi and minimality eliminate the highest derivatives
+in the trace and curl at each point. The energy
+must also control low outputs and time derivatives. The required
+frequency envelope at either initial face $t_*$ is
+\begin{equation}\label{eq:envelope-outline}
+ C_j^2=\sum_{l\ge0}2^{-|j-l|/4}\mu_l^{2r}\|P_lq(t_*)\|_2^2 .
+\end{equation}
+In particular $\mu_j^r\sup_I\|P_jq\|_2\lesssim C_j$.
+It is important that the summation of the squares comes after
+the time supremum.
+
+\paragraph{A correction determined by the immersion.}
+At frequency $\lambda=2^j$, $j\ge1$, choose $1\le M_k=2^k\le\lambda$.
+Write $v=d\mathsf S_kF$, $h=F-\mathsf S_kF$. With the notation
+of \eqref{eq:coefficients}, take a future optical function $u$
+for $\bg_v$, and put
+\[
+ V=H_vdu,\qquad c=(\ell+v)(V),\qquad \widetilde u=u+hc .
+\]
+The lift of $V$ to the coarse graph is ambient null. Its
+metric dual restricts to $du+c\,dh$ on the true graph and its
+normal component there is $-a_q Vh$. Orthogonal projection gives
+\begin{equation}\label{eq:defect-outline}
+ H_q(d\widetilde u,d\widetilde u)
+ =-a_q^2(Vh)^2+2hH_q(du+c\,dh,dc)+h^2H_q(dc,dc).
+\end{equation}
+Thus the term linear in the differential of the height tail
+has disappeared, even about a tilted plane. For a wave of radial
+frequency $\rho\simeq\lambda$ this expression is multiplied by
+$-\rho^2$. Its use requires an operator bound on the superposition
+of the waves, together with the term containing $\wave\widetilde u$.
+
+\paragraph{Where the exponent enters.}
+On a subinterval $K\subset I$ of length $d>0$ split time into
+pieces $D$ on which the following sum is small,
+\begin{equation}\label{eq:budget-outline}
+ \begin{aligned}
+ &\frac{M_k^2|D|}{\lambda}
+       +\frac{\lambda}{M_k}\mathcal J_k(D)+\mathcal I(q,D),\\
+ &\mathcal J_k(D)=M_k^{-1}\int_D
+   \left(\sum_l\min(\mu_l,M_k)\|P_lq(t)\|_\infty\right)^2 dt .
+ \end{aligned}
+\end{equation}
+The first term keeps the transverse scale
+$\max(\lambda^{-1},\sqrt{|D|/\lambda})$ within a constant
+times $M_k^{-1}$. Denote the first two terms of
+\eqref{eq:budget-outline} by $U,\mathcal V$ in that order.
+Choose an interior time $t_D$ where the integrand defining
+$\mathcal J_k$ is at most twice its average. Start
+$u(t_D,x,\omega)=x\cdot\omega$ for every $\omega\in\mathbb S^2$.
+With a fixed smooth radial cutoff $\vartheta$ supported
+in an annulus away from zero, set $\rho=|\xi|$ and use
+\[
+ \psi_f(t,x)=\frac{(2\pi)^{-3/2}}{\lambda}
+ \sum_{\epsilon=\pm1}\int
+ e^{\mathrm i\epsilon\rho\widetilde u(t,x,\epsilon\xi/\rho)}
+ \vartheta(\xi/\lambda) f_\epsilon(\xi)\,d\xi .
+\]
+For $\sum_\epsilon\|f_\epsilon\|_{L^2_\xi}^2=1$ one needs
+$\|\wave\psi_f\|_{L^1_D L^2_x}\lesssim
+\sqrt{U\mathcal V}+\mathcal V$ with the entire spatial output.
+The angular estimate also uses $\mathcal V$. In three
+dimensions the angular measure estimate in the $TT^*$ kernel
+gives decay of order $(1+\lambda|t-t'|)^{-1}$. Its time
+integral costs a logarithm. The passage from scalar waves to
+one-forms requires both signs and an estimate allowing input
+outside the observed annulus, since a residual can return at
+a different frequency.
+
+Balancing the first two costs on $K$ leads to
+$M_k^3d\simeq\lambda^2\mathcal J_k(K)$ when there is an
+interior crossing. One needs a choice with bounded multiplicity
+in $k$ at these crossings. The resulting bounds for the number
+$N_j$ of pieces and the observation have the form
+\begin{equation}\label{eq:count-outline}
+ \begin{aligned}
+ N_j&\lesssim1+\lambda^{1/3}R_j,\qquad
+ \|R\|_{\ell^{3/2}}\lesssim d^{1/3}\mathcal I(q,K)^{2/3},\\
+ \lambda\|P_jq\|_{L^2_K L^\infty_x}^2
+ &\lesssim\lambda^{3-2r} C_j^2 N_j
+                  \log(1+\lambda d/N_j).
+ \end{aligned}
+\end{equation}
+Here $R_j\ge0$. The ball costs $O(d C_0^2)$.
+The part with one interval is summable at cost $O(d^{2r-3})$
+times the initial squared norm. Indeed $0<2r-3<1$.
+In the other part the power of $\lambda$ is
+$3-2r+1/3=-2\Delta$, where $\Delta=r-5/3$. Thus
+$\lambda^{-2\Delta}\log(1+\lambda d)\lesssim
+\Delta^{-1}d^{2\Delta}$.
+Writing $e=\|q(t_*)\|_{H^r}$, summing and absorbing the
+term proportional to $\mathcal I(q,K)^{2/3}$ gives
+\[
+ \mathcal I(q,K)\lesssim d^{2r-3}e^2+
+            \Delta^{-3}d^{1+6\Delta}e^6.
+\]
+Together with the energy estimate this permits strict improvement
+of the temporary bounds for small data depending on $\Delta$.
+At equality the same summation pairs $R$ with
+$((1+j)C_j^2)_j$ in $\ell^3$. This explains the additional
+weight $\sqrt{1+j}$ on the $\ell^6$ envelope. The argument
+leaves the unrestricted equality case open.
+
+\paragraph{Returning to the Cauchy problem.}
+Uniform estimates for a given smooth solution must be supplemented
+by a construction and a comparison argument. Higher energies
+keep smooth approximations on the common interval. The normal
+variation of a graph solves a Jacobi equation. The associated
+estimate along paths of compatible data is used first to compare
+smooth solutions on physical cones and then to pass to the limit.
+Smallness comes from subtracting a plane on each ball and
+rescaling. One must sum the estimates over the balls, including
+the low frequency of the height. For uniqueness the competitor
+has no assumed bound for $\mathcal I$. Its time traces and the
+error of a short smooth evolution from spatially regularized
+data enter a separate local comparison in a weaker norm.
+
+The present version establishes the energy estimates on a given
+smooth graph, constructs the comparison waves and proves dispersion
+on optical intervals. It transfers these estimates to one-forms
+and to the slope under the scale condition \eqref{eq:op-scales}
+and the smallness assumptions \eqref{eq:transfer-budget}. The interval
+count, improvement of the spacetime bound and the construction
+and comparison of solutions remain to be supplied.

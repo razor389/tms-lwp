@@ -1,0 +1,206 @@
+\section{The Cauchy traces of the comparison wave}\label{sec:traces}
+
+\subsection{The signed columns}\label{sec:signs}
+For each sign $\sigma=\pm1$ take
+$\Phi_\sigma=U_\sigma+h_c C_{{\rm ph},\sigma}$ as in
+\eqref{eq:phase}. Suppose the hypotheses of Lemma~\ref{lem:fixed}
+hold uniformly on $I$ for both signs, including at the faces.
+Assume smooth spacetime dependence with one-sided derivatives
+at the faces. Write $d$ for the spacetime differential.
+In addition require
+\begin{equation}\label{eq:tracesymbol}
+\begin{aligned}
+ \left[\frac{dU_\sigma-(-\sigma|\xi|,\xi)}{\lambda}\right]_{10}
+    &\le C_*\eta_0,\qquad
+ [C_{{\rm ph},\sigma}/\lambda]_{10}\le C_*,\\
+ [d C_{{\rm ph},\sigma}/\lambda]_{10}
+    &\le C_* E_1(t),\qquad E_1(t)/M_c\le C_*,\\
+ \|dh_c(t)\|_\infty+M_c\|h_c(t)\|_\infty&\le\tau .
+\end{aligned}
+\end{equation}
+The bounds on spatial mixed derivatives alone do not control
+the time row. Adding a multiple of $t|\xi|$ to $U_\sigma$
+illustrates this distinction.
+
+For a real smooth radial cutoff $\chi$ supported in $\Omega$
+and $f=(f_+,f_-)\in L^2_\xi\oplus L^2_\xi$, define
+\begin{equation}\label{eq:wave}
+\begin{aligned}
+ \psi_f(t,x)&=\frac1{2\pi\lambda}\sum_{\sigma=\pm1}
+   \int e^{i\Phi_\sigma(t,x,\xi)}\chi(\xi/\lambda)f_\sigma(\xi)\,d\xi,\\
+ \mathcal A_t f&=(\lambda\psi_f,i\partial_t\psi_f)(t),\qquad
+ \mathcal B_t f=(\mathcal A_t f,\partial_x\psi_f(t)).
+\end{aligned}
+\end{equation}
+The cutoff is independent of $t,x$.
+
+\begin{proposition}[Comparison of the traces]\label{prop:trace}
+At every $t\in I$, with norms on the indicated Hilbert sums,
+\begin{equation}\label{eq:tracematrix}
+\begin{aligned}
+ \|\mathcal B_t\|_{2\to2}&\lesssim_\chi 1,\qquad
+ \|\mathcal B_t\mathcal A_t^*-\mathcal M(D_x/\lambda)\|_{2\to2}
+       \lesssim_\chi\eta_0,\\
+ \mathcal M(\zeta)&=2\chi(\zeta)^2
+        \begin{pmatrix}1&0\\0&|\zeta|^2\\ i\zeta&0\end{pmatrix}.
+\end{aligned}
+\end{equation}
+The bottom block has two spatial rows.
+\end{proposition}
+
+\begin{proof}
+At each sign the column in Corollary~\ref{cor:column} has amplitude
+$\chi(1,-\partial_t\Phi_\sigma/\lambda,i\partial_x\Phi_\sigma/\lambda)^T$.
+Differentiation under the integral follows locally from smoothness
+and compact frequency support. Set $\zeta=\xi/\lambda$.
+Keeping the exponential, replace the amplitude by
+$\chi(1,\sigma|\zeta|,i\zeta)^T$. Indeed
+\[
+ d\Phi_\sigma=dU_\sigma+C_{{\rm ph},\sigma}\,dh_c
+                         +h_c\,dC_{{\rm ph},\sigma}.
+\]
+Put $dh_c,h_c$ outside the column operators as multipliers
+on the output. By \eqref{eq:tracesymbol} the change costs
+$C_\chi(\eta_0+\|dh_c\|_\infty+\|h_c\|_\infty E_1)
+\lesssim_\chi\eta_0$ in operator norm. The replacement columns
+are bounded by the same corollary. This proves the first
+bound and permits the replacement in both factors of
+$\mathcal B_t\mathcal A_t^*$.
+
+
+The input is a Hilbert direct sum. Thus this product contains
+only equal-sign pairs. For one sign the amplitude is
+\[
+ \chi^2\begin{pmatrix}
+ 1&\sigma|\zeta|\\
+ \sigma|\zeta|&|\zeta|^2\\
+ i\zeta&i\sigma|\zeta|\zeta
+ \end{pmatrix}.
+\]
+Apply the second estimate in \eqref{eq:fixed} to each entry.
+The terms odd in $\sigma$ now cancel between the two flat
+multipliers. This proves \eqref{eq:tracematrix}. For the flat
+phases $x\cdot\xi-\sigma(t-t_*)|\xi|$ the formula for the
+product is exact.
+\end{proof}
+
+\subsection{Inversion on a data band}\label{sec:band}
+Fix $0<c_1<c_2$ with $\chi=1$ on $c_1\le|\zeta|\le c_2$.
+Write $\Pi$ for the sharp projection of the data onto this
+band at scale $\lambda$, and put
+$D_0=\operatorname{diag}(1,|D_x|/\lambda)$ there.
+At any chosen $t$ and for any $d=(d_0,d_1)=\Pi d$, take
+$f=\mathcal A_t^*(2D_0^2)^{-1}d$. Multiplication of
+\eqref{eq:tracematrix} by the band inverse gives
+\begin{equation}\label{eq:inverse}
+ \|f\|_2\lesssim\|d\|_2,\qquad
+ \|\mathcal B_t f-(d_0,d_1,\partial_x d_0/\lambda)\|_2
+       \lesssim\eta_0\|d\|_2 .
+\end{equation}
+Here the constants may depend on the band and the cutoff.
+In particular for $d=(\lambda w_0,iw_1)$ we recover
+$\partial_x w_0$ in the spatial rows up to the indicated
+error. The output norm in \eqref{eq:inverse} includes the
+complement of the band.
+
+For exact equality $\Pi\mathcal A_t f=d$ one may replace
+$2D_0^2$ by $\Pi\mathcal A_t\mathcal A_t^*\Pi$ on the band.
+Indeed its difference from $2D_0^2$ has norm at most
+$C_\chi\eta_0$. Take $\eta_0$ so small that the product of this
+bound with $\|(2D_0^2)^{-1}\|$ is below $1/2$. The Neumann
+series gives a change of $O(\eta_0)$ in the inverse, preserving
+\eqref{eq:inverse}. This proves an assertion at a single time.
+It gives no bound for successive inversions at different times.
+
+\subsection{Sufficient bounds for the optical function}\label{sec:optical}
+We specify what suffices for \eqref{eq:symbol} and
+\eqref{eq:tracesymbol} on the graph of Section~\ref{sec:scales}.
+Let $v=da$. Suppose there is a smooth future optical function
+$\mathcal U(t,x,\eta)$ for $\bg_v$, positively homogeneous of
+degree one for $\eta\ne0$, with value $x\cdot\eta$ at one
+common time $t_*\in I$. Write
+\begin{equation}\label{eq:optical}
+\begin{aligned}
+ Y&=d\mathcal U,\quad V=H_vY,\quad w=V^{\rm sp}/V^0,\quad
+ B^*=\partial_\eta\partial_x\mathcal U,\\
+ S&=\mathbf D_{\bg_v}^2\mathcal U,\quad J=\partial^2 a,\qquad
+ \mathcal C=Y(U_v)=(\ell+v)(V).
+\end{aligned}
+\end{equation}
+The label index runs over rows of $B^*$. The covariant
+Hessian uses the coarse graph connection. The reason to take
+$\mathcal C$ is that it pairs $E_v V$ with $Z$. In fact
+\[
+ E_v V=E_q(V-U_q Vh_c)-a_q(Vh_c)\nu_q .
+\]
+Pairing with $E_q$ gives $Y+\mathcal C\,dh_c$. As $E_v V$ is
+null and $\nu_q$ spacelike unit, we get
+\[
+ H_q(Y+\mathcal C\,dh_c,Y+\mathcal C\,dh_c)
+       =-a_q^2(Vh_c)^2 .
+\]
+Differentiating the full correction will also give $h_c\,d\mathcal C$.
+
+Set $P_*=1+M_c|I|$. Write $|\cdot|_k$ for the supremum at a
+fixed time on $\mathbb R^2\times\Omega^*$ through total order
+$k$ in $M_c^{-1}\partial_x,P_*^{-1}\partial_\eta$.
+The bounds we shall need are
+\begin{equation}\label{eq:needed}
+\begin{aligned}
+ |v|_{11}&\lesssim\varepsilon,\qquad |B^*-I_2|_{11}\lesssim\delta,\\
+ |J|_{11}&\lesssim A_c(t),\qquad |S|_{11}\lesssim K,\qquad
+ E_1(t)=A_c(t)+K\lesssim M_c .
+\end{aligned}
+\end{equation}
+Here $A_c(t),K$ are nonnegative. To verify sufficiency take
+$\eta=\sigma\xi/\lambda$ and
+\[
+ (U_\sigma,C_{{\rm ph},\sigma})
+       =\sigma\lambda(\mathcal U,\mathcal C)(t,x,\eta).
+\]
+Thus the phase in \eqref{eq:wave} is $\sigma|\xi|$ times
+$\mathcal U+h_c\mathcal C$ at unit label $\sigma\xi/|\xi|$.
+
+By Euler's identity and the future root in the coarse
+lapse and shift of Section~\ref{sec:slices},
+\[
+ Y_{\rm sp}=(B^*)^T\eta,\qquad
+ Y_0=\beta_v\cdot Y_{\rm sp}-n_v|Y_{\rm sp}|_{g_v^{-1}} .
+\]
+Thus $Y-(-|\eta|,\eta)$ is $O(\eta_0)$ through the indicated
+orders, since the spatial momentum stays away from zero.
+Differentiate the null equation at fixed $t,x$ to get
+\[
+ \partial_\eta Y=(-B^*w,B^*),\qquad
+ \partial_\eta\mathcal C=B^*(U_v^{\rm sp}-U_v^0w).
+\]
+In particular this first label derivative of $\mathcal C$
+costs no $P_*$. Moreover
+\begin{equation}\label{eq:dc}
+ d\mathcal C=S(U_v,\cdot)+a_v^2 J(V,\cdot).
+\end{equation}
+Indeed the coarse Christoffel symbols are $U_v^\gamma J_{\alpha\beta}$.
+The covariant derivative of $\ell+v$ is therefore
+$(1-(\ell+v)(U_v))J=a_v^2J$. Differentiate $Y(U_v)$ and use
+metric compatibility. This gives $|d\mathcal C|_{10}\lesssim E_1$
+without an equation of motion for $a$.
+
+The first frequency derivative of $\partial_x U_\sigma$
+or $C_{{\rm ph},\sigma}$ gives respectively $B^*$ or
+$\partial_\eta\mathcal C$, as the signs cancel. Every further
+frequency derivative is paid for by
+\[
+ M_c\partial_\xi=\sigma\frac{M_cP_*}{\lambda}P_*^{-1}\partial_\eta,
+ \qquad M_cP_*\le M_c+\delta\lambda .
+\]
+Together with \eqref{eq:tail} this proves both sets of symbol
+bounds assuming \eqref{eq:needed}.
+
+We next construct the phase with \eqref{eq:needed} on the
+entire interval in \eqref{eq:slab} and return to the exact graph
+to prove
+\begin{equation}\label{eq:wavegoal}
+ \|\wave\psi_f\|_{L^1_I L^2_x}\lesssim_\chi\delta\|f\|_2 .
+\end{equation}
+The passage from a single phase to \eqref{eq:wavegoal} will
+use Corollary~\ref{cor:column} again.

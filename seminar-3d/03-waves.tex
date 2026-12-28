@@ -1,0 +1,230 @@
+\lecture{Building a scalar comparison wave}
+
+\subsection{What one frequency ought to cost}
+
+Suppose a wave gradient of spatial frequency $\lambda$ has unit $L^2_x$ size. A flat model with this normalization is $\lambda^{3/2}V(\lambda t,\lambda x)$ for a unit frequency gradient $V$. Changing variables in a mixed norm gives the power $\lambda^{3/2-3/b-1/p}$ in $L^p_tL^b_x$. At $(p,b)=(3,6)$ it is $\lambda^{2/3}$. For a frequency piece of $\Theta$ we could afford $L^2$ size $\varepsilon\lambda^{-3/4}$. Thus the hoped-for price on one interval is
+\[
+ \lambda^{2/3}\,\varepsilon\lambda^{-3/4}
+       =\varepsilon\lambda^{-1/12}.
+\]
+The sign is encouraging. The calculation assumes both dispersion and the ability to compare a frequency piece of a tensor with a scalar gradient. These are the subjects of this lecture and the next.
+
+A parametrix here means an explicit family of approximate solutions whose error can be measured by the energy inequality. There are three questions. Can we prescribe data? Does the error stay small? Do the waves disperse? Answering any one of them leaves the other two.
+
+\diagram{optics}{Read upwards from the comparison at the bottom. Initializing the wave, estimating its residual and observing its gradient each require a different combination of estimates. The middle column is used in all three.}
+
+\subsection{Two different times and two different scales}
+
+Fix $\lambda=2^j\ge2$, $1/2\le\sigma\le2/3$. Work on a closed interval $I$ of positive length inside the smooth solution, under \paper{(3.2)},
+\[
+ \max(|I|,\mathcal I_\sigma(I))\le\delta\lambda^{-\alpha},
+ \qquad \alpha=\frac{1-\sigma}{1+\sigma},\qquad
+ M=2^{j_*}\simeq\lambda^{1/(1+\sigma)} .
+\]
+The constants $\varepsilon,\delta$ are sufficiently small for the fixed profiles. Here $M$ is the optical cutoff, unrelated to a bound on the physical data. Lecture 5 derives these choices. Split $F=a+h$, $a=S_{j_*}F$. The smoothed graph has a more regular metric $\bg_{da}$. Propagate the plane phase from a time $t_*$ with $B_\sigma(t_*)^2\le2\mathcal I_\sigma(I)/|I|$,
+\[
+ \bg_{da}^{-1}(du,du)=0,\quad u(t_*,x,\omega)=x\cdot\omega,
+ \qquad T_a(u)<0,\quad \omega\in\mathbb S^2.
+\]
+Such a time exists by averaging. Later, at an independently chosen time $s_1$ selected by a curl bound, we must initialize wave data without changing this family of phases.
+
+\subsection{What travels along a null sheet?}
+
+First work on a smooth metric with an exact optical function. Suppress the subscript $a$ until we return to the coarse graph. The phase $u$ labels sheets $\mathcal H_s=\{u=s\}$, and $P_{t,s}=\Sigma_t\cap\mathcal H_s$ is a two-dimensional surface with metric $\gamma$. Its normal inside $\Sigma_t$ is $N=\nabla u/|\nabla u|_g$. A third normal has appeared. The ambient normal $\nu$, the timelike normal $T$ and this spatial normal $N$ belong to three different inclusions,
+\[
+ P_{t,s}\ \subset\ \Sigma_t\ \subset\ \mathcal M\ \subset\ \mathbb R^{1+4}.
+\]
+The equation $\bg^{-1}(du,du)=0$ gives $-(Tu)^2+|\nabla u|_g^2=0$. Take the branch $Tu=-|\nabla u|_g$, as for $u=x\cdot\omega-t$ in flat space. Solving for the time derivative yields the root
+\[
+ -\partial_t u=n|\nabla u|_g-\beta_{\rm sh}\cdot\partial_xu .
+\]
+The raised normal $L'=\bg^{-1}du$ is also tangent to $\mathcal H_s$ since $L'u=0$. Define $b^{-1}=-Tu$. The decomposition of $L'$ into normal and spatial parts gives
+\[
+ L=bL'=T+N,\qquad \underline L=T-N,\qquad
+ \bg(L,\underline L)=-2,\quad L(t)=n^{-1}.
+\]
+Only $L'$ is automatically affine. The symmetry of the Hessian gives $\bD_{L'}L'=\tfrac12\bg^{-1}d(\bg^{-1}(du,du))=0$, whereas $\bD_LL=L(\log b)L$. To follow the ray using coordinate time one differentiates with $nL$, whose time component equals one.
+
+\diagram{sheet}{Two views of the flat outgoing cone. The left panel suppresses one spatial dimension. The right panel uses the plane spanned by the future normal and the outward spatial normal. The sum of those vectors lies along the ray.}
+
+There is a useful measure check. On a slice, the distance between levels differing by $ds$ is $b\,ds$. The spacetime volume in these coordinates is therefore $n b\,dt\,d\mu_\gamma\,ds$. Contracting a boundary current with $du$ gives its pairing with $L'=b^{-1}L$, so the normalized flux uses $n\,dt\,d\mu_\gamma$ up to orientation. This computation applies to a regular exact optical sheet. We will estimate the corrected phase by its defect instead.
+
+\subsection{What would a curvature flux measure?}
+
+The opening of \paper{§1} compares two quantities, one on a slice and one on a null sheet. For the latter use $dt\,d\mu_\gamma$ as the norm measure, keeping $n$ in the preceding current identity. The notation $\bR\cdot L$ asks for all components with an $L$ slot, measured with a positive component norm in a normalized frame. A tensor pulled back to the sheet has only tangential arguments. Since $\underline L u=-2/b$, the vector $\underline L$ is transverse. In particular Gauss gives a component of the flux which that pullback cannot see,
+\[
+ \bR(L,\underline L,L,\underline L)
+   =\Theta_{LL}\Theta_{\underline L\underline L}
+      -\Theta_{L\underline L}^2 .
+\]
+Compare it with $\bR(e_A,L,e_B,L)$, where every argument is tangent. A statement about one collection of components needs justification before it can be used for the other.
+
+Why is a flux plausible at this exponent? Under the dilation $\phi_R(t,x)=R^{-1}\phi(Rt,Rx)$ the slope is composed with the dilation, $\Theta$ gains a factor $R$ and curvature gains $R^2$. The normalized vectors carry no extra power. Both the spatial volume and the measure on the correspondingly dilated sheet contribute $R^{-3}$ by change of variables. The two curvature norms therefore gain $R^2 R^{-3/2}=R^{1/2}$, the same factor as the square of the $\dot H^{7/4}$ slope norm.
+
+\textbf{A trace test.} On $0\le t\le1$ in flat space take smooth compactly supported profiles $\eta,\zeta$ with $\eta(0)=1$ and $\zeta\ne0$. Consider a scalar concentrated in a thin moving slab,
+\[
+ f_\lambda(t,x)=\lambda^{1/2}\eta(\lambda(x^1-t))\zeta(x^2,x^3).
+\]
+Its $L^2_x$ norm on every slice is $\|\eta\|_2\|\zeta\|_2$. Its $L^2$ norm on the sheet $x^1=t$ is $\lambda^{1/2}\|\zeta\|_2$. This example tests the inference from a slice bound alone. The graph curvature has further structure. In this proof the useful estimate is an integral of the smoothed curvature along each ray, obtained directly from Gauss and the frequency cutoff.
+
+\subsection{What a ray bundle sees of the curvature}
+
+Let $e_A$ be an orthonormal basis of the two-dimensional section. Write $\theta_{AB}=g(\nabla_{e_A}N,e_B)$ for its second form inside the slice. Differentiating $L=T+N$ gives the null second form
+\[
+ \chi_{AB}=\bg(\bD_{e_A}L,e_B)=\theta_{AB}-k_{AB},\qquad
+ \chi'_{AB}=b^{-1}\chi_{AB}=(\bD^2u)(e_A,e_B).
+\]
+Thus the bending of a wavefront within a slice is only part of its null expansion. Transport tangent coordinate vectors to the sections along $nL$. The symmetric derivative of the induced metric is $2n\chi$, since the terms containing derivatives of $n$ pair $L$ with section tangents. Taking half the trace gives $\partial_t\log\sqrt{\det\gamma}=n\tr_\gamma\chi$ in these transported coordinates. Expansion measures the fractional change of area of a small pencil of rays.
+
+Return now to the coarse graph with $V=L'_a$, $S=\bD_a^2u$. Differentiating $S(V,\cdot)=0$ and commuting the derivatives on the covector $du$ gives \paper{(3.11)},
+\[
+ \bD_{a,V}S=-S\bg_{da}^{-1}S-\bR_a(\cdot,V,\cdot,V).
+\]
+Take the spacetime trace. In a null basis the inverse metric pairs each null direction with the other one. Since $S(V,\cdot)=0$, only the two section directions contribute to the trace and to the squared contraction. Separate the trace-free part $\widehat\chi'=\chi'-\tfrac12(\tr_\gamma\chi')\gamma$ to obtain the affine Raychaudhuri identity
+\[
+ V(\tr_\gamma\chi')+\tfrac12(\tr_\gamma\chi')^2
+ =-|\widehat\chi'|_\gamma^2-\bRic_a(V,V).
+\]
+In terms of the normalized $L$ on this graph, the right side for $\chi$ becomes $L(\log b)\tr_\gamma\chi-|\widehat\chi|_\gamma^2-\bRic_a(L,L)$. For $u=|x|-t$ in flat space, $b=1$, $\chi=|x|^{-1}\gamma$ away from the vertex and $L(2/|x|)=-2/|x|^2$. This checks the sign and the factor $1/2$. A plane wavefront instead has $\chi=0$.
+
+What takes the place of a vacuum equation? Gauss on the coarse immersion gives
+\[
+ \begin{aligned}
+ \bRic_a(L,L)
+ &=\sum_{A=1}^2\bR_a(e_A,L,e_A,L)\\
+ &=(\Theta_a)_{LL}\tr_\gamma\Theta_a
+                      -\sum_{A=1}^2(\Theta_a)_{LA}^2 .
+ \end{aligned}
+\]
+The first equality follows by tracing in a null basis, since each extra term has a repeated $L$ in a skew pair. The full ambient graph equation is unnecessary for this identity. In fact the smoothed graph can have nonzero mean curvature. Retaining the Ricci trace is essential even on a minimal graph. The saddle in Lecture 1 gives $\bRic(L,L)=-\kappa^2$ for $L=\partial_t+\partial_1$ at the origin.
+
+\subsection{Rays, separation and the inverse map}
+
+Expansion alone measures area. A bundle can stretch in one direction and contract in another with no first-order change of area. The paper therefore controls the full matrix $S$ in coordinates. Write $H=M^{1-\sigma}$ and $\mathcal I=\mathcal I_\sigma(I)$. By \paper{(3.9)} and Gauss,
+\[
+ |\partial^2 a|+|\mathbf\Gamma_a|+|\Theta_a|\lesssim H B_\sigma(t),
+ \qquad \int_I\|\bR_a(t)\|_\infty\,dt\lesssim H^2\mathcal I .
+\]
+Use positive component norms in these inequalities. At $t_*$ the linear spatial phase has zero coordinate Hessian, but its covariant spatial Hessian is $S_{ij}=-c\,\partial_{ij}a$, with $c=(\ell+da)(V)$. The condition $S(V,\cdot)=0$ determines the time entries. Since the metric is close to $m$ and the phase slope starts at unit size, the ray equations in \paper{Lemma 3.3} give $V^0$ bounded above and away from zero. In particular $b$ is comparable to one since $V^0=(nb)^{-1}$.
+
+There is a useful check that the rays actually carry a gradient. Write $\zeta$ for spatial momentum and $\mathcal H(t,x,\zeta)=n_a|\zeta|_{g_a^{-1}}-\beta_a\cdot\zeta$ for the future root. Hamilton's equations read $\dot x=\partial_\zeta\mathcal H$, $\dot\zeta=-\partial_x\mathcal H$. Since $|\partial_x\mathcal H|\lesssim H B_\sigma|\zeta|$, a ray starting at $\zeta=\omega$ stays within $O(H\sqrt{|I|\mathcal I})$ of $\omega$. Vary its initial point $y$ while holding $\omega$ fixed. Homogeneity gives $\zeta\cdot\partial_\zeta\mathcal H=\mathcal H$, hence
+\[
+ \frac{d}{dt}(\zeta\cdot\delta x)
+ =-\partial_x\mathcal H\cdot\delta x
+   +\delta\mathcal H-\delta\zeta\cdot\partial_\zeta\mathcal H=0 .
+\]
+The pairing stays equal to $\omega\cdot\delta y$. As long as the ray map is invertible, define $u(t,x(t,y))=y\cdot\omega$. The identity says that $\partial_x u=\zeta$. Differentiating along a ray then recovers $\partial_tu=-\mathcal H$. What remains is to keep the map invertible.
+
+For a simplified version of the continuation estimate let $D=H\sqrt{|I|\mathcal I}$ and $K=H B_\sigma(t_*)+H^2\mathcal I$. The averaging choice gives $|I|K\lesssim D+D^2$. In coordinate time (3.11) bounds $|S|$ by $C K+C\int_I(HB_\sigma|S|+|S|^2)\,dt$ along the segment of construction. Under the trial bound $|S|\le2CK$ the integral costs $O(K(D+|I|K))$. Small $\delta$ improves the bound to $3CK/2$ when $K>0$. If $K=0$ then the slope vanishes and the ray map is a translation. This explains the shortness condition in geometric terms.
+
+With $w=V^{\rm sp}/V^0$, the coordinate ray velocity, the resulting estimate is $\int_I\|\partial_xw\|_\infty\,dt\lesssim D+D^2$. The spatial Jacobian $J$ of the ray map obeys $\dot J=(\partial_xw)J$ and starts at the identity. Thus $\|J-I_3\|\le\exp(C(D+D^2))-1<1/2$. The displacement of the map from the identity is Lipschitz with constant below one, so a contraction recovers the starting point of each ray. This is the geometric input to the higher mixed derivative estimates in \paper{(3.10)}.
+
+\subsection{The vertical correction}
+
+Why would a coarse wave be accurate on the exact graph? The omitted slope $dh$ changes the metric at first order. A high frequency wave can detect even a small change. There is a useful way to compare the two tangent spaces without expanding the inverse metric.
+
+Lift $V$ to the ambient null vector $E_{da}V$. Its vertical component is $c=(\ell+da)(V)$. Since $E_q=E_{da}+Z\otimes dh$, pairing the lifted vector with an exact tangent vector $E_q X$ gives $(du+c\,dh)(X)$. On the other hand, $E_{da}V=E_qV-ZVh$ pairs with the exact normal as $-a_q Vh$. Removing a spacelike normal component of a null vector subtracts its square. We have proved the identity
+\[
+ p_{\bg}(du+c\,dh)=-a_q^2(Vh)^2,\qquad
+ p_{\bg}(\zeta)=\bg^{-1}(\zeta,\zeta).
+\]
+There is no linear term in the omitted slope. The one-form need not be exact, since its exterior derivative is $dc\wedge dh$. Use $\widetilde u=u+hc$ instead. Differentiating adds $h\,dc$. This is a good exchange because the omitted height has an extra inverse frequency compared with the slope,
+\[
+ M\|h\|_\infty+\|dh\|_\infty
+   \lesssim \min(M^{-\sigma}B_\sigma,\varepsilon M^{-1/4}).
+\]
+For example, on a spatial annulus above $M$ invert one spatial derivative on $h$, then sum the dyadic bounds by Cauchy--Schwarz. The correction need not solve the eikonal equation. The two exact identities of \paper{(3.18)} are
+\[
+ \begin{aligned}
+ p_{\bg}(d\widetilde u)&=-a_q^2(Vh)^2
+   +2h\bg^{-1}(du+c\,dh,dc)+h^2p_{\bg}(dc),\\
+ \wave\widetilde u&=\bg^{\alpha\beta}(S_{\alpha\beta}
+    +2\partial_\alpha c\,\partial_\beta h)+h\wave c .
+ \end{aligned}
+\]
+For the second identity use $\partial^2u=S+c\partial^2 a$. The dangerous term is $c\partial^2(a+h)$, whose contraction vanishes by the equation for $F$. Using the exact equation here is essential. The smoothed graph need not be minimal.
+
+\textbf{A test in which both errors vanish.} Repeat the travelling wave of Lecture 1 over the tilted reference plane of Lecture 2. In the normalized coordinates put $z=x\cdot\omega_0-t$, $F=f(z)$ and $a=a(z)$ with small slopes. Write $V_0=m^{-1}dz$ and $\alpha_0=\ell(V_0)$. Since $dz(V_0)=0$, only one of the two cross terms in the coarse metric survives when paired with $V_0$. Consequently
+\[
+ \bg_{da}(V_0,\cdot)=(1+\alpha_0 a')dz,\qquad
+ \bg_q(V_0,\cdot)=(1+\alpha_0 f')dz.
+\]
+Thus $dz$ is null for both metrics. The coarse solution in direction $\omega_0$ is $u=z+t_*$, giving $V=V_0/(1+\alpha_0a')$ and $c=\alpha_0/(1+\alpha_0a')$. The corrected phase is another function of $z$. Its first derivative is a multiple of $dz$ and its coordinate Hessian is a multiple of $dz\otimes dz$. Hence both defects vanish in harmonic coordinates. Even a large phase shift can leave a wave travelling in exactly the right direction. This is a local calculation since the wave has no decay in transverse directions.
+
+\subsection{The first operator estimate worth reproducing}
+
+For each sign $\epsilon=\pm1$ use a smooth annular cutoff $\chi$ and set
+\[
+ \begin{aligned}
+ \Phi_\epsilon&=\epsilon|\xi|\widetilde u(t,x,\epsilon\xi/|\xi|),\\
+ \psi_f&=\frac1{\lambda(2\pi)^{3/2}}
+    \sum_{\epsilon=\pm1}\int e^{i\Phi_\epsilon}
+            \chi(\xi/\lambda)f_\epsilon(\xi)\,d\xi .
+ \end{aligned}
+\]
+The prefactor leaves a gradient of order one. In flat space the two signs give independent initial displacement and velocity by taking the sum and difference of the amplitudes. We want this freedom at any $s_1\in I$, with the entire gradient controlled. The input norm is $\|f\|_2^2=\sum_\epsilon\|f_\epsilon\|_{L^2(d\xi)}^2$.
+
+One might try expanding the exponential in $h$. Yet the bound $\lambda\|h\|_\infty\lesssim\varepsilon\lambda M^{-5/4}$ has a positive power of $\lambda$ on the right at $\sigma=11/18$. A phase offset independent of $x$, however large, disappears from the product of an operator and its adjoint. This suggests studying differences of phases.
+
+Freeze time and sign, and put $G_\lambda(\xi)=G(\xi/\lambda)$ for a fixed smooth annular profile. Let $\mathcal K[G_\lambda]$ have kernel
+\[
+ (2\pi)^{-3}\int e^{i(\Phi(x,\xi)-\Phi(y,\xi))}G_\lambda(\xi)\,d\xi .
+\]
+In the flat model this is exactly the kernel of $G(D_x/\lambda)$ with $D_x=-i\partial_x$. The first delicate claim to verify independently is \paper{(3.21)},
+\[
+ \|\mathcal K[G_\lambda]-G(D_x/\lambda)\|_{L^2\to L^2}
+       \lesssim_G\varepsilon+\delta .
+\]
+Here is a route through the proof. For a local operator $\mathcal T$ with one sign, first examine $\mathcal T^*\mathcal T$ on the frequency side. Group separated frequency cubes of side $d$ with distance comparable to $d$. Each cube has only boundedly many partners at that scale. The phase correction now contains a difference of symbols of size $O(d)$ in place of $O(\lambda)$. With $\kappa=d(d/M)^{-1/5}$, the rough tail in \paper{(3.23)} costs $d^{3/2}d\,\varepsilon\kappa^{-11/4}$ on one factor. Here $d^{3/2}$ is the square root of the frequency cube volume, and $\varepsilon\kappa^{-11/4}$ bounds the $L^2$ tail of the height. The other factor uses the local operator norm being estimated.
+
+To see why the tail can be summed, put $q_d=d/M$ for $M\le d\lesssim\lambda$. Since $\kappa=M q_d^{4/5}$, the pair bound reads
+\[
+ \varepsilon d^{5/2}\kappa^{-11/4}
+ =\varepsilon M^{-1/4}q_d^{3/10}.
+\]
+At fixed separation, Cauchy--Schwarz on the input cubes costs a bounded factor by the partner count and orthogonality. The geometric sum over dyadic separations is dominated by its last term, where $q_d\lesssim M^\sigma$. At worst the power of $M$ is $-1/4+(3/10)(2/3)=-1/20$. If $\mathfrak B$ is the local operator norm, this part of $\mathcal T^*\mathcal T$ therefore costs $O(\varepsilon M^{-1/20}\mathfrak B)$. The near pairs and smooth separated phases supply the bounded term in $\mathfrak B^2\lesssim 1+\varepsilon M^{-1/20}\mathfrak B$. This quadratic inequality gives the uniform bound.
+
+For the comparison with the flat multiplier write $\Phi=U+hC$ with $U,C$ homogeneous of degree one in $\xi$. The chord formula expresses the phase difference as $(x-y)\cdot(\xi+B_c)$, using
+\[
+ J_h(x,y)=\int_0^1\partial_x h(y+\theta(x-y))\,d\theta .
+\]
+In \paper{(3.25)} and \paper{(3.26)} the argument treats the chord derivative as an independent parameter while estimating the Jacobian. After substitution, each Fourier mode of $J_h$ factors as $e^{i\theta x\cdot\zeta}e^{i(1-\theta)y\cdot\zeta}$. Each exponential preserves the $L^2$ norm on its side of the operator. The cost of one such factor of $J_h$ is then bounded by $\int|\zeta||\widehat h(\zeta)|\,d\zeta\lesssim\rho_0$, where $\rho_0=C_0\varepsilon M^{-1/4}$.
+
+Why does the Taylor expansion stop at degree seven? The remainder has eight factors of $J_h$. The paper uses five integrations by parts in frequency to bound its kernel by $C_G\rho_0^8\lambda^3(1+M|x-y|)^{-5}$. Integrating in either spatial variable costs
+\[
+ C_G\rho_0^8(\lambda/M)^3
+ \lesssim_G\varepsilon^8 M^{-2+3\sigma}\lesssim_G\varepsilon^8.
+\]
+Seven factors would leave the power $1/4$ at $\sigma=2/3$. These calculations explain the numerical choices. The mixed derivative bounds, the change of frequency variable and the general amplitude estimate in §3 are essential to justify the kernel bounds themselves.
+
+The use of \paper{Proposition 3.1} is now easier to describe. For the trace $(\lambda\psi_f,i\partial_t\psi_f)$ the two flat columns are $(1,\pm|\xi|/\lambda)$. Pairing with the adjoint and adding the signs cancels the off-diagonal entries. On the band where $\chi=1$ the model matrix is $2\operatorname{diag}(1,|\xi|^2/\lambda^2)$. Perturbative inversion gives exact projected data, together with a small error in the full gradient, including frequencies outside that band. Separately, applying the wave operator to the exponential produces $-p_{\bg}(d\Phi_\epsilon)+i\wave\Phi_\epsilon$. Using \paper{(3.20)} to bound the resulting operators, the draft obtains $\|\wave\psi_f\|_{L^1_I L^2_x}\lesssim_\chi\delta\|f\|_2$.
+
+\subsection{How many directions have nearly equal phases?}
+
+For two points with $t\ge s$ set $\tau=t-s$, $R=|x-y|$ and $S_0=\tau+R>0$. In flat space the phase difference is $R\cos\theta-\tau$, where the polar axis is $x-y$. With $z=1-\cos\theta$ the sphere area element is $dz\,d\varphi$. For $R\ge\tau/2$ the strip $|R\cos\theta-\tau|\le\nu$ has $z$ length at most $2\nu/R$. For $R<\tau/2$ a sufficiently thin strip is empty. Even at the pole, where $\partial_\theta\cos\theta=0$, the area is $O(\nu/S_0)$.
+
+\diagram{strip}{Meridian sections of the unit sphere with $\nu/R=0.15$. Rotate the shaded part about the vertical axis and keep the spherical surface. A zone of vertical height $h$ has area $2\pi h$, including a zone touching a pole.}
+
+For the corrected phase, \paper{(4.3)} asserts
+\[
+ |\{\omega\in\mathbb S^2:|\Delta\widetilde u|\le\nu\}|
+ \lesssim\min(1,\nu/S_0),\qquad \nu\ge\lambda^{-1}.
+\]
+The lower limit on $\nu$ is useful. Near the cone, the extra angular uncertainty from $hc$ has square $O(\delta/(\lambda\tau))$ by \paper{(4.4)}. One can discard a small polar cap within the allowed area, then use the meridian derivative in \paper{(4.7)} on the remaining strip. The axis itself is chosen using the coarse rays.
+
+The kernel of a scalar row at $t$ paired with its adjoint at $s$ integrates over radial frequency and angle. If the phases differ by much more than $\lambda^{-1}$, radial oscillations cancel. Two integrations by parts give a weight $(1+\lambda|\Delta\widetilde u|)^{-2}$. Summing angular strips of doubled widths gives a kernel bound $C_\chi\lambda^3/(1+\lambda S_0)$ in \paper{(4.1)}. This is a same-sign calculation for each pair of rows of the wave and its scaled derivatives. The two signs are then added. For a measurable observation set of length $d$ in $I$, \paper{(4.2)} bounds $(\lambda\psi_f,d\psi_f)$ by $C_\chi\|f\|_2$ times
+\[
+ \begin{aligned}
+ W_2(d)&=\lambda\sqrt{\log(1+\lambda d)}
+                    &&\text{in }L^2_tL^\infty_x,\\
+ W_3(d)&=\lambda^{2/3}\min(1,(\lambda d)^{1/3})
+                    &&\text{in }L^3_tL^6_x.
+ \end{aligned}
+\]
+The amplitudes are localized at the input. At the output these estimates include all frequencies. This distinction drives the next lecture.
+
+\problem{Recover the logarithm and the finite exponent}
+Use the dispersive kernel and the fixed-time $L^2$ bound to explain the different costs in the two lines.
+
+\solution
+For a row $\mathcal T$, estimate the operator $\mathcal T\mathcal T^*$ first. Integrating $\lambda^3/(1+\lambda|t-s|)$ over a time set of measure $d$ costs at most $2\lambda^2\log(1+\lambda d)$. Schur's test in time followed by a square root gives $W_2$. For $W_3$, interpolate the spatial $L^1\to L^\infty$ and $L^2\to L^2$ bounds with weight $2/3$ on the former. The $L^{6/5}\to L^6$ norm is at most $C\lambda^{4/3}|t-s|^{-2/3}$. Fractional integration in one time dimension maps $L^{3/2}$ to $L^3$ for this kernel, as derived after \paper{(4.9)}. Taking a square root gives $\lambda^{2/3}$. On very short sets interpolate the fixed-time $L^2$ and $L^\infty$ bounds to get $\lambda$ in $L^6$, then multiply by $d^{1/3}$.

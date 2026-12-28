@@ -1,0 +1,477 @@
+
+\documentclass[11pt,letterpaper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{../../tex/krs}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+\newsavebox{\mathbox}
+\newcommand{\fitmath}[2]{\sbox{\mathbox}{$\displaystyle #1$}%
+  \par\medskip\noindent\makebox[\linewidth][c]{%
+  \ifdim\wd\mathbox>.91\linewidth\resizebox{.91\linewidth}{!}{\usebox{\mathbox}}%
+  \else\usebox{\mathbox}\fi}\llap{#2}\par\medskip}
+\emergencystretch=2em
+\begin{document}
+
+\title[The differentiated eikonal]{The coarse eikonal for timelike graphs}
+\date{22 December 2026. Research note D06.}
+\begin{abstract}In two space dimensions we derive the phase bounds needed in D05 from a slope bound of Sobolev order 4/3 and two short interval bounds on a smooth solution. The full Hessian equation controls spatial and label derivatives at every fixed order. We check the sign of the correction and prove a sharp pointwise estimate for three time derivatives of the smoothed height. The angular and spacetime estimates remain separate. Equation numbers are local to each part.\end{abstract}
+\maketitle
+\section*{D06a $\cdot$ Derivatives of the smoothed graph}
+\subsection*{1. The short interval}
+Work in the normalized graph coordinates in the conventions at the end. The base plane has $|p|\le A_1$, $Q(p)\ge q_1>0$. Write $F$ for the height perturbation, $q=dF$ and $\mathbf g=\mathbf g_q$. Assume on a closed interval $I$ of length $d_I>0$ that $q\in C_I H^\infty$ is the slope of a smooth solution of $H_q^{\mu\nu}\partial_{\mu\nu}F=0$. Let $B^2=\sum_{l\ge0}2^l\|P_l q\|_\infty^2$, with the spatial ball at $l=0$. At height order $7/3$ the assumptions are
+
+\fitmath{\begin{aligned}
+ \sup_I\|q\|_{H^{4/3}(\mathbb R^2)}&\le\varepsilon,\qquad
+ \max\left(d_I,\int_I B^2\,dt\right)\le\delta\lambda^{-1/3},\\
+ \lambda&=2^j,\quad j\ge1,\qquad M=2^{\lfloor2j/3\rfloor}.
+\end{aligned}}{(1)}
+All constants are uniform in $I,j$, the trace time and higher norms, with dependence allowed on the plane family, fixed annuli, smooth cutoffs and the indicated derivative order. Take $\varepsilon,\delta$ sufficiently small. All spatial norms are on the full plane with measure $dx$. Use the positive component norm on tensors.
+
+Set $S_{\le M}=S_{\log_2 M}$, $a=S_{\le M}F$ and $h=F-a$. The optical equation will use $\mathbf g_{da}$. The angular aperture for waves of frequency $\lambda$ is $\min(1,(\lambda d_I)^{-1/2})$ and the transverse radius $\max(\lambda^{-1},\sqrt{d_I/\lambda})$ is at most $C/M$. Define $h$ by inverting a spatial derivative away from zero on $(1-S_{\le M})\partial_xF$. Then $dh=(1-S_{\le M})q$ by compatibility. This removes any need for a bound on the constant part of $F$. Time differentiation of the slope in Sobolev spaces follows by iterating the solved equation in \S{}2.
+
+\textbf{Claim.} Put $\widetilde B=B+\varepsilon$ and $A(t)=\min(M^{1/2}\widetilde B(t),\varepsilon M^{2/3})$. For $\partial$ any spacetime derivative and all fixed integers $k\ge0$,
+
+\fitmath{\begin{aligned}
+ \|(M^{-1}\partial_x)^k\partial^l a\|_\infty
+    &\lesssim_k M^{l-2}A,\qquad l=2,3,\\
+ \|dh\|_\infty+M\|h\|_\infty
+    &\lesssim\min(M^{-1/2}B,\varepsilon M^{-1/3}),\\
+ \||\xi|^{7/3}\widehat h\|_2+
+ M^{1/3}\|(M+|\xi|)\widehat h\|_1&\lesssim\varepsilon .
+\end{aligned}}{(2)}
+The estimates hold at each time. The first includes $\partial_t^3 a$, without a time cutoff or an equation for $a$.
+
+\subsection*{2. Spatial derivatives and one time derivative of the slope}
+Write $\mu=2^l$. By the definition of $B$ and spatial Bernstein,
+
+\fitmath{\|P_l q\|_\infty\lesssim
+ \min(\mu^{-1/2}B,\varepsilon\mu^{-1/3}).}{}
+Summing above $M$ gives the second line of (2), with an extra $\mu^{-1}$ for $h$. For the last line use the spatial gradient and Cauchy--Schwarz on $|\xi|\ge M$ with $\int_{|\xi|\ge M}|\xi|^{-8/3}d\xi=3\pi M^{-2/3}$. In particular $\|da\|_\infty+\|q\|_\infty\lesssim\varepsilon$. Thus the graphs are uniformly timelike and the normalized metrics are close to $m$.
+
+Write $q_0=\partial_t F$ for the time component here. The equations
+
+\fitmath{\partial_t q_i=\partial_i q_0,\qquad
+ \partial_t q_0=-\frac{2H_q^{0i}\partial_i q_0+
+                         H_q^{ik}\partial_i q_k}{H_q^{00}}}{}
+give $q_t=J^i(q)\partial_i q$ with analytic matrices near zero. For any coefficient $J$ used below, including products of these matrices, we claim
+
+\fitmath{\|S_{\le M}(J(q)\partial_i q)\|_\infty\lesssim A .}{(3)}
+Put $q^-=S_{\le M}q$, $q^+=q-q^-$. The geometric sums above give $\|\partial_x q^-\|_\infty+M\|q^+\|_\infty \lesssim\min(M^{1/2}B,\varepsilon M^{2/3})$. For the lower input use the integrable kernel of $S_{\le M}$. For the entire upper input use
+
+\fitmath{S_{\le M}(J\partial_i q^+)=
+ \partial_i S_{\le M}(Jq^+)-S_{\le M}((\partial_i J)q^+).}{}
+The first term costs $CM\|q^+\|_\infty$. For the second, the $L^2$ kernel norm is $CM$ and $\|\partial_i J\|_2\lesssim\varepsilon$. This proves (3), including all returns to low output.
+
+For comparison, the sharper upper tail estimate in D01a \S{}2 follows from $\|J(q)-J(0)\|_{H^{4/3}}\lesssim\varepsilon$. Indeed $\|\widehat q\|_1\lesssim\|q\|_{H^{4/3}}$. In Fourier convolution the weight of order $4/3$ is bounded by a constant times the sum of the input weights. Young's inequality gives the algebra bound and the analytic series converges for small $\varepsilon$. At each $\mu>16M$, only coefficient frequencies $\gtrsim\mu$ can return with the differentiated block to $|\xi|\le 2M$. Putting the coefficient in $L^2$, the output costs $CM$ from $L^2$ to $L^\infty$. Summing both branches separately gives
+
+\fitmath{CM\sum_{\mu>16M}\varepsilon\mu^{-4/3}
+       \min(\mu^{1/2}B,\varepsilon\mu^{2/3})
+ \lesssim\varepsilon M^{-1/3}A .}{}
+This checks the original estimate. Equation (3) suffices here. Every additional spatial differentiation after projection costs $CM$.
+
+\subsection*{3. Two time derivatives of the slope}
+Differentiate the solved equation and put the second derivatives of $q$ in divergence form. In the order of matrix multiplication,
+
+\fitmath{q_{tt}=\partial_i(J^iJ^k\partial_k q)
+        +dJ^i[q_t]\partial_iq-dJ^i[\partial_iq]q_t .}{(4)}
+The divergence after projection costs $CMA$ by (3). Substitute the solved equation into the other two terms. Each component is a sum of bounded coefficients times two spatial derivatives of the slope, each of order one.
+
+For $v=\partial_iq$ or $\partial_kq$ split at $M$. We have
+
+\fitmath{\|v_{\rm lo}\|_\infty\lesssim\varepsilon M^{2/3},\qquad
+ \|v_{\rm hi}\|_2\lesssim\varepsilon M^{-1/3}.}{}
+For zero, one or two upper factors, apply the output projection from $L^\infty,L^2,L^1$ respectively. The costs are
+
+\fitmath{C\varepsilon^2\big(M^{4/3}+M M^{2/3} M^{-1/3}
+                         +M^2 M^{-2/3}\big)
+ \lesssim\varepsilon^2 M^{4/3}\lesssim M A .}{(5)}
+The last step uses $A\ge\varepsilon M^{1/2}$. The coefficient stays inside the projection. This also checks the exponent obtained in D01a (3) from two $L^3$ factors. Pairing one differentiated upper block in $L^2$ with a comparable block in $L^\infty$ using $B$ would instead leave the increasing factor $\mu^{1/2-1/3}$. The estimate (5) avoids this divergent sum. Since $\partial_t^3 a=S_{\le M}(q_{tt})_0$, this proves the last case of (2). Mixed third derivatives already follow by a spatial differentiation in \S{}2.
+
+\subsection*{4. One anchor for the entire interval}
+Use the following quantities from D01a throughout D06,
+
+\fitmath{\begin{aligned}
+ X_I&=\int_I\widetilde B^2\,dt,\qquad
+ \widetilde B(t_*)^2\le 2X_I/d_I,\quad t_*\in\operatorname{int}I,\\
+ K&=A(t_*)+M X_I,\qquad E_1(t)=A(t)+K,\\
+ P&=1+Md_I,\qquad D_1=(M d_I X_I)^{1/2},\qquad
+ \Delta_1=D_1+D_1^2 .
+\end{aligned}}{(6)}
+Averaging gives this choice even for arbitrarily small $d_I$. For $X_I=0$ take any interior time. The anchor depends on the interval and graph and is common to all labels, signs and traces. In particular
+
+\fitmath{\begin{aligned}
+ X_I&\lesssim\delta\lambda^{-1/3},\qquad D_1\lesssim\delta,\qquad
+ \int_I A^2\,dt\le M X_I,\\
+ d_I K+\int_I A\,dt&\lesssim\Delta_1,\qquad
+ \int_I E_1^2\,dt\lesssim M X_I,\\
+ E_1/M&\lesssim\varepsilon M^{-1/3}+\delta M^{-1/2},\qquad
+ \frac{Md_I}{P}\le1,\quad MP\lesssim\lambda .
+\end{aligned}}{(7)}
+Indeed $X_I\le2\int_I B^2\,dt+2\varepsilon^2 d_I$ and $M\le\lambda^{2/3}$. The anchor gives $d_I A(t_*)^2\le2 M X_I$, so $d_I K\le\sqrt2 D_1+D_1^2$ and $d_I K^2\lesssim M X_I(1+D_1^2)$. Use the other branch of $A$ for the pointwise estimate, including at the anchor. Finally $MP=M+M^2 d_I\le M+\delta\lambda$. These inequalities allow concentration on any number of shorter subintervals. The derivative estimates (2) hold at any dyadic cutoff. The bounds for $D_1$ and $MP$ use its relation to $\lambda$.
+
+\clearpage
+\section*{D06b $\cdot$ The differentiated coarse eikonal}
+\subsection*{1. Statement and normalizations}
+Use D06a (1), (2), (6) and (7). For $v=da$ write $\mathbf g_a=\mathbf g_{da}$, $H=H_v$, $\mathbf D_a$ for its connection and $g_a$ for the spatial metric. In this part put $J_{\alpha\beta}=\partial_{\alpha\beta}a$. The matrices of the solved equation in D06a will no longer occur. We use the future solution $\mathcal U$ of
+
+\fitmath{H(d\mathcal U,d\mathcal U)=0,\qquad
+ \mathcal U(t_*,x,\eta)=x\cdot\eta,\qquad \eta\in\mathbb R^2\setminus\{0\}.}{}
+Use the following notation, with $d$ acting in spacetime,
+
+\fitmath{\begin{aligned}
+ Y&=d\mathcal U,\qquad V=HY,\qquad (1,w)=V/V^0,\qquad
+ \mathcal T=\partial_t+w\cdot\partial_x,\\
+ S&=\mathbf D_a^2\mathcal U,\qquad
+ \mathcal C=(\ell+v)(V)=Y(U_v),\\
+ Z_i&=\partial_{\eta_i}\mathcal U,\qquad
+ B^*_{ij}=\partial_{x^j}Z_i,\qquad G^i{}_j=\partial_{x^j}w^i .
+\end{aligned}}{}
+Here $U_v=H(\ell+v)$ is the tangent component of the ambient vertical in graph coordinates. The first index on $B^*$ is the label index.
+
+\textbf{Claim.} The phase exists smoothly on the whole slab and is positively homogeneous of degree one. On each fixed closed annulus in $\eta$, for every word $\mathcal D^k$ of length $k\ge0$ in $M^{-1}\partial_x,P^{-1}\partial_\eta$,
+
+\fitmath{|\mathcal D^k S|\lesssim_k K,\qquad
+ |\mathcal D^k(B^*-I_2)|\lesssim_k\Delta_1,\qquad
+ |\mathcal D^k G|\lesssim_k E_1(t).}{(1)}
+The bounds are uniform in $x$ and include both time faces. Smallness of the parameters will be fixed at order zero.
+
+\subsection*{2. Hamiltonian and ray map}
+The shift in $\partial_t=n_a T_a+\beta_a$ is determined by $\beta_a^i=g_a^{ij}(\mathbf g_a)_{0j}$. In particular
+
+\fitmath{(\mathbf g_a)_{0j}=\ell_0 v_j+v_0\ell_j+v_0 v_j,\qquad
+ n_a^2=1-2\ell_0v_0-v_0^2+|\beta_a|_{g_a}^2 .}{}
+For a spatial covector $\zeta$ put $r=|\zeta|_{g_a^{-1}}$. Since $H(Y,Y)=r^2-n_a^{-2}(Y_0-\beta_a\cdot\zeta)^2$ when $Y_{\rm sp}=\zeta$, the future branch gives
+
+\fitmath{\mathcal H=n_a r-\beta_a\cdot\zeta,\qquad
+ Y_0=-\mathcal H,\qquad V^0=r/n_a,\qquad
+ w=-\beta_a+n_a g_a^{-1}\zeta/r .}{(2)}
+On $|\eta|=1$ write $u=\mathcal U|_{\mathbb S^1}$. Then $L'_a=V$, $b_a^{-1}=-T_a(u)=r$, $L_a=b_a V=T_a+N_a$ and $N_a=(0,g_a^{-1}\zeta/r)$. Thus $\mathcal T=n_a L_a$. Spatial coarea at fixed label gives $dV_{\mathbf g_a}=n_a b_a\,dt\,du\,d\mu_\gamma$ on regular sections. All estimates below use the parameter $t$ along the ray.
+
+Start $\dot X=\partial_\zeta\mathcal H$, $\dot\zeta=-\partial_x\mathcal H$ at $(z,\eta)$ at $t_*$. Since $|\partial_x\mathcal H|\lesssim A|\zeta|$ and $\int_I A\,dt\le D_1$, the momentum remains in a fixed enlarged annulus, $|\zeta-\eta|\lesssim D_1$. The velocity is bounded. At fixed $M$ the first derivatives of this system in $(X,\zeta)$ are uniformly bounded there by D06a (2). This gives a smooth flow to both faces and continuity in $t$ of the position derivative $\partial_z X$ in the uniform norm.
+
+Start on the interval around $t_*$ where $\sup_{z,\eta}|\partial_z X-I_2|<3/4$ in matrix operator norm. For each $x$ solve $z=x-(X(t,z,\eta)-z)$ by contraction on the whole plane. Set $\mathcal U(t,X,\eta)=z\cdot\eta$. For every variation in $z$,
+
+\fitmath{\frac{d}{dt}(\zeta\cdot\delta X)
+ =-\partial_x\mathcal H\cdot\delta X+
+          \zeta\cdot\delta(\partial_\zeta\mathcal H)=0}{}
+by homogeneity. Hence $\partial_x\mathcal U=\zeta$ and $\partial_t\mathcal U=-\zeta\cdot\partial_\zeta\mathcal H=-\mathcal H$. This constructs the desired phase while the strict bound holds. Rescaling the initial momentum by a positive factor rescales the momentum by that factor and preserves the position.
+
+\subsection*{3. Transport of all Hessian components}
+Resolving the ambient second derivative $Z J_{\alpha\beta}$, with $Z$ the ambient vertical, gives $\mathbf\Gamma_a^\rho{}_{\alpha\beta}=U_v^\rho J_{\alpha\beta}$ and $\Theta_a=a_v J$. Thus $S=\partial Y-\mathcal C J$ and $S(V,\cdot)=0$ by the eikonal equation. In the curvature convention of the graph notes,
+
+\fitmath{\begin{aligned}
+ \mathbf D_{a,V}S&=-S H S-\mathbf R_a(\cdot,V,\cdot,V),\\
+ (\mathbf R_a)_{\alpha V\beta V}
+   &=a_v^2\big(J_{\alpha\beta}J_{VV}-J_{\alpha V}J_{\beta V}\big).
+\end{aligned}}{(3)}
+Indeed commute $\mathbf D_\rho$ past $\mathbf D_\alpha$ on $Y_\beta$ for this connection. The contracted commutator equals $-V^\rho V^\sigma(\mathbf R_a)_{\sigma\beta\rho\alpha}$. Differentiating $V^\rho S_{\rho\beta}=0$ gives the quadratic term. In a null frame $(L_a,\underline L_a,e)$ the signed contraction $(SHS)_{\alpha\beta}$ reduces to $S_{\alpha e}S_{e\beta}$. The Gauss term retains its full trace $\mathbf{Ric}_a(V,V)=(\operatorname{tr}_H\Theta_a)\Theta_a(V,V) -H(\Theta_a(V,\cdot),\Theta_a(V,\cdot))$. No trace condition on the coarse graph has been used.
+
+\textbf{Coordinate check.} Differentiate the inverse matrix, using $1-(\ell+v)(U_v)=a_v^2$. This gives
+
+\fitmath{\begin{aligned}
+ \partial_\alpha V&=H S_{\alpha\cdot}-U_v J_{\alpha V},\\
+ \partial_\alpha\mathcal C&=S_{\alpha U_v}+a_v^2J_{\alpha V}.
+\end{aligned}}{(4)}
+In $V^\rho\partial_\rho(\partial_\alpha Y_\beta-\mathcal C J_{\alpha\beta})$ use $V^\rho\partial_\rho Y_\beta=\mathcal C J_{\beta V}$. The terms with third derivatives cancel by $\partial_\alpha J_{\beta\rho}=\partial_\rho J_{\alpha\beta}$. The remaining terms are
+
+\fitmath{-(S H S)_{\alpha\beta}
+ +J_{\alpha V} S_{\beta U_v}+J_{\beta V} S_{\alpha U_v}
+ -a_v^2(J_{\alpha\beta}J_{VV}-J_{\alpha V}J_{\beta V}).}{}
+The two middle terms account for the connection on both slots. This also checks the sign in (3).
+
+\subsection*{4. Continuation and the inverse label map}
+On the initial slice $S_{ij}=-\mathcal C J_{ij}$ and $S_{0i}=-w^j S_{ji}$, $S_{00}=w^i w^j S_{ij}$. Hence $|S(t_*)|\lesssim A(t_*)$ in all slots. The connection and curvature are bounded by $CA$ and $CA^2$, respectively, also after any fixed number of scaled spatial derivatives with order-dependent constants. Indeed D06a (2) controls $J$ and every positive scaled spatial derivative of $v$ costs $O_k(A/M)$. Divide (3) by $V^0\simeq1$ and integrate on each ray between $t_*$ and $t$ in either direction. Since $\int_I A^2\,dt\le M X_I$,
+
+\fitmath{|S(t)|\le C_0 K+C_0\int_{\min(t,t_*)}^{\max(t,t_*)}
+                              (A|S|+|S|^2)\,dl .}{}
+If $K=0$ the graph perturbation has zero slope. Otherwise the bound $2C_0 K$ improves to $3C_0K/2$ by D06a (7) for small $\delta$. The initial values and continuity give $|S|\lesssim K$. Equation (4) now yields $|\partial w|\lesssim E_1$, including time.
+
+Along each ray $\frac{d}{dt}\partial_z X=G\partial_z X$, hence
+
+\fitmath{|\partial_z X-I_2|\le\exp\left(C\int_I E_1\,dt\right)-1<1/2.}{}
+This strictly improves the original $3/4$ bound. The uniform continuity in time from \S{}2 extends the construction to both faces.
+
+Differentiate the Hamilton--Jacobi equation in the label once, using $\partial_\zeta\mathcal H=w$. Then
+
+\fitmath{\mathcal T Z_i=0,\qquad
+ \mathcal T B^*=-B^*G,\qquad B^*(t_*)=I_2 .}{(5)}
+In particular $(Z_1,Z_2)(t,X,\eta)=z$ and $B^*(t,X,\eta)\partial_z X=I_2$. Integration gives $|B^*-I_2|\lesssim\Delta_1$. This proves (1) at order zero.
+
+\subsection*{5. Mixed derivatives}
+Use $|f|_k$ for the maximum at a point of the component norms over words of length exactly $k$, with $|f|_{\le k}$ for the maximum through $k$. For the transport inequalities take maxima over all such words on the same ray. Put
+
+\fitmath{\Lambda=E_1+M/P,\qquad
+ \int_I\Lambda\,dt\lesssim\Delta_1+\frac{Md_I}{1+Md_I}\lesssim1 .}{(6)}
+The second term may be close to one. Only its boundedness will enter Gronwall.
+
+Assume (1) through order $k-1$ for $k\ge1$. We first bound the coefficients at order $k$. For a derivative of $\zeta=Y_{\rm sp}$ of positive order $j\le k$, use one label derivative if present. This gives $P^{-1}$ times a derivative of $B^*$ of order $j-1$. For a purely spatial word use $M^{-1}\partial_{x^i}Y_l=M^{-1}(S_{il}+\mathcal C J_{il})$. The coefficients $Y_0,V,w,\mathcal C$ are smooth functions of $(v,\zeta)$ on the compact ranges in \S{}2. Applying the two rules successively in increasing $j$ gives
+
+\fitmath{\big|\mathcal D^j(\zeta,Y_0,V,w,\mathcal C)\big|
+ \lesssim_k
+ \begin{cases}
+ E_1/M &\text{for purely spatial words},\\
+ 1/P &\text{for words containing a label derivative}.
+ \end{cases}}{(7)}
+Indeed at least one factor in a product with a label derivative has that derivative on $\zeta$, since $v$ is label independent. All other scaled factors are bounded by D06a (7) and the lower orders. In particular $M|w|_j\lesssim_k\Lambda$.
+
+For a multi-index $\alpha$ of length $k$ the full commutator is
+
+\fitmath{[\mathcal T,\mathcal D^\alpha] f
+ =-\sum_{0<\beta\le\alpha}{\alpha\choose\beta}
+  M(\mathcal D^\beta w)\cdot
+                (M^{-1}\partial_x)\mathcal D^{\alpha-\beta} f .}{(8)}
+For $|\beta|=1$ the last factor is another word of length $k$. It is included in $|f|_k$, even if a label derivative has been replaced by a spatial derivative. For $|\beta|\ge2$ its order is at most $k-1$. The coefficient in either case is bounded by $C_k\Lambda$ by (7).
+
+\textbf{Hessian.} The right side of the coordinate equation in \S{}3 divided by $V^0$ is a sum of products of types $S^2,JS,J^2$ with smooth coefficients in $(v,\zeta)$. Equation (7) bounds all coefficient derivatives through $k$. Terms with order $k$ on $S$ cost $C_k E_1 |S|_k$. Lower products cost $C_k(E_1K+A^2)$. From (8),
+
+\fitmath{\max_{|\alpha|=k}|\mathcal T\mathcal D^\alpha S|
+ \lesssim_k \Lambda |S|_k+\Lambda K+A^2 .}{}
+The slot formulas at $t_*$ give $|S(t_*)|_k\lesssim_k A(t_*)$ because $\zeta(t_*)=\eta$. Integrate the finite system of words along the ray in either direction. Equation (6) and $\int_I A^2\,dt\le M X_I\le K$ yield $|S|_k\lesssim_k K$.
+
+\textbf{Velocity gradient.} Formula (4) expresses $\partial V$ algebraically in $S,J$ and functions of $(v,\zeta)$. Differentiate $w=V^{\rm sp}/V^0$ once before applying the scaled words. This proves $|\partial w|_k\lesssim_k E_1$ with the new order of $S$, including $|G|_k$.
+
+\textbf{Label matrix.} Write $R=B^*-I_2$ and commute $\mathcal T R=-G-RG$. The term with no $R$ costs at most $C_k E_1$ by the preceding step. All lower words of $R$ cost $C_k\Delta_1$. Thus
+
+\fitmath{\max_{|\alpha|=k}|\mathcal T\mathcal D^\alpha R|
+ \lesssim_k\Lambda |R|_k+\Lambda\Delta_1+E_1 .}{}
+The initial values vanish. Equations (6) and D06a (7) give $|R|_k\lesssim_k\Delta_1$. In particular the $M/P$ coefficient from (8) acts on a derivative of the difference $R$. It never multiplies a free identity matrix. This closes (1) for every fixed finite order without any further smallness assumption.
+
+\clearpage
+\section*{D06c $\cdot$ The correction and its derivatives}
+\subsection*{1. The first label derivative}
+Retain D06a--b, in particular $P=1+Md_I$ and $|\,\cdot\,|_{\le k}$ for derivatives in $M^{-1}\partial_x$ and $P^{-1}\partial_\eta$. We first take one unscaled derivative in $\eta$. Euler's identity and D06b (5) give
+
+\fitmath{\begin{aligned}
+ Y_{\rm sp}&=(B^*)^T\eta,\qquad
+ \partial_\eta Y=(-B^*w,\ B^*),\\
+ \partial_\eta\mathcal C&=B^*(U_v^{\rm sp}-U_v^0w),
+ \qquad v=da .
+\end{aligned}}{(1)}
+In the second identity the label index runs over rows. In the last one $\mathcal C=Y(U_v)$ and $U_v$ is independent of $\eta$. All expressions on the right have bounded scaled derivatives through every fixed order.
+
+More precisely, $|v|_{\le k}\lesssim_k\varepsilon$ by the spatial cutoff, and $|Y_{\rm sp}-\eta|_{\le k}\lesssim_k\Delta_1$ by (1). With $e_\eta=\eta/|\eta|$, the root and velocity formulas in D06b (2) give
+
+\fitmath{|Y-(-|\eta|,\eta)|_{\le k}
+ +|w-e_\eta|_{\le k}\lesssim_k\varepsilon+\Delta_1 .}{}
+At fixed $v$, the first derivative in $\eta$ of $w$ is the derivative of the velocity function in its momentum variable times $(B^*)^T$. The momentum is within $O(\Delta_1)$ of $\eta$ and the derivative of the function is smooth on an enlarged annulus. Therefore $\|w-\omega\|_{C^1_\omega}\lesssim\varepsilon+\Delta_1$ on the circle, with no factor $P$.
+
+\subsection*{2. Two spacetime derivatives}
+For $J=\partial^2 a$, D06b (4) reads
+
+\fitmath{d\mathcal C=S(U_v,\cdot)+a_v^2J(V,\cdot).}{}
+Consequently
+
+\fitmath{|d\mathcal C|_{\le k}\lesssim_k E_1,\qquad
+ |\partial^2\mathcal C|_{\le k}\lesssim_k M E_1 .}{(2)}
+For the second inequality write $\partial_t S=-w\cdot\partial_x S+\mathcal T S$. The first term costs $C_k M K$ by D06b (1) through order $k+1$. The coordinate equation of D06b \S{}3 gives $|\mathcal T S|_{\le k}\lesssim_k E_1^2$. For spatial directions use $|\partial_x S|_{\le k}\lesssim_k MK$. All first spacetime derivatives of $v,V$ cost $C_k E_1$ by D06a (2) and D06b (4), and $\partial J$ costs $C_k MA$, including $\partial_t J_{00}$. Differentiating the formula for $d\mathcal C$ therefore costs $C_k(MK+MA+E_1^2)\lesssim_k ME_1$ for every pair of indices. This proves (2) also for two time slots.
+
+An unscaled label derivative of $d\mathcal C$ needs more care. Applying $P$ to the entire first estimate in (2) would give $PE_1$. Instead differentiate the identity itself. The factors $U_v,a_v,J$ carry no label. Equation (1) gives $|\partial_\eta V|_{\le k}\lesssim_k1$, and D06b (1) gives $|\partial_\eta S|_{\le k}\lesssim_k PK$. Thus
+
+\fitmath{|\partial_\eta d\mathcal C|_{\le k}
+ \lesssim_k PK+A\lesssim_k M(\varepsilon+\delta),\qquad
+ \frac{PK}{M}=\frac{K}{M}+d_I K .}{(3)}
+Use D06a (7) in the last step. This argument only multiplies the uniform Hessian bound by $P$. It does not require a pointwise bound on $d_I A(t)$.
+
+Alternatively differentiate the last line of (1) in spacetime. The derivative of $B^*$ costs $O_k(M\Delta_1+E_1)$ since $\partial_t B^*=-w\cdot\partial_x B^*-B^*G$. Together with $|\partial w|_{\le k}\lesssim_k E_1$ this reproduces the final bound in (3).
+
+On the unit circle set $c=\mathcal C|_{\mathbb S^1}$ and $\widetilde u=u+h c$. For the correction we now have
+
+\fitmath{\|d(hc)\|_{L^\infty_x C^1_\omega}
+ \lesssim\|dh\|_\infty+M\|h\|_\infty
+ \lesssim\min(M^{-1/2}B,\varepsilon M^{-1/3}).}{(4)}
+This follows from $d(hc)=c\,dh+h\,dc$, (1)--(3) and D06a (2). The differential on the left includes time.
+
+\subsection*{3. The ambient projection and the two defects}
+For this calculation use the unit label and $V=H_{da}du$, $S=\mathbf D_a^2 u$. Since $q=v+dh$, the coarse null vector in ambient coordinates admits the two expressions
+
+\fitmath{E_v V=E_q V-Z\,Vh=E_q(V-U_q Vh)-a_q(Vh)\nu_q .}{}
+Here $Z$ is the ambient unit vertical. Pairing the vector with $E_q$ gives $du+c\,dh$ because its pairing with $Z$ is $c$. Its normal has positive squared norm $a_q^2(Vh)^2$. Thus $H_q(du+c\,dh,du+c\,dh)=-a_q^2(Vh)^2$. Restoring $h\,dc$ yields
+
+\fitmath{\begin{aligned}
+ H_q(d\widetilde u,d\widetilde u)
+ &=-a_q^2(Vh)^2+2hH_q(du+c\,dh,dc)+h^2H_q(dc,dc),\\
+ \square_{\mathbf g}\widetilde u
+ &=H_q^{\alpha\beta}(S_{\alpha\beta}
+              +2\partial_\alpha c\,\partial_\beta h)
+                       +h\square_{\mathbf g}c .
+\end{aligned}}{(5)}
+For the second line use $\partial^2 u=S+c\partial^2a$. The two remaining traces with coefficient $c$ combine into $c H_q^{\alpha\beta}\partial_{\alpha\beta}(a+h)=0$ by the exact equation. Only the true metric has been used to take the wave trace.
+
+\subsection*{4. Both signs and the fixed-time estimate}
+Let $\sigma=\pm1$, $\eta=\sigma\xi/\lambda$ on a fixed annulus in $\xi/\lambda$. Use the signed phase and correction
+
+\fitmath{U=\sigma\lambda\mathcal U(t,x,\eta),\qquad
+ C_{\rm ph}=\sigma\lambda\mathcal C(t,x,\eta),\qquad
+ \Phi_\sigma=U+h C_{\rm ph}.}{}
+Positive homogeneity identifies these with the phases of D01a. Write $[\,\cdot\,]_k$ for total order at most $k$ in $M^{-1}\partial_x,M\partial_\xi$ on any fixed enlarged annulus. The first derivatives $\partial_\xi\partial_x U$ and $\partial_\xi C_{\rm ph}$ equal $B^*$ and $\partial_\eta\mathcal C$ in label-first order, since the two signs cancel. Each subsequent frequency derivative uses
+
+\fitmath{M\partial_\xi=\sigma\frac{MP}{\lambda}P^{-1}\partial_\eta,
+ \qquad \frac{MP}{\lambda}\lesssim1.}{}
+Consequently, at each time and every fixed order $k$,
+
+\fitmath{\begin{aligned}
+ [\partial_\xi\partial_x U-I_2]_k+
+ [(dU-(-\sigma|\xi|,\xi))/\lambda]_k&\lesssim_k\varepsilon+\delta,\\
+ [\partial_\xi C_{\rm ph}]_k+[C_{\rm ph}/\lambda]_k&\lesssim_k1,\\
+ [dC_{\rm ph}/\lambda]_k+
+ M^{-1}[\partial^2 C_{\rm ph}/\lambda]_k&\lesssim_k E_1,\\
+ [\mathbf D_a^2 U/\lambda]_k&\lesssim_k K .
+\end{aligned}}{(6)}
+These are D01a (8). The first label derivatives with purely spatial words are homogeneous of degree zero, hence controlled on all $\xi\ne0$. Higher frequency derivatives are used on annuli.
+
+\subsection*{5. Inputs for the operator argument}
+The extra derivative for the flat comparison is supplied by (3),
+
+\fitmath{[M^{-1}\partial_x\partial_\xi C_{\rm ph}]_{10}
+ \lesssim\varepsilon+\delta .}{}
+The weaker order-one bound needed for D05b also follows from (6) at order eleven. The original D05c pair calculation can take seventeen scaled spatial derivatives of $\partial_\xi C_{\rm ph}$. In deriving (2) and (3) through order ten we used D06b (1) through order eleven. In particular the second time derivative in the wave error is covered by the same induction.
+
+\textbf{Consequence with D05.} The tail in D06a (2) and the phase in (6) supply the inputs for D05a--b. With the fixed real smooth radial annular cutoff $\chi$ and $f\in L^2_\xi\oplus L^2_\xi$, take
+
+\fitmath{\begin{aligned}
+ \psi_f&=(2\pi\lambda)^{-1}\sum_{\sigma=\pm1}
+     \int e^{i\Phi_\sigma}\chi(\xi/\lambda)f_\sigma(\xi)\,d\xi,\\
+ \mathcal A_t f&=(\lambda\psi_f,i\partial_t\psi_f)(t),\qquad
+ \mathcal B_t f=(\mathcal A_t f,\partial_x\psi_f(t)).
+\end{aligned}}{}
+The amplitude is constant in spacetime. D05b (5) and \S{}5 give the first three estimates of D01a (1) on this slab,
+
+\fitmath{\begin{aligned}
+ \sup_I\|\mathcal B_t\|_{2\to2}&\lesssim_\chi1,\\
+ \sup_I\|\mathcal B_t\mathcal A_t^*-\mathcal M(D_x/\lambda)\|_{2\to2}
+  &\lesssim_\chi\varepsilon+\delta,\\
+ \|\square_{\mathbf g}\psi_f\|_{L^1_I L^2_x}
+  &\lesssim_\chi\delta\|f\|_2,\qquad
+ \mathcal M(\zeta)=2\chi(\zeta)^2
+       \begin{pmatrix}1&0\\0&|\zeta|^2\\ i\zeta&0\end{pmatrix}.
+\end{aligned}}{(7)}
+Here $D_x=-i\partial_x$. The trace estimates include low output and every time, with a single anchor. Projection onto a data band inside the plateau of $\chi$ enters only the inversion in D05b \S{}4. The operator argument there is essential for (7).
+
+Cutting a larger interval $J_0$ at successive masses $\delta\lambda^{-1/3}$ of $(1+B^2)dt$ costs at most $1+\delta^{-1}\lambda^{1/3}(|J_0|+\mathcal I(J_0))$ pieces. This count is insensitive to the number of bursts. No estimate of products of inverses follows from (7). The next missing calculation in the independent review is D01a (10), the length of an angular sublevel set for this same $\widetilde u$.
+
+\clearpage
+\section*{D06d $\cdot$ Tilted planes and a sharp pointwise bound}
+\subsection*{1. Affine and parallel tests}
+On a tilted plane $F=0$, the normalized chart gives $\mathcal U=x\cdot\eta-(t-t_*)|\eta|$, $S=0$, $B^*=I_2$ and $\mathcal C=\ell_0|\eta|+\ell_{\rm sp}\cdot\eta$. The vertical pairing can be nonzero. In physical graph coordinates the velocity is $-\beta_p+n_p D_p^{-1}\eta/|\eta|$, consistent with D06b (2) after undoing the normalization.
+
+For a parallel wave in normalized coordinates let $r=x\cdot\omega-t$, $\kappa=dr$, $W=m^{-1}\kappa=(1,\omega)$ and $c_0=\ell(W)$. Write $F=f(r)$, $a=g(r)$, $h=f-g$. Spatial smoothing preserves this form. Put $D_g=1+c_0 g'$ and define $D_f$ similarly. For small slopes these are positive, and direct substitution gives
+
+\fitmath{\mathbf g_{da} W=D_g\kappa,\qquad
+ \mathbf g_q W=D_f\kappa .}{}
+In particular $H_q(\kappa,\kappa)=0$, so the graph is minimal. At the label $\eta=\omega$ the solution is $u=r+t_*$ and
+
+\fitmath{V=W/D_g,\quad n_a b_a=D_g,\quad w=\omega,\quad
+ B^*=I_2,\quad c=c_0/D_g,\quad
+ S=-c g''\,\kappa\otimes\kappa .}{}
+The identity for $B^*$ follows from $G=0$ at this label and D06b (5). The Gauss tensor vanishes, while $S$ need not vanish. Both time derivatives enter the identity
+
+\fitmath{\partial^2 c=\left(-\frac{c_0^2g'''}{D_g^2}
+              +\frac{2c_0^3(g'')^2}{D_g^3}\right)
+                                      \kappa\otimes\kappa .}{}
+The corrected phase is a function of $r$ up to a constant. Both defects in D06c (5) vanish. For the linear coordinate map $C$ in the conventions the two physical covectors are
+
+\fitmath{d_{\rm phys}u=C^T\kappa,\qquad
+ d_{\rm phys}\widetilde u=(1+h'c+hc')C^T\kappa .}{}
+Here primes denote differentiation in $r$.
+
+\textbf{Testing the sign.} In the parallel example either sign of $hc$ gives zero defects. Instead take $p=(0,p_1,0)$, $p_1\ne0$, and in the normalized chart use
+
+\fitmath{F=h=\frac{\rho}{\mu}\sin(\mu(-t-x^1)),\qquad
+ \mu>2M,\qquad u=x^1-t+t_*,\qquad c=\ell_1 .}{}
+Here $\rho$ is a small real amplitude. This graph is minimal by the same calculation, $a=0$ and $Vh=-2\rho$ at the origin. There the plus sign gives $-4a_q^2\rho^2$ for the eikonal defect. Since $H_q(du,dh)=-2\rho/(1-\ell_1\rho)$, changing the sign subtracts $4c H_q(du,dh)$, yielding a defect of $8\ell_1\rho+O(\rho^2)$. This distinguishes the signs at first order. These plane waves test identities. They do not have the transverse spatial integrability required by D06a (1).
+
+\subsection*{2. How much must be added to the instantaneous control?}
+The optical argument above uses the original $B+\varepsilon$. There is a separate sharp estimate at the step that bounds $\partial_t^3 a$. We prove, under D06a (1),
+
+\fitmath{\|\partial_t^3 a(t)\|_\infty
+ \lesssim\min\big(M^{3/2}B(t)+\varepsilon^6,\,
+                       \varepsilon M^{5/3}\big).}{(1)}
+For a fixed base plane with purely temporal nonzero slope, even at $M=1$, there is no estimate of this form with the first branch replaced by $C(M^{3/2}B(t)+o(\varepsilon^6))$ as $\varepsilon\downarrow0$, uniformly in the smooth graphs and allowed intervals. Here the little-oh term is a nonnegative function of $\varepsilon$ only. This concerns the pointwise derivative estimate, with no conclusion on the regularity threshold for well-posedness.
+
+For the divergence in D06a (4) the proof of D06a (3) gives $C\min(M^{3/2}B,\varepsilon M^{5/3})$ using $B$ directly. For the quadratic terms $R$ split $\partial_x q$ at any dyadic $N\ge1$. The lower part has sup norm at most $CN^{1/2}B$ and the upper part has $L^2$ norm at most $C\varepsilon N^{-1/3}$. Use $|R|\lesssim|\partial_x q|^2$, the sum of twice the two squares and the absolute value of the projection kernel. Then
+
+\fitmath{\|S_{\le M}R\|_\infty
+ \lesssim N B^2+ M^2\varepsilon^2 N^{-2/3}.}{}
+For $0<B\le M\varepsilon$ take $N$ within a factor two of $(M\varepsilon/B)^{6/5}$. The cost is
+
+\fitmath{(M\varepsilon)^{6/5}B^{4/5}
+ =(M^{3/2}B)^{4/5}(\varepsilon^6)^{1/5}
+ \lesssim M^{3/2}B+\varepsilon^6 .}{}
+For $B>M\varepsilon$ use $CM^2\|\partial_xq\|_2^2\lesssim M^2\varepsilon^2\le M^{3/2}B$. When $B=0$ the slope on that slice is zero. The other branch follows from D06a (5) and the divergence estimate. This proves (1).
+
+\textbf{Independent frequency check.} One may also place the split at $R\simeq M^3\varepsilon^{-6}$ for $\varepsilon>0$. Sort the two differentiated inputs by their smaller dyadic frequency $\mu$. For $\mu\le R$, use that block in $L^\infty$ and the entire tail above it in $L^2$, assigning ties once. The coefficient remains bounded inside the projection. The total cost is
+
+\fitmath{CM\sum_{\mu\le R}\mu^{1/2} B\,\varepsilon\mu^{-1/3}
+ \lesssim M B\varepsilon R^{1/6}\lesssim M^{3/2}B .}{}
+When both inputs are above $R$, the cost is $CM^2\varepsilon^2 R^{-2/3}\lesssim\varepsilon^6$. This identifies the frequency range of the example below.
+
+\subsection*{3. A family of smooth data}
+Fix $p=(p_0,0,0)$ with $0<p_0<1$, hence $\ell=(\kappa_0,0,0)$, $\kappa_0=p_0/\sqrt{1-p_0^2}>0$. Use real Schwartz $f$ on $\mathbb R^2$ with $\operatorname{supp}\widehat f\subset\{|\xi|\le1/8\}$ and $f(0)=1$. For $\alpha>0$ small and $\mu\gg M$ take normalized data
+
+\fitmath{F(0,x)=0,\qquad F_t(0,x)=v(x)
+   =\alpha M\mu^{-4/3} f(Mx)\cos(\mu x^1).}{}
+Now $v$ denotes the initial velocity. Its two Fourier supports have radius at most $M/8$ and centers $\pm\mu(1,0)$. Scaling the spatial $L^2$ norm in dimension two gives
+
+\fitmath{\|q(0)\|_{H^{4/3}}\simeq\alpha,\qquad
+ B(0)\lesssim \alpha M\mu^{-5/6}.}{(2)}
+Only a bounded number of neighboring spatial blocks enter. These data are smooth with small sup norm. Take the local smooth solution on its data-dependent interval, using just the local construction and limit in D02 \S{}9, equations (16)--(17) and the convergence argument there. The symmetrizer in that construction is positive for these slopes. No common lifespan estimate is involved. By continuity one can shrink about zero to satisfy both budgets in D06a (1), the timelike margin and $\varepsilon=C_f\alpha$ with $C_f$ fixed independently of $M,\mu$. The graphs converge to the plane in the slope norm on these possibly shrinking intervals.
+
+On the initial slice let $D=1-2\kappa_0 v-v^2>0$. The physical timelike margin satisfies $Q(p+C^Tq)=Q_pD$. Direct inversion gives $H_q^{00}=-1/D$, $H_q^{0i}=0$, $H_q^{ij}=\delta^{ij}$ and $F_{tt}=0$. Differentiating the inverse matrix gives $\partial_t H_q^{0i}=(\kappa_0+v)\partial_i v/D$. The time derivative of the exact equation on that slice gives
+
+\fitmath{\begin{aligned}
+ F_{ttt}
+  &=D\Delta v+2(\kappa_0+v)|\partial_x v|^2\\
+  &=\Delta(v-\kappa_0 v^2-v^3/3)
+                      +4(\kappa_0+v)|\partial_x v|^2 .
+\end{aligned}}{(3)}
+Here $\Delta$ is the Euclidean spatial Laplacian. The linear and cubic terms have no output below $2M$ because the sum of an odd number of the carrier frequencies cannot be zero. In the quadratic terms the output around zero lies in $|\xi|\le M/4$, where the cutoff equals one. Writing $d=\alpha M\mu^{-4/3}$ and $f_M(x)=f(Mx)$ gives exactly
+
+\fitmath{S_{\le M}(v^2)=\tfrac12 d^2 f_M^2,\qquad
+ S_{\le M}(|\partial_x v|^2)=
+        \tfrac12 d^2(\mu^2 f_M^2+|\partial_x f_M|^2).}{}
+Thus
+
+\fitmath{\partial_t^3 a(0,0)
+   =2\kappa_0\alpha^2 M^2\mu^{-2/3}
+              +O_{p,f}(\alpha^2 M^4\mu^{-8/3}).}{(4)}
+The nonzero term arises from the interaction of opposite spatial frequencies of the initial velocity.
+
+Take $\mu=\Lambda_0 M^3\alpha^{-6}$ with a large fixed $\Lambda_0$. Equations (2) and (4) give, for small $\alpha$,
+
+\fitmath{M^{3/2}B(0)\lesssim\alpha^6 \Lambda_0^{-5/6},\qquad
+ |\partial_t^3 a(0,0)|\gtrsim_{p,f}\alpha^6 \Lambda_0^{-2/3}.}{}
+For any proposed uniform constant choose $\Lambda_0$ first so the $B$ contribution is less than half the lower bound. Then keep $M=1$ and $\lambda=2$ and decrease $\alpha$. A remainder $o(\varepsilon^6)$ cannot supply the other half. This proves the claim in \S{}2 with genuine spatially integrable data. The example does not rule out improvements involving a time integral or additional cancellation in the wave equation for the phase.
+
+\clearpage
+\section*{Timelike graphs with two spatial variables}
+Work in harmonic graph coordinates. Write $m=\operatorname{diag}(-1,1,1)$, $\bar m=m+dz^2$, $X=(t,x,\phi)$, $Q(p)=1+m^{-1}(p,p)$ and $\mathbf g=m+d\phi\otimes d\phi$. The upward normal is $\nu=Q(d\phi)^{-1/2}(-m^{-1}d\phi,1)$. Use $\mathbf D,\mathbf R$ on spacetime, $g,\nabla,k$ on a slice, $T=-n\mathbf g^{-1}dt$, $n^{-2}=-\mathbf g^{00}$. The second form of the graph is $\Theta=Q(d\phi)^{-1/2}\partial^2\phi$. Greek indices run from $0$ to $2$, spatial indices from $1$ to $2$. The orthonormal frame $e_a$ has $a=0,1,2$ and $e_0$ future pointing. A component norm is positive. The contraction $\Theta_{\alpha\beta}\Theta^{\alpha\beta}$ is signed.
+
+Use $u=x\cdot\omega-t$ in the flat model, $\omega\in\mathbb S^1$. For a future optical function $L'=\mathbf g^{-1}du$, $b^{-1}=-T(u)$, $L=bL'=T+N$. A section has dimension one. Its outgoing second form has zero trace-free part, and the coefficient of $(\operatorname{tr}\chi)^2$ in Raychaudhuri is one. With $\mathbf R(X,Y,U,V)=\mathbf g(X,([\mathbf D_U,\mathbf D_V]-\mathbf D_{[U,V]})Y)$, Gauss gives $\mathbf R_{\alpha\beta\mu\nu}=\Theta_{\alpha\mu}\Theta_{\beta\nu}-\Theta_{\alpha\nu}\Theta_{\beta\mu}$. Keep $\mathbf{Ric}_{LL}=-\mathbf g^{-1}(\Theta(L,\cdot),\Theta(L,\cdot))$ on a minimal graph. The corrected phase $\widetilde u$ need not be optical.
+
+\subsection*{Coordinates near a plane}
+Allow $|p|\le A_1$, $Q_p=Q(p)\ge q_1>0$. Write $\phi=c_0+p\cdot(t,x)+f$. Define $D_p=(I_2+p_{\rm sp}p_{\rm sp}^T)^{1/2}$, $n_p=\sqrt{Q_p}/\det D_p$ and $\beta_p=p_0D_p^{-2}p_{\rm sp}$. Set
+
+\fitmath{y=C(t,x)=(n_pt,D_p(x+\beta_pt)),\quad
+ F=f\circ C^{-1},\quad q=d_yF,\qquad \ell=C^{-T}p .}{}
+Thus $C^TmC=m+p\otimes p$, $\det C=\sqrt{Q_p}$. This preserves the slices. Rename $y=(t,x)$. Here $q$ denotes the \textbf{perturbation slope}. For $p=0$ it is $d\phi$. The ambient unit vertical is $Z$. Suppressing a constant translation, set
+
+\fitmath{X(y)=Ey+ZF(y),\qquad Ey=(C^{-1}y,\ell(y)),\qquad E_v=E+Z\otimes v.}{}
+Taking ambient inner products and resolving $Z$ into its tangent and normal components gives
+
+\fitmath{\begin{aligned}
+ \mathbf g_v &=m+\ell\otimes v+v\otimes\ell+v\otimes v,\quad H_v=\mathbf g_v^{-1},\\
+ U_v &=H_v(\ell+v),\qquad a_v=Q(p+C^Tv)^{-1/2},\\
+ Z&=E_vU_v+a_v\nu_v,\qquad 1-(\ell+v)(U_v)=a_v^2 .
+\end{aligned}}{}
+Here $\nu_v$ is the upward normal at physical slope $p+C^Tv$. Use $\mathbf g=\mathbf g_q$, $\varrho=\sqrt{|\det\mathbf g|}=Q_p^{-1/2}/a_q$, $dV_{\mathbf g}=\varrho\,dt\,dx=n\,dt\,d\mu_g$. Resolving $\partial^2X$ gives $\Theta=a_q\partial q$, $\mathbf\Gamma^\alpha_{\mu\nu}=U_q^\alpha\partial_\mu q_\nu$. Minimality is $H_q^{\mu\nu}\partial_{\mu\nu}F=0$, hence $\square_{\mathbf g}w=H_q^{\mu\nu}\partial_{\mu\nu}w$ for a scalar. Solving for $\partial_t q_{\rm t}$ and using $\partial_t q_i=\partial_i q_{\rm t}$ gives $\partial_t q=J^i(q)\partial_iq$ with analytic coefficients on a uniform small ball. No minimality equation is imposed on a smoothed graph.
+
+\subsection*{Norms}
+Use $s=2+\gamma$ for \textbf{height} regularity. Slope order is $1+\gamma$. Use smooth inhomogeneous spatial blocks $P_j$, $j\ge0$, with the ball at zero and $\mu_j=2^j$, $S_j=\sum_{k\le j}P_k$, $q_j=P_jq$. Take $S_j$ from dilates of a smooth real even cutoff equal to one on the unit ball and zero outside the ball of radius two. Use $S_{-1}=0$. Spatial Fourier transform is unitary. Unless a geometric measure is specified use $dt\,dx$ with time norm outermost and the full spatial plane.
+
+\fitmath{B(t)^2=\sum_{j\ge0}\mu_j\|q_j(t)\|_\infty^2,\qquad
+ \mathcal I(J)=\int_J B(t)^2\,dt,\qquad
+ \varepsilon=\sup_J\|q(t)\|_{H^{1+\gamma}} .}{}
+An upper bound may replace $\varepsilon$. Dependence on the compact plane family, $\gamma$ and fixed smooth cutoffs is allowed. Bounds in D01 must be independent of higher smooth norms, dyadic frequencies, the length of the interval and the trace time.
+
+\end{document}

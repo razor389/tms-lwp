@@ -1,0 +1,138 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{krs}
+\usepackage{xcolor}
+\definecolor{ocean}{HTML}{135C64}
+\usepackage[colorlinks,allcolors=ocean]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textcolor{ocean}{TIMELIKE MINIMAL GRAPHS}}
+\fancyhead[R]{\small F1 \quad Conditional calculation}
+\fancyfoot[R]{\thepage}
+\setlength{\headheight}{15pt}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\begin{document}
+{\LARGE\bfseries Flux across approximate optical levels\par}
+{\large\textcolor{ocean}{The uncommuted Codazzi system in graph coordinates}\par}
+\medskip
+We isolate the analytic consequence of a full frame bound. The frame construction
+(F0) and fractional localization (F2) are separate open tasks in this project.
+The multiplier in \cite[Lemma 7.4]{ait} motivates the hypothesis. The application
+to wave superpositions is modeled on \cite[Section 11]{krs}.
+
+\textbf{Setting.}
+Let $\bg=m+d\height\otimes d\height$ be the metric of a smooth timelike minimal
+graph on $I\times\mathbb R^3$, with $I=[t_0,t_1]$. Assume bounded slopes and
+$Q=1+m^{-1}(d\height,d\height)$ bounded below by a positive constant.
+Let $T$ be the future unit normal to $\sT$, $n$ the time lapse,
+$\dVol=n\,dt\dSlice$, and use the positive frame norm defined by
+$\bg+2T^\flat\otimes T^\flat$. Assume sufficient decay to integrate by parts.
+Write $\Theta=Q^{-1/2}\partial^2\height$ for the graph form.
+
+\begin{proposition}[Conditional estimate]\label{prop:F1}
+Suppose $Y_a$, $0\le a\le 3$, form a uniformly bounded frame with bounded
+inverse, $Y_0$ uniformly future timelike and
+$\sum_a\|\bD Y_a(t)\|_\infty\le H(t)$ with $H\in L^1(I)$.
+For a smooth $v$ assume $\sigma=-T(v)\simeq1$ and $r=|\nabla v|_g\simeq1$.
+Set $N=\nabla v/r$, $L=T+N$, $\LL=T-N$, $p=r^2-\sigma^2$.
+Choose $e_A$ orthonormal tangent to the spatial levels of $v$.
+Define $w_\lambda(q)=\lambda(1+\lambda^2q^2)^{-2}$, $\lambda\ge1$. Then
+\begin{align}
+ &\sup_{\tau\in\mathbb R}\int_{I\times\mathbb R^3}
+ w_\lambda(v-\tau)
+ \Big(|\Theta(L,\cdot)|^2+\sum_{A=1}^2|\Theta(e_A,\cdot)|^2\Big)\dVol
+ \notag\\
+ &\qquad\lesssim
+ \big(1+\|H\|_{L^1(I)}+\lambda\|n p_+\|_{L^1_I L^\infty_x}\big)
+ \sup_{t\in I}\|\Theta(t)\|_{L^2(\sT)}^2 .
+ \label{eq:bound}
+\end{align}
+The constant depends on the uniform geometric and frame bounds.
+\end{proposition}
+
+\textbf{The algebra of the weight.}
+For a real one-form $F$ put
+$S[F]=F\otimes F-\tfrac12\bg\,\bg^{-1}(F,F)$.
+The raised conormal is $K=(dv)^\sharp=\sigma T+rN$.
+Direct expansion gives
+\begin{equation}\label{eq:squares}
+ S[F](T,K)=\frac{\sigma+r}{4}F_L^2
+ +\frac{\sigma}{2}\sum_A F_A^2
+ -\frac{p}{4(\sigma+r)} F_{\LL}^2 .
+\end{equation}
+In particular $K$ need not be null. For $v=x^1-t$ on a flat graph,
+\eqref{eq:squares} is one half the sum of the good squares. For $p>0$
+the missing component has the unfavorable sign.
+
+\textbf{A pointwise test.}
+At a point with $d\phi=0$ take $L=T+\partial_1$ and prescribe
+\[
+ \partial^2\phi=\tfrac14\big((dt+dx^1)^{\otimes2}
+                 +C(dt-dx^1)^{\otimes2}\big).
+\]
+This Hessian is trace free. Although $\Theta_{LL}=1$ and all
+$\Theta_{A\cdot}=0$, Gauss gives $\bR_{L\LL L\LL}=C$.
+Thus the controlled components alone cannot recover the full
+$\bR\cdot L$ flux from the vacuum argument. This is an algebraic test only.
+
+\newpage
+\begin{proof}[Proof of Proposition \ref{prop:F1}]
+For each $a$ set $F^a_\alpha=\Theta_{\alpha\beta}Y_a^\beta$.
+By Codazzi and vanishing mean curvature,
+\begin{align*}
+ \bD^\alpha F^a_\alpha&=\Theta_{\alpha\beta}\bD^\alpha Y_a^\beta,\\
+ (dF^a)_{\alpha\beta}
+ &=\Theta_{\beta\gamma}\bD_\alpha Y_a^\gamma
+   -\Theta_{\alpha\gamma}\bD_\beta Y_a^\gamma .
+\end{align*}
+The identity
+\[
+\bD^\alpha S[F]_{\alpha\beta}=(\bD^\alpha F_\alpha)F_\beta+
+F^\alpha(dF)_{\alpha\beta}
+\]
+therefore bounds the divergence of
+$J^\alpha=-\sum_a S[F^a]^\alpha{}_\beta Y_0^\beta$
+by $C H(t)|\Theta|^2$ in absolute value. The derivative on the multiplier
+contributes $-\tfrac12\sum_a S[F^a]^{\alpha\beta}
+\defm{Y_0}_{\alpha\beta}$, where
+$\defm{Y_0}=\mathcal L_{Y_0}\bg$.
+
+Choose a fixed $c>0$ such that $Y_0-cT$ is future timelike throughout.
+For any future timelike $W$ one has $S[F](W,L)\ge0$.
+Indeed, in an orthonormal frame with time axis parallel to $W$,
+the time component dominates the Euclidean length of the spatial energy
+flux by $2|F_0||F_{\mathrm{sp}}|\le F_0^2+|F_{\mathrm{sp}}|^2$.
+This also gives positivity for any future causal second argument.
+If $p\le0$, $K$ is future causal and $S[F](Y_0,K)\ge cS[F](T,K)$.
+If $p>0$, use $K=rL-pT/(r+\sigma)$ and the boundedness of $Y_0$.
+Together with \eqref{eq:squares} this proves
+\[
+ S[F](Y_0,K)\ \ge\ c_1\Big(F_L^2+\sum_A F_A^2\Big)
+ - C p_+|F|^2 .
+\]
+
+Let $W_\lambda$ be the primitive of $w_\lambda$ vanishing at $-\infty$.
+For fixed $\tau$ write $W=W_\lambda(v-\tau)$, and set
+$E_W(t)=-\int_{\sT}W\,\bg(J,T)\dSlice$.
+Since $T^\flat=-n\,dt$, integrating $\bD_\alpha(WJ^\alpha)$ gives
+\[
+ \int w_\lambda(v-\tau)\sum_a S[F^a](Y_0,K)\dVol
+ =E_W(t_0)-E_W(t_1)+\int W\,\bD_\alpha J^\alpha\dVol .
+\]
+The primitive is uniformly bounded, $w_\lambda\le\lambda$, and
+$\sum_a|F^a(X)|^2$ is comparable to $|\Theta(X,\cdot)|^2$ by the frame
+hypothesis. The claimed estimate follows upon taking the supremum in $\tau$.
+\end{proof}
+
+\textbf{Scope.}
+The curl calculation uses the entire frame derivative. A deformation-tensor
+bound alone does not give this input. The estimate omits $\Theta_{\LL\LL}$
+and is uncommuted. A dyadic weighted estimate needs a new argument.
+\begingroup\small
+\bibliographystyle{plain}
+\bibliography{../sources/refs}
+\endgroup
+\end{document}

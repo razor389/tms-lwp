@@ -1,0 +1,645 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{../../tex/krs}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Matching the Cauchy data and estimating the wave error}}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{1em}
+\title{Matching the Cauchy data and estimating the wave error}
+\author{}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+At any trace time two families of corrected optical waves
+match both Cauchy rows on a sharp annulus. We estimate the
+entire complementary energy, including returns to the ball.
+A contraction with the affine null generator before estimating
+the oscillatory integral yields the quadratic forcing budget.
+We give separate tests of the two frequency edges and of
+the pure time derivative on tilted planes.
+\end{abstract}
+
+\section{The graph and the waves}\label{sec:err-chart}
+
+Work on the original slices in the
+\href{frame.tex}{plane chart of the frame estimate, Section 1}.
+Write $m=\operatorname{diag}(-1,1,1,1)$,
+$Q(P)=1+m^{-1}(P,P)$, $Q_p=Q(p)$ and
+$\phi=c_0+p\cdot X+F(C_pX)$ for a smooth timelike minimal graph.
+Use $|p|\le A_1$, $Q_p\ge q_1>0$, $p'=p_{\rm sp}$,
+$D_p=(I_3+p'p'^T)^{1/2}$ and
+\[
+ (t,x)=C_pX=\left(\frac{\sqrt{Q_p}}{\det D_p}X^0,\,
+                   D_p X_{\rm sp}+p_0D_p^{-1}p'X^0\right).
+\]
+For $\ell=C_p^{-T}p$, $q=dF$ and small covectors $v$ set
+\begin{equation}\label{eq:err-chart}
+ \begin{aligned}
+ \bg_v&=m+\ell\otimes v+v\otimes\ell+v\otimes v,&
+ H_v&=\bg_v^{-1},\\
+ U_v&=H_v(\ell+v),&
+ a_v&=Q(p+C_p^Tv)^{-1/2}.
+ \end{aligned}
+\end{equation}
+Then $\bg=\bg_q$ has volume $(a_0/a_q)\,dt\,dx$,
+$\square_{\bg}=H_q^{\alpha\beta}\partial_{\alpha\beta}$ on scalars
+and $\square_{\bg}F=0$. Use $dt,dx$ and positive component norms.
+
+On closed $I\subseteq J$, $0<d=|I|\le |J|\le1$, suppose
+$q\in C(J,H^\infty)$, $2/3\le\gamma\le3/4$,
+$\delta=\gamma-1/2$. Use $D_x=-\mathrm i\partial_x$,
+$\mu_l=2^l$, $\mathsf S_l=\chi(D_x/\mu_l)$ for $l\ge0$,
+$\mathsf S_{-1}=0$, $P_l=\mathsf S_l-\mathsf S_{l-1}$
+with $\chi$ smooth, even, real, one on the unit ball and
+zero outside radius two. Put
+\begin{equation}\label{eq:err-size}
+ \begin{aligned}
+ M&=2^k\ge1,\quad A=\mathsf S_k F,\quad v=dA,\quad h=F-A,\\
+ \Lambda&=\sum_{l\ge0}\min(M,\mu_l)\|P_lq\|_\infty,\quad
+ \mathcal J=\int_I\Lambda^2/M\,dt,\quad D=\sqrt{Md\mathcal J},\\
+ E&=\sup_J\|q\|_{H^{1+\gamma}},\quad \lambda=2^j\ge\max(2,M),
+ \quad P_M=1+Md,\quad MP_M\le C_0\lambda .
+ \end{aligned}
+\end{equation}
+Take $E,D$ sufficiently small. Constants and thresholds allow
+the plane bounds, $C_0$, cutoffs, indicated derivative counts,
+annuli and profiles. They are independent of higher graph norms,
+trace times, signs and scales in these ranges. No smallness of
+$\lambda\|h\|_\infty$ or $(\lambda/M)\mathcal J$ is imposed.
+The aperture $\min(1,(\lambda d)^{-1/2})$ gives transverse
+radius $\max(\lambda^{-1},\sqrt{d/\lambda})\lesssim M^{-1}$.
+We use the whole annulus here.
+
+By \href{rays.tex}{the ray estimates, Lemmas 1 and 2},
+take one interior anchor $t_*$ with $d\Lambda(t_*)^2\le2M\mathcal J$.
+Keep the phases, anchor and budgets on restrictions. Write
+$K=\Lambda(t_*)+M\mathcal J$, $R=\Lambda+K$. We use
+\begin{equation}\label{eq:err-input}
+ \begin{aligned}
+ M^2\|h\|_\infty+M\|dh\|_\infty&\lesssim\Lambda,\qquad
+ R/M\lesssim E M^{-\delta},\\
+ dK+\int_I\Lambda\,dt&\lesssim D,\qquad
+ \int_I R^2\,dt\lesssim M\mathcal J .
+ \end{aligned}
+\end{equation}
+Let $u$ solve the future eikonal equation of $\bg_v$ with
+$u(t_*,x,\omega)=x\cdot\omega$ for $\omega\in\mathbb S^2$.
+Use the affine generator and the covariant Hessian
+\[
+ V=L'_v=H_vdu,\quad b_v^{-1}=-T_vu,\quad L_v=b_v V=T_v+N_v,
+ \qquad c=(\ell+v)(V),\quad S=(\bD^v)^2u .
+\]
+Here $T_v$ is the future unit slice normal, $N_v$ the spatial
+unit normal along the slice gradient. The lapse is
+$n_v=(-H_v^{00})^{-1/2}=1+O(E)$ and $b_v=1+O(E+D)$.
+For $\epsilon=\pm1$, $\rho=|\xi|$, $\zeta=\xi/\lambda$, take
+\begin{equation}\label{eq:err-phase}
+ (\Psi,C)=\epsilon\rho (u,c)(t,x,\epsilon\xi/\rho),\qquad
+ \Phi_\epsilon=\Psi+h C .
+\end{equation}
+On the plane $q=0$ this is $x\cdot\xi-\epsilon\rho(t-t_*)$.
+
+Use the unitary Fourier convention, $d\xi=\rho^2\,d\rho\,d\omega$,
+and $f=(f_+,f_-)$ with $\|f\|_2^2=\sum_\epsilon\|f_\epsilon\|_{L^2_\xi}^2$.
+Take a real smooth radial $\vartheta$ compactly supported away
+from zero, one on $\mathcal B=\{b_0\le|\zeta|\le b_1\}$,
+$0<b_0<b_1$. At time $t$ define
+\begin{equation}\label{eq:err-waves}
+ \begin{aligned}
+ T_\epsilon[\sigma]f_\epsilon(x)
+ &=(2\pi)^{-3/2}\int e^{\mathrm i\Phi_\epsilon(t,x,\xi)}
+                \sigma(t,x,\xi) f_\epsilon(\xi)\,d\xi,\\
+ \psi_f&=\lambda^{-1}\sum_\epsilon T_\epsilon[\vartheta(\zeta)] f_\epsilon,\\
+ \mathcal A_t f&=(\lambda\psi_f,\mathrm i\partial_t\psi_f)(t),\qquad
+ \mathcal B_t f=(\mathcal A_t f,\partial_x\psi_f(t)).
+ \end{aligned}
+\end{equation}
+We recall the precise input of
+\href{fixedtime.tex}{the fixed-time estimate, Section 1 and Lemma 1}.
+Let $[\cdot]_9$ sum component suprema of derivatives through
+total order nine in $M^{-1}\partial_x,M\partial_\xi$ on fixed
+annuli in $\zeta$. For smooth amplitudes supported there and
+smooth profiles $G$ on the same scale,
+\begin{equation}\label{eq:err-ops}
+ \begin{aligned}
+ \|T_\epsilon[\sigma]\|_{2\to2}&\lesssim[\sigma]_9,\\
+ \|\mathcal K_\epsilon[G]-G(D_x/\lambda)\|_{2\to2}
+ &\lesssim(D+EM^{-\delta})\|G\|_{C^{10}},\\
+ \mathcal K_\epsilon[G](x,y)
+ &=(2\pi)^{-3}\int e^{\mathrm i(\Phi_\epsilon(t,x,\xi)
+                   -\Phi_\epsilon(t,y,\xi))}G(\zeta)\,d\xi .
+ \end{aligned}
+\end{equation}
+These are estimates including every spatial output. A bounded
+coefficient depending only on $(t,x)$ can be multiplied on
+the left after applying the operator.
+
+\section{The trace and its right inverse}\label{sec:err-rows}
+
+\begin{lemma}\label{lem:err-rows}
+The rows in \eqref{eq:err-waves} are strongly continuous into
+$L^2_x$ on $I$. For $\eta_*=C_\vartheta(E+D)$ one has
+\begin{equation}\label{eq:err-rows}
+ \begin{aligned}
+ \sup_I\|\mathcal B_t\|_{2\to2}&\lesssim_\vartheta1,\\
+ \sup_I\|\mathcal B_t\mathcal A_t^*-\mathcal M(D_x/\lambda)\|_{2\to2}
+ &\le\eta_*,\qquad
+ \mathcal M(\zeta)=2\vartheta(\zeta)^2
+ \begin{pmatrix}1&0\\0&|\zeta|^2\\ \mathrm i\zeta&0\end{pmatrix}.
+ \end{aligned}
+\end{equation}
+Let $\Pi_l$ project sharply onto $\xi/\lambda\in\mathcal B$
+in $l$ components. Put $\beta=\min(1,b_0)$ and
+$D_0=\operatorname{diag}(1,|D_x|/\lambda)$ on $\operatorname{ran}\Pi_2$.
+Suppose $\eta_*\le\beta^2$. For any $s\in I$ and
+$d_s=(\lambda w_0,\mathrm i w_1)\in\operatorname{ran}\Pi_2$, set
+\begin{equation}\label{eq:err-lift}
+ S_s=\Pi_2\mathcal A_s\mathcal A_s^*\Pi_2,\qquad
+ f_s=\mathcal A_s^*\Pi_2 S_s^{-1}d_s ,
+\end{equation}
+inverting on this range. Then
+\begin{equation}\label{eq:err-leak}
+ \begin{aligned}
+ \Pi_5\mathcal B_s f_s&=(d_s,\partial_x w_0),\qquad
+ \|f_s\|_2\le\beta^{-1}\|d_s\|_2,\\
+ \|\mathcal B_s f_s-(d_s,\partial_x w_0)\|_2
+ &\le\eta_*\|D_0^{-2}d_s\|_2 .
+ \end{aligned}
+\end{equation}
+Real data give a real wave.
+\end{lemma}
+
+\begin{proof}
+By compact frequency support one may differentiate locally
+under the integral. The exact column inside $T_\epsilon$ is
+$\vartheta(\zeta)$ times
+\[
+ B_\epsilon=(1,-\partial_t\Phi_\epsilon/\lambda,
+                 \mathrm i\partial_x\Phi_\epsilon/\lambda)^T .
+\]
+Use the jets in Section 1 of the fixed-time estimate. They give
+\[
+ [d\Psi-(-\epsilon\rho,\xi)]_9/\lambda\lesssim E+D,\qquad
+ [C]_9/\lambda\lesssim1,\quad [dC]_9/\lambda\lesssim R .
+\]
+Indeed $M\partial_\xi$ costs at most $C_0$ times the scaled
+label derivative there. For $d(hC)=C\,dh+h\,dC$ keep $dh,h$
+outside by \eqref{eq:err-input}. Thus replacing $B_\epsilon$ by
+$B_\epsilon^0=(1,\epsilon|\zeta|,\mathrm i\zeta)^T$ costs at most
+\[
+ C_\vartheta(E+D+\Lambda/M+\Lambda R/M^2)
+ \lesssim_\vartheta E+D
+\]
+in operator norm by \eqref{eq:err-ops}. The exponential retains
+the entire correction. The new columns are uniformly bounded.
+
+In fact $\|\mathcal B_t-\mathcal B_s\|_{2\to2}
+\lesssim_\vartheta\min(1,\lambda|t-s|)$. For the second
+derivatives of $\psi_f$, the product of phase derivatives
+costs $O_\vartheta(\lambda)$ by the same argument. Also
+\[
+ \partial^2\Phi_\epsilon
+ =\partial^2\Psi+dh\otimes dC+dC\otimes dh+h\partial^2 C+C\partial^2 h .
+\]
+By $\partial^2u=S+c\,\partial^2 A$ and the jets of the
+fixed-time estimate, $[\partial^2\Psi/\lambda]_9\lesssim R$,
+$[\partial^2 C/\lambda]_9\lesssim MR+E^6M$. Thus after division
+by $\lambda$ the first four terms cost at most
+$C_\vartheta(R+\Lambda R/M+E^6\Lambda/M)\lesssim_\vartheta\lambda$.
+For the last use the solved equation and Bernstein to obtain
+\[
+ \|\partial^2h\|_3\lesssim\|\partial_xq\|_3
+ \lesssim\sum_l\mu_l^{-\delta}\mu_l^{1+\gamma}\|P_lq\|_2
+ \lesssim E .
+\]
+For $T_\epsilon[\vartheta C/\lambda]$ interpolate the $L^2_x$
+bound with the $O_\vartheta(\lambda^{3/2})$ bound in $L^\infty_x$
+by Cauchy--Schwarz to get $O_\vartheta(\lambda)$ in $L^6_x$.
+Hölder proves the required product bound. Integrating the
+local derivative identity in time and applying Minkowski on
+increasing balls proves the claim on the entire slice. Integrate
+the continuous velocity row also to obtain
+$\psi_f\in C(I,H^1_x)\cap C^1(I,L^2_x)$ through both faces.
+The first row on the plane already varies by order
+$\lambda|t-s|$ in operator norm at small scaled separations.
+
+The product in \eqref{eq:err-rows} pairs equal signs by the
+direct sum. After the replacement, each sign gives
+$\mathcal K_\epsilon[G_\epsilon]$ entrywise with
+$G_\epsilon=\vartheta^2 B_\epsilon^0(1,\epsilon|\zeta|)$.
+Their profiles sum to $\mathcal M$. This proves
+\eqref{eq:err-rows} by the second estimate in \eqref{eq:err-ops}.
+
+On the data band $S_s=2D_0^2+R_s$ with $R_s$ self-adjoint,
+$\|R_s\|\le\eta_*$. Hence $S_s\ge(2\beta^2-\eta_*)I\ge\beta^2 I$.
+The inverse exists and $\|f_s\|_2^2=\langle d_s,S_s^{-1}d_s\rangle$.
+For $y=S_s^{-1}d_s$ left multiplication gives
+\[
+ (2I+D_0^{-2}R_s)y=D_0^{-2}d_s,\qquad
+ \|y\|_2\le(2-\eta_*/\beta^2)^{-1}\|D_0^{-2}d_s\|_2 .
+\]
+The two data rows match by construction. Spatial differentiation
+commutes with the band projection at this trace, so the same
+holds for the last three rows. Their complement and those of
+the first two equal $(1-\Pi_5)(\mathcal B_s\mathcal A_s^*
+-\mathcal M(D_x/\lambda))y$ since the multiplier preserves
+the band. This gives \eqref{eq:err-leak}.
+
+Finally $\Phi_{-\epsilon}(t,x,-\xi)=-\Phi_\epsilon(t,x,\xi)$.
+The conjugate-linear isometries
+$f_\epsilon(\xi)\mapsto\overline{f_{-\epsilon}(-\xi)}$
+and $(z_1,z_2)\mapsto(\overline{z_1},-\overline{z_2})$
+intertwine $\mathcal A_s$ and hence its adjoint in the
+reverse direction. The projection commutes with the latter
+involution, so the lift of real data is fixed by the first.
+The wave is then real at all times.
+\end{proof}
+
+\subsection{Dependence on the band}\label{sec:err-edge}
+
+For $\kappa=\eta_*/\beta^2<2$ the same argument gives
+invertibility. In fact with $y=S_s^{-1}d_s$ one has
+\begin{equation}\label{eq:err-weight}
+ \frac{\|D_0^{-1}d_s\|_2^2}{2+\kappa}\le\|f_s\|_2^2
+ \le\frac{\|D_0^{-1}d_s\|_2^2}{2-\kappa},\qquad
+ \|(1-\Pi_5)\mathcal B_s f_s\|_2
+ \le\frac{\eta_*\|D_0^{-2}d_s\|_2}{\sqrt{4-\kappa^2}} .
+\end{equation}
+For the first bounds invert $D_0^{-1}S_sD_0^{-1}$.
+For the last put $r=\|R_sy\|_2$, $a=\|D_0^{-2}d_s\|_2$.
+The projected first two rows of the comparison error use
+squared norm $r^2$, so the squared leakage costs at most
+\[
+ \eta_*^2\|y\|_2^2-r^2
+ \le(\eta_*a+\kappa r)^2/4-r^2
+ \le\eta_*^2 a^2/(4-\kappa^2).
+\]
+The lift is perpendicular to the kernel of $\Pi_2\mathcal A_s$,
+hence has minimum norm. On $q=0$ it vanishes off the band and
+on the band equals
+\[
+ (f_s)_\epsilon=\tfrac12 e^{\mathrm i\epsilon(s-t_*)\rho}
+       (\lambda\widehat w_0+\mathrm i\epsilon\lambda\widehat w_1/\rho).
+\]
+There is zero leakage and the sharp norm relative to $\|d_s\|_2$
+is $1/(\sqrt2\beta)$. Relative to $\|(\partial_x w_0,w_1)\|_2$
+the extreme ratios are $1/(\sqrt2 b_i)$, $i=0,1$, by concentration
+at the edges. A single complex sign forces the second row to
+be $\epsilon |D_x|/\lambda$ times the first. Taking a real
+part introduces the reflected sign.
+
+A sharp incoming profile coinciding with the data band
+can preclude a uniformly bounded lift.
+We check both edges using the
+\href{fixedtime.tex}{discontinuous profile test} with $\sigma=\pm1$.
+\[
+ F(0)=\alpha\chi_0(x)(\sin(x_1/2)+\sigma\sin(8x_1)),\qquad
+ \partial_tF(0)=0,\quad M=1,\quad p=(0,A_1,0,0).
+\]
+This plane is allowed for any nonempty stated family.
+The real Schwartz function $\chi_0$ has Fourier radius $1/8$
+and value one at zero. The two terms give $A,h$ respectively.
+The \href{frame.tex}{series in Section 3.1} applies with
+fixed support radius nine. Its linear matrices at zero are symmetric in this
+chart and the rational coefficients have a uniform expansion
+by the plane bounds. Thus the data yield a smooth exact graph
+with $E\lesssim\alpha$ and $Q\ge Q_p/2$ near zero. At fixed
+small $\alpha>0$, take $I=J$ centered at zero with
+$d=\lambda^{-2}$ for large dyadic $\lambda$. Continuity and
+$\Lambda(0)>0$ give the anchor zero, $D\lesssim\alpha d$
+and $\lambda\mathcal J\lesssim\alpha^2/\lambda$.
+
+At this anchor the coarse shift vanishes, and both phases
+are $\varkappa(x)\cdot\xi$ with
+\[
+\begin{aligned}
+ \varkappa&=x+h g_v^{-1}(\ell_{\rm sp}+\partial_x A),\qquad
+ l=A_1/\sqrt{1+A_1^2},\\
+ D\varkappa(0)&=\operatorname{diag}(1+\sigma\nu,1,1),\qquad
+ \nu=\frac{8\alpha(l+\alpha/2)}{1+l\alpha+\alpha^2/4}>0 .
+\end{aligned}
+\]
+This includes $l=0$. The map fixes zero and
+$\|D\varkappa-I\|_\infty\lesssim\alpha$, so contraction gives
+a global inverse. For $Ww=w\circ\varkappa$ the adjoint is
+$W^*w=(w\circ\varkappa^{-1})\det D\varkappa^{-1}$.
+Take $b_e=b_0$ for $\sigma=+1$, $b_e=b_1$ for $\sigma=-1$,
+and set
+\[
+ \zeta_o=b_e(1+\sigma\nu/2)\mathbf e_1,\qquad
+ \zeta_i=\zeta_o/(1+\sigma\nu),\qquad
+ w_\lambda=\lambda^{3/4}a(\sqrt\lambda x)
+                      e^{\mathrm i\lambda x\cdot\zeta_o}
+\]
+for a compact smooth unit $L^2$ bump. For small $\alpha$,
+$\zeta_o$ is strictly inside and $\zeta_i$ strictly outside
+the band in both cases. The bump derivative divided by
+$\lambda$ costs $O_\alpha(\lambda^{-1/2})$, the inverse
+Jacobian derivative $O_\alpha(\lambda^{-1})$, and the
+transformed phase gradient divided by $\lambda$ differs
+from $\zeta_i$ by $O_\alpha(\lambda^{-1/2})$ on the support.
+Thus
+\[
+ \|(D_x/\lambda-\zeta_o)w_\lambda\|_2+
+ \|(D_x/\lambda-\zeta_i)W^*w_\lambda\|_2
+ \lesssim_\alpha\lambda^{-1/2}.
+\]
+By the positive gaps and Plancherel, with $P=\Pi_1$,
+$\|Pw_\lambda\|_2\to1$ and $\|P W^*P w_\lambda\|_2\to0$.
+The sharp two-sign adjoint on $(Pw_\lambda,0)$ therefore
+has norm $\sqrt2\|P W^*P w_\lambda\|_2\to0$. The compressed
+value Gram differs from $2P$ by at least $2-o_\alpha(1)$.
+This precludes a uniform right inverse, and sending $\alpha$
+to zero after $\lambda\to\infty$ defeats a small comparison
+error. Real tests follow by separating real and imaginary
+parts, since $P,W^*$ preserve reality.
+
+The same argument works with just one edge sharp
+and a bounded profile zero immediately beyond that edge.
+
+\section{The wave operator}\label{sec:err-wave}
+
+\begin{lemma}\label{lem:err-wave}
+Under the assumptions of Section 1, for every input,
+\begin{equation}\label{eq:err-wave}
+ \begin{aligned}
+ \|\square_{\bg}\psi_f(t)\|_2
+ &\lesssim_\vartheta (K+\lambda\Lambda^2/M^2)\|f\|_2,\\
+ \|\square_{\bg}\psi_f\|_{L^1_I L^2_x}
+ &\lesssim_\vartheta (D+(\lambda/M)\mathcal J)\|f\|_2 .
+ \end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\widetilde u=u+hc$ and use the label in \eqref{eq:err-phase}.
+After differentiating, the amplitude multiplying $\vartheta$ is
+\begin{equation}\label{eq:err-symbol}
+ -(\rho^2/\lambda)H_q(d\widetilde u,d\widetilde u)
+ +\mathrm i(\epsilon\rho/\lambda)\square_{\bg}\widetilde u .
+\end{equation}
+There are no spacetime derivatives of the profile.
+Project the ambient null tangent of the coarse immersion
+onto the exact tangent plane as in
+\href{fixedtime.tex}{Section 1 of the fixed-time estimate}.
+Indeed the coarse tangent along $V$ equals the exact tangent
+along $V$ minus the upward vertical unit vector times $Vh$.
+Its normal component is $-a_q Vh$, and the tangential
+projection of the vertical unit vector has coordinates $U_q$.
+Thus $H_q(du+c\,dh)=V-(Vh)U_q$ and the squared norm of this
+projection of the null tangent is $-a_q^2(Vh)^2$.
+Moreover $dc=S(\cdot,U_v)+a_v^2\partial^2 A(\cdot,V)$
+and $S(V,\cdot)=0$ by the eikonal equation. We get
+\begin{equation}\label{eq:err-signed}
+ \begin{aligned}
+ H_q(d\widetilde u,d\widetilde u)
+ &=-a_q^2(Vh)^2+2h a_v^2\partial^2 A(V,V)\\
+ &\quad-2h(Vh)dc(U_q)+h^2H_q(dc,dc),\\
+ \square_{\bg}\widetilde u
+ &=H_q^{\alpha\beta}(S_{\alpha\beta}
+     +2\partial_\alpha h\,\partial_\beta c+h\partial_{\alpha\beta}c).
+ \end{aligned}
+\end{equation}
+The last line uses $\partial^2u=S+c\,\partial^2 A$ and
+$c\square_{\bg}F=0$. There is no minimality assumption on $A$.
+The square uses $Vh=b_v^{-1}L_v h$.
+
+By \href{rays.tex}{Lemma 2 and Section 3 of the ray estimates}
+one has
+\begin{equation}\label{eq:err-jets}
+ \begin{aligned}
+ [V]_9+[a_v]_9&\lesssim1,\quad [S]_9\lesssim K,\quad
+ [\partial^2 A]_9\lesssim\Lambda,\quad [dc]_9\lesssim R,\\
+ [\partial_{\alpha\beta}c-
+    \delta_{\alpha0}\delta_{\beta0}a_v^2 V^0\partial_t^3 A]_9
+ &\lesssim MR .
+ \end{aligned}
+\end{equation}
+The scaled labels follow as for \eqref{eq:err-rows}.
+Here $\partial_t S$ costs $O(MK+R^2)$ by transport,
+and mixed third derivatives of $A$ cost $O(M\Lambda)$.
+Use Leibniz through order nine on the products of coarse
+factors, including $\rho/\lambda,\vartheta$. Multiply by
+$H_q,U_q,a_q,h,dh,\partial_t^3 A$ as needed on the output
+after \eqref{eq:err-ops}. In the first two lines of
+\eqref{eq:err-signed} the four operator costs before the
+radial factor are bounded respectively by constants times
+\[
+ \Lambda^2/M^2,\quad \Lambda^2/M^2,\quad
+ \Lambda^2 R/M^3,\quad \Lambda^2 R^2/M^4 .
+\]
+Taking the absolute value of $dc$ before contracting $dc(V)$
+would cost an extra $\Lambda K/M^2$ here. The last line costs
+\begin{equation}\label{eq:err-cost}
+ C_\vartheta(K+\Lambda R/M+\|h\|_\infty\|\partial_t^3 A\|_\infty).
+\end{equation}
+The cutoff estimate $\|\partial_t^3 A\|_\infty\lesssim
+M(\Lambda+E^6)$ already gives the integrated conclusion by
+\eqref{eq:err-input} and $M\le\lambda$. To obtain the stated
+pointwise estimate we refine both factors in the last product.
+
+\textbf{The pure time derivative.}
+For $X\ge M$ the high pair estimate of
+\href{rays.tex}{Lemma 1 of the ray estimates} gives
+\begin{equation}\label{eq:err-third}
+ M^{-1}\|\partial_t^3 A\|_\infty
+ \lesssim\Lambda+|\ell_0|
+ \left(M^{-1/2}E\Lambda X^{1-\gamma}+M^2 E^2 X^{-2\gamma}\right).
+\end{equation}
+Indeed only the time tilt pair with both differentiated
+inputs above $M$ remains beyond $O(\Lambda)$ after division.
+For smaller index $i$ with $\mu_i\le X$ sum the larger
+differentiated input in $L^2$ at cost $CE\mu_i^{-\gamma}$.
+Use $L^\infty$ on the smaller derivative and $L^2$ on the
+output kernel of size $CM^{3/2}$. Summation uses
+$\sum_{i>k}\|P_iq\|_\infty\le\Lambda/M$.
+With both inputs above $X$ use two $L^2$ factors and the
+$L^\infty$ kernel of size $CM^3$, including output zero.
+For $0<\Lambda\le1$ choose
+$X=(M/\Lambda)^{1/(2(1-\gamma))}$. Then
+$M^2 X^{-2\gamma}\le\Lambda^2$ since $\gamma\ge2/3$.
+For $\Lambda>1$ use the previous bound. Thus
+\[
+ M^{-1}\|\partial_t^3 A\|_\infty
+ \lesssim\Lambda+\min(1,\sqrt\Lambda).
+\]
+The case $\Lambda=0$ follows directly by taking $X$ to infinity.
+
+\textbf{The height from the anchor.}
+Set $d_1=d+M^{-1}$. We claim
+\begin{equation}\label{eq:err-height}
+ M\|h(t)\|_\infty\lesssim K+\sqrt{d_1 K\Lambda(t)} .
+\end{equation}
+Use the scalar divergence equation for $F$ in the form
+\[
+ \square_m F=\partial_\alpha B^\alpha(q),\qquad
+ B(q)=m^{-1}q-(a_0/a_q)H_q q=O(|q|^2).
+\]
+For dyadic $L=2^l\ge M$ put $P=\mathsf S_l-\mathsf S_k$.
+Then $\|P B(q)\|_\infty\lesssim\Lambda^2/M$.
+For the difference from $B(v)$ use $\|q-v\|_\infty\lesssim
+\Lambda/M$ and $\|q\|_\infty+\|v\|_\infty\lesssim\min(E,\Lambda)$.
+For $B(v)$ use the kernel of integral zero and first absolute
+moment $O(1/M)$ with
+$\|\partial_x B(v)\|_\infty\lesssim\min(E,\Lambda)\Lambda$.
+In particular the bound at the anchor is $CEK/M$.
+
+Write $\mathcal S(r)g=r\int_{\mathbb S^2}g(x+r\omega)\,d\omega/(4\pi)$,
+$\mathcal C(r)=\partial_r\mathcal S(r)$. The Fourier multipliers
+are $\sin(r|D_x|)/|D_x|$ and $\cos(r|D_x|)$ by integration in
+the polar angle. With $r=t-t_*$, a star denoting anchor data
+and $B=B(q)$, the flat equation and integration by parts give
+\begin{equation}\label{eq:err-flat}
+ \begin{aligned}
+ PF(t)&=\mathcal C(r)PF_*+\mathcal S(r)P(q_{{\rm t},*}+B^0_*)\\
+ &\quad-\int_{t_*}^t
+  \big(\mathcal C(t-\tau)PB^0(\tau)
+   +\mathcal S(t-\tau)\partial_i PB^i(\tau)\big)\,d\tau .
+ \end{aligned}
+\end{equation}
+Here $q_{\rm t}=\partial_t F$. Both time orders are allowed.
+The height data cost at most
+$\|PF_*\|_\infty+d\|\partial_x PF_*\|_\infty\lesssim d_1 K/M$
+by summing above $M$ and inverting a spatial derivative on
+each annulus. The second datum costs $Cd K/M$.
+By Bernstein and the sphere formula the integral costs
+$C(1+Ld)K/M$ since $\int_I\Lambda^2\,dt\le K$.
+The remaining tail $(1-\mathsf S_l)F(t)$ costs
+$C\Lambda(t)/(LM)$ by the same annular inversion.
+Choose $L$ dyadically just above $\sqrt{\Lambda(t)/(d_1 K)}$
+if this exceeds $M$. Otherwise $L=M$ leaves only the tail
+and $\Lambda/M\le\sqrt{d_1K\Lambda}$. For $K=0$ the slope
+vanishes on $I$. This proves \eqref{eq:err-height}.
+
+Multiply the $\Lambda$ contribution of the third derivative
+by $M\|h\|_\infty\lesssim\Lambda/M$, and use
+\eqref{eq:err-height} for the extra contribution. We get
+\begin{equation}\label{eq:err-absorb}
+ \|h\|_\infty\|\partial_t^3 A\|_\infty
+ \lesssim \Lambda^2/M+K+\sqrt{d_1K}\,\Lambda
+ \lesssim K+\lambda\Lambda^2/M^2 .
+\end{equation}
+The last step uses $M^2d_1=MP_M\le C_0\lambda$.
+Also $\Lambda R/M\lesssim K+\Lambda^2/M$.
+This completes the pointwise estimate after Cauchy--Schwarz
+in the two signs. The rows are strongly measurable by local
+continuity and exhaustion. Integrate in time using
+\eqref{eq:err-input} to finish \eqref{eq:err-wave}.
+\end{proof}
+
+\subsection{Tests of the two errors}\label{sec:err-tests}
+
+For $q=0$ both errors vanish. Locally take $A,h$ to depend
+only on $z=x\cdot\omega-t$. With $V_0=m^{-1}dz$,
+$\bg_v(V_0,\cdot)=(1+A'\ell(V_0))dz$, and likewise with
+$F'$ on the true graph. In this direction $u=z+t_*$,
+$V=V_0/(1+A'\ell(V_0))$, $c=\ell(V)$. Thus $\widetilde u$
+is a profile of $z$, and both errors vanish even on a tilted
+plane. This local test has no transverse integrability requirement.
+
+A bound by $\Lambda R/M$ alone for the wave row fails even
+at an anchor with $S=0$ on every plane with $\ell_0\ne0$.
+Take $M=1$ and fix $\lambda$ dyadic sufficiently large for
+\eqref{eq:err-size}. Modify the
+\href{rays.tex}{time tilt test in Section 1} by prescribing
+\begin{equation}\label{eq:err-data}
+ F(0)=\alpha\psi(x)\cos(4x_1),\qquad
+ F_t(0)=\alpha\psi(x)\cos(Hx_1),\qquad
+ \alpha=\sigma H^{-1-\gamma}.
+\end{equation}
+Here $H\ge16$ is dyadic, $\psi$ real even Schwartz with
+Fourier radius $1/4$ and value one at zero, $\sigma>0$ fixed
+small. The data slope has norm $O(\sigma)$ in $H^{1+\gamma}$
+and Fourier radius $2H$. The
+\href{frame.tex}{series of Section 3.1} gives smooth exact
+graphs near zero with $E\lesssim\sigma$, $Q(p+C_p^Tq)\ge Q_p/2$.
+Shrink $I=J$ symmetrically so zero is a good anchor,
+$D$ is small and $K\simeq\Lambda(0)\simeq\alpha$.
+
+On this slice $v=0$, $h=F$, and the only possible nonzero
+entry of $\partial^2 A$ is the time-time entry. Thus
+$S=0$ by the spatial launch data and $S(V,\cdot)=0$.
+The time derivative calculation in the ray estimate gives,
+uniformly in space,
+\[
+ \partial_t^3 A=2\ell_0\alpha^2 H^2\psi^2+O(\alpha).
+\]
+Indeed the divergence and higher order remainder there cost
+$O(\alpha)$, and the spatial Hessian square costs $O(\alpha^2)$.
+In $4\ell_0|\partial_x q_{\rm t}|^2$ the doubled frequency
+is removed and the constant harmonic of the carrier square
+passes unchanged along with $\psi^2$.
+By \eqref{eq:err-jets}, $V^0=1$, $a_v^2=Q_p^{-1}$ and
+$H_q^{00}=-1+O(\alpha)$, the wave row in \eqref{eq:err-signed}
+satisfies
+\begin{equation}\label{eq:err-limit}
+ \frac{\square_{\bg}\widetilde u(0,x,\omega)}{\alpha^3 H^2}
+ \longrightarrow -2\ell_0 Q_p^{-1}\psi(x)^3\cos(4x_1)
+\end{equation}
+uniformly in $x,\omega$, since $\alpha H^2\to\infty$.
+Choose only the positive input, a smooth nonnegative unit
+$L^2_\xi$ bump in the interior of the data band. The phase
+tends uniformly to $x\cdot\xi$ there as $H\to\infty$.
+In the normalized wave operator the limiting factor in
+\eqref{eq:err-limit} multiplies the inverse transform of
+$\mathrm i(\rho/\lambda)f_+$. This product is nonzero at
+zero. Uniform convergence on a small fixed ball gives an
+$L^2_x$ lower bound $c\alpha^3 H^2$ on the wave contribution.
+The principal contribution is $O_\vartheta(\lambda\alpha^2)$
+in $L^2_x$, negligible at fixed $\lambda$. The ratio to
+$\Lambda R/M$ diverges. The $K$ term in \eqref{eq:err-wave}
+covers the example.
+
+\section{Comparison on the original slices}\label{sec:err-energy}
+
+Let $w$ be a given locally $C^2$ scalar with traces $w_0,w_1$
+at $s$ as in \eqref{eq:err-lift}, inward derivatives at the
+faces and $Z=\square_{\bg}w\in L^1_I L^2_x$. Set
+$G=d(w-\psi_{f_s})$. Then $dG=0$ and
+$\bD^\alpha G_\alpha=Z-\square_{\bg}\psi_{f_s}$.
+In the \href{current.tex}{one-form estimate, Lemma 1}
+the mass for a real column is
+\[
+ 2\int_{\Sigma_t}
+ (G\otimes G-\tfrac12\bg H_q(G,G))(T,e_0)\,d\mu_g,\qquad
+ n\,dt\,d\mu_g=(a_0/a_q)\,dt\,dx .
+\]
+Here $T=-nH_q\,dt$, $n=(-H_q^{00})^{-1/2}$, $e_0$ is the
+future axis of the frame there. Sum the real and imaginary
+masses. They control $\|G\|_2^2$ uniformly, with integrated
+deformation cost bounded by a constant times
+$\mathcal I(I)=\int_I\sum_{l\ge0}\mu_l\|P_lq\|_\infty^2\,dt$.
+Apply the estimate in each direction from $s$. By
+\eqref{eq:err-leak} and \eqref{eq:err-wave},
+$G\in C(I,L^2_x)$ and
+\begin{equation}\label{eq:err-energy}
+ \begin{aligned}
+ \sup_I\|G\|_2
+ \lesssim_\vartheta e^{C\mathcal I(I)}
+ \big(&\eta_*\|D_0^{-2}d_s\|_2+\|Z\|_{L^1_I L^2_x}\\
+ &+\beta^{-1}(D+(\lambda/M)\mathcal J)\|d_s\|_2\big).
+ \end{aligned}
+\end{equation}
+Small $(\lambda/M)\mathcal J$ suffices for small integrated
+forcing relative to the input once $D$ is small. A small
+comparison via \eqref{eq:err-energy} also needs control of
+the exponential and the source. The projection acts only at
+$s$. The estimate does not propagate sharp spectral support.
+
+\subsection{Next estimate}\label{sec:err-next}
+
+For $S_0=|t-s|+|x-y|>0$ and $\nu\ge\lambda^{-1}$ the
+distinct-time dispersion problem starts with the surface area
+bound
+\[
+ \left|\{\omega\in\mathbb S^2:
+ |\widetilde u(t,x,\omega)-\widetilde u(s,y,\omega)|\le\nu\}\right|
+ \stackrel{?}{\lesssim}\min(1,\nu/S_0).
+\]
+Here the optical budgets may include small
+$(\lambda/M)\mathcal J$. The estimate for two different
+times, spacetime observation, transfer to the first-order
+system and the sum over intervals require further arguments.
+\end{document}

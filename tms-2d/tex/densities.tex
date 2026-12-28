@@ -1,0 +1,370 @@
+\section{The choice of the second datum}\label{sec:densities}
+
+Write $V=dU=(v,p)$ on $I=[-1,1]$, with
+$p=\partial_y U$, $\pi=v/\sqrt{Q(V)}$. Put
+\begin{equation}\label{eq:dnh}
+ r=\sqrt{1+\pi^2},\qquad \rho=\sqrt{1+|p|^2},
+                  \qquad H(\pi,p)=r\rho .
+\end{equation}
+Let $F$ be real and smooth near $(0,0)$, with
+$F(0,0)=0$ and $F_\pi(0,0)\ne0$. We ask only about
+its restriction to a sufficiently small neighborhood.
+The graphs and the time slices are unchanged.
+
+\begin{theorem}[Classification near zero]\label{thm:dn}
+The following conditions are equivalent.
+
+(i) For some $\epsilon>0$, \eqref{eq:wtnext} holds
+uniformly in $0<\nu\le1$ for any two smooth compactly
+supported ordinary data of norms $<\epsilon$ in
+$\cH^{7/3}$, independently of their supports.
+
+(ii) For some $\epsilon>0$ the bound of (i) holds
+against the zero graph for first data satisfying
+$\int F(0,y)\,dy=0$, where $F(\sigma,y)$ denotes
+evaluation on the graph.
+
+(iii) There are smooth fluxes $G^j(\pi,p)$ such that
+$\partial_\sigma F=\partial_jG^j$ on every smooth
+solution with sufficiently small slope.
+
+(iv) Near zero, for real constants $c\ne0,d$ and
+constant vectors $\beta,\gamma\in\mathbb R^2$,
+\begin{equation}\label{eq:dnfamily}
+     F=c\pi+\beta\cdot p+\pi\gamma\cdot p+d(H-1).
+\end{equation}
+\end{theorem}
+
+For every other such germ the optimal factor in
+\eqref{eq:wtnext} on each sufficiently small fixed
+ball has order $\sqrt{1+\log(1/\nu)}$.
+We give a proof using only the small flow of
+Theorem~\ref{thm:pf} and direct identities.
+Section~\ref{sec:second} removes the uniform bound
+on the global $L^2$ slope.
+
+\subsection{The coordinate densities and their fluxes}\label{sec:dnflux}
+
+Use Lebesgue measure $dy$ for the integrals of
+densities. Solving for the ordinary velocity gives
+\begin{equation}\label{eq:dnsystem}
+\begin{aligned}
+ v=H_\pi=\pi\rho/r,\qquad &Q=\rho^2/r^2,\qquad
+     \mathcal J^j=H_{p_j}=rp_j/\rho,\\
+ \partial_\sigma\pi=\partial_j H_{p_j},\qquad
+ &\partial_\sigma p_i=\partial_i H_\pi .
+\end{aligned}
+\end{equation}
+The sign uses $\pi=-\mathcal J^0$. In particular
+$\pi$ and the initial height $f$ may be chosen
+independently, with $p=\partial_y f$ at zero.
+
+The remaining densities in \eqref{eq:dnfamily} satisfy
+\begin{equation}\label{eq:dncurrents}
+\begin{aligned}
+ \partial_\sigma H&=\partial_j(vH_{p_j}),\qquad
+                                      vH_{p_j}=\pi p_j,\\
+ \partial_\sigma(\pi p_i)
+     &=\partial_j(p_iH_{p_j})+\partial_i(\pi v-H).
+\end{aligned}
+\end{equation}
+For the second identity use $\partial_jp_i=\partial_i p_j$
+in the differentiated product. Thus (iv) gives (iii)
+with the following flux vanishing at the origin,
+\begin{equation}\label{eq:dng}
+ G^j=(c+\gamma\cdot p)H_{p_j}+\beta_j v
+                 +d\pi p_j+\gamma_j(\pi v-H+1).
+\end{equation}
+
+In geometric terms $d\mu_g=\rho\,dy$, $n=1/r$ and
+$\sqrt Q=n\rho$. Direct inversion gives
+\[
+ \sqrt Q\,\mathbf g^{00}=-H,\qquad
+ \sqrt Q\,\mathbf g^{0i}=\pi p_i,\qquad
+ \sqrt Q\,\mathbf g^{ji}=\sqrt Q\,\delta_{ij}-p_i H_{p_j}.
+\]
+Since $\pi v-H=-\sqrt Q$, the two laws in
+\eqref{eq:dncurrents} also express harmonicity of the
+time and spatial coordinates, respectively.
+
+\subsection{Compact support and the integral at frequency zero}\label{sec:dnsupport}
+
+Use Theorem~\ref{thm:pf} at the zero plane.
+By \eqref{eq:pflow}, the $H^{4/3}$ norm of the slope
+on each slice is $O(\epsilon)$. Spatial embedding
+keeps $(\pi,p)$ in a fixed small ball on which
+$F_\pi$ has one sign and is bounded away from zero.
+The same initial threshold allows every higher order.
+
+For smooth compact data the solution has uniformly
+compact support on $I$. Indeed $H-1\ge|\pi||p|$
+by squaring, and $H-1=0$ only at the zero slope.
+On the ball $B(y_0,l-s)$ at time $\iota s$,
+$\iota=\pm1$, the derivative in $s$ of its integral
+is, by \eqref{eq:dncurrents},
+\[
+ \int_{\partial B(y_0,l-s)}
+          \big(\iota\pi p\cdot\omega-(H-1)\big)\,dS\le0 ,
+\]
+where $\omega$ is the outward spatial normal and
+$dS$ is Euclidean length. If the data vanish on the
+initial ball, all first derivatives and the height
+vanish in the shrinking ball, $0\le s<l$ in $I$.
+
+For a smooth compact function $h$ on the plane,
+in the unitary Fourier convention,
+\begin{equation}\label{eq:dnlog}
+ \|h\|_{-1,\nu}^2
+   =|\mathbb S^1||\widehat h(0)|^2\log(1/\nu)+O_h(1).
+\end{equation}
+On $|\xi|\le1$ the error in the squared modulus is
+$O_h(|\xi|)$, and outside use $L^2$.
+Thus (ii) forces the integral of $F$ to remain zero
+on $I$ whenever it is zero initially. Compact support
+allows differentiation of this conclusion.
+
+\subsection{Removing the constraint on the initial integral}\label{sec:dnpatch}
+
+Write the initial derivative of the integral as
+\begin{equation}\label{eq:dnd}
+ \mathcal D_F(\pi,f)=
+   \int\big(F_\pi\partial_jH_{p_j}
+                    +F_{p_i}\partial_i H_\pi\big)\,dy ,
+                \qquad p=\partial_y f .
+\end{equation}
+We claim that (ii) implies $\mathcal D_F=0$ for
+every datum in the open ball of (i), after shrinking
+the ball if necessary. There is no uniform bound on
+$m=\int F(\pi,\partial_y f)\,dy$ from this hypothesis.
+
+Let $\Psi$ be the inverse of $z\mapsto F(z,0)$ near
+zero. Choose a smooth compact $\eta$ of integral one.
+On a disjoint patch take zero initial height and set
+\begin{equation}\label{eq:dnpatch}
+      \pi_\ell(y)=\Psi\big(-m \ell^{-2}\eta((y-y_*)/\ell)\big),
+\end{equation}
+where the center is chosen after $\ell\ge1$.
+The patch contributes exactly $-m$. Its ordinary
+velocity is $H_\pi(\pi_\ell,0)$. Once $|m|/\ell^2$ is
+small, the $L^2$ norms of its derivatives of orders
+$j=0,1,2$ are $O_F(|m|\ell^{-1-j})$ by dilation.
+Choose $\ell$ large enough to stay inside the open ball.
+
+On this patch $H_p=0$ identically at zero time.
+The remaining integrand in \eqref{eq:dnd} is
+\[
+ F_{p_i}(\pi_\ell,0) H_{\pi\pi}(\pi_\ell,0)\partial_i\pi_\ell .
+\]
+Each term is a spatial derivative of a primitive
+in $\pi_\ell$ vanishing at zero. Hence this patch
+contributes zero to $\mathcal D_F$. The initial
+integrals and their derivatives add by disjointness.
+Apply (ii) to the combined data to prove the claim.
+Only the initial derivative has been separated.
+
+\subsection{Variation of the momentum}\label{sec:dnvariation}
+
+At fixed $f$, replace $\pi$ by $\pi+\lambda h$
+for any compact smooth $h$. The ordinary velocity
+is prescribed by \eqref{eq:dnsystem}. It varies
+continuously in $H^{4/3}$ by smoothness on the
+fixed compact support. Thus both signs of small
+$\lambda$ are allowed. Differentiate \eqref{eq:dnd}
+and integrate by parts on the differentiated fluxes.
+The derivative at zero is
+\[
+\begin{aligned}
+ \int h\big(&F_{\pi\pi}\partial_j H_{p_j}
+             +F_{p_i\pi}\partial_i H_\pi\\
+            &-H_{p_j\pi}\partial_j F_\pi
+             -H_{\pi\pi}\partial_i F_{p_i}\big)\,dy .
+\end{aligned}
+\]
+All coefficients of $\partial_i\pi$ cancel.
+The mixed terms remaining have coefficient
+$F_{\pi p_i}H_{\pi p_j}-H_{\pi p_i}F_{\pi p_j}$
+against $\partial_i p_j$. This is a skew matrix
+paired with a symmetric one. Consequently
+\begin{equation}\label{eq:dnvariation}
+ \delta_\pi\mathcal D_F[h]=
+   \int h\,(F_{\pi\pi}H_{p_i p_j}
+        -H_{\pi\pi}F_{p_i p_j})\partial_i\partial_j f\,dy .
+\end{equation}
+
+This derivative vanishes for every $h$. At the
+origin prescribe $\pi=\pi_*$ and
+$f=p_*\cdot y+y^T S y/2$ locally by multiplying
+these expressions by a fixed cutoff equal to one
+near zero. All small $\pi_*,p_*$ and symmetric
+matrices $S$ occur independently since the compact
+data are small in the required norms by smooth
+dependence on these parameters. It follows that
+\begin{equation}\label{eq:dntensor}
+          F_{pp}=\Lambda H_{pp},\qquad
+                       \Lambda=F_{\pi\pi}/H_{\pi\pi}
+\end{equation}
+throughout a neighborhood of zero.
+
+\subsection{Solving the equations for the density}\label{sec:dnsolve}
+
+The derivatives of $H$ are
+\[
+ H_{\pi\pi}=\rho/r^3,\qquad
+ H_{pp}=\frac r\rho\left(I_2-\frac{p\otimes p}{\rho^2}\right).
+\]
+Both are positive definite. Differentiate
+\eqref{eq:dntensor} with respect to $p_k$ and
+interchange $i,k$ in the equation for the $ij$
+entry. Symmetry of third derivatives leaves
+\[
+    \Lambda_{p_k} H_{p_i p_j}
+                       =\Lambda_{p_i} H_{p_k p_j} .
+\]
+With $i=1$, $k=2$ these are coefficients of two
+independent rows of $H_{pp}$. Hence $\Lambda$ is
+independent of $p$. This step uses two spatial
+variables.
+
+Integrating twice in $p$ on a product neighborhood
+of zero now gives
+\begin{equation}\label{eq:dnsep}
+       F=\Lambda(\pi)H+a_0(\pi)+a_1(\pi)\cdot p .
+\end{equation}
+The definition of $\Lambda$ implies
+\[
+    (r\Lambda''+2r'\Lambda')\rho+a_0''+a_1''\cdot p=0 .
+\]
+Taking two derivatives in $p$ first, we obtain
+$(r^2\Lambda')'=0$ and then $a_0''=a_1''=0$.
+Thus $\Lambda=d+\lambda\arctan\pi$. By $F(0,0)=0$
+the only term left in addition to the span in
+\eqref{eq:dnfamily} is a multiple of
+\begin{equation}\label{eq:dnextra}
+                     F_*=H\arctan\pi .
+\end{equation}
+The first variation \eqref{eq:dnvariation} vanishes
+identically for this function. We must return to
+the original integral.
+
+\subsection{The test with a radial height}\label{sec:dnradial}
+
+Set $\pi=0$ identically. For $F_*$ the derivative
+with respect to momentum at this state is $\rho$.
+Write $f=f(s)$, $s=|y|$, and $h(s)=f'(s)$. Choose
+a nonpositive, nonzero smooth $h$ supported in
+$1<s<2$ and let $f(s)=-\int_s^\infty h(z)\,dz$.
+The height is smooth at zero and compactly supported.
+Multiplying by a positive constant makes the data
+arbitrarily small.
+
+By \eqref{eq:dnd}, using $\rho=\sqrt{1+h^2}$,
+\begin{equation}\label{eq:dnradial}
+\begin{aligned}
+ \frac{\mathcal D_{F_*}(0,f)}{|\mathbb S^1|}
+    &=\int_0^\infty \rho\,\frac{d}{ds}
+                          \left(\frac{s h}{\rho}\right)\,ds\\
+    &=\int_0^\infty\left(\frac{s h'}{1+h^2}+h\right)\,ds\\
+    &=\int_0^\infty(h-\arctan h)\,ds<0 .
+\end{aligned}
+\end{equation}
+All other terms in \eqref{eq:dnsep} after removal
+of $\lambda F_*$ have integral derivative zero by
+\eqref{eq:dnsystem} and \eqref{eq:dncurrents}.
+Thus $\lambda=0$ and $c=F_\pi(0,0)\ne0$.
+This proves (ii) implies (iv).
+
+The same calculation classifies smooth densities
+with a slope flux even without $F_\pi(0,0)\ne0$.
+Indeed integration of the divergence gives
+$\mathcal D_F=0$ directly, after subtracting the
+constant flux. Allow $c=0$ in the list.
+The flux is unique up to a constant and a constant
+skew matrix times $p$. For a difference of fluxes
+of zero divergence, arbitrary $\partial_y\pi$ and
+symmetric $\partial_y p$ force independence of
+$\pi$ and a skew derivative in $p$. Thus the first
+component depends only on $p_2$, the second only on
+$p_1$, and their derivatives are opposite constants.
+
+\subsection{Comparison under a conservation law}\label{sec:dncompare}
+
+We prove (iii) implies (i). Write $Y=\Delta(\pi,p)$,
+$X=dw$ and $W_F=\Delta(F,p)$. Then
+\begin{equation}\label{eq:dnmatrix}
+ W_F=C Y,\qquad
+ C=\begin{pmatrix}
+       \overline{F_\pi}&\overline{F_p}^{\,T}\\
+       0&I_2
+   \end{pmatrix}.
+\end{equation}
+The bars denote averages along the segment between
+the two states in $(\pi,p)$. Thus $C^{-1}$ is
+smooth on the chosen range of pairs. Both matrices
+are bounded with spatial derivatives bounded in
+$L^{8/3}$ by \eqref{eq:pflow} and $H^{1/3}\subset L^{8/3}$.
+This applies also to the divided differences of
+the flux and of the maps between $(v,p)$ and $(\pi,p)$.
+Use \eqref{eq:obmult} at order $-1$, which follows
+from the $H^1$ product rule with $1/8+3/8=1/2$.
+
+Let $E=\|g\|_2+\|\Delta F(0)\|_{-1,\nu}$. Then
+$\|Y(0)\|_{H^{-1}}+\|X(0)\|_{H^{-1}}\lesssim_F E$
+since $\|\partial_y g\|_{H^{-1}}\le\|g\|_2$.
+Apply \eqref{eq:pfscaled} at order zero with
+$\tau=1$ on both time halves, starting at zero.
+The resulting unit bounds give
+\begin{equation}\label{eq:dnunit}
+ \sup_I\big(\|w\|_2+
+       \|(X,Y,W_F,\Delta G)\|_{H^{-1}}\big)\lesssim_F E .
+\end{equation}
+For frequencies above one the unit bound suffices.
+Below one use
+\[
+ \Delta F(\sigma)-\Delta F(0)
+            =\int_0^\sigma\partial_j\Delta G^j(\tau)\,d\tau .
+\]
+The derivative absorbs the weight and the low
+$L^2$ norm of $\Delta G$ is bounded by \eqref{eq:dnunit}.
+This proves (i). As (i) gives (ii), the equivalences
+of Theorem~\ref{thm:dn} follow.
+
+\subsection{The optimal loss for every other germ}\label{sec:dnloss}
+
+For a general $F$ decompose $F=F_1+F_2$ into its
+linear Taylor polynomial at zero and the remainder.
+The argument of Section~\ref{sec:dncompare} gives
+\eqref{eq:dnunit} with the flux of $F_1$ in the
+last slot, still with the input $E$ defined by $F$.
+It thus controls the low frequency increment of
+$\Delta F_1$ in the weighted norm.
+
+Write $\Delta F_2=M Y$ by averaging the derivative
+as in \eqref{eq:dnmatrix}. Since $DF_2(0,0)=0$,
+\[
+       \sup_I\|M\|_{H^1}\lesssim_F\epsilon .
+\]
+Indeed the two slopes are bounded in $H^{4/3}$.
+Test each time face against the product of $M$
+with $\exp(-iy\cdot\xi)$. Its $H^1$ norm is
+$O_F(\epsilon)$ for $|\xi|\le1$, so
+\begin{equation}\label{eq:dnlow}
+ \sup_I\sup_{|\xi|\le1}|\widehat{\Delta F_2}(\sigma,\xi)|
+                             \lesssim_F\epsilon E .
+\end{equation}
+The product is integrable for each pair. Use
+\eqref{eq:dnlow} for the increment, adding the
+initial $\Delta F$ only once. Integration as in
+\eqref{eq:dnlog} gives the upper factor
+$C_F(1+\epsilon\sqrt{\log(1/\nu)})$.
+
+If \eqref{eq:dnfamily} fails as a germ, in every
+small ball some compact data have $\mathcal D_F\ne0$.
+Otherwise Sections~\ref{sec:dnvariation}--\ref{sec:dnradial}
+would give the formula. Apply \eqref{eq:dnpatch}
+with room inside that ball. The resulting fixed
+datum has zero initial integral and nonzero integral
+at both sufficiently small fixed times of opposite
+signs. Against zero, \eqref{eq:dnlog} gives the
+matching loss as $\nu\downarrow0$. Evaluation at
+zero time covers the bounded range. The lower
+constant may depend on the radius of the data ball.
